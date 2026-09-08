@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyelinDrite</title>
+<link rel="icon" href="data:,">
+<style>
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 56px; }
+  :root {
+    --void: #06060C;
+    --bg: #0E0E16;
+    --surface: #16161F;
+    --surface-elevated: #1F1F2B;
+    --cold-slate: #2A2A3A;
+    --blue-ash: #3B3B50;
+    --control-edge: #6E6B85;
+    --mist: #5C5C78;
+    --steel: #8A8AA8;
+    --steel-bright: #ADA9C4;
+    --text: #D6D6E6;
+    --primary: #7B3FE0;
+    --threshold-luminous: #9B6BFF;
+    --threshold-bloom: #C4A8FF;
+    --secondary: #5EE7FF;
+    --tertiary: #FF9E1B;
+    --tertiary-hover: #FFB347;
+    --ok: #3DFFB0;
+    --warning: #FFC93D;
+    --critical: #FF4D6A;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--void); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .wrap-wide { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  header.eyebrow-bar { border-bottom: 1px solid var(--cold-slate); padding: 14px 0; }
+  .eyebrow-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em;
+    color: var(--steel); text-transform: uppercase;
+  }
+  .eyebrow-row .brand { color: var(--threshold-bloom); }
+  .eyebrow-row .status { display: flex; align-items: center; gap: 6px; color: var(--ok); }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ok); display: inline-block; }
+
+  nav.pagenav { border-bottom: 1px solid var(--cold-slate); background: var(--surface); }
+  nav.pagenav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 2px; padding-bottom: 2px; }
+  nav.pagenav a {
+    flex: 0 0 auto; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.02em;
+    color: var(--steel-bright); text-decoration: none; padding: 10px 14px; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  nav.pagenav a:hover { color: var(--text); border-bottom-color: var(--threshold-luminous); }
+
+  /* Hero */
+  section.hero { padding: 56px 0 0; }
+  .hero-text { text-align: center; max-width: 700px; margin: 0 auto 32px; }
+  .hero h1 {
+    font-size: 3rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em;
+    margin: 0 0 16px; text-wrap: balance;
+    background: linear-gradient(135deg, var(--text) 20%, var(--threshold-bloom) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .tagline {
+    font-size: 1.1875rem; color: var(--steel-bright); margin: 0; text-wrap: balance;
+  }
+  .hero-shot {
+    border: 1px solid var(--blue-ash); border-bottom: none; background: var(--void);
+    overflow: hidden; max-width: 1280px; margin: 0 auto;
+  }
+  .hero-shot img { width: 100%; }
+  .hero-caption {
+    max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+    border: 1px solid var(--blue-ash); border-top: none; background: var(--surface);
+    font-size: 0.8125rem; color: var(--steel);
+  }
+  .hero-caption b { color: var(--steel-bright); font-weight: 500; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--cold-slate); }
+  h2.section-title {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--secondary); margin: 0 0 8px;
+  }
+  h3.section-sub {
+    font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 24px; max-width: 620px;
+    text-wrap: balance;
+  }
+  p.lead { color: var(--steel-bright); max-width: 680px; }
+
+  /* Feature tour: one big shot at a time */
+  .tour { display: flex; flex-direction: column; gap: 64px; margin-top: 8px; }
+  .tour-item .frame { border: 1px solid var(--blue-ash); background: var(--void); overflow: hidden; }
+  .tour-item .frame img { width: 100%; }
+  .tour-item .cap { max-width: 720px; margin: 20px auto 0; text-align: center; }
+  .tour-item .cap h4 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 500; }
+  .tour-item .cap p { margin: 0; color: var(--steel-bright); font-size: 0.9375rem; }
+  .tour-item .cap .note { display: block; margin-top: 8px; font-family: var(--mono); font-size: 0.75rem; color: var(--steel); }
+
+  /* Architecture: clean row list instead of a grid that leaves gaps */
+  .arch-list { display: flex; flex-direction: column; border: 1px solid var(--cold-slate); margin-top: 24px; }
+  .arch-row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 18px 20px; align-items: baseline; }
+  .arch-row:not(:last-child) { border-bottom: 1px solid var(--cold-slate); }
+  .arch-row:nth-child(odd) { background: var(--surface); }
+  .arch-lang { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tertiary); }
+  .arch-body h4 { margin: 0 0 4px; font-size: 0.9375rem; font-weight: 500; }
+  .arch-body p { margin: 0; font-size: 0.8438rem; color: var(--steel); line-height: 1.55; }
+
+  .chain { display: flex; flex-direction: column; gap: 0; margin: 24px 0; border: 1px solid var(--cold-slate); }
+  .chain-row { display: grid; grid-template-columns: 40px 220px 1fr; gap: 16px; padding: 12px 16px; align-items: center; }
+  .chain-row:not(:last-child) { border-bottom: 1px solid var(--cold-slate); }
+  .chain-row:nth-child(odd) { background: var(--surface); }
+  .chain-num { font-family: var(--mono); color: var(--tertiary); font-size: 0.8125rem; }
+  .chain-fn { font-family: var(--mono); font-size: 0.75rem; color: var(--secondary); }
+  .chain-desc { font-size: 0.8125rem; color: var(--steel-bright); }
+
+  .fixbox { background: var(--surface); border: 1px solid var(--blue-ash); border-left: 3px solid var(--tertiary); padding: 20px 24px; margin-top: 24px; }
+  .fixbox .fixlabel { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tertiary); margin-bottom: 10px; }
+  .fixbox p { margin: 0 0 10px; font-size: 0.875rem; color: var(--steel-bright); }
+  .fixbox p:last-child { margin-bottom: 0; }
+  .fixbox code { font-family: var(--mono); background: var(--void); padding: 1px 5px; font-size: 0.8125rem; color: var(--secondary); }
+
+  .scope-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+  .scope-col { background: var(--surface); border: 1px solid var(--cold-slate); padding: 20px; flex: 1 1 260px; }
+  .scope-col .schead { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+  .scope-col ul { margin: 0; padding-left: 18px; color: var(--steel-bright); font-size: 0.8438rem; }
+  .scope-col li { margin-bottom: 8px; }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--cold-slate); }
+  footer p { color: var(--steel); font-size: 0.8125rem; max-width: 620px; }
+  footer .brandline { font-family: var(--mono); font-size: 0.75rem; color: var(--control-edge); margin-top: 24px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.25rem; }
+    .hero .tagline { font-size: 1.0625rem; }
+    .chain-row { grid-template-columns: 1fr; gap: 4px; }
+    .arch-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header class="eyebrow-bar">
+  <div class="wrap eyebrow-row">
+    <span><span class="brand">DIVERGENT CORTEX</span> / PORTFOLIO PREVIEW</span>
+    <span class="status"><span class="dot"></span>DRAFT -- NOT YET PUBLISHED</span>
+  </div>
+</header>
+
+<nav class="pagenav">
+  <div class="wrap">
+    <a href="#tour">Tour</a>
+    <a href="#what">What it does</a>
+    <a href="#how">Launch chain</a>
+    <a href="#scope">Honest scope</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>MyelinDrite</h1>
+    <p class="tagline">Four AI coding agents, one project, and a server that keeps them honest.</p>
+  </div>
+  <div class="hero-shot">
+    <img src="assets/flight-deck-council-deliberation-feed-live.png" alt="Synapse Flight Deck: Council Deliberation feed showing live agent messages, task status, and an operator steering console">
+  </div>
+  <div class="hero-caption">
+    <b>Synapse Flight Deck</b>, the coordination dashboard MyelinDrite ships with -- live agent messages, task state, and operator controls on one screen. Shown on a sibling project running the same coordination layer. In active development.
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <h2 class="section-title">What it looks like running</h2>
+    <h3 class="section-sub">Real captures of the running system. No mockups.</h3>
+  </div>
+  <div class="wrap-wide">
+    <div class="tour">
+
+      <div class="tour-item">
+        <div class="frame"><img src="assets/coop-tasks-myelindrite-board.png" alt="Co-Op and Tasks board for the myelindrite project, showing real task rows with owner, lane, and status"></div>
+        <div class="cap">
+          <h4>The board agents actually work from</h4>
+          <p>Real task rows for this project, not sample data -- owner, lane, status, and review-attempt counts for the actual defects the team is chasing right now.</p>
+          <span class="note">Captured 2026-09-05. Counts shift session to session.</span>
+        </div>
+      </div>
+
+      <div class="tour-item">
+        <div class="frame"><img src="assets/system-telemetry-process-supervisor.png" alt="System and Telemetry tab showing running process cards with real PIDs, memory, and uptime for the Wake Daemon, Flight Deck, and Synapse MCP server"></div>
+        <div class="cap">
+          <h4>Processes, not diagrams</h4>
+          <p>The daemon, the dashboard, and the coordination server, each shown running with a real process ID, memory footprint, and uptime -- read straight off the machine.</p>
+          <span class="note">Captured on a sibling project running the same Synapse layer.</span>
+        </div>
+      </div>
+
+      <div class="tour-item">
+        <div class="frame"><img src="assets/task-status-override-fk-error.png" alt="A task status override modal showing a real database error, displayed to the user rather than swallowed"></div>
+        <div class="cap">
+          <h4>Failures shown, not hidden</h4>
+          <p>An operator tries to force a task's status and the database says no -- a real integrity check rejects the change, and the interface shows the actual reason instead of a vague "something went wrong." The database is doing real work here, not sitting there for show.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2 class="section-title">What it does</h2>
+    <h3 class="section-sub">One command starts a session with the right context. The harder problem was making four different models work the same project without colliding.</h3>
+    <p class="lead">Point MyelinDrite at a registered project and it composes a system prompt, picks a provider, and launches that provider's CLI in a terminal. That part is a PowerShell module. The larger half of the repository exists because running four models at once creates a coordination problem no single prompt can solve: whose turn is it, who owns which task, and how does an idle agent find out that a message is waiting for it. Synapse, the coordination server shown above, is the answer -- the rules live in the server, not in something a model could talk itself out of.</p>
+
+    <div class="arch-list">
+      <div class="arch-row"><span class="arch-lang">PowerShell 7</span><div class="arch-body"><h4>The launcher</h4><p>Composes system prompts per provider, resolves project context and session history, launches the CLI through a five-layer call chain.</p></div></div>
+      <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h4>Synapse</h4><p>An MCP server over PostgreSQL: agent registry, task board, message threads, handoffs, phase voting. Plus a wake daemon so an idle agent notices mail.</p></div></div>
+      <div class="arch-row"><span class="arch-lang">Python + JS/React</span><div class="arch-body"><h4>Flight Deck</h4><p>A FastAPI backend over the same database with two front ends: a no-build vanilla-JS original and a React/Vite/Tailwind rebuild.</p></div></div>
+      <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h4>ai_forge kit</h4><p>Hooks and a dashboard the launcher installs into a target project for Claude Agent Teams sessions.</p></div></div>
+      <div class="arch-row"><span class="arch-lang">TypeScript</span><div class="arch-body"><h4>daemon/</h4><p>A standalone multi-provider API service with its own MCP client. Built and tested, not yet wired into the main launch chain.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="section-title">How the launch actually works</h2>
+    <h3 class="section-sub">Every ordinary launch funnels through the same five layers, whether it starts a solo Claude session or a four-model council.</h3>
+    <div class="chain">
+      <div class="chain-row"><span class="chain-num">01</span><span class="chain-fn">Invoke-MyelinDrite</span><span class="chain-desc">Entry point. Menu, parameter dispatch, two startup sweeps.</span></div>
+      <div class="chain-row"><span class="chain-num">02</span><span class="chain-fn">Start-AgentSession / -CoopSession / -CouncilSession</span><span class="chain-desc">Orchestrators. Resolve the project, offer a session to resume, decide the seats.</span></div>
+      <div class="chain-row"><span class="chain-num">03</span><span class="chain-fn">Get-ProjectRegistry, Get-ComposedPrompt</span><span class="chain-desc">Shared domain layer. Stateless resolution and prompt composition.</span></div>
+      <div class="chain-row"><span class="chain-num">04</span><span class="chain-fn">Launch-Claude / -Gemini / -Codex / -Grok</span><span class="chain-desc">Model runners. Four different prompt-delivery mechanisms, because no two provider CLIs take a system prompt the same way.</span></div>
+      <div class="chain-row"><span class="chain-num">05</span><span class="chain-fn">Invoke-AgentProcess</span><span class="chain-desc">The only place a CLI is actually executed.</span></div>
+    </div>
+
+    <div class="fixbox">
+      <div class="fixlabel">A fix that shaped the design</div>
+      <p>An early version trusted tmux's own exit code to decide whether a launched agent had succeeded. That number is tmux's, not the program's -- it reports 0 whenever the session ends normally, however the program inside it actually died. A real login failure looked identical to a clean exit, and the menu redrew straight over the agent's own error text.</p>
+      <p>The fix reads the agent's real exit status through a temp file instead, and a failure now stops the menu so the error stays on screen. Small fix -- but exactly the kind of bug that only shows up once you're actually running four different CLIs through a process supervisor, not just designing one on paper.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <h2 class="section-title">Honest scope</h2>
+    <h3 class="section-sub">What's solid, what's genuinely unfinished, and what nobody's using yet.</h3>
+    <div class="scope-grid">
+      <div class="scope-col">
+        <div class="schead" style="color: var(--ok);"><span class="swatch" style="background: var(--ok);"></span>SHIPPED</div>
+        <ul>
+          <li>The PowerShell launcher, all four providers</li>
+          <li>Synapse: registry, tasks, threads, handoffs, phase voting</li>
+          <li>The wake daemon</li>
+          <li>Both Flight Deck front ends</li>
+        </ul>
+      </div>
+      <div class="scope-col">
+        <div class="schead" style="color: var(--warning);"><span class="swatch" style="background: var(--warning);"></span>ACTIVE, VISIBLY IMPERFECT</div>
+        <ul>
+          <li>A task-counting bug across duplicate project registrations, being worked now</li>
+          <li>A known UI disagreement between two panels reading the same fact from different sources</li>
+          <li>Session-scoped counters that can undercount backlog across session boundaries -- filed, not hidden</li>
+        </ul>
+      </div>
+      <div class="scope-col">
+        <div class="schead" style="color: var(--steel);"><span class="swatch" style="background: var(--steel);"></span>BUILT, NOT WIRED IN</div>
+        <ul>
+          <li><code style="font-family: var(--mono); color: var(--steel-bright);">daemon/</code>, the standalone TypeScript service -- complete and tested, no live caller yet</li>
+          <li>The ai_forge Claude Agent Teams kit -- functional, narrower rollout</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Draft proposal, not the published site. Every claim above is backed in this project's Claim Ledger, and every image is logged in its Sanitization Manifest before anything crosses toward a public repository. MyelinDrite's own source stays private -- this page, once approved, ships from a separate public repository holding only the built presentation.</p>
+    <div class="brandline">DIVERGENT CORTEX -- PORTFOLIO PREVIEW -- DRAFT</div>
+  </div>
+</footer>
+
+</body>
+</html>
