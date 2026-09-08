@@ -7,28 +7,22 @@
 <link rel="icon" href="data:,">
 <style>
   html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 56px; }
   :root {
     --void: #06060C;
     --bg: #0E0E16;
     --surface: #16161F;
-    --surface-elevated: #1F1F2B;
     --cold-slate: #2A2A3A;
     --blue-ash: #3B3B50;
-    --control-edge: #6E6B85;
-    --mist: #5C5C78;
+    --control-edge: #8785A0;
     --steel: #8A8AA8;
     --steel-bright: #ADA9C4;
     --text: #D6D6E6;
-    --primary: #7B3FE0;
     --threshold-luminous: #9B6BFF;
     --threshold-bloom: #C4A8FF;
     --secondary: #5EE7FF;
     --tertiary: #FF9E1B;
-    --tertiary-hover: #FFB347;
     --ok: #3DFFB0;
     --warning: #FFC93D;
-    --critical: #FF4D6A;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
   }
@@ -44,6 +38,7 @@
     line-height: 1.6;
   }
   img { max-width: 100%; display: block; }
+  a.shot-link { display: block; }
 
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   .wrap-wide { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
@@ -55,10 +50,10 @@
     color: var(--steel); text-transform: uppercase;
   }
   .eyebrow-row .brand { color: var(--threshold-bloom); }
-  .eyebrow-row .status { display: flex; align-items: center; gap: 6px; color: var(--ok); }
-  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ok); display: inline-block; }
+  .eyebrow-row .status { display: flex; align-items: center; gap: 6px; color: var(--steel-bright); }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--steel); display: inline-block; }
 
-  nav.pagenav { border-bottom: 1px solid var(--cold-slate); background: var(--surface); }
+  nav.pagenav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--cold-slate); background: var(--surface); }
   nav.pagenav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 2px; padding-bottom: 2px; }
   nav.pagenav a {
     flex: 0 0 auto; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.02em;
@@ -66,6 +61,7 @@
     border-bottom: 2px solid transparent;
   }
   nav.pagenav a:hover { color: var(--text); border-bottom-color: var(--threshold-luminous); }
+  section[id] { scroll-margin-top: 44px; }
 
   /* Hero */
   section.hero { padding: 56px 0 0; }
@@ -83,7 +79,7 @@
     border: 1px solid var(--blue-ash); border-bottom: none; background: var(--void);
     overflow: hidden; max-width: 1280px; margin: 0 auto;
   }
-  .hero-shot img { width: 100%; }
+  .hero-shot img { width: 100%; aspect-ratio: 1853 / 927; }
   .hero-caption {
     max-width: 1280px; margin: 0 auto; padding: 12px 24px;
     border: 1px solid var(--blue-ash); border-top: none; background: var(--surface);
@@ -159,7 +155,7 @@
 <header class="eyebrow-bar">
   <div class="wrap eyebrow-row">
     <span><span class="brand">DIVERGENT CORTEX</span> / PORTFOLIO PREVIEW</span>
-    <span class="status"><span class="dot"></span>DRAFT -- NOT YET PUBLISHED</span>
+    <span class="status"><span class="dot"></span>DRAFT, NOT YET PUBLISHED</span>
   </div>
 </header>
 
@@ -177,45 +173,53 @@
     <h1>MyelinDrite</h1>
     <p class="tagline">Four AI coding agents, one project, and a server that keeps them honest.</p>
   </div>
-  <div class="hero-shot">
-    <img src="assets/flight-deck-council-deliberation-feed-live.png" alt="Synapse Flight Deck: Council Deliberation feed showing live agent messages, task status, and an operator steering console">
-  </div>
+  <a class="shot-link" href="assets/flight-deck-council-deliberation-feed-live.png" target="_blank" rel="noopener">
+    <div class="hero-shot">
+      <img src="assets/flight-deck-council-deliberation-feed-live.png" alt="Synapse Flight Deck: Council Deliberation feed showing live agent messages, task status, and an operator steering console">
+    </div>
+  </a>
   <div class="hero-caption">
-    <b>Synapse Flight Deck</b>, the coordination dashboard MyelinDrite ships with -- live agent messages, task state, and operator controls on one screen. Shown on a sibling project running the same coordination layer. In active development.
+    <b>Synapse Flight Deck</b>, the coordination dashboard MyelinDrite ships with: live agent messages, task state, and operator controls on one screen. Shown on a sibling project running the same coordination layer. In active development. Tap the image for full resolution.
   </div>
 </section>
 
 <section id="tour">
   <div class="wrap">
     <h2 class="section-title">What it looks like running</h2>
-    <h3 class="section-sub">Real captures of the running system. No mockups.</h3>
+    <h3 class="section-sub">Real captures of the running system. No mockups. Tap any image for full resolution.</h3>
   </div>
   <div class="wrap-wide">
     <div class="tour">
 
       <div class="tour-item">
-        <div class="frame"><img src="assets/coop-tasks-myelindrite-board.png" alt="Co-Op and Tasks board for the myelindrite project, showing real task rows with owner, lane, and status"></div>
+        <a class="shot-link" href="assets/coop-tasks-myelindrite-board.png" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/coop-tasks-myelindrite-board.png" alt="Co-Op and Tasks board for the myelindrite project, showing real task rows with owner, lane, and status" style="aspect-ratio: 1867 / 918;"></div>
+        </a>
         <div class="cap">
           <h4>The board agents actually work from</h4>
-          <p>Real task rows for this project, not sample data -- owner, lane, status, and review-attempt counts for the actual defects the team is chasing right now.</p>
+          <p>Real task rows for this project, not sample data: owner, lane, status, and review-attempt counts for the actual defects the team is chasing right now.</p>
           <span class="note">Captured 2026-09-05. Counts shift session to session.</span>
         </div>
       </div>
 
       <div class="tour-item">
-        <div class="frame"><img src="assets/system-telemetry-process-supervisor.png" alt="System and Telemetry tab showing running process cards with real PIDs, memory, and uptime for the Wake Daemon, Flight Deck, and Synapse MCP server"></div>
+        <a class="shot-link" href="assets/system-telemetry-process-supervisor.png" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/system-telemetry-process-supervisor.png" alt="System and Telemetry tab showing running process cards with real PIDs, memory, and uptime for the Wake Daemon, Flight Deck, and Synapse MCP server" style="aspect-ratio: 1867 / 925;"></div>
+        </a>
         <div class="cap">
           <h4>Processes, not diagrams</h4>
-          <p>The daemon, the dashboard, and the coordination server, each shown running with a real process ID, memory footprint, and uptime -- read straight off the machine.</p>
+          <p>The daemon, the dashboard, and the coordination server, each shown running with real process IDs, memory footprint, and uptime, read straight off the machine rather than summarized or rounded off.</p>
           <span class="note">Captured on a sibling project running the same Synapse layer.</span>
         </div>
       </div>
 
       <div class="tour-item">
-        <div class="frame"><img src="assets/task-status-override-fk-error.png" alt="A task status override modal showing a real database error, displayed to the user rather than swallowed"></div>
+        <a class="shot-link" href="assets/task-status-override-fk-error.png" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/task-status-override-fk-error.png" alt="A task status override modal showing a real database error, displayed to the user rather than swallowed" style="aspect-ratio: 672 / 862; max-width: 480px; margin: 0 auto;"></div>
+        </a>
         <div class="cap">
           <h4>Failures shown, not hidden</h4>
-          <p>An operator tries to force a task's status and the database says no -- a real integrity check rejects the change, and the interface shows the actual reason instead of a vague "something went wrong." The database is doing real work here, not sitting there for show.</p>
+          <p>An operator tries to force a task's status and the database says no: a real integrity check rejects the change, and the interface shows the actual reason instead of a vague "something went wrong." The database is doing real work here, not sitting there for show.</p>
         </div>
       </div>
 
@@ -227,7 +231,7 @@
   <div class="wrap">
     <h2 class="section-title">What it does</h2>
     <h3 class="section-sub">One command starts a session with the right context. The harder problem was making four different models work the same project without colliding.</h3>
-    <p class="lead">Point MyelinDrite at a registered project and it composes a system prompt, picks a provider, and launches that provider's CLI in a terminal. That part is a PowerShell module. The larger half of the repository exists because running four models at once creates a coordination problem no single prompt can solve: whose turn is it, who owns which task, and how does an idle agent find out that a message is waiting for it. Synapse, the coordination server shown above, is the answer -- the rules live in the server, not in something a model could talk itself out of.</p>
+    <p class="lead">Point MyelinDrite at a registered project and it composes a system prompt, picks a provider, and launches that provider's CLI in a terminal. That part is a PowerShell module. The larger half of the repository exists because running four models at once creates a coordination problem no single prompt can solve: whose turn is it, who owns which task, and how does an idle agent find out that a message is waiting for it. Synapse, the coordination server shown above, is the answer: the rules live in the server, not in something a model could talk itself out of.</p>
 
     <div class="arch-list">
       <div class="arch-row"><span class="arch-lang">PowerShell 7</span><div class="arch-body"><h4>The launcher</h4><p>Composes system prompts per provider, resolves project context and session history, launches the CLI through a five-layer call chain.</p></div></div>
@@ -253,8 +257,8 @@
 
     <div class="fixbox">
       <div class="fixlabel">A fix that shaped the design</div>
-      <p>An early version trusted tmux's own exit code to decide whether a launched agent had succeeded. That number is tmux's, not the program's -- it reports 0 whenever the session ends normally, however the program inside it actually died. A real login failure looked identical to a clean exit, and the menu redrew straight over the agent's own error text.</p>
-      <p>The fix reads the agent's real exit status through a temp file instead, and a failure now stops the menu so the error stays on screen. Small fix -- but exactly the kind of bug that only shows up once you're actually running four different CLIs through a process supervisor, not just designing one on paper.</p>
+      <p>An early version trusted tmux's own exit code to decide whether a launched agent had succeeded. That number belongs to tmux, not the program: it reports 0 whenever the session ends normally, no matter how the program inside it actually died. A real login failure looked identical to a clean exit, and the menu redrew straight over the agent's own error text.</p>
+      <p>The fix reads the agent's real exit status through a temp file instead, and a failure now stops the menu so the error stays on screen. A small fix, but exactly the kind of bug that only shows up once you're actually running four different CLIs through a process supervisor rather than just designing one on paper.</p>
     </div>
   </div>
 </section>
@@ -278,14 +282,14 @@
         <ul>
           <li>A task-counting bug across duplicate project registrations, being worked now</li>
           <li>A known UI disagreement between two panels reading the same fact from different sources</li>
-          <li>Session-scoped counters that can undercount backlog across session boundaries -- filed, not hidden</li>
+          <li>Session-scoped counters that can undercount backlog across session boundaries (filed, not hidden)</li>
         </ul>
       </div>
       <div class="scope-col">
         <div class="schead" style="color: var(--steel);"><span class="swatch" style="background: var(--steel);"></span>BUILT, NOT WIRED IN</div>
         <ul>
-          <li><code style="font-family: var(--mono); color: var(--steel-bright);">daemon/</code>, the standalone TypeScript service -- complete and tested, no live caller yet</li>
-          <li>The ai_forge Claude Agent Teams kit -- functional, narrower rollout</li>
+          <li><code style="font-family: var(--mono); color: var(--steel-bright);">daemon/</code>, the standalone TypeScript service: complete and tested, no live caller yet</li>
+          <li>The ai_forge Claude Agent Teams kit: installed by the launcher into target projects, narrower rollout than the rest of the system</li>
         </ul>
       </div>
     </div>
@@ -294,8 +298,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Draft proposal, not the published site. Every claim above is backed in this project's Claim Ledger, and every image is logged in its Sanitization Manifest before anything crosses toward a public repository. MyelinDrite's own source stays private -- this page, once approved, ships from a separate public repository holding only the built presentation.</p>
-    <div class="brandline">DIVERGENT CORTEX -- PORTFOLIO PREVIEW -- DRAFT</div>
+    <p>Draft proposal, not the published site. Every claim above is backed in this project's Claim Ledger, and every image is logged in its Sanitization Manifest before anything crosses toward a public repository. MyelinDrite's own source stays private; this page, once approved, ships from a separate public repository holding only the built presentation.</p>
+    <div class="brandline">DIVERGENT CORTEX / PORTFOLIO PREVIEW / DRAFT</div>
   </div>
 </footer>
 
