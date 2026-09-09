@@ -6,7 +6,7 @@
 <title>MyelinDrite</title>
 <link rel="icon" href="data:,">
 <style>
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: #06060C; }
   :root {
     --void: #06060C;
     --bg: #0E0E16;
@@ -26,22 +26,19 @@
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
   }
-
   * { box-sizing: border-box; }
-  html { background: var(--void); }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     font-size: 0.9375rem;
-    line-height: 1.6;
+    line-height: 1.65;
   }
   img { max-width: 100%; display: block; }
   a.shot-link { display: block; }
-
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  .wrap-wide { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap-wide { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
   header.eyebrow-bar { border-bottom: 1px solid var(--cold-slate); padding: 14px 0; }
   .eyebrow-row {
@@ -52,6 +49,7 @@
   .eyebrow-row .brand { color: var(--threshold-bloom); }
   .eyebrow-row .status { display: flex; align-items: center; gap: 6px; color: var(--steel-bright); }
   .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--steel); display: inline-block; }
+  .dot.ok { background: var(--ok); }
 
   nav.pagenav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--cold-slate); background: var(--surface); }
   nav.pagenav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 2px; padding-bottom: 2px; }
@@ -63,58 +61,56 @@
   nav.pagenav a:hover { color: var(--text); border-bottom-color: var(--threshold-luminous); }
   section[id] { scroll-margin-top: 44px; }
 
-  /* Hero */
-  section.hero { padding: 56px 0 0; }
-  .hero-text { text-align: center; max-width: 700px; margin: 0 auto 32px; }
+  section.hero { padding: 64px 0 0; }
+  .hero-text { text-align: center; max-width: 680px; margin: 0 auto 40px; }
   .hero h1 {
-    font-size: 3rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em;
-    margin: 0 0 16px; text-wrap: balance;
-    background: linear-gradient(135deg, var(--text) 20%, var(--threshold-bloom) 100%);
+    font-size: 3.25rem; font-weight: 500; line-height: 1.03; letter-spacing: -0.02em;
+    margin: 0 0 20px; text-wrap: balance;
+    background: linear-gradient(135deg, var(--text) 15%, var(--threshold-bloom) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero .tagline {
-    font-size: 1.1875rem; color: var(--steel-bright); margin: 0; text-wrap: balance;
+  .hero .lede {
+    font-size: 1.1875rem; color: var(--steel-bright); margin: 0 0 16px; text-wrap: balance;
+  }
+  .hero .why {
+    font-size: 0.9375rem; color: var(--steel); max-width: 560px; margin: 0 auto;
   }
   .hero-shot {
     border: 1px solid var(--blue-ash); border-bottom: none; background: var(--void);
-    overflow: hidden; max-width: 1280px; margin: 0 auto;
+    overflow: hidden; max-width: 1240px; margin: 0 auto;
   }
-  .hero-shot img { width: 100%; aspect-ratio: 1853 / 927; }
+  .hero-shot img { width: 100%; aspect-ratio: 1600 / 900; }
   .hero-caption {
-    max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+    max-width: 1240px; margin: 0 auto; padding: 12px 24px;
     border: 1px solid var(--blue-ash); border-top: none; background: var(--surface);
     font-size: 0.8125rem; color: var(--steel);
   }
   .hero-caption b { color: var(--steel-bright); font-weight: 500; }
 
-  section { padding: 64px 0; border-top: 1px solid var(--cold-slate); }
+  section { padding: 60px 0; border-top: 1px solid var(--cold-slate); }
   h2.section-title {
     font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--secondary); margin: 0 0 8px;
   }
   h3.section-sub {
-    font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 24px; max-width: 620px;
+    font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 620px;
     text-wrap: balance;
   }
-  p.lead { color: var(--steel-bright); max-width: 680px; }
 
-  /* Feature tour: one big shot at a time */
-  .tour { display: flex; flex-direction: column; gap: 64px; margin-top: 8px; }
+  .capability-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--cold-slate); border: 1px solid var(--cold-slate); }
+  .capability { background: var(--surface); padding: 24px; }
+  .capability h4 { margin: 0 0 8px; font-size: 1.0625rem; font-weight: 500; }
+  .capability p { margin: 0; color: var(--steel-bright); font-size: 0.875rem; line-height: 1.55; }
+
+  .tour { display: flex; flex-direction: column; gap: 56px; margin-top: 8px; }
   .tour-item .frame { border: 1px solid var(--blue-ash); background: var(--void); overflow: hidden; }
   .tour-item .frame img { width: 100%; }
-  .tour-item .cap { max-width: 720px; margin: 20px auto 0; text-align: center; }
-  .tour-item .cap h4 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 500; }
+  .tour-item .cap { max-width: 680px; margin: 20px auto 0; text-align: center; }
+  .tour-item .cap h4 { margin: 0 0 8px; font-size: 1.3125rem; font-weight: 500; }
   .tour-item .cap p { margin: 0; color: var(--steel-bright); font-size: 0.9375rem; }
   .tour-item .cap .note { display: block; margin-top: 8px; font-family: var(--mono); font-size: 0.75rem; color: var(--steel); }
 
-  /* Architecture: clean row list instead of a grid that leaves gaps */
-  .arch-list { display: flex; flex-direction: column; border: 1px solid var(--cold-slate); margin-top: 24px; }
-  .arch-row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 18px 20px; align-items: baseline; }
-  .arch-row:not(:last-child) { border-bottom: 1px solid var(--cold-slate); }
-  .arch-row:nth-child(odd) { background: var(--surface); }
-  .arch-lang { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tertiary); }
-  .arch-body h4 { margin: 0 0 4px; font-size: 0.9375rem; font-weight: 500; }
-  .arch-body p { margin: 0; font-size: 0.8438rem; color: var(--steel); line-height: 1.55; }
+  p.lead { color: var(--steel-bright); max-width: 680px; }
 
   .chain { display: flex; flex-direction: column; gap: 0; margin: 24px 0; border: 1px solid var(--cold-slate); }
   .chain-row { display: grid; grid-template-columns: 40px 220px 1fr; gap: 16px; padding: 12px 16px; align-items: center; }
@@ -130,6 +126,20 @@
   .fixbox p:last-child { margin-bottom: 0; }
   .fixbox code { font-family: var(--mono); background: var(--void); padding: 1px 5px; font-size: 0.8125rem; color: var(--secondary); }
 
+  .built-of { margin-top: 40px; }
+  .built-of h4 { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--steel); margin: 0 0 16px; }
+  .arch-list { display: flex; flex-direction: column; border: 1px solid var(--cold-slate); }
+  .arch-row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 18px; align-items: baseline; }
+  .arch-row:not(:last-child) { border-bottom: 1px solid var(--cold-slate); }
+  .arch-row:nth-child(odd) { background: var(--surface); }
+  .arch-lang { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tertiary); }
+  .arch-body h5 { margin: 0 0 4px; font-size: 0.875rem; font-weight: 500; }
+  .arch-body p { margin: 0; font-size: 0.8125rem; color: var(--steel); line-height: 1.5; }
+
+  .how-shot { border: 1px solid var(--blue-ash); background: var(--void); overflow: hidden; max-width: 640px; margin: 32px auto 0; }
+  .how-shot img { width: 100%; }
+  .how-shot-cap { max-width: 640px; margin: 12px auto 0; text-align: center; font-size: 0.8125rem; color: var(--steel); }
+
   .scope-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
   .scope-col { background: var(--surface); border: 1px solid var(--cold-slate); padding: 20px; flex: 1 1 260px; }
   .scope-col .schead { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
@@ -143,14 +153,13 @@
 
   @media (max-width: 640px) {
     .hero h1 { font-size: 2.25rem; }
-    .hero .tagline { font-size: 1.0625rem; }
+    .hero .lede { font-size: 1.0625rem; }
     .chain-row { grid-template-columns: 1fr; gap: 4px; }
     .arch-row { grid-template-columns: 1fr; gap: 6px; }
   }
 </style>
 </head>
 <body>
-
 
 <header class="eyebrow-bar">
   <div class="wrap eyebrow-row">
@@ -161,9 +170,9 @@
 
 <nav class="pagenav">
   <div class="wrap">
-    <a href="#tour">Tour</a>
     <a href="#what">What it does</a>
-    <a href="#how">Launch chain</a>
+    <a href="#tour">See it running</a>
+    <a href="#how">How it works</a>
     <a href="#scope">Honest scope</a>
   </div>
 </nav>
@@ -171,29 +180,59 @@
 <section class="hero">
   <div class="hero-text">
     <h1>MyelinDrite</h1>
-    <p class="tagline">Four AI coding agents, one project, and a server that keeps them honest.</p>
+    <p class="lede">A launcher and coordination layer for running Claude, Gemini, Codex, and Grok on the same project as one team.</p>
+    <p class="why">Four AI coding assistants working the same codebase will happily claim the same task twice, approve their own work, and call a phase finished on nobody's authority but their own. MyelinDrite gives them a shared task board, a message bus, and a real vote, enforced by a server instead of a prompt asking nicely.</p>
   </div>
-  <a class="shot-link" href="assets/flight-deck-council-deliberation-feed-live.png" target="_blank" rel="noopener">
+  <a class="shot-link" href="assets/hero-council-startup.webp" target="_blank" rel="noopener">
     <div class="hero-shot">
-      <img src="assets/flight-deck-council-deliberation-feed-live.png" alt="Synapse Flight Deck: Council Deliberation feed showing live agent messages, task status, and an operator steering console">
+      <img src="assets/hero-council-startup.webp" alt="Synapse Flight Deck Council Deliberation screen at rest: four named model seats (Montaigne on Claude, Da Vinci on Gemini, Turing on Codex, Feynman on Grok), a consensus meter at zero, no active session">
     </div>
   </a>
   <div class="hero-caption">
-    <b>Synapse Flight Deck</b>, the coordination dashboard MyelinDrite ships with: live agent messages, task state, and operator controls on one screen. Shown on a sibling project running the same coordination layer. In active development. Tap the image for full resolution.
+    The Council screen at rest: four named seats, one consensus meter, nothing happening yet. This is what convening a four-model council actually looks like before anyone starts talking. Captured on a sibling project running the same Synapse layer.
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2 class="section-title">What it does</h2>
+    <h3 class="section-sub">Five things, plainly.</h3>
+    <div class="capability-grid">
+      <div class="capability">
+        <h4>Launch with context</h4>
+        <p>Point it at a registered project and pick a model. It starts that provider's CLI in a real terminal, already carrying the project's own context.</p>
+      </div>
+      <div class="capability">
+        <h4>Work as a team</h4>
+        <p>Multiple models share one task board and one message thread, and can hand work to each other without two agents claiming the same task.</p>
+      </div>
+      <div class="capability">
+        <h4>Convene a council</h4>
+        <p>Bring four models into one structured debate on a hard design question, with a real vote and a consensus meter, not four separate chat windows.</p>
+      </div>
+      <div class="capability">
+        <h4>Review in pairs</h4>
+        <p>Two reviewer models check a change from independent angles before anyone calls it done.</p>
+      </div>
+      <div class="capability">
+        <h4>Watch it happen</h4>
+        <p>A live dashboard shows the agents, the tasks, the messages, and the system underneath, while it's running.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="tour">
   <div class="wrap">
     <h2 class="section-title">What it looks like running</h2>
-    <h3 class="section-sub">Real captures of the running system. No mockups. Tap any image for full resolution.</h3>
+    <h3 class="section-sub">Two real captures, not staged.</h3>
   </div>
   <div class="wrap-wide">
     <div class="tour">
 
       <div class="tour-item">
-        <a class="shot-link" href="assets/coop-tasks-myelindrite-board.png" target="_blank" rel="noopener">
-          <div class="frame"><img src="assets/coop-tasks-myelindrite-board.png" alt="Co-Op and Tasks board for the myelindrite project, showing real task rows with owner, lane, and status" style="aspect-ratio: 1867 / 918;"></div>
+        <a class="shot-link" href="assets/tour-task-board.webp" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/tour-task-board.webp" alt="Co-Op and Tasks board for the myelindrite project, showing real task rows with owner, lane, and status"></div>
         </a>
         <div class="cap">
           <h4>The board agents actually work from</h4>
@@ -203,55 +242,30 @@
       </div>
 
       <div class="tour-item">
-        <a class="shot-link" href="assets/system-telemetry-process-supervisor.png" target="_blank" rel="noopener">
-          <div class="frame"><img src="assets/system-telemetry-process-supervisor.png" alt="System and Telemetry tab showing running process cards with real PIDs, memory, and uptime for the Wake Daemon, Flight Deck, and Synapse MCP server" style="aspect-ratio: 1867 / 925;"></div>
-        </a>
-        <div class="cap">
-          <h4>Processes, not diagrams</h4>
-          <p>The daemon, the dashboard, and the coordination server, each shown running with real process IDs, memory footprint, and uptime, read straight off the machine rather than summarized or rounded off.</p>
-          <span class="note">Captured on a sibling project running the same Synapse layer.</span>
-        </div>
-      </div>
-
-      <div class="tour-item">
-        <a class="shot-link" href="assets/task-status-override-fk-error.png" target="_blank" rel="noopener">
-          <div class="frame"><img src="assets/task-status-override-fk-error.png" alt="A task status override modal showing a real database error, displayed to the user rather than swallowed" style="aspect-ratio: 672 / 862; max-width: 480px; margin: 0 auto;"></div>
+        <a class="shot-link" href="assets/tour-fk-error.webp" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/tour-fk-error.webp" alt="A task status override modal showing a real database error, displayed to the user rather than swallowed" style="max-width: 480px; margin: 0 auto;"></div>
         </a>
         <div class="cap">
           <h4>Failures shown, not hidden</h4>
-          <p>An operator tries to force a task's status and the database says no: a real integrity check rejects the change, and the interface shows the actual reason instead of a vague "something went wrong." The database is doing real work here, not sitting there for show.</p>
+          <p>An operator tries to force a task's status and the database says no: a real integrity check rejects the change, and the interface shows the actual reason instead of a vague "something went wrong."</p>
         </div>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<section id="what">
-  <div class="wrap">
-    <h2 class="section-title">What it does</h2>
-    <h3 class="section-sub">One command starts a session with the right context. The harder problem was making four different models work the same project without colliding.</h3>
-    <p class="lead">Point MyelinDrite at a registered project and it composes a system prompt, picks a provider, and launches that provider's CLI in a terminal. That part is a PowerShell module. The larger half of the repository exists because running four models at once creates a coordination problem no single prompt can solve: whose turn is it, who owns which task, and how does an idle agent find out that a message is waiting for it. Synapse, the coordination server shown above, is the answer: the rules live in the server, not in something a model could talk itself out of.</p>
-
-    <div class="arch-list">
-      <div class="arch-row"><span class="arch-lang">PowerShell 7</span><div class="arch-body"><h4>The launcher</h4><p>Composes system prompts per provider, resolves project context and session history, launches the CLI through a five-layer call chain.</p></div></div>
-      <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h4>Synapse</h4><p>An MCP server over PostgreSQL: agent registry, task board, message threads, handoffs, phase voting. Plus a wake daemon so an idle agent notices mail.</p></div></div>
-      <div class="arch-row"><span class="arch-lang">Python + JS/React</span><div class="arch-body"><h4>Flight Deck</h4><p>A FastAPI backend over the same database with two front ends: a no-build vanilla-JS original and a React/Vite/Tailwind rebuild.</p></div></div>
-      <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h4>ai_forge kit</h4><p>Hooks and a dashboard the launcher installs into a target project for Claude Agent Teams sessions.</p></div></div>
-      <div class="arch-row"><span class="arch-lang">TypeScript</span><div class="arch-body"><h4>daemon/</h4><p>A standalone multi-provider API service with its own MCP client. Built and tested, not yet wired into the main launch chain.</p></div></div>
     </div>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <h2 class="section-title">How the launch actually works</h2>
-    <h3 class="section-sub">Every ordinary launch funnels through the same five layers, whether it starts a solo Claude session or a four-model council.</h3>
+    <h2 class="section-title">How it works</h2>
+    <h3 class="section-sub">A PowerShell launcher composes the right context and starts the right CLI. A Python coordination server keeps everyone honest once they're running.</h3>
+    <p class="lead">Every ordinary launch funnels through the same five layers, whether it starts a solo Claude session or a four-model council: an entry point that reads the menu, an orchestrator that resolves the project and picks the seats, a shared layer that composes the actual prompt, a model runner per provider (because no two provider CLIs take a system prompt the same way), and one place where a CLI is actually executed.</p>
+
     <div class="chain">
       <div class="chain-row"><span class="chain-num">01</span><span class="chain-fn">Invoke-MyelinDrite</span><span class="chain-desc">Entry point. Menu, parameter dispatch, two startup sweeps.</span></div>
       <div class="chain-row"><span class="chain-num">02</span><span class="chain-fn">Start-AgentSession / -CoopSession / -CouncilSession</span><span class="chain-desc">Orchestrators. Resolve the project, offer a session to resume, decide the seats.</span></div>
       <div class="chain-row"><span class="chain-num">03</span><span class="chain-fn">Get-ProjectRegistry, Get-ComposedPrompt</span><span class="chain-desc">Shared domain layer. Stateless resolution and prompt composition.</span></div>
-      <div class="chain-row"><span class="chain-num">04</span><span class="chain-fn">Launch-Claude / -Gemini / -Codex / -Grok</span><span class="chain-desc">Model runners. Four different prompt-delivery mechanisms, because no two provider CLIs take a system prompt the same way.</span></div>
+      <div class="chain-row"><span class="chain-num">04</span><span class="chain-fn">Launch-Claude / -Gemini / -Codex / -Grok</span><span class="chain-desc">Model runners. Four different prompt-delivery mechanisms.</span></div>
       <div class="chain-row"><span class="chain-num">05</span><span class="chain-fn">Invoke-AgentProcess</span><span class="chain-desc">The only place a CLI is actually executed.</span></div>
     </div>
 
@@ -259,6 +273,22 @@
       <div class="fixlabel">A fix that shaped the design</div>
       <p>An early version trusted tmux's own exit code to decide whether a launched agent had succeeded. That number belongs to tmux, not the program: it reports 0 whenever the session ends normally, no matter how the program inside it actually died. A real login failure looked identical to a clean exit, and the menu redrew straight over the agent's own error text.</p>
       <p>The fix reads the agent's real exit status through a temp file instead, and a failure now stops the menu so the error stays on screen. A small fix, but exactly the kind of bug that only shows up once you're actually running four different CLIs through a process supervisor rather than just designing one on paper.</p>
+    </div>
+
+    <a class="shot-link" href="assets/how-process-supervisor.webp" target="_blank" rel="noopener">
+      <div class="how-shot"><img src="assets/how-process-supervisor.webp" alt="System and Telemetry tab showing running process cards with real PIDs, memory, and uptime for the Wake Daemon, Flight Deck, and Synapse MCP server"></div>
+    </a>
+    <div class="how-shot-cap">The coordination layer's own processes, shown running with real PIDs, memory, and uptime read straight off the machine. Captured on a sibling project running the same Synapse layer.</div>
+
+    <div class="built-of">
+      <h4>Built of</h4>
+      <div class="arch-list">
+        <div class="arch-row"><span class="arch-lang">PowerShell 7</span><div class="arch-body"><h5>The launcher</h5><p>Composes system prompts per provider, resolves project context and session history, launches the CLI.</p></div></div>
+        <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h5>Synapse</h5><p>The MCP coordination server: agent registry, task board, message threads, handoffs, phase voting. Plus a wake daemon so an idle agent notices mail.</p></div></div>
+        <div class="arch-row"><span class="arch-lang">Python + JS/React</span><div class="arch-body"><h5>Flight Deck</h5><p>The dashboard shown above. A FastAPI backend over the same database with two front ends: a no-build vanilla-JS original and a React/Vite/Tailwind rebuild.</p></div></div>
+        <div class="arch-row"><span class="arch-lang">Python</span><div class="arch-body"><h5>ai_forge kit</h5><p>Hooks and a dashboard the launcher installs into a target project for Claude Agent Teams sessions.</p></div></div>
+        <div class="arch-row"><span class="arch-lang">TypeScript</span><div class="arch-body"><h5>daemon/</h5><p>A separate local service with its own MCP client and its own OAuth handling for the Gemini and Codex CLIs. Built and tested on its own; not yet called from the main launch chain above.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -288,7 +318,7 @@
       <div class="scope-col">
         <div class="schead" style="color: var(--steel);"><span class="swatch" style="background: var(--steel);"></span>BUILT, NOT WIRED IN</div>
         <ul>
-          <li><code style="font-family: var(--mono); color: var(--steel-bright);">daemon/</code>, the standalone TypeScript service: complete and tested, no live caller yet</li>
+          <li><code style="font-family: var(--mono); color: var(--steel-bright);">daemon/</code>, the standalone TypeScript service described above: complete and tested, no live caller yet</li>
           <li>The ai_forge Claude Agent Teams kit: installed by the launcher into target projects, narrower rollout than the rest of the system</li>
         </ul>
       </div>
