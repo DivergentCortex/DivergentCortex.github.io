@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../../foundation/frontend/src/core/foundation.css">
+<style>a{color:var(--cortex-threshold-bloom)}a:hover{color:var(--cortex-text-primary)}</style>
+</helmet>
+<x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="synapse" page="{{ shellPage }}" hint-size="100%,100vh">
+<div data-screen-label="Synapse menu" style="min-height:100vh;padding:var(--cortex-space-lg);display:flex;flex-direction:column;gap:var(--cortex-space-md);align-items:flex-start;">
+  <section class="cortex-card" style="width:100%;max-width:760px;">
+    <div class="cortex-card__head"><h2 class="cortex-card__title">Synapse</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--quiet">pop-outs over the Watch board</span></div></div>
+    <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+      <sc-for list="{{ menu }}" as="m" hint-placeholder-count="6">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--cortex-space-sm) var(--cortex-space-md);">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ m.open }}" style="flex:0 0 190px;"><span class="cortex-button__face">{{ m.title }}</span></button>
+          <span class="cortex-overview__subtitle" style="flex:1 1 240px;">{{ m.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ true }}">
+<div class="cortex-overview-backdrop" onClick="{{ close }}"></div>
+<div class="cortex-overview" role="dialog" aria-modal="true" aria-label="{{ title }}" data-view="overview" data-screen-label="{{ title }}">
+  <header class="cortex-overview__head">
+    <h2 class="cortex-overview__title">{{ title }}</h2>
+    <span class="cortex-overview__subtitle">{{ subtitle }}</span>
+    <span class="cortex-overview__tools">
+      <sc-if value="{{ hasTabs }}" hint-placeholder-val="{{ false }}">
+        <div role="radiogroup" aria-label="Section" data-segmented="true" class="cortex-radio-group">
+          <sc-for list="{{ tabs }}" as="o" hint-placeholder-count="2">
+            <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" aria-label="{{ o.label }}" onClick="{{ o.pick }}"></button><span>{{ o.label }}</span></label>
+          </sc-for>
+        </div>
+      </sc-if>
+      <button type="button" class="cortex-overview__close" aria-label="Close" title="Close (Esc)" onClick="{{ close }}">×</button>
+    </span>
+  </header>
+
+  <div class="cortex-overview__body">
+    <sc-if value="{{ hasFacts }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cortex-space-sm);flex:none;">
+        <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
+          <div class="cortex-fact" data-tone="{{ f.tone }}">
+            <span class="cortex-fact__label">{{ f.label }}</span>
+            <span class="cortex-fact__value">{{ f.value }}</span>
+            <span class="cortex-fact__note">
+              <sc-if value="{{ f.hasMeter }}" hint-placeholder-val="{{ false }}"><span class="cortex-meter" role="meter" aria-label="{{ f.label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ f.n }}"><span class="cortex-meter__fill" style="inline-size:{{ f.pct }};"></span></span></sc-if>
+              <span>{{ f.note }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAdvisor }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--cortex-space-md);align-items:flex-start;">
+        <div style="flex:3 1 420px;min-width:0;display:flex;flex-direction:column;gap:var(--cortex-space-sm);">
+          <span class="cortex-overview__subtitle">conversation · newest 100 of 1,321</span>
+          <sc-for list="{{ advMsgs }}" as="m" hint-placeholder-count="3">
+            <article class="cortex-message" data-tone="{{ m.tone }}">
+              <div class="cortex-message__select"></div>
+              <div class="cortex-message__main">
+                <div class="cortex-message__header">
+                  <span style="color:{{ m.color }};">{{ m.sender }}</span>
+                  <span class="cortex-badge cortex-tone--quiet">{{ m.kind }}</span>
+                  <sc-if value="{{ m.forYou }}" hint-placeholder-val="{{ false }}"><span class="cortex-badge cortex-tone--sodium">for you</span></sc-if>
+                  <sc-if value="{{ m.hasShot }}" hint-placeholder-val="{{ false }}"><span class="cortex-badge cortex-tone--violet">1 screenshot</span></sc-if>
+                  <span class="cortex-message__header-end"><span>{{ m.time }}</span></span>
+                </div>
+                <p class="cortex-message__body">{{ m.body }}</p>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+          <div class="cortex-fact" data-tone="ok">
+            <span class="cortex-fact__label">advisor seat</span>
+            <span class="cortex-fact__value">online</span>
+            <span class="cortex-fact__note"><span>anthropic/claude · active</span><span>reachable · post_to_thread</span><span>last seen 2026-11-16 17:54:09</span></span>
+          </div>
+          <section class="cortex-card">
+            <div class="cortex-card__head"><h2 class="cortex-card__title">Attention</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--warning">example values</span></div></div>
+            <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+              <ol class="cortex-feed">
+                <sc-for list="{{ attention }}" as="a" hint-placeholder-count="3">
+                  <li class="cortex-feed__item cortex-tone--{{ a.tone }}"><div class="cortex-feed__meta">{{ a.meta }}</div><div>{{ a.text }}</div></li>
+                </sc-for>
+              </ol>
+            </div>
+          </section>
+          <section class="cortex-card">
+            <div class="cortex-card__head"><h2 class="cortex-card__title">Authority</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--warning">example values</span></div></div>
+            <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+              <sc-for list="{{ authority }}" as="c" hint-placeholder-count="5">
+                <label class="cortex-toggle-label"><button type="button" role="switch" class="cortex-toggle" data-state="{{ c.state }}" aria-checked="{{ c.on }}" aria-label="{{ c.label }}" onClick="{{ c.flip }}"><span class="cortex-toggle__thumb"></span></button><span>{{ c.label }}</span></label>
+              </sc-for>
+            </div>
+          </section>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--cortex-space-sm);">
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small"><span class="cortex-button__face">Recent actions</span></button>
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small"><span class="cortex-button__face">Handoffs</span></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isRoadmap }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--cortex-space-md);align-items:flex-start;">
+        <section class="cortex-card" style="flex:1 1 380px;">
+          <div class="cortex-card__head"><h2 class="cortex-card__title">Milestones</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--quiet">first 16 · unfinished first</span></div></div>
+          <div class="cortex-card__body">
+            <div class="cortex-table-scroll" role="region" aria-label="Milestones" tabindex="0">
+              <table class="cortex-table">
+                <thead><tr><th>milestone</th><th style="width:40%;">progress</th><th>resolved</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ milestones }}" as="r" hint-placeholder-count="8">
+                    <tr><td>{{ r.name }}</td><td><span class="cortex-meter" role="meter" aria-label="{{ r.name }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ r.n }}" style="margin-block-start:var(--cortex-space-sm);"><span class="cortex-meter__fill" style="inline-size:{{ r.pct }};"></span></span></td><td style="white-space:nowrap;">{{ r.count }} <sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}"><span class="cortex-badge cortex-tone--ok">done</span></sc-if></td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+          <section class="cortex-card">
+            <div class="cortex-card__head"><h2 class="cortex-card__title">Blocking forward movement</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--critical">1</span></div></div>
+            <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+              <ol class="cortex-feed"><li class="cortex-feed__item cortex-tone--critical"><div class="cortex-feed__meta">#2630 · rework, attempt 3</div><div>Add Codex reload and baseline controls to Agents and Comms</div></li></ol>
+            </div>
+          </section>
+          <section class="cortex-card">
+            <div class="cortex-card__head"><h2 class="cortex-card__title">Next steps</h2><div class="cortex-card__actions"><span class="cortex-badge cortex-tone--sodium">5 awaiting assignment</span></div></div>
+            <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+              <ol class="cortex-feed">
+                <sc-for list="{{ nextSteps }}" as="s" hint-placeholder-count="5">
+                  <li class="cortex-feed__item cortex-tone--sodium"><div class="cortex-feed__meta">#{{ s.id }} · awaiting agent assignment</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--cortex-space-sm);"><span style="flex:1 1 240px;">{{ s.title }}</span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small"><span class="cortex-button__face">Assign</span></button></div></li>
+                </sc-for>
+              </ol>
+            </div>
+          </section>
+          <section class="cortex-card">
+            <div class="cortex-card__head"><h2 class="cortex-card__title">Recent decisions</h2></div>
+            <div class="cortex-card__body" style="padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+              <ol class="cortex-feed">
+                <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="3">
+                  <li class="cortex-feed__item cortex-tone--violet"><div class="cortex-feed__meta">#{{ d.id }} · myelindrite-synapse-advisor-i21-claude</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--cortex-space-sm);"><span style="flex:1 1 240px;">{{ d.text }}</span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small"><span class="cortex-button__face">Read decision</span></button></div></li>
+                </sc-for>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPerf }}" hint-placeholder-val="{{ false }}">
+      <section class="status-card-grid" style="flex:none;">
+        <sc-for list="{{ perfCards }}" as="c" hint-placeholder-count="5">
+          <article class="status-card status-card--{{ c.state }}"><div class="status-card__head"><span class="status-card__label">{{ c.label }}</span><span class="status-card__state">{{ c.state }}</span></div><span class="status-card__value">{{ c.value }}</span><p class="status-card__detail">{{ c.detail }}</p></article>
+        </sc-for>
+      </section>
+      <div class="cortex-table-scroll" role="region" aria-label="Scoreboard" tabindex="0" style="flex:none;">
+        <table class="cortex-table">
+          <caption>Coding leaderboard · 8 coding specialists ranked · advisor, doctor, mentor and documentation agents are not ranked</caption>
+          <thead><tr><th>#</th><th>agent</th><th style="width:22%;">output tokens per resolved task</th><th>resolved</th><th>first-review pass</th><th>median time held</th><th>no-task output</th><th>rework</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ scoreboard }}" as="r" hint-placeholder-count="10">
+              <tr>
+                <td>{{ r.rank }}</td>
+                <td style="white-space:nowrap;"><span style="color:{{ r.color }};">{{ r.agent }}</span> <span class="cortex-badge cortex-tone--quiet">{{ r.provider }}</span></td>
+                <td><span style="display:flex;align-items:center;gap:var(--cortex-space-sm);"><span class="cortex-meter" role="meter" aria-label="Output tokens per resolved task" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ r.n }}" style="flex:1 0 120px;"><span class="cortex-meter__fill" style="inline-size:{{ r.pct }};"></span></span><span style="flex:none;min-inline-size:9ch;text-align:end;white-space:nowrap;">{{ r.tokens }}</span></span></td>
+                <td style="white-space:nowrap;">{{ r.resolved }}</td>
+                <td><span class="cortex-badge cortex-tone--{{ r.passTone }}">{{ r.pass }}</span></td>
+                <td style="white-space:nowrap;">{{ r.held }}</td>
+                <td><span class="cortex-badge cortex-tone--{{ r.idleTone }}">{{ r.idle }}</span></td>
+                <td>{{ r.rework }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}">
+      <article class="cortex-row" data-plain="" data-tone="warning" role="status">
+        <div class="cortex-row__main">
+          <div class="cortex-row__head" style="align-items:center;"><div class="cortex-row__chips"><span class="cortex-tag" data-tone="warning">▲ needs attention</span><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;white-space:normal;">{{ sysAlert.title }}</span></div><span class="cortex-row__end"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ sysAlert.fix.variant }}" data-size="small" onClick="{{ sysAlert.fix.run }}" disabled="{{ sysAlert.fix.disabled }}" title="Select all three services and arm a restart"><span class="cortex-button__face">{{ sysAlert.fix.label }}</span></button></span></div>
+          <p class="cortex-row__body">{{ sysAlert.text }}</p>
+        </div>
+      </article>
+      <div class="cortex-health-grid">
+        <sc-for list="{{ health }}" as="h" hint-placeholder-count="4">
+          <div class="cortex-health" data-tone="{{ h.tone }}">
+            <div class="cortex-health__top"><span class="cortex-health__light" aria-hidden="true"></span><span class="cortex-health__label">{{ h.label }}</span></div>
+            <span class="cortex-health__value">{{ h.value }}</span>
+            <sc-if value="{{ h.hasMeter }}" hint-placeholder-val="{{ false }}"><span class="cortex-meter" role="meter" aria-label="{{ h.label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ h.n }}"><span class="cortex-meter__fill" style="inline-size:{{ h.pct }};"></span></span></sc-if>
+            <span class="cortex-health__note">{{ h.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <section aria-label="Services" class="cortex-row-list">
+        <div style="display:flex;align-items:center;gap:var(--cortex-space-sm);"><h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.25rem;color:var(--cortex-panel-ink);">Services</h2><span class="cortex-tag" data-tone="ok">● {{ svcRunning }}</span></div>
+        <div class="cortex-row-bar" role="toolbar" aria-label="Selected services">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="{{ sysBar.allVariant }}" data-size="small" onClick="{{ sysBar.selectAll }}" aria-pressed="{{ sysBar.allOn }}"><span class="cortex-button__face">{{ sysBar.allLabel }}</span></button>
+          <span class="cortex-row-bar__line">{{ sysBar.line }}</span>
+          <span class="cortex-row-bar__spacer"></span>
+          <sc-for list="{{ sysBar.ops }}" as="o" hint-placeholder-count="2"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ o.variant }}" data-size="small" onClick="{{ o.run }}" disabled="{{ o.disabled }}" title="Each action arms on the first click and runs on the second"><span class="cortex-button__face">{{ o.label }}</span></button></sc-for>
+        </div>
+        <sc-for list="{{ services }}" as="v" hint-placeholder-count="3">
+          <article class="cortex-row" data-tone="ok" data-selected="{{ v.selected }}">
+            <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ v.box }}" aria-pressed="{{ v.on }}" aria-label="Select {{ v.name }}" title="Select for stop or restart" onClick="{{ v.toggle }}"></button>
+            <div class="cortex-row__main">
+              <div class="cortex-row__head" style="align-items:center;"><div class="cortex-row__chips"><span class="cortex-tag" data-tone="ok">● running</span><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;">{{ v.name }}</span><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" title="Unit {{ v.unit }}">{{ v.unit }}</button></div><span class="cortex-row__end">up {{ v.up }}</span></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span class="cortex-tag" data-tone="frost">{{ v.transport }}</span><span class="cortex-tag" data-tone="quiet">{{ v.proc }}</span><span class="cortex-tag" data-tone="quiet">{{ v.mem }}</span><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="{{ v.restart.variant }}" data-size="small" onClick="{{ v.restart.run }}" disabled="{{ v.restart.disabled }}" title="Restart this service. Click again to confirm."><span class="cortex-button__face">{{ v.restart.label }}</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="{{ v.stop.variant }}" data-size="small" onClick="{{ v.stop.run }}" disabled="{{ v.stop.disabled }}" title="Stop this service. Click again to confirm."><span class="cortex-button__face">{{ v.stop.label }}</span></button></div>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ setAuto }}" hint-placeholder-val="{{ true }}">
+        <div class="cortex-row-list" aria-label="Automations: fleet-wide, then per project">
+          <sc-for list="{{ automations }}" as="r" hint-placeholder-count="3">
+            <article class="cortex-row" data-plain="" data-tone="{{ r.tone }}">
+              <div class="cortex-row__main">
+                <div class="cortex-row__head"><div class="cortex-row__chips"><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;">{{ r.label }}</span><span class="cortex-tag" data-tone="{{ r.stateTone }}">{{ r.stateWord }}</span></div></div>
+                <div style="display:flex;flex-wrap:wrap;gap:var(--cortex-space-sm);">
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2">
+                    <span class="cortex-scope" data-on="{{ c.onAttr }}" data-dirty="{{ c.dirty }}">
+                      <span class="cortex-scope__name">{{ c.col }}</span>
+                      <sc-if value="{{ c.isToggle }}" hint-placeholder-val="{{ true }}"><button type="button" role="switch" class="cortex-toggle" data-state="{{ c.state }}" aria-checked="{{ c.on }}" aria-label="{{ c.label }}" onClick="{{ c.flip }}"><span class="cortex-toggle__thumb"></span></button><span class="cortex-scope__state">{{ c.word }}</span></sc-if>
+                      <sc-if value="{{ c.unread }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="warning">▲ no value read</span></sc-if>
+                    </span>
+                  </sc-for>
+                </div>
+                <span class="cortex-row-bar__line" style="overflow-wrap:anywhere;">set by {{ r.setBy }}</span>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ setRows }}" hint-placeholder-val="{{ false }}">
+        <div class="cortex-row-list">
+          <sc-for list="{{ settingRows }}" as="p" hint-placeholder-count="4">
+            <article class="cortex-row" data-plain="" data-tone="{{ p.rowTone }}">
+              <div class="cortex-row__main">
+                <div class="cortex-row__head"><div class="cortex-row__chips"><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;">{{ p.label }}</span><span class="cortex-tag" data-tone="{{ p.tagTone }}">{{ p.origin }}</span></div><sc-if value="{{ p.isDirty }}" hint-placeholder-val="{{ false }}"><span class="cortex-row__end"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ p.reset }}" title="Put back the saved value"><span class="cortex-button__face">Reset</span></button></span></sc-if></div>
+                <p class="cortex-row__body" style="-webkit-line-clamp:unset;line-clamp:unset;color:var(--cortex-steel);">{{ p.help }}</p>
+                <sc-if value="{{ p.isText }}" hint-placeholder-val="{{ false }}"><div class="cortex-composer" data-compact="true" style="max-width:640px;"><textarea class="cortex-textarea" data-slot="textarea" rows="2" aria-label="{{ p.label }}" value="{{ p.value }}" onChange="{{ p.onChange }}"></textarea></div></sc-if>
+                <sc-if value="{{ p.isNumber }}" hint-placeholder-val="{{ false }}"><input class="cortex-input" data-slot="input" data-compact="true" inputmode="numeric" aria-label="{{ p.label }}" value="{{ p.value }}" onChange="{{ p.onChange }}" style="max-width:160px;"></input></sc-if>
+                <sc-if value="{{ p.isToggle }}" hint-placeholder-val="{{ false }}"><span class="cortex-scope" data-on="{{ p.onAttr }}" data-dirty="{{ p.dirtyAttr }}" style="align-self:flex-start;"><button type="button" role="switch" class="cortex-toggle" data-state="{{ p.state }}" aria-checked="{{ p.on }}" aria-label="{{ p.label }}" onClick="{{ p.flip }}"><span class="cortex-toggle__thumb"></span></button><span class="cortex-scope__state">{{ p.word }}</span></span></sc-if>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ setOther }}" hint-placeholder-val="{{ false }}"><p class="cortex-overview__empty">Seat wake: only the first setting's name ("Enter checks before a seat counts as stalled") is visible in the screenshots. Its value and the rest of the group are not read yet.</p></sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isRequests }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ reqTab }}" hint-placeholder-val="{{ true }}">
+      <div class="cortex-row-list">
+        <div class="cortex-row-bar" role="toolbar" aria-label="Selected requests">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="{{ reqBar.allVariant }}" data-size="small" onClick="{{ reqBar.selectAll }}" aria-pressed="{{ reqBar.allOn }}"><span class="cortex-button__face">{{ reqBar.allLabel }}</span></button>
+          <span class="cortex-row-bar__line">{{ reqBar.selLine }}</span>
+          <span class="cortex-row-bar__spacer"></span>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" onClick="{{ reqBar.send }}" disabled="{{ reqBar.none }}" title="Turn the selected requests into open tasks"><span class="cortex-button__face">Send to tasks {{ reqBar.count }}</span></button>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ reqBar.retire }}" disabled="{{ reqBar.none }}" title="Retire the selected requests. Asks for a reason."><span class="cortex-button__face">Retire {{ reqBar.count }}</span></button>
+        </div>
+        <sc-for list="{{ requests }}" as="q" hint-placeholder-count="6">
+          <article class="cortex-row" data-selected="{{ q.on }}" data-open="{{ q.expanded }}">
+            <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ q.box }}" onClick="{{ q.toggle }}" aria-pressed="{{ q.on }}" aria-label="{{ q.boxTitle }}" title="{{ q.boxTitle }}"></button>
+            <div class="cortex-row__main">
+              <div class="cortex-row__hit" role="button" tabindex="0" onClick="{{ q.expand }}" aria-expanded="{{ q.expanded }}" title="{{ q.expandTitle }}">
+                <div class="cortex-row__head"><div class="cortex-row__chips"><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" onClick="{{ q.expand }}" title="Open request #{{ q.id }}"><span>#{{ q.id }}</span></button><span class="cortex-tag" data-tone="quiet">deferred</span><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" title="{{ q.ownerTip }}"><span class="cortex-chip-bar__swatch" style="--chip-swatch:{{ q.ownerColor }};"></span><span style="color:{{ q.ownerColor }};">{{ q.owner }}</span></button></div><span class="cortex-row__end"><span>parked {{ q.age }} ago</span><span class="cortex-row__chev" aria-hidden="true">{{ q.chev }}</span></span></div>
+                <p class="cortex-row__body"><span class="cortex-row__title">{{ q.title }}</span><span class="cortex-row__sep"> · </span>{{ q.body }}</p>
+              </div>
+              <sc-if value="{{ q.isOpen }}" hint-placeholder-val="{{ false }}">
+                <div class="cortex-row__actions" role="group" aria-label="This request"><button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" onClick="{{ q.send }}" title="Turn this request into an open task"><span class="cortex-button__face">Send to tasks</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ q.retire }}" title="Retire this request. Asks for a reason."><span class="cortex-button__face">Retire</span></button></div>
+              </sc-if>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ resTab }}" hint-placeholder-val="{{ false }}">
+      <div class="cortex-row-list">
+        <div class="cortex-row-bar" role="toolbar" aria-label="Selected research records">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="{{ resBar.allVariant }}" data-size="small" onClick="{{ resBar.selectAll }}" aria-pressed="{{ resBar.allOn }}"><span class="cortex-button__face">{{ resBar.allLabel }}</span></button>
+          <span class="cortex-row-bar__line">{{ resBar.selLine }}</span>
+          <span class="cortex-row-bar__spacer"></span>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ resBar.link }}" disabled="{{ resBar.none }}" title="Link the selected records to a task"><span class="cortex-button__face">Link to task {{ resBar.count }}</span></button>
+        </div>
+        <sc-for list="{{ research }}" as="r" hint-placeholder-count="5">
+          <article class="cortex-row" data-selected="{{ r.on }}" data-open="{{ r.expanded }}" style="--row-hue:var(--cortex-data-frost);">
+            <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ r.box }}" onClick="{{ r.toggle }}" aria-pressed="{{ r.on }}" aria-label="{{ r.boxTitle }}" title="{{ r.boxTitle }}"></button>
+            <div class="cortex-row__main">
+              <div class="cortex-row__hit" role="button" tabindex="0" onClick="{{ r.expand }}" aria-expanded="{{ r.expanded }}" title="{{ r.expandTitle }}">
+                <div class="cortex-row__head"><div class="cortex-row__chips"><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" onClick="{{ r.expand }}" title="Open research record {{ r.id }}"><span>R{{ r.id }}</span></button><span class="cortex-tag" data-tone="frost">imported document</span><span class="cortex-tag" data-tone="{{ r.revTone }}">revision {{ r.rev }}</span><span class="cortex-tag" data-tone="{{ r.citeTone }}">citations {{ r.cites }}</span><span class="cortex-tag" data-tone="{{ r.linkTone }}">{{ r.linkedLabel }}</span></div><span class="cortex-row__end"><span>{{ r.at }}</span><span class="cortex-row__chev" aria-hidden="true">{{ r.chev }}</span></span></div>
+                <p class="cortex-row__body"><span class="cortex-row__title">{{ r.title }}</span></p>
+              </div>
+              <sc-if value="{{ r.isOpen }}" hint-placeholder-val="{{ false }}">
+                <div class="cortex-row__actions"><span class="cortex-row__file">{{ r.file }}</span><button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" title="Open the research file"><span class="cortex-button__face">Open file</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ r.link }}" title="Link this record to a task"><span class="cortex-button__face">Link to task</span></button></div>
+              </sc-if>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      </sc-if>
+    </sc-if>
+  </div>
+
+  <footer class="cortex-overview__foot">
+    <sc-if value="{{ isAdvisor }}" hint-placeholder-val="{{ true }}">
+      <div class="cortex-composer" data-compact="true">
+        <textarea class="cortex-textarea" data-slot="textarea" rows="2" aria-label="Message to the advisor" placeholder="Ask the advisor: what needs my attention? Clean up this backlog. What shipped?" value="{{ draft }}" onChange="{{ onDraft }}"></textarea>
+        <div class="cortex-composer__toolbar">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small"><span class="cortex-button__face">Attach screenshot</span></button>
+          <span style="flex:1;"></span>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" disabled="{{ noDraft }}"><span class="cortex-button__face">Send to advisor</span></button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ plainFoot }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--cortex-space-sm) var(--cortex-space-md);">
+        <span class="cortex-overview__subtitle" style="flex:1 1 260px;">{{ footNote }}</span>
+        <sc-for list="{{ footActions }}" as="b" hint-placeholder-count="1">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="{{ b.variant }}" data-size="small" disabled="{{ b.disabled }}" onClick="{{ b.run }}"><span class="cortex-button__face">{{ b.label }}</span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ confirmFoot }}" hint-placeholder-val="{{ false }}">
+      <div class="cortex-inline-form__row" role="group" aria-label="{{ confirmQuestion }}" data-tone="warning">
+        <span class="cortex-inline-form__question">{{ confirmQuestion }}</span>
+        <input class="cortex-input" data-slot="input" data-compact="true" aria-label="Reason" aria-required="true" placeholder="Reason (required)" value="{{ reason }}" onChange="{{ onReason }}">
+        <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" disabled="{{ noReason }}" onClick="{{ confirmRun }}"><span class="cortex-button__face">{{ confirmLabel }}</span></button>
+        <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ confirmCancel }}"><span class="cortex-button__face">Cancel</span></button>
+      </div>
+    </sc-if>
+  </footer>
+</div>
+</sc-if>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;popout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;performance&quot;,&quot;options&quot;:[&quot;roadmap&quot;,&quot;performance&quot;,&quot;system&quot;,&quot;settings&quot;,&quot;requests&quot;,&quot;none&quot;],&quot;tsType&quot;:&quot;'advisor'|'roadmap'|'performance'|'system'|'settings'|'requests'|'none'&quot;,&quot;section&quot;:&quot;Review&quot;}}">
+let META = {};
+let TABS = {};
+let DEFAULTS = {};
+const SEAT = { claude: 'var(--cortex-seat-claude)', codex: 'var(--cortex-seat-codex)', operator: 'var(--cortex-far-sodium)' };
+const PROV_OF = o => /-claude$/.test(o) ? 'claude' : /-codex$/.test(o) ? 'codex' : null; // endpoint stand-in: the server sends owner_provider
+let MAX_TOKENS = 1;
+
+// Demo content lives in ../config/popouts.json (fields in config/README.md). The page keeps only styling and UI logic.
+let POP = null;
+function applyPopoutsConfig(c) { POP = c; META = c.meta; TABS = c.tabs; DEFAULTS = c.defaults; MAX_TOKENS = c.max_tokens; }
+
+class Component extends DCLogic {
+  state = { open: new URLSearchParams(location.search).get('p') || this.props.popout || 'performance', tab: {}, vals: {}, saved: {}, sel: [], armed: null, expanded: null, reqArm: null, reason: '', draft: '', note: '' };
+  toAdvisor(v) { if (v === 'advisor') location.replace('Synapse Watch.dc.html?open=advisor'); }
+  componentDidMount() {
+    fetch(new URL('../config/popouts.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error('config/popouts.json: http ' + r.status))).then(c => { applyPopoutsConfig(c); this.setState({ configLoaded: true }); }).catch(e => this.setState({ configError: String(e && e.message || e) })); this.toAdvisor(this.state.open); this.onKey = (e) => { if (e.key === 'Escape') location.href = 'Synapse Watch.dc.html'; }; window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  componentDidUpdate(prev) { if (prev.popout !== this.props.popout) { this.toAdvisor(this.props.popout); this.setState({ open: this.props.popout ?? 'performance' }); } }
+  base(id) { return id in this.state.saved ? this.state.saved[id] : DEFAULTS[id]; }
+  val(id) { return id in this.state.vals ? this.state.vals[id] : this.base(id); }
+  set(id, v) { this.setState((s) => ({ vals: { ...s.vals, [id]: v } })); }
+  toggle(id, label) { const on = this.val(id) === true; return { label, on, state: on ? 'checked' : 'unchecked', flip: () => this.set(id, !on) }; }
+  dirty(prefix) { return Object.keys(this.state.vals).filter((id) => id.startsWith(prefix) && this.state.vals[id] !== this.base(id)); }
+
+  renderVals() {
+    const s = this.state;
+    const open = s.open in META ? s.open : null;
+    const meta = open ? META[open] : { title: '', subtitle: '' };
+    const tabList = TABS[open] ?? [];
+    const tab = s.tab[open] ?? (tabList[0] ? tabList[0][0] : null);
+    const pct = (n, of) => `${Math.max(0.5, Math.round((n / of) * 1000) / 10)}%`;
+
+    const facts = open === 'roadmap' ? (POP ? POP.roadmap_facts : []) : open === 'system' ? (POP ? POP.system_facts : []) : [];
+
+    const milestones = (POP ? POP.milestones : [])
+      .map(([name, a, b]) => ({ name, n: Math.round((a / b) * 100), pct: `${(a / b) * 100}%`, count: `${a} of ${b}`, done: a === b }));
+
+    // Endpoint stand-in: the server ranks coding specialists only (builders, maestros, architects, engineers).
+    // Advisor, doctor, mentor and documentation agents are not ranked.
+    const score = (POP ? POP.scoreboard : []).map(([rank, agent, provider, tokens, resolved, pass, passTone, held, idle, idleTone, rework]) => ({
+      rank, agent, provider, color: SEAT[provider], tokens: tokens.toLocaleString('en-US'), n: Math.round((tokens / MAX_TOKENS) * 100), pct: pct(tokens, MAX_TOKENS), resolved, pass, passTone, held, idle, idleTone, rework,
+    }));
+
+    const services = (POP ? POP.services : []).map(([unit, name, transport, proc, mem, up]) => {
+      const on = s.sel.includes(unit);
+      const one = (action, variant) => { const armed = s.svcArm && s.svcArm.unit === unit && s.svcArm.action === action;
+        return { variant: armed ? variant : 'quiet', disabled: undefined, label: armed ? `Confirm ${action}` : action[0].toUpperCase() + action.slice(1),
+          run: () => this.setState(armed ? { svcArm: null, note: `${action} sent to ${name}.` } : { svcArm: { unit, action }, note: '' }) }; };
+      return { unit, name, transport, proc, mem, up, on, restart: one('restart', 'consequential'), stop: one('stop', 'destructive'), selected: on ? 'true' : undefined, box: on ? 'staged' : 'empty', toggle: () => this.setState((p) => ({ armed: null, note: '', sel: on ? p.sel.filter((u) => u !== unit) : [...p.sel, unit] })) };
+    });
+
+    const requests = (POP ? POP.requests : []).map(([id, owner, age, title, body]) => {
+      const arm = (action) => (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ reqArm: { ids: [id], action }, reason: '', note: '' }); };
+      const on = (s.reqSel || []).includes(id), open = s.expanded === id, prov = PROV_OF(owner);
+      return { id, owner, age, title, body, on: on ? 'true' : 'false', box: on ? 'staged' : 'empty', boxTitle: on ? 'Selected. Click to untick.' : 'Select this request',
+        toggle: () => this.setState(p => ({ reqSel: on ? (p.reqSel || []).filter(x => x !== id) : [...(p.reqSel || []), id] })),
+        ownerColor: owner === 'unassigned' ? '#8A8AA8' : (SEAT[prov] || '#ADA9C4'), ownerTip: owner === 'unassigned' ? 'No owner yet' : 'Owner: ' + owner,
+        clamp: open ? 'unset' : 2, isOpen: open, expanded: open ? 'true' : 'false', chev: open ? '▴' : '▾', chevColor: open ? '#C4A8FF' : '#5C5C78', expandTitle: open ? 'Click to collapse' : 'Click to read all of it and act',
+        expand: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ expanded: open ? null : id }); }, send: arm('send'), retire: arm('retire') };
+    });
+    const reqIds = requests.map(r => r.id), resIds = [6, 5, 4, 3, 2];
+    const barOf = (key, ids, noun) => { const sel = (s[key] || []).filter(x => ids.includes(x)), all = sel.length === ids.length;
+      return { count: sel.length ? '· ' + sel.length : '', none: sel.length ? undefined : true, allOn: all ? 'true' : 'false', allVariant: all ? 'primary' : 'quiet', allLabel: all ? 'Clear all' : `Select all ${ids.length}`,
+        selLine: sel.length ? `${sel.length} ${noun}${sel.length === 1 ? '' : 's'} selected` : 'Tick rows to act on several at once, or open one', selectAll: () => this.setState({ [key]: all ? [] : ids.slice() }), sel }; };
+    const reqBar = barOf('reqSel', reqIds, 'request'), resBar = barOf('resSel', resIds, 'record');
+    reqBar.send = () => this.setState({ reqArm: { ids: reqBar.sel, action: 'send' }, reason: '', note: '' });
+    reqBar.retire = () => this.setState({ reqArm: { ids: reqBar.sel, action: 'retire' }, reason: '', note: '' });
+    resBar.link = () => this.setState({ note: `${resBar.sel.length} record${resBar.sel.length === 1 ? '' : 's'} ready to link. Pick the task in Tasks.` });
+
+    const autoCell = (row, rowLabel) => ['fleet', 'myelindrite'].map((col) => {
+      const id = `auto:${row}:${col}`;
+      if (!(id in DEFAULTS)) return { col, isToggle: false, unread: true, onAttr: 'false', dirty: 'false' };
+      const t = this.toggle(id, `${rowLabel}, ${col}`), d = this.val(id) !== this.base(id);
+      return { col, isToggle: true, unread: false, ...t, word: t.on ? 'on' : 'off', onAttr: t.on ? 'true' : 'false', dirty: d ? 'true' : 'false', isDirty: d };
+    });
+    const row = (id, label, help, kind, origin) => {
+      const changed = this.val(id) !== DEFAULTS[id];
+      const t = kind === 'toggle' ? this.toggle(id, label) : {};
+      const dirtyNow = this.val(id) !== this.base(id);
+      return { label, help, tone: changed || origin ? 'violet' : 'quiet', origin: dirtyNow ? 'unsaved' : changed ? 'changed' : origin || 'default',
+        rowTone: dirtyNow ? 'warning' : changed || origin ? '' : 'quiet', tagTone: dirtyNow ? 'warning' : changed || origin ? 'violet' : 'quiet', isDirty: dirtyNow, dirtyAttr: dirtyNow ? 'true' : 'false', onAttr: this.val(id) === true ? 'true' : 'false',
+        reset: () => this.setState((p) => { const v = { ...p.vals }; delete v[id]; return { vals: v }; }), isText: kind === 'text', isNumber: kind === 'number', isToggle: kind === 'toggle', value: this.val(id), onChange: (e) => this.set(id, e.target.value), ...t, word: t.on ? 'on' : 'off' };
+    };
+    const ROWS = {
+      presence: [
+        row('presence:joined', 'Agent joined the project', 'Thread announcement posted when an agent joins a project. Placeholders: {agent_id} {project_path}', 'text'),
+        row('presence:left', 'Agent left the project', 'Thread announcement posted when an agent leaves a project. Placeholders: {agent_id} {project_path}', 'text'),
+        row('presence:regular', 'Announce regular agents joining and leaving', 'Post JOINED and LEFT thread announcements for regular (non-reviewer) agents.', 'toggle'),
+        row('presence:reviewer', 'Announce reviewer seats joining and leaving', 'Post JOINED and LEFT thread announcements for temporary reviewer seats.', 'toggle'),
+      ],
+      pipeline: [
+        row('pipeline:escalated-dm', 'Task escalated to the Advisor (message)', 'Direct message to the Advisor who now owns a twice-failed task. Placeholders: {task_id} {reason}', 'text'),
+        row('pipeline:escalated-thread', 'Task escalated to the Advisor (thread)', 'Thread announcement when a task twice failed Raven review and passes to the Advisor. Placeholders: {task_id}', 'text'),
+        row('pipeline:gave-up', 'Task stage recovery gave up', 'Thread post when stage recovery gives up on a task. Placeholders: {task_id} {attempts} {stage}', 'text'),
+      ],
+      console: [
+        row('console:zero-token', 'Zero-token directive text', 'Text the operator console posts as the zero-token CLI directive. Also editable under Operator action templates in the old page; here it has one home.', 'text', 'set by the operator 2026-11-03 08:40'),
+      ],
+      sweep: [
+        row('sweep:sends', 'Idle-deficit notice: consecutive sends before a pause', 'After this many notices in a row to one seat the sweep stays silent for the cooldown below.', 'number'),
+        row('sweep:pause', 'Idle-deficit notice: pause length (seconds)', 'How long the sweep stays silent after the cap above is reached. 2400 s is 40m.', 'number'),
+        row('sweep:debounce', 'Notice debounce window (seconds)', 'A notice about the same thing to the same seat is not repeated inside this window. 600 s is 10m.', 'number'),
+        row('sweep:orphan-count', 'Orphaned deliberation: message threshold', 'A session with no tasks and at least this many messages in the window is reported.', 'number'),
+        row('sweep:orphan-window', 'Orphaned deliberation: message window (seconds)', 'The recent window in which thread messages are counted. 1800 s is 30m.', 'number'),
+      ],
+    };
+
+    const group = `${tab}:`;
+    const dirty = open === 'settings' ? this.dirty(group) : [];
+    const selN = s.sel.length;
+    const svc = (action, variant) => ({
+      variant, disabled: selN === 0,
+      label: s.armed === action ? `Confirm ${action} · ${selN}` : `${action[0].toUpperCase()}${action.slice(1)} · ${selN}`,
+      run: () => this.setState(s.armed === action ? { armed: null, sel: [], note: `${action} sent to ${selN} service${selN === 1 ? '' : 's'}.` } : { armed: action, note: '' }),
+    });
+    const foot = {
+      roadmap: { note: 'Click a milestone for its tasks in the Tasks pop-out.', actions: [{ label: 'Project history', variant: 'quiet' }] },
+      performance: { note: 'Choose an agent on the scoreboard to see its tasks. 525 segments are still measuring.', actions: [{ label: 'Nothing resolved · 3', variant: 'quiet' }] },
+      system: { note: s.note || 'Restart or stop a service from its row, or tick several and use the services bar.', actions: [] },
+      settings: { note: s.note || (tab !== 'wake' ? `${dirty.length} unsaved change${dirty.length === 1 ? '' : 's'} in this group.` : 'Nothing to save in this group.'), actions: [{ label: 'Save group', variant: 'primary', disabled: dirty.length === 0 || tab === 'wake', run: () => this.setState((p) => { const saved = { ...p.saved }; const vals = { ...p.vals }; dirty.forEach((id) => { saved[id] = vals[id]; delete vals[id]; }); return { saved, vals, note: `Saved ${dirty.length} change${dirty.length === 1 ? '' : 's'}.` }; }) }] },
+      requests: { note: s.note || (tab === 'req' ? 'A request is a deferred task. Open one to send it to tasks or retire it.' : 'Records are independent of task review and status.'), actions: [] },
+    }[open];
+    const confirming = open === 'requests' && s.reqArm !== null;
+
+    return {
+      shellPage: open,
+      menu: Object.keys(META).map((id) => ({ title: META[id].title, note: META[id].note, open: () => this.setState({ open: id, note: '', armed: null, reqArm: null }) })),
+      isOpen: open !== null, close: () => { location.href = 'Synapse Watch.dc.html'; }, title: meta.title, subtitle: meta.subtitle,
+      hasTabs: tabList.length > 0,
+      tabs: tabList.map(([id, label]) => ({ label, on: id === tab, state: id === tab ? 'checked' : 'unchecked', pick: () => this.setState((p) => ({ tab: { ...p.tab, [open]: id }, note: '', reqArm: null })) })),
+      hasFacts: facts.length > 0 && open !== 'system', facts, health: open === 'system' ? facts : [],
+      svcRunning: '3 of 3 running',
+      sysAlert: { title: '19 modules diverged', text: 'Process started 2026-11-16 16:04 UTC. Restart the three services to load the on-disk changes.',
+        fix: { label: 'Restart all 3', variant: 'consequential', disabled: undefined, run: () => this.setState({ sel: services.map(v => v.unit), armed: 'restart', svcArm: null, note: 'All three selected. Confirm the restart in the services bar.' }) } },
+      sysBar: (() => { const all = s.sel.length === services.length;
+        return { allOn: all ? 'true' : 'false', allVariant: all ? 'primary' : 'quiet', allLabel: all ? 'Clear all' : `Select all ${services.length}`,
+          line: s.sel.length ? `${s.sel.length} selected · each action arms, then runs on the second click` : 'Tick services to restart or stop several at once',
+          selectAll: () => this.setState({ sel: all ? [] : services.map(v => v.unit), armed: null }),
+          ops: [svc('restart', 'consequential'), svc('stop', 'destructive')].map(o => ({ ...o, disabled: o.disabled ? true : undefined })) }; })(),
+      isAdvisor: open === 'advisor', isRoadmap: open === 'roadmap', isPerf: open === 'performance', isSystem: open === 'system', isSettings: open === 'settings', isRequests: open === 'requests',
+      advMsgs: [
+        { sender: 'myelindrite-synapse-advisor-i21-claude', color: SEAT.claude, kind: 'message', tone: 'attention', forYou: true, time: 'time not in screenshot', body: "c) Archive search. Agreed as you scoped it: migrations, adapter changes and a backfill first (KEY_COVERAGE steps 5 and 6), not a view. Nothing is started.\n\nSection 5: one thing is yours. DESIGN.md's gate says no page design is complete until the v6 modal screenshots are supplied. Does the five-area map remove that gate, or does the gate stay and only the page list changes?" },
+        { sender: 'operator', color: SEAT.operator, kind: 'message', tone: 'plain', hasShot: true, time: '2026-11-15 16:36:32', body: 'How is this agent eating 1.6 million tokens for what?' },
+        { sender: 'operator', color: SEAT.operator, kind: 'message', tone: 'plain', time: '2026-11-15 16:39:05', body: "Are you getting your notifications to get these agents compacted properly? Is this all working? I see nobody's over 60% right now, but I do see that Maestro Was right on the edge. Looks like you might have just now taken care of that." },
+      ],
+      attention: [
+        { tone: 'critical', meta: 'career-vulture · agent', text: 'livery-scrivener-i5-claude: terminal stalled 37m, no task claimed' },
+        { tone: 'critical', meta: 'cortex-pg · agent', text: 'devops-architect-claude: terminal stalled 1h, tools stalled 3h' },
+        { tone: 'warning', meta: 'myelindrite · task #2630', text: 'Add Codex reload and baseline controls to Agents and Comms: rework, attempt 3' },
+      ],
+      authority: [this.toggle('auth:read', 'Read and analyze'), this.toggle('auth:post', 'Post as advisor'), this.toggle('auth:tasks', 'Create, edit and assign tasks'), this.toggle('auth:lifecycle', 'Ordinary lifecycle transitions'), this.toggle('auth:backlog', 'Reconcile ordinary backlog')],
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }), noDraft: s.draft.trim() === '',
+      milestones,
+      nextSteps: [
+        { id: 3317, title: 'Operator #66803 docs E2: inventory and operational docs' },
+        { id: 3316, title: 'Operator #66803 docs E1: ARCHITECTURE.md and component docs' },
+        { id: 3202, title: 'Flight Deck context-window telemetry: consume Palimpsest v7 claude_context instead of building a new monitor (operator directive, thread #61496)' },
+        { id: 2987, title: 'Native Synapse Research Records: PostgreSQL model, provenance, associations, and agent operations' },
+        { id: 2852, title: 'Running agents ride out a Synapse/Axon restart: MCP reconnection owned below the agent, tool calls suspended and resumed, no duplicate mutations (operator #53718, #53725)' },
+      ],
+      decisions: (POP ? POP.decisions : []),
+      perfCards: (POP ? POP.perf_cards : []),
+      scoreboard: score,
+      services,
+      setAuto: tab === 'auto', setRows: open === 'settings' && tab in ROWS, settingRows: ROWS[tab] ?? [], setOther: open === 'settings' && tab === 'wake',
+      automations: [
+        { label: 'Automated Raven reviews', cells: autoCell('reviews', 'Raven reviews'), setBy: 'default, never changed' },
+        { label: 'Automated SYNC dispatch', cells: autoCell('sync', 'SYNC dispatch'), setBy: 'migration-task-3158 · 2026-11-03 10:46:55' },
+        { label: 'Automated documentation', cells: autoCell('docs', 'Documentation'), setBy: 'fleet: default, never changed · myelindrite: projects.documentation_dispatch_enabled' },
+      ].map(r => { const t = r.cells.filter(c => c.isToggle), on = t.filter(c => c.on).length, dirty = t.some(c => c.isDirty), unread = r.cells.some(c => c.unread);
+        return { ...r, tone: dirty ? 'warning' : on ? 'ok' : 'quiet', stateTone: dirty ? 'warning' : on === t.length && !unread ? 'ok' : on ? 'violet' : 'quiet',
+          stateWord: dirty ? 'unsaved' : on === t.length && !unread ? 'on everywhere' : on ? 'on in ' + t.filter(c => c.on).map(c => c.col).join(', ') : 'off' }; }),
+      reqTab: tab === 'req', resTab: tab === 'res', requests,
+      reqBar, resBar,
+      research: [
+        { id: 6, title: 'Research acceptance probe', at: '2026-10-31 11:07:39', rev: '1 of 2', cites: '0 of 1', linked: 1, file: 'docs/.research/2026-10-31_research-acceptance-probe.md' },
+        { id: 5, title: 'Context-window hook mechanisms: Claude Code and Codex CLI', at: '2026-10-31 11:07:08', rev: '0 of 1', cites: 'none recorded', linked: 1, file: 'docs/.research/2026-10-19_context-window-hook-mechanisms.md' },
+        { id: 4, title: 'GitHub Pages REST API Surface: Research for Caledon Tool Design', at: '2026-10-31 11:07:08', rev: '0 of 1', cites: 'none recorded', linked: 0, file: 'docs/.research/2026-09-08_github-pages-api-surface.md' },
+        { id: 3, title: 'Domain research: Divergent Cortex portfolio site', at: '2026-10-31 11:07:08', rev: '0 of 1', cites: 'none recorded', linked: 0, file: 'docs/.research/2026-09-08_divergentcortex-domain-research.md' },
+        { id: 2, title: 'Divergent Cortex Domain Registration Research', at: '2026-10-31 11:07:08', rev: '0 of 1', cites: 'none recorded', linked: 0, file: 'docs/.research/2026-09-08_divergent-cortex-domain-registration.md' },
+      ].map(r => { const on = (s.resSel || []).includes(r.id), key = 'res' + r.id, open = s.expanded === key, none = r.cites === 'none recorded', zero = /^0 of/.test(r.cites);
+        return { ...r, on: on ? 'true' : 'false', box: on ? 'staged' : 'empty', boxTitle: on ? 'Selected. Click to untick.' : 'Select this record',
+          toggle: () => this.setState(p => ({ resSel: on ? (p.resSel || []).filter(x => x !== r.id) : [...(p.resSel || []), r.id] })),
+          revTone: /^0 of/.test(r.rev) ? 'warning' : 'ok', citeTone: none ? 'quiet' : zero ? 'critical' : 'ok',
+          linkedLabel: r.linked ? `linked to ${r.linked} task${r.linked === 1 ? '' : 's'}` : 'not linked', linkTone: r.linked ? 'violet' : 'quiet', isOpen: open, expanded: open ? 'true' : 'false', chev: open ? '▴' : '▾', chevColor: open ? '#C4A8FF' : '#5C5C78', expandTitle: open ? 'Click to collapse' : 'Click for the file and actions',
+          expand: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ expanded: open ? null : key }); },
+          link: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ note: `Record ${r.id} ready to link. Pick the task in Tasks.` }); } }; }),
+      plainFoot: open !== null && open !== 'advisor' && !confirming, footNote: foot ? foot.note : '', footActions: foot ? foot.actions : [],
+      confirmFoot: confirming,
+      confirmQuestion: confirming ? `${s.reqArm.action === 'send' ? 'Send' : 'Retire'} ${s.reqArm.ids.map(i => '#' + i).join(', ')}?` : '',
+      confirmLabel: confirming && s.reqArm.action === 'send' ? 'Send to tasks' : 'Retire',
+      reason: s.reason, onReason: (e) => this.setState({ reason: e.target.value }), noReason: s.reason.trim() === '',
+      confirmRun: () => this.setState({ reqArm: null, reason: '', reqSel: [], note: `${s.reqArm.ids.map(i => '#' + i).join(', ')} ${s.reqArm.action === 'send' ? 'sent to tasks' : 'retired'}. Reason recorded.` }),
+      confirmCancel: () => this.setState({ reqArm: null, reason: '' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

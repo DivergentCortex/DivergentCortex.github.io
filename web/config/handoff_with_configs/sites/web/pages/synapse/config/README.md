@@ -1,0 +1,129 @@
+# Synapse demo content: config files
+
+Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) read everything they show from the files in this folder. They load them at start, the same way the Palimpsest page loads its config and samples. The pages keep only styling tables (STATE, TST, LANE, LTYPE, KIND, the colours per status) and UI logic.
+
+To change the demo, edit these files. Don't edit the pages. The current files hold the data the pages had built in on Nov 18 (real project names). Replacing that with fictional content is the next step.
+
+| File | What it holds | Read by |
+|---|---|---|
+| `projects.json` | the projects on the board | Watch |
+| `agents.json` | seats, the advisor, the advisor's attention list and authority, the agent-command menus | Watch |
+| `tasks.json` | tasks (with ledgers) and task efficiency per project | Watch (board, Tasks pop-out, Efficiency) |
+| `messages.json` | the shared-thread messages and the composer's topic list | Watch |
+| `popouts.json` | everything the Pop-outs page shows: titles, tabs, settings defaults, roadmap, system, scoreboard, services, requests, decisions | Pop-outs |
+
+If a file is missing or isn't valid JSON, that page shows nothing from it and records the error in state (`configError`). Nothing falls back to built-in data.
+
+---
+
+## projects.json
+`{ "projects": [ { "name", "color" } ] }`
+
+| Field | Type | Allowed | If missing or wrong |
+|---|---|---|---|
+| `name` | string | short lowercase name, unique | Its messages, tasks and agents don't appear under any project chip, and the project filter can't select them |
+| `color` | string | hex `#RRGGBB`, readable on a dark page | The project chip, thread stripe and swatches lose their colour |
+
+Order is the order of the chips in the project bar. Every `p` in the other files must be one of these names.
+
+## agents.json
+`{ "advisor", "agents": [...], "advisor_seat", "attention": [...], "authority": [...], "commands": { "skills", "mcps", "history" } }`
+
+**`advisor`** (string): the id of the one advisor seat, which must exist in `agents`. The Advisor modal shows only messages whose `from` or `to` equals it. If it's wrong, the Advisor modal is empty.
+
+**`agents[]`**
+| Field | Type | Allowed | If missing or wrong |
+|---|---|---|---|
+| `id` | string | unique seat id, e.g. `python-expert-i3` | Messages and tasks naming it can't open its drill-down; its provider colour is lost |
+| `p` | string | a project name | The seat sits under no project |
+| `prov` | string | `claude`, `codex`, `gemini`, `grok` | The seat avatar and provider colour are blank |
+| `role` | string | `maestro`, `builder`, `reviewer`, `advisor` | Wrong grouping in the fleet overview |
+| `st` | string | `working`, `reviewing`, `stuck`, `stalling`, `idle`, `unknown` | No status light; it counts in none of the fleet-line groups |
+| `age` | string | time since last activity: `15s`, `4m`, `2h` | Blank age |
+| `term` | string or null | 12 characters of `0` and `1`, newest last; `null` = no signal | The activity strip is empty. The page reads each character as a terminal tick; it must agree with `st` (a stuck seat is mostly `0`) |
+| `task` | string | `"#id title"` of a task in tasks.json, or `""` | The drill-down shows no current task |
+| `tpm` | number | thousand tokens per minute, 0–25 | Blank rate |
+| `total` | number | million tokens this session | Blank total |
+| `waiting` | string | advisor only: the question it's waiting on the operator for | No "waiting on you" line on the advisor |
+| `waitMsg` | number | advisor only: id of the message that asks it | The question can't jump to its message |
+
+**`advisor_seat`**: `{ provider, reach, lastSeen }`, all strings, shown on the Advisor modal's seat card.
+**`attention[]`**: `{ tone, meta, text }`. `tone` is `critical` or `warning`. `meta` reads like `"sccm · agent"` or `"myelindrite · task #2905"`. Each item should match a stuck or stalling agent, or a rework task.
+**`authority[]`**: `{ key, label }`. `key` is one of `read`, `post`, `tasks`, `lifecycle`, `backlog`; the on/off state is in popouts.json `defaults` (`auth:<key>`).
+**`commands`**: `skills` and `mcps` are `[{ id, label }]`, `history` is a list of slash commands. They fill the agent-command menus in the fleet overview.
+
+## tasks.json
+`{ "tasks": [...], "efficiency": [...] }`
+
+**`tasks[]`**
+| Field | Type | Allowed | If missing or wrong |
+|---|---|---|---|
+| `id` | number | 4 digits, unique | `#id` links in messages and agents don't resolve |
+| `p` | string | a project name | The task is in no project lane |
+| `title` | string | | Blank row |
+| `st` | string | `open`, `claimed`, `in_progress`, `review`, `reviewing`, `documentation`, `sync`, `resolved`, `rework`, `deferred`, `retired`, `superseded`, `invalid` | No status pill. The Tasks lanes are in-flight (claimed, in_progress, review, reviewing, documentation, sync), attention (rework, invalid), backlog (open, deferred) and closed (resolved, retired, superseded) |
+| `owner` | string or null | an agent id, or `null` = unassigned | "unassigned" |
+| `age` | string | `4m`, `1h`, `3d` | Blank age |
+| `prio` | number | integer, 1 = highest | Sorting and the priority line break. **Must be a number**, not `"high"` |
+| `desc` | string | one or two sentences with real specifics | Empty detail |
+| `reviewer` | string | an agent id | Review line blank |
+| `attempts` | number | review attempt count | No attempt badge |
+| `lane` | string | e.g. `wake`, `receipts`, `identity`, `infrastructure`, `repair`, `feature` | Lane column blank |
+| `blocker` | string | rework only: what blocks it | No blocker line |
+| `dup` | number | the task id it duplicates | No duplicate link |
+| `offline` | boolean | claimed by a seat that went offline | No offline warning |
+| `stuckOwner` | boolean | the owner is stuck | No stuck-owner warning |
+| `needsOp` | boolean | waiting on the operator | No "needs you" tag |
+| `next` | string | next step | Blank |
+| `creator`, `milestone`, `rev`, `queue`, `kind`, `created` | string, string, number, number, string, string | detail fields for the task with a ledger. `milestone` is the Synapse task milestone as served (e.g. `R2`, or `R0 · W1`); `created` is `YYYY-MM-DD HH:MM:SS`; `kind` is one of `scope change`, `bug fix`, `feature`, `refactor`, `docs` | The detail panel shows blanks |
+| `ledger` | array | entries `[type, revision, heading, agent, "YYYY-MM-DD HH:MM:SS", text]`. `type` is `R` spec, `W` work, `H` handoff, `V` verdict, `X` rework or `B` operator; `revision` is a number | No ledger in the detail panel |
+
+**`efficiency[]`** (Tasks → Efficiency): `{ project, resolved, pass, rate, tone, clean, unreviewed, entries, rework, created, claimed }`. `resolved`, `pass`, `clean` and `unreviewed` are numbers. `rate` is a string like `"60.4%"`. `tone` is `ok`, `warning` or `critical`. `entries` and `rework` are strings like `"1.59"`. `created` and `claimed` are durations like `"13d 17h"`. All of these are shown as served.
+
+## messages.json
+`{ "messages": [...], "thread_topics": [...] }`
+
+**`messages[]`**
+| Field | Type | Allowed | If missing or wrong |
+|---|---|---|---|
+| `id` | number | unique, rising | Order and "copy last N" break |
+| `p` | string | a project name | The message is in no project |
+| `from`, `to` | string | an agent id, `"operator"` or `"all"` | Wrong chips; no drill-down |
+| `kind` | string | `steering`, `status`, `proposal`, `critique`, `question`, `info`, `position`, `decision`, `handoff` | No kind tag colour |
+| `topic` | string | starts with the task ref when there is one: `"#2905 R3 index rework"` | The page splits it into the thread ref (`#2905`) and title. Without a ref, the message has no thread number and the thread filter can't select it |
+| `body` | string | | Empty row |
+| `time` | string | `HH:MM` | Blank time |
+| `flags` | object | may hold `unread` (number), `resp` (true = reply expected), `you` (true = addressed to the operator) | It doesn't count in "to you", "response requested" or unread |
+
+**`thread_topics[]`**: `{ project, topic, thread_message_count, last_posted_at }`. These are the composer's topic picker and the "links to" line. Each `topic` should match a message topic in that project.
+
+## popouts.json
+| Key | Shape | Used for |
+|---|---|---|
+| `meta` | `{ <popout>: { title, subtitle, note } }` for `advisor`, `roadmap`, `performance`, `system`, `settings`, `requests` | each pop-out's heading |
+| `tabs` | `{ settings: [[id, label]], requests: [[id, label]] }` | tab strips |
+| `defaults` | `{ "<setting key>": value }` | starting values of every setting (authority, automations, templates, sweep numbers, presence) |
+| `roadmap_facts`, `system_facts` | `[{ label, value, tone, note, hasMeter?, n?, pct? }]` | the Roadmap and System fact cards; `tone` is `ok`, `warning`, `critical` or `plain` |
+| `milestones` | `[[name, done, total]]` | Roadmap milestones |
+| `scoreboard` | `[[rank, agent, provider, tokens, resolved, pass, passTone, held, idle, idleTone, rework]]` | Agent performance ranking (coding specialists only) |
+| `perf_cards` | `[{ label, value, state, detail }]` | Agent performance summary cards; `state` is `ok`, `idle`, `warning` or `critical` |
+| `services` | `[[unit, name, transport, proc, mem, up]]` | System service rows |
+| `requests` | `[[id, owner, age, title, body]]` | Requests & research list |
+| `decisions` | `[{ id, text }]` | recorded decisions |
+| `max_tokens` | number | scale of the scoreboard token bars |
+
+Still inside the Pop-outs page and not yet moved: the settings rows (`ROWS`, built with a helper function) and the automation cells. Known standards defects in Pop-outs, unchanged here: it works out percentages for the milestones and scoreboard bars (`Math.round`, the `pct()` helper). Those values should arrive ready-made in the data.
+
+---
+
+## Where `web/config/demo.json` (branch showcase/visage-demo) differs from what the pages read
+It isn't wired in. To use it, reshape it as follows.
+1. **One file instead of five.** Split it into `projects.json`, `agents.json`, `tasks.json` and `messages.json` with the top-level keys above.
+2. **No `advisor` key.** Its advisor seat is `"id": "advisor"`. Add `"advisor": "advisor"` to agents.json, or the Advisor modal is empty.
+3. **`prio` is text** (`"high"`, `"medium"`, `"low"`). The page needs a number (1 = highest).
+4. **Task detail fields are missing:** `creator`, `milestone`, `rev`, `queue`, `kind`, `created` on the task with the ledger.
+5. **Ledger `revision` is text** (`"R0"`, `"R1"`). The page needs a number (`0`, `1`). The milestone text (`R0 · W1`) goes in the task's `milestone` field.
+6. **Not present:** `thread_topics`, `advisor_seat`, `authority`, `commands` (skills, mcps, history) and everything in `popouts.json`.
+7. **Location:** `efficiency` belongs in tasks.json and `attention` in agents.json.
+8. **Same shape already:** projects (`name`, `color`), agents (`term` as a 0/1 string), messages (`id`, `p`, `from`, `to`, `kind`, `topic`, `body`, `time`, `flags`), efficiency rows and attention items.
+9. **Check:** demo.json uses `"advisor"` as a message `to`/`from` id. That works once agents.json `advisor` is set to the same id.
