@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Corrected the Palimpsest API reference to distinguish historical captures from current contracts and to document response-envelope and request-limit exceptions.
 - Corrected the MyelinDrite data notes to identify generated prompt sizes and stand-in calculations without changing the mockup.
 - Corrected the Palimpsest area guide to record the current page-side row count instead of claiming the page performs no data maths.
 - Clarified which Synapse pop-out content remains embedded and how the Watch and Pop-outs pages load their configuration.

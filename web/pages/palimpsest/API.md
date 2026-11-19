@@ -1,8 +1,8 @@
 # Palimpsest v7 API (operator capture, Nov 17)
 
-Real routes and shapes from the running engine (localhost:7771). Builders: wire screens to these; do not invent fields. Public build: home → ~, no host names, project/session names removed.
+This records routes and shapes captured from the engine on November 17. Verify the current provider contract before relying on a route or field. The historical public-scrub note is not proof that the current repository has passed privacy review.
 
-All list routes return { ok, rows[], returned, available, offset, complete, next_offset }.
+Many captured list routes return `{ ok, rows, returned, available, offset, complete, next_offset }`, but the envelope is not universal. For example, the current `synapse-tool-calls` sample has `ok`, `rows`, `returned`, `complete`, and `continuation`; `provider-usage-latest` has `ok`, `rows`, and `quota_limits`. Check the relevant response instead of assuming one shape for every route.
 
 ## System screen sources
 - GET /api/health → database, now, open_generations, migrations_applied, latest_migration, last_tick_at, last_quota_capture_at, last_anthropic_capture_at, engine_run_id, engine_mode, engine_state, engine_heartbeat_age_seconds, engine_started_at, adapters_processing, adapters_failing, adapters_unavailable, collectors_failing, source_changes_24h, commands_pending, commands_orphaned, degraded. Drives the health lights (engine, adapters, collectors, commands) and the degraded banner.

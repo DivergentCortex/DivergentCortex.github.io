@@ -2,6 +2,8 @@
 
 Source: palimpsest-v7 `api/README.md` (routes and views) and `scripts/palimpsest-samples/INDEX.md` (fields actually returned), main, read Nov 18. Check this list before asking for a new route.
 
+This is the November 18 handoff inventory. Its sample counts, route status and card mappings are historical; check the current provider contract and showcase configuration before using them as current facts. The open decisions below remain recorded until resolved.
+
 | Route | View | Rows in sample | Fields returned | Cards using it |
 |---|---|---|---|---|
 | `/api/adapter/status` | `api.adapter_status` | 16 of 16 | `source`, `kind`, `engine_state`, `engine_run_id`, `last_sweep_id`, `last_sweep_trigger`, `last_sweep_started_at`, `last_sweep_finished_at`, `last_sweep_outcome`, `last_sweep_state`, `stage`, `current_file_path`, `files_discovered`, `files_done`, `files_remaining`, `percent_done`, `last_sweep_files_failed`, `last_sweep_rows_inserted`, `last_sweep_bytes_read`, `last_sweep_duration_seconds`, `roots`, `last_success_at`, `last_failure_at`, `last_error`, `failures_since_success`, `files_tracked`, `indexed_bytes`, `indexed_lines`, `last_ingest_at`, `newest_source_mtime`, `changes_24h`, `last_change_at`, `last_change_kind`, `key_paths`, `new_keys`, `missing_keys`, `ingestion_lag_seconds`, `since_success_seconds`, `adapter_state`, `freshness` | Source adapters, Source adapter, Usage lanes |
