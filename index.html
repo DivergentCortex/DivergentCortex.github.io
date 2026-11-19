@@ -98,7 +98,7 @@ class Component extends DCLogic {
     const door = DOORS[this.idx(this.state.pos)];
     this.setState({ entering: true, notice: '' });
     this.t1 = setTimeout(() => {
-      const url = this.props[door.key + 'Url'] || ({ palimpsest: 'web/pages/palimpsest/mockup/Palimpsest v7.dc.html', synapse: 'web/pages/synapse/mockup/Synapse Watch.dc.html', myelindrite: 'web/pages/myelindrite/mockup/myelindrite.dc.html', axon: 'web/pages/axon/mockup/axon.dc.html' })[door.key];
+      const url = this.props[door.key + 'Url'] || ({ palimpsest: 'web/pages/palimpsest/mockup/Palimpsest.dc.html', synapse: 'web/pages/synapse/mockup/Synapse Watch.dc.html', myelindrite: 'web/pages/myelindrite/mockup/myelindrite.dc.html', axon: 'web/pages/axon/mockup/axon.dc.html' })[door.key];
       if (url) { window.location.href = url; return; }
       this.setState({ entering: false, arriving: true });
       this.t2 = setTimeout(() => this.setState({ arriving: false, notice: door.name + ' · destination not set, showing the arrival fade' }), 1400);
