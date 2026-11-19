@@ -1,0 +1,6 @@
+.cortex-attention { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-md); padding: var(--cortex-space-sm) var(--cortex-space-lg); border-radius: var(--cortex-radius-panel); background: linear-gradient(90deg, color-mix(in srgb, var(--cortex-status-critical) 14%, transparent), transparent 40%), var(--cortex-panel-surface); box-shadow: var(--cortex-panel-depth); font: var(--cortex-text-data)/var(--cortex-leading-data) var(--cortex-font-mono); }
+.cortex-attention__severity { display: inline-flex; align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-status-critical-bright); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
+.cortex-attention__severity svg { width: var(--cortex-space-md); height: var(--cortex-space-md); filter: drop-shadow(0 0 var(--cortex-space-xs) var(--cortex-status-critical)); }
+.cortex-attention__message { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cortex-attention__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-md); }
+.cortex-attention__actions a { color: var(--cortex-steel-bright); text-underline-offset: var(--cortex-space-xs); }

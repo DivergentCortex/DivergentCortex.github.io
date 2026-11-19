@@ -1,0 +1,41 @@
+/* Copied from visage: sites/foundation/frontend/src/core/theme/base.css. Tailwind and token imports removed. */
+/* Almendra Regular (SIL Open Font License), self-hosted; the family behind --cortex-font-display. Latin subset. */
+@font-face { font-family: 'Almendra'; src: url('./fonts/Almendra-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cortex-void);
+  color: var(--cortex-text-primary);
+  font-family: var(--cortex-font-sans);
+  font-size: var(--cortex-text-body);
+  line-height: var(--cortex-leading-body);
+}
+
+/* A native pop-out list (a select's options, a datalist) is drawn by the browser, outside the control's own styles.
+   The dark colour scheme in tokens.css keeps the list dark; these keep its rows readable whatever colour the control itself is given. */
+option,
+optgroup {
+  background: var(--cortex-control-face);
+  color: var(--cortex-text-primary);
+}
+option:disabled {
+  color: var(--cortex-mist);
+}
+
+:focus-visible {
+  outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous);
+  outline-offset: var(--cortex-stripe);
+}
+
+/* Proposed (handoff): native pickers follow the dark system everywhere. color-scheme makes the browser draw its own popups, scrollbars and
+   date pickers dark; the option rules cover the list a native <select> opens, which otherwise renders white. */
+:root { color-scheme: dark; }
+select option, select optgroup { background: var(--cortex-surface-elevated); color: var(--cortex-text-primary); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-mono); }
+select option:checked { background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); }
+select option:disabled { color: var(--cortex-mist); }

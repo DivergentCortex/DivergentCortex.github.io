@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img"><title>Divergent Cortex — Dimensional full-color mark</title><desc>Source-traced outer doorway, asymmetrically recessed inner doorway, and diagonal projecting ramp. No environmental scene.</desc>
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343044"></stop><stop offset=".42" stop-color="#211b30"></stop><stop offset="1" stop-color="#100d19"></stop></linearGradient>
+ <linearGradient id="lintel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#676076"></stop><stop offset=".4" stop-color="#393246"></stop><stop offset="1" stop-color="#1c142a"></stop></linearGradient>
+ <linearGradient id="right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#33273e"></stop><stop offset="1" stop-color="#15111e"></stop></linearGradient>
+ <linearGradient id="depth" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#201a2a"></stop><stop offset="1" stop-color="#0a0910"></stop></linearGradient>
+ <linearGradient id="violet-left" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#433363"></stop><stop offset=".55" stop-color="#8f65c5"></stop><stop offset="1" stop-color="#e5d5ff"></stop></linearGradient>
+ <linearGradient id="violet-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#684992"></stop><stop offset=".7" stop-color="#bc9deb"></stop><stop offset="1" stop-color="#eee1ff"></stop></linearGradient>
+ <linearGradient id="violet-right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#eee1ff"></stop><stop offset=".5" stop-color="#aa83dd"></stop><stop offset="1" stop-color="#4b346b"></stop></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63422e"></stop><stop offset=".5" stop-color="#a36135"></stop><stop offset="1" stop-color="#40281f"></stop></linearGradient>
+ <linearGradient id="amber-left" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bb632b"></stop><stop offset="1" stop-color="#ffdb8c"></stop></linearGradient>
+ <linearGradient id="amber-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e99845"></stop><stop offset="1" stop-color="#ffe6a9"></stop></linearGradient>
+ <linearGradient id="amber-right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe4a5"></stop><stop offset="1" stop-color="#dc7828"></stop></linearGradient>
+ <linearGradient id="ramp" gradientUnits="userSpaceOnUse" x1="536" y1="905" x2="675" y2="1024"><stop stop-color="#e8a150"></stop><stop offset=".25" stop-color="#a66d40"></stop><stop offset=".56" stop-color="#504047"></stop><stop offset="1" stop-color="#6d5e86"></stop></linearGradient>
+</defs>
+<g id="canonical-mark" transform="translate(10.65 -37.875) scale(1.05)">
+<path id="outer-depth" d="M 797,131 L 831,229 L 831,1075 L 799,1084 Z" fill="url(#depth)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-left" d="M 290,214 L 382,315 L 381,1074 L 286,1075 Z" fill="url(#stone)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-lintel" d="M 290,214 L 797,131 L 695,270 L 382,315 Z" fill="url(#lintel)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-right" d="M 695,270 L 797,131 L 799,1084 L 695,1080 Z" fill="url(#right)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-reveal-left" d="M 382,315 L 420,345 L 419,1040 L 381,1074 Z" fill="url(#violet-left)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-reveal-top" d="M 382,315 L 695,270 L 684,312 L 420,345 Z" fill="url(#violet-top)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-reveal-right" d="M 695,270 L 684,312 L 684,1050 L 695,1080 Z" fill="url(#violet-right)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="ramp-side" d="M 496,901 L 496,1009 L 673,1046 Z" fill="#241d2b" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-left" d="M 496,670 L 522,714 L 520,903 L 496,901 Z" fill="url(#bronze)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-lintel" d="M 496,670 L 607,725 L 591,742 L 522,714 Z" fill="url(#bronze)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-right" d="M 607,725 L 607,912 L 591,911 L 591,742 Z" fill="url(#bronze)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-reveal-left" d="M 522,714 L 525,725 L 523,902 L 520,903 Z" fill="url(#amber-left)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-reveal-top" d="M 522,714 L 591,742 L 578,747 L 525,725 Z" fill="url(#amber-top)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="inner-reveal-right" d="M 591,742 L 591,911 L 578,907 L 578,747 Z" fill="url(#amber-right)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="ramp-top" d="M 496,901 L 588,912 L 684,958 L 673,1046 Z" fill="url(#ramp)" stroke="none" stroke-width="0" stroke-linejoin="round"></path>
+<path id="outer-depth-edge" d="M 797,131 L 831,229 L 831,1075 L 799,1084 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-left-edge" d="M 290,214 L 382,315 L 381,1074 L 286,1075 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-lintel-edge" d="M 290,214 L 797,131 L 695,270 L 382,315 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-right-edge" d="M 695,270 L 797,131 L 799,1084 L 695,1080 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-reveal-left-edge" d="M 382,315 L 420,345 L 419,1040 L 381,1074 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-reveal-top-edge" d="M 382,315 L 695,270 L 684,312 L 420,345 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="outer-reveal-right-edge" d="M 695,270 L 684,312 L 684,1050 L 695,1080 Z" fill="none" stroke="#bbb0d1" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="ramp-side-edge" d="M 496,901 L 496,1009 L 673,1046 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-left-edge" d="M 496,670 L 522,714 L 520,903 L 496,901 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-lintel-edge" d="M 496,670 L 607,725 L 591,742 L 522,714 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-right-edge" d="M 607,725 L 607,912 L 591,911 L 591,742 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-reveal-left-edge" d="M 522,714 L 525,725 L 523,902 L 520,903 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-reveal-top-edge" d="M 522,714 L 591,742 L 578,747 L 525,725 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="inner-reveal-right-edge" d="M 591,742 L 591,911 L 578,907 L 578,747 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path id="ramp-top-edge" d="M 496,901 L 588,912 L 684,958 L 673,1046 Z" fill="none" stroke="#d89f6e" stroke-width="0.65" stroke-linejoin="round"></path>
+<path d="M 419,1040 L 420,345 L 684,312 L 684,1050" fill="none" stroke="#f0e4ff" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M 523,902 L 525,725 L 578,747 L 578,907" fill="none" stroke="#ffe9b9" stroke-width="3" stroke-linejoin="round"></path>
+</g></svg>

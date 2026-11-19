@@ -1,0 +1,7 @@
+.cortex-activity { --activity-lit: var(--cortex-threshold-intense); display: inline-flex; flex: none; align-items: flex-end; gap: var(--cortex-stripe); height: 12px; }
+.cortex-activity[data-tone='muted'] { --activity-lit: var(--cortex-control-edge); }
+.cortex-activity[data-compact] { gap: var(--cortex-hairline); height: 10px; }
+.cortex-activity__bar { width: var(--cortex-space-xs); height: 2px; border-radius: var(--cortex-hairline); background: var(--cortex-cold-slate); }
+.cortex-activity[data-compact] .cortex-activity__bar { width: 3px; border-radius: 0; }
+.cortex-activity__bar[data-value='0'] { height: 3px; }
+.cortex-activity__bar[data-value='1'] { height: 100%; background: var(--activity-lit); }
