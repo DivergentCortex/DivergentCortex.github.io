@@ -1,6 +1,6 @@
 # Visage standards: how every Divergent Cortex page is built
 
-Status: operator standards, Nov 18, 2026 (corrected the same day after the operator's review: S11, S16a and S18). They come from the redesign of Portal, Synapse, MyelinDrite and Palimpsest (Nov 14–18). Every page, mockup and Foundation component follows them.
+Status: operator standards, Nov 18, 2026 (corrected the same day after the operator's review: S11, S16a and S18). They come from the redesign of Portal, Synapse, MyelinDrite and Palimpsest (Nov 14–18). They describe the intended standard; the handoff identifies exceptions in existing mockups, and compliance has not been established for the whole showcase.
 
 Audience: every agent that builds, reviews or migrates a Visage page, and the agent-behaviour team (doctor, mentor) who carry these rules into the skills and agent configurations in cortex-toolbox.
 

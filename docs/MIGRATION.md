@@ -1,5 +1,7 @@
 # Migration: from the mockups to the real Foundation and site
 
+This is the November 18 Visage handoff plan. It describes work proposed for the private site; it is not a deployment plan for this standalone showcase or proof that the listed work is still open. Keep the Foundation and page instructions until their owners verify them.
+
 For: the agents who move this work into `DivergentCortex/visage` (Foundation and `sites/web/`) and the local Divergent Cortex site. Read `VISAGE_STANDARDS.md` first. Every step below must pass its checklist.
 
 ## What the mockups are

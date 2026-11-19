@@ -1,5 +1,7 @@
 # Palimpsest: handoff package
 
+This is a retained design handoff for the private Visage site. For the static showcase's actual configuration and data boundaries, see [the showcase configuration guide](../../../docs/CONFIGURATION.md). Handoff claims about live services and unfinished work need verification against their current owners.
+
 The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and System), built on Visage Foundation.
 
 ## Files
@@ -15,11 +17,11 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 | `API_SAMPLES_INDEX.md` | The sample index from palimpsest-v7 `scripts/palimpsest-samples/INDEX.md` |
 | `HARNESS_MAP.md` | The chart harness for each panel and its drill levels |
 | `OLD_SCREENS.md` | What the old screens showed |
-| `DATA.md` | Which values are examples |
+| [Showcase configuration](../../../docs/CONFIGURATION.md#palimpsest-system-and-adapter-data) | Example system and adapter data, field names, and the historical refresh note |
 | `mockup/Palimpsest.dc.html` | The page. It draws every card from `config/page.json` and the route's response: no data, no maths, no hex values in the page. Sample or live is `"mode"` in `config/api.json`. Serve the `mockup/` folder.
 | `config/page.json` | Screens, cards, the route and fields each card shows, formats and state colours. Add, move or remove a card here |
-| `mockup/Palimpsest v7.dc.html` | Older layout reference (not published). Interactive mockup. Serve the `mockup/` folder; it loads `support.js`, `mock-endpoint.js`, the Foundation stylesheet and ECharts from a CDN |
-| `mockup/samples/` | Real v7 responses, cleaned for public, plus example files for cards with no v7 route (each marked `$example`; their field names are placeholders, not contracts) |
+| `mockup/Palimpsest v7.dc.html` | Older layout reference included in the repository. It loads `support.js`, `mock-endpoint.js`, the Foundation stylesheet and ECharts from a CDN |
+| `mockup/samples/` | Captured responses and example files. Review identifying project and conversation details; retain captured values. Placeholder fields are not provider contracts. |
 
 ## Where things go in visage
 `sites/web/pages/palimpsest/` (this folder). Foundation pieces go in `sites/foundation/frontend/src/core/` only after approval (`foundation/PROPOSED_ADDITIONS.md`).
@@ -27,7 +29,7 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 ## Rules
 `docs/VISAGE_STANDARDS.md` and the provider's own contract (palimpsest-v7 `api/README.md`, `views/index.md`) govern. Where they differ, the provider's contract is right about its routes, views and envelope.
 
-## Known defects in the mockup (do not copy)
+## Known defects recorded for the older Palimpsest v7 mockup (do not copy)
 - A synthetic data generator still feeds the deck tiles, Quotas, Pipeline and System placeholder values.
 - The adapter tile colour is decided in the page (S3). v7 sends `adapter_state` and `freshness`; the tone must come from those.
 - The page computes the busiest day for the calendar tile (S16).

@@ -383,7 +383,9 @@ components:
 
 ## Overview
 
-[CORTEX-VISAGE.md](../CORTEX-VISAGE.md) defines the Foundation and template system's authority; [ARCHITECTURE.md](ARCHITECTURE.md) defines its implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The component indexes identify which specified capabilities are implemented.
+This document carries the Visage design direction inherited by the showcase. It includes requirements and implementation references for the private Visage site; those statements do not establish what is implemented or deployed in this static demo. See [ARCHITECTURE.md](ARCHITECTURE.md) for this repository's boundaries.
+
+[CORTEX-VISAGE.md](CORTEX-VISAGE.md) records the Visage Foundation and template system's authority. The private Visage architecture defines its implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The Visage component indexes identify which specified capabilities are implemented.
 
 Divergent Cortex is built around the idea of a threshold between two spaces.
 
@@ -405,7 +407,7 @@ There are five families, and each answers a different question.
 
 Keeping those questions separate is what stops the system from decaying into a purple theme with orange buttons.
 
-Related standards: [ARCHITECTURE.md](ARCHITECTURE.md) governs how applications share this language through the Foundation and turns it into a React application, and the [Component Extraction SOP](references/chart_harnesses/visage_component_extraction/VISAGE_COMPONENT_EXTRACTION_SOP.md) governs how existing components are brought into it.
+Related standards in the private Visage repository govern how applications share this language through Foundation and how existing components are extracted. The showcase architecture is described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Cinematic Depth with Transparent Data Surfaces (specified)
 
@@ -415,7 +417,7 @@ Operator #61165, adopted by decision #370:
 
 Operator #61171 and decision #371 establish this as Visage's defining language, not a Palimpsest theme. The environment provides depth, data provides structure, and interaction reveals the next layer. Palimpsest supplies working chart mechanics, interactions and drilldowns, never its legacy skin.
 
-Visual sources, opened for this specification, are under `/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/attachments/69/`:
+Visual sources opened for this specification were stored with the private design handoff:
 
 | Source | Role |
 |---|---|
@@ -429,7 +431,7 @@ These are specified Foundation defaults, not claims that the reference families 
 
 **Ownership.** The design specialist owns global theme/tokens, layout surface defaults and chart Foundation appearance. Chart Foundation owns axes, legends, tooltips and shared emphasis/revelation treatments; harnesses own reusable chart geometry and complete donor interactions and consume those defaults. Pages supply data, labels, filters and composition. The Excavator recovers behavior and consumes shared styles, never hardcodes atmosphere per chart. A change at the shared owner must propagate to consumers.
 
-**Flight Deck source evidence, not screenshot equivalence.** Paths below are relative to `/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/dashboard/v2/`. Inspected source already supplies these patterns:
+**Flight Deck source evidence, not screenshot equivalence.** The paths below are relative to the private dashboard source. The inspected source supplied these patterns:
 
 - `src/index.css:24-42`: near-black depth and the violet/Sodium token families; `src/index.css:188-193` and `244-250`: mono label typography.
 - `src/index.css:262-285`: the `lit` utility combines a token-derived radial wash, tonal gradient, accent edge and inset highlight. `src/index.css:299-306` binds violet and Sodium independently. Reuse the lighting principle, not its rounded card anatomy; the reference's open chart regions remain square and mostly unboxed.
@@ -740,7 +742,7 @@ These hues colour chip swatches, overview and message identity, and the top-edge
 
 ## Status
 
-The existing palette and measured contrast pairs remain the color authority. Cinematic Depth with Transparent Data Surfaces is the Foundation-wide direction under #61165/#61171/#61176 and decisions #370/#371. Built under #3183 R1: shared AppShell atmosphere, Atmospheric/Contained Workspace sections, mono section/filter labels and token-driven chart appearance, with streamgraph, calendar, Sankey and Cartesian consumers. The [frontend registry](../../sites/foundation/frontend/index.md#cinematic-depth-verification-and-activation) records their contracts and disposable-browser acceptance, including the Daily Breakdown harness. The specified rules above remain the design contract; fixture proof does not establish fleet adoption or persistent runtime uptake.
+The existing palette and measured contrast pairs remain the color authority. Cinematic Depth with Transparent Data Surfaces is the Foundation-wide direction under #61165/#61171/#61176 and decisions #370/#371. Built under #3183 R1: shared AppShell atmosphere, Atmospheric/Contained Workspace sections, mono section/filter labels and token-driven chart appearance, with streamgraph, calendar, Sankey and Cartesian consumers. The private Visage frontend registry records their contracts and disposable-browser acceptance, including the Daily Breakdown harness. The specified rules above remain the design contract; fixture proof does not establish fleet adoption or persistent runtime uptake.
 
 ## Navigation and global controls (A11, A12)
 - One sidebar lists the whole site: current area first, then Portal and the other areas. The brand shows and hides it; the choice is remembered. The top bar has only the area links.

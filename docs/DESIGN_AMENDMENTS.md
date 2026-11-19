@@ -1,5 +1,7 @@
 # DESIGN.md amendments (redesign, operator direction Nov 17)
 
+Retain this record until the amendments and the Foundation work they identify have been checked against the normal standards and their owners. The handoff's claim that all amendments were applied is historical; the corrections record reports unresolved discrepancies.
+
 These change DESIGN.md. They are applied to `handoff/docs/DESIGN.md` in this handoff; agents copy that file to `docs/DESIGN.md` in Visage and build Foundation to it. Each amendment names the section it replaces or adds, the Foundation file that implements it in the mockups, and the reason.
 
 ## A1. Navigation (replaces Components → Navigation)

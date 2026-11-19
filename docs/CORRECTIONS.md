@@ -1,5 +1,7 @@
 # CORRECTIONS: read this before anything else in this handoff (Nov 18)
 
+These corrections record the November 18 handoff and include issues that had not yet been checked. They are retained as evidence, not as a current inventory of the private API or a claim that the showcase has been verified.
+
 The first version of this handoff named Palimpsest views, columns, routes and formulas that were not read from palimpsest-v7. Agents who worked from that version should stop and re-read the files below. Where an older copy disagrees with this one, this one is right.
 
 ## What was wrong, and what it is now

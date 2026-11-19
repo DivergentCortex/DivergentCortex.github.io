@@ -14,7 +14,7 @@ All list routes return { ok, rows[], returned, available, offset, complete, next
 - POST /api/provider-usage/restart → the only write route.
 
 ## Pipeline
-- GET /api/adapter/status (see DATA.md). Took 19.5 s on Nov 17.
+- GET /api/adapter/status (see the [showcase configuration](../../../docs/CONFIGURATION.md#palimpsest-system-and-adapter-data)). Took 19.5 s on Nov 17.
 
 ## Other routes (58 total, GET unless noted)
 agent: activity-windows, context-latest, sessions, usage-daily · claude: alerts, block-composition (from), block-composition-daily (from), burn-by-agent, cap-forensics-daily, cap-forensics-intervals, cap-forensics-weekly, compactions, context-samples, context-sessions, rate-limits-live, session-daily, session-interval (session_id, since_epoch), sessions, session-windows, token-check-alerts, token-check-daily, token-check-models, usage-latest · codex: context-samples, context-sessions, rate-limits-live, session-daily, session-interval · collector: runs, status · component/health · corpus: chatgpt-conversations, chatgpt-messages, claude-desktop-conversations, claude-desktop-messages, cortex-sessions, coverage, perplexity-conversations, perplexity-entries · engine: commands, runs · health · ingest: failures, file-state · provider/quota-capture-gaps · provider-usage/latest · routes · source: file-changes, keys · sweeps · synapse: conversation-bounds (source, conversation_id), tool-calls (source) · usage: burn (project_path), daily · v6: migrated-files, migration-runs.
@@ -35,7 +35,7 @@ To build in v7, in this order (items 2–5 need operator approval for each new v
 5. Stop and Restart: the command queue takes capture today. Stop is easy for the engine; Restart needs systemd, and the API cannot restart itself through its own queue. Needs a design choice.
 6. Log and Show journal: needs a route that reads logs, which reverses v7's rule that the API reads no logs. Operator's call.
 
-Until each item lands, the mockup shows that element with example values, labelled as example in DATA.md.
+At the time of this handoff, the mockup showed these elements with example values. The [showcase configuration](../../../docs/CONFIGURATION.md#palimpsest-system-and-adapter-data) records the system and adapter examples.
 
 ## Usage screen: what v7 serves and owes (v7 builder, Nov 17)
 Sources: GET /api/usage/daily?from&to → one row per local_date, source, provider, exact_model, project with events, input_tokens, output_tokens, cache_read_tokens, cache_create_tokens, cache_create_5m_tokens, cache_create_1h_tokens, reasoning_tokens, tool_tokens, total_tokens, tracked_tokens, events_without_total. GET /api/claude/block-composition?from&to (Claude only).
