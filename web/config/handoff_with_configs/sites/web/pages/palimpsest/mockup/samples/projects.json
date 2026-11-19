@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "$example": "EXAMPLE for a card with no v7 route. Built offline from real samples so the mockup has something to draw. The field names are placeholders, not a contract: v7 names the view and its columns.",
+ "rows": [
+  {
+   "project": "~/.hermes"
+  },
+  {
+   "project": "~/projects"
+  },
+  {
+   "project": "~/projects/DbDowser"
+  },
+  {
+   "project": "~/projects/Dowser"
+  },
+  {
+   "project": "~/projects/b&r"
+  },
+  {
+   "project": "~/projects/b&r/.claude/worktrees/janus-3494-check"
+  },
+  {
+   "project": "~/projects/b&r/.claude/worktrees/janus-3495-check"
+  },
+  {
+   "project": "~/projects/b&r/.claude/worktrees/janus-3496-check"
+  },
+  {
+   "project": "~/projects/cortex-mcp"
+  },
+  {
+   "project": "~/projects/cortex-mcp/chrome-devtools-mcp"
+  },
+  {
+   "project": "~/projects/cortex-mcp/cortex-axon"
+  },
+  {
+   "project": "~/projects/cortex-mcp/cortex-axon/.claude/worktrees/cr-3261-rework"
+  },
+  {
+   "project": "~/projects/cortex-mcp/cortex-axon/.claude/worktrees/s3-3295-tsidentity"
+  },
+  {
+   "project": "~/projects/cortex-mcp/cortex-pg"
+  },
+  {
+   "project": "~/projects/cortex-mcp/cortex-pg/.claude/worktrees/pypostgres-adoption"
+  },
+  {
+   "project": "~/projects/cortex-mcp/mcp-connection-manager"
+  },
+  {
+   "project": "~/projects/cortex-mcp/palimpsest-v7"
+  },
+  {
+   "project": "~/projects/cortex-plugins"
+  },
+  {
+   "project": "~/projects/cortex-plugins/caledon"
+  },
+  {
+   "project": "~/projects/cortex-plugins/career-vulture"
+  },
+  {
+   "project": "~/projects/cortex-plugins/cortex-toolbox"
+  },
+  {
+   "project": "~/projects/cortex-plugins/liber-aerie"
+  },
+  {
+   "project": "~/projects/cortex-plugins/myelindrite"
+  },
+  {
+   "project": "~/projects/cortex-plugins/myelindrite/.claude/worktrees/3359-3a"
+  },
+  {
+   "project": "~/projects/cortex-plugins/myelindrite/.claude/worktrees/3375-wake-escalation-logging"
+  },
+  {
+   "project": "~/projects/modules"
+  },
+  {
+   "project": "~/projects/palimpsest"
+  },
+  {
+   "project": "~/projects/visage"
+  }
+ ],
+ "returned": 28,
+ "available": 28,
+ "offset": 0,
+ "complete": true,
+ "next_offset": null
+}
