@@ -1,0 +1,72 @@
+{
+  "$comment": "EXAMPLE prices, made up for the mockup (operator, Nov 18). USD per million tokens. Not real list prices. The real table belongs in the database (model_prices: exact_model, effective_from, *_usd_per_mtok) and the view joins it. Ask the backend agents whether costs are coming in; replace this file when they are.",
+  "status": "example",
+  "models": {
+    "claude-opus-5-5": {
+      "input": 15,
+      "output": 75,
+      "cache_read": 1.5,
+      "cache_5m": 18.75,
+      "cache_1h": 30
+    },
+    "claude-fable-5-2": {
+      "input": 15,
+      "output": 75,
+      "cache_read": 1.5,
+      "cache_5m": 18.75,
+      "cache_1h": 30
+    },
+    "claude-sonnet-5-5": {
+      "input": 3,
+      "output": 15,
+      "cache_read": 0.3,
+      "cache_5m": 3.75,
+      "cache_1h": 6
+    },
+    "claude-sonnet-5": {
+      "input": 3,
+      "output": 15,
+      "cache_read": 0.3,
+      "cache_5m": 3.75,
+      "cache_1h": 6
+    },
+    "claude-haiku-5-5": {
+      "input": 1,
+      "output": 5,
+      "cache_read": 0.1,
+      "cache_5m": 1.25,
+      "cache_1h": 2
+    },
+    "gpt-5.6-terra": {
+      "input": 1.25,
+      "output": 10,
+      "cache_read": 0.125,
+      "cache_5m": 0,
+      "cache_1h": 0
+    },
+    "gpt-6.1-terra": {
+      "input": 2,
+      "output": 12,
+      "cache_read": 0.2,
+      "cache_5m": 0,
+      "cache_1h": 0
+    },
+    "gpt-6.1-sol": {
+      "input": 5,
+      "output": 30,
+      "cache_read": 0.5,
+      "cache_5m": 0,
+      "cache_1h": 0
+    },
+    "deepseek-flash": {
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read": 0.03,
+      "cache_5m": 0,
+      "cache_1h": 0
+    }
+  },
+  "unpriced": [
+    "<synthetic>"
+  ]
+}
