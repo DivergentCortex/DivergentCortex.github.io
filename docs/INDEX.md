@@ -31,7 +31,7 @@ The historical area handoff changelogs are preserved in the [project changelog](
 ### Palimpsest handoff
 
 - [API capture and notes](../web/pages/palimpsest/API.md), [route inventory](../web/pages/palimpsest/ROUTE_INVENTORY.md), and [card wiring](../web/pages/palimpsest/WIRING.md).
-- [Open decisions](../web/pages/palimpsest/OPEN_DECISIONS.md), [chart and Foundation proposals](../web/pages/palimpsest/HARNESS_MAP.md), and [old-screen inventory](../web/pages/palimpsest/OLD_SCREENS.md).
+- [Open decisions](../web/pages/palimpsest/OPEN_DECISIONS.md), [chart and Foundation proposals](../web/pages/palimpsest/HARNESS_MAP.md), and [old-screen inventory](CHANGELOG.md#palimpsest-old-screen-inventory).
 - [Handoff changelog](CHANGELOG.md#palimpsest-handoff-record).
 
 ### Synapse handoff
