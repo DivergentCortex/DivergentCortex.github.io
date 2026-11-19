@@ -4,7 +4,7 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 
 ## Pages and data
 
-`index.html` is the portal. Its four doors open standalone component pages in `web/pages/`, each run by the `support.js` beside it. The portal currently has its default destinations in the HTML; `web/config/site.json` also describes the doors and pages. Keep these aligned until the portal reads its destinations from configuration.
+`index.html` is the portal. Its four doors open standalone component pages in `web/pages/`, each run by the `support.js` beside it. The portal loads its name, tagline, doors, actions, and mockup destinations from `web/config/site.json`.
 
 - **Palimpsest** loads page, source, and route configuration from `web/pages/palimpsest/config/`. In the checked-in mock mode, its endpoint stand-in reads captured responses from `mockup/samples/`. Missing samples produce an error rather than a live response.
 - **Synapse** loads five JSON files from `web/pages/synapse/config/` for the Watch and pop-out pages. Its interaction state is local to the demo.

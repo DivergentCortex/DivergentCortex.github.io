@@ -4,7 +4,7 @@ The demo reads local JSON and sample files. These files describe a demonstration
 
 | Area | Files | Purpose |
 | --- | --- | --- |
-| Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The standalone portal also has default door destinations in `index.html`; check both when changing destinations. |
+| Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
 | Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Projects, agents, tasks, messages, and pop-out content. Its README documents fields and relationships. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
 | Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/) | Page definitions, source explanations, route metadata, and example prices. |
