@@ -1,3 +1,5 @@
+> The area handoff changelogs have moved to the [project changelog](CHANGELOG.md#historical-design-handoffs). References below describe the original handoff.
+
 # Migration: from the mockups to the real Foundation and site
 
 This is the November 18 Visage handoff plan. It describes work proposed for the private site; it is not a deployment plan for this standalone showcase or proof that the listed work is still open. Keep the Foundation and page instructions until their owners verify them.
