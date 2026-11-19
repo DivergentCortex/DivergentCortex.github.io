@@ -16,7 +16,7 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 | `API.md` | Notes from the operator's Nov 17 capture and quota findings |
 | `API_SAMPLES_INDEX.md` | The sample index from palimpsest-v7 `scripts/palimpsest-samples/INDEX.md` |
 | `HARNESS_MAP.md` | The chart harness for each panel and its drill levels |
-| `OLD_SCREENS.md` | What the old screens showed |
+| [Old screens](../../../docs/CHANGELOG.md#palimpsest-old-screen-inventory) | Historical source-screen inventory |
 | [Showcase configuration](../../../docs/CONFIGURATION.md#palimpsest-system-and-adapter-data) | Example system and adapter data, field names, and the historical refresh note |
 | `mockup/Palimpsest.dc.html` | The current page. It draws cards from `config/page.json` and route responses. Sample or live mode is selected in `config/api.json`. |
 | `config/page.json` | Screens, cards, the route and fields each card shows, formats and state colours. Add, move or remove a card here |
