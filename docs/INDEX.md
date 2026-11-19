@@ -10,6 +10,8 @@
 
 ## Visage and Foundation handoff
 
+- [Card information](CARD_INFO.md): the card-help contract retained for review.
+
 [Visage design and implementation instructions](VISAGE_INSTRUCTIONS.md) preserves the detailed source documents, proposed Foundation work, screen requirements, acceptance criteria and open questions for transfer to the private Visage project. Its current card-help direction resolves older handoff wording; the preserved source text remains historical. Each source section names the original file and its digest.
 
 The historical Synapse data notes include page-side status calculations that conflict with the current source-provided-data rule. The old A15 text says the server supplies formula wording, while current direction puts that wording in page help configuration. These remain visible in the Visage instruction collection for reconciliation with the owning documentation.

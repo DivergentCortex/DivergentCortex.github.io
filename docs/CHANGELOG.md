@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restored the card information document for review.
+
 - Consolidated the remaining Visage handoff files into the instruction collection and core docs, preserved their originals in a verified local archive, and added a Palimpsest configuration guide.
 
 - Absorbed the historical Visage briefing into the instruction collection and preserved its original in the local archive.
