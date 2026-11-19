@@ -7,7 +7,7 @@ The demo reads local JSON and sample files. These files describe a demonstration
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
 | Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Projects, agents, tasks, messages, and pop-out content. Its README documents fields and relationships. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
-| Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/) | Page definitions, source explanations, route metadata, and example prices. |
+| Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
 | Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
 
 Palimpsest's `api.json` currently selects `mock` mode. The endpoint constructs sample paths from the route name and `samples_dir`; a route without a sample reports a missing sample. The file also describes a live mode used by the original handoff. This showcase is intended to use mock data and does not require a private API.
@@ -22,7 +22,7 @@ The handoff recorded an adapter-status response taking 19.5 seconds on November 
 
 ### Sample provenance and privacy
 
-The earlier handoff recorded API captures from Palimpsest v7 at commit `78c8035`, collected with `scripts/cap-data.ps1` on November 18 at 07:26. Its route configuration says four usage and status files were refreshed from capture `2411365`. Each sample represents a route response; some example files also exist for cards without a served value. The [sample index](../web/pages/palimpsest/API_SAMPLES_INDEX.md) records a later capture and field inventory; it is a historical snapshot, not a list of everything currently in this checkout.
+The earlier handoff recorded API captures from Palimpsest v7 at commit `78c8035`, collected with `scripts/cap-data.ps1` on November 18 at 07:26. Its route configuration says four usage and status files were refreshed from capture `2411365`. Each sample represents a route response; some example files also exist for cards without a served value. The [historical sample inventory](VISAGE_INSTRUCTIONS.md) records a later capture and field inventory; it is a historical snapshot, not a list of everything currently in this checkout.
 
 The earlier cleanup record said home paths were replaced with `~`, the login with `operator`, and the hostname with `workstation`. It recorded 279 session, agent, and record UUIDs replaced by consistent stand-ins in the form `00000000-0000-4000-8000-NNNNNNNNNNNN`. These are historical claims, not proof that the current files contain no identifying information. Review project names and conversation identifiers while preserving captured values and timestamps.
 

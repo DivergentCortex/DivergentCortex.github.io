@@ -385,7 +385,7 @@ components:
 
 This document carries the Visage design direction inherited by the showcase. It includes requirements and implementation references for the private Visage site; those statements do not establish what is implemented or deployed in this static demo. See [ARCHITECTURE.md](ARCHITECTURE.md) for this repository's boundaries.
 
-[CORTEX-VISAGE.md](CORTEX-VISAGE.md) records the Visage Foundation and template system's authority. The private Visage architecture defines its implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The Visage component indexes identify which specified capabilities are implemented.
+[Visage instructions](VISAGE_INSTRUCTIONS.md) preserve the Foundation and template system ownership handoff. The private Visage architecture defines its implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The Visage component indexes identify which specified capabilities are implemented.
 
 Divergent Cortex is built around the idea of a threshold between two spaces.
 
@@ -777,13 +777,13 @@ Not allowed: free-floating labels, dates, counts or values in plain body colour 
 
 ## A15 — Every data card explains its numbers (operator rule, Nov 18)
 
-Implementation and schema: `docs/CARD_INFO.md`. Each area keeps one `config/sources.json` entry per card: shows, read, route, SQL view, fields with meanings, formula, filters, freshness, caveats. Palimpsest is done (Nov 18).
+The current card-help contract is recorded in [Visage instructions](VISAGE_INSTRUCTIONS.md). Each page owns a help configuration with an entry per data card. The shared Foundation modal reads the same returned row as the card. The existing Palimpsest `sources.json` is historical handoff configuration, not proof that the proposed contract is implemented.
 Every card, tile, chart panel or row that shows data or a calculated number carries an info button (?) in its header. It opens a dialog that states:
 - **Source** — endpoint and the SQL table/columns the value comes from.
 - **Calculation** — the exact formula the server applies, written out with the real values currently on screen (e.g. `cost = Σ(input_tokens × input_price + output_tokens × output_price) = …`).
 - **Filters applied** — range, sources, project in effect.
 - **Freshness** — when the server last computed it.
-The front end still does no maths (see "Front end does no data calculations"): the server returns the formula text and the operand values with the result; the dialog only renders them.
+The provider returns the result and the operands needed to explain it in the same row. The help configuration owns the formula wording and the modal substitutes returned values without calculating. It leads with a plain-language answer and source, with technical detail closed by default. A missing value is shown as not reported.
 
 
 ## A16 — Fields are wells, selects are keys (operator, Nov 18)

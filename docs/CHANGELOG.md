@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Consolidated the remaining Visage handoff files into the instruction collection and core docs, preserved their originals in a verified local archive, and added a Palimpsest configuration guide.
+
 - Absorbed the historical Visage briefing into the instruction collection and preserved its original in the local archive.
 
 - Collected the Visage design and implementation handoff instructions with their detailed source text, identifier substitutions, provenance, and current card-help direction.
