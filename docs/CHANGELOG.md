@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Corrected the MyelinDrite configuration guide to describe the mock endpoint's actual agent filtering and advisor fallback.
 - Replaced the project-level Visage handoff entry points with a public showcase README, architecture, configuration guide, and documentation index. Preserved the previous entry points in the local archive and retained the area handoff records.
 - Marked retained Visage references as historical, repaired their broken documentation links, and corrected the sample notes so they do not claim the current data has passed a public-safety review.
 - Consolidated the design handoff briefing into the architecture and existing area references. Restored the briefing and earlier entry points as historical references after identifying Foundation and site instructions that still need verification.

@@ -24,10 +24,11 @@ The launcher mock endpoint reads these two files at load. It also supplies the e
 | File here | Real file in the module | What the page takes from it |
 |---|---|---|
 | `projects.json` | `cortex-plugins/myelindrite/config/projects.json` | every project key, `name`, `section`, `icon`, and its roster from `team` and `agents` |
-| `agents.json` | `cortex-plugins/myelindrite/config/agents.json` | every enabled agent (`enabled: true`), its `name`, `plugin`, `description`; the fleet advisor from `$authority.advisor[0]` |
+| `agents.json` | `cortex-plugins/myelindrite/config/agents.json` | agent `name`, `persona`, and `plugin`, plus the fleet advisor from `$authority.advisor[0]` |
 
 Rules the page applies:
 - The fleet advisor (`$authority.advisor`) is never a specialist option. It is removed from every project's `agents` and `team` and from the agent list.
+- Agent entries are included unless `enabled` is explicitly `false`; an absent `enabled` field does not disable the entry. The mock endpoint has a hard-coded advisor fallback when the authority list is absent, so the authority list should be set explicitly until that fallback is moved into configuration.
 - The mock endpoint combines a project's `team` and `agents` lists, removes duplicates and excludes the advisor.
 - The agent chooser lists the project's team first, then every other enabled agent.
 - Icons: the page shows `../assets/icons/<file name of icon>`. In the app, serve `icon` from the MyelinDrite media root.
