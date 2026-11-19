@@ -5,18 +5,18 @@
   "portal": {
     "tagline": "On the threshold of discovery",
     "doors": [
-      { "id": "palimpsest", "display_name": "Palimpsest", "href": "/palimpsest", "light": "threshold", "action": "Discover", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html" },
+      { "id": "palimpsest", "display_name": "Palimpsest", "href": "/palimpsest", "light": "threshold", "action": "Discover", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html" },
       { "id": "synapse", "display_name": "Synapse", "href": "/synapse", "light": "frost", "action": "Transcend", "mockup": "web/pages/synapse/mockup/Synapse Watch.dc.html" },
       { "id": "myelindrite", "display_name": "MyelinDrite", "href": "/myelindrite", "light": "verdant", "action": "Ignite", "mockup": "web/pages/myelindrite/mockup/myelindrite.dc.html" },
       { "id": "axon", "display_name": "Axon", "href": "/axon", "light": "sodium", "action": "Converge", "mockup": "web/pages/axon/mockup/axon.dc.html" }
     ]
   },
   "pages": [
-    { "door": "palimpsest", "id": "usage", "title": "Usage", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html?area=usage" },
-    { "door": "palimpsest", "id": "quotas", "title": "Quotas", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html?area=quotas" },
-    { "door": "palimpsest", "id": "archive", "title": "Archive", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html?area=archive" },
-    { "door": "palimpsest", "id": "pipeline", "title": "Pipeline", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html?area=pipeline" },
-    { "door": "palimpsest", "id": "system", "title": "System", "mockup": "web/pages/palimpsest/mockup/Palimpsest v7.dc.html?area=system" },
+    { "door": "palimpsest", "id": "usage", "title": "Usage", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html?area=usage" },
+    { "door": "palimpsest", "id": "quotas", "title": "Quotas", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html?area=quotas" },
+    { "door": "palimpsest", "id": "archive", "title": "Archive", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html?area=archive" },
+    { "door": "palimpsest", "id": "pipeline", "title": "Pipeline", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html?area=pipeline" },
+    { "door": "palimpsest", "id": "system", "title": "System", "mockup": "web/pages/palimpsest/mockup/Palimpsest.dc.html?area=system" },
     { "door": "synapse", "id": "watch", "title": "Watch board", "mockup": "web/pages/synapse/mockup/Synapse Watch.dc.html" },
     { "door": "synapse", "id": "fleet", "title": "Fleet", "mockup": "web/pages/synapse/mockup/Synapse Watch.dc.html?open=fleet" },
     { "door": "synapse", "id": "tasks", "title": "Tasks", "mockup": "web/pages/synapse/mockup/Synapse Watch.dc.html?open=tasks" },

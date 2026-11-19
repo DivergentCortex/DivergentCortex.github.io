@@ -319,7 +319,7 @@
     "modules": [],
     "name": "reckoner",
     "path": "/home/operator/projects/b&r",
-    "icon": "/home/operator/projects/b&r/img/edf00852-4d25-463c-8f3b-32bd9658622e.png",
+    "icon": "/home/operator/projects/b&r/img/image.png",
     "agents": [
       "myelindrite:synapse-advisor"
     ]
