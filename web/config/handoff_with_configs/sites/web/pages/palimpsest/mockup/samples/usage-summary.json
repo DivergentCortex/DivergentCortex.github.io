@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "$example": "EXAMPLE for a card with no v7 route. Built offline from real samples so the mockup has something to draw. The field names are placeholders, not a contract: v7 names the view and its columns.",
+ "rows": [
+  {
+   "from": "2026-11-05",
+   "to": "2026-11-18",
+   "source": null,
+   "project": null,
+   "tracked_tokens": 217062599,
+   "total_tokens": 42635616845,
+   "events": 131280,
+   "sources": 2,
+   "projects": 28,
+   "input_tokens": 141311420,
+   "output_tokens": 74487942,
+   "cache_read_tokens": 41861132958,
+   "cache_create_5m_tokens": 0,
+   "cache_create_1h_tokens": 310501634,
+   "cost_usd": 33418.38,
+   "cost_usd_state": "example",
+   "cache_savings_usd": 233859.74,
+   "cache_savings_usd_state": "example",
+   "priced_models": 9,
+   "unpriced_models": 1,
+   "usage_lanes": 3
+  }
+ ],
+ "returned": 1,
+ "available": 1,
+ "offset": 0,
+ "complete": true,
+ "next_offset": null
+}
