@@ -1,12 +1,3 @@
-
-
-Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
-
-## [2026.11.18.1429] - Install corrected redesign handoff staging
-Install corrected redesign handoff staging
-
-Replace the archived staging directory with the corrected handoff copy.
-
 ## handoff_03 correction (Nov 18, after operator review)
 Earlier entries below named views and formulas that were not read from v7. They are corrected here. Where an entry below disagrees with this one, this one is right.
 - config/sources.json: every `sql_view` is now a real v7 view copied from palimpsest-v7 `views/index.md` (18 cards), or null with "no view exists; v7 names it" (30 cards). The invented `v_*` names are gone. Formulas are the view's own text or a pointer to its file header. The invented formulas are gone, including the weekly-capacity one (v7 divides by the week's peak, 70_cap_forensics.sql:301), the agent-share one (v7's share is each token kind's share of that row's `share_basis_tokens`) and the healthy-component count (no component has state `healthy`; the states seen are idle, processing, ok and running).

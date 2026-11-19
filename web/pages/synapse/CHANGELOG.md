@@ -2,12 +2,10 @@
 
 Named `Synapse_version_7.7.7_handoff_NN.zip`. Each package contains everything; the newest replaces all earlier ones.
 
-Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
-
-## [2026.11.18.1429] - Install corrected redesign handoff staging
-Install corrected redesign handoff staging
-
-Replace the archived staging directory with the corrected handoff copy.
+## handoff_10 (Nov 18, demo content to config)
+- config/projects.json, agents.json, tasks.json, messages.json, popouts.json (new): every piece of content Synapse Watch and Synapse Pop-outs showed, moved out of the pages unchanged.
+- config/README.md (new): every field the pages read, with type, allowed values and what breaks if it's missing; how branch showcase/visage-demo's web/config/demo.json differs.
+- mockup/Synapse Watch.dc.html, mockup/Synapse Pop-outs.dc.html: load the config files at start, as the Palimpsest page does; styling tables stay in the page. Rendering is unchanged.
 
 ## handoff_10
 - Synapse Watch.dc.html, Row.css: thread rows (board and advisor) moved onto Foundation .cortex-row; data-you and data-dim added.
