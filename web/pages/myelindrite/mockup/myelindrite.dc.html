@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../../foundation/frontend/src/core/foundation.css">
+<style>a{color:var(--cortex-threshold-bloom)}a:hover{color:var(--cortex-text-primary)}</style>
+</helmet>
+<x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="myelindrite" page="launch" hint-size="100%,100vh">
+<div data-screen-label="MyelinDrite" style="display:flex;flex-direction:column;gap:var(--cortex-space-lg);max-width:1480px;margin:0 auto;">
+  <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cortex-space-md);">
+    <div style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);">
+      <h1 style="margin:0;font:var(--cortex-weight-regular) var(--cortex-text-display)/1.15 var(--cortex-font-display);letter-spacing:0.02em;">MyelinDrite</h1>
+      <span class="cortex-field-label">agent launcher</span>
+    </div>
+
+  </header>
+
+  <section aria-label="Fleet now" style="display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--cortex-space-md);flex-wrap:wrap;">
+      <h2 class="cortex-section-label">Fleet now</h2>
+      <span class="cortex-badge cortex-tone--ok" style="white-space:nowrap;">{{ liveLabel }}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--cortex-space-sm);align-items:stretch;">
+      <div class="status-card status-card--{{ advTone }}" data-size="mini" data-attention="{{ advAttention }}" style="grid-column:1 / -1;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--cortex-space-sm) var(--cortex-space-md);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--cortex-space-md);min-width:0;flex-wrap:wrap;">
+            <span class="cortex-agent-tile__light" data-status="{{ advStatus }}" style="width:var(--cortex-space-md);height:var(--cortex-space-md);"></span>
+            <span class="status-card__value" style="font-size:var(--cortex-text-heading);overflow:visible;">{{ advValue }}</span>
+            <span class="status-card__detail" style="flex:none;">{{ advState }}</span>
+          </div>
+          <sc-if value="{{ advOffline }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" disabled="{{ advLaunchDisabled }}" onClick="{{ advLaunch }}"><span class="cortex-button__face">Launch the advisor</span></button>
+          </sc-if>
+        </div>
+      </div>
+      <sc-for list="{{ online }}" as="r" hint-placeholder-count="3">
+        <div class="cortex-agent-tile" data-status="{{ r.seat_status }}" style="--seat:{{ r.swatch }};" title="{{ r.title }}">
+          <span class="cortex-agent-tile__seat">{{ r.initial }}</span>
+          <span class="cortex-agent-tile__name">{{ r.agent_persona }}</span>
+          <span class="cortex-agent-tile__status"><span class="cortex-agent-tile__light"></span>{{ r.seat_status }}</span>
+          <span class="cortex-agent-tile__meta">{{ r.project_slug }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:var(--cortex-space-lg);align-items:start;">
+    <div style="display:flex;flex-direction:column;gap:var(--cortex-space-lg);min-width:0;">
+    <section class="cortex-card" aria-label="Launch">
+      <div class="cortex-card__head"><h2 class="cortex-card__title">{{ launchTitle }}</h2><div class="cortex-card__actions"><sc-if value="{{ switchShow }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" disabled="{{ switchDisabled }}" onClick="{{ switchMode }}"><span class="cortex-button__face">{{ switchLabel }}</span></button></sc-if></div></div>
+      <div class="cortex-card__body" style="display:flex;flex-direction:column;gap:var(--cortex-space-lg);padding:0 var(--cortex-space-md) var(--cortex-space-md);">
+        <sc-if value="{{ isAdvisor }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:var(--cortex-space-sm);">
+            <span class="cortex-field-label">provider</span>
+            <div class="cortex-choice-tiles" role="group" aria-label="Advisor provider" style="--tile-min:8rem;">
+              <sc-for list="{{ advProviders }}" as="o" hint-placeholder-count="6">
+                <button type="button" class="cortex-choice-tile" aria-pressed="{{ o.on }}" disabled="{{ o.disabled }}" onClick="{{ o.pick }}"><span class="cortex-choice-tile__swatch" style="--tile-swatch:{{ o.swatch }};"></span><span class="cortex-choice-tile__name">{{ o.label }}</span><span class="cortex-choice-tile__meta">{{ o.meta }}</span></button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <ol class="cortex-steps" aria-label="Choose what to launch">
+          <sc-for list="{{ steps }}" as="o" hint-placeholder-count="3">
+            <li><button type="button" class="cortex-step" data-state="{{ o.state }}" disabled="{{ o.disabled }}" onClick="{{ o.open }}" aria-haspopup="dialog">
+              <span class="cortex-step__n">{{ o.n }}</span>
+              <span class="cortex-step__label">{{ o.label }}</span>
+              <span class="cortex-step__value">{{ o.value }}</span>
+              <span class="cortex-step__meta">{{ o.meta }}</span>
+            </button></li>
+          </sc-for>
+        </ol>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cortex-space-md);">
+          <sc-for list="{{ selects }}" as="g" hint-placeholder-count="3">
+            <label style="display:flex;flex-direction:column;gap:var(--cortex-space-sm);">
+              <span class="cortex-field-label">{{ g.label }}</span>
+              <select class="cortex-select" data-compact="true" value="{{ g.value }}" onChange="{{ g.change }}" disabled="{{ g.disabled }}" aria-label="{{ g.label }}" style="width:100%;">
+                <sc-for list="{{ g.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for>
+              </select>
+            </label>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--cortex-space-sm);">
+          <span class="cortex-field-label">options</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cortex-space-sm) var(--cortex-space-md);">
+            <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="7">
+              <label class="cortex-toggle-label" style="white-space:nowrap;" title="{{ t.title }}"><button type="button" role="switch" class="cortex-toggle" data-state="{{ t.state }}" aria-checked="{{ t.on }}" aria-label="{{ t.label }}" disabled="{{ t.disabled }}" onClick="{{ t.flip }}"><span class="cortex-toggle__thumb"></span></button><span>{{ t.label }}</span></label>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+      <section class="cortex-terminal" aria-label="Launch log on the page" style="--terminal-height:20rem;">
+        <div class="cortex-terminal__bar"><span style="white-space:nowrap;">{{ logFile }}</span><span class="cortex-badge cortex-tone--{{ termTone }}" style="white-space:nowrap;">{{ logState }}</span></div>
+        <div class="cortex-terminal__body">
+          <sc-if value="{{ noLog }}" hint-placeholder-val="{{ true }}"><div class="cortex-terminal__line" data-tone="verbose"><span class="cortex-terminal__tag"></span><span>No launch yet. The log appears here as the launcher writes it.</span></div></sc-if>
+          <sc-for list="{{ logLines }}" as="l" hint-placeholder-count="0">
+            <div class="cortex-terminal__line cortex-terminal__line--log" data-tone="{{ l.tone }}"><span class="cortex-terminal__time">{{ l.log_time }}</span><span class="cortex-terminal__tag">{{ l.log_severity_label }}</span><span>{{ l.log_message }}</span></div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:var(--cortex-space-lg);min-width:0;">
+      <section aria-label="Ready to launch" style="display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+        <h2 class="cortex-section-label">Ready to launch</h2>
+        <ol class="cortex-readiness">
+          <sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
+            <li class="cortex-readiness__step" data-state="{{ c.state }}"><span class="cortex-readiness__mark"></span><span class="cortex-readiness__name">{{ c.label }}</span><span class="cortex-readiness__value">{{ c.value }}</span></li>
+          </sc-for>
+        </ol>
+        <div style="display:flex;align-items:center;gap:var(--cortex-space-md);flex-wrap:wrap;">
+          <button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="large" data-pulse="{{ readyPulse }}" disabled="{{ cantLaunch }}" onClick="{{ launch }}"><span class="cortex-button__face">{{ launchLabel }}</span></button>
+          <sc-if value="{{ resuming }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ clearResume }}"><span class="cortex-button__face">Start new instead</span></button>
+          </sc-if>
+        </div>
+      </section>
+
+      <section aria-label="Composed instructions" style="display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--cortex-space-md);flex-wrap:wrap;">
+          <h2 class="cortex-section-label">Instructions</h2>
+          <span class="cortex-badge cortex-tone--{{ sizeTone }}" style="white-space:nowrap;">{{ sizeBadge }}</span>
+        </div>
+        <div class="cortex-share">
+          <div class="cortex-share__bar" style="block-size:var(--cortex-space-md);" role="img" aria-label="{{ shareLabel }}">
+            <sc-for list="{{ parts }}" as="p" hint-placeholder-count="4"><span class="cortex-share__part" data-slot="{{ p.part_slot }}" style="flex-grow:{{ p.part_bytes }};"></span></sc-for>
+          </div>
+          <div class="cortex-share__key">
+            <sc-for list="{{ parts }}" as="p" hint-placeholder-count="4"><span class="cortex-share__entry" data-slot="{{ p.part_slot }}"><span class="cortex-share__dot"></span>{{ p.part_name }} <span class="cortex-share__value">{{ p.size }}</span></span></sc-for>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Launch progress" style="display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--cortex-space-md);">
+          <h2 class="cortex-section-label">Launch progress</h2>
+          <span class="cortex-badge cortex-tone--{{ termTone }}" style="white-space:nowrap;">{{ termState }}</span>
+        </div>
+        <ol class="cortex-readiness">
+          <sc-for list="{{ stages }}" as="st" hint-placeholder-count="5">
+            <li class="cortex-readiness__step" data-state="{{ st.stage_state }}"><span class="cortex-readiness__mark"></span><span class="cortex-readiness__name">{{ st.stage_name }}</span><span class="cortex-readiness__value">{{ st.stage_value }}</span></li>
+          </sc-for>
+        </ol>
+      </section>
+
+
+    </div>
+  </div>
+
+  <section aria-label="Session history" style="display:flex;flex-direction:column;gap:var(--cortex-space-md);">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--cortex-space-md);flex-wrap:wrap;">
+      <h2 class="cortex-section-label">Session history</h2>
+      <span class="cortex-badge cortex-tone--warning" style="white-space:nowrap;">example values</span>
+    </div>
+    <div class="cortex-table-scroll" role="region" aria-label="Session history" tabindex="0">
+      <table class="cortex-table">
+        <thead><tr><th>agent</th><th>provider</th><th>project</th><th>started</th><th>state</th><th></th></tr></thead>
+        <tbody>
+          <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="7">
+            <tr><td style="color:var(--cortex-text-primary);">{{ s.agent_persona }}</td><td>{{ s.provider_name }}</td><td>{{ s.project_slug }}</td><td style="white-space:nowrap;">{{ s.session_started_at }}</td><td><span class="cortex-badge cortex-tone--{{ s.tone }}">{{ s.session_state }}</span></td><td style="text-align:end;"><button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ s.resume }}"><span class="cortex-button__face">Resume</span></button></td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<sc-if value="{{ dlgOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="cortex-dialog-overlay" onClick="{{ closeDlg }}"></div>
+  <div class="cortex-dialog" role="dialog" aria-modal="true" aria-label="{{ dlgTitle }}" style="inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100% - 2 * var(--cortex-space-lg), 860px);max-height:calc(100dvh - 2 * var(--cortex-space-lg));">
+    <div class="cortex-dialog-heading">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--cortex-space-xs);"><span class="cortex-field-label">step {{ dlgStep }} of {{ dlgOf }}</span><h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;">{{ dlgTitle }}</h2></div>
+      <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeDlg }}"><span class="cortex-button__face">Close</span></button>
+    </div>
+    <div class="cortex-choice-tiles" role="group" aria-label="{{ dlgTitle }}" style="overflow-y:auto;padding:var(--cortex-stripe);--tile-min:{{ dlgMin }};">
+      <sc-for list="{{ dlgTiles }}" as="o" hint-placeholder-count="6">
+        <button type="button" class="cortex-choice-tile" data-plain="{{ o.plain }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">
+          <sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ false }}"><span class="cortex-choice-tile__icon" style="background:center / cover no-repeat url({{ o.iconUrl }});"></span></sc-if>
+          <sc-if value="{{ o.hasSwatch }}" hint-placeholder-val="{{ false }}"><span class="cortex-choice-tile__swatch" style="--tile-swatch:{{ o.swatch }};"></span></sc-if>
+          <span class="cortex-choice-tile__name">{{ o.label }}</span><span class="cortex-choice-tile__meta">{{ o.meta }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ runOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="cortex-dialog-overlay"></div>
+  <div class="cortex-dialog" role="dialog" aria-modal="true" aria-label="{{ runTitle }}" style="inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100% - 2 * var(--cortex-space-lg), 920px);max-height:calc(100dvh - 2 * var(--cortex-space-lg));display:flex;flex-direction:column;gap:var(--cortex-space-lg);overflow-y:auto;">
+    <div class="cortex-dialog-heading">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--cortex-space-xs);"><span class="cortex-field-label">{{ runKicker }}</span><h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;">{{ runTitle }}</h2></div>
+      <span class="cortex-badge cortex-tone--{{ termTone }}" style="white-space:nowrap;">{{ termState }}</span>
+    </div>
+    <ol class="cortex-readiness" aria-live="polite" style="flex:none;">
+      <sc-for list="{{ stages }}" as="st" hint-placeholder-count="5">
+        <li class="cortex-readiness__step" data-state="{{ st.stage_state }}"><span class="cortex-readiness__mark"></span><span class="cortex-readiness__name">{{ st.stage_name }}</span><span class="cortex-readiness__value">{{ st.stage_value }}</span></li>
+      </sc-for>
+    </ol>
+    <section class="cortex-terminal" aria-label="Launch log" style="--terminal-height:14rem;flex:none;">
+      <div class="cortex-terminal__bar"><span style="white-space:nowrap;">{{ logFile }}</span><span class="cortex-badge cortex-tone--{{ termTone }}" style="white-space:nowrap;">{{ logState }}</span></div>
+      <div class="cortex-terminal__body">
+        <sc-for list="{{ logLines }}" as="l" hint-placeholder-count="0">
+          <div class="cortex-terminal__line cortex-terminal__line--log" data-tone="{{ l.tone }}"><span class="cortex-terminal__time">{{ l.log_time }}</span><span class="cortex-terminal__tag">{{ l.log_severity_label }}</span><span>{{ l.log_message }}</span></div>
+        </sc-for>
+      </div>
+    </section>
+    <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--cortex-space-md);flex-wrap:wrap;">
+      <sc-if value="{{ runDone }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeRun }}"><span class="cortex-button__face">Close · log stays on the page</span></button>
+      </sc-if>
+      <sc-if value="{{ runOk }}" hint-placeholder-val="{{ false }}">
+        <a class="cortex-button" data-slot="button" data-variant="primary" data-size="large" data-pulse="" href="{{ synapseHref }}"><span class="cortex-button__face">{{ synapseLabel }}</span></a>
+      </sc-if>
+      <sc-if value="{{ runFailed }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ closeRun }}"><span class="cortex-button__face">Back to settings</span></button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* Page logic: UI state only. Every value shown comes from the MyelinDrite area endpoint by its field name.
+   In this mockup the endpoint is ./mock-endpoint.js (a server stand-in). The only transforms here are
+   display formatting, all in FORMAT below. */
+const FORMAT = {
+  bytes: b => (b / 1024).toFixed(1) + ' KB',
+  count: (n, word) => n + ' ' + word + (n === 1 ? '' : 's'),
+  seat: p => ({ claude: 'var(--cortex-seat-claude)', gemini: 'var(--cortex-seat-gemini)', codex: 'var(--cortex-seat-codex)', grok: 'var(--cortex-seat-grok)' })[p] || 'var(--cortex-steel-bright)',
+  initial: p => (p || '').slice(0, 1).toUpperCase(),
+  tone: v => ({ Info: 'info', Success: 'ok', Warning: 'warning', Error: 'critical', Verbose: 'verbose' })[v] || 'info',
+  severity: v => (v || '').toUpperCase(),
+  iconUrl: f => "'../assets/icons/" + f + ".png'"
+};
+const SYNAPSE = '../../synapse/mockup/Synapse Watch.dc.html';
+
+class Component extends DCLogic {
+  state = { api: null, apiError: '', plan: null, run: null, running: false, runOpen: false, launchMode: 'advisor', project: 'myelindrite', agent: null, provider: null, model: '', effort: 'medium', mode: 'default', cont: false, runtime: false, monitor: false, kitty: false, collab: false, debug: false, resume: '', dlg: null, fromCard: false };
+  componentDidMount() { import('./mock-endpoint.js').then(ep => { this.ep = ep; return this.refresh(); }).catch(e => this.setState({ apiError: String(e && e.message || e) })); }
+  componentWillUnmount() { if (this.cancel) this.cancel(); }
+  refresh() { return this.ep.getLauncher().then(api => this.setState({ api }, () => this.replan())); }
+  sel() { const s = this.state; return { launch_mode: s.launchMode, project_slug: s.project, agent_choice: s.agent, provider_name: s.provider, model_id: s.model, effort_level: s.effort, execution_mode: s.mode, continue_session: s.cont, runtime: s.runtime, monitor: s.monitor, kitty_remote: s.kitty, collab: s.collab, debug: s.debug, resume: s.resume }; }
+  replan() {
+    if (!this.ep) return;
+    const plan = this.ep.getLaunchPlan(this.sel());
+    this.setState(plan && plan.agent_choice_resolved !== this.state.agent ? { plan, agent: plan.agent_choice_resolved } : { plan });
+  }
+  update(patch, then) { this.setState(patch, () => { this.replan(); if (then) then(); }); }
+  provider(name) { return ((this.state.api || {}).providers || []).find(p => p.provider_name === name) || null; }
+  pickProvider(name, extra) {
+    const p = this.provider(name);
+    this.update(Object.assign({ provider: name, model: p ? (this.state.launchMode === 'advisor' ? p.advisor_default_model : p.agent_default_model) : '', effort: 'medium', runtime: name === 'claude' ? this.state.runtime : false, run: null }, extra || {}));
+  }
+  pick(step, v) {
+    const order = ['project', 'agent', 'provider'], s = this.state;
+    if (step === 'provider') {
+      const after = Object.assign({}, s, { provider: v });
+      return this.pickProvider(v, { dlg: s.fromCard ? 'model' : order.slice(3).find(k => !after[k]) || null });
+    }
+    if (step === 'model') { const go = s.fromCard; return this.update({ model: v, dlg: null, fromCard: false }, go ? () => this.launch() : null); }
+    const after = Object.assign({}, s, { [step]: v });
+    this.update({ [step]: v, run: null, dlg: order.slice(order.indexOf(step) + 1).find(k => !after[k]) || null });
+  }
+  setMode(m) {
+    if (this.state.running) return;
+    if (m === 'advisor') this.update({ launchMode: 'advisor', project: 'myelindrite', agent: (this.state.api || {}).fleet_advisor_key || null, dlg: null, run: null });
+    else this.update({ launchMode: 'direct', project: null, agent: null, dlg: 'project', run: null });
+  }
+  launchAdvisor() { if (this.state.running) return; this.setMode('advisor'); this.setState({ dlg: 'provider', fromCard: true }); }
+  launch() {
+    const s = this.state, plan = s.plan;
+    if (s.running || !plan || !plan.launch_ready || plan.refusal_reason) return;
+    this.setState({ running: true, runOpen: true });
+    this.cancel = this.ep.startLaunch(this.sel(), run => {
+      this.setState({ run });
+      if (run.launch_state === 'running') return;
+      this.setState({ running: false });
+      this.refresh().then(() => { if (run.launch_kind === 'advisor' && run.launch_state === 'complete') this.update({ launchMode: 'direct', project: null, agent: null, resume: '', model: (this.provider(this.state.provider) || {}).agent_default_model || this.state.model }); });
+    });
+  }
+  renderVals() {
+    const s = this.state, api = s.api || { projects: [], providers: [], agents_online: [], sessions: [], execution_modes: [], effort_levels: [] }, plan = s.plan || { agent_choices: [], prompt_parts: [], launch_stages: [] }, run = s.run;
+    const adv = api.fleet_advisor || null, prov = this.provider(s.provider), project = api.projects.find(p => p.project_slug === s.project) || null;
+    const claude = s.provider === 'claude', ready = !!plan.launch_ready, ref = plan.refusal_reason || '', n = plan.launch_agent_count || 0;
+    const set = (k, v) => () => !s.running && this.update({ [k]: v, run: null });
+    const tog = (k, label, title, disabled) => ({ label, title, on: s[k] ? 'true' : 'false', state: s[k] ? 'checked' : 'unchecked', disabled: disabled || s.running ? true : undefined, flip: set(k, !s[k]) });
+    const sel = (k, label, list, disabled) => ({ label, value: s[k], disabled: disabled || s.running ? true : undefined, options: list.map(v => ({ value: v, label: v, sel: s[k] === v ? true : undefined })), change: e => !s.running && this.update({ [k]: e.target.value, run: null }) });
+    const kind = run ? run.launch_kind : s.launchMode === 'advisor' ? 'advisor' : 'specialist';
+    return {
+      liveLabel: s.api ? FORMAT.count(api.agents_online_count, 'agent') + ' online' : '',
+      isAdvisor: s.launchMode === 'advisor',
+      launchTitle: s.launchMode === 'advisor' ? 'Launch the fleet advisor' : 'Launch a specialist',
+      switchLabel: s.launchMode === 'advisor' ? 'Launch a specialist' : 'Launch the fleet advisor', switchShow: s.launchMode === 'advisor' || !adv,
+      switchDisabled: s.running ? true : undefined, switchMode: () => this.setMode(s.launchMode === 'advisor' ? 'direct' : 'advisor'),
+      advTone: adv ? 'ok' : 'warning', advStatus: adv ? adv.seat_status : 'offline',
+      advValue: adv ? 'Fleet advisor online' : 'No fleet advisor', advState: adv ? adv.provider_name + ' · since ' + adv.session_started_at : '',
+      advOffline: !adv, advAttention: adv ? undefined : '', advLaunchDisabled: s.running ? true : undefined, advLaunch: () => this.launchAdvisor(),
+      online: api.agents_online.map(r => Object.assign({}, r, { initial: FORMAT.initial(r.provider_name), swatch: FORMAT.seat(r.provider_name), title: r.agent_persona + ' · ' + r.project_slug + ' · ' + r.provider_name + ' · since ' + r.session_started_at })),
+      advProviders: api.providers.map(p => ({ label: p.provider_name, meta: p.provider_vendor, swatch: FORMAT.seat(p.provider_name), on: s.provider === p.provider_name ? 'true' : 'false', disabled: s.running ? true : undefined, pick: () => !s.running && this.pickProvider(p.provider_name) })),
+      steps: (s.launchMode === 'advisor' ? [] : [0, 1, 2]).map(i => [
+        { n: '1', label: 'Project', value: s.project || 'Choose a project', meta: project ? (project.roster_count ? FORMAT.count(project.roster_count, 'agent') + ' in its roster' : 'any agent') : FORMAT.count(api.projects_count || 0, 'project'), state: s.project ? 'done' : s.dlg === 'project' ? 'active' : 'pending', open: () => !s.running && this.setState({ dlg: 'project' }) },
+        { n: '2', label: 'Agent', value: !s.agent ? 'Choose an agent' : s.agent === 'roster' ? 'All project agents' : ((plan.agent_choices.find(c => c.agent_choice === s.agent) || {}).agent_choice_name || s.agent), meta: !s.agent ? (s.project ? FORMAT.count(plan.agent_choices_count || 0, 'choice') : 'choose a project first') : s.agent === 'roster' ? FORMAT.count(n, 'agent') : s.agent.split(':')[0], state: s.agent ? 'done' : s.dlg === 'agent' ? 'active' : 'pending', disabled: !s.project || s.running ? true : undefined, open: () => this.setState({ dlg: 'agent' }) },
+        { n: '3', label: 'Provider', value: s.provider || 'Choose a provider', meta: prov ? prov.provider_vendor : FORMAT.count(api.providers_count || 0, 'provider'), state: s.provider ? 'done' : s.dlg === 'provider' ? 'active' : 'pending', disabled: s.running ? true : undefined, open: () => this.setState({ dlg: 'provider' }) }
+      ][i]),
+      dlgOpen: !!s.dlg, closeDlg: () => this.setState({ dlg: null, fromCard: false }),
+      dlgStep: s.launchMode === 'advisor' ? (s.dlg === 'model' ? '2' : '1') : s.dlg === 'project' ? '1' : s.dlg === 'agent' ? '2' : '3', dlgOf: s.launchMode === 'advisor' ? (s.fromCard ? '2' : '1') : '3',
+      dlgTitle: s.dlg === 'project' ? 'Choose a project' : s.dlg === 'agent' ? 'Choose an agent' : s.dlg === 'model' ? 'Choose the advisor model' : s.launchMode === 'advisor' ? 'Choose the advisor provider' : 'Choose a provider',
+      dlgMin: s.dlg === 'provider' ? '9rem' : '11rem',
+      dlgTiles: s.dlg === 'project' ? api.projects.map(p => ({ label: p.project_slug, meta: p.roster_count ? FORMAT.count(p.roster_count, 'agent') : 'any agent', iconUrl: FORMAT.iconUrl(p.project_icon_file), hasIcon: p.project_icon_present, plain: p.project_icon_present ? undefined : '', hasSwatch: false, on: s.project === p.project_slug ? 'true' : 'false', pick: () => this.pick('project', p.project_slug) }))
+        : s.dlg === 'agent' ? plan.agent_choices.map(c => ({ label: c.agent_choice_name, meta: c.agent_choice_kind === 'roster' ? FORMAT.count(c.agent_choice_meta_count, 'agent') : c.agent_plugin, plain: '', hasIcon: false, hasSwatch: false, on: s.agent === c.agent_choice ? 'true' : 'false', pick: () => this.pick('agent', c.agent_choice) }))
+        : s.dlg === 'model' ? (prov ? prov.models : []).map(m => ({ label: m, meta: m === prov.advisor_default_model ? 'advisor default · top model' : m === prov.agent_default_model ? 'agent default' : prov.provider_name, plain: '', hasIcon: false, hasSwatch: false, on: s.model === m ? 'true' : 'false', pick: () => this.pick('model', m) }))
+        : api.providers.map(p => ({ label: p.provider_name, meta: p.provider_vendor, swatch: FORMAT.seat(p.provider_name), hasIcon: false, hasSwatch: true, on: s.provider === p.provider_name ? 'true' : 'false', pick: () => this.pick('provider', p.provider_name) })),
+      selects: [sel('model', 'model', prov ? prov.models : []), sel('effort', !prov || prov.effort_supported ? 'effort' : 'effort · not used by ' + s.provider, api.effort_levels, (prov && !prov.effort_supported) || (claude && s.runtime)), sel('mode', 'execution mode', api.execution_modes)],
+      toggles: [
+        tog('cont', 'Continue', 'Resume the previous session (-Continue). Resume from history wins.'),
+        tog('monitor', 'Agent Teams mode', 'Monitored launch (-Monitor, menu [M])'),
+        tog('runtime', 'Custom Runtime', 'Launch-Runtime path, claude only (-Runtime)', !claude),
+        tog('kitty', 'Kitty remote control', 'Per-launch remote control socket (-KittyRemoteControl)'),
+        tog('collab', 'Synapse collab mode', 'Menu [S]; passed to Start-AgentSession as -Collab'),
+        tog('debug', 'Claude debug', 'Menu [B]; --debug on the next claude launch', !claude),
+        tog('wsl', 'WSL mode', 'Menu [W]; Windows hosts only', true)
+      ],
+      checks: [
+        { label: 'Project', value: s.project || 'not chosen', state: s.project ? 'done' : 'pending' },
+        { label: 'Agent', value: !s.agent ? 'not chosen' : s.agent === 'roster' ? 'all project agents · ' + n : ((plan.agent_choices.find(c => c.agent_choice === s.agent) || {}).agent_choice_name || s.agent.split(':')[1]), state: s.agent ? 'done' : 'pending' },
+        { label: 'Provider', value: !s.provider ? 'not chosen' : s.provider + ' · ' + s.model + (prov && prov.effort_supported ? ' · ' + s.effort : ''), state: !s.provider ? 'pending' : ref ? 'blocked' : 'done' },
+        { label: 'Instructions', value: !ready ? 'after the choices above' : FORMAT.bytes(plan.prompt_total_bytes) + (plan.prompt_over_warning ? ' · over 40 KB' : ''), state: !ready ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' }
+      ],
+      readyPulse: ready && !ref && !s.running && !run ? '' : undefined,
+      cantLaunch: !ready || s.running || !!ref ? true : undefined,
+      launchLabel: s.running ? 'Launching…' : !ready ? 'Launch' : s.launchMode === 'advisor' ? 'Launch the fleet advisor' : s.resume ? 'Resume session' : n > 1 ? 'Launch ' + n + ' agents' : 'Launch agent',
+      launch: () => this.launch(), resuming: !!s.resume, clearResume: () => this.update({ resume: '' }),
+      parts: plan.prompt_parts.map(p => Object.assign({}, p, { size: FORMAT.bytes(p.part_bytes) })),
+      shareLabel: plan.prompt_parts.map(p => p.part_name + ' ' + FORMAT.bytes(p.part_bytes)).join(', '),
+      sizeTone: plan.prompt_over_warning ? 'warning' : 'ok', sizeBadge: s.plan ? FORMAT.bytes(plan.prompt_total_bytes) + (plan.prompt_over_warning ? ' · over 40 KB' : ' · under 40 KB') : '',
+      stages: run ? run.stages : plan.launch_stages,
+      runOpen: s.runOpen, closeRun: () => this.setState({ runOpen: false }),
+      runDone: !!run && run.launch_state !== 'running', runOk: !!run && run.launch_state === 'complete' && !run.launch_has_error, runFailed: !!run && run.launch_state === 'failed',
+      runKicker: kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : s.project || '') + ' · ' + (run ? run.launch_provider_name : s.provider || ''),
+      runTitle: !run ? 'Launch' : run.launch_state === 'running' ? (kind === 'advisor' ? 'Launching the fleet advisor' : 'Launching') : run.launch_state === 'failed' ? 'Launch failed' : 'Launch complete',
+      synapseLabel: kind === 'advisor' ? 'Go to the fleet in Synapse' : 'Go to ' + ((run && run.launch_project_slug) || 'the project') + ' in Synapse',
+      synapseHref: SYNAPSE + (kind === 'advisor' || !run ? '' : '?project=' + encodeURIComponent(run.launch_project_slug)),
+      logFile: run ? run.log_file : api.log_file_today || '',
+      logState: !run ? 'waiting' : run.launch_state === 'running' ? 'following' : run.launch_state,
+      noLog: !run,
+      logLines: run ? run.log_lines.map(l => Object.assign({}, l, { tone: FORMAT.tone(l.log_severity), log_severity_label: FORMAT.severity(l.log_severity) })) : [],
+      termState: !run ? 'not started' : run.launch_state === 'running' ? 'launching' : run.launch_state === 'complete' ? 'on the fleet' : 'failed', termTone: !run ? 'quiet' : run.launch_state === 'running' ? 'warning' : run.launch_state === 'complete' ? 'ok' : 'critical',
+      sessions: api.sessions.map(r => Object.assign({}, r, { tone: r.session_state === 'running' ? 'ok' : 'quiet',
+        resume: () => !s.running && this.update({ launchMode: 'direct', project: r.project_slug, agent: r.agent_key, provider: r.provider_name, resume: r.seat_id, cont: false, runtime: false, run: null }) })),
+      apiError: s.apiError
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,805 @@
+{
+  "$comment": "Palimpsest data wiring for the mockup. Live routes, their paths and views are copied from palimpsest-v7 api/README.md (main, read Nov 18). Samples: palimpsest-v7@78c8035, with usage-daily, usage-daily-state, provider-usage-latest and adapter-status refreshed from the 2411365 capture. mode=mock reads samples; mode=live calls base_url. Routes marked needed do not exist in v7; their ids are mockup-only keys and v7 names them.",
+  "mode": "mock",
+  "base_url": "http://127.0.0.1:7771",
+  "samples_dir": "../mockup/samples/",
+  "default_range_days": 14,
+  "poll_seconds": {
+    "health": 15,
+    "adapter-status": 15,
+    "claude-rate-limits-live": 30,
+    "codex-rate-limits-live": 30,
+    "provider-usage-latest": 60
+  },
+  "routes": {
+    "adapter-status": {
+      "group": "adapter",
+      "method": "GET",
+      "path": "/api/adapter/status",
+      "params": {},
+      "sample": "samples/adapter-status.json",
+      "view": "api.adapter_status",
+      "status": "live"
+    },
+    "agent-activity-windows": {
+      "group": "agent",
+      "method": "GET",
+      "path": "/api/agent/activity-windows",
+      "params": {},
+      "sample": "samples/agent-activity-windows.json",
+      "view": "api.agent_activity_windows",
+      "status": "live"
+    },
+    "agent-context-latest": {
+      "group": "agent",
+      "method": "GET",
+      "path": "/api/agent/context-latest",
+      "params": {},
+      "sample": "samples/agent-context-latest.json",
+      "view": "api.agent_context_latest",
+      "status": "live"
+    },
+    "agent-sessions": {
+      "group": "agent",
+      "method": "GET",
+      "path": "/api/agent/sessions",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/agent-sessions.json",
+      "view": "api.agent_sessions",
+      "status": "live"
+    },
+    "agent-usage-daily": {
+      "group": "agent",
+      "method": "GET",
+      "path": "/api/agent/usage-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}",
+        "limit": "5"
+      },
+      "sample": "samples/agent-usage-daily.json",
+      "view": "api.agent_usage_daily",
+      "status": "live"
+    },
+    "block-composition": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/block-composition",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/block-composition.json",
+      "view": "api.claude_block_composition(from, to)",
+      "status": "live"
+    },
+    "cap-forensics-daily": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/cap-forensics-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}",
+        "limit": "200"
+      },
+      "sample": "samples/cap-forensics-daily.json",
+      "view": "api.claude_cap_forensics_daily(from, to)",
+      "status": "live"
+    },
+    "cap-forensics-intervals": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/cap-forensics-intervals",
+      "params": {
+        "from": "{from}",
+        "to": "{to}",
+        "limit": "500"
+      },
+      "sample": "samples/cap-forensics-intervals.json",
+      "view": "api.claude_cap_forensics_intervals(from, to)",
+      "status": "live"
+    },
+    "cap-forensics-weekly": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/cap-forensics-weekly",
+      "params": {
+        "from": "{from}",
+        "limit": "52"
+      },
+      "sample": "samples/cap-forensics-weekly.json",
+      "view": "api.claude_cap_forensics_weekly(from, to)",
+      "status": "live"
+    },
+    "claude-block-composition-daily": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/block-composition-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/claude-block-composition-daily.json",
+      "view": "api.claude_block_composition_daily",
+      "status": "live"
+    },
+    "claude-burn-by-agent": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/burn-by-agent",
+      "params": {},
+      "sample": "samples/claude-burn-by-agent.json",
+      "view": "api.claude_burn_by_agent",
+      "status": "live"
+    },
+    "claude-compactions": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/compactions",
+      "params": {},
+      "sample": "samples/claude-compactions.json",
+      "view": "api.claude_compactions",
+      "status": "live"
+    },
+    "claude-context-samples": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/context-samples",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/claude-context-samples.json",
+      "view": "api.claude_context_samples",
+      "status": "live"
+    },
+    "claude-context-sessions": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/context-sessions",
+      "params": {},
+      "sample": "samples/claude-context-sessions.json",
+      "view": "api.claude_context_sessions",
+      "status": "live"
+    },
+    "claude-rate-limits-live": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/rate-limits-live",
+      "params": {},
+      "sample": "samples/claude-rate-limits-live.json",
+      "view": "api.claude_rate_limits_live",
+      "status": "live"
+    },
+    "claude-session-daily": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/session-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}",
+        "limit": "5"
+      },
+      "sample": "samples/claude-session-daily.json",
+      "view": "api.claude_session_daily",
+      "status": "live"
+    },
+    "claude-session-interval": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/session-interval",
+      "params": {
+        "session_id": "{session_id}",
+        "since_epoch": "{since_epoch}"
+      },
+      "sample": "samples/claude-session-interval.json",
+      "view": "api.claude_session_interval",
+      "status": "live"
+    },
+    "claude-session-windows": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/session-windows",
+      "params": {},
+      "sample": "samples/claude-session-windows.json",
+      "view": "api.claude_session_windows",
+      "status": "live"
+    },
+    "claude-sessions": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/sessions",
+      "params": {},
+      "sample": null,
+      "view": "api.claude_sessions",
+      "status": "live",
+      "sample_note": "No sample file: response is 4.9–27 MB or withheld (see API_SAMPLES_INDEX.md)."
+    },
+    "claude-token-check-alerts": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/token-check-alerts",
+      "params": {},
+      "sample": "samples/claude-token-check-alerts.json",
+      "view": "api.claude_token_check_alerts",
+      "status": "live"
+    },
+    "claude-token-check-daily": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/token-check-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/claude-token-check-daily.json",
+      "view": "api.claude_token_check_daily",
+      "status": "live"
+    },
+    "claude-token-check-models": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/token-check-models",
+      "params": {},
+      "sample": "samples/claude-token-check-models.json",
+      "view": "api.claude_token_check_models",
+      "status": "live"
+    },
+    "claude-usage-latest": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/usage-latest",
+      "params": {},
+      "sample": "samples/claude-usage-latest.json",
+      "view": "api.claude_usage_latest (+ _quota, _windows, _window_behaviors, _window_items)",
+      "status": "live"
+    },
+    "codex-context-samples": {
+      "group": "codex",
+      "method": "GET",
+      "path": "/api/codex/context-samples",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/codex-context-samples.json",
+      "view": "api.codex_context_samples",
+      "status": "live"
+    },
+    "codex-context-sessions": {
+      "group": "codex",
+      "method": "GET",
+      "path": "/api/codex/context-sessions",
+      "params": {},
+      "sample": null,
+      "view": "api.codex_context_sessions",
+      "status": "live",
+      "sample_note": "No sample file: response is 4.9–27 MB or withheld (see API_SAMPLES_INDEX.md)."
+    },
+    "codex-rate-limits-live": {
+      "group": "codex",
+      "method": "GET",
+      "path": "/api/codex/rate-limits-live",
+      "params": {},
+      "sample": "samples/codex-rate-limits-live.json",
+      "view": "api.codex_rate_limits_live",
+      "status": "live"
+    },
+    "codex-session-daily": {
+      "group": "codex",
+      "method": "GET",
+      "path": "/api/codex/session-daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}",
+        "limit": "5"
+      },
+      "sample": "samples/codex-session-daily.json",
+      "view": "api.codex_session_daily",
+      "status": "live"
+    },
+    "codex-session-interval": {
+      "group": "codex",
+      "method": "GET",
+      "path": "/api/codex/session-interval",
+      "params": {
+        "session_id": "{session_id}",
+        "since_epoch": "{since_epoch}"
+      },
+      "sample": "samples/codex-session-interval.json",
+      "view": "api.codex_session_interval",
+      "status": "live"
+    },
+    "collector-runs": {
+      "group": "collector",
+      "method": "GET",
+      "path": "/api/collector/runs",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/collector-runs.json",
+      "view": "api.collector_runs",
+      "status": "live"
+    },
+    "collector-status": {
+      "group": "collector",
+      "method": "GET",
+      "path": "/api/collector/status",
+      "params": {},
+      "sample": "samples/collector-status.json",
+      "view": "api.collector_status",
+      "status": "live"
+    },
+    "component-health": {
+      "group": "component",
+      "method": "GET",
+      "path": "/api/component/health",
+      "params": {},
+      "sample": "samples/component-health.json",
+      "view": "api.component_health",
+      "status": "live"
+    },
+    "corpus-cortex-sessions": {
+      "group": "corpus",
+      "method": "GET",
+      "path": "/api/corpus/cortex-sessions",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/corpus-cortex-sessions.json",
+      "view": "api.corpus_cortex_sessions",
+      "status": "live"
+    },
+    "corpus-coverage": {
+      "group": "corpus",
+      "method": "GET",
+      "path": "/api/corpus/coverage",
+      "params": {},
+      "sample": "samples/corpus-coverage.json",
+      "view": "api.corpus_coverage",
+      "status": "live"
+    },
+    "engine-commands": {
+      "group": "engine",
+      "method": "GET",
+      "path": "/api/engine/commands",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/engine-commands.json",
+      "view": "api.engine_commands",
+      "status": "live"
+    },
+    "engine-runs": {
+      "group": "engine",
+      "method": "GET",
+      "path": "/api/engine/runs",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/engine-runs.json",
+      "view": "api.engine_runs",
+      "status": "live"
+    },
+    "sweeps": {
+      "group": "engine",
+      "method": "GET",
+      "path": "/api/sweeps",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/sweeps.json",
+      "view": "api.sweeps",
+      "status": "live"
+    },
+    "ingest-failures": {
+      "group": "ingest",
+      "method": "GET",
+      "path": "/api/ingest/failures",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/ingest-failures.json",
+      "view": "api.ingest_failures",
+      "status": "live"
+    },
+    "ingest-file-state": {
+      "group": "ingest",
+      "method": "GET",
+      "path": "/api/ingest/file-state",
+      "params": {},
+      "sample": null,
+      "view": "api.ingest_file_state",
+      "status": "live",
+      "sample_note": "No sample file: response is 4.9–27 MB or withheld (see API_SAMPLES_INDEX.md)."
+    },
+    "provider-quota-capture-gaps": {
+      "group": "provider",
+      "method": "GET",
+      "path": "/api/provider/quota-capture-gaps",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/provider-quota-capture-gaps.json",
+      "view": "api.provider_quota_capture_gaps",
+      "status": "live"
+    },
+    "provider-usage-latest": {
+      "group": "provider",
+      "method": "GET",
+      "path": "/api/provider-usage/latest",
+      "params": {},
+      "sample": "samples/provider-usage-latest.json",
+      "view": "api.provider_usage_latest_buckets, api.claude_usage_latest, api.provider_quota_limits",
+      "status": "live"
+    },
+    "source-file-changes": {
+      "group": "source",
+      "method": "GET",
+      "path": "/api/source/file-changes",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/source-file-changes.json",
+      "view": "api.source_file_changes",
+      "status": "live"
+    },
+    "source-keys": {
+      "group": "source",
+      "method": "GET",
+      "path": "/api/source/keys",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/source-keys.json",
+      "view": "api.source_keys",
+      "status": "live"
+    },
+    "synapse-conversation-bounds": {
+      "group": "synapse",
+      "method": "GET",
+      "path": "/api/synapse/conversation-bounds",
+      "params": {
+        "source": "claude",
+        "conversation_id": "{conversation_id}"
+      },
+      "sample": "samples/synapse-conversation-bounds.json",
+      "view": "api.synapse_conversation_bounds",
+      "status": "live"
+    },
+    "synapse-tool-calls": {
+      "group": "synapse",
+      "method": "GET",
+      "path": "/api/synapse/tool-calls",
+      "params": {
+        "source": "claude",
+        "limit": "5"
+      },
+      "sample": "samples/synapse-tool-calls.json",
+      "view": "api.synapse_tool_calls",
+      "status": "live"
+    },
+    "health": {
+      "group": "system",
+      "method": "GET",
+      "path": "/api/health",
+      "params": {},
+      "sample": "samples/health.json",
+      "view": "api.health",
+      "status": "live"
+    },
+    "routes": {
+      "group": "system",
+      "method": "GET",
+      "path": "/api/routes",
+      "params": {},
+      "sample": "samples/routes.json",
+      "view": null,
+      "status": "live"
+    },
+    "usage-burn": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/burn",
+      "params": {
+        "project_path": "{project_path}"
+      },
+      "sample": "samples/usage-burn.json",
+      "view": "api.usage_burn",
+      "status": "live"
+    },
+    "usage-daily": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/daily",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-daily.json",
+      "view": "api.usage_daily",
+      "status": "live"
+    },
+    "usage-daily-state": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/daily-state",
+      "params": {},
+      "sample": "samples/usage-daily-state.json",
+      "view": "api.usage_daily_state",
+      "status": "live"
+    },
+    "v6-migrated-files": {
+      "group": "v6",
+      "method": "GET",
+      "path": "/api/v6/migrated-files",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/v6-migrated-files.json",
+      "view": "api.v6_migrated_files",
+      "status": "live"
+    },
+    "v6-migration-runs": {
+      "group": "v6",
+      "method": "GET",
+      "path": "/api/v6/migration-runs",
+      "params": {
+        "limit": "5"
+      },
+      "sample": "samples/v6-migration-runs.json",
+      "view": "api.v6_migration_runs",
+      "status": "live"
+    },
+    "usage-summary": {
+      "group": "usage",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": "samples/usage-summary.json",
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-daily-by-source": {
+      "group": "usage",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": "samples/usage-daily-by-source.json",
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "projects": {
+      "group": "usage",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": "samples/projects.json",
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-cost-by-model": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-flow": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-calendar": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-daily-by-model": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "tool-outcomes": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "hook-activity": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-by-project": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-daily-by-date": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "db-tables": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-cost-daily-by-provider": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "audit-project-attribution": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "audit-session-titles": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "audit-subagent-metadata": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "audit-index-freshness": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "corpus-totals": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "alert-counts": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "db-size": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "engine-host": {
+      "group": "proposed",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": null,
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "usage-lanes": {
+      "group": "usage",
+      "method": "GET",
+      "path": null,
+      "params": {},
+      "sample": "samples/usage-lanes.json",
+      "status": "needed",
+      "view": null,
+      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+    },
+    "claude-alerts": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/claude/alerts",
+      "params": {},
+      "sample": null,
+      "sample_note": "No sample in the 78c8035 set (it timed out then); main has claude-alerts.json.",
+      "status": "live",
+      "view": "api.claude_alerts"
+    }
+  },
+  "naming": "view api.<scope>_<subject> is served at /api/<scope>/<subject>, underscores in the subject written as hyphens (palimpsest-v7 api/README.md)",
+  "envelope": {
+    "list": [
+      "rows",
+      "returned",
+      "available",
+      "offset",
+      "complete",
+      "next_offset"
+    ],
+    "error": "{ok:false, error:{code, message}}",
+    "error_codes": {
+      "400": "invalid_input",
+      "404": "not_found",
+      "500": "internal_error",
+      "503": "database_unavailable",
+      "504": "query_timeout"
+    },
+    "source": "palimpsest-v7 api/README.md"
+  }
+}

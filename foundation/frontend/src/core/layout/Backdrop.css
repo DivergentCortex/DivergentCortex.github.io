@@ -1,0 +1,99 @@
+/* The shared scene behind every page, cut from one master artwork. Sits beneath its parent's content; the parent is positioned and isolated. */
+.cortex-backdrop {
+  --backdrop-light: var(--cortex-door-light-threshold);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--cortex-void);
+}
+.cortex-backdrop[data-light='frost'] { --backdrop-light: var(--cortex-door-light-frost); }
+.cortex-backdrop[data-light='verdant'] { --backdrop-light: var(--cortex-door-light-verdant); }
+.cortex-backdrop[data-light='sodium'] { --backdrop-light: var(--cortex-door-light-sodium); }
+
+.cortex-backdrop__atmosphere,
+.cortex-backdrop__floor,
+.cortex-backdrop__pillars-left,
+.cortex-backdrop__pillars-right { background-image: url('./backdrop.png'); background-repeat: no-repeat; }
+
+.cortex-backdrop__atmosphere {
+  position: absolute;
+  inset: -8%;
+  background-position: center 40%;
+  background-size: cover;
+  filter: blur(28px) brightness(0.5) saturate(1.25);
+  transform: scale(1.15);
+}
+.cortex-backdrop__atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 40%, color-mix(in srgb, var(--cortex-void) 70%, transparent) 85%, var(--cortex-void));
+}
+
+.cortex-backdrop__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background-position: center bottom;
+  background-size: 100% auto;
+  filter: blur(2px) brightness(0.75);
+  mask-image: linear-gradient(to bottom, transparent, #000 45%);
+}
+
+.cortex-backdrop__pillars-left,
+.cortex-backdrop__pillars-right {
+  position: absolute;
+  bottom: 6%;
+  height: 64%;
+  filter: brightness(0.95) blur(0.6px);
+  mask-composite: intersect;
+}
+.cortex-backdrop__pillars-left {
+  left: 3%;
+  aspect-ratio: 175 / 380;
+  background-size: 400% auto;
+  background-position: 0% 68.7%;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, #000 70%, transparent);
+}
+.cortex-backdrop__pillars-right {
+  right: 3%;
+  aspect-ratio: 155 / 380;
+  background-size: 451.6% auto;
+  background-position: 100% 68.7%;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to left, #000 70%, transparent);
+}
+
+.cortex-backdrop__fog {
+  position: absolute;
+  inset: -20% -30%;
+  background:
+    radial-gradient(ellipse 40% 22% at 28% 72%, color-mix(in srgb, var(--cortex-far-sodium) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 72% 42%, color-mix(in srgb, var(--backdrop-light) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 18% at 50% 88%, color-mix(in srgb, var(--cortex-steel) 8%, transparent), transparent 70%);
+  filter: blur(24px);
+  transition: background 900ms var(--cortex-ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cortex-backdrop__fog { animation: cortex-backdrop-haze 38s ease-in-out infinite alternate; }
+}
+@keyframes cortex-backdrop-haze {
+  from { transform: translate3d(-6%, 1%, 0); }
+  to { transform: translate3d(6%, -1%, 0); }
+}
+
+/* Dense pages sit over a darker scene. */
+.cortex-backdrop[data-dim]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--cortex-void) 58%, transparent);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cortex-backdrop > * { display: none; }
+  .cortex-backdrop[data-dim]::after { content: none; }
+}

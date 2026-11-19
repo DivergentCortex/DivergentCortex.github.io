@@ -1,0 +1,15 @@
+.cortex-tooltip {
+  background: var(--cortex-surface-elevated);
+  color: var(--cortex-text-primary);
+  font-family: var(--cortex-font-mono);
+  font-size: var(--cortex-text-data);
+  line-height: var(--cortex-leading-data);
+  font-variant-numeric: tabular-nums;
+  padding: var(--cortex-space-sm);
+  border: var(--cortex-hairline) solid var(--cortex-blue-ash);
+  border-radius: var(--cortex-radius-md);
+  max-width: min(65ch, 90dvw);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  z-index: var(--cortex-layer-tooltip);
+}

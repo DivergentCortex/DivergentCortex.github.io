@@ -1,0 +1,577 @@
+{
+  "career-vulture": {
+    "section": "Cortex",
+    "description": "Placement hunting plugin",
+    "modules": [],
+    "name": "Career Vulture",
+    "path": "/home/operator/projects/cortex-plugins/career-vulture",
+    "icon": "img/Myelindrite_Project_Media/icons/512/career-vulture.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "runtimeModel": "Qwen3.5-9B-DeepSeek-V4-Flash-MTP-Q4_K_M.gguf",
+    "runtimeBaseUrl": "http://127.0.0.1:8080",
+    "runtimeServerRoot": "/home/operator/projects/local-llm-rig"
+  },
+  "transcript-inventory": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "LocalTools",
+    "description": "AI chat transcript corpus: format catalog, samples and inventory for indexer adapters",
+    "modules": [],
+    "name": "Transcript Inventory",
+    "path": "/home/operator/Claude/transcript_inventory",
+    "icon": null
+  },
+  "comfyui": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:comfyui-architect"
+    ],
+    "section": "LocalTools",
+    "description": "Fleet's ComfyUI generative-media workflow specialist (node-graph image/video/audio/3D generation)",
+    "modules": [],
+    "name": "ComfyUI",
+    "path": "/home/operator/projects/img_gen",
+    "icon": "img/Myelindrite_Project_Media/icons/512/comfyui.png"
+  },
+  "cortex-codex": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:the-doctor"
+    ],
+    "section": "Cortex",
+    "description": "Plug-in for launching Codex into review mode, using and based on the OpenAI released plug-in functionality for Claude.Modified specifically for Codex within our environment.",
+    "modules": [],
+    "name": "Cortex Codex",
+    "path": "/home/operator/projects/cortex-plugins/cortex-codex",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-codex.png"
+  },
+  "cortex-caledon": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "caledon:janus-caledon"
+    ],
+    "section": "Cortex",
+    "description": "Workspace and tools for the Git Caledon agent that vets repos for unwanted commited secrets, license violations, and other policy infractions",
+    "modules": [],
+    "name": "Cortex Caledon",
+    "path": "/home/operator/projects/cortex-plugins/caledon",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-caledon.png"
+  },
+  "cortex-mcp": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "MCP server workspace root for new server builds and cross-server work",
+    "modules": [],
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "name": "Cortex MCP Root",
+    "path": "/home/operator/projects/cortex-mcp",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-mcp.png"
+  },
+  "chrome-devtools-mcp": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:mcp-developer",
+      "cortex-toolbox:typescript-expert"
+    ],
+    "section": "Cortex",
+    "description": "Local fork of the upstream Chrome DevTools MCP server with the fleet agent-window scoping; never pushed to its public origin",
+    "modules": [],
+    "name": "Chrome DevTools MCP",
+    "path": "/home/operator/projects/cortex-mcp/chrome-devtools-mcp",
+    "icon": null
+  },
+  "divergentcortex-marketplace": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Plugin marketplace workspace root: marketplace manifest, staging and refresh scripts, and the plugin entries that point at the plugin repositories",
+    "modules": [],
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "name": "DivergentCortex Marketplace",
+    "path": "/home/operator/projects/divergentcortex-marketplace",
+    "icon": null
+  },
+  "cortex-plugins": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Plugin workspace root: plugin repositories side by side, plugin packaging script and its config, cross-plugin work",
+    "modules": [],
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "name": "Cortex Plugins Root",
+    "path": "/home/operator/projects/cortex-plugins",
+    "icon": null
+  },
+  "cortex-murmur": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "LocalTools",
+    "description": "Push-to-talk voice dictation for Linux (offline, auto-detect hardware, accurate model selection)",
+    "modules": [],
+    "name": "Cortex Murmur",
+    "path": "/home/operator/projects/cortex-murmur",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-murmur.png"
+  },
+  "cortex-pg": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "PostgreSQL MCP server",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "modules": [],
+    "name": "Cortex-PG",
+    "path": "/home/operator/projects/cortex-mcp/cortex-pg",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-pg.png"
+  },
+  "cortex-axon": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:axon-maestro",
+      "cortex-toolbox:mcp-developer"
+    ],
+    "section": "Cortex",
+    "description": "Filesystem and process MCP server",
+    "modules": [],
+    "name": "Cortex Axon",
+    "path": "/home/operator/projects/cortex-mcp/cortex-axon",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-axon.png"
+  },
+  "cortex-modules": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Fleet Standards Code Modules for all projects",
+    "modules": [],
+    "changelog": {
+      "sub_changelogs": true,
+      "roots": [
+        "py/*",
+        "ts/*",
+        "sh/*",
+        "js/*",
+        "ps/*"
+      ]
+    },
+    "name": "Cortex Modules",
+    "path": "/home/operator/projects/modules",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-modules.png"
+  },
+  "cortex-toolbox": {
+    "section": "Cortex",
+    "description": "Fleet Skills and Agents",
+    "modules": [],
+    "name": "Cortex Toolbox",
+    "path": "/home/operator/projects/cortex-plugins/cortex-toolbox",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-toolbox.png",
+    "agents": [
+      "myelindrite:synapse-advisor",
+      "cortex-toolbox:the-mentor",
+      "cortex-toolbox:the-doctor"
+    ]
+  },
+  "corvex": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Corvex: AI slop detector built as an engineering-integrity scanner (structural, behavioral deception, architectural contamination)",
+    "modules": [],
+    "name": "Corvex",
+    "path": "/home/operator/projects/corvex",
+    "icon": null
+  },
+  "dbdowser": {
+    "section": "PowerShell",
+    "description": "Read-only PostgreSQL database explorer and report module",
+    "modules": [],
+    "name": "DbDowser",
+    "path": "/home/operator/projects/DbDowser",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:powershell-module-architect"
+    ]
+  },
+  "dowser": {
+    "section": "PowerShell",
+    "description": "Filesystem forensics module",
+    "modules": [],
+    "name": "Dowser",
+    "path": "/home/operator/projects/Dowser",
+    "icon": "img/Myelindrite_Project_Media/icons/512/dowser.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:powershell-module-architect"
+    ]
+  },
+  "general-scripts": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "PowerShell",
+    "description": "Enterprise PowerShell script library",
+    "modules": [],
+    "name": "General Scripts",
+    "path": "/home/operator/projects/General_Scripts",
+    "icon": "img/Myelindrite_Project_Media/icons/512/general-scripts.png"
+  },
+  "hermes": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:hermes-specialist"
+    ],
+    "section": "Cortex",
+    "description": "Local general-purpose agent peer (NousResearch/hermes-agent), own inference rig, fleet MCP and skill parity",
+    "modules": [],
+    "name": "Hermes",
+    "path": "/home/operator/.hermes",
+    "icon": "img/Myelindrite_Project_Media/icons/512/hermes.png"
+  },
+  "liber-aerie": {
+    "section": "Cortex",
+    "description": "Research intelligence plugin",
+    "modules": [],
+    "name": "Liber Aerie",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "path": "/home/operator/projects/cortex-plugins/liber-aerie",
+    "icon": "img/Myelindrite_Project_Media/icons/512/liber-aerie.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "local-commit": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:javascript-expert"
+    ],
+    "section": "LocalTools",
+    "description": "VS Code extension that writes a commit message from the real staged diff using the local-llm-rig llama.cpp server (process LLM-RIG), loading the model on demand and unloading it when idle",
+    "modules": [],
+    "name": "Local Commit",
+    "path": "/home/operator/projects/local-commit"
+  },
+  "mathematician": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Claude Code plugin scaffold auditing an existing transcript indexer's token and cost math via a Seneschal-governed blind multi-agent team, an isolated oracle, adversarial mutation tests, and exact reconciliation; not a calculator itself, adapters unconfigured (fail-closed) until integrated with a real production system",
+    "modules": [],
+    "name": "Mathematician",
+    "path": "/home/operator/projects/cortex-plugins/mathematician",
+    "icon": "img/Myelindrite_Project_Media/icons/512/mathematician.png"
+  },
+  "OBS": {
+    "section": "Cortex",
+    "description": "Project for recording demos, primarily with the synapse and terminals, for demonstration on multi-agent workflows through the synapse for GitHub.",
+    "modules": [],
+    "name": "OBS",
+    "path": "/home/operator/projects/OBS",
+    "icon": "img/Myelindrite_Project_Media/icons/512/OBS.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:obs-director"
+    ]
+  },
+  "reckoner": {
+    "section": "Cortex",
+    "description": "B & R Auto Wreckers has a particularly horrible public facing web interface and this attempts to bridget he gap in searching vehicles in their inventory.",
+    "modules": [],
+    "name": "reckoner",
+    "path": "/home/operator/projects/b&r",
+    "icon": "/home/operator/projects/b&r/img/edf00852-4d25-463c-8f3b-32bd9658622e.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "rig-dashboard": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "LocalTools",
+    "description": "Live GPU/CPU/RAM monitoring dashboard for the LLM rig (systemd service), with a completed but not yet deployed FastAPI collector plus React/TypeScript/Vite cockpit rewrite",
+    "modules": [],
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "name": "Rig Dashboard",
+    "path": "/home/operator/projects/local-llm-rig",
+    "icon": "img/Myelindrite_Project_Media/icons/512/rig-dashboard.png"
+  },
+  "myelindrite": {
+    "section": "Fleet",
+    "description": "System prompt launcher and project registry",
+    "modules": [],
+    "name": "myelindrite",
+    "path": "/home/operator/projects/cortex-plugins/myelindrite",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "myelindrite:myelind-maestro"
+    ]
+  },
+  "number_predictions": {
+    "section": "LocalTools",
+    "description": "Lottery draw-history pipeline, statistical analysis, and prediction tool across 8 games, with a PySide6 desktop GUI",
+    "modules": [],
+    "name": "Number Predictions",
+    "path": "/home/operator/myenv/number_predictions",
+    "icon": "img/Myelindrite_Project_Media/icons/512/number_predictions.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "palimpsest": {
+    "section": "Cortex",
+    "description": "Multi-source AI conversation corpus (indexer, search, provenance)",
+    "modules": [],
+    "name": "Palimpsest",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "path": "/home/operator/projects/palimpsest",
+    "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "palimpsest-v7": {
+    "section": "Cortex",
+    "description": "Palimpsest v7 rebuild on PostgreSQL: one provider-blind indexer engine, per-provider folders (transcripts, live per-agent capture, usage), all calculation in documented views",
+    "modules": [],
+    "name": "Palimpsest v7",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "path": "/home/operator/projects/cortex-mcp/palimpsest-v7",
+    "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "mcp-connection-manager": {
+    "section": "Cortex",
+    "description": "Standalone global MCP server that reconnects a Claude Code or Antigravity seat's MCP servers on demand, for the seat itself or for a seat in the same project via its advisor",
+    "modules": [],
+    "name": "MCP Connection Manager",
+    "path": "/home/operator/projects/cortex-mcp/mcp-connection-manager",
+    "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "sccm-client-health": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "PowerShell",
+    "description": "SCCM client diagnostics and remediation",
+    "modules": [],
+    "name": "SCCM Client Health",
+    "path": "/home/operator/projects/Tools/_SccmClientHealth",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-client-health.png"
+  },
+  "sccm-lab": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:sccm-engineer"
+    ],
+    "section": "PowerShell",
+    "description": "GOAD-built SCCM and Active Directory test environment (4 Windows Server 2019 VMs on VirtualBox, domain sccm.lab, site P01) used to exercise the SccmScripts cm_* modules against a real ConfigMgr site; standalone project holding installer, docs, and VM state in one root",
+    "modules": [],
+    "name": "SCCM Lab",
+    "path": "/home/operator/lab",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-lab.png"
+  },
+  "sccm-toolkit": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:powershell-5-expert"
+    ],
+    "section": "PowerShell",
+    "description": "Public-portfolio PowerShell 5.1 SCCM/ConfigMgr administration module (field scripts 2022-2026), mid-rework campaign bringing every script to one shared standard",
+    "modules": [],
+    "name": "SccmToolkit",
+    "path": "/home/operator/projects/SccmScripts/SccmToolkit",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-toolkit.png"
+  },
+  "sccm_scripts": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:powershell-5-expert"
+    ],
+    "section": "PowerShell",
+    "description": "HP Inc. production ConfigMgr/SCCM automation (packaging, deployments, collections, distribution points, client remediation), currently under development without live environment validation access",
+    "modules": [],
+    "name": "SccmScripts",
+    "path": "/home/operator/projects/SccmScripts",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm_scripts.png"
+  },
+  "script_mgmt": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "cortex-toolbox:powershell-module-architect"
+    ],
+    "section": "PowerShell",
+    "description": "PowerShell script management with static project inventory and dot-source dependency analysis",
+    "modules": [],
+    "name": "Script-Management",
+    "path": "/home/operator/projects/Script_Mgmt",
+    "icon": "img/Myelindrite_Project_Media/icons/512/script_mgmt.png"
+  },
+  "warden": {
+    "section": "Cortex",
+    "description": "MCP plugin that registers lost or stolen items and sweeps marketplaces for candidate-match listings, surfaced strictly for human review",
+    "modules": [],
+    "name": "Warden",
+    "path": "/home/operator/projects/cortex-plugins/warden",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "write-log": {
+    "section": "PowerShell",
+    "description": "CMTrace-compatible PowerShell logging module (DivergentCortex.Witness) consumed by fleet PowerShell automation",
+    "modules": [],
+    "name": "Write-Log",
+    "path": "/home/operator/projects/Write-Log",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "curts_resumes": {
+    "section": "Cortex",
+    "description": "Career Vulture candidate root: resumes, cover letters, application folders, reports, and the pipeline database. Paired with the career-vulture plugin.",
+    "modules": [],
+    "name": "Curts Resumes",
+    "path": "/home/operator/projects/curts_resumes",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "semantic-reservations-vitrine": {
+    "section": "Cortex",
+    "description": "Public presentation site for the Semantic Reservations paper series",
+    "modules": [],
+    "name": "Semantic Reservations Vitrine",
+    "path": "/home/operator/projects/Symantic-Reservations-Vitrine",
+    "icon": "img/Myelindrite_Project_Media/icons/512/semantic-reservations-vitrine.png",
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "caledon:showcase-architect"
+    ]
+  },
+  "cortex-ventures": {
+    "section": "Cortex",
+    "description": "Revenue opportunity research, validation, and automated business experiments using DivergentCortex capabilities.",
+    "modules": [],
+    "name": "Cortex Ventures",
+    "path": "/home/operator/projects/cortex-ventures",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ]
+  },
+  "cortex-visage": {
+    "section": "Cortex",
+    "description": "Canonical Divergent Cortex design system, shared React application foundation, reusable UI components, and fleet-wide frontend standards.",
+    "modules": [],
+    "name": "Cortex Visage",
+    "changelog": {
+      "sub_changelogs": true
+    },
+    "path": "/home/operator/projects/visage",
+    "icon": "/home/operator/projects/cortex-plugins/myelindrite/img/myelindrite_main_01.png",
+    "agents": [
+      "myelindrite:synapse-advisor",
+      "cortex-toolbox:the-scenographer",
+      "cortex-toolbox:the-horologist",
+      "cortex-toolbox:api-engineer",
+      "cortex-toolbox:backend-architect",
+      "cortex-toolbox:visage-excavator"
+    ]
+  },
+  "metanoia": {
+    "section": "Cortex",
+    "description": "Founding and publishing workspace for a political movement about worker standing in AI-driven economic transitions: founding document, sourced research reports, evidence collections and drafts",
+    "modules": [],
+    "name": "Metanoia",
+    "path": "/home/operator/projects/metanoia",
+    "icon": null,
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "team": [
+      "liber-aerie:verity-vulture"
+    ]
+  },
+  "projects": {
+    "agents": [
+      "myelindrite:synapse-advisor"
+    ],
+    "section": "Cortex",
+    "description": "Projects root: every repository under ~/projects, for cross-repository commit monitoring, syncing and housekeeping from VS Code. Registered projects nested under it keep their own slug.",
+    "modules": [],
+    "name": "Projects Root",
+    "path": "/home/operator/projects",
+    "icon": null
+  }
+}
