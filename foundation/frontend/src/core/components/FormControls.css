@@ -166,3 +166,36 @@ select.cortex-select { appearance: none; width: auto; display: inline-block; fle
 
 /* Proposed (handoff): a disabled native select is still visibly a dropdown: it keeps its face and caret, dimmed. */
 select.cortex-select:disabled { background-image: linear-gradient(45deg, transparent 50%, var(--cortex-mist) 50%), linear-gradient(135deg, var(--cortex-mist) 50%, transparent 50%), var(--cortex-control-recess); opacity: var(--cortex-control-disabled-opacity); }
+
+
+/* A16 (operator, Nov 18): no flat hairline boxes. Text fields and the composer are recessed wells cut into the stone;
+   selects are raised keys on the control face with a bevel and depth. Focus lights the Threshold edge.
+   Every page gets this; no page restyles a field. */
+.cortex-input:not([type='checkbox']):not([type='radio']):not([type='range']), .cortex-composer {
+  border: 0;
+  border-radius: var(--cortex-radius-md);
+  background-color: var(--cortex-void);
+  background-image: var(--cortex-control-recess);
+  box-shadow: var(--cortex-control-inset);
+  transition: box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cortex-composer .cortex-textarea { background: transparent; border: 0; }
+select.cortex-select {
+  border: 0;
+  border-radius: var(--cortex-radius-md);
+  box-shadow: var(--cortex-control-depth), var(--cortex-control-bevel);
+  transition: box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+select.cortex-select:hover:not(:disabled) {
+  transform: translateY(var(--cortex-control-lift));
+  box-shadow: var(--cortex-control-depth-hover), var(--cortex-control-bevel), inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-luminous);
+}
+select.cortex-select:active:not(:disabled) { transform: translateY(var(--cortex-control-press)); box-shadow: var(--cortex-control-inset); }
+.cortex-input:not([type='checkbox']):not([type='radio']):not([type='range']):focus-visible, .cortex-composer:focus-within, select.cortex-select:focus-visible {
+  outline: none;
+  box-shadow: var(--cortex-control-inset), 0 0 0 var(--cortex-stripe) var(--cortex-threshold-luminous), 0 0 var(--cortex-glow-compact) var(--cortex-control-light-focus);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cortex-input, .cortex-composer, select.cortex-select { transition: none; }
+  select.cortex-select:hover:not(:disabled), select.cortex-select:active:not(:disabled) { transform: none; }
+}
