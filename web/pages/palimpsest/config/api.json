@@ -776,8 +776,7 @@
       "method": "GET",
       "path": "/api/claude/alerts",
       "params": {},
-      "sample": null,
-      "sample_note": "No sample in the 78c8035 set (it timed out then); main has claude-alerts.json.",
+      "sample": "samples/claude-alerts.json",
       "status": "live",
       "view": "api.claude_alerts"
     }
