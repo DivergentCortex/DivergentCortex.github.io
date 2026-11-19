@@ -1,8 +1,7 @@
 name: Deploy Pages
 
 on:
-  push:
-    branches: [preview/myelindrite]
+  # Manual only. Pushing to main never publishes. Run this workflow by hand to deploy.
   workflow_dispatch:
 
 jobs:
