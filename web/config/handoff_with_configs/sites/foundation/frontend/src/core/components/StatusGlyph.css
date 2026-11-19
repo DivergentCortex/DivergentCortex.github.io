@@ -1,6 +1,0 @@
-.cortex-status-glyph { display: inline-flex; flex: none; align-items: baseline; gap: var(--cortex-space-xs); color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); white-space: nowrap; }
-.cortex-status-glyph[data-kind='working'] { color: var(--cortex-status-ok); }
-.cortex-status-glyph[data-kind='reviewing'] { color: var(--cortex-data-frost); }
-.cortex-status-glyph[data-kind='stalling'] { color: var(--cortex-status-warning); }
-.cortex-status-glyph[data-kind='stuck'] { color: var(--cortex-status-critical-bright); }
-.cortex-status-glyph[data-kind='unknown'] { color: var(--cortex-steel-bright); }
