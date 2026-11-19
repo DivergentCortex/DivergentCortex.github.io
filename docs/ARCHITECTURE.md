@@ -19,7 +19,7 @@ The GitHub Pages workflow assembles the site from the repository and deploys onl
 
 ## Design and handoff material
 
-The private Visage repository owns the current design and page contracts. This showcase documents its own static pages, configuration, data, and deployment here. The handoff files retained below record earlier specifications and unfinished work; they are not independent replacements for the Visage contracts.
+The private Visage repository owns the current design and page contracts. The [Visage instruction collection](VISAGE_INSTRUCTIONS.md) preserves the design handoff and unresolved instructions for transfer. This showcase documents its own static pages, configuration, data, and deployment here. The handoff files retained below record earlier specifications and unfinished work; they are not independent replacements for the Visage contracts.
 
 [DESIGN.md](DESIGN.md) and [VISAGE_STANDARDS.md](VISAGE_STANDARDS.md) carry the inherited design direction. Area specifications and handoff records are indexed in [INDEX.md](INDEX.md). They may describe the private Visage implementation or proposed work; their presence does not establish that a feature is implemented in this static demo.
 

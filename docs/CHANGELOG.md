@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Absorbed the historical Visage briefing into the instruction collection and preserved its original in the local archive.
+
+- Collected the Visage design and implementation handoff instructions with their detailed source text, identifier substitutions, provenance, and current card-help direction.
+
 - Preserved the historical Palimpsest screen inventory in this changelog and archived its standalone copy.
 
 - Identified Visage as the design and page-contract owner and recorded the current conflict in the card-help wording.
