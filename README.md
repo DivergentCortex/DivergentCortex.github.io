@@ -9,7 +9,7 @@ This folder mirrors `sites/` in DivergentCortex/visage. Each mockup sits in the 
 | `index.html` | `web/pages/portal/` (Portal.tsx, PortalPage.tsx, doors.ts, Portal.css; already in the repo) | `web/pages/portal/` |
 | `web/pages/synapse/mockup/Synapse Watch.dc.html` | `web/pages/synapse/` WatchPage.tsx, ProjectBar.tsx, FleetLine.tsx, ThreadsColumn.tsx, ThreadComposer.tsx, FleetOverview.tsx, AgentDrill.tsx, LanesView.tsx | WATCH_BOARD.md, FLEET_OVERVIEW.md, TASKS.md, MESSAGE_ROW.md, CONTROL_INVENTORY.md, DATA.md |
 | `web/pages/synapse/mockup/Synapse Pop-outs.dc.html` | `web/pages/synapse/` one file per pop-out: Advisor, Roadmap, Performance, System, Settings, Requests | POPOUTS.md |
-| `web/pages/palimpsest/mockup/Palimpsest v7.dc.html` | `web/pages/palimpsest/` PalimpsestPage.tsx and its sections | README.md, HARNESS_MAP.md |
+| `web/pages/palimpsest/mockup/Palimpsest.dc.html` | `web/pages/palimpsest/` PalimpsestPage.tsx and its sections | README.md, HARNESS_MAP.md |
 | `web/pages/myelindrite/mockup/myelindrite.dc.html` | `web/pages/myelindrite/` (new) MyelinDritePage.tsx, registration.ts | README.md, CONTROL_INVENTORY.md, DATA.md |
 | `web/pages/axon/mockup/axon.dc.html` | `web/pages/axon/` (new) AxonPage.tsx, registration.ts | none yet |
 
