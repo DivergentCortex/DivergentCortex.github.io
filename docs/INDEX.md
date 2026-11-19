@@ -10,6 +10,8 @@
 
 ## Design and handoff references
 
+- [Visage design and implementation instructions](VISAGE_INSTRUCTIONS.md): source-preserving handoff collection with the current card-help direction and known conflicts.
+
 These documents record the design agent's handoff and requirements for the private Visage site. They are reference material, not proof that every described feature exists in this static demo. Current project instructions take precedence where they differ. Preserve card-information requirements and documents describing outstanding Foundation, CSS, or Visage changes until those requirements have been checked against their intended owners.
 
 Two handoff discrepancies need reconciliation before the corresponding material is retired:
@@ -18,7 +20,7 @@ Two handoff discrepancies need reconciliation before the corresponding material 
 - The historical [Synapse data contract](../web/pages/synapse/DATA.md) describes client-side status thresholds, while the current project instructions require pages not to calculate data values. Treat that table as an unresolved handoff requirement, not an instruction to add page calculations.
 
 - [Visage standards](VISAGE_STANDARDS.md), [design amendments](DESIGN_AMENDMENTS.md), and [card information](CARD_INFO.md).
-- [Handoff briefing](BRIEFING.md), [corrections](CORRECTIONS.md), [migration](MIGRATION.md), and [mockup contract](MOCKUP_CONTRACT.md).
+- [Handoff briefing](VISAGE_INSTRUCTIONS.md), [corrections](CORRECTIONS.md), [migration](MIGRATION.md), and [mockup contract](MOCKUP_CONTRACT.md).
 - [Visage ownership and architecture context](CORTEX-VISAGE.md) and [proposed Foundation additions](../foundation/PROPOSED_ADDITIONS.md).
 - [Portal token handoff](PASTE-INTO-tokens.css): historical CSS additions to check against Foundation before retiring.
 - [Earlier showcase handoff](handoff/SHOWCASE_HANDOFF.md), [portal handoff](handoff/PORTAL_HANDOFF.md), [Visage architecture](handoff/VISAGE_ARCHITECTURE.md), and [Visage index source](handoff/VISAGE_INDEX.txt). These historical references are preserved for their Foundation and site instructions. The index source is plain text because its original links point into the separate Visage repository.
