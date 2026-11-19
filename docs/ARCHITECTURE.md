@@ -19,6 +19,8 @@ The GitHub Pages workflow assembles the site from the repository and deploys onl
 
 ## Design and handoff material
 
+The private Visage repository owns the current design and page contracts. This showcase documents its own static pages, configuration, data, and deployment here. The handoff files retained below record earlier specifications and unfinished work; they are not independent replacements for the Visage contracts.
+
 [DESIGN.md](DESIGN.md) and [VISAGE_STANDARDS.md](VISAGE_STANDARDS.md) carry the inherited design direction. Area specifications and handoff records are indexed in [INDEX.md](INDEX.md). They may describe the private Visage implementation or proposed work; their presence does not establish that a feature is implemented in this static demo.
 
 The November 18 design handoff treated the mockups as layout and interaction references for Visage. It recorded Palimpsest's captured sample provenance, example prices and placeholders, and known gaps in the older mockups. It also warned that earlier Palimpsest route, view, and formula names needed correction. Those details remain in the [sample provenance](CONFIGURATION.md#sample-provenance-and-privacy), [area guide](../web/pages/palimpsest/README.md), and [corrections](CORRECTIONS.md). Historical status statements are not a current verification of the private system.
