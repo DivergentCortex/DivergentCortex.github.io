@@ -11,6 +11,22 @@ Operator rule, Nov 18 (DESIGN.md A14 and A15). This applies to every site and ev
 6. Cards whose route does not exist yet, or whose route exists but is not wired, carry a yellow **example** tag. The dialog says which of the two it is. A static showcase may use captured or clearly identified example responses, but must not describe them as live.
 7. A value the server does not send shows **not reported**. It never shows zero and never shows a number the page made up.
 
+## Who the dialog is for
+
+The dialog answers one question from someone who did not build the page: "Where does this number come from, and how do I know it is right?" That person is usually a manager. They will not read a formula and they will not read a paragraph. The dialog is written for them first and for builders second.
+
+Every dialog has three parts, in this order:
+
+1. **The answer, in one plain sentence with the real numbers in it.** "3,040 of 4,000 machines are compliant. That is 76%." No column names, no symbols beyond the numbers themselves, no jargon. Twenty words or fewer. This is the first thing on the dialog and the largest text in it.
+2. **Where it comes from, in one line.** What was counted, over what period, and how fresh it is. "Counted from this week's device check-ins, updated 4 minutes ago."
+3. **Details, closed by default.** The formula with column names, the view, the view file, the request and the field list. This part is for builders and for anyone who wants to audit the number. Opening it is a choice.
+
+A known problem with the number is shown in part 1 or 2, in plain words, never only inside Details. If the number cannot be trusted right now, the reader learns that without opening anything.
+
+The plain sentence is a template in the help configuration with slots for returned values, written by a person and filled by the modal: `"{compliant_machines} of {total_machines} machines are compliant. That is {compliant_pct}%."` Filling slots is text rendering, as with the formula. The sentence states the result the provider sent. It does not ask the reader to work anything out.
+
+Test for every entry: read parts 1 and 2 aloud to someone outside the team. If they have to ask what a word means, rewrite it.
+
 ## Why it exists
 - The operator must be able to check any number on screen against its source without reading code.
 - Builders get one place that states each card's contract: the route, the view, the fields, the formula. They build the view and the route from it, and they don't guess.
@@ -43,7 +59,7 @@ The help configuration identifies one of five kinds so the shared modal can expl
 
 "The card's row" applies to `value`, `derived`, `aggregate` and `state`. A `series` card has many rows and none of them stands for the card.
 
-For a derived card, the modal displays the configured formula twice: once with column names and once with the returned values substituted into the corresponding slots. Substitution is text rendering, not calculation. The modal must not evaluate the formula, infer a missing operand or recalculate the result. Where the view rounds its result, the formula text says so, or the substituted line reads as wrong.
+For a derived card, the Details part displays the configured formula twice: once with column names and once with the returned values substituted into the corresponding slots. Substitution is text rendering, not calculation. The modal must not evaluate the formula, infer a missing operand or recalculate the result. Where the view rounds its result, the formula text says so, or the substituted line reads as wrong.
 
 ## Example help entry
 
@@ -54,6 +70,8 @@ This entry describes a route that exists: `/api/usage/daily-by-lane` in palimpse
   "daily_breakdown": {
     "title": "Daily breakdown",
     "kind": "series",
+    "plain": "{usage_lane} used {lane_tracked_tokens} tokens over {calendar_days} days. That is about {tracked_tokens_avg_per_day} a day.",
+    "source_line": "Added up from each day's recorded usage for the dates you picked.",
     "request": {
       "route": "usage-daily-by-lane",
       "params": { "from": "$filter.from", "to": "$filter.to", "sources": "$filter.sources", "project": "$filter.project" }
@@ -81,7 +99,7 @@ This entry describes a route that exists: `/api/usage/daily-by-lane` in palimpse
 }
 ```
 
-For example, if the selected row returned `tracked_tokens_avg_per_day` 1,333,333, `lane_tracked_tokens` 4,000,000 and `calendar_days` 3, the modal would render the configured formula and then `1,333,333 = 4,000,000 / 3, rounded to a whole token`. The modal does not compute 1,333,333. It prints the three values the row sent. If `calendar_days` is missing, its slot reads `not reported`.
+For example, if the selected row returned `tracked_tokens_avg_per_day` 1,333,333, `lane_tracked_tokens` 4,000,000 and `calendar_days` 3, the dialog opens with "anthropic / claude_code used 4,000,000 tokens over 3 days. That is about 1,333,333 a day." Under Details the modal renders the configured formula and then `1,333,333 = 4,000,000 / 3, rounded to a whole token`. The modal does not compute 1,333,333. It prints the three values the row sent. If `calendar_days` is missing, its slot reads `not reported`.
 
 A `value`, `derived`, `aggregate` or `state` entry has one `result` and one `operands` list at the top level, without `columns`, and reads the card's row.
 
