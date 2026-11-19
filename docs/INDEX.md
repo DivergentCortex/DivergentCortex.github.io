@@ -12,6 +12,11 @@
 
 These documents record the design agent's handoff and requirements for the private Visage site. They are reference material, not proof that every described feature exists in this static demo. Current project instructions take precedence where they differ. Preserve card-information requirements and documents describing outstanding Foundation, CSS, or Visage changes until those requirements have been checked against their intended owners.
 
+Two handoff discrepancies need reconciliation before the corresponding material is retired:
+
+- Amendment A15 says formula text comes from the server. [Card information](CARD_INFO.md) and [corrections](CORRECTIONS.md) say it is kept in `sources.json` from the provider's view header. Preserve both records for the standards review.
+- The historical [Synapse data contract](../web/pages/synapse/DATA.md) describes client-side status thresholds, while the current project instructions require pages not to calculate data values. Treat that table as an unresolved handoff requirement, not an instruction to add page calculations.
+
 - [Visage standards](VISAGE_STANDARDS.md), [design amendments](DESIGN_AMENDMENTS.md), and [card information](CARD_INFO.md).
 - [Handoff briefing](BRIEFING.md), [corrections](CORRECTIONS.md), [migration](MIGRATION.md), and [mockup contract](MOCKUP_CONTRACT.md).
 - [Visage ownership and architecture context](CORTEX-VISAGE.md) and [proposed Foundation additions](../foundation/PROPOSED_ADDITIONS.md).
