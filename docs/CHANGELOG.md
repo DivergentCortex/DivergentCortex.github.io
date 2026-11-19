@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Identified Visage as the design and page-contract owner and recorded the current conflict in the card-help wording.
+
 - Consolidated the three area handoff changelogs here and preserved the original files in the local archive.
 
 - Connected the portal doors, labels, and destinations to the site configuration.
