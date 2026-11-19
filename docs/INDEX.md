@@ -40,3 +40,7 @@ Palimpsest, Synapse, and MyelinDrite have handoff changelogs beside their specif
 - [Controls](../web/pages/synapse/CONTROLS.md), [control inventory](../web/pages/synapse/CONTROL_INVENTORY.md), and [Foundation components](../web/pages/synapse/FOUNDATION.md).
 - [Data contracts](../web/pages/synapse/DATA.md), [fleet overview](../web/pages/synapse/FLEET_OVERVIEW.md), [message row](../web/pages/synapse/MESSAGE_ROW.md), and [navigation](../web/pages/synapse/NAVIGATION.md).
 - [Pop-outs](../web/pages/synapse/POPOUTS.md), [tasks](../web/pages/synapse/TASKS.md), [watch board](../web/pages/synapse/WATCH_BOARD.md), and [handoff changelog](../web/pages/synapse/CHANGELOG.md).
+
+## Retired copies
+
+The former MyelinDrite area introduction, Palimpsest data notes, and Palimpsest sample README were consolidated into this index and [CONFIGURATION.md](CONFIGURATION.md). Their original contents remain in the repository's earlier Git history and in verified ZIP files under the local `.archive/` directory. That directory is ignored by Git and is not included in a fresh GitHub checkout. The older project entry points were also archived locally; references containing Foundation or Visage instructions have been restored under [handoff](handoff/).
