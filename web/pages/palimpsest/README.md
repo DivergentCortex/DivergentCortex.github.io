@@ -16,7 +16,9 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 | `HARNESS_MAP.md` | The chart harness for each panel and its drill levels |
 | `OLD_SCREENS.md` | What the old screens showed |
 | `DATA.md` | Which values are examples |
-| `mockup/Palimpsest v7.dc.html` | Interactive mockup. Serve the `mockup/` folder; it loads `support.js`, `mock-endpoint.js`, the Foundation stylesheet and ECharts from a CDN |
+| `mockup/Palimpsest.dc.html` | The page. It draws every card from `config/page.json` and the route's response: no data, no maths, no hex values in the page. Sample or live is `"mode"` in `config/api.json`. Serve the `mockup/` folder.
+| `config/page.json` | Screens, cards, the route and fields each card shows, formats and state colours. Add, move or remove a card here |
+| `mockup/Palimpsest v7.dc.html` | Older layout reference (not published). Interactive mockup. Serve the `mockup/` folder; it loads `support.js`, `mock-endpoint.js`, the Foundation stylesheet and ECharts from a CDN |
 | `mockup/samples/` | Real v7 responses, cleaned for public, plus example files for cards with no v7 route (each marked `$example`; their field names are placeholders, not contracts) |
 
 ## Where things go in visage
