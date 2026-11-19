@@ -28,9 +28,9 @@
   <header style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 36px;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
     <div style="display:flex;align-items:center;gap:14px;">
       <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph.svg" alt="" style="width:26px;height:26px;display:block;"></img>
-      <span style="font-size:17px;font-weight:400;letter-spacing:0.04em;text-transform:none;color:#e4e4e7;">Divergent Cortex</span>
+      <span style="font-size:17px;font-weight:400;letter-spacing:0.04em;text-transform:none;color:#e4e4e7;">{{ siteName }}</span>
     </div>
-    <span style="font-size:15px;font-weight:400;letter-spacing:0.04em;text-transform:none;color:#a1a1aa;">On the threshold of discovery</span>
+    <span style="font-size:15px;font-weight:400;letter-spacing:0.04em;text-transform:none;color:#a1a1aa;">{{ tagline }}</span>
   </header>
 
   <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 28px;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
@@ -55,16 +55,34 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;enterLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Per door&quot;,&quot;Transcend&quot;,&quot;Discover&quot;,&quot;Ignite&quot;,&quot;Converge&quot;,&quot;Diverge&quot;],&quot;default&quot;:&quot;Per door&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;entryStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;passage&quot;,&quot;edge&quot;,&quot;black&quot;],&quot;default&quot;:&quot;passage&quot;,&quot;tsType&quot;:&quot;'passage' | 'edge' | 'black'&quot;},&quot;revolveOn&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;click&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;'hover' | 'click'&quot;},&quot;tintDoors&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;palimpsestUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;synapseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;myelindriteUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;axonUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;}}">
-const DOORS = [
-  { key: 'palimpsest', name: 'Palimpsest', hue: 0, glow: '155,123,255' },
-  { key: 'synapse', name: 'Synapse', hue: -80, glow: '94,231,255' },
-  { key: 'myelindrite', name: 'MyelinDrite', hue: -140, glow: '109,255,158' },
-  { key: 'axon', name: 'Axon', hue: 133, glow: '255,170,60' }
-];
+const DOOR_STYLES = {
+  threshold: { hue: 0, glow: '155,123,255' },
+  frost: { hue: -80, glow: '94,231,255' },
+  verdant: { hue: -140, glow: '109,255,158' },
+  sodium: { hue: 133, glow: '255,170,60' }
+};
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 class Component extends DCLogic {
-  state = { pos: 0, entering: false, notice: '' };
+  state = { pos: 0, entering: false, notice: '', doors: [], siteName: '', tagline: '' };
   componentDidMount() {
+    this.mounted = true;
+    fetch('web/config/site.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Site configuration could not be loaded');
+        return response.json();
+      })
+      .then(config => {
+        if (!Array.isArray(config.portal?.doors) || !config.portal.doors.length) throw new Error('No doors configured');
+        const doors = config.portal.doors.map(door => {
+          const style = DOOR_STYLES[door.light];
+          if (!door.id || !door.display_name || !door.action || !door.mockup || !style) throw new Error('Invalid door configuration');
+          return { key: door.id, name: door.display_name, action: door.action, url: door.mockup, ...style };
+        });
+        if (this.mounted) this.setState({ doors, siteName: config.site?.name || '', tagline: config.portal.tagline || '' });
+      })
+      .catch(() => {
+        if (this.mounted) this.setState({ notice: 'The showcase configuration could not be loaded.' });
+      });
     this.lastWheel = 0;
     this.onKey = e => {
       if (this.state.entering) return;
@@ -82,23 +100,24 @@ class Component extends DCLogic {
     window.addEventListener('wheel', this.onWheel, { passive: true });
   }
   componentWillUnmount() {
+    this.mounted = false;
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('wheel', this.onWheel);
     clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
   }
-  idx(p) { const n = DOORS.length; return ((p % n) + n) % n; }
+  idx(p) { const n = this.state.doors.length; return ((p % n) + n) % n; }
   go(p) { clearTimeout(this.dwell); this.setState({ pos: p }); }
   goTo(i) {
-    const n = DOORS.length, cur = this.idx(this.state.pos);
+    const n = this.state.doors.length, cur = this.idx(this.state.pos);
     let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
     this.go(this.state.pos + d);
   }
   enter() {
-    if (this.state.entering) return;
-    const door = DOORS[this.idx(this.state.pos)];
+    if (this.state.entering || !this.state.doors.length) return;
+    const door = this.state.doors[this.idx(this.state.pos)];
     this.setState({ entering: true, notice: '' });
     this.t1 = setTimeout(() => {
-      const url = this.props[door.key + 'Url'] || ({ palimpsest: 'web/pages/palimpsest/mockup/Palimpsest.dc.html', synapse: 'web/pages/synapse/mockup/Synapse Watch.dc.html', myelindrite: 'web/pages/myelindrite/mockup/myelindrite.dc.html', axon: 'web/pages/axon/mockup/axon.dc.html' })[door.key];
+      const url = this.props[door.key + 'Url'] || door.url;
       if (url) { window.location.href = url; return; }
       this.setState({ entering: false, arriving: true });
       this.t2 = setTimeout(() => this.setState({ arriving: false, notice: door.name + ' · destination not set, showing the arrival fade' }), 1400);
@@ -130,12 +149,18 @@ class Component extends DCLogic {
     };
   }
   renderVals() {
-    const n = DOORS.length;
-    const { pos, entering } = this.state;
+    const n = this.state.doors.length;
+    const { pos, entering, siteName, tagline } = this.state;
+    if (!n) return {
+      doors: [], siteName, tagline, activeName: '', counter: '', titleGlow: 'none',
+      titleColor: 'inherit', enter: () => {}, enterLabel: '', uiOpacity: 1,
+      ...this.entryLayers('155,123,255', false), fogLayer: null,
+      hasNotice: !!this.state.notice, notice: this.state.notice
+    };
     const active = this.idx(pos);
     const tint = this.props.tintDoors ?? true;
     const hoverSwap = (this.props.revolveOn ?? 'hover') === 'hover';
-    const doors = DOORS.map((d, i) => {
+    const doors = this.state.doors.map((d, i) => {
       let o = ((i - pos) % n + n) % n; if (o >= n / 2) o -= n;
       const a = Math.abs(o), hidden = a >= 2;
       const hue = tint ? `hue-rotate(${d.hue}deg) ` : '';
@@ -161,9 +186,9 @@ class Component extends DCLogic {
         dotGlow: isActive ? `0 0 8px rgba(${tint ? d.glow : '155,123,255'},0.9)` : 'none'
       };
     });
-    const cur = DOORS[active], glow = tint ? cur.glow : '155,123,255';
+    const cur = this.state.doors[active], glow = tint ? cur.glow : '155,123,255';
     return {
-      doors,
+      doors, siteName, tagline,
       activeName: cur.name,
       counter: `${ROMAN[active]} / ${ROMAN[n - 1]}`,
       titleGlow: `0 0 18px rgba(${glow},0.55), 0 0 42px rgba(${glow},0.25)`,
@@ -171,7 +196,7 @@ class Component extends DCLogic {
       enter: () => this.enter(),
       enterLabel: (() => {
         const l = this.props.enterLabel ?? 'Per door';
-        return l === 'Per door' ? ({ palimpsest: 'Discover', synapse: 'Transcend', myelindrite: 'Ignite', axon: 'Converge' })[cur.key] : l;
+        return l === 'Per door' ? cur.action : l;
       })(),
       uiOpacity: entering ? 0 : 1,
       ...this.entryLayers(glow, entering),
