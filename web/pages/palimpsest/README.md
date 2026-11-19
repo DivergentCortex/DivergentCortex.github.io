@@ -18,7 +18,7 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 | `HARNESS_MAP.md` | The chart harness for each panel and its drill levels |
 | `OLD_SCREENS.md` | What the old screens showed |
 | [Showcase configuration](../../../docs/CONFIGURATION.md#palimpsest-system-and-adapter-data) | Example system and adapter data, field names, and the historical refresh note |
-| `mockup/Palimpsest.dc.html` | The page. It draws every card from `config/page.json` and the route's response: no data, no maths, no hex values in the page. Sample or live is `"mode"` in `config/api.json`. Serve the `mockup/` folder.
+| `mockup/Palimpsest.dc.html` | The current page. It draws cards from `config/page.json` and route responses. Sample or live mode is selected in `config/api.json`. |
 | `config/page.json` | Screens, cards, the route and fields each card shows, formats and state colours. Add, move or remove a card here |
 | `mockup/Palimpsest v7.dc.html` | Older layout reference included in the repository. It loads `support.js`, `mock-endpoint.js`, the Foundation stylesheet and ECharts from a CDN |
 | `mockup/samples/` | Captured responses and example files. Review identifying project and conversation details; retain captured values. Placeholder fields are not provider contracts. |
@@ -28,6 +28,10 @@ The redesigned Palimpsest has five areas (Usage, Quotas, Archive, Pipeline and S
 
 ## Rules
 `docs/VISAGE_STANDARDS.md` and the provider's own contract (palimpsest-v7 `api/README.md`, `views/index.md`) govern. Where they differ, the provider's contract is right about its routes, views and envelope.
+
+## Current mockup data-counting gap
+
+`Palimpsest.dc.html` uses the loaded `rows.length` when it displays the table's "open for all" count. This is a page-side count of the loaded rows, not necessarily the API's available total. The project rule requires data counts to arrive ready from the source. Keep this gap visible for the implementation pass; this documentation change does not alter the page or the captured samples.
 
 ## Known defects recorded for the older Palimpsest v7 mockup (do not copy)
 - A synthetic data generator still feeds the deck tiles, Quotas, Pipeline and System placeholder values.
