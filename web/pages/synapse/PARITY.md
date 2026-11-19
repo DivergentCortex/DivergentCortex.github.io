@@ -1,3 +1,5 @@
+> The area handoff changelogs have moved to the [project changelog](../../../docs/CHANGELOG.md#synapse-handoff-record). References below describe the original handoff.
+
 # Parity check: required before any Synapse PR is called done
 
 **Start with `CONTROL_INVENTORY.md`.** It lists all 79 controls and items with a ✅ column, and that filled-in table is required in the PR. The table below is the short list of things already dropped once.

@@ -24,22 +24,22 @@ Two handoff discrepancies need reconciliation before the corresponding material 
 - [Earlier showcase handoff](handoff/SHOWCASE_HANDOFF.md), [portal handoff](handoff/PORTAL_HANDOFF.md), [Visage architecture](handoff/VISAGE_ARCHITECTURE.md), and [Visage index source](handoff/VISAGE_INDEX.txt). These historical references are preserved for their Foundation and site instructions. The index source is plain text because its original links point into the separate Visage repository.
 - [Palimpsest specifications](../web/pages/palimpsest/README.md), [sample index](../web/pages/palimpsest/API_SAMPLES_INDEX.md), and [sample provenance](CONFIGURATION.md#sample-provenance-and-privacy).
 - [Synapse specifications](../web/pages/synapse/README.md) and [configuration fields](../web/pages/synapse/config/README.md).
-- MyelinDrite: [control inventory](../web/pages/myelindrite/CONTROL_INVENTORY.md), [data and endpoint notes](../web/pages/myelindrite/DATA.md), [handoff history](../web/pages/myelindrite/CHANGELOG.md), and [configuration notes](../web/pages/myelindrite/config/README.md). The mockup is `web/pages/myelindrite/mockup/myelindrite.dc.html`; its launch controls are demonstrations.
+- MyelinDrite: [control inventory](../web/pages/myelindrite/CONTROL_INVENTORY.md), [data and endpoint notes](../web/pages/myelindrite/DATA.md), [handoff history](CHANGELOG.md#myelindrite-handoff-record), and [configuration notes](../web/pages/myelindrite/config/README.md). The mockup is `web/pages/myelindrite/mockup/myelindrite.dc.html`; its launch controls are demonstrations.
 
-Palimpsest, Synapse, and MyelinDrite have handoff changelogs beside their specifications. Keep those records when consolidating the handoff.
+The historical area handoff changelogs are preserved in the [project changelog](CHANGELOG.md#historical-design-handoffs).
 
 ### Palimpsest handoff
 
 - [API capture and notes](../web/pages/palimpsest/API.md), [route inventory](../web/pages/palimpsest/ROUTE_INVENTORY.md), and [card wiring](../web/pages/palimpsest/WIRING.md).
 - [Open decisions](../web/pages/palimpsest/OPEN_DECISIONS.md), [chart and Foundation proposals](../web/pages/palimpsest/HARNESS_MAP.md), and [old-screen inventory](../web/pages/palimpsest/OLD_SCREENS.md).
-- [Handoff changelog](../web/pages/palimpsest/CHANGELOG.md).
+- [Handoff changelog](CHANGELOG.md#palimpsest-handoff-record).
 
 ### Synapse handoff
 
 - [Acceptance](../web/pages/synapse/ACCEPTANCE.md), [parity](../web/pages/synapse/PARITY.md), [old-screen inventory](../web/pages/synapse/INVENTORY.md), and [missing behavior](../web/pages/synapse/GAPS.md).
 - [Controls](../web/pages/synapse/CONTROLS.md), [control inventory](../web/pages/synapse/CONTROL_INVENTORY.md), and [Foundation components](../web/pages/synapse/FOUNDATION.md).
 - [Data contracts](../web/pages/synapse/DATA.md), [fleet overview](../web/pages/synapse/FLEET_OVERVIEW.md), [message row](../web/pages/synapse/MESSAGE_ROW.md), and [navigation](../web/pages/synapse/NAVIGATION.md).
-- [Pop-outs](../web/pages/synapse/POPOUTS.md), [tasks](../web/pages/synapse/TASKS.md), [watch board](../web/pages/synapse/WATCH_BOARD.md), and [handoff changelog](../web/pages/synapse/CHANGELOG.md).
+- [Pop-outs](../web/pages/synapse/POPOUTS.md), [tasks](../web/pages/synapse/TASKS.md), [watch board](../web/pages/synapse/WATCH_BOARD.md), and [handoff changelog](CHANGELOG.md#synapse-handoff-record).
 
 ## Retired copies
 

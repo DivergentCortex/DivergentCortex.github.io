@@ -1,3 +1,5 @@
+> The area handoff changelogs have moved to the [project changelog](../CHANGELOG.md#historical-design-handoffs). References below describe the original handoff.
+
 > Historical Visage handoff reference. Retained pending verification of its Foundation and site instructions. Links may refer to the private Visage repository.
 
 # Visage handoff
