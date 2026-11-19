@@ -84,7 +84,7 @@ This keeps the old Council feed's behaviour (`council/DialecticFeed.tsx`, `diale
 
 ```
 Source: Synapse shared thread
-Project: myelindrite (/home/operator/projects/myelindrite)
+Project: myelindrite (~/projects/myelindrite)
 Messages: 4, #18240 to #18250
 
 #18240 [2026-11-14 14:51:07.412+00] python-expert-i3 status [#2912 read receipts]

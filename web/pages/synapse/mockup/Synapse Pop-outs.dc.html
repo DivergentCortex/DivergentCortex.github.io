@@ -351,37 +351,22 @@
 </x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;popout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;performance&quot;,&quot;options&quot;:[&quot;roadmap&quot;,&quot;performance&quot;,&quot;system&quot;,&quot;settings&quot;,&quot;requests&quot;,&quot;none&quot;],&quot;tsType&quot;:&quot;'advisor'|'roadmap'|'performance'|'system'|'settings'|'requests'|'none'&quot;,&quot;section&quot;:&quot;Review&quot;}}">
-const META = {
-  advisor: { title: 'Advisor', subtitle: 'one advisor for every project · myelindrite-synapse-advisor-i21-claude', note: 'conversation, attention, authority' },
-  roadmap: { title: 'Roadmap', subtitle: 'myelindrite · consensus', note: 'progress, milestones, next steps, blockers, decisions' },
-  performance: { title: 'Agent performance', subtitle: 'coding specialists · measured by Palimpsest · fewest output tokens per resolved task first', note: 'scoreboard, token burn, first-review pass' },
-  system: { title: 'System', subtitle: 'health, services, restart and stop', note: 'supervisor, Postgres pool, event bus, integrity' },
-  settings: { title: 'Settings', subtitle: 'changes need an operator session', note: 'automations, announcements, templates' },
-  requests: { title: 'Requests & research', subtitle: 'myelindrite', note: 'parked requests, research records' },
-};
-const TABS = {
-  settings: [['auto', 'automations'], ['presence', 'presence'], ['pipeline', 'task pipeline'], ['wake', 'seat wake'], ['console', 'operator console'], ['sweep', 'work sweep']],
-  requests: [['req', 'requests · 6'], ['res', 'research · 5']],
-};
-const DEFAULTS = {
-  'auth:read': true, 'auth:post': true, 'auth:tasks': true, 'auth:lifecycle': true, 'auth:backlog': false,
-  'auto:reviews:fleet': true, 'auto:sync:fleet': false, 'auto:docs:fleet': true, 'auto:docs:myelindrite': true,
-  'pipeline:escalated-dm': 'ADVISOR ESCALATION - Task #{task_id} has failed Raven review twice. This task is now the responsible Advisor\'s problem. Select an available engineer, record a directed task handoff, obtain an explicit acceptance work receipt, then confirm the complete applicable Huginn/Muninn findings and original…',
-  'pipeline:escalated-thread': 'ADVISOR ESCALATION - Task #{task_id} has failed Raven review twice. This task is now the responsible Advisor\'s problem.',
-  'pipeline:gave-up': 'Task #{task_id} exhausted {attempts} {stage} launches.',
-  'console:zero-token': '[OPERATOR] Communication Policy — ALL AGENTS\n\nSynapse is where you communicate. Terminals are where you execute.\n\nAcknowledge operator directives in Synapse so I know you received them, understand the assignment, and are acting on it.\n\nPost meaningful progress, results, and blockers to Synapse.\n\nNever put agent responses, explanations, summaries, or status messages in terminals.\n\nNo repetitive acknowledgments, unnecessary chatter, or polling.\n\nNormal tool, script, and diagnostic output stays in the terminal.\n\nAcknowledge once. Do the work. Report through Synapse. Stop wasting tokens.',
-  'sweep:sends': '3', 'sweep:pause': '2400', 'sweep:debounce': '600', 'sweep:orphan-count': '15', 'sweep:orphan-window': '1800',
-  'presence:joined': 'Agent @{agent_id} has joined the project.', 'presence:left': 'Agent @{agent_id} has left the project.',
-  'presence:regular': true, 'presence:reviewer': false,
-};
+let META = {};
+let TABS = {};
+let DEFAULTS = {};
 const SEAT = { claude: 'var(--cortex-seat-claude)', codex: 'var(--cortex-seat-codex)', operator: 'var(--cortex-far-sodium)' };
 const PROV_OF = o => /-claude$/.test(o) ? 'claude' : /-codex$/.test(o) ? 'codex' : null; // endpoint stand-in: the server sends owner_provider
-const MAX_TOKENS = 1019766;
+let MAX_TOKENS = 1;
+
+// Demo content lives in ../config/popouts.json (fields in config/README.md). The page keeps only styling and UI logic.
+let POP = null;
+function applyPopoutsConfig(c) { POP = c; META = c.meta; TABS = c.tabs; DEFAULTS = c.defaults; MAX_TOKENS = c.max_tokens; }
 
 class Component extends DCLogic {
   state = { open: new URLSearchParams(location.search).get('p') || this.props.popout || 'performance', tab: {}, vals: {}, saved: {}, sel: [], armed: null, expanded: null, reqArm: null, reason: '', draft: '', note: '' };
   toAdvisor(v) { if (v === 'advisor') location.replace('Synapse Watch.dc.html?open=advisor'); }
-  componentDidMount() { this.toAdvisor(this.state.open); this.onKey = (e) => { if (e.key === 'Escape') location.href = 'Synapse Watch.dc.html'; }; window.addEventListener('keydown', this.onKey); }
+  componentDidMount() {
+    fetch(new URL('../config/popouts.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error('config/popouts.json: http ' + r.status))).then(c => { applyPopoutsConfig(c); this.setState({ configLoaded: true }); }).catch(e => this.setState({ configError: String(e && e.message || e) })); this.toAdvisor(this.state.open); this.onKey = (e) => { if (e.key === 'Escape') location.href = 'Synapse Watch.dc.html'; }; window.addEventListener('keydown', this.onKey); }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
   componentDidUpdate(prev) { if (prev.popout !== this.props.popout) { this.toAdvisor(this.props.popout); this.setState({ open: this.props.popout ?? 'performance' }); } }
   base(id) { return id in this.state.saved ? this.state.saved[id] : DEFAULTS[id]; }
@@ -398,41 +383,18 @@ class Component extends DCLogic {
     const tab = s.tab[open] ?? (tabList[0] ? tabList[0][0] : null);
     const pct = (n, of) => `${Math.max(0.5, Math.round((n / of) * 1000) / 10)}%`;
 
-    const facts = open === 'roadmap' ? [
-      { label: 'progress', value: '51%', tone: 'plain', hasMeter: true, n: 51, pct: '51%', note: '646 of 1,272 resolved across the current roadmap' },
-      { label: 'blockers', value: '1', tone: 'critical', note: '#2630 · rework, attempt 3' },
-      { label: 'in review', value: '0', tone: 'plain', note: 'nothing waiting on a reviewer' },
-      { label: 'roadmap approval', value: 'none required', tone: 'ok', note: 'no approval currently required' },
-    ] : open === 'system' ? [
-      { label: 'postgres pool · synapse_v33 (per_request)', value: '42.67% saturated', tone: 'ok', hasMeter: true, n: 42.67, pct: '42.67%', note: 'total 128 · active 2 · idle 126 · waiting 126 · max 300' },
-      { label: 'pg_notify event bus', value: '0% saturated', tone: 'ok', hasMeter: true, n: 0, pct: '0%', note: '69 listener connections · delivery latency not measured' },
-      { label: 'in-memory module integrity', value: '19 modules diverged', tone: 'warning', note: 'process started 2026-11-16 16:04 UTC · restart the three services to load the on-disk changes' },
-      { label: 'duplicate task creation', value: 'none recorded', tone: 'ok', note: 'since this migration deployed' },
-    ] : [];
+    const facts = open === 'roadmap' ? (POP ? POP.roadmap_facts : []) : open === 'system' ? (POP ? POP.system_facts : []) : [];
 
-    const milestones = [['(no name served)', 1, 9], ['flight-deck', 9, 11], ['commit-integrity', 5, 9], ['fleet-efficiency', 1, 2], ['flight-deck-truth', 1, 2], ['configuration-control-plane', 0, 4], ['council-roster', 0, 2], ['deliberation-integrity', 0, 2], ['ack-receipts', 0, 1], ['agent-identity', 0, 1], ['codex-plugin-delivery', 0, 1], ['coordination-integrity', 0, 1], ['feature-intake', 0, 1], ['2026.09.24', 2, 2], ['changelog-integrity', 1, 1], ['codex-reviewer-identity', 1, 1]]
+    const milestones = (POP ? POP.milestones : [])
       .map(([name, a, b]) => ({ name, n: Math.round((a / b) * 100), pct: `${(a / b) * 100}%`, count: `${a} of ${b}`, done: a === b }));
 
     // Endpoint stand-in: the server ranks coding specialists only (builders, maestros, architects, engineers).
     // Advisor, doctor, mentor and documentation agents are not ranked.
-    const score = [
-      [1, 'palimpsest-maestro', 'codex', 21463, '1 of 1', '100% of 1', 'ok', '13m 32s', '18%', 'ok', 0],
-      [2, 'python-expert', 'claude', 42799, '6 of 8', '83% of 6', 'ok', '10m 4s', '68%', 'critical', 2],
-      [3, 'frontend-developer', 'codex', 58210, '14 of 17', '86% of 14', 'ok', '18m 40s', '22%', 'ok', 1],
-      [4, 'developer', 'codex', 74390, '9 of 12', '67% of 9', 'warning', '21m 5s', '35%', 'warning', 3],
-      [5, 'axon-maestro', 'claude', 118204, '21 of 26', '81% of 21', 'ok', '19m 48s', '26%', 'warning', 2],
-      [6, 'myelind-maestro', 'claude', 152633, '62 of 78', '74% of 61', 'warning', '23m 16s', '29%', 'warning', 10],
-      [7, 'backend-architect', 'claude', 266640, '35 of 55', '22% of 9', 'critical', '35m 6s', '37%', 'warning', 0],
-      [8, 'observability-engineer', 'claude', 1019766, '1 of 2', '100% of 1', 'ok', '57m 37s', '31%', 'warning', 0],
-    ].map(([rank, agent, provider, tokens, resolved, pass, passTone, held, idle, idleTone, rework]) => ({
+    const score = (POP ? POP.scoreboard : []).map(([rank, agent, provider, tokens, resolved, pass, passTone, held, idle, idleTone, rework]) => ({
       rank, agent, provider, color: SEAT[provider], tokens: tokens.toLocaleString('en-US'), n: Math.round((tokens / MAX_TOKENS) * 100), pct: pct(tokens, MAX_TOKENS), resolved, pass, passTone, held, idle, idleTone, rework,
     }));
 
-    const services = [
-      ['synapse-daemon', 'Synapse Wake Daemon', 'PostgreSQL LISTEN/NOTIFY', 'pid 4161020', '305.6 MB', '9h 51m'],
-      ['synapse-dashboard', 'Flight Deck Web Server', 'HTTP / SSE :4444', 'pid 4161450', '221.7 MB', '9h 51m'],
-      ['synapse-mcp', 'Synapse MCP Server', 'stdio (MCP client-spawned)', '16 processes', '89.2 MB', '9h 15m'],
-    ].map(([unit, name, transport, proc, mem, up]) => {
+    const services = (POP ? POP.services : []).map(([unit, name, transport, proc, mem, up]) => {
       const on = s.sel.includes(unit);
       const one = (action, variant) => { const armed = s.svcArm && s.svcArm.unit === unit && s.svcArm.action === action;
         return { variant: armed ? variant : 'quiet', disabled: undefined, label: armed ? `Confirm ${action}` : action[0].toUpperCase() + action.slice(1),
@@ -440,14 +402,7 @@ class Component extends DCLogic {
       return { unit, name, transport, proc, mem, up, on, restart: one('restart', 'consequential'), stop: one('stop', 'destructive'), selected: on ? 'true' : undefined, box: on ? 'staged' : 'empty', toggle: () => this.setState((p) => ({ armed: null, note: '', sel: on ? p.sel.filter((u) => u !== unit) : [...p.sel, unit] })) };
     });
 
-    const requests = [
-      [2381, 'myelindrite-myelind-maestro-codex', '33d', 'Bring MyelinDrite PowerShell implementation into fleet engineering compliance', 'Operator #34886. Audit and correct the complete PowerShell implementation in execution order: Claude, Codex, Gemini, Grok, then remaining entry points, shared helpers, modules, and collab paths. Enforce function-owned sequential sandwich error handling, canonical Write-Log consumption, single exit point, project-relative module/path rules, cross-platform paths.'],
-      [2404, 'unassigned', '31d', 'Restore ordinary Synapse operations for advisors', 'Operator #36464 plus operator directive #36573. Correct the server-side advisor registration/default-capability contract using the existing Synapse authorization engine. Canonical advisor-role seats must automatically receive baseline capabilities necessary to read/analyze, post as advisor, create/edit/assign tasks, administer ordinary lifecycle transitions, reconcile ordinary backlog.'],
-      [2410, 'myelindrite-typescript-expert-codex', '31d', 'Redesign Advisor Workspace and repair Flight Deck scrolling', 'R3 operator directive #65850. Retain every R2 Advisor Workspace and Flight Deck scrolling requirement. Add the unread-notification correction to the current Advisor UI: Use the existing durable advisor unread/read-cursor mechanism only. Keep unread visibility when Advisor is active as well as inactive.'],
-      [2439, 'myelindrite-mcp-developer-codex', '30d', 'Notify Advisor of agent token consumption without meaningful progress', 'Implement role-aware per-agent idle-token episodes in the existing Palimpsest -> Synapse wake-sweep -> private Advisor inbox path. This is distinct from #2432 project throughput and #2436 context occupancy.'],
-      [3201, 'myelindrite-typescript-expert-i3-claude', '12d', 'Flight Deck agent details modal: prevent truncated assigned-work view', 'Operator #61443/#61547/#61555. Screenshots show Agent Details repeats assigned-work sections and clips content behind the viewport. Trace the actual React composition, keys, viewport constraints, overflow and scroll path; correct the display without client-side data deduplication.'],
-      [3206, 'unassigned', '12d', 'Flight Deck clipboard observability: adopt canonical browser-safe tslogger', 'Split from #3201 after operator #61555. The AgentAssignedWork clipboard operation needs canonical intent, success, and contextual-failure logging. Do not block the unrelated Agent Details viewport/render repair. Dependency: cortex-modules #2742 browser-safe tslogger.'],
-    ].map(([id, owner, age, title, body]) => {
+    const requests = (POP ? POP.requests : []).map(([id, owner, age, title, body]) => {
       const arm = (action) => (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ reqArm: { ids: [id], action }, reason: '', note: '' }); };
       const on = (s.reqSel || []).includes(id), open = s.expanded === id, prov = PROV_OF(owner);
       return { id, owner, age, title, body, on: on ? 'true' : 'false', box: on ? 'staged' : 'empty', boxTitle: on ? 'Selected. Click to untick.' : 'Select this request',
@@ -556,18 +511,8 @@ class Component extends DCLogic {
         { id: 2987, title: 'Native Synapse Research Records: PostgreSQL model, provenance, associations, and agent operations' },
         { id: 2852, title: 'Running agents ride out a Synapse/Axon restart: MCP reconnection owned below the agent, tool calls suspended and resumed, no duplicate mutations (operator #53718, #53725)' },
       ],
-      decisions: [
-        { id: 441, text: 'Operator 74215 (verbatim): "Re-enable codex, but only let codex run for the reviews. Don\'t use them as a agent. It will use up that…"' },
-        { id: 440, text: 'Operator 74180 (standing architecture rule): no provider is parked behind a manual or static disable when a quota or subscription-…' },
-        { id: 439, text: 'Operator 74005 and DM 99742: Conduxon may set Claude model and effort per launch; the agent definition is the default; fewer…' },
-      ],
-      perfCards: [
-        { label: 'tasks resolved, measured', value: '319', state: 'ok', detail: 'only work measured by Palimpsest counts' },
-        { label: 'output tokens per resolved task', value: '170,570', state: 'idle', detail: 'measured tokens against measured work' },
-        { label: 'output with no task', value: '50%', state: 'critical', detail: 'output tokens spent outside any task' },
-        { label: 'coding specialists ranked', value: '8', state: 'idle', detail: 'builders, maestros, architects, engineers · 3 with nothing resolved' },
-        { label: 'segments still measuring', value: '525', state: 'warning', detail: 'not yet counted in any figure' },
-      ],
+      decisions: (POP ? POP.decisions : []),
+      perfCards: (POP ? POP.perf_cards : []),
       scoreboard: score,
       services,
       setAuto: tab === 'auto', setRows: open === 'settings' && tab in ROWS, settingRows: ROWS[tab] ?? [], setOther: open === 'settings' && tab === 'wake',
