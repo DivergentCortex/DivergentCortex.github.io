@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Corrected the MyelinDrite data notes to identify generated prompt sizes and stand-in calculations without changing the mockup.
 - Corrected the Palimpsest area guide to record the current page-side row count instead of claiming the page performs no data maths.
 - Clarified which Synapse pop-out content remains embedded and how the Watch and Pop-outs pages load their configuration.
 - Corrected the MyelinDrite configuration guide to describe the mock endpoint's actual agent filtering and advisor fallback.
