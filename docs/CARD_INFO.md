@@ -4,10 +4,12 @@ Operator rule, Nov 18 (DESIGN.md A14 and A15). This applies to every site and ev
 
 ## The rule
 1. Every card, tile, chart panel, section or row group that shows data has a **?** button in its header.
-2. The **?** button opens the source dialog. The dialog explains the card in full: what it shows, how to read it, the request, the SQL view, every field with its meaning and the value the server sent, the filters, the calculation, the freshness field and any known issues.
-3. The calculation shown is the provider view's own formula, copied from its file header, with its real column names. If no view exists yet, the dialog says so and names nothing. The calculation runs in the SQL view. The API sends the view's columns unchanged. The page renders them and never calculates (frontend-standards, database-standards, api-standards).
-4. Cards whose route does not exist yet, or whose route exists but is not wired, carry a yellow **example** tag. The dialog says which of the two it is.
-5. A value the server does not send shows **not reported**. It never shows zero and never shows a number the page made up.
+2. The **?** button opens the source dialog. It explains what the card shows and means, its request and source view, the fields and values used, the calculation, filters, freshness and any known issues. This applies especially to percentages, totals and other aggregates.
+3. Each page has its own help configuration, such as `help.config.json`, with an entry for every data card on that page. It holds the explanation and the definitions needed to retrieve and display the card's values. Inspect the actual provider view and its documentation before recording its formula, source fields and meaning. Describe the calculation the view actually performs, using its real column names; do not invent a formula or rely on a view header without checking the definition.
+4. The provider view calculates and returns the result and its operands as columns in the same row. The API exposes that row unchanged. The card and the dialog use the exact same returned row, with the same filters and scope; the dialog makes no second request and does not choose a different row. For an aggregate, the same response row carries the total, contributing row count and covered range. A state row carries the state, measured value and threshold used to determine it.
+5. If the API does not expose an input, the result, threshold, contributing count, range or view, identify the missing item as not reported or not yet available. Do not fabricate a value, substitute another row or derive a missing value in the page. Record the missing field or route for the provider to address.
+6. Cards whose route does not exist yet, or whose route exists but is not wired, carry a yellow **example** tag. The dialog says which of the two it is. A static showcase may use captured or clearly identified example responses, but must not describe them as live.
+7. A value the server does not send shows **not reported**. It never shows zero and never shows a number the page made up.
 
 ## Why it exists
 - The operator must be able to check any number on screen against its source without reading code.
@@ -15,42 +17,78 @@ Operator rule, Nov 18 (DESIGN.md A14 and A15). This applies to every site and ev
 - Known issues stay attached to the card they affect until they're fixed, so a wrong number is never shown without its warning.
 
 ## Where it lives
-Each area has `config/sources.json`, one entry per card id. The mockup loads it at start. The real page loads it the same way, or gets it from a route.
+Each page has a help configuration file, for example `config/help.config.json`, containing entries keyed by card id. A page with several cards has several entries. Each entry holds the explanatory text, card kind, verified view and formula, source fields and meanings, filters, freshness and caveats. It identifies the card's API call or named route, parameters and response-field bindings. Route definitions may be shared in `config/api.json` and referenced by name; the help configuration still declares which route and bindings the card uses. The help modal consumes the card's already-returned row; it does not fetch a second row or perform a separate match.
+
+The configuration holds the definitions of the values to retrieve, not fixed copies of changing data. The page or shared data access loads the configuration directly or through an API, executes the card's configured request, and supplies the same returned row to the card and the modal. Changing a help explanation, request, parameter or field binding should require a configuration update rather than an edit to the page code.
+
+The configuration also defines the modal content and presentation options needed to describe each card: headings, labels, section text, field descriptions, value and unit formatting, source and calculation explanations, filters, freshness, and caveats. Multiple cards on the same page can have different sections and bindings. Adding or changing a card's help content must not require a card-specific modal implementation in the page. Configuration selects supported presentation options; it does not contain executable calculation code.
+
+## Where text belongs
+
+- **Card help:** The page's help configuration owns what each card means, its formula wording, and the text displayed in its help dialog.
+- **Page text:** A separate strings JSON file beside that page's configuration owns page labels, headings, and empty-state messages. Changing that wording is a JSON edit, not a page-code change.
+- **SQL:** Views return facts, calculated values, operands, and column names. User-facing help or page wording does not live in SQL or SQL comments; correcting a typo must not require a database deployment.
+
+## Card kinds
+
+The help configuration identifies one of four kinds so the shared modal can explain the value appropriately:
+
+| Kind | What the dialog shows |
+|---|---|
+| `value` | The value as served, its source and meaning, and a plain statement that it is not calculated. |
+| `derived` | The result and its operands from the card's row, plus the formula in names and in returned values. Percentages and rates are examples. |
+| `aggregate` | The returned total, contributing row count and covered range, plus the aggregate's meaning and source. Do not list or sum the contributing rows in the page. |
+| `state` | The returned state, the measured value and the threshold the provider used to determine it. |
+
+For a derived card, the modal displays the configured formula twice: once with column names and once with the returned values substituted into the corresponding slots. Substitution is text rendering, not calculation. The modal must not evaluate the formula, infer a missing operand or recalculate the result.
+
+## Example help entry
+
+This is an illustrative configuration shape, not an assertion that the named route, view, columns or formula exist. Before implementing a real entry, verify them against its provider's actual view and API. The schema and shared modal remain proposed work.
 
 ```json
-"tokens": {
-  "title": "Tracked tokens",
-  "status": "live | proposed",
-  "wired": false,
-  "route": "usage-daily",
-  "sql_view": "api.usage_daily",
-  "sql_file": "views/usage/30_usage_events.sql",
-  "shows": "What the card shows, in one or two plain sentences.",
-  "read": "How to read it: colours, bars, what high or low means.",
-  "fields": [{ "name": "tracked_tokens", "meaning": "input_tokens + output_tokens, summed" }],
-  "formula": "The view's calculation, written out with real column names.",
-  "filters": "Which page filters apply and how they are sent.",
-  "freshness": "Which field says how old the data is.",
-  "caveats": ["Known problems with this number, each one sentence."]
+{
+  "weekly_used_pct": {
+    "title": "Weekly limit used",
+    "kind": "derived",
+    "request": { "route": "claude-usage-latest", "params": { "source": "$filter.source" } },
+    "row": "card",
+    "result": { "field": "used_pct", "unit": "%" },
+    "operands": [
+      { "field": "used_tokens", "label": "Tokens used this week", "unit": "tokens" },
+      { "field": "limit_tokens", "label": "Weekly limit", "unit": "tokens" }
+    ],
+    "formula": "used_pct = used_tokens / limit_tokens * 100",
+    "view": "api.claude_usage_latest",
+    "view_file": "views/usage/...",
+    "freshness": { "field": "captured_at" },
+    "caveats": []
+  }
 }
 ```
 
-- `route` is a route name from `config/api.json`. The dialog turns it into the full request line.
-- `fields[].name` is the SQL column name, character for character. The dialog prints the value the route sent next to it.
-- `sql_view` and `sql_file` are copied from the provider's views index (palimpsest-v7 `views/index.md`). Never invent them.
-- `formula` is the view file header's text, or a pointer to it. The mockup never writes a formula of its own.
-- `status: proposed` means no provider view exists. Then `sql_view` is null, `fields` is empty, and `needs` says in plain words what the card must show; the provider names the view and writes the formula (database-standards: documentation first).
-- `wired: false` means the route exists but the mockup card still shows placeholder values.
+For example, if the row returned `used_pct` 41.2, `used_tokens` 8,240,000 and `limit_tokens` 20,000,000, the modal would render the configured formula and then `41.2 = 8,240,000 / 20,000,000 * 100`. These values illustrate text substitution; the modal does not compute 41.2. If `limit_tokens` is missing, its slot reads `not reported`.
+
+Use real provider column names without renaming them. If a provider view does not exist, identify the need without inventing a view, fields or formula. If a route exists but is not wired, identify that separately from a route that does not exist.
+
+## Provider contract and drift checks
+
+The provider owns calculations. Its database standard should require a derived column to ship with the operands needed to explain it in the same row; aggregates also need their contributing count and range, and state classifications need the measured value and threshold. Expose those columns through the card's API response. This is a requirement to carry into the owning database standards and provider contracts, not a claim that existing views already comply.
+
+Each provider repository should test its associated help configurations against its current schema and fail when a named view or referenced column is missing. Validate the result, operands and any count, range or threshold fields that an entry uses. This catches renames and removals; it cannot prove that a hand-written formula accurately describes the view. Review the configuration's formula against the actual view whenever the calculation changes. The explanatory wording remains in configuration, not SQL.
 
 ## Foundation
-The dialog and the tile are proposed Foundation components (`foundation/PROPOSED_ADDITIONS.md`: SourceDialog, MetricTile). Until they're approved, the mockups build them from `Dialog.css`, `.cortex-badge`, `.cortex-tag` and the `cortex-tone--*` classes.
+Foundation owns the reusable help modal: its structure, styling, accessibility, open and close behavior, and rendering of the sections, labels and values described by the page's help configuration. Pages supply the relevant card configuration and API data to this shared component rather than building their own card-specific dialogs. The component renders configured content and returned values; it does not calculate the data or invent missing inputs.
 
-## Where it's done
+This document defines the requirement first. The existing handoff proposes SourceDialog and MetricTile (`foundation/PROPOSED_ADDITIONS.md`); it does not prove that the shared help modal or the per-page configuration contract has been built, approved or adopted. Until then, the mockups use `Dialog.css`, `.cortex-badge`, `.cortex-tag` and the `cortex-tone--*` classes.
+
+## Handoff status
+The table records the November 18 handoff, not proof that every card or required input is currently wired. The current Palimpsest mockup reads configured descriptions and displays fields found in the first returned row. It does not establish that every calculation input is available or that the first row matches every card's scope. Verify those bindings per card before calling the requirement implemented.
 | Area | Cards with ? | File |
 |---|---|---|
 | Palimpsest | Every card on all five screens: Usage tiles and chart, range badge, deck tiles, provider cards, live limits, each adapter tile, audit cards, counts, health lights, alerts, services, Archive list and reader | `web/pages/palimpsest/config/sources.json` (48 entries) |
 | Synapse | Not yet | |
 | MyelinDrite | Not yet | |
 
-## Text lives in config, not in the page
-Everything a ? dialog says lives in `config/sources.json`. Changing the wording, a formula or a known issue means editing that file, never the page. The page holds only the dialog layout. Once Foundation's SourceDialog is approved, the page won't hold that either.
+## Text and data bindings live in config
+Each page's help configuration owns its dialog wording, verified formulas, API request definitions or route references, parameters, response-field bindings and known issues. Update that configuration when the explanation or data binding changes. The page connects its configuration and data to the shared Foundation modal; it does not contain a separate hard-coded contract for each card. The current `sources.json` files are existing handoff material, not proof that the proposed per-page contract is implemented.

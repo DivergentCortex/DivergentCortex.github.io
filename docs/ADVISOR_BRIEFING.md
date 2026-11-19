@@ -1,65 +1,138 @@
-# Advisor briefing: Visage redesign handoff
+# DivergentCortex.github.io: public showcase
 
-To: fleet advisor (myelindrite:synapse-advisor)
-From: operator, via the Visage design session, Nov 18, 2026
+## What this is
+This repo is the public showcase site for Divergent Cortex, a set of tools one operator
+built to run a fleet of AI coding agents across Claude, Codex, Gemini and Grok. The real
+system is private. This site lets a visitor click through a working copy of its web
+interface without any backend.
 
-**Hold first:** tell every agent working from the earlier copy to stop and read `CORRECTIONS.md`. Its view names, routes and formulas were not v7's.
+The four products, each a door on the portal page:
+- Palimpsest: collects every agent transcript and reports token usage, cost and quotas.
+- Synapse: coordination. Tasks, review, the shared message thread, the fleet advisor.
+- MyelinDrite: the launcher that seats agents on providers and projects.
+- Axon: the governed file-tool layer every agent edits through.
 
-## What you have
-The operator has put two folders in the visage repo on this machine:
+## Where it came from
+The pages are mockups made by a design agent in Claude Design. They are a direct copy of
+the real website in the private Visage repo and mirror its sites/ folder: same layout,
+same Foundation styles, same components. The one difference is the data. The real site
+calls an API. These pages read JSON config and sample files from this repo. There is no
+server and no build step. Everything is static files.
 
-| Folder | What's in it |
-|---|---|
-| `~/projects/visage/docs/Visage-Handoff-10-semi-finals/` | The full redesign handoff: `BRIEFING.md`, `sites/` (Foundation, the area pages with mockups and specs, site config, portal) and `docs/` |
-| `~/projects/visage/docs/Visage-Standards/` | The standards and governing docs: `VISAGE_STANDARDS.md`, `MIGRATION.md`, `CARD_INFO.md`, `MOCKUP_CONTRACT.md`, `DESIGN.md`, `DESIGN_AMENDMENTS.md`, `ARCHITECTURE.md`, `CORTEX-VISAGE.md`, `INDEX.md` |
+You are not part of the Divergent Cortex fleet. No Synapse, no fleet tools, no task
+system. Work from this repo and these instructions.
 
-These are staging folders. Nothing in them is live yet, and nothing in the repo has been replaced.
+## Layout
+- index.html: the portal. Doors and page list come from web/config/site.json.
+- `foundation/frontend/src/core/`: shared styles and components. foundation.css imports
+  all of it and every page links that one file.
+- `web/pages/<area>/mockup/*`.dc.html: the pages. A .dc.html file is a component page run
+  by the support.js beside it. Do not edit support.js.
+- `web/pages/<area>/config/`: the content that page shows.
+- `web/pages/palimpsest/mockup/samples/: 54 captured API responses, served by
+  mock-endpoint.js in place of the API.
+- `web/pages/<area>/*`.md and docs/: the design agent's specs. Read them before changing a
+  page. Start with docs/VISAGE_STANDARDS.md and each config/README.md.
+- `myelindrite-overview/`: an older standalone page. Leave it alone.
+- `.github/workflows/deploy-pages.yml`: publishes the whole tree to GitHub Pages.
 
-## Read first, before assigning anything
-1. `Visage-Handoff-10-semi-finals/BRIEFING.md`: where each folder goes, who does what, and the state of each area.
-2. `Visage-Standards/VISAGE_STANDARDS.md`: the 28 standards (S1–S28) and the reviewer's checklist. Every task you assign must pass that checklist.
-3. `Visage-Standards/MIGRATION.md`: the order of work.
+## Branches and publishing
+- Work only on showcase/visage-demo. Commit there and push there.
+- preview/myelindrite is the live site. GitHub Pages deploys from it and nothing else.
+  Never commit to it, merge into it or open a pull request against it. Publishing is the
+  operator's decision and he does the merge.
+- No pull requests unless asked.
 
-## The mission
-Two outcomes:
-1. **The real system follows the new standards.** The standards go into the skills and agent configurations, Foundation gets the new components, and the real Visage site is rebuilt from the mockups on Foundation.
-2. **A public demo.** The mockup site later goes to `DivergentCortex.github.io` as a public example. The design session is building that folder separately; do not publish anything from these folders.
+## The job
+Make the demo safe and convincing to show in public.
 
-## Work to assign, in order
-Open one Synapse task per numbered item (there is no task 2). Keep the dependencies.
+### Follow the divergent cortex standards. Everything must follow them.
+Skill: `Cortex Toolbox: Lyrebird`
+Skill: `Cortex Toolbox: Frontend Standards`
+Skill: `Cortex Toolbox: Documentation Standards`
 
-**1. Agent-behaviour team: doctor and mentor, in cortex-toolbox.** Starts now, nothing blocks it.
-- Carry every standard S1–S28 in `VISAGE_STANDARDS.md` into `skills/frontend-standards` as rules and review checks. Where a standard touches data (S16–S20), also check `database-standards` and `api-standards` say the same thing.
-- Point every builder and reviewer agent config that touches web pages at `VISAGE_STANDARDS.md` and its checklist.
-- Done: each S-number maps to a skill rule or check, and the mapping is listed in the task.
+### Other Standards that apply to the real site implementations:
+Skill: `Cortex Toolbox: Database Standards`
+Skill: `Cortex Toolbox: API Standards`
+Skill: `Cortex Toolbox: Module Standards`
+Skill: `Cortex Toolbox: Logging Standards`
+Skill: `Cortex Toolbox: Secrets Standards`
 
-**2. No backend task.** v7's backend is built and serving. The front end is built on its existing routes (`sites/web/pages/palimpsest/ROUTE_INVENTORY.md`). Don't open tasks for the v7 engineers from this handoff. The cards no route serves are operator decisions (`OPEN_DECISIONS.md`); bring them to the operator as one question.
+1. Content lives in config, not in pages. Synapse already works this way: five files in
+   web/pages/synapse/config/ with a README that defines every field. If you find content
+   written into a page, move it to config in the same style. Styling tables stay in the
+   page.
+2. Replace the operator's real project data with the demo set.
+   Projects, six: myelindrite, axon, identity, sccm, winget, sentinel. The first three
+   are real infrastructure shown at headline level. The last three are invented customer
+   work.
+   One advisor, id "advisor", in myelindrite. No per-project advisors.
+   Seats come from: advisor, myelind-maestro, axon-maestro, syn, huginn, muninn, saga,
+   mimir, the-doctor, the-mentor, heimdall, sccm-engineer, powershell-7-expert,
+   security-engineer, api-engineer.
+   New Synapse content is being written by another model in the config format. Drafts
+   are web/config/gemini_demo_idea_01.json and _02.json. They are drafts in an older
+   shape, not wired in. Validate anything you install against the config README.
+3. Palimpsest shows real captured data so the charts are honest. Keep every number,
+   timestamp, model and provider name as captured. Change only what identifies the
+   operator: project names mapped onto the six, session and conversation ids to stable
+   stand-ins that match across files, home paths, hostname. Do it with one rerunnable
+   script kept in .github/, with the mapping table at the top, because fresh captures
+   will arrive and need the same treatment.
+4. MyelinDrite and Axon pages get the same projects and seats.
 
-**3. Foundation builders, in visage.** Starts after the operator approves each addition.
-- `MIGRATION.md` Step 1, using `sites/foundation/PROPOSED_ADDITIONS.md`. First SourceDialog, MetricTile and InfoButton, then the config-driven card grid (`config/page.json`), then the rest.
-- **Ask the operator to approve each addition before it's built.** Batch them into one approval request.
-- Each addition ships with its Foundation source and stylesheet, a Components-page entry, and the amendment applied to `docs/DESIGN.md`.
+## Must never appear in the published tree
+Career Vulture, livery-* agents, curts_resumes, b&r, anything about job hunting or
+resumes. The operator's real name, login, email, home path or hostname. Real project
+names other than myelindrite, axon and identity. Keys, tokens, internal ports, table
+names or security detail for axon and identity.
+Seven sample files and the MyelinDrite config still contain some of these today.
 
-**4. Page builders, in visage.** Start after 3 for the components they need.
-- `MIGRATION.md` Steps 2–3, one area at a time: Palimpsest, Synapse, MyelinDrite, Portal, Axon.
-- Each PR includes the reviewer's checklist, a screenshot of every screen, and a screenshot of every ? dialog open.
+## Rules
+- Only names, ids, paths and wording change. Do not invent or adjust numbers.
+- Pages do no arithmetic on data. Totals, percentages and rates arrive ready in the
+  JSON. This is a Visage standard. If a page computes one, report it, do not copy it.
+- Ids line up everywhere. An agent renamed in one file has that name in every task,
+  message and sample that refers to it.
+- Use Foundation styles. No new colors, fonts or one-off CSS without a reason you state.
+- Do not open a browser, dev server or preview. The operator checks the pages by eye.
+- Do not delete the design agent's specs. Whether the .md files get published is the
+  operator's call. Ask before removing anything you did not create.
+- If the specs and these instructions disagree, say so and ask.
 
-**5. Docs placement, in visage.**
-- Move the staging contents to their real homes: `sites/` → `sites/`, and `docs/` → `docs/` (or `Visage-Standards/` → `docs/`, if that copy is newer). **Diff before you overwrite anything.** Where both copies have the same file, the handoff copy is newer for redesign content. Keep repo changelog history append-only.
-- Update `docs/INDEX.md` to link the standards.
+## Proof before you say done
+Paste the command output for each:
+- Case-insensitive search of every file outside .git for: career, vulture, livery,
+  curts, resume, b&r, job hunt, synapse-advisor, the real home path. Count per term.
+- Every JSON file parses. Count.
+- Every owner, reviewer, duplicate link, waitMsg, thread topic and "#1234" task ref
+  resolves, and every project value is one of the six.
+- Every local href, src and fetch path in every html and js file points to a file that
+  exists. Count checked, count missing.
+A claim about all files needs a count of all files.
 
-## Rules for everyone (from the standards)
-- No calculations in the page or the API. SQL views do the maths.
-- No values in page code. Routes, card text, prices and lists live in config, and moving from mock to live is one setting.
-- Every word on screen is a control or an indicator. Values are coloured by what they measure. Everything clickable looks like a control.
-- Every data card has **?** (its text from `config/sources.json`) and **open**.
-- All styling comes from Foundation tokens. A shared look is fixed in Foundation, never in one page. Anything Foundation lacks is proposed and approved first.
-- Never copy anything from `mock-endpoint.js`, `mockup/samples/` or `config/example-*.json` into the real pages. Those are server stand-ins and example data, including the made-up prices.
+## Commits
+Small, one concern each. Subject as type(scope): lowercase summary. Body says why, or
+is left out. Never mix editor settings with content. No model names in commits or code.
 
-## What needs the operator
-- Approval of each Foundation addition (task 3).
-- The 16 cards in `OPEN_DECISIONS.md`: redesign on served data, drop, or ask the v7 owner.
-- Any conflict between `VISAGE_STANDARDS.md` and an existing doc. Report it on the task; don't settle it yourself.
+## Writing
+Use the Skill: `Cortex Toolbox: Lyrebird` skill ANYTIME YOU WRITE for a public repo: reports, commits, README text, dem`
+content. No em dashes, no filler, no summary paragraph at the end. Report what you
+changed, what you left and why, and what still looks real.
 
-## Report back
-Post one status thread to the operator when tasks 1, 3, 4 and 5 are open, with each task's id, owner and what it's waiting on. Post again when each one passes review.
+Initial Goals:
+Replace the "Branches and publishing" section with:
+- Work on main. Commit and push there.
+- Pushing to main does not publish. GitHub Pages deploys only from preview/myelindrite,
+  which is the live site. Never commit to it or merge into it. Do not change the
+  workflow trigger. Publishing is the operator's decision.
+- No pull requests unless asked. Do not delete branches.
+
+Add under "The job", as the first item:
+0. First task: consolidate the design agent's documentation to the Divergent Cortex
+   documentation standards. The four required docs are README, CHANGELOG, ARCHITECTURE
+   and INDEX, with DESIGN and CONFIGURATION where they apply. Merge duplicates, keep
+   every fact that is still true, and move what is superseded into .archive rather
+   than deleting it. The root README is for a public visitor: what Divergent Cortex is
+   and how to open the demo. The handoff and migration text belongs in docs/. Each
+   config/README.md stays beside its config.
