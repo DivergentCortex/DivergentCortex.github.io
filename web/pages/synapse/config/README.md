@@ -2,7 +2,7 @@
 
 Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) load demo content from the files in this folder. The pages also retain styling tables, UI logic, and some settings and automation content noted below.
 
-To change the demo, edit these files. Don't edit the pages. The current files hold the data the pages had built in on Nov 18 (real project names). Replacing that with fictional content is the next step.
+Change content that is already configurable in these files. Some settings and automation content remains in the Pop-outs page, as noted below, so the migration to configuration is not complete. The current files contain the data moved from the pages on November 18, including real project names; it still needs the planned demo-data replacement.
 
 | File | What it holds | Read by |
 |---|---|---|
@@ -10,9 +10,9 @@ To change the demo, edit these files. Don't edit the pages. The current files ho
 | `agents.json` | seats, the advisor, the advisor's attention list and authority, the agent-command menus | Watch |
 | `tasks.json` | tasks (with ledgers) and task efficiency per project | Watch (board, Tasks pop-out, Efficiency) |
 | `messages.json` | the shared-thread messages and the composer's topic list | Watch |
-| `popouts.json` | everything the Pop-outs page shows: titles, tabs, settings defaults, roadmap, system, scoreboard, services, requests, decisions | Pop-outs |
+| `popouts.json` | pop-out titles, tabs, settings defaults, roadmap, system, scoreboard, services, requests, and decisions | Pop-outs |
 
-If a file is missing or isn't valid JSON, that page shows nothing from it and records the error in state (`configError`). Nothing falls back to built-in data.
+Watch loads its four files together; a missing file, invalid JSON, or an error applying the expected structure prevents successful initialization and records `configError` in state. Pop-outs loads `popouts.json` separately and records a load error in the same way. Configured project, agent, task, and message data starts empty rather than falling back to built-in demo records; other page defaults and embedded content still exist.
 
 ---
 
