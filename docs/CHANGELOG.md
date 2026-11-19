@@ -11,3 +11,4 @@
 - Moved the sample provenance and historical cleanup notes into the configuration guide and archived their former copy.
 - Corrected the MyelinDrite and Synapse configuration guides against their mockups, and labeled the Palimpsest wiring and open decisions as historical pending verification.
 - Recorded unresolved handoff discrepancies about formula text and client-side status thresholds without discarding either specification.
+- Documented where the retired copies can be recovered and that the local archive is not included in Git checkouts.
