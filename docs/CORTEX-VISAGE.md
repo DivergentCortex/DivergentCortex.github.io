@@ -1,6 +1,6 @@
 # CORTEX VISAGE
 
-Status: governing Foundation-first architecture. Requirements below do not establish implementation or live runtime proof.
+Status: historical Visage architecture reference. This describes the private Visage system, not the architecture or runtime of this static showcase. The showcase's own boundaries are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Purpose and authority
 
@@ -9,9 +9,9 @@ Status: governing Foundation-first architecture. Requirements below do not estab
 | Document | Owns |
 |---|---|
 | This standard | Platform identity, ownership and deployment boundaries |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Implementation, inheritance, application contribution contracts and verification |
+| Visage architecture, in its own repository | Implementation, inheritance, application contribution contracts and verification |
 | [DESIGN.md](DESIGN.md) | Canonical appearance and interaction behavior |
-| [Documentation index](INDEX.md) | Maintained guides, implementation inventories and reference material |
+| [Showcase documentation index](INDEX.md) | The showcase's guides and retained handoff references |
 
 Each rule has one authoritative home. Component inventories and site indexes describe source that exists; requirements, review clearance and deployed behavior are distinct evidence.
 
@@ -25,7 +25,7 @@ Each rule has one authoritative home. Component inventories and site indexes des
 | Independent project backend | Authoritative data stores, views, calculations, processing engines, telemetry, recovery and domain commands |
 | Cortex Modules | General-purpose utilities and approved data, logging, configuration, path and credential capabilities |
 
-Standard Foundation components deliver their complete canonical appearance and behavior immediately upon use. Applications supply data, content and supported options without local CSS for ordinary use. Missing reusable capabilities are extended at their canonical owner from first use; domain-specific styling cannot override the shared system. [Architectural acceptance](ARCHITECTURE.md#architectural-acceptance) defines the implementation requirement.
+Standard Foundation components deliver their complete canonical appearance and behavior immediately upon use. Applications supply data, content and supported options without local CSS for ordinary use. Missing reusable capabilities are extended at their canonical owner from first use; domain-specific styling cannot override the shared system. The original architectural acceptance requirements are recorded in the private Visage documentation.
 
 ## Central deployment and templates
 
@@ -35,7 +35,7 @@ The landing dashboard provides authoritative system summaries, meaningful activi
 
 The reusable base-site template contract and the deployed central website are distinct responsibilities. Explicit `create-site` scaffolding remains supported for a justified independent website; it is not the integration mechanism for every project area. Foundation is shared and never copied into consumers.
 
-The [application-area contract](ARCHITECTURE.md#application-areas) defines the layout, minimum contributions and shared-runtime assembly. Pages live in `sites/web/pages/<area id>/` and endpoints in `sites/web/api/endpoints/<area id>/`, linked by `sites/web/config/site.json`. Integration reuses existing interfaces rather than introducing a plugin manager, second web framework or separate package ecosystem.
+The Visage application-area contract defines the layout, minimum contributions and shared-runtime assembly. Pages live in `sites/web/pages/<area id>/` and endpoints in `sites/web/api/endpoints/<area id>/`, linked by `sites/web/config/site.json`. Integration reuses existing interfaces rather than introducing a plugin manager, second web framework or separate package ecosystem.
 
 ## Independent backends and data access
 
@@ -64,4 +64,4 @@ Commands use explicit project operations with applicable permissions and attribu
 5. Expand incrementally to other projects using the same templates and shared components.
 6. Retire independent dashboards only after equivalent functionality and practical verification establish replacement readiness.
 
-Continue existing implementation rather than restarting planning, reorganizing directories speculatively or rewriting every project. Current source inventories and commands belong in the [Sites overview](../sites/README.md), [Foundation index](../sites/foundation/index.md) and [Web index](../sites/web/index.md).
+Continue existing implementation rather than restarting planning, reorganizing directories speculatively or rewriting every project. Visage source inventories and commands belong to the private Visage repository; they are not included in this showcase.

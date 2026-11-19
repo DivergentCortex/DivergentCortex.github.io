@@ -1,5 +1,7 @@
 # Palimpsest: cards with no served value (operator decisions)
 
+This is the November 18 handoff's decision list. The descriptions of what v7 served and what was planned are historical; check the current provider contract before deciding that a value is still missing. Keep these decisions until they are resolved.
+
 v7's backend is built and serving. The front end is built on the routes it already has (`ROUTE_INVENTORY.md`). This handoff asks the v7 engineers for nothing.
 
 These 16 cards from the old screens show a value no v7 route serves. Each needs an operator decision: redesign the card on what is served, drop it, or ask the v7 owner. Until you decide, the mockup tags them "example". No page or mockup computes them.

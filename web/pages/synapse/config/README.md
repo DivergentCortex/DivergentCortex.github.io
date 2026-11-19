@@ -1,6 +1,6 @@
 # Synapse demo content: config files
 
-Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) read everything they show from the files in this folder. They load them at start, the same way the Palimpsest page loads its config and samples. The pages keep only styling tables (STATE, TST, LANE, LTYPE, KIND, the colours per status) and UI logic.
+Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) load demo content from the files in this folder. The pages also retain styling tables, UI logic, and some settings and automation content noted below.
 
 To change the demo, edit these files. Don't edit the pages. The current files hold the data the pages had built in on Nov 18 (real project names). Replacing that with fictional content is the next step.
 
@@ -116,8 +116,11 @@ Still inside the Pop-outs page and not yet moved: the settings rows (`ROWS`, bui
 
 ---
 
-## Where `web/config/demo.json` (branch showcase/visage-demo) differs from what the pages read
-It isn't wired in. To use it, reshape it as follows.
+## Historical draft comparison
+
+The following notes describe an earlier `web/config/demo.json` that is no longer in this checkout. The two `gemini_demo_idea_*.json` files in `web/config/` are separate, unwired drafts in an older shape. Validate any content taken from them against the field contracts above and the current pages.
+
+The earlier draft differed from the page configuration as follows:
 1. **One file instead of five.** Split it into `projects.json`, `agents.json`, `tasks.json` and `messages.json` with the top-level keys above.
 2. **No `advisor` key.** Its advisor seat is `"id": "advisor"`. Add `"advisor": "advisor"` to agents.json, or the Advisor modal is empty.
 3. **`prio` is text** (`"high"`, `"medium"`, `"low"`). The page needs a number (1 = highest).

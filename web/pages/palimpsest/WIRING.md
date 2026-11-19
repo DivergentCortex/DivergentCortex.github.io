@@ -1,5 +1,7 @@
 # Palimpsest wiring: every card, its route, its fields
 
+This records the November 18 handoff's intended wiring and gaps. Check current page configuration and provider contracts before treating a row or implementation claim as current; retain the unresolved items until checked.
+
 Routes, views and the envelope: palimpsest-v7 `api/README.md` and `views/index.md` (main, read Nov 18), copied into `config/api.json`. Samples: `mockup/samples/` (palimpsest-v7@78c8035; usage-daily, usage-daily-state, provider-usage-latest and adapter-status from the 2411365 capture). Config: `config/api.json`. Access: `mockup/mock-endpoint.js` → `get(route, params)`.
 
 Rules
@@ -14,7 +16,7 @@ Rules
 |---|---|---|
 | indexer state chip | `health` | `engine_state`, `degraded`, `engine_heartbeat_age_seconds` |
 | last indexed chip | `health` | `last_tick_at` |
-| open alerts button | `claude-token-check-alerts` (+ `claude-alerts`, not captured: 504) | rows |
+| open alerts button | `claude-token-check-alerts` (+ `claude-alerts`, which timed out in the earlier capture; a sample is now present) | rows |
 
 ## Usage (mockup reads example files for cards with no v7 route; see Gaps)
 | Card | Route | Fields |

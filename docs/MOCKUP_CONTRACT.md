@@ -1,5 +1,7 @@
 # Mockup contract: what implementing agents copy, and what they must not
 
+This is a Visage handoff contract and a record of intended behavior. The showcase is a separate static demo, and the known exceptions below have not all been verified or corrected. Keep this document until its outstanding requirements are reconciled.
+
 The full standards, with reasons and review checks, are in `VISAGE_STANDARDS.md`. This file covers only what to copy from a mockup.
 
 Applies to every mockup under `handoff/sites/web/pages/*/mockup/`. Governed by the fleet skills `frontend-standards`, `frontend-echarts`, `api-standards` (Rule 0) and `logging-standards`.
@@ -13,7 +15,7 @@ Applies to every mockup under `handoff/sites/web/pages/*/mockup/`. Governed by t
 - **Example data.** Seats, sizes, model lists and log lines are examples so the screen has something to show.
 - **Mockup-only behaviour** listed in the page's `DATA.md` (for example: a launched advisor kept in memory until refresh).
 
-## Rules the page code must keep (and the mockups now follow)
+## Target rules for page code
 1. No calculation in page code: no sums, counts, ratios, percentages, ordering by computed values, grouping, status thresholds, date or timezone maths. The endpoint sends the value.
 2. The only transform is display formatting (units, plural words, severity labels, token lookup), in one formatting module. In the mockups that is the `FORMAT` object.
 3. Colours, type, spacing, radii, shadows, motion: Foundation tokens only. No hex or rgba in page code.

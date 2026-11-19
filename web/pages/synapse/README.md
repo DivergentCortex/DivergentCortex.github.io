@@ -1,5 +1,7 @@
 # Synapse Watch Board: drop-in package (v2)
 
+This is a retained design handoff for the private Visage site, not an instruction to replace or deploy a live dashboard. The showcase uses static demo data; its current configuration is described in [config/README.md](config/README.md).
+
 This package replaces the current Synapse dashboard work. v2 adds `FLEET_OVERVIEW.md`: agents move off the board into an overview modal with drill-downs.
 
 Read the files in this order. Each one names exact paths, exact names and exact rules. If something here is unclear, ask; don't guess. If a rule here conflicts with an older Synapse doc, this package wins for the Watch Board.
