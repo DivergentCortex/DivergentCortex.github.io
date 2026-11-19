@@ -1,0 +1,35 @@
+.cortex-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--cortex-scrim);
+  z-index: var(--cortex-layer-scrim);
+}
+.cortex-dialog {
+  position: fixed;
+  inset: var(--cortex-space-lg);
+  z-index: var(--cortex-layer-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cortex-space-md);
+  min-width: 0;
+  overflow: auto;
+  padding: var(--cortex-space-lg);
+  background: var(--cortex-surface-elevated);
+  color: var(--cortex-text-primary);
+  border-radius: var(--cortex-radius-md);
+  font-family: var(--cortex-font-sans);
+}
+.cortex-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cortex-space-md);
+}
+.cortex-dialog-heading h2 {
+  font-size: var(--cortex-text-heading);
+  font-weight: var(--cortex-weight-medium);
+  overflow-wrap: anywhere;
+}
+@media (width < 48rem) {
+  .cortex-dialog { inset: var(--cortex-space-sm); padding: var(--cortex-space-md); }
+}
