@@ -479,6 +479,7 @@
             <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ fleetLine }}</span>
             <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ selAllVariant }}" data-size="small" onClick="{{ selectAll }}" aria-pressed="{{ allSelected }}" title="{{ selAllTitle }}"><span class="cortex-button__face">{{ selAllLabel }}</span></button></sc-if>
             <span style="flex:1;"></span>
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ toggleFleetMotion }}"><span class="cortex-button__face">{{ fleetMotionLabel }}</span></button>
             <div role="radiogroup"  data-segmented="true" class="cortex-radio-group" style="flex-wrap:wrap;">
               <sc-for list="{{ agentFilters }}" as="o" hint-placeholder-count="4">
                 <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}" ><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
@@ -500,11 +501,11 @@
                     <button type="button" data-state="{{ a.boxState }}" onClick="{{ a.toggle }}" aria-pressed="{{ a.on }}" aria-label="Select {{ a.name }}" title="Select to command several agents at once" class="cortex-select-box cortex-fleet-card__select"></button>
                     <button onClick="{{ a.open }}" title="Open {{ a.name }}" class="cortex-fleet-card__open">
                       <span class="cortex-fleet-card__head">
-                        <span class="cortex-fleet-card__state-icon" data-kind="{{ a.stateKind }}" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.glyph }}</span>
+                        <span class="cortex-fleet-card__state-icon" data-kind="{{ a.stateKind }}" data-motion="{{ fleetMotion }}" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.glyph }}</span>
                         <span style="font-size:0.8125rem;color:{{ a.seat }};">{{ a.name }}</span>
                         <sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__waiting">for you</span></sc-if>
                       </span>
-                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__identity">{{ a.role }} · {{ a.prov }}</span> · <span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.statusAge }}</span></span>
+                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__identity">{{ a.role }} · {{ a.prov }}</span> · <span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></span>
                       <span class="cortex-fleet-card__task" style="--fleet-task-color:{{ a.taskColor }};">{{ a.task }}</span>
                       <span class="cortex-fleet-card__stats">
                         <span aria-hidden="true" class="cortex-fleet-card__activity"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span class="cortex-fleet-card__bar" style="--fleet-bar-height:{{ t.hs }};--fleet-bar-color:{{ t.c }};"></span></sc-for></span>
@@ -875,6 +876,7 @@ let ADVISOR = ''; // from ../config (see config/README.md)
 // Endpoint stand-in: task efficiency per project, as the server sends it (moved here from System).
 let EFFICIENCY = []; // from ../config (see config/README.md)
 let TASK_LABELS = {};
+let FLEET_LABELS = {};
 let EFFICIENCY_LABELS = {};
 let EFFICIENCY_HELP = {};
 let ADVISOR_SEAT = {}; // from ../config (see config/README.md)
@@ -923,7 +925,7 @@ function applySynapseConfig(c, messages) {
   AGENTS = c.agents.agents.map(a => ({ ...a, term: a.term == null ? null : String(a.term).split('').map(Number) })); PROV = Object.fromEntries(AGENTS.map(a => [a.id, a.prov]));
   ADVISOR = c.agents.advisor; ADVISOR_SEAT = c.agents.advisor_seat; ADVISOR_ATTENTION = c.agents.attention; ADVISOR_AUTHORITY = c.agents.authority.map(x => [x.key, x.label]);
   SKILLS = c.agents.commands.skills.map(x => [x.id, x.label]); MCPS = c.agents.commands.mcps.map(x => [x.id, x.label]); HISTORY = c.agents.commands.history;
-  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = c.strings.fleet; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
   MSGS = messages.shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
   THREAD_TOPICS = messages.shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
@@ -935,7 +937,7 @@ class Component extends DCLogic {
     this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
       sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id),
       mode: 'skill', skill: 'refresh-skills', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
-      lastN: '10', lastScope: 'all', drill: null, fleet: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
+      lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
   }
   ta = React.createRef();
   taskReasonInput = React.createRef();
@@ -1071,7 +1073,7 @@ class Component extends DCLogic {
     const term = (a.term || Array(12).fill(null)).map(v => ({ h: v == null ? '2px' : v ? '12px' : '3px', hs: v == null ? '2px' : v ? '10px' : '3px', hb: v == null ? '2px' : v ? '24px' : '4px', c: v == null ? '#2A2A3A' : v ? (a.st === 'working' || a.st === 'reviewing' ? '#7B3FE0' : '#6E6B85') : '#2A2A3A' }));
     const moving = a.term && a.term.slice(-3).some(Boolean);
     return {
-      name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, statusAge: a.st === 'unknown' ? '' : a.age, stateColor: S.color,
+      name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color,
       state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',
       tpm: fmtTpm(a.tpm), total: a.total.toFixed(1) + 'M', tpmColor: a.tpm >= 15 ? '#FF9E1B' : a.tpm ? '#D6D6E6' : '#5C5C78',
@@ -1399,6 +1401,7 @@ class Component extends DCLogic {
         { value: allYou, label: 'waiting on you', color: allYou ? '#FF9E1B' : '#D6D6E6' }
       ],
       isStream: view === 'stream', isLanes: view === 'lanes',
+      fleetMotion: st.fleetMotionPaused ? 'paused' : 'running', fleetMotionLabel: st.fleetMotionPaused ? FLEET_LABELS.resume_motion : FLEET_LABELS.pause_motion, toggleFleetMotion: () => this.setState({ fleetMotionPaused: !st.fleetMotionPaused }),
       agentFilters: [['all', 'all'], ['working', 'working'], ['attention', 'needs a look']].map(([k, label]) => ({ label, ...seg(st.agentFilter === k), select: () => this.setState({ agentFilter: k }) })),
       agentGroups: PROJECTS.filter(([n]) => st.projects.includes(n)).map(([name, hue]) => {
         const list = AGENTS.filter(a => a.p === name && fil(a)).sort((x, y) => STATE[x.st].rank - STATE[y.st].rank || y.tpm - x.tpm), q = sum(AGENTS.filter(a => a.p === name));

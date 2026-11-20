@@ -90,5 +90,9 @@
       }
     ],
     "action_scope": "Current session"
+  },
+  "fleet": {
+    "pause_motion": "Pause motion",
+    "resume_motion": "Resume motion"
   }
 }

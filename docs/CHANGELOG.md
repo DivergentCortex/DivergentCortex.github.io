@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enlarged Fleet state icons, restored their labels, and added a pause-motion control.
+
 - Added distinct Fleet state icons with brief motion and reduced-motion support.
 
 - Added compact indicators to Fleet card text while retaining the card layout.

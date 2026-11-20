@@ -26,7 +26,7 @@
 .cortex-fleet-card__spacer { flex: 1; }
 
 /* Compact state shapes keep their meaning when motion or color is unavailable. */
-.cortex-fleet-card__state-icon { display: inline-block; position: relative; flex: none; inline-size: var(--cortex-space-sm); block-size: var(--cortex-space-sm); color: var(--fleet-status-color); font-size: 0; vertical-align: middle; }
+.cortex-fleet-card__state-icon { display: inline-block; position: relative; flex: none; inline-size: var(--cortex-space-md); block-size: var(--cortex-space-md); padding: var(--cortex-stripe); border-radius: var(--cortex-radius-sm); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); color: var(--fleet-status-color); font-size: 0; vertical-align: middle; }
 .cortex-fleet-card__state-icon::before { content: ''; display: block; box-sizing: border-box; inline-size: 100%; block-size: 100%; background: currentColor; border-radius: 50%; }
 .cortex-fleet-card__state-icon[data-kind="reviewing"]::before { background: transparent; border: var(--cortex-hairline) solid currentColor; border-inline-start-width: var(--cortex-stripe); }
 .cortex-fleet-card__state-icon[data-kind="idle"]::before { background: transparent; border: var(--cortex-hairline) solid currentColor; }
@@ -35,9 +35,9 @@
 .cortex-fleet-card__state-icon[data-kind="unknown"]::before { background: transparent; border: var(--cortex-hairline) dashed currentColor; }
 .cortex-fleet-card__state-icon[data-kind="unknown"]::after { content: ''; position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: var(--cortex-hairline); background: currentColor; transform: rotate(-45deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .cortex-fleet-card__state-icon[data-kind="working"]::before { animation: cortex-fleet-state-pulse 1.2s cubic-bezier(.22, 1, .36, 1) 3; }
-  .cortex-fleet-card__state-icon[data-kind="reviewing"]::before { animation: cortex-fleet-state-turn 1.4s linear 3; }
-  .cortex-fleet-card__state-icon[data-kind="stuck"]::before, .cortex-fleet-card__state-icon[data-kind="stalling"]::before { animation: cortex-fleet-state-pulse 1.2s cubic-bezier(.22, 1, .36, 1) 3; }
+  .cortex-fleet-card__state-icon[data-motion="running"][data-kind="working"]::before { animation: cortex-fleet-state-pulse 1.8s cubic-bezier(.22, 1, .36, 1) infinite; }
+  .cortex-fleet-card__state-icon[data-motion="running"][data-kind="reviewing"]::before { animation: cortex-fleet-state-turn 2s linear infinite; }
+  .cortex-fleet-card__state-icon[data-motion="running"][data-kind="stuck"]::before, .cortex-fleet-card__state-icon[data-motion="running"][data-kind="stalling"]::before { animation: cortex-fleet-state-pulse 1.5s cubic-bezier(.22, 1, .36, 1) infinite; }
   @keyframes cortex-fleet-state-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.72); } }
   @keyframes cortex-fleet-state-turn { to { transform: rotate(360deg); } }
 }
