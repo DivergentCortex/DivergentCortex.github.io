@@ -1,0 +1,23 @@
+{
+  "efficiency": {
+    "button": "What do these figures mean?",
+    "warning": "Example rates are not verified against the provider formula. Do not use them to judge performance.",
+    "meaning": "Each row shows example figures for resolved tasks. These are sample data, not live results.",
+    "rate": "The provider calculates its no-rework rate as tasks with a recorded pass and no recorded rework divided by tasks with a recorded pass, multiplied by 100 and rounded to one decimal. The sample rates do not match that definition.",
+    "pass": "Recorded pass counts resolved tasks with at least one recorded PASS. It does not mean all other tasks were never reviewed.",
+    "clean": "No rework counts resolved tasks with a recorded PASS and no recorded REWORK verdict.",
+    "reviews": "Reviews per task is the average number of entries into review for resolved tasks. Rework per task is the average number of recorded REWORK verdicts.",
+    "times": "Created and claimed times are averages to resolution. Claimed time includes any idle time.",
+    "missing": "Total pass and failed review verdicts, the time range, and freshness are not reported in these examples.",
+    "source": "Provider definition: task efficiency summary view. This showcase uses configured examples; the provider route is not connected.",
+    "warning_label": "Example rates need verification",
+    "example_label": "First example: no rework / recorded pass / displayed rate",
+    "summary_warning": "Example rates do not match the provider formula.",
+    "summary_source": "Sample values · not live",
+    "example_title": "Example row",
+    "example_result": "Displayed rate",
+    "rate_details": "How the rate works",
+    "metric_details": "Other measurements",
+    "source_details": "Source and limitations"
+  }
+}

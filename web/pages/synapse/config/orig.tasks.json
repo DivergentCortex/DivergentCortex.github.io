@@ -1,0 +1,249 @@
+{
+  "tasks": [
+    {
+      "id": 2869,
+      "p": "myelindrite",
+      "title": "Wake bridge restart sequencing",
+      "st": "in_progress",
+      "owner": "myelind-maestro",
+      "age": "4m",
+      "prio": 1,
+      "lane": "wake",
+      "desc": "Restart order for the wake bridge after #2912 lands. Bridge must drain pending wakes before restart.",
+      "next": "Waiting on #2912"
+    },
+    {
+      "id": 2905,
+      "p": "myelindrite",
+      "title": "R3 Read-receipt index rework",
+      "st": "reviewing",
+      "owner": "python-expert-i3",
+      "reviewer": "huginn-i8",
+      "age": "2m",
+      "prio": 1,
+      "attempts": 2,
+      "lane": "receipts",
+      "desc": "Index v_agent_thread_read_states on (agent_id, project_path, message_id). Third pass after two rework verdicts."
+    },
+    {
+      "id": 2912,
+      "p": "myelindrite",
+      "title": "Read receipt backfill for legacy rows",
+      "st": "rework",
+      "owner": "python-expert-i3",
+      "age": "1h",
+      "prio": 1,
+      "attempts": 1,
+      "lane": "receipts",
+      "blocker": "214 rows still have no agent_id; backfill cannot attribute them.",
+      "desc": "Backfill receipts for 17,331 legacy rows. Rework: 214 rows unattributed."
+    },
+    {
+      "id": 2917,
+      "p": "myelindrite",
+      "title": "Duplicate of #2912 (receipt backfill)",
+      "st": "open",
+      "owner": null,
+      "age": "3d",
+      "prio": 3,
+      "dup": 2912,
+      "desc": "Created by a second agent for the same backfill. Probably superseded by #2912."
+    },
+    {
+      "id": 3392,
+      "p": "cortex-axon",
+      "title": "R1 Axon edit frictions: reload path",
+      "st": "in_progress",
+      "owner": "axon-maestro-i24",
+      "age": "8m",
+      "prio": 2,
+      "desc": "Remove the double reload when an edit touches settings.json."
+    },
+    {
+      "id": 3388,
+      "p": "cortex-axon",
+      "title": "Hook latency regression in PostToolUse",
+      "st": "claimed",
+      "owner": "mimir-builder-i6",
+      "offline": true,
+      "age": "2d",
+      "prio": 2,
+      "desc": "Claimed by a seat that went offline two days ago. No commits since claim."
+    },
+    {
+      "id": 3401,
+      "p": "career-vulture",
+      "title": "Daily run outcome summaries",
+      "st": "in_progress",
+      "owner": "livery-scrivener-i5",
+      "stuckOwner": true,
+      "age": "13m",
+      "prio": 2,
+      "needsOp": true,
+      "desc": "Owner seat is stuck; task flagged for operator action."
+    },
+    {
+      "id": 3398,
+      "p": "career-vulture",
+      "title": "Listing sweep",
+      "st": "in_progress",
+      "owner": "livery-sweeper-i6",
+      "age": "1m",
+      "prio": 3,
+      "desc": "Nightly sweep of saved listings for closed postings."
+    },
+    {
+      "id": 3363,
+      "p": "cortex-pg-mcp",
+      "title": "Pool saturation alert threshold",
+      "st": "invalid",
+      "owner": "developer-i4",
+      "age": "5h",
+      "prio": 2,
+      "desc": "Marked invalid by review: the threshold already exists as POOL_WARN_PCT."
+    },
+    {
+      "id": 3378,
+      "p": "myelindrite",
+      "title": "Repair myelindrite:synapse-advisor definition from the #3359 failure ledger",
+      "st": "open",
+      "owner": null,
+      "creator": "the-mentor-i2",
+      "age": "4d",
+      "prio": 9,
+      "lane": "identity",
+      "milestone": "R2",
+      "rev": 2,
+      "queue": 28,
+      "kind": "scope change",
+      "created": "2026-11-12 07:42:24",
+      "desc": "Source: thread #69984 and #69985/#69986 (operator: no revert was ever ordered), Doctor DM 96521. Writer: the-mentor. File: myelindrite agents/synapse-advisor.md (registered definition), plus its agents.json entry only if registered metadata changes.\n\nDefects with evidence (thread ids):\n1. Decisions inside granted authority routed to the operator: #68833 / #68859 / #68983 / #69252 / #69311 / #96418.\n2. Five consecutive hold-all-seats posts #68860–#68866; operator #69326.",
+      "ledger": [
+        [
+          "R",
+          0,
+          "Specification (initial)",
+          "the-mentor-i2",
+          "2026-11-12 07:42:24",
+          ""
+        ],
+        [
+          "H",
+          1,
+          "Handoff: the-mentor-i2 → unassigned",
+          "the-mentor-i2",
+          "2026-11-12 07:43:39",
+          "Completed: diagnosis complete, edit blocked. Read agents/synapse-advisor.md in full (485 lines). Defects 5 and 6 are already stated in the definition; those were failures to apply rules that exist, so they get no new wording. Defects 1–4 have real gaps at their decision points.\n\nBLOCK: axon_surgical_edit returned \"BLOCKED: Mutation of …/agents/synapse-advisor.md by agent identity-disabled … restricted to agent the-doctor\". Same root cause the Doctor hit on #3379.\n\nContinuation: apply E1–E3 once Axon attributes writes (operator decision on DM 96513); changelog; Doctor pre-flight; review."
+        ],
+        [
+          "R",
+          1,
+          "Specification (scope)",
+          "the-mentor-i2",
+          "2026-11-12 07:47:46",
+          ""
+        ],
+        [
+          "R",
+          2,
+          "Specification (scope)",
+          "the-mentor-i2",
+          "2026-11-12 07:47:55",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 3290,
+      "p": "cortex-toolbox",
+      "title": "Anti-slop review for skill manifests",
+      "st": "open",
+      "owner": null,
+      "age": "6d",
+      "prio": 3,
+      "desc": "Run the anti-slop pass over every SKILL.md."
+    },
+    {
+      "id": 3291,
+      "p": "cortex-toolbox",
+      "title": "Anti-slop review for skill manifests (retry)",
+      "st": "open",
+      "owner": null,
+      "age": "6d",
+      "prio": 3,
+      "dup": 3290,
+      "desc": "Same as #3290, created on retry."
+    },
+    {
+      "id": 3301,
+      "p": "cortex-toolbox",
+      "title": "Heimdall dispatch timeouts",
+      "st": "deferred",
+      "owner": null,
+      "age": "9d",
+      "prio": 4,
+      "desc": "Deferred until the dispatcher rewrite."
+    },
+    {
+      "id": 3410,
+      "p": "dowser-vscode",
+      "title": "Folder map: follow symlinked modules",
+      "st": "documentation",
+      "owner": "dowser-i7",
+      "age": "20m",
+      "prio": 3,
+      "desc": "Implementation merged; README and CHANGELOG pending."
+    },
+    {
+      "id": 2851,
+      "p": "myelindrite",
+      "title": "Thread copy: project header per block",
+      "st": "resolved",
+      "owner": "myelind-maestro",
+      "age": "1d",
+      "prio": 2,
+      "desc": "Copy output now carries a project header and #id on every message."
+    }
+  ],
+  "efficiency": [
+    {
+      "project": "cortex-mcp/cortex-axon",
+      "resolved": 234,
+      "pass": 164,
+      "rate": "60.4%",
+      "tone": "warning",
+      "clean": 99,
+      "unreviewed": 70,
+      "entries": "1.59",
+      "rework": "0.68",
+      "created": "13d 17h",
+      "claimed": "14d 13h"
+    },
+    {
+      "project": "cortex-mcp/cortex-pg",
+      "resolved": 15,
+      "pass": 15,
+      "rate": "73.3%",
+      "tone": "ok",
+      "clean": 11,
+      "unreviewed": 0,
+      "entries": "1.33",
+      "rework": "0.53",
+      "created": "1d 6h",
+      "claimed": "23h 18m"
+    },
+    {
+      "project": "cortex-mcp/github-tools",
+      "resolved": 2,
+      "pass": 2,
+      "rate": "0.0%",
+      "tone": "critical",
+      "clean": 0,
+      "unreviewed": 0,
+      "entries": "3.50",
+      "rework": "3.00",
+      "created": "5h 14m",
+      "claimed": "5h 13m"
+    }
+  ]
+}

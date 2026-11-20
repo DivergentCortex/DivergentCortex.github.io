@@ -1,0 +1,243 @@
+{
+  "advisor": "synapse-advisor-i21",
+  "agents": [
+    {
+      "id": "myelind-maestro",
+      "p": "myelindrite",
+      "prov": "claude",
+      "role": "maestro",
+      "st": "working",
+      "age": "4m",
+      "term": "111011111111",
+      "task": "#2869 Wake bridge restart sequencing",
+      "tpm": 21.4,
+      "total": 3.8
+    },
+    {
+      "id": "python-expert-i3",
+      "p": "myelindrite",
+      "prov": "codex",
+      "role": "builder",
+      "st": "working",
+      "age": "15s",
+      "term": "011111111111",
+      "task": "#2905 R3 Read-receipt index rework",
+      "tpm": 9.2,
+      "total": 1.1
+    },
+    {
+      "id": "synapse-advisor-i21",
+      "p": "myelindrite",
+      "prov": "claude",
+      "role": "advisor",
+      "st": "working",
+      "age": "42s",
+      "term": "000110011011",
+      "task": "",
+      "tpm": 4.1,
+      "total": 0.6,
+      "waiting": "Restart the wake bridge now, or after the evening sweep?",
+      "waitMsg": 18244
+    },
+    {
+      "id": "huginn-i8",
+      "p": "myelindrite",
+      "prov": "codex",
+      "role": "reviewer",
+      "st": "reviewing",
+      "age": "2m",
+      "term": "110111011111",
+      "task": "#2905 review",
+      "tpm": 12.7,
+      "total": 0.9
+    },
+    {
+      "id": "axon-maestro-i24",
+      "p": "cortex-axon",
+      "prov": "claude",
+      "role": "maestro",
+      "st": "working",
+      "age": "8m",
+      "term": "111111111111",
+      "task": "#3392 R1 Axon edit frictions: reload path",
+      "tpm": 18,
+      "total": 2.4
+    },
+    {
+      "id": "developer-i9",
+      "p": "cortex-axon",
+      "prov": "gemini",
+      "role": "builder",
+      "st": "idle",
+      "age": "11m",
+      "term": "000000000000",
+      "task": "",
+      "tpm": 0,
+      "total": 0.3
+    },
+    {
+      "id": "livery-scrivener-i5",
+      "p": "career-vulture",
+      "prov": "claude",
+      "role": "builder",
+      "st": "stuck",
+      "age": "13m",
+      "term": "100000000000",
+      "task": "#3401 Daily run outcome summaries",
+      "tpm": 0,
+      "total": 1.7
+    },
+    {
+      "id": "livery-sweeper-i6",
+      "p": "career-vulture",
+      "prov": "codex",
+      "role": "builder",
+      "st": "working",
+      "age": "1m",
+      "term": "101111011111",
+      "task": "#3398 Listing sweep",
+      "tpm": 7.5,
+      "total": 0.8
+    },
+    {
+      "id": "developer-i4",
+      "p": "cortex-pg-mcp",
+      "prov": "claude",
+      "role": "builder",
+      "st": "stalling",
+      "age": "2m",
+      "term": "111111110000",
+      "task": "#3363 Pool saturation alert threshold",
+      "tpm": 1.2,
+      "total": 1.2
+    },
+    {
+      "id": "the-doctor-i12",
+      "p": "cortex-toolbox",
+      "prov": "codex",
+      "role": "builder",
+      "st": "stalling",
+      "age": "2m",
+      "term": "110100000000",
+      "task": "",
+      "tpm": 0.4,
+      "total": 0.5
+    },
+    {
+      "id": "the-mentor-i11",
+      "p": "cortex-toolbox",
+      "prov": "gemini",
+      "role": "builder",
+      "st": "stalling",
+      "age": "3m",
+      "term": "101000000000",
+      "task": "",
+      "tpm": 0.3,
+      "total": 0.4
+    },
+    {
+      "id": "dowser-i7",
+      "p": "dowser-vscode",
+      "prov": "grok",
+      "role": "builder",
+      "st": "unknown",
+      "age": "7m",
+      "term": null,
+      "task": "",
+      "tpm": 0,
+      "total": 0.2
+    }
+  ],
+  "advisor_seat": {
+    "provider": "anthropic/claude · active",
+    "reach": "reachable · post_to_thread",
+    "lastSeen": "2026-11-16 17:54:09"
+  },
+  "attention": [
+    {
+      "tone": "critical",
+      "meta": "career-vulture · agent",
+      "text": "livery-scrivener-i5: terminal stalled 37m, no task claimed"
+    },
+    {
+      "tone": "critical",
+      "meta": "cortex-pg-mcp · agent",
+      "text": "developer-i4: terminal stalled 1h, tools stalled 3h"
+    },
+    {
+      "tone": "warning",
+      "meta": "myelindrite · task #2630",
+      "text": "Add Codex reload and baseline controls to Agents and Comms: rework, attempt 3"
+    }
+  ],
+  "authority": [
+    {
+      "key": "read",
+      "label": "Read and analyze"
+    },
+    {
+      "key": "post",
+      "label": "Post as advisor"
+    },
+    {
+      "key": "tasks",
+      "label": "Create, edit and assign tasks"
+    },
+    {
+      "key": "lifecycle",
+      "label": "Ordinary lifecycle transitions"
+    },
+    {
+      "key": "backlog",
+      "label": "Reconcile ordinary backlog"
+    }
+  ],
+  "commands": {
+    "skills": [
+      {
+        "id": "refresh-skills",
+        "label": "refresh-skills · reload skill definitions"
+      },
+      {
+        "id": "status-report",
+        "label": "status-report · post a status to the thread"
+      },
+      {
+        "id": "handoff-notes",
+        "label": "handoff-notes · write handoff before release"
+      },
+      {
+        "id": "review-pass",
+        "label": "review-pass · self-review before submitting"
+      },
+      {
+        "id": "frontend-echarts",
+        "label": "frontend-echarts · cortex-toolbox chart standard"
+      }
+    ],
+    "mcps": [
+      {
+        "id": "synapse",
+        "label": "synapse"
+      },
+      {
+        "id": "palimpsest",
+        "label": "palimpsest"
+      },
+      {
+        "id": "connexon",
+        "label": "connexon"
+      },
+      {
+        "id": "cortex-pg",
+        "label": "cortex-pg"
+      }
+    ],
+    "history": [
+      "/compact",
+      "/clear",
+      "/review",
+      "/mcp"
+    ]
+  }
+}

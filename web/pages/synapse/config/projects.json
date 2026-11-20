@@ -1,28 +1,24 @@
 {
   "projects": [
     {
-      "name": "myelindrite",
+      "name": "axon-core",
       "color": "#9B6BFF"
     },
     {
-      "name": "cortex-axon",
-      "color": "#5EE7FF"
+      "name": "blackwatch",
+      "color": "#F87171"
     },
     {
-      "name": "career-vulture",
-      "color": "#7FD9A8"
+      "name": "helios-sim",
+      "color": "#38BDF8"
     },
     {
-      "name": "cortex-pg-mcp",
-      "color": "#C4A8FF"
+      "name": "forge-dsp",
+      "color": "#34D399"
     },
     {
-      "name": "cortex-toolbox",
-      "color": "#A8A5C4"
-    },
-    {
-      "name": "dowser-vscode",
-      "color": "#8FB8FF"
+      "name": "chronicle-db",
+      "color": "#FBBF24"
     }
   ]
 }
