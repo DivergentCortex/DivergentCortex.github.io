@@ -1,14 +1,29 @@
 # Showcase configuration
 
-The demo reads local JSON and sample files. These files describe a demonstration and must not be treated as live service state. The root [`config/paths.json`](../config/paths.json) registry records site and area paths relative to the repository root. Palimpsest uses it for its runtime configuration and endpoint. Synapse Watch uses it for its configuration files and message module; the remaining pages have not yet been migrated. HTML bootstrap and shared shell references remain in their existing locations.
+The checkout contains local JSON and captured responses. Some configuration contains operational data and must not be assumed safe for publication or treated as current live service state. The root [`config/paths.json`](../config/paths.json) records site and area paths. The approved process uses operational data to validate layouts and null handling first, then sanitizes and reviews the public material before deployment. That later pass is not authorized by this documentation audit.
 
 | Area | Files | Purpose |
 | --- | --- | --- |
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
-| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Projects, agents, tasks, messages, page strings, and pop-out content. Its README documents fields and relationships. |
+| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Six consolidated response files plus page strings and help configuration. The linked area guide describes an earlier layout and needs reconciliation. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
 | Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
 | Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
+
+## Synapse response files
+
+The consolidated files contain the following top-level response keys. Presence of a key does not establish that a page consumes it or that a corresponding live route exists.
+
+| File | Response keys |
+| --- | --- |
+| `tasks.json` | `list`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` |
+| `projects.json` | `list`, `settings` |
+| `agents.json` | `roster`, `readiness`, `performance`, `scoreboard`, `tokens` |
+| `messages.json` | `messages`, `transcript`, `topics`, `read_state` |
+| `sessions.json` | `list`, `active`, `summary`, `detail` |
+| `fleet.json` | `health`, `services`, `locks`, `events`, `terminal_frames`, `token_burn`, `decisions`, `telemetry`, `fleet_operations` |
+
+The approved API design also names `work_status`; that key is not present at the top level of the inspected fleet file. Several agent response keys are null. These are gaps to resolve, not values for the frontend to fabricate. Page help and labels belong in `help.config.json` and `strings.json` respectively.
 
 Palimpsest's `api.json` currently selects `mock` mode. The endpoint constructs sample paths from the route name and `samples_dir`; a route without a sample reports a missing sample. The file also describes a live mode used by the original handoff. This showcase is intended to use mock data and does not require a private API.
 

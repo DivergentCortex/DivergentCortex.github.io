@@ -1,6 +1,6 @@
 # Divergent Cortex showcase
 
-Divergent Cortex is a collection of tools for coordinating AI coding agents. This showcase lets you explore a static demonstration of its interface. The private system runs separately; the pages here use example configuration and captured sample responses.
+Divergent Cortex is a collection of tools for coordinating AI coding agents. This repository contains a showcase of its interface. Its local configuration includes captured responses and operational data; it is not a live instance of the private system.
 
 The portal has four doors:
 
@@ -9,6 +9,6 @@ The portal has four doors:
 - **MyelinDrite** shows agent and project launch controls.
 - **Axon** shows governed file operations.
 
-Open the [showcase](https://divergentcortex.github.io/) and choose a door. The demo does not connect to the private system or perform real agent operations. Some views load data and chart libraries over HTTP, so opening the HTML files directly from disk may not provide the full experience.
+The approved direction is a React, TypeScript and Vite showcase using local data for layout validation. The checkout also contains earlier page implementations, and the current Pages workflow does not yet build a React bundle. Local operational data requires a separate sanitization and publication review before any deployment. The [showcase](https://divergentcortex.github.io/) has not been verified as part of this documentation audit.
 
 The pages derive from designs for the private Visage interface and include a snapshot of its Foundation styles. See the [architecture](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/ARCHITECTURE.md), [configuration guide](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/CONFIGURATION.md), [documentation index](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/INDEX.md), and [changelog](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/CHANGELOG.md) for details.
