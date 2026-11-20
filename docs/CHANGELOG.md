@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Connected task states, blockers, and attention indicators to the shared status glyphs.
+
 - Replaced Fleet status text with the supplied glyphs and elapsed times, retaining a working motion pause.
 
 - Kept the Watch board working when Fleet motion labels are missing from an older configuration.
