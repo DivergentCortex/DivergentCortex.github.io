@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Documented the task-board, action-dialog, validation and compact efficiency-help designs and their Visage migration status.
+
 - Recorded the task-efficiency board as the shared data-board design direction and made the Foundation column layout configurable.
 
 - Added configured efficiency help and aligned the example metrics under headings. Identified the example rate mismatch with the provider formula.
