@@ -106,6 +106,10 @@
         "no_capture": {
           "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg",
           "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg"
+        },
+        "heartbeat": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/heartbeat.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/heartbeat.still.svg"
         }
       },
       "provider_icons": {
