@@ -142,6 +142,10 @@
         "label": "Relieve",
         "icon": "⏻"
       }
-    ]
+    ],
+    "task_stages": {
+      "review": "in review",
+      "documentation": "documentation"
+    }
   }
 }

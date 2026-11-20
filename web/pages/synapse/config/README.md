@@ -141,3 +141,5 @@ The earlier draft differed from the page configuration as follows:
 Fleet action labels and provider symbols are configured in `strings.json` under `fleet.actions` and `fleet.providers`. Provider symbols are text monograms.
 
 Fleet context examples for three fictional Codex seats retain percentage and window values from three distinct captured Codex sessions. These are examples, not readings of those seats. Claude context is unavailable until its effective limit can be verified; a reported 1M model window does not establish the operator’s actual limit. Other missing readings render an empty context meter. The page does not calculate percentages.
+
+Fleet card stage labels are configured in `strings.json` under `fleet.task_stages`. Task titles come from the matching `tasks.json` record; task descriptions are not shown on the cards. Display roles remain the values in `agents.json`.
