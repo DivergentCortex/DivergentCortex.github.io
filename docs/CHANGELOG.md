@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed Fleet provider initials and role labels, and aligned the card metrics with Visage using captured context and usage examples.
+
 - Defined Fleet card and agent-detail indicators, and moved agent actions into focused dialogs.
 
 - Connected task states, blockers, and attention indicators to the shared status glyphs.

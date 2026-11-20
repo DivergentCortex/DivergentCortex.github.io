@@ -40,3 +40,6 @@
 
 .cortex-agent-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 20px 16px; box-shadow:inset 0 1px 0 var(--cortex-blue-ash); }
 .cortex-agent-actions__icon { color:var(--cortex-threshold-luminous); font-size:1.05em; }
+
+.cortex-fleet-card__context { display:flex; align-items:center; gap:var(--cortex-space-sm); color:var(--cortex-steel-bright); font:var(--cortex-text-label) var(--cortex-font-mono); white-space:nowrap; }
+.cortex-fleet-card__context .cortex-meter { flex:1; min-width:0; }
