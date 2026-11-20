@@ -14,16 +14,7 @@
       "total": 1.8,
       "waiting": "Reload the Axon governor daemon now to activate the UID-1000 SO_PEERCRED identity fix (#4102), or hold until the Blackwatch key rotation completes?",
       "waitMsg": 24118,
-      "task_refs": [],
-      "context": {
-        "context_window_size": 1000000,
-        "used_percentage": 35,
-        "peak_used_percentage": 57,
-        "cost_total_usd": 724.72013886
-      },
-      "usage": {
-        "total_tokens": 185183678
-      }
+      "task_refs": []
     },
     {
       "id": "axon-maestro-i4",
@@ -41,16 +32,7 @@
           "id": "4102",
           "status": "reviewing"
         }
-      ],
-      "context": {
-        "context_window_size": 1000000,
-        "used_percentage": 20,
-        "peak_used_percentage": 20,
-        "cost_total_usd": 4.9467460000000045
-      },
-      "usage": {
-        "total_tokens": 39823560
-      }
+      ]
     },
     {
       "id": "huginn-i2",
@@ -68,16 +50,7 @@
           "id": "4102",
           "status": "reviewing"
         }
-      ],
-      "context": {
-        "context_window_size": 1000000,
-        "used_percentage": 34,
-        "peak_used_percentage": 34,
-        "cost_total_usd": 5.2774748
-      },
-      "usage": {
-        "total_tokens": 27007772
-      }
+      ]
     },
     {
       "id": "muninn-i5",

@@ -1054,8 +1054,9 @@ class Component extends DCLogic {
     const compactTokens = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
     const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
     const usageFigures = [context.cost_total_usd != null ? currency.format(context.cost_total_usd) : '', usage.total_tokens != null ? compactTokens.format(usage.total_tokens) : ''].filter(Boolean).join(' · ');
-    const contextLabel = hasContext ? `${context.used_percentage}% of ${number.format(context.context_window_size)} tokens` : '';
-    return { providerGlyph: provider.glyph, providerLabel: provider.label, taskRefs, noTaskRefs: !taskRefs.length, hasContext, contextLabel, contextTitle: `Context used: ${contextLabel}. Provider-reported reading.`, contextPercent: context.used_percentage, hasContextPeak: context.peak_used_percentage != null, contextPeak: context.peak_used_percentage, usageFigures, usageTitle: 'Session cost · tokens today',
+    const contextLabel = hasContext ? `${context.used_percentage}% / ${compactTokens.format(context.context_window_size)}` : '';
+    const contextTitle = hasContext ? `Context used: ${context.used_percentage}% of ${number.format(context.context_window_size)} tokens. Provider-reported reading.` : '';
+    return { providerGlyph: provider.glyph, providerLabel: provider.label, taskRefs, noTaskRefs: !taskRefs.length, hasContext, contextLabel, contextTitle, contextPercent: context.used_percentage, hasContextPeak: context.peak_used_percentage != null, contextPeak: context.peak_used_percentage, usageFigures, usageTitle: 'Session cost · tokens today',
       name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.st === 'unknown' ? '' : a.age,
       state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',
