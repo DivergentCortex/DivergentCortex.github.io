@@ -1,4 +1,21 @@
-# Synapse demo content: config files
+# Synapse configuration
+
+The six consolidated files contain operational captures and must not be published before a separate sanitization pass. Build and verify the React and TypeScript Synapse pages in this checkout first, reading these parameter-keyed slices unchanged. The verified page code is then copied to Visage for use with its matching live endpoints. This checkout does not yet have that Synapse React page.
+
+| File | Captured slices |
+|---|---|
+| `tasks.json` | `list`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` keyed by task ID |
+| `projects.json` | `list`, `settings` |
+| `agents.json` | `roster`, `readiness`, `performance`, `scoreboard`, `tokens` |
+| `messages.json` | `messages`, `transcript`, `topics`, `read_state` |
+| `sessions.json` | `list`, `active`, `summary`, `detail` keyed by session ID |
+| `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
+
+Agent slices can be null or populated as captures are refreshed. Missing or null values must remain distinguishable from zero and empty results. Records retain provider field names; the client does not calculate or convert dates.
+
+## Historical configuration guide
+
+The following describes the earlier HTML mockups and demo schema. It is retained as historical context, not the current React data contract.
 
 Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) load demo content from the files in this folder. The pages also retain styling tables, UI logic, and some settings and automation content noted below.
 
