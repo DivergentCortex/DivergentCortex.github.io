@@ -505,14 +505,14 @@
                         <sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__waiting">for you</span></sc-if>
                         <sc-if value="{{ a.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><span class="cortex-status-glyph cortex-fleet-card__status" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};"><img class="cortex-status-glyph__asset" src="{{ a.statusGlyph }}" alt=""></img><span aria-hidden="true">{{ a.statusAge }}</span></span></sc-if><sc-if value="{{ a.missingStatusGlyph }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></sc-if>
                       </span>
-                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__provider" role="img" aria-label="{{ a.providerLabel }}" title="{{ a.providerLabel }}">{{ a.providerGlyph }}</span><sc-if value="{{ a.showRole }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__identity">{{ a.role }}</span></sc-if></span>
                       <span class="cortex-fleet-card__tasks"><sc-for list="{{ a.taskRefs }}" as="t" hint-placeholder-count="2"><span class="cortex-fleet-card__task-ref" title="{{ t.label }}" aria-label="{{ t.label }}"><span>{{ t.idLabel }}</span><sc-if value="{{ t.hasGlyph }}" hint-placeholder-val="{{ false }}"><img class="cortex-status-glyph__asset" src="{{ t.glyph }}" alt=""></img></sc-if><sc-if value="{{ t.missingGlyph }}" hint-placeholder-val="{{ true }}"><span>{{ t.status }}</span></sc-if></span></sc-for><sc-if value="{{ a.noTaskRefs }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__task" style="--fleet-task-color:{{ a.taskColor }};">{{ a.task }}</span></sc-if></span>
                       <span class="cortex-fleet-card__stats">
                         <span aria-hidden="true" class="cortex-fleet-card__activity"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span class="cortex-fleet-card__bar" style="--fleet-bar-height:{{ t.hs }};--fleet-bar-color:{{ t.c }};"></span></sc-for></span>
                         <span class="cortex-fleet-card__activity-label" style="--fleet-activity-color:{{ a.termColor }};">{{ a.termLabel }}</span>
                         <span class="cortex-fleet-card__spacer"></span>
-                        <span class="cortex-fleet-card__metric" style="--fleet-metric-color:{{ a.tpmColor }};" title="tokens per minute · this session">{{ a.tpm }} · {{ a.total }}</span>
+                        <span class="cortex-fleet-card__metric" title="{{ a.usageTitle }}">{{ a.usageFigures }}</span>
                       </span>
+                      <sc-if value="{{ a.hasContext }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__context" title="{{ a.contextTitle }}" aria-label="{{ a.contextTitle }}"><span class="cortex-meter" aria-hidden="true"><span class="cortex-meter__fill" style="--meter:{{ a.contextPercent }}%;"></span><sc-if value="{{ a.hasContextPeak }}" hint-placeholder-val="{{ false }}"><span class="cortex-meter__mark" style="--meter:{{ a.contextPeak }}%;"></span></sc-if></span><span>{{ a.contextLabel }}</span></span></sc-if>
                     </button>
                   </div>
                 </sc-for>
@@ -1048,7 +1048,14 @@ class Component extends DCLogic {
     const statusGlyph = glyph ? glyph[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
     const provider = FLEET_LABELS.providers?.[a.prov] || { glyph: '?', label: a.prov || 'not reported' };
     const taskRefs = (a.task_refs || []).map(ref => { const current = this.state.tasks.find(t => String(t.id) === String(ref.id)); const taskStatus = current ? current.st : ref.status; const pair = TASK_STATE_GLYPH_URLS[taskStatus]; const status = TST[taskStatus]?.[0] || 'not reported'; const glyph = pair ? pair[this.state.fleetMotionPaused ? 'still' : 'animated'] : ''; return { idLabel: '#' + ref.id, status, label: '#' + ref.id + ' · ' + status, glyph, hasGlyph: !!glyph, missingGlyph: !glyph }; });
-    return { providerGlyph: provider.glyph, providerLabel: provider.label, showRole: !a.id.split('-').includes(a.role), taskRefs, noTaskRefs: !taskRefs.length,
+    const context = a.context || {}, usage = a.usage || {};
+    const hasContext = context.used_percentage != null && context.context_window_size != null;
+    const number = new Intl.NumberFormat('en-US');
+    const compactTokens = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+    const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const usageFigures = [context.cost_total_usd != null ? currency.format(context.cost_total_usd) : '', usage.total_tokens != null ? compactTokens.format(usage.total_tokens) : ''].filter(Boolean).join(' · ');
+    const contextLabel = hasContext ? `${context.used_percentage}% of ${number.format(context.context_window_size)} tokens` : '';
+    return { providerGlyph: provider.glyph, providerLabel: provider.label, taskRefs, noTaskRefs: !taskRefs.length, hasContext, contextLabel, contextTitle: `Context used: ${contextLabel}. Provider-reported reading.`, contextPercent: context.used_percentage, hasContextPeak: context.peak_used_percentage != null, contextPeak: context.peak_used_percentage, usageFigures, usageTitle: 'Session cost · tokens today',
       name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.st === 'unknown' ? '' : a.age,
       state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',

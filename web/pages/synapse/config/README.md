@@ -45,6 +45,8 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `term` | string or null | 12 characters of `0` and `1`, newest last; `null` = no signal | The activity strip is empty. The page reads each character as a terminal tick; it must agree with `st` (a stuck seat is mostly `0`) |
 | `task` | string | `"#id title"` of a task in tasks.json, or `""` | The drill-down shows no current task |
 | `task_refs` | array of `{ id, status }` | References shown on the Fleet card; `status` is the captured fallback if the task is unavailable | Cards cannot show task references. The current in-session task status takes precedence when present |
+| `context` | object, optional | Captured `context_window_size`, `used_percentage`, `peak_used_percentage`, `cost_total_usd` | The context meter and session cost are omitted when their readings are unavailable |
+| `usage` | object, optional | Captured `total_tokens` for the local day | Today’s token figure is omitted when unavailable |
 | `tpm` | number | thousand tokens per minute, 0–25 | Blank rate |
 | `total` | number | million tokens this session | Blank total |
 | `waiting` | string | advisor only: the question it's waiting on the operator for | No "waiting on you" line on the advisor |
@@ -137,3 +139,5 @@ The earlier draft differed from the page configuration as follows:
 9. **Check:** demo.json uses `"advisor"` as a message `to`/`from` id. That works once agents.json `advisor` is set to the same id.
 
 Fleet action labels and provider symbols are configured in `strings.json` under `fleet.actions` and `fleet.providers`. Provider symbols are text monograms.
+
+Fleet context and daily usage examples retain values from matching Palimpsest sample rows, assigned to fictional Claude seats. They are not live readings for those seats. The provider supplies the context percentage and window capacity; the page displays them without calculating the percentage.

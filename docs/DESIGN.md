@@ -819,4 +819,6 @@ Task actions are buttons, with the action-specific controls and reason in a sepa
 
 ## Fleet cards and agent detail
 
-Fleet cards keep the compact card layout. The status glyph and elapsed time sit at the upper right; provider monograms, task references and task states use defined indicators. Agent detail uses the same glyphs and recessed indicators for project, role, provider and message metadata. Message bodies remain readable prose. The action bar opens a separate dialog for each agent command. Relieve requires a reason and a second confirmation. These Foundation styles are intended for the corresponding Visage components.
+Fleet cards keep the compact card layout. The status glyph and elapsed time sit at the upper right; task references and task states use defined indicators. Agent detail uses the same glyphs and recessed indicators for project, role, provider and message metadata. Message bodies remain readable prose. The action bar opens a separate dialog for each agent command. Relieve requires a reason and a second confirmation. These Foundation styles are intended for the corresponding Visage components.
+
+Fleet cards display session cost, today’s token count and provider-reported context use when those readings are available. The context meter names the capacity in tokens and marks the reported peak. A missing reading does not become a fabricated value.
