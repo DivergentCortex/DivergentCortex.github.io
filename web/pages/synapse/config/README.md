@@ -140,4 +140,4 @@ The earlier draft differed from the page configuration as follows:
 
 Fleet action labels and provider symbols are configured in `strings.json` under `fleet.actions` and `fleet.providers`. Provider symbols are text monograms.
 
-Fleet context and daily usage examples retain values from matching Palimpsest sample rows, assigned to fictional Claude seats. They are not live readings for those seats. The provider supplies the context percentage and window capacity; the page displays them without calculating the percentage.
+Fleet context and daily usage are omitted until sample readings can be mapped to the fictional seats without misrepresenting their context capacity. The provider supplies the context percentage and window capacity; the page displays them without calculating the percentage.
