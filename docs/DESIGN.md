@@ -794,7 +794,7 @@ Implemented: `components/FormControls.css` (appended A16 block). Every page gets
 
 ## Data boards and task efficiency (operator direction, Nov 19)
 
-The Tasks > Efficiency modal is the reference for comparable data boards across the showcase. Use compact rows with a shared heading for each column. Keep each value aligned with its heading and with the same value in other rows. Show a label once in the heading instead of repeating it in every cell. When two related values share a column, stack them in the same order as their headings.
+The Tasks > Efficiency modal is the reference for comparable data boards across the showcase and Visage. Use compact rows with a shared heading for each column. Keep each value aligned with its heading and with the same value in other rows. Show a label once in the heading instead of repeating it in every cell. When two related values share a column, stack them in the same order as their headings.
 
 Build each row as a raised outer surface, a subtle project-colored jamb and a dark inner face. Place values in distinct recessed wells with enough contrast to read their edges. Apply semantic colors to values that carry a meaning and use the configured project color for the project indicator. Keep controls recognizable as controls. Use Foundation tokens and shared components for these treatments.
 
@@ -802,6 +802,15 @@ A board has a visible help control. The page help configuration explains the val
 
 On narrow layouts, keep the values readable and associate each one with its label. Do not rely on color alone. Respect reduced-motion preferences and retain keyboard access to controls.
 
-The showcase implements this direction in the Tasks > Efficiency modal. Its labels are in `web/pages/synapse/config/strings.json`, help is in `web/pages/synapse/config/help.config.json`, and example values are in `web/pages/synapse/config/tasks.json`. The project control opens that project's task list. The example rates do not match the current provider formula, and the board warns about that discrepancy. Its help currently opens as a disclosure; the shared Foundation help modal remains to be built.
+The showcase implements this direction in the Tasks > Efficiency modal. Its labels are in `web/pages/synapse/config/strings.json`, help is in `web/pages/synapse/config/help.config.json`, and example values are in `web/pages/synapse/config/tasks.json`. The project control opens that project's task list. The example rates do not match the current provider formula, and the board warns about that discrepancy. Help leads with a short warning and labeled values from the first example row; the rate definition, other measurements, and source limits are in closed disclosures. The help currently opens as a disclosure; the shared Foundation help modal remains to be built.
 
 Foundation's `components/MetricList.css`, imported by `foundation.css`, owns the current row, well, heading and responsive treatments. The current markup has nine columns; another board can supply a Foundation-owned `--cortex-metric-list-columns` definition suited to its own columns. The current implementation is a showcase reference, not evidence that other boards or the private Visage Foundation have been migrated.
+
+
+## Synapse task list and actions (operator direction, Nov 19)
+
+The task list uses aligned task, status, project, owner, and activity columns, with recessed fields and colors that identify status and project. A status stripe and chevron identify the row and its detail action. Compact indicators flag rework and other attention; the blocker or next-step indicator opens the task. The full blocker and next step, when supplied, appear in the task detail. Do not remove information to reduce the amount of text in the list.
+
+Task actions are buttons, with the action-specific controls and reason in a separate dialog. The Status dialog presents choices as labeled tiles with icons and descriptions. Task context and the reason use recessed surfaces. A missing reason focuses its field and highlights the validation message; typing clears that message. Enter submits and Shift+Enter adds a line. Remove retains a second confirmation. The showcase action changes local session state; it does not call a backend.
+
+`foundation/frontend/src/core/components/TaskBoard.css` holds the task-board and action-dialog treatments and `MetricList.css` holds the shared metric-list treatment. The current showcase markup and action logic remain in `web/pages/synapse/mockup/Synapse Watch.dc.html`; `web/pages/synapse/config/strings.json` supplies the task labels and status choices. These changes have not been transferred to Visage. The Visage implementation must use its React and TypeScript components and canonical Foundation, with real provider data and the shared help contract. Existing inline styles and the showcase runtime are not evidence of that migration.
