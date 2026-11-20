@@ -792,7 +792,7 @@ A board has a visible help control. The page help configuration explains the val
 
 On narrow layouts, keep the values readable and associate each one with its label. Do not rely on color alone. Respect reduced-motion preferences and retain keyboard access to controls.
 
-The showcase implements this direction in the Tasks > Efficiency modal. Its labels are in `web/pages/synapse/config/strings.json`, help is in `web/pages/synapse/config/help.config.json`, and example values are in `web/pages/synapse/config/tasks.json`. The project control opens that project's task list. The example rates do not match the current provider formula, and the board warns about that discrepancy. Help leads with a short warning and labeled values from the first example row; the rate definition, other measurements, and source limits are in closed disclosures. The help currently opens as a disclosure; the shared Foundation help modal remains to be built.
+The Tasks > Efficiency design remains to be implemented and verified in React with Foundation. The consolidated `tasks.json` does not contain the former `efficiency` array; a source for these metrics must be verified before displaying them. Help text belongs in page configuration and must describe the values actually served. No rendered React implementation has been verified in this checkout.
 
 Foundation's `components/MetricList.css`, imported by `foundation.css`, owns the current row, well, heading and responsive treatments. The current markup has nine columns; another board can supply a Foundation-owned `--cortex-metric-list-columns` definition suited to its own columns. The current implementation is a showcase reference, not evidence that other boards or the private Visage Foundation have been migrated.
 

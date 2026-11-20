@@ -7,7 +7,7 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 The checkout contains a root HTML portal and React and TypeScript page sources under `web/pages/`. The portal configuration in `web/config/site.json` names four areas and their destinations. The approved direction is a React, TypeScript and Vite site; the presence of page sources does not establish that this checkout builds or deploys that site.
 
 - **Palimpsest** loads page, source, and route configuration from `web/pages/palimpsest/config/`. In the checked-in mock mode, its endpoint stand-in reads captured responses from `mockup/samples/`. Missing samples produce an error rather than a live response.
-- **Synapse** Watch loads projects, agents, tasks, messages and strings from `web/pages/synapse/config/`; the pop-out page loads its own content file. Interaction state is local to the demo.
+- **Synapse** is designed and built first in this checkout using React, TypeScript, Vite and shared Foundation, reading the six consolidated files in `web/pages/synapse/config/`. After verification, the same page code is copied to Visage, where it consumes the corresponding `/api/synapse` views. This checkout has no React Synapse page yet. Existing HTML mockups are historical references, not implementation targets. The operational captures must not be published before sanitization.
 - **MyelinDrite** reads its mock registry, projects, and agents from `web/pages/myelindrite/config/`. Its endpoint stand-in also contains example providers and seats; it does not launch agents.
 - **Axon** is a standalone mockup under `web/pages/axon/mockup/`.
 
