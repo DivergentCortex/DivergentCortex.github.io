@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept the Watch board working when Fleet motion labels are missing from an older configuration.
+
 - Enlarged Fleet state icons, restored their labels, and added a pause-motion control.
 
 - Added distinct Fleet state icons with brief motion and reduced-motion support.
