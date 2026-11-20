@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replaced Fleet status text with the supplied glyphs and elapsed times, retaining a working motion pause.
+
 - Kept the Watch board working when Fleet motion labels are missing from an older configuration.
 
 - Enlarged Fleet state icons, restored their labels, and added a pause-motion control.
