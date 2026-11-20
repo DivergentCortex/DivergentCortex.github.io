@@ -651,6 +651,7 @@
               </sc-for>
             </div>
             <span style="flex:1;"></span>
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ toggleFleetMotion }}"><span class="cortex-button__face">{{ fleetMotionLabel }}</span></button>
             <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" data-icon-only="" onClick="{{ closeTasks }}" title="Close (Esc)" aria-label="Close"><span class="cortex-button__face"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="flex:none;"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button>
           </div>
           <sc-if value="{{ taskListView }}" hint-placeholder-val="{{ true }}">
@@ -682,14 +683,14 @@
                     <button type="button" class="cortex-select-box" data-state="{{ t.boxState }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}" aria-label="Select task {{ t.idLabel }}"></button>
                     <div role="button" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.openKey }}" title="Open task {{ t.idLabel }}" class="cortex-task-board__open">
                       <span class="cortex-task-board__identity"><span class="cortex-task-board__id">{{ t.idLabel }}</span><span class="cortex-task-board__title">{{ t.title }}</span></span>
-                      <span class="cortex-task-board__cell" data-label="{{ taskLabels.status }}" style="--cell-tone:{{ t.statusColor }};">{{ t.status }}</span>
+                      <span class="cortex-task-board__cell" data-label="{{ taskLabels.status }}" aria-label="{{ t.status }}" title="{{ t.status }}" style="--cell-tone:{{ t.statusColor }};"><sc-if value="{{ t.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><img class="cortex-status-glyph__asset" src="{{ t.statusGlyph }}" alt=""></img></sc-if><sc-if value="{{ t.missingStatusGlyph }}" hint-placeholder-val="{{ true }}">{{ t.status }}</sc-if></span>
                       <span class="cortex-task-board__cell" data-label="{{ taskLabels.project }}" style="--cell-tone:{{ t.hue }};">{{ t.project }}</span>
                       <span class="cortex-task-board__cell" data-label="{{ taskLabels.owner }}" style="--cell-tone:{{ t.ownerColor }};">{{ t.owner }}</span>
                       <span class="cortex-task-board__cell cortex-task-board__activity" data-label="{{ taskLabels.activity }}">{{ t.age }}<span class="cortex-task-board__chevron" aria-hidden="true">›</span></span>
                     </div>
                     <div class="cortex-task-board__context" role="button" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.openKey }}" aria-label="Open task {{ t.idLabel }} context">
-                      <sc-for list="{{ t.flags }}" as="f" hint-placeholder-count="1"><span class="cortex-task-board__flag cortex-task-board__symbol" title="{{ f.label }}" aria-label="{{ f.label }}" style="--cell-tone:{{ f.color }};"><span aria-hidden="true">{{ f.icon }}</span></span></sc-for>
-                      <sc-if value="{{ t.hasLine }}" hint-placeholder-val="{{ false }}"><span class="cortex-task-board__flag" title="{{ t.line }}" style="--cell-tone:{{ t.lineColor }};"><span aria-hidden="true">{{ t.contextIcon }}</span> {{ t.contextLabel }}</span></sc-if>
+                      <sc-for list="{{ t.flags }}" as="f" hint-placeholder-count="1"><span class="cortex-task-board__flag cortex-task-board__symbol" role="img" title="{{ f.label }}" aria-label="{{ f.label }}" style="--cell-tone:{{ f.color }};"><sc-if value="{{ f.hasGlyph }}" hint-placeholder-val="{{ false }}"><img class="cortex-status-glyph__asset" src="{{ f.glyph }}" alt=""></img></sc-if><sc-if value="{{ f.missingGlyph }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">{{ f.icon }}</span></sc-if></span></sc-for>
+                      <sc-if value="{{ t.hasLine }}" hint-placeholder-val="{{ false }}"><span class="cortex-task-board__flag" title="{{ t.line }}" aria-label="{{ t.contextLabel }}" style="--cell-tone:{{ t.lineColor }};"><sc-if value="{{ t.hasContextGlyph }}" hint-placeholder-val="{{ false }}"><img class="cortex-status-glyph__asset" src="{{ t.contextGlyph }}" alt=""></img></sc-if><sc-if value="{{ t.missingContextGlyph }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">{{ t.contextIcon }}</span> {{ t.contextLabel }}</sc-if></span></sc-if>
                     </div>
                   </div></div>
                 </article>
@@ -878,6 +879,8 @@ let TASK_LABELS = {};
 const DEFAULT_FLEET_LABELS = { pause_motion: 'Pause motion', resume_motion: 'Resume motion' };
 let FLEET_LABELS = DEFAULT_FLEET_LABELS;
 let FLEET_GLYPH_URLS = {};
+let TASK_STATE_GLYPH_URLS = {};
+let TASK_FLAG_GLYPH_URLS = {};
 let EFFICIENCY_LABELS = {};
 let EFFICIENCY_HELP = {};
 let ADVISOR_SEAT = {}; // from ../config (see config/README.md)
@@ -967,7 +970,10 @@ class Component extends DCLogic {
     const readJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
     readJSON(registryURL).then(registry => {
       const paths = registry.pages.synapse;
-      FLEET_GLYPH_URLS = Object.fromEntries(Object.entries(paths.status_glyphs || {}).map(([state, pair]) => [state, { animated: new URL(pair.animated, rootURL).href, still: new URL(pair.still, rootURL).href }]));
+      const resolveGlyphs = map => Object.fromEntries(Object.entries(map || {}).map(([state, pair]) => [state, { animated: new URL(pair.animated, rootURL).href, still: new URL(pair.still, rootURL).href }]));
+      FLEET_GLYPH_URLS = resolveGlyphs(paths.status_glyphs);
+      TASK_STATE_GLYPH_URLS = resolveGlyphs(paths.task_glyphs?.states);
+      TASK_FLAG_GLYPH_URLS = resolveGlyphs(paths.task_glyphs?.flags);
       const configURL = new URL(paths.config, rootURL);
       return Promise.all([
         Promise.all(SYNAPSE_CONFIG.map(n => readJSON(new URL(n + '.json', configURL)))),
@@ -1096,11 +1102,11 @@ class Component extends DCLogic {
   attnTasks() { const st = this.state; return st.tasks.filter(t => st.projects.includes(t.p) && this.taskIssues(t).length); }
   taskIssues(t) {
     const out = [], live = ['claimed', 'in_progress', 'review', 'reviewing', 'documentation', 'sync'];
-    if (t.needsOp) out.push(['operator action', '#FF8FA3', '#380F18']);
-    if (t.st === 'rework') out.push([t.attempts ? `rework · ${t.attempts} attempt${t.attempts > 1 ? 's' : ''}` : 'rework', '#FFC93D', '#31250B']);
-    if (t.st === 'invalid') out.push(['invalid, still open', '#FF8FA3', '#380F18']);
-    if (t.offline && live.includes(t.st)) out.push(['owner offline ' + t.age, '#FFC93D', '#31250B']);
-    if (t.stuckOwner && live.includes(t.st)) out.push(['owner stuck', '#FF8FA3', '#380F18']);
+    if (t.needsOp) out.push(['operator action', '#FF8FA3', '#380F18', 'attention']);
+    if (t.st === 'rework') out.push([t.attempts ? `rework · ${t.attempts} attempt${t.attempts > 1 ? 's' : ''}` : 'rework', '#FFC93D', '#31250B', 'rework']);
+    if (t.st === 'invalid') out.push(['invalid, still open', '#FF8FA3', '#380F18', 'attention']);
+    if (t.offline && live.includes(t.st)) out.push(['owner offline ' + t.age, '#FFC93D', '#31250B', 'offline']);
+    if (t.stuckOwner && live.includes(t.st)) out.push(['owner stuck', '#FF8FA3', '#380F18', 'stuck']);
     if (t.dup && this.state.tasks.some(x => x.id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.st)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
     return out;
   }
@@ -1204,8 +1210,11 @@ class Component extends DCLogic {
         const rgba = (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; };
         const line = t.blocker ? 'blocker: ' + t.blocker : t.next ? 'next: ' + t.next : '';
         const H = st.taskHist[t.id] || [];
-        return { idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, stripe: stripeOf(t.st), hueBg: rgba(hue, 0.14),
-          flags: iss.map(([l, c, b]) => ({ label: l, color: c, bg: b, icon: l.startsWith('rework') ? '↻' : '!' })), owner: t.owner || 'unassigned', ownerColor: t.owner ? (SEAT[PROV[t.owner]] || '#ADA9C4') : '#5C5C78', age: t.age,
+        const chooseGlyph = pair => pair ? pair[st.fleetMotionPaused ? 'still' : 'animated'] : '';
+        const statusGlyph = chooseGlyph(TASK_STATE_GLYPH_URLS[t.st]);
+        const contextGlyph = t.blocker ? chooseGlyph(TASK_FLAG_GLYPH_URLS.blocked) : '';
+        return { statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, contextGlyph, hasContextGlyph: !!contextGlyph, missingContextGlyph: !contextGlyph, idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, stripe: stripeOf(t.st), hueBg: rgba(hue, 0.14),
+          flags: iss.map(([l, c, b, kind]) => { const glyph = chooseGlyph(TASK_FLAG_GLYPH_URLS[kind]); return { label: l, color: c, bg: b, icon: l.startsWith('rework') ? '↻' : '!', glyph, hasGlyph: !!glyph, missingGlyph: !glyph }; }), owner: t.owner || 'unassigned', ownerColor: t.owner ? (SEAT[PROV[t.owner]] || '#ADA9C4') : '#5C5C78', age: t.age,
           hasLine: !!line, line, lineColor: t.blocker ? '#FFC93D' : '#8A8AA8', contextLabel: t.blocker ? TASK_LABELS.blocker : TASK_LABELS.next_step, contextIcon: t.blocker ? '!' : '→',
           bg: on ? 'linear-gradient(90deg, rgba(155,107,255,0.2) 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)' : `linear-gradient(90deg, ${rgba(stripeOf(t.st), 0.1)} 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)`,
           shadow: `inset 3px 0 0 ${stripeOf(t.st)}, 0 8px 18px -8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.05)${on ? ', inset 0 0 0 1px rgba(155,107,255,0.5)' : ''}`,

@@ -43,6 +43,56 @@
           "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.svg",
           "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.still.svg"
         }
+      },
+      "task_glyphs": {
+        "states": {
+          "open": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/queued.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/queued.still.svg"
+          },
+          "in_progress": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/working.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/working.still.svg"
+          },
+          "review": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.still.svg"
+          },
+          "reviewing": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.still.svg"
+          },
+          "rework": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/rework.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/rework.svg"
+          },
+          "resolved": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/completed.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/completed.svg"
+          }
+        },
+        "flags": {
+          "attention": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/attention.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/attention.still.svg"
+          },
+          "rework": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/rework.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/rework.svg"
+          },
+          "offline": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.still.svg"
+          },
+          "stuck": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/stalled.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/stalled.still.svg"
+          },
+          "blocked": {
+            "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/blocked.svg",
+            "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/blocked.still.svg"
+          }
+        }
       }
     },
     "myelindrite": {
