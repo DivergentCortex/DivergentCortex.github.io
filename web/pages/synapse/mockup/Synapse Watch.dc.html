@@ -595,14 +595,15 @@
         <sc-if value="{{ cmdDialogOpen }}" hint-placeholder-val="{{ false }}">
           <div class="cortex-dialog-overlay cortex-task-action__overlay" onClick="{{ closeAgentAction }}"><div class="cortex-dialog cortex-task-action__dialog" id="agent-action-dialog" role="dialog" aria-modal="true" aria-labelledby="agent-action-title" tabindex="-1" onClick="{{ stop }}" onKeyDown="{{ agentActionKey }}">
             <div class="cortex-dialog-heading cortex-task-action__heading"><h2 id="agent-action-title">{{ cmdActionTitle }}</h2><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeAgentAction }}" aria-label="Close"><span class="cortex-button__face">×</span></button></div>
-            <div class="cortex-task-action__context"><sc-for list="{{ cmdTargets }}" as="t" hint-placeholder-count="1"><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ t.color }};">{{ t.label }}</span></sc-for></div>
-            <sc-if value="{{ isSkill }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Skill</span><select class="cortex-select" value="{{ skill }}" onChange="{{ onSkill }}"><sc-for list="{{ skills }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select></label><input class="cortex-input" data-slot="input" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="Arguments (optional)" aria-label="Skill arguments"></input></sc-if>
+            <sc-if value="{{ showCmdTargets }}" hint-placeholder-val="{{ true }}"><div class="cortex-task-action__context"><sc-for list="{{ cmdTargets }}" as="t" hint-placeholder-count="1"><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ t.color }};">{{ t.label }}</span></sc-for></div></sc-if>
+            <sc-if value="{{ isSkillCompose }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Skill</span><select class="cortex-select" value="{{ skill }}" onChange="{{ onSkill }}"><sc-for list="{{ skills }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select></label><label class="cortex-task-action__field"><span class="cortex-field-label">{{ skillArgumentsLabel }}</span><input class="cortex-input" data-slot="input" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="Optional" aria-label="{{ skillArgumentsLabel }}"></input></label></sc-if>
             <sc-if value="{{ isMcp }}" hint-placeholder-val="{{ false }}"><select class="cortex-select" value="{{ mcp }}" onChange="{{ onMcp }}" aria-label="MCP server"><sc-for list="{{ mcps }}" as="k" hint-placeholder-count="4"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select><p class="cortex-task-action__note">{{ mcpNote }}</p></sc-if>
             <sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}"><select class="cortex-select" value="" onChange="{{ onHistory }}" aria-label="Previous commands"><option value="">Previous commands…</option><sc-for list="{{ history }}" as="k" hint-placeholder-count="4"><option value="{{ k }}">{{ k }}</option></sc-for></select><input class="cortex-input" data-slot="input" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="/command" aria-label="Slash command"></input></sc-if>
             <sc-if value="{{ isWhisper }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Message</span><span class="cortex-composer cortex-task-action__well"><textarea class="cortex-textarea" data-slot="textarea" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" rows="3" aria-label="Whisper"></textarea></span></label></sc-if>
             <sc-if value="{{ isRelieve }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Reason</span><span class="cortex-composer cortex-task-action__well"><textarea class="cortex-textarea" data-slot="textarea" ref="{{ agentReasonRef }}" value="{{ relieveReason }}" onChange="{{ onRelieveReason }}" rows="3" aria-required="true"></textarea></span></label><p class="cortex-task-action__note" role="status">{{ relieveNote }}</p></sc-if>
+            <sc-if value="{{ hasSkillResults }}" hint-placeholder-val="{{ false }}"><div class="cortex-skill-delivery" aria-live="polite" aria-label="{{ skillPreviewLabel }}"><div class="cortex-skill-delivery__heading"><span>{{ skillPreviewLabel }}</span><span>{{ skill }}</span></div><div class="cortex-skill-delivery__list"><sc-for list="{{ skillResults }}" as="r" hint-placeholder-count="4"><div class="cortex-skill-delivery__row" data-state="{{ r.state }}"><span class="cortex-skill-delivery__agent">{{ r.id }}</span><span class="cortex-skill-delivery__outcome"><span class="cortex-skill-delivery__marker" aria-hidden="true">{{ r.icon }}</span>{{ r.label }}</span></div></sc-for></div></div></sc-if>
             <sc-if value="{{ hasCmdNote }}" hint-placeholder-val="{{ false }}"><p class="cortex-task-action__note" role="status" data-attention="true">{{ cmdNote }}</p></sc-if>
-            <div class="cortex-task-action__buttons"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeAgentAction }}"><span class="cortex-button__face">Cancel</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="{{ sendVariant }}" data-size="small" onClick="{{ cmdSend }}"><span class="cortex-button__face">{{ cmdSendLabel }}</span></button></div>
+            <sc-if value="{{ showCmdButtons }}" hint-placeholder-val="{{ true }}"><div class="cortex-task-action__buttons"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeAgentAction }}"><span class="cortex-button__face">Cancel</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="{{ sendVariant }}" data-size="small" onClick="{{ cmdSend }}"><span class="cortex-button__face">{{ cmdSendLabel }}</span></button></div></sc-if><sc-if value="{{ hasSkillResults }}" hint-placeholder-val="{{ false }}"><div class="cortex-task-action__buttons"><button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" onClick="{{ closeAgentAction }}"><span class="cortex-button__face">{{ skillDoneLabel }}</span></button></div></sc-if>
           </div></div>
         </sc-if>
       </div>
@@ -902,7 +903,7 @@ function applySynapseConfig(c, messages) {
   AGENTS = c.agents.agents.map(a => ({ ...a, term: a.term == null ? null : String(a.term).split('').map(Number) })); PROV = Object.fromEntries(AGENTS.map(a => [a.id, a.prov]));
   ADVISOR = c.agents.advisor; ADVISOR_SEAT = c.agents.advisor_seat; ADVISOR_ATTENTION = c.agents.attention; ADVISOR_AUTHORITY = c.agents.authority.map(x => [x.key, x.label]);
   SKILLS = c.agents.commands.skills.map(x => [x.id, x.label]); MCPS = c.agents.commands.mcps.map(x => [x.id, x.label]); HISTORY = c.agents.commands.history;
-  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = { pause_motion: c.strings.fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c.strings.fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c.strings.fleet?.providers || {}, actions: c.strings.fleet?.actions || [], task_stages: c.strings.fleet?.task_stages || {} }; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = { pause_motion: c.strings.fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c.strings.fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c.strings.fleet?.providers || {}, actions: c.strings.fleet?.actions || [], task_stages: c.strings.fleet?.task_stages || {}, skill_delivery: c.strings.fleet?.skill_delivery || {} }; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
   MSGS = messages.shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
   THREAD_TOPICS = messages.shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
@@ -913,8 +914,8 @@ class Component extends DCLogic {
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
     this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
       sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id),
-      mode: 'skill', skill: 'refresh-skills', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
-      lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdDialogOpen: false, cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
+      mode: 'skill', skill: '', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
+      lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdDialogOpen: false, cmdPhase: 'compose', cmdResults: [], cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
   }
   ta = React.createRef();
   taskReasonInput = React.createRef();
@@ -959,15 +960,17 @@ class Component extends DCLogic {
       ]);
     }).then(([list, messages]) => { applySynapseConfig(Object.fromEntries(SYNAPSE_CONFIG.map((n, i) => [n, list[i]])), messages);
         let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-        this.setState({ configLoaded: true, tasks: TASKS.map(t => ({ ...t })), projects: saved.projects || PROJECTS.map(p => p[0]),
+        this.setState({ configLoaded: true, skill: SKILLS[0]?.[0] || '', tasks: TASKS.map(t => ({ ...t })), projects: saved.projects || PROJECTS.map(p => p[0]),
           sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id) }); })
       .catch(e => this.setState({ configError: String(e && e.message || e) }));
     window.addEventListener('keydown', this.onKey); const o = new URLSearchParams(location.search).get('open'); if (o === 'advisor') this.setState({ advisor: true }); else if (o === 'tasks') this.setState({ tasksOpen: true }); else if (o === 'fleet') this.setState({ fleet: true }); }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.skillDeliveryTimer); }
   step(d) { const o = this.order, i = o.indexOf(this.state.drill); if (o.length) this.setState({ drill: o[(i + d + o.length) % o.length], relieveArmed: false, cmdNote: '' }); }
   fleetVals(dA, selA) {
     const st = this.state, targets = dA ? [dA.id] : selA, n = targets.length;
     const mode = st.cmdMode, reason = st.relieveReason.trim();
+    const delivery = FLEET_LABELS.skill_delivery || {};
+    const resultsVisible = mode === 'skill' && st.cmdPhase !== 'compose';
     const CM = FLEET_LABELS.actions?.length ? FLEET_LABELS.actions : [{id:'skill',label:'Skill',icon:'✦'},{id:'command',label:'Slash command',icon:'⌘'},{id:'mcp',label:'MCP reload',icon:'↻'},{id:'whisper',label:'Whisper',icon:'✉'},{id:'relieve',label:'Relieve',icon:'⏻'}];
     const label = { skill: 'Send skill', command: 'Run', mcp: 'Reload', whisper: 'Whisper', relieve: st.relieveArmed ? 'Confirm relieve' : 'Relieve' }[mode];
     const provs = [...new Set(targets.map(id => PROV[id]))];
@@ -980,7 +983,7 @@ class Component extends DCLogic {
       fleetLine: `${this.order.length} agents in ${st.projects.length} project${st.projects.length > 1 ? 's' : ''} · click one to drill in`,
       cmdIdle: !n, cmdReady: n > 0, cmdShowClear: !dA && n > 0,
       cmdModes: CM.map(o => ({ ...o, select: () => this.openAgentAction(o.id) })), cmdDialogOpen: st.cmdDialogOpen, cmdActionTitle: CM.find(o => o.id === mode)?.label || mode, closeAgentAction: e => { if (e) e.stopPropagation(); this.closeAgentAction(); }, agentActionKey: e => this.taskActionKey(e), agentReasonRef: this.agentReasonInput,
-      cmdTargets: targets.map(id => ({ label: id, color: SEAT[PROV[id]] })),
+      cmdTargets: targets.map(id => ({ label: id, color: SEAT[PROV[id]] })), showCmdTargets: !resultsVisible, isSkillCompose: mode === 'skill' && !resultsVisible, hasSkillResults: resultsVisible, showCmdButtons: !resultsVisible, skillPreviewLabel: delivery.preview || 'Delivery preview', skillDoneLabel: delivery.done || 'Done', skillArgumentsLabel: delivery.arguments || 'Arguments (not supported by the current skill API)', skillResults: st.cmdResults.map(r => ({ ...r, icon: r.state === 'pending' ? '◌' : r.state === 'dispatched' ? '✓' : '–', label: r.state === 'pending' ? (delivery.sending || 'Sending') : r.state === 'dispatched' ? (delivery.dispatched || 'Dispatched to tmux') : r.state === 'bypassed' ? (delivery.bypassed || 'Bypassed · non-tmux') : (delivery.unknown || 'Bypassed · tmux unknown') })),
       ...(() => { const all = this.order || [], every = all.length > 0 && all.every(id => st.selAgents.includes(id));
         return { allSelected: every ? 'true' : 'false', selAllVariant: every ? 'primary' : 'quiet', selAllLabel: every ? 'Clear all' : `Select all ${all.length}`,
           selAllTitle: every ? 'Clear the selection' : `Select all ${all.length} agents shown, to send one command to every one`,
@@ -997,6 +1000,14 @@ class Component extends DCLogic {
       sendVariant: mode === 'relieve' ? 'consequential' : 'primary', cmdSendLabel: label,
       cmdSend: () => {
         if (!n) return;
+        if (mode === 'skill') {
+          if (!st.skill || !SKILLS.some(([id]) => id === st.skill)) return this.setState({ cmdNote: delivery.choose || 'Choose a skill.' });
+          const results = targets.map(id => { const seat = AGENTS.find(a => a.id === id); return { id, state: seat?.skill_delivery === 'tmux' ? 'pending' : seat?.skill_delivery === 'non_tmux' ? 'bypassed' : 'unknown' }; });
+          this.setState({ cmdPhase: 'sending', cmdResults: results, cmdNote: '' });
+          clearTimeout(this.skillDeliveryTimer);
+          this.skillDeliveryTimer = setTimeout(() => { if (this.state.cmdDialogOpen && this.state.cmdMode === 'skill') this.setState(state => ({ cmdPhase: 'complete', cmdResults: state.cmdResults.map(r => r.state === 'pending' ? { ...r, state: 'dispatched' } : r) })); }, 900);
+          return;
+        }
         if (mode === 'relieve') {
           if (!reason) { this.setState({ cmdNote: 'Enter a reason.' }); if (this.agentReasonInput.current) this.agentReasonInput.current.focus(); return; }
           if (!st.relieveArmed) return this.setState({ relieveArmed: true });
@@ -1116,8 +1127,8 @@ class Component extends DCLogic {
     if (t.dup && this.state.tasks.some(x => x.id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.st)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
     return out;
   }
-  closeAgentAction() { this.setState({ cmdDialogOpen: false, relieveArmed: false, cmdNote: '' }); if (this.agentActionReturnFocus?.isConnected) this.agentActionReturnFocus.focus(); }
-  openAgentAction(mode) { this.agentActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ cmdDialogOpen: true, cmdMode: mode, relieveArmed: false, cmdNote: '' }, () => { const dialog = document.getElementById('agent-action-dialog'); if (dialog) dialog.focus(); }); }
+  closeAgentAction() { clearTimeout(this.skillDeliveryTimer); this.setState({ cmdDialogOpen: false, cmdPhase: 'compose', cmdResults: [], relieveArmed: false, cmdNote: '' }); if (this.agentActionReturnFocus?.isConnected) this.agentActionReturnFocus.focus(); }
+  openAgentAction(mode) { this.agentActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ cmdDialogOpen: true, cmdMode: mode, cmdPhase: 'compose', cmdResults: [], relieveArmed: false, cmdNote: '' }, () => { const dialog = document.getElementById('agent-action-dialog'); if (dialog) dialog.focus(); }); }
   closeTaskAction() { this.setState({ taskActionOpen: false, taskArmed: false, taskNote: '' }); if (this.taskActionReturnFocus && this.taskActionReturnFocus.isConnected) this.taskActionReturnFocus.focus(); }
   openTaskAction(mode) { this.taskActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ taskActionOpen: true, taskMode: mode, taskArmed: false, taskNote: '', taskReason: '', assignTo: '' }, () => { const dialog = document.getElementById('task-action-dialog'); if (dialog) dialog.focus(); }); }
   taskActionKey(e) { if (e.key !== 'Tab') return; const items = [...e.currentTarget.querySelectorAll('button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]')]; if (!items.length) { e.preventDefault(); return; } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
