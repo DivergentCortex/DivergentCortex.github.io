@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Recorded the task-efficiency board as the shared data-board design direction and made the Foundation column layout configurable.
+
+- Added configured efficiency help and aligned the example metrics under headings. Identified the example rate mismatch with the provider formula.
+
+- Aligned efficiency metrics in labeled columns and strengthened the recessed value treatment.
+
+- Gave efficiency rows layered Foundation surfaces and recessed metrics while retaining configured values and project actions.
+
+- Moved shared page and link defaults into Foundation and removed duplicate style blocks from five pages.
+
+- Split the Synapse message-shaping logic into its own module and connected Watch configuration paths to the root registry.
+
+- Expanded the fictional Synapse conversations and connected the Palimpsest flow, model-stream, model-cost, daily-lane and provider-cost panels to captured responses.
+
+- Split the Synapse efficiency display into a component, configured its wording, and used Foundation metric treatments for its values.
+
+- Added seven captured usage responses and their verified route metadata. Wired the usage calendar to its provider-reported bands and busiest day.
+
+- Configured the Palimpsest tab title and request list, moved existing example content and panel descriptions into configuration, and connected adapter rows to their captured sample. Moved the current page's card-help descriptions into help configuration and removed a misleading calculation claim.
+
+- Added a root path registry and connected the current Palimpsest page headings, card titles and runtime configuration paths to configuration.
+
 - Restored the card information document for review.
 
 - Consolidated the remaining Visage handoff files into the instruction collection and core docs, preserved their originals in a verified local archive, and added a Palimpsest configuration guide.

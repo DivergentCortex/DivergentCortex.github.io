@@ -1,11 +1,11 @@
 # Showcase configuration
 
-The demo reads local JSON and sample files. These files describe a demonstration and must not be treated as live service state.
+The demo reads local JSON and sample files. These files describe a demonstration and must not be treated as live service state. The root [`config/paths.json`](../config/paths.json) registry records site and area paths relative to the repository root. Palimpsest uses it for its runtime configuration and endpoint. Synapse Watch uses it for its configuration files and message module; the remaining pages have not yet been migrated. HTML bootstrap and shared shell references remain in their existing locations.
 
 | Area | Files | Purpose |
 | --- | --- | --- |
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
-| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Projects, agents, tasks, messages, and pop-out content. Its README documents fields and relationships. |
+| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Projects, agents, tasks, messages, page strings, and pop-out content. Its README documents fields and relationships. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
 | Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
 | Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
