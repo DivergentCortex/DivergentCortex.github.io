@@ -7,11 +7,11 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 `index.html` is the portal. Its four doors open standalone component pages in `web/pages/`, each run by the `support.js` beside it. The portal loads its name, tagline, doors, actions, and mockup destinations from `web/config/site.json`.
 
 - **Palimpsest** loads page, source, and route configuration from `web/pages/palimpsest/config/`. In the checked-in mock mode, its endpoint stand-in reads captured responses from `mockup/samples/`. Missing samples produce an error rather than a live response.
-- **Synapse** loads five JSON files from `web/pages/synapse/config/` for the Watch and pop-out pages. Its interaction state is local to the demo.
+- **Synapse** Watch loads projects, agents, tasks, messages and strings from `web/pages/synapse/config/`; the pop-out page loads its own content file. Interaction state is local to the demo.
 - **MyelinDrite** reads its mock registry, projects, and agents from `web/pages/myelindrite/config/`. Its endpoint stand-in also contains example providers and seats; it does not launch agents.
 - **Axon** is a standalone mockup under `web/pages/axon/mockup/`.
 
-The pages load shared Foundation styles from `foundation/frontend/src/core/`. Palimpsest also loads ECharts from a content delivery network. No build step or backend is needed to serve the static site. Browser fetches and module imports require an HTTP-served copy for normal use.
+The pages load shared Foundation styles from `foundation/frontend/src/core/`. The task-efficiency data board uses the reusable metric-list styles in `components/MetricList.css`; its content and help remain in the Synapse configuration. Other boards have not yet been migrated to that treatment. Palimpsest also loads ECharts from a content delivery network. No build step or backend is needed to serve the static site. Browser fetches and module imports require an HTTP-served copy for normal use.
 
 ## Publishing
 

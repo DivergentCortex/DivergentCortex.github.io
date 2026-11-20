@@ -761,7 +761,7 @@ The existing palette and measured contrast pairs remain the color authority. Cin
 - Row (Foundation, components/Row.css): one look for every list the operator acts on: hue stripe, select box, chip line, two-line body, actions on open; Tag pills for state; RowBar for select-all and bulk actions; Scope switch for a setting's value at fleet or project scope. Requests, research and settings in the Synapse pop-outs use it.
 - Health light (Foundation, same file): each system signal is a tile with a lit light, green runs fine, amber needs a look, red is failing; amber and red pulse.
 - System shows only health, services and their controls: an attention banner with the fix (Restart all 3), health lights, and service rows with Restart and Stop on each row plus select-all bulk actions. Task efficiency moved out.
-- Task efficiency lives in Tasks (Watch board) under a Tasks | Efficiency switch: one row per project with pass-rate meter and tagged figures. Tasks is in the top bar and the sidebar (Fleet and Tasks added to site.json).
+- Task efficiency lives in Tasks (Watch board) under a Tasks | Efficiency switch: one row per project with aligned, recessed figures. Tasks is in the top bar and the sidebar (Fleet and Tasks added to site.json).
 - Settings: every setting is a row; automations show each scope (fleet, project) as a switch tile, unread values as a warning tag, unsaved changes in amber with Reset.
 - Palimpsest System is on Foundation: health lights (services, open alerts, database, node), alert rows tinted by severity with tags for rule, unit, occurrences and first seen, journal behind a Show journal button, and service rows with Log, Restart and Stop (Restart and Stop confirm on a second click). Row gains critical and info tones.
 - Overviews of many like items (adapters, services at a glance) are compact health tiles in a wrapping grid, not full-width rows; the tile is the button that opens detail. Rows are for lists the operator reads and acts on line by line.
@@ -790,3 +790,18 @@ The provider returns the result and the operands needed to explain it in the sam
 Text inputs, text areas and the composer are recessed wells: no hairline border, radius md, the control recess gradient and inset shadow. Native selects are raised keys: control face with caret, bevel and depth, lifting on hover with a Threshold underline and pressing in on click. Focus on any of them lights a Threshold edge with a compact glow. Field labels beside them use `.cortex-field-label`, never loose text. The primary action beside a composer (Post, Send) is a full-size primary Button.
 Why: the operator's review of the Synapse composer — flat 1px boxes read as an old forum, not as stone controls.
 Implemented: `components/FormControls.css` (appended A16 block). Every page gets it.
+
+
+## Data boards and task efficiency (operator direction, Nov 19)
+
+The Tasks > Efficiency modal is the reference for comparable data boards across the showcase. Use compact rows with a shared heading for each column. Keep each value aligned with its heading and with the same value in other rows. Show a label once in the heading instead of repeating it in every cell. When two related values share a column, stack them in the same order as their headings.
+
+Build each row as a raised outer surface, a subtle project-colored jamb and a dark inner face. Place values in distinct recessed wells with enough contrast to read their edges. Apply semantic colors to values that carry a meaning and use the configured project color for the project indicator. Keep controls recognizable as controls. Use Foundation tokens and shared components for these treatments.
+
+A board has a visible help control. The page help configuration explains the values, their source, the provider calculation and known limitations. Do not add a progress bar unless its meaning and range are supported by the returned data. Missing data is identified as not reported; the page does not calculate replacements. Follow [CARD_INFO.md](CARD_INFO.md) for the required shared help modal and source details.
+
+On narrow layouts, keep the values readable and associate each one with its label. Do not rely on color alone. Respect reduced-motion preferences and retain keyboard access to controls.
+
+The showcase implements this direction in the Tasks > Efficiency modal. Its labels are in `web/pages/synapse/config/strings.json`, help is in `web/pages/synapse/config/help.config.json`, and example values are in `web/pages/synapse/config/tasks.json`. The project control opens that project's task list. The example rates do not match the current provider formula, and the board warns about that discrepancy. Its help currently opens as a disclosure; the shared Foundation help modal remains to be built.
+
+Foundation's `components/MetricList.css`, imported by `foundation.css`, owns the current row, well, heading and responsive treatments. The current markup has nine columns; another board can supply a Foundation-owned `--cortex-metric-list-columns` definition suited to its own columns. The current implementation is a showcase reference, not evidence that other boards or the private Visage Foundation have been migrated.
