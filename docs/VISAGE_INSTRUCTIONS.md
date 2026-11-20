@@ -13,6 +13,51 @@ This collection does not replace the showcase's own architecture, configuration,
 - Help wording and formulas belong in the page's help configuration. Page labels, headings and empty states belong in a separate strings file beside the page configuration. Views return facts and column names. User-facing wording does not live in SQL or SQL comments.
 - Provider and site-side checks must detect missing view or column names and missing captured fields. A field-existence check does not prove the written formula is correct; review the formula against the actual provider view.
 
+## Current Synapse showcase changes to transfer
+
+The operator is refining these screens as the reference for Synapse in Visage. Transfer the appearance, information hierarchy, interactions and meanings below, then connect them to the current providers. The showcase demonstrates them with local configuration and in-memory actions; it does not establish that they have been implemented or verified in Visage. Check the current source and contracts when taking up each item.
+
+### Source map and implementation boundary
+
+| Showcase source | Transfer reference |
+|---|---|
+| [Synapse Watch mockup](../web/pages/synapse/mockup/Synapse%20Watch.dc.html) | Fleet overview, agent detail, Tasks and Efficiency, and their interactions |
+| [Foundation data-board styles](../foundation/frontend/src/core/components/DataBoard.css) | Fleet cards, agent activity and related shared surfaces |
+| [Foundation task-board styles](../foundation/frontend/src/core/components/TaskBoard.css), [metric-list styles](../foundation/frontend/src/core/components/MetricList.css) | Task rows, action dialogs and aligned efficiency wells |
+| [Icon path registry](../config/paths.json) and [icon assets](../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/) | Provider, status, task and utility glyphs, including animated and still assets where configured |
+| [Synapse configuration guide](../web/pages/synapse/config/README.md) | Showcase fields, labels, sample data and their limitations |
+| [Design specification](DESIGN.md#synapse-task-list-and-actions-operator-direction-nov-19) and [Fleet section](DESIGN.md#fleet-cards-and-agent-detail) | Current design and interaction decisions |
+| [Card information contract](CARD_INFO.md) | Source, calculation and missing-data help requirements |
+
+The showcase page is a `.dc.html` component using `x-dc`, `sc-if`, `sc-for`, `DCLogic` and `support.js`; the current Visage Synapse page is React and TypeScript. They are not interchangeable by changing only the data URL. Reuse compatible assets, tokens and styles where they fit, and translate the showcase markup and behavior into Visage components. Preserve the visual result and interaction contract while replacing mock data and in-memory actions with live reads and writes. The current Visage `sites/web/pages/synapse/AgentCard.tsx`, `AgentDrill.tsx`, `FleetOverview.tsx`, `AgentControls.tsx` and `api.ts` are starting points, not evidence that the changes below are complete.
+
+### Fleet overview and agent cards
+
+- Keep compact selectable agent cards grouped by project. The provider glyph precedes the agent name; the name uses the available header width and truncates instead of wrapping. Keep the full name available to assistive technology and in a tooltip. The status glyph and elapsed time sit at the right; the waiting-for-operator indication remains visible when applicable.
+- Show the agent's current functional role below the name. Use the provider's current role value and Foundation styling, with a neutral fallback for unfamiliar roles. `builder` and `maestro` are not current role values; a name containing “maestro” is not itself a role.
+- A task well contains its number once, a state glyph and, for review or documentation, a distinct stage indicator. Place the task title beneath it without copying the task description into the card. Support multiple returned task references. Do not label review as complete or infer progress from the stage.
+- Retain terminal movement, session cost, daily token usage and context-window indicators when the source supplies them. Preserve missing-data states, use the provider's current percentage and capacity, and expose the full meaning and source through the card-help contract. Do not assume a model's advertised window is the operator's effective limit, infer a capacity, or calculate a percentage on the page. Sample readings in the showcase are not live readings for its fictional seats.
+- Preserve configured state glyphs, accessible labels, reduced-motion behavior and the motion-pause control, including still variants. The icon set's provider artwork is supplied design artwork, not verified official branding.
+- The showcase has shared CSS but the card's structure is still in Synapse's `.dc.html`. Visage's current `AgentCard.tsx` is Synapse-specific and uses Foundation `OverviewCard`. Establish a reusable Foundation agent-card interface for identity, provider, role, status, optional tasks, activity, context and actions; page code supplies data and does not duplicate the shared presentation. Verify ownership and existing components before extraction.
+
+### Agent detail and actions
+
+- Selecting a card opens the agent detail. Preserve the identity, project, role and status, metric wells, terminal activity, claimed task and navigation between agents. Current showcase example metrics are not proof that live Visage supplies the same values.
+- Recent thread activity is about the selected agent: show loaded thread messages sent by or addressed to it, including broadcasts it sends. Do not mix in unrelated general thread messages. Visage currently filters its loaded thread posts by sender; receiving addressed posts needs a corresponding live contract and implementation.
+- Each activity row distinguishes incoming and outgoing direction and correspondent, message kind, thread message ID, time, topic reference and topic title; keep the full message body readable. A `#` in the topic is a topic reference, not proof of a task ID or thread ID. Retain broadcast recipients such as `all` and keyboard and screen-reader labels.
+- The showcase's list does not load private-whisper history. The Whisper action is separate; determine the actual read contract and visibility before adding direct messages to the history. Do not present a thread post as a private message merely because one agent is its recipient.
+- Skill, slash command, MCP reload, Whisper and Relieve are buttons opening focused action dialogs. Retain target context, Escape and focus handling, controls and validation. Relieve requires a reason and a second confirmation. The showcase records simulated outcomes locally; Visage must use the authorized live command and relief contracts, handle their outcomes, and not imply a write succeeded before it does.
+
+### Tasks and efficiency
+
+- The Tasks list uses aligned task, status, project, owner and activity columns, recessed wells, state icons and compact attention indicators. A task number appears once; the task detail retains the full blocker and next step. Keep selection, filtering, searching, opening a task and bulk actions.
+- Status, Reassign, Release claim and Remove open separate action dialogs. Preserve the status choices, required reason and owner validation, focus on an empty required reason, Enter to submit and Shift+Enter for a new line, and Remove confirmation. Keep the action outcome and failure visible. Implement real provider writes rather than copying the showcase's in-memory behavior.
+- Efficiency uses shared aligned headings and recessed value wells. Its help describes source, operands and calculation from the provider's same returned row. The showcase's efficiency rates are unverified examples that do not match the documented provider formula; do not carry them over as live figures. The showcase uses a disclosure; the shared Foundation help modal and verified provider fields remain necessary.
+
+### Verification for the Visage implementation
+
+Check card and dialog appearance against the current showcase and [DESIGN.md](DESIGN.md), including long agent names, narrow layouts, missing fields, multiple task references, all status states, reduced motion and keyboard focus. Exercise each action against the appropriate live contract, including errors and confirmation. Verify message IDs and direction, broadcasts, exclusion of unrelated messages, topic changes, and any separately implemented private-message history. Trace context operands and capacity to the same provider reading, with no fabricated numbers or frontend calculation. Record what was transferred, any necessary adaptation and the evidence in Visage's own records.
+
 ## Conflicts and interpretation
 
 The extracts preserve the wording of their sources, including older and conflicting directions. In particular, A15 in the old design says the server sends formula text, and older migration text describes a separate row match and `sources.json`. The current operator direction above and the later card record take precedence: the page help configuration owns wording, and the card and help use the same returned row. Older client-side status thresholds or page calculations are also historical; the current rule requires the source to provide calculated data. The old handoff's branch, publishing and agent-workflow instructions do not govern this showcase.
