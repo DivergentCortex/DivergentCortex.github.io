@@ -2,7 +2,7 @@
 
 Synapse Watch (`mockup/Synapse Watch.dc.html`) and Synapse Pop-outs (`mockup/Synapse Pop-outs.dc.html`) load demo content from the files in this folder. The pages also retain styling tables, UI logic, and some settings and automation content noted below.
 
-Change content that is already configurable in these files. Some settings and automation content remains in the Pop-outs page, as noted below, so the migration to configuration is not complete. The current files contain the data moved from the pages on November 18, including real project names; it still needs the planned demo-data replacement.
+Change content that is already configurable in these files. Some settings and automation content remains in the Pop-outs page, as noted below, so the migration to configuration is not complete. The current project, agent, task and message files contain the operator-provided demonstration set. Their public-safety review has not been completed.
 
 | File | What it holds | Read by |
 |---|---|---|
@@ -10,9 +10,11 @@ Change content that is already configurable in these files. Some settings and au
 | `agents.json` | seats, the advisor, the advisor's attention list and authority, the agent-command menus | Watch |
 | `tasks.json` | tasks (with ledgers) and task efficiency per project | Watch (board, Tasks pop-out, Efficiency) |
 | `messages.json` | the shared-thread messages and the composer's topic list | Watch |
+| `strings.json` | labels and explanations for the efficiency view | Watch |
+| `help.config.json` | efficiency explanations, source and known limitations | Watch |
 | `popouts.json` | pop-out titles, tabs, settings defaults, roadmap, system, scoreboard, services, requests, and decisions | Pop-outs |
 
-Watch loads its four files together; a missing file, invalid JSON, or an error applying the expected structure prevents successful initialization and records `configError` in state. Pop-outs loads `popouts.json` separately and records a load error in the same way. Configured project, agent, task, and message data starts empty rather than falling back to built-in demo records; other page defaults and embedded content still exist.
+Watch resolves its configuration and message module through the root `config/paths.json` registry, then loads its five files together; a missing file, invalid JSON, or an error applying the expected structure prevents successful initialization and records `configError` in state. Pop-outs loads `popouts.json` separately and records a load error in the same way. Configured project, agent, task, and message data starts empty rather than falling back to built-in demo records; other page defaults and embedded content still exist.
 
 ---
 
@@ -80,6 +82,8 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 
 **`efficiency[]`** (Tasks → Efficiency): `{ project, resolved, pass, rate, tone, clean, unreviewed, entries, rework, created, claimed }`. `resolved`, `pass`, `clean` and `unreviewed` are numbers. `rate` is a string like `"60.4%"`. `tone` is `ok`, `warning` or `critical`. `entries` and `rework` are strings like `"1.59"`. `created` and `claimed` are durations like `"13d 17h"`. All of these are shown as served.
 
+The efficiency board gets its column labels and field explanations from `strings.json`. Its `help.config.json` entry `efficiency` supplies the help control label, example-rate warning, calculation and source explanations, and missing-data notice. The board shows the example values as configured; the rates are not verified against the provider formula. The help disclosure uses the same displayed first example and performs no arithmetic. The reusable Foundation source dialog remains outstanding.
+
 ## messages.json
 `{ "messages": [...], "thread_topics": [...] }`
 
@@ -93,7 +97,7 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `topic` | string | starts with the task ref when there is one: `"#2905 R3 index rework"` | The page splits it into the thread ref (`#2905`) and title. Without a ref, the message has no thread number and the thread filter can't select it |
 | `body` | string | | Empty row |
 | `time` | string | `HH:MM` | Blank time |
-| `flags` | object | may hold `unread` (number), `resp` (true = reply expected), `you` (true = addressed to the operator) | It doesn't count in "to you", "response requested" or unread |
+| `flags` | object | may hold `unread` (number), `resp` (true = reply expected), `you` (true = addressed to the operator), `isNew` (boolean), `sentAt` (time string or null) | It doesn't count in "to you", "response requested" or unread |
 
 **`thread_topics[]`**: `{ project, topic, thread_message_count, last_posted_at }`. These are the composer's topic picker and the "links to" line. Each `topic` should match a message topic in that project.
 

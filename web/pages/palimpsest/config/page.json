@@ -892,5 +892,52 @@
         }
       ]
     }
-  ]
+  ],
+  "showcase": {
+    "routes": [
+      "usage-summary",
+      "usage-daily-by-source",
+      "usage-lanes",
+      "usage-daily-state",
+      "projects",
+      "adapter-status",
+      "provider-usage-latest",
+      "claude-rate-limits-live",
+      "health",
+      "component-health",
+      "sweeps",
+      "agent-sessions",
+      "claude-context-sessions",
+      "claude-token-check-alerts",
+      "usage-calendar",
+      "usage-flow",
+      "usage-model-streams",
+      "usage-models",
+      "usage-model-prices",
+      "usage-daily-by-lane",
+      "usage-cost-by-provider"
+    ],
+    "capture_ranges": {
+      "usage-flow": {
+        "from": "2026-10-20",
+        "to": "2026-11-19"
+      },
+      "usage-model-streams": {
+        "from": "2026-10-20",
+        "to": "2026-11-19"
+      },
+      "usage-models": {
+        "from": "2026-10-20",
+        "to": "2026-11-19"
+      },
+      "usage-daily-by-lane": {
+        "from": "2026-10-20",
+        "to": "2026-11-19"
+      },
+      "usage-cost-by-provider": {
+        "from": "2026-10-20",
+        "to": "2026-11-19"
+      }
+    }
+  }
 }
