@@ -31,3 +31,6 @@
 @import "./components/Tooltip.css";
 @import "./components/ChoiceTile.css";
 @import './components/Row.css';
+
+@import "./components/MetricList.css";
+@import "./components/TaskBoard.css";

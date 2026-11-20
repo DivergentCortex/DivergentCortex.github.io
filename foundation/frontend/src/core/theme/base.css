@@ -8,6 +8,15 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--cortex-void);
+  color: var(--cortex-text-primary);
+}
+
+a { color: var(--cortex-threshold-bloom); }
+a:hover { color: var(--cortex-text-primary); }
+.cortex-links-plain a { text-decoration: none; }
+
 body {
   margin: 0;
   background: var(--cortex-void);

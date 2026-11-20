@@ -1,0 +1,84 @@
+.cortex-metric-list { display: flex; flex-direction: column; gap: var(--cortex-space-sm); container-type: inline-size; }
+.cortex-metric-list__intro { align-self: flex-start; }
+.cortex-metric-list__row.cortex-row {
+  display: block;
+  padding: var(--cortex-stripe);
+  border-radius: var(--cortex-radius-sm);
+  background: linear-gradient(145deg, var(--cortex-surface-elevated), var(--cortex-void));
+  box-shadow: var(--cortex-control-depth), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.cortex-metric-list__row.cortex-row:hover {
+  transform: translateY(calc(-1 * var(--cortex-stripe)));
+  box-shadow: var(--cortex-control-depth-hover), 0 0 var(--cortex-space-md) color-mix(in srgb, var(--row-hue) 18%, transparent);
+}
+.cortex-metric-list__jamb {
+  padding: var(--cortex-stripe);
+  border-radius: var(--cortex-radius-sm);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--row-hue) 20%, transparent), transparent);
+  box-shadow: inset 0 0 var(--cortex-space-md) color-mix(in srgb, var(--row-hue) 20%, transparent);
+}
+.cortex-metric-list__face {
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  border-radius: var(--cortex-radius-sm);
+  background: linear-gradient(155deg, var(--cortex-surface), var(--cortex-background) 60%, var(--cortex-void));
+  box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent), var(--cortex-panel-well);
+}
+.cortex-metric-list__head { align-items: center; flex-wrap: wrap; }
+.cortex-metric-list__columns, .cortex-metric-list__values {
+  display: grid;
+  grid-template-columns: var(--cortex-metric-list-columns, minmax(7rem, 1.4fr) repeat(7, minmax(0, 1fr)) minmax(6rem, 1.2fr));
+  gap: var(--cortex-space-xs);
+  align-items: stretch;
+}
+.cortex-metric-list__columns {
+  padding-inline: calc(var(--cortex-space-md) + var(--cortex-stripe) * 2);
+  color: var(--cortex-steel-bright);
+  font: var(--cortex-text-label) var(--cortex-font-mono);
+}
+.cortex-metric-list__columns > span { min-width: 0; }
+.cortex-metric-list__values > .cortex-metric-pill, .cortex-metric-list__times .cortex-metric-pill { justify-content: center; min-width: 0; }
+.cortex-metric-list__times { display: grid; gap: var(--cortex-space-xs); }
+.cortex-metric-list__toolbar { display: flex; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-metric-list__help summary { cursor: pointer; list-style: none; }
+.cortex-metric-list__help summary::-webkit-details-marker { display: none; }
+.cortex-metric-list__help-body { position: absolute; z-index: var(--cortex-layer-overlay); max-width: min(38rem, 90vw); max-height: 60vh; overflow: auto; padding: var(--cortex-space-md); background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover); color: var(--cortex-text-primary); font: var(--cortex-text-body) / var(--cortex-leading-body) var(--cortex-font-sans); }
+.cortex-metric-list__help-body p { margin-block: 0 var(--cortex-space-sm); }
+.cortex-metric-list__warning { color: var(--cortex-status-warning); }
+.cortex-metric-list .cortex-metric-pill {
+  background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate));
+  box-shadow: inset 0 var(--cortex-stripe) var(--cortex-space-xs) var(--cortex-void), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 14%, transparent), 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 15%, transparent);
+}
+.cortex-metric-list .cortex-metric-pill:not(.cortex-tone--quiet) {
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--tone) 16%, transparent), transparent), var(--cortex-void);
+  box-shadow: var(--cortex-panel-well), inset 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tone) 14%, transparent);
+}
+.cortex-metric-list .cortex-meter { background: var(--cortex-void); box-shadow: var(--cortex-panel-well); }
+.cortex-metric-list .cortex-meter__fill { background: linear-gradient(90deg, color-mix(in srgb, var(--row-hue) 40%, var(--cortex-void)), var(--row-hue)); }
+@media (prefers-reduced-motion: reduce) {
+  .cortex-metric-list__row.cortex-row { transition: none; }
+  .cortex-metric-list__row.cortex-row:hover { transform: none; }
+}
+
+@container (max-width: 48rem) {
+  .cortex-metric-list__columns { display: none; }
+  .cortex-metric-list__values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cortex-metric-list__values > .cortex-metric-pill { justify-content: space-between; gap: var(--cortex-space-sm); }
+  .cortex-metric-list__values > .cortex-metric-pill::before, .cortex-metric-list__times .cortex-metric-pill::before { content: attr(data-label); color: var(--cortex-steel-bright); }
+  .cortex-metric-list__times { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cortex-metric-list__times .cortex-metric-pill { justify-content: space-between; gap: var(--cortex-space-sm); }
+}
+
+.cortex-metric-list__help-body { display: flex; flex-direction: column; gap: var(--cortex-space-sm); width: min(30rem, 90vw); border-radius: var(--cortex-radius-sm); background: linear-gradient(155deg, var(--cortex-surface-elevated), var(--cortex-background)); }
+.cortex-metric-list__help-warning { display: flex; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm); color: var(--cortex-status-warning); background: color-mix(in srgb, var(--cortex-status-warning) 9%, var(--cortex-void)); box-shadow: var(--cortex-panel-well); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-metric-list__help-heading { display: flex; justify-content: space-between; gap: var(--cortex-space-sm); color: var(--cortex-steel-bright); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-metric-list__help-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cortex-space-xs); }
+.cortex-metric-list__help-value { display: flex; flex-direction: column; gap: var(--cortex-space-xs); min-width: 0; padding: var(--cortex-space-sm); color: var(--cortex-steel-bright); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate)); box-shadow: var(--cortex-panel-well); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-metric-list__help-value strong { color: var(--cortex-text-primary); font: var(--cortex-weight-medium) var(--cortex-text-body) var(--cortex-font-mono); }
+.cortex-metric-list__help-value[data-warning="true"] strong { color: var(--cortex-status-warning); }
+.cortex-metric-list__help-source { color: var(--cortex-steel-bright); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-metric-list__help-section { background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel); }
+.cortex-metric-list__help-section > summary { display: flex; align-items: center; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm); color: var(--cortex-threshold-bloom); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-metric-list__help-section > summary::before { content: '›'; color: var(--cortex-threshold-luminous); }
+.cortex-metric-list__help-section[open] > summary::before { content: '⌄'; }
+.cortex-metric-list__help-section > p { margin: 0; padding: var(--cortex-space-sm); color: var(--cortex-text-primary); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-sans); }
