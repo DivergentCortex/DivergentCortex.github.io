@@ -3,264 +3,1008 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palimpsest</title>
 <script src="./support.js"></script>
 </head>
-<body>
+<body class="cortex-links-plain">
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="../../../../foundation/frontend/src/core/foundation.css">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
-<style>html{color-scheme:dark;}html,body{margin:0;background:var(--cortex-void);color:var(--cortex-text-primary);}a{color:var(--cortex-threshold-bloom);text-decoration:none;}a:hover{color:var(--cortex-text-primary);}*{box-sizing:border-box;}</style>
 </helmet>
-<x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="palimpsest" page="{{ screenId }}" hint-size="100%,100vh">
-<div style="display:flex;flex-direction:column;min-height:100vh;font-family:var(--cortex-font-sans);font-size:0.9375rem;line-height:1.6;">
-  <div style="display:flex;align-items:center;gap:var(--cortex-space-xs) var(--cortex-space-md);flex-wrap:wrap;padding:var(--cortex-space-sm) var(--cortex-space-lg);background:var(--cortex-surface-elevated);font-family:var(--cortex-font-mono);font-size:0.75rem;">
-    <sc-for list="{{ strip }}" as="s" hint-placeholder-count="5">
-      <span class="cortex-badge cortex-tone--{{ s.tone }}"><span style="color:var(--cortex-steel-bright);">{{ s.label }}</span> {{ s.value }}</span>
-    </sc-for>
-    <span style="flex:1;"></span>
-    <span class="cortex-tag" data-tone="warning" title="{{ modeWhy }}">{{ modeLabel }}</span>
-  </div>
+<x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="palimpsest" page="{{ shellPage }}" hint-size="100%,100vh">
+<div style="display:flex;min-height:100vh;background-color:#06060C;background-image:radial-gradient(ellipse at 82% 78%, rgba(155,107,255,0.13), transparent 52%), radial-gradient(ellipse at 22% 24%, rgba(155,107,255,0.10), transparent 46%);color:#D6D6E6;font-family:var(--cortex-font-sans);font-size:0.9375rem;line-height:1.6;">
 
-  <main style="padding:var(--cortex-space-lg) var(--cortex-space-lg) var(--cortex-space-xl);display:flex;flex-direction:column;gap:var(--cortex-space-md);max-width:1560px;width:100%;">
-    <header style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);">
-      <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;">{{ screenTitle }}</h1>
-      <p style="margin:0;color:var(--cortex-steel-bright);max-width:70ch;">{{ screenDescription }}</p>
-    </header>
-    <div data-card-grid="" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:var(--cortex-space-md);">
-      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
-        <section aria-label="{{ c.title }}" style="grid-column:{{ c.span }};display:flex;flex-direction:column;gap:var(--cortex-space-sm);min-width:0;padding:var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-md);border-radius:var(--cortex-radius-sm);background:var(--cortex-surface-elevated);">
-          <div style="display:flex;align-items:center;gap:var(--cortex-space-xs);min-width:0;">
-            <h2 style="margin:0;flex:1;min-width:0;font-family:var(--cortex-font-mono);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--cortex-steel-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.title }}</h2>
-            <sc-if value="{{ c.hasCount }}" hint-placeholder-val="{{ false }}"><span class="cortex-badge cortex-tone--violet" title="returned of available, as the route sent them">{{ c.count }}</span></sc-if>
-            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ c.info }}" aria-label="What this card shows and where it comes from"><span class="cortex-button__face">?</span></button>
-            <sc-if value="{{ c.canOpen }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ c.open }}"><span class="cortex-button__face">open</span></button></sc-if>
+
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+    <sc-if value="{{ hasConfigError }}" hint-placeholder-val="{{ false }}"><div class="cortex-tag" data-tone="critical" role="alert">{{ configError }}</div></sc-if>
+    <div style="display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px 28px;background:rgba(9,9,14,0.7);box-shadow:0 6px 16px rgba(6,6,12,0.4);font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">
+      <span class="cortex-tag" data-tone="ok">{{ header.engine }}</span><span class="cortex-tag">{{ header.last_indexed }}</span><span class="cortex-tag" data-tone="frost">{{ header.conversations }}</span><span class="cortex-tag" data-tone="frost">{{ header.blocks }}</span><span class="cortex-tag" data-tone="warning">{{ header.status }}</span>
+      <span style="flex:1;"></span>
+      <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ goSystem }}"><span class="cortex-button__face">▲ {{ openAlerts }} open alerts</span></button>
+    </div>
+
+    <sc-if value="{{ isUsage }}" hint-placeholder-val="{{ true }}">
+    <main style="padding:24px 28px 0;display:flex;flex-direction:column;gap:18px;max-width:1560px;width:100%;">
+      <header style="display:flex;flex-direction:column;gap:4px;">
+        <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;color:#ECE6FF;">{{ screenText.usage.title }}</h1>
+        <p style="margin:0;color:#8A8AA8;max-width:70ch;">{{ screenText.usage.description }}</p>
+      </header>
+      <div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px 14px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.96), rgba(9,9,14,0.97));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">
+        <span>range</span>
+        <div role="radiogroup" aria-label="Range" data-segmented="true" class="cortex-radio-group">
+          <sc-for list="{{ ranges }}" as="o" hint-placeholder-count="4">
+            <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}"><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
+          </sc-for>
+        </div>
+        <span>sources</span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <sc-for list="{{ sources }}" as="s" hint-placeholder-count="4">
+            <button type="button" class="cortex-chip-bar__chip" aria-pressed="{{ s.on }}" onClick="{{ s.toggle }}" style="--chip-swatch:{{ s.swatch }};"><span class="cortex-chip-bar__swatch"></span>{{ s.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasMissing }}" hint-placeholder-val="{{ false }}">
+          <details style="position:relative;">
+            <summary class="cortex-tag" data-tone="warning" style="cursor:pointer;list-style:none;" title="Lanes Palimpsest indexes whose tokens never reach the usage view">▲ {{ missingCount }}</summary>
+            <div style="position:absolute;z-index:var(--cortex-layer-popover);top:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:var(--cortex-space-xs);padding:var(--cortex-space-sm);min-width:280px;border-radius:var(--cortex-radius-sm);background:var(--cortex-surface-elevated);">
+              <sc-for list="{{ missingLanes }}" as="m" hint-placeholder-count="4"><span class="cortex-tag" data-tone="warning" title="{{ m.why }}" style="align-self:flex-start;">{{ m.label }} · not in usage view</span></sc-for>
+            </div>
+          </details>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.lanes }}" aria-label="Which usage lanes are counted and which are not"><span class="cortex-button__face">?</span></button>
+        </sc-if>
+        <span>project</span>
+        <select class="cortex-select" data-compact="true" value="{{ project }}" onChange="{{ onProject }}" aria-label="Project">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5"><option value="{{ p }}">{{ p }}</option></sc-for>
+        </select>
+        <span style="flex:1;"></span>
+        <div style="display:flex;align-items:center;gap:var(--cortex-space-xs);">
+          <span class="cortex-badge cortex-tone--frost" title="Range sent to the server with every request on this page" style="white-space:nowrap;"><span aria-hidden="true" style="width:6px;height:6px;border-radius:var(--cortex-radius-pill);background:var(--tone);"></span>{{ rangeText }}</span>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ infoRange }}" aria-label="Where the range comes from"><span class="cortex-button__face">?</span></button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px;">
+        <sc-for list="{{ heads }}" as="h" hint-placeholder-count="4">
+          <div class="cortex-tone--{{ h.tone }}" style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);padding:var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-md);min-width:0;border-radius:var(--cortex-radius-sm);background:var(--cortex-void);box-shadow:inset 3px 0 0 var(--tone);">
+            <div style="display:flex;align-items:center;gap:var(--cortex-space-xs);min-width:0;">
+              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">{{ h.label }}</span>
+              <span style="flex:1;"></span>
+              <sc-if value="{{ h.example }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="warning" title="No route sends this yet. Value is example data.">example</span></sc-if>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ h.info }}" aria-label="How this number is calculated"><span class="cortex-button__face">?</span></button>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ h.open }}" title="{{ h.help }}"><span class="cortex-button__face">open</span></button>
+            </div>
+            <span style="font-family:var(--cortex-font-mono);font-size:1.625rem;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--tone);">{{ h.value }}</span>
+            <span class="cortex-badge cortex-tone--quiet" style="align-self:flex-start;">{{ h.note }}</span>
           </div>
+        </sc-for>
+      </div>
 
-          <sc-if value="{{ c.isLoading }}" hint-placeholder-val="{{ true }}"><span class="cortex-tag">loading</span></sc-if>
-          <sc-if value="{{ c.isError }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="critical" style="white-space:normal;align-self:flex-start;">{{ c.error }}</span></sc-if>
-          <sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="ok" style="align-self:flex-start;">no rows</span></sc-if>
+      <section aria-label="Token usage" style="display:flex;flex-direction:column;gap:8px;padding:16px 18px 12px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-family:var(--cortex-font-mono);font-size:0.875rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#D6D6E6;">{{ hero.title }}</h2>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ hero.meta }}</span>
+          <span style="flex:1;"></span>
+          <sc-if value="{{ hero.example }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="warning" title="No route sends this series yet. Chart shows example data.">example</span></sc-if>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ hero.info }}" aria-label="How this chart is calculated"><span class="cortex-button__face">?</span></button>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ hero.open }}"><span class="cortex-button__face">open</span></button>
+        </div>
+        <div ref="{{ heroRef }}" style="height:300px;min-width:0;"></div>
+        <div style="display:flex;gap:8px;font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#5C5C78;">
+          <sc-if value="{{ showHarness }}" hint-placeholder-val="{{ true }}"><span style="color:#8A8AA8;">● area-trend-drill</span></sc-if>
+          <span>click a day to see its models</span>
+        </div>
+      </section>
+    </main>
+    </sc-if>
 
-          <sc-if value="{{ c.isNotReported }}" hint-placeholder-val="{{ false }}">
-            <div class="cortex-tone--quiet" style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);padding-left:var(--cortex-space-sm);box-shadow:inset 3px 0 0 var(--tone);">
-              <span style="font-family:var(--cortex-font-mono);font-size:1.5rem;color:var(--tone);">not reported</span>
-              <span class="cortex-badge cortex-tone--quiet" style="align-self:flex-start;">{{ c.note }}</span>
+    <sc-if value="{{ src.open }}" hint-placeholder-val="{{ false }}">
+      <div class="cortex-dialog-overlay" onClick="{{ src.close }}"></div>
+      <div class="cortex-dialog" role="dialog" aria-modal="true" aria-label="Where this number comes from" style="inset:auto;top:50%;left:50%;transform:translate(-50%, -50%);width:min(760px, calc(100vw - 32px));max-height:calc(100dvh - 48px);">
+        <div class="cortex-dialog-heading">
+          <div style="display:flex;align-items:center;gap:var(--cortex-space-sm);flex-wrap:wrap;min-width:0;">
+            <h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;">{{ src.title }}</h2>
+            <span class="cortex-tag" data-tone="{{ src.tone }}">{{ src.statusLabel }}</span>
+          </div>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ src.close }}" aria-label="Close"><span class="cortex-button__face">close</span></button>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(110px, auto) minmax(0, 1fr);gap:var(--cortex-space-sm) var(--cortex-space-md);align-items:start;font-size:0.875rem;">
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">what it shows</span>
+          <p style="margin:0;color:var(--cortex-text-primary);text-wrap:pretty;">{{ src.shows }}</p>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">how to read it</span>
+          <p style="margin:0;color:var(--cortex-text-primary);text-wrap:pretty;">{{ src.read }}</p>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">request</span>
+          <code style="font-family:var(--cortex-font-mono);color:var(--cortex-data-frost);overflow-wrap:anywhere;">{{ src.request }}</code>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">sql view</span>
+          <code style="font-family:var(--cortex-font-mono);color:var(--cortex-threshold-bloom);">{{ src.view }}</code>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">fields</span>
+          <div style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);">
+            <sc-for list="{{ src.fields }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;gap:var(--cortex-space-sm);align-items:baseline;flex-wrap:wrap;"><span class="cortex-badge cortex-tone--violet">{{ f.name }}</span><span style="color:var(--cortex-steel-bright);font-size:0.8125rem;">{{ f.meaning }}</span><code style="font-family:var(--cortex-font-mono);color:var(--cortex-data-frost);font-variant-numeric:tabular-nums;">{{ f.value }}</code></div>
+            </sc-for>
+          </div>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">filters</span>
+          <p style="margin:0;color:var(--cortex-text-primary);text-wrap:pretty;">{{ src.filters }}</p>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">calculation</span>
+          <p style="margin:0;padding:var(--cortex-space-sm) var(--cortex-space-md);border-radius:var(--cortex-radius-sm);background:var(--cortex-void);font-family:var(--cortex-font-mono);font-size:0.8125rem;line-height:1.6;color:var(--cortex-text-primary);text-wrap:pretty;">{{ src.formula }}</p>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">freshness</span>
+          <code style="font-family:var(--cortex-font-mono);color:var(--cortex-text-primary);">{{ src.freshness }}</code>
+          <sc-if value="{{ src.hasCaveats }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-status-warning);">known issues</span>
+            <div style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);">
+              <sc-for list="{{ src.caveats }}" as="c" hint-placeholder-count="2"><span class="cortex-tag" data-tone="warning" style="white-space:normal;align-self:flex-start;">{{ c }}</span></sc-for>
             </div>
           </sc-if>
+        </div>
+        <p style="margin:0;font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">{{ src.footer }}</p>
+      </div>
+    </sc-if>
 
-          <sc-if value="{{ c.isFacts }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;flex-wrap:wrap;gap:var(--cortex-space-sm);">
-              <sc-for list="{{ c.facts }}" as="f" hint-placeholder-count="4">
-                <div class="cortex-tone--{{ f.tone }}" style="display:flex;flex-direction:column;gap:2px;padding:var(--cortex-space-xs) var(--cortex-space-sm);border-radius:var(--cortex-radius-sm);background:var(--cortex-void);box-shadow:inset 3px 0 0 var(--tone);min-width:120px;">
-                  <span style="font-family:var(--cortex-font-mono);font-size:0.6875rem;color:var(--cortex-steel-bright);">{{ f.label }}</span>
-                  <span style="font-family:var(--cortex-font-mono);font-size:1.125rem;font-variant-numeric:tabular-nums;color:var(--tone);overflow-wrap:anywhere;">{{ f.value }}</span>
-                </div>
+    <sc-if value="{{ isQuotas }}" hint-placeholder-val="{{ false }}">
+    <main style="padding:24px 28px 0;display:flex;flex-direction:column;gap:18px;max-width:1560px;width:100%;">
+      <header style="display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;">
+        <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:4px;">
+          <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;color:#ECE6FF;">{{ screenText.quotas.title }}</h1>
+          <p style="margin:0;color:#8A8AA8;max-width:70ch;">{{ screenText.quotas.description }}</p>
+        </div>
+        <button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small"><span class="cortex-button__face">Sync now</span></button>
+      </header>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="cortex-badge cortex-tone--frost">provider quota buckets · latest reading</span><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.providers }}" aria-label="What this section shows and where it comes from"><span class="cortex-button__face">?</span></button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px;">
+        <sc-for list="{{ providers }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px 16px;border-radius:3px;color:inherit;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06), inset 0 2px 0 {{ p.edge }};" style-hover="background:linear-gradient(160deg, #1F1F2B, #0E0E16);">
+            <span style="display:flex;align-items:baseline;gap:8px;">
+              <span style="font-family:var(--cortex-font-display);font-size:1.25rem;line-height:1.2;color:#ECE6FF;">{{ p.name }}</span>
+              <span style="flex:1;"></span>
+              <span style="padding:0 8px;border-radius:999px;font-family:var(--cortex-font-mono);font-size:0.6875rem;background:{{ p.sealBg }};color:{{ p.sealFg }};">{{ p.seal }}</span>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ p.info }}" aria-label="What this provider card shows"><span class="cortex-button__face">?</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ p.open }}"><span class="cortex-button__face">open</span></button>
+            </span>
+            <span style="font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#8A8AA8;">{{ p.vendor }}</span>
+            <sc-for list="{{ p.top }}" as="w" hint-placeholder-count="2">
+              <span style="display:flex;flex-direction:column;gap:4px;">
+                <span style="display:flex;align-items:baseline;gap:8px;font-family:var(--cortex-font-mono);font-size:0.75rem;"><span style="color:#ADA9C4;">{{ w.label }}</span><span style="flex:1;"></span><span style="font-size:1rem;font-variant-numeric:tabular-nums;color:{{ w.valueColor }};">{{ w.value }}</span><span style="color:#5C5C78;">{{ w.kind }}</span></span>
+                <span style="height:4px;border-radius:999px;background:#06060C;box-shadow:inset 0 1px 2px rgba(6,6,12,0.9);"><span style="display:block;height:4px;border-radius:999px;width:{{ w.width }};background:{{ w.fill }};"></span></span>
+                <span style="font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#5C5C78;">{{ w.reset }} · {{ w.captured }}</span>
+              </span>
+            </sc-for>
+            <span style="font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#C4A8FF;">{{ p.more }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 14px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">
+        <span class="cortex-row__title" style="font-size:0.8125rem;">Claude live limits</span>
+        <span class="cortex-badge cortex-tone--frost">5-hour {{ live.five }}</span>
+        <span class="cortex-badge cortex-tone--frost">resets {{ live.fiveReset }}</span>
+        <span class="cortex-badge cortex-tone--warning">7-day {{ live.seven }}</span>
+        <span class="cortex-badge cortex-tone--quiet">resets {{ live.sevenReset }}</span>
+        <span class="cortex-badge cortex-tone--quiet">sampled {{ live.age }}</span>
+        <span style="flex:1;"></span>
+        <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.live }}" aria-label="What these limits are and where they come from"><span class="cortex-button__face">?</span></button>
+      </div>
+    </main>
+    </sc-if>
+
+    <sc-if value="{{ isArchive }}" hint-placeholder-val="{{ false }}">
+    <main style="padding:24px 28px 48px;display:flex;flex-direction:column;gap:16px;max-width:1560px;width:100%;">
+      <header style="display:flex;flex-direction:column;gap:4px;">
+        <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;color:#ECE6FF;">{{ screenText.archive.title }}</h1>
+        <p style="margin:0;color:#8A8AA8;max-width:70ch;">{{ screenText.archive.description }}</p>
+      </header>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
+        <section aria-label="Conversations" style="flex:1 1 360px;max-width:460px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+          <div style="display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);">
+            <span aria-hidden="true" style="color:#8A8AA8;">⌕</span>
+            <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search every block" aria-label="Search" style="flex:1;min-width:0;padding:9px 0;border:0;background:transparent;color:#D6D6E6;font-family:var(--cortex-font-mono);font-size:0.875rem;outline:none;"></input>
+            <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ clearQuery }}" aria-label="Clear search" data-icon-only=""><span class="cortex-button__face">✕</span></button></sc-if>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--cortex-space-xs);"><span class="cortex-row__title" style="flex:1;font-size:0.8125rem;">Conversations</span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.convs }}" aria-label="Where the conversation list comes from"><span class="cortex-button__face">?</span></button></div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <sc-for list="{{ srcChips }}" as="c" hint-placeholder-count="6">
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" aria-pressed="{{ c.on }}" onClick="{{ c.select }}"><span class="cortex-button__face">{{ c.label }}</span></button>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">
+            <span>scope</span>
+            <div role="radiogroup" aria-label="Scope" data-segmented="true" class="cortex-radio-group">
+              <sc-for list="{{ scopes }}" as="o" hint-placeholder-count="2">
+                <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}"><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
               </sc-for>
             </div>
-          </sc-if>
+            <span style="flex:1;"></span>
+            <span style="color:#ADA9C4;">{{ resultLine }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <sc-for list="{{ convs }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.open }}" aria-current="{{ c.current }}" style="display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:0;border-radius:2px;text-align:left;cursor:pointer;color:inherit;background:{{ c.bg }};box-shadow:{{ c.shadow }};" style-hover="background:#1F1F2B;">
+                <span style="font-size:0.875rem;line-height:1.4;color:#D6D6E6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;">{{ c.title }}</span>
+                <sc-if value="{{ c.hasSnip }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;line-height:1.5;color:#8A8AA8;">…<sc-for list="{{ c.snip }}" as="s" hint-placeholder-count="3"><span style="color:{{ s.color }};background:{{ s.bg }};border-radius:2px;">{{ s.t }}</span></sc-for>…</span>
+                </sc-if>
+                <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#8A8AA8;">
+                  <span style="padding:0 7px;border-radius:999px;background:#1B0F2E;color:{{ c.srcColor }};">{{ c.src }}</span>
+                  <span>{{ c.project }}</span>
+                  <sc-if value="{{ c.hasSub }}" hint-placeholder-val="{{ false }}"><span style="color:#ADA9C4;">↳ {{ c.sub }}</span></sc-if>
+                  <span style="flex:1;"></span>
+                  <span style="white-space:nowrap;">{{ c.time }}</span>
+                </span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ noConvs }}" hint-placeholder-val="{{ false }}"><span style="padding:12px 10px;font-size:0.875rem;color:#8A8AA8;">No conversation matches. Clear a filter or the search.</span></sc-if>
+          </div>
+        </section>
 
-          <sc-if value="{{ c.isTiles }}" hint-placeholder-val="{{ false }}">
-            <div class="cortex-health-grid">
-              <sc-for list="{{ c.tiles }}" as="t" hint-placeholder-count="6">
-                <div class="cortex-health" data-tone="{{ t.tone }}">
-                  <span class="cortex-health__top"><span class="cortex-health__light" aria-hidden="true"></span><span class="cortex-health__label">{{ t.title }}</span></span>
-                  <span class="cortex-health__value" style="font-size:1.125rem;">{{ t.value }}</span>
-                  <sc-if value="{{ t.hasMeter }}" hint-placeholder-val="{{ false }}"><span class="cortex-meter" role="meter" aria-label="{{ t.title }}"><span class="cortex-meter__fill" style="inline-size:{{ t.meter }};"></span></span></sc-if>
-                  <span style="display:flex;flex-wrap:wrap;gap:4px;">
-                    <sc-for list="{{ t.tags }}" as="g" hint-placeholder-count="2"><span class="cortex-tag" data-tone="{{ g.tone }}">{{ g.text }}</span></sc-for>
-                  </span>
+        <section aria-label="Reader" style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+          <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:4px;">
+              <h2 style="margin:0;font-size:1.125rem;font-weight:500;line-height:1.4;color:#ECE6FF;">{{ reader.title }}</h2>
+              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ reader.meta }}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ reader.copyAll }}"><span class="cortex-button__face">{{ reader.copyLabel }}</span></button>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ reader.provenance }}"><span class="cortex-button__face">provenance</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.reader }}" aria-label="Where the reader text comes from"><span class="cortex-button__face">?</span></button>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <sc-for list="{{ blockChips }}" as="c" hint-placeholder-count="8">
+              <button type="button" class="cortex-chip-bar__chip" aria-pressed="{{ c.on }}" onClick="{{ c.select }}">{{ c.label }}<span class="cortex-chip-bar__counter">{{ c.count }}</span></button>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="4">
+              <article style="display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-radius:2px;background:{{ b.bg }};box-shadow:inset 2px 0 0 {{ b.stripe }};">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.75rem;">
+                  <span style="text-transform:uppercase;letter-spacing:0.06em;color:{{ b.stripe }};">{{ b.kind }}</span>
+                  <sc-if value="{{ b.hasSub }}" hint-placeholder-val="{{ false }}"><span style="padding:0 7px;border-radius:2px;background:#1F1F2B;color:#ADA9C4;">{{ b.sub }}</span></sc-if>
+                  <span style="flex:1;"></span>
+                  <span style="color:#5C5C78;">{{ b.time }}</span>
+                  <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ b.copy }}"><span class="cortex-button__face">{{ b.copyLabel }}</span></button>
                 </div>
-              </sc-for>
-            </div>
-          </sc-if>
+                <div style="font-family:{{ b.font }};font-size:{{ b.size }};line-height:1.6;color:{{ b.color }};white-space:pre-wrap;overflow-wrap:anywhere;">{{ b.body }}</div>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </main>
+    </sc-if>
 
-          <sc-if value="{{ c.isTable }}" hint-placeholder-val="{{ false }}">
-            <div class="cortex-table-scroll">
-              <table class="cortex-table">
-                <thead><tr><sc-for list="{{ c.cols }}" as="h" hint-placeholder-count="4"><th scope="col">{{ h.label }}</th></sc-for></tr></thead>
-                <tbody>
-                  <sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="5">
-                    <tr><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="4"><td>
-                      <sc-if value="{{ x.chip }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="{{ x.tone }}">{{ x.text }}</span></sc-if>
-                      <sc-if value="{{ x.plain }}" hint-placeholder-val="{{ true }}"><span class="cortex-tone--{{ x.tone }}" style="color:var(--tone);">{{ x.text }}</span></sc-if>
-                    </td></sc-for></tr>
-                  </sc-for>
-                </tbody>
-              </table>
+    <sc-if value="{{ isPipeline }}" hint-placeholder-val="{{ false }}">
+    <main style="padding:24px 28px 48px;display:flex;flex-direction:column;gap:20px;max-width:1560px;width:100%;">
+      <header style="display:flex;flex-direction:column;gap:4px;">
+        <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;color:#ECE6FF;">{{ screenText.pipeline.title }}</h1>
+        <p style="margin:0;color:#8A8AA8;max-width:70ch;">{{ screenText.pipeline.description }}</p>
+      </header>
+      <section aria-label="Indexer daemon" style="display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:14px 18px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+        <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px;">
+          <span style="display:flex;align-items:baseline;gap:10px;"><span style="font-family:var(--cortex-font-display);font-size:1.375rem;color:#ECE6FF;">Indexer daemon</span><span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:#ADA9C4;">● idle</span></span>
+          <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">PID 1876356 · updated Nov 12 15:25:09 · active worker none · 0 / 0 files</span>
+          <span style="height:4px;margin-top:4px;border-radius:999px;background:#06060C;box-shadow:inset 0 1px 2px rgba(6,6,12,0.9);"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <sc-if value="{{ rebuildArmed }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#FF8FA3;">Rebuilds every table from source. Click again to start.</span></sc-if>
+          <sc-if value="{{ hasPipeNote }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#3DFFB0;">{{ pipeNote }}</span></sc-if>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" onClick="{{ triggerPass }}"><span class="cortex-button__face">Trigger index pass</span></button>
+          <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ rebuild }}"><span class="cortex-button__face">{{ rebuildLabel }}</span></button>
+        </div>
+      </section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;">
+        <sc-for list="{{ counts }}" as="c" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);">
+            <span style="display:flex;align-items:center;gap:var(--cortex-space-xs);"><span style="flex:1;font-family:var(--cortex-font-mono);font-size:0.75rem;color:var(--cortex-steel-bright);">{{ c.label }}</span><span class="cortex-tag" data-tone="warning">example</span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ c.info }}" aria-label="Where this count comes from"><span class="cortex-button__face">?</span></button></span>
+            <span style="font-family:var(--cortex-font-mono);font-size:1.5rem;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--cortex-data-frost);">{{ c.value }}</span>
+            <span class="cortex-badge cortex-tone--quiet" style="align-self:flex-start;">{{ c.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;"><h2 style="margin:4px 0 0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;color:var(--cortex-panel-ink);">{{ sectionText.adapters }}</h2><span class="cortex-row-bar__line">{{ adapterLine }}</span><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.adapters }}" aria-label="What this section shows and where it comes from"><span class="cortex-button__face">?</span></button></div>
+      <sc-for list="{{ adapterGroups }}" as="g" hint-placeholder-count="2">
+        <section class="cortex-row-list" aria-label="{{ g.label }}">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="cortex-row__title">{{ g.label }}</span><span class="cortex-row-bar__line">{{ g.note }}</span></div>
+          <div class="cortex-health-grid">
+          <sc-for list="{{ g.items }}" as="a" hint-placeholder-count="5">
+            <div class="cortex-health" data-tone="{{ a.tone }}">
+              <span class="cortex-health__top"><span class="cortex-health__light" aria-hidden="true"></span><span class="cortex-health__label">{{ a.name }}</span><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ a.info }}" aria-label="What this adapter tile shows"><span class="cortex-button__face">?</span></button></span>
+              <span class="cortex-health__value" style="font-size:1.125rem;">{{ a.pct }}</span>
+              <span class="cortex-meter" role="meter" aria-label="{{ a.name }} sweep progress"><span class="cortex-meter__fill" style="inline-size:{{ a.pct }};"></span></span>
+              <span class="cortex-health__note">{{ a.files }}</span>
+              <span style="display:flex;flex-wrap:wrap;gap:4px;"><span class="cortex-tag" data-tone="{{ a.stateTone }}">{{ a.stateTag }}</span><span class="cortex-tag" data-tone="ok">{{ a.fresh }}</span><sc-if value="{{ a.hasErr }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="sodium">{{ a.errTag }}</span></sc-if><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ a.open }}" title="{{ a.name }}: open details"><span class="cortex-button__face">open</span></button></span>
             </div>
-            <sc-if value="{{ c.hasMore }}" hint-placeholder-val="{{ false }}"><span class="cortex-badge cortex-tone--quiet" style="align-self:flex-start;">{{ c.more }}</span></sc-if>
-          </sc-if>
-
-          <sc-if value="{{ c.isChart }}" hint-placeholder-val="{{ false }}"><div id="chart-{{ c.id }}" style="width:100%;height:240px;min-width:0;overflow:hidden;"></div></sc-if>
+          </sc-for>
+          </div>
+          </sc-for>
         </section>
       </sc-for>
-    </div>
-  </main>
-
-  <sc-if value="{{ dlg.open }}" hint-placeholder-val="{{ false }}">
-    <div class="cortex-dialog-overlay" onClick="{{ dlg.close }}"></div>
-    <div class="cortex-dialog" role="dialog" aria-modal="true" aria-label="{{ dlg.title }}" style="inset:auto;top:50%;left:50%;transform:translate(-50%, -50%);width:min(980px, calc(100vw - 32px));max-height:calc(100dvh - 48px);">
-      <div class="cortex-dialog-heading">
-        <div style="display:flex;align-items:center;gap:var(--cortex-space-sm);flex-wrap:wrap;min-width:0;">
-          <h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;">{{ dlg.title }}</h2>
-          <span class="cortex-tag" data-tone="{{ dlg.tone }}">{{ dlg.status }}</span>
-        </div>
-        <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ dlg.close }}" aria-label="Close"><span class="cortex-button__face">close</span></button>
-      </div>
-      <sc-if value="{{ dlg.isInfo }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid;grid-template-columns:minmax(110px, auto) minmax(0, 1fr);gap:var(--cortex-space-sm) var(--cortex-space-md);align-items:start;font-size:0.875rem;">
-          <span class="cortex-field-label">what it shows</span><p style="margin:0;text-wrap:pretty;">{{ dlg.shows }}</p>
-          <span class="cortex-field-label">how to read it</span><p style="margin:0;text-wrap:pretty;">{{ dlg.read }}</p>
-          <span class="cortex-field-label">request</span><code style="font-family:var(--cortex-font-mono);color:var(--cortex-data-frost);overflow-wrap:anywhere;">{{ dlg.request }}</code>
-          <span class="cortex-field-label">v7 view</span><code style="font-family:var(--cortex-font-mono);color:var(--cortex-threshold-bloom);overflow-wrap:anywhere;">{{ dlg.view }}</code>
-          <span class="cortex-field-label">view file</span><code style="font-family:var(--cortex-font-mono);overflow-wrap:anywhere;">{{ dlg.file }}</code>
-          <span class="cortex-field-label">fields</span>
-          <div style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);">
-            <sc-for list="{{ dlg.fields }}" as="f" hint-placeholder-count="3"><div style="display:flex;gap:var(--cortex-space-sm);align-items:baseline;flex-wrap:wrap;"><span class="cortex-badge cortex-tone--violet">{{ f.name }}</span><span style="color:var(--cortex-steel-bright);font-size:0.8125rem;">{{ f.meaning }}</span><code style="font-family:var(--cortex-font-mono);color:var(--cortex-data-frost);">{{ f.value }}</code></div></sc-for>
+      <div style="display:flex;align-items:center;gap:10px;"><h2 style="margin:4px 0 0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;color:#ECE6FF;">{{ sectionText.audit }}</h2><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.audit }}" aria-label="What this section shows and where it comes from"><span class="cortex-button__face">?</span></button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:12px;">
+        <sc-for list="{{ audits }}" as="a" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px 16px;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+            <span style="display:flex;align-items:center;gap:var(--cortex-space-xs);"><span style="flex:1;font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;">{{ a.title }}</span><sc-if value="{{ a.example }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="warning">example</span></sc-if><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ a.info }}" aria-label="What this audit shows and how it is counted"><span class="cortex-button__face">?</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ a.open }}"><span class="cortex-button__face">open</span></button></span>
+            <span style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;"><span style="font-family:var(--cortex-font-mono);font-size:1.75rem;line-height:1.1;font-variant-numeric:tabular-nums;color:{{ a.color }};">{{ a.value }}</span><span style="font-size:0.875rem;color:#D6D6E6;">{{ a.note }}</span></span>
+            <span style="display:flex;height:6px;border-radius:999px;overflow:hidden;background:#06060C;">
+              <sc-for list="{{ a.share }}" as="s" hint-placeholder-count="3"><span title="{{ s.title }}" style="flex:{{ s.flex }};background:{{ s.color }};"></span></sc-for>
+            </span>
+            <span style="display:flex;gap:4px 12px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#8A8AA8;">
+              <sc-for list="{{ a.share }}" as="s" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:5px;white-space:nowrap;"><span style="width:7px;height:7px;border-radius:2px;background:{{ s.color }};"></span>{{ s.title }}</span></sc-for>
+            </span>
+            <span style="font-size:0.8125rem;line-height:1.5;color:#8A8AA8;">{{ a.detail }}</span>
+            <sc-if value="{{ showHarness }}" hint-placeholder-val="{{ true }}"><span style="font-family:var(--cortex-font-mono);font-size:0.6875rem;color:#C4A8FF;">+ share-bar</span></sc-if>
           </div>
-          <span class="cortex-field-label">calculation</span><p style="margin:0;padding:var(--cortex-space-sm) var(--cortex-space-md);border-radius:var(--cortex-radius-sm);background:var(--cortex-void);font-family:var(--cortex-font-mono);font-size:0.8125rem;text-wrap:pretty;">{{ dlg.formula }}</p>
-          <span class="cortex-field-label">filters</span><p style="margin:0;">{{ dlg.filters }}</p>
-          <span class="cortex-field-label">freshness</span><p style="margin:0;">{{ dlg.freshness }}</p>
-          <sc-if value="{{ dlg.hasCaveats }}" hint-placeholder-val="{{ false }}">
-            <span class="cortex-field-label" style="color:var(--cortex-status-warning);">known issues</span>
-            <div style="display:flex;flex-direction:column;gap:var(--cortex-space-xs);"><sc-for list="{{ dlg.caveats }}" as="k" hint-placeholder-count="1"><span class="cortex-tag" data-tone="warning" style="white-space:normal;align-self:flex-start;">{{ k }}</span></sc-for></div>
+        </sc-for>
+      </div>
+    </main>
+    </sc-if>
+
+    <sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}">
+    <main style="padding:24px 28px 0;display:flex;flex-direction:column;gap:20px;max-width:1560px;width:100%;">
+      <header style="display:flex;flex-direction:column;gap:4px;">
+        <h1 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:2.25rem;line-height:1.15;color:#ECE6FF;">{{ screenText.system.title }}</h1>
+        <p style="margin:0;color:#8A8AA8;max-width:70ch;">{{ screenText.system.description }}</p>
+      </header>
+      <div class="cortex-health-grid">
+        <sc-for list="{{ sysHealth }}" as="h" hint-placeholder-count="4">
+          <div class="cortex-health" data-tone="{{ h.tone }}">
+            <div class="cortex-health__top"><span class="cortex-health__light" aria-hidden="true"></span><span class="cortex-health__label">{{ h.label }}</span><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ h.info }}" aria-label="What this health light measures"><span class="cortex-button__face">?</span></button></div>
+            <span class="cortex-health__value">{{ h.value }}</span>
+            <span class="cortex-health__note">{{ h.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <section aria-label="Alerts" class="cortex-row-list">
+        <div style="display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;color:var(--cortex-panel-ink);">{{ sectionText.alerts }}</h2><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.alerts }}" aria-label="What this section shows and where it comes from"><span class="cortex-button__face">?</span></button>
+          <div role="radiogroup" aria-label="Alert status" data-segmented="true" class="cortex-radio-group">
+            <sc-for list="{{ alertTabs }}" as="o" hint-placeholder-count="2">
+              <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}"><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
+            </sc-for>
+          </div>
+          <span style="flex:1;"></span>
+          <span class="cortex-tag" data-tone="critical">{{ sev.crit }} critical</span><span class="cortex-tag" data-tone="warning">{{ sev.warn }} warning</span><span class="cortex-tag" data-tone="frost">{{ sev.info }} info</span>
+        </div>
+        <sc-if value="{{ noAlerts }}" hint-placeholder-val="{{ false }}"><article class="cortex-row" data-plain="" data-tone="ok"><div class="cortex-row__main"><span class="cortex-row__title">Nothing here.</span></div></article></sc-if>
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="2">
+          <article class="cortex-row" data-plain="" data-tone="{{ a.tone }}" data-open="{{ a.openAttr }}">
+            <div class="cortex-row__main">
+              <div class="cortex-row__hit" role="button" tabindex="0" onClick="{{ a.toggle }}" aria-expanded="{{ a.openAttr }}" title="{{ a.toggleLabel }}">
+                <div class="cortex-row__head"><div class="cortex-row__chips"><span class="cortex-tag" data-tone="{{ a.tone }}">▲ {{ a.sev }}</span><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;white-space:normal;">{{ a.title }}</span><span class="cortex-tag" data-tone="{{ a.stateTone }}">{{ a.state }}</span></div><span class="cortex-row__end"><span>last {{ a.last }}</span><span class="cortex-row__chev" aria-hidden="true">{{ a.chev }}</span></span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="cortex-tag" data-tone="frost">{{ a.rule }}</span><span class="cortex-tag">{{ a.unit }}</span><span class="cortex-tag">{{ a.occ }} occurrences</span><span class="cortex-tag">first {{ a.first }}</span></div>
+                <p class="cortex-row__body">{{ a.summary }}</p>
+              </div>
+              <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:10px 12px;border-radius:3px;background:linear-gradient(155deg, var(--cortex-void), var(--cortex-background));box-shadow:var(--cortex-panel-well);font-family:var(--cortex-font-mono);font-size:0.75rem;line-height:1.6;color:var(--cortex-steel-bright);white-space:pre-wrap;overflow-wrap:anywhere;">{{ a.journal }}</div>
+              </sc-if>
+              <div class="cortex-row__actions">
+                <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ a.toggle }}" title="Show the service journal for this alert"><span class="cortex-button__face">{{ a.toggleLabel }}</span></button>
+                <span style="flex:1;"></span>
+                <sc-if value="{{ a.canAct }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ a.ack }}" title="Mark as seen; it stays open"><span class="cortex-button__face">Acknowledge</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="primary" data-size="small" onClick="{{ a.resolve }}" title="Close this alert"><span class="cortex-button__face">Resolve</span></button></sc-if>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+      <section aria-label="Services" class="cortex-row-list">
+        <div style="display:flex;align-items:center;gap:10px;"><h2 style="margin:4px 0 0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;color:var(--cortex-panel-ink);">{{ sectionText.services }}</h2><span style="flex:1;"></span><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ info.services }}" aria-label="What this section shows and where it comes from"><span class="cortex-button__face">?</span></button></div>
+        <sc-for list="{{ services }}" as="v" hint-placeholder-count="3">
+          <article class="cortex-row" data-plain="" data-tone="{{ v.tone }}">
+            <div class="cortex-row__main">
+              <div class="cortex-row__head" style="align-items:center;"><div class="cortex-row__chips"><span class="cortex-tag" data-tone="{{ v.tone }}">● {{ v.state }}</span><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;">{{ v.name }}</span></div></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <sc-for list="{{ v.facts }}" as="f" hint-placeholder-count="5"><span class="cortex-tag"><span style="color:var(--cortex-steel);">{{ f.k }}</span> {{ f.v }}</span></sc-for>
+                <span style="flex:1;"></span>
+                <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ v.log }}" title="Open the last 100 events from this service"><span class="cortex-button__face">Log</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ v.restart }}" title="Restart. Click again to confirm."><span class="cortex-button__face">{{ v.restartLabel }}</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="destructive" data-size="small" onClick="{{ v.stop }}" title="Stop. Click again to confirm."><span class="cortex-button__face">{{ v.stopLabel }}</span></button>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+    </main>
+    </sc-if>
+
+    <sc-if value="{{ hasDeck }}" hint-placeholder-val="{{ true }}">
+    <section aria-label="{{ deckTitle }}" style="padding:20px 28px 72px;display:flex;flex-direction:column;gap:12px;max-width:1560px;width:100%;">
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;color:#ECE6FF;">{{ deckTitle }}</h2>
+        <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ deckNote }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));gap:12px;">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px 16px;min-width:0;border-radius:3px;background:linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9));box-shadow:0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06);">
+            <div style="display:flex;align-items:center;gap:var(--cortex-space-xs);min-width:0;">
+              <h3 style="margin:0;flex:1;min-width:0;font-family:var(--cortex-font-mono);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.title }}</h3>
+              <sc-if value="{{ t.example }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="warning" title="{{ t.exampleWhy }}">example</span></sc-if>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ t.info }}" aria-label="What this card shows and how it is calculated"><span class="cortex-button__face">?</span></button>
+              <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ t.open }}" title="{{ t.help }}"><span class="cortex-button__face">open</span></button>
+            </div>
+            <span class="cortex-badge cortex-tone--quiet" style="align-self:flex-start;">{{ t.range }}</span>
+            <div style="display:flex;align-items:baseline;gap:8px;min-width:0;">
+              <span style="flex:none;font-family:var(--cortex-font-mono);font-size:1.375rem;line-height:1.25;font-variant-numeric:tabular-nums;color:{{ t.valueColor }};">{{ t.value }}</span>
+              <span style="min-width:0;font-size:0.8125rem;color:#8A8AA8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.note }}</span>
+            </div>
+            <sc-if value="{{ t.hasMini }}" hint-placeholder-val="{{ true }}"><div ref="{{ t.ref }}" style="height:108px;min-width:0;pointer-events:none;"></div></sc-if>
+            <sc-if value="{{ t.hasNums }}" hint-placeholder-val="{{ false }}">
+              <div style="height:108px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <sc-for list="{{ t.nums }}" as="n" hint-placeholder-count="4">
+                  <span style="display:flex;flex-direction:column;justify-content:center;padding:4px 10px;border-radius:2px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 6px rgba(6,6,12,0.9), inset 2px 0 0 {{ n.stripe }};font-family:var(--cortex-font-mono);"><span style="font-size:0.6875rem;color:#8A8AA8;">{{ n.label }}</span><span style="font-size:1rem;font-variant-numeric:tabular-nums;color:{{ n.color }};">{{ n.value }}</span></span>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:8px;font-family:var(--cortex-font-mono);font-size:0.6875rem;">
+              <sc-if value="{{ showHarness }}" hint-placeholder-val="{{ true }}"><span style="color:{{ t.harnessColor }};">{{ t.harness }}</span></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(6,6,12,0.76);backdrop-filter:blur(4px);">
+      <div role="dialog" aria-modal="true" aria-label="{{ m.title }}" onClick="{{ stop }}" style="width:100%;max-width:1120px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:3px;background:linear-gradient(160deg, #16161F, #09090E);box-shadow:0 24px 60px rgba(6,6,12,0.8), inset 0 2px 0 #9B6BFF, inset 0 1px 0 rgba(214,214,230,0.05);">
+        <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:18px 20px 16px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+              <sc-if value="{{ m.canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ back }}"><span class="cortex-button__face">‹ {{ m.backLabel }}</span></button></sc-if>
+              <h2 style="margin:0;font-family:var(--cortex-font-display);font-weight:400;font-size:1.5rem;line-height:1.25;color:#ECE6FF;overflow-wrap:anywhere;">{{ m.title }}</h2>
+              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ m.meta }}</span>
+            </div>
+            <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeModal }}" aria-label="Close" title="Close (Esc)"><span class="cortex-button__face">Close</span></button>
+          </div>
+          <p style="flex:none;margin:0;padding:10px 12px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9);font-size:0.875rem;line-height:1.55;color:#ADA9C4;max-width:90ch;">{{ m.help }}</p>
+          <sc-if value="{{ m.isChart }}" hint-placeholder-val="{{ true }}"><div ref="{{ modalRef }}" style="flex:none;height:{{ m.height }};min-width:0;"></div></sc-if>
+          <sc-if value="{{ m.isTable }}" hint-placeholder-val="{{ false }}">
+            <div role="table" style="flex:none;display:flex;flex-direction:column;gap:2px;font-family:var(--cortex-font-mono);font-size:0.8125rem;">
+              <div role="row" style="display:grid;grid-template-columns:{{ m.grid }};gap:12px;padding:4px 10px;font-size:0.75rem;color:#8A8AA8;">
+                <sc-for list="{{ m.cols }}" as="c" hint-placeholder-count="4"><span role="columnheader" style="text-align:{{ c.align }};">{{ c.label }}</span></sc-for>
+              </div>
+              <sc-for list="{{ m.rows }}" as="r" hint-placeholder-count="6">
+                <div role="row" style="display:grid;grid-template-columns:{{ m.grid }};gap:12px;align-items:start;padding:8px 10px;border-radius:2px;background:{{ r.bg }};box-shadow:{{ r.stripe }};">
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><span role="cell" style="min-width:0;text-align:{{ c.align }};color:{{ c.color }};overflow-wrap:anywhere;"><span style="padding:{{ c.pad }};border-radius:999px;background:{{ c.bg }};">{{ c.t }}</span></span></sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isFields }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:none;display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:8px;">
+              <sc-for list="{{ m.fields }}" as="f" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);font-family:var(--cortex-font-mono);">
+                  <span style="font-size:0.75rem;color:#8A8AA8;">{{ f.label }}</span>
+                  <span style="font-size:1rem;font-variant-numeric:tabular-nums;color:{{ f.color }};overflow-wrap:anywhere;">{{ f.value }}</span>
+                </div>
+              </sc-for>
+            </div>
           </sc-if>
         </div>
-      </sc-if>
-      <sc-if value="{{ dlg.isRows }}" hint-placeholder-val="{{ false }}">
-        <div class="cortex-table-scroll">
-          <table class="cortex-table">
-            <thead><tr><sc-for list="{{ dlg.cols }}" as="h" hint-placeholder-count="4"><th scope="col">{{ h }}</th></sc-for></tr></thead>
-            <tbody><sc-for list="{{ dlg.rows }}" as="r" hint-placeholder-count="5"><tr><sc-for list="{{ r }}" as="v" hint-placeholder-count="4"><td>{{ v }}</td></sc-for></tr></sc-for></tbody>
-          </table>
+        <div style="flex:none;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 20px 14px;box-shadow:inset 0 1px 0 rgba(214,214,230,0.08);background:rgba(6,6,12,0.35);font-family:var(--cortex-font-mono);font-size:0.75rem;">
+          <sc-if value="{{ showHarness }}" hint-placeholder-val="{{ true }}"><span style="color:{{ m.harnessColor }};">{{ m.harness }}</span></sc-if>
+          <span style="color:#5C5C78;">{{ m.hint }}</span>
+          <span style="flex:1;"></span>
+          <sc-if value="{{ m.hasNote }}" hint-placeholder-val="{{ false }}"><span style="color:{{ m.noteColor }};">{{ m.note }}</span></sc-if>
+          <sc-if value="{{ m.hasAction }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="cortex-button" data-slot="button" data-variant="{{ m.actionVariant }}" data-size="small" onClick="{{ act }}"><span class="cortex-button__face">{{ m.actionLabel }}</span></button>
+          </sc-if>
         </div>
-      </sc-if>
+      </div>
     </div>
   </sc-if>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;usage&quot;,&quot;quotas&quot;,&quot;archive&quot;,&quot;pipeline&quot;,&quot;system&quot;],&quot;default&quot;:&quot;usage&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
-// Display formatting only (frontend-standards): units and separators. No value is computed.
-const FORMAT = {
-  text: v => String(v),
-  count: v => Number(v).toLocaleString('en-US'),
-  tokens: v => v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : String(v),
-  percent: v => v + '%',
-  usd: v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-  age: v => v + 's ago',
-  duration: v => v + 's',
-  minutes: v => v + ' min'
+<script type="text/x-dc" data-dc-script data-props="{&quot;showHarness&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;usage&quot;,&quot;quotas&quot;,&quot;archive&quot;,&quot;pipeline&quot;,&quot;system&quot;],&quot;default&quot;:&quot;usage&quot;,&quot;tsType&quot;:&quot;'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'&quot;}}">
+// Chart theme mirrors foundation core/charts/shared/chartTheme.ts with tokens.css values resolved.
+const MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+const T = { s1: '#5EE7FF', s2: '#9B6BFF', s3: '#7FD9A8', s4: '#A8A5C4', steelBright: '#ADA9C4', steel: '#8A8AA8', slate: '#2A2A3A', edge: '#6E6B85', elevated: '#1F1F2B', bloom: '#C4A8FF', luminous: '#9B6BFF', glowRest: 'rgba(155,107,255,0.25)', text: '#D6D6E6', ok: '#3DFFB0', warn: '#FFC93D', crit: '#FF4D6A', critBright: '#FF8FA3' };
+const PAL = [T.s1, T.s2, T.s3, T.s4];
+const label = { color: T.steelBright, fontFamily: MONO, fontSize: 12 };
+const axis = { axisLine: { lineStyle: { color: T.slate } }, axisTick: { show: false }, axisLabel: label, nameTextStyle: label, splitLine: { lineStyle: { color: T.slate } } };
+const emphasis = { itemStyle: { borderColor: T.bloom, borderWidth: 2 }, lineStyle: { width: 2, shadowBlur: 20, shadowColor: T.glowRest }, label: { color: T.text } };
+const blur = { itemStyle: { opacity: 0.25, shadowBlur: 0 }, lineStyle: { opacity: 0.25, shadowBlur: 0 } };
+const THEME = {
+  color: PAL, backgroundColor: 'transparent', textStyle: label,
+  categoryAxis: axis, valueAxis: { ...axis, splitNumber: 3, nameGap: 8, axisLine: { show: false } }, timeAxis: axis,
+  legend: { textStyle: label, inactiveColor: '#5C5C78' },
+  tooltip: { textStyle: { ...label, color: T.text }, backgroundColor: T.elevated, borderColor: T.edge, borderWidth: 1, extraCssText: 'border-radius:3px;box-shadow:none;' },
+  bar: { barMaxWidth: 16, label: { ...label, textBorderWidth: 0 }, itemStyle: { borderWidth: 1, shadowColor: T.glowRest, shadowBlur: 10 }, emphasis, select: emphasis, blur },
+  line: { lineStyle: { width: 2, shadowBlur: 20, shadowColor: T.glowRest }, itemStyle: { borderColor: T.bloom, borderWidth: 1 }, emphasis, select: emphasis, blur }
 };
-const TONE_VAR = { ok: '--cortex-status-ok', warning: '--cortex-status-warning', critical: '--cortex-status-critical-bright', frost: '--cortex-data-frost', violet: '--cortex-threshold-bloom', sodium: '--cortex-far-sodium', quiet: '--cortex-steel-bright' };
-const INLINE_ROWS = 8;
-const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fade = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const areaFill = c => ({ type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: c }, { offset: 1, color: 'transparent' }] });
+const pr = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const H = s => [...s].reduce((a, c) => a + c.charCodeAt(0) * 7, 0);
+const fmt = v => v == null ? 'missing' : v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + 'k' : String(Math.round(v));
+const usd = v => v == null ? 'unpriced' : '$' + (Number(v) >= 1000 ? Math.round(Number(v)).toLocaleString() : Number(v).toFixed(2));
+const pctf = v => v == null ? 'missing' : (+v).toFixed(1) + '%';
+const num = v => Math.round(v).toLocaleString();
+let END;
+const dayList = n => Array.from({ length: n }, (_, i) => { const d = new Date(END); d.setDate(END.getDate() - (n - 1 - i)); return d; });
+const lab = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const copyText = t => { const fb = () => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }; try { navigator.clipboard.writeText(t).catch(fb); } catch (e) { fb(); } };
 
+// Usage area: routes it reads (config/api.json) and its one formatting object. Display only: no maths on values.
+const FORMAT_USAGE = {
+  tokens: v => v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : String(v),
+  count: v => v.toLocaleString('en-US'),
+  age: s => s < 60 ? s + 's ago' : s < 3600 ? Math.floor(s / 60) + 'm ago' : Math.floor(s / 3600) + 'h ago',
+  usd: v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+};
+let SRC;
+const SC = { claude: T.s1, codex: T.s2, gemini: T.s3, grok: T.s4 };
+let BASE;
+let PRICE;
+let MODELS;
+let SHARE;
+let PROJ;
+const tok = (s, off, k) => { const p = pr(H(s) + off * 3.1); if (p < 0.05) return null; return Math.round(BASE[s] * k * (0.35 + 0.65 * Math.abs(Math.sin(off / 2.3 + H(s)))) * (0.7 + 0.6 * p)); };
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+
+let HELP = {};
+
+let PROVIDERS = [];
+const usedOf = r => r[1] === 'remaining' ? 100 - r[2] : r[2];
+const sevOf = u => u >= 100 ? { c: T.critBright, f: T.crit } : u >= 90 ? { c: T.warn, f: T.warn } : { c: T.text, f: '#7B3FE0' };
+
+let CONVS = [];
+const SRC_COLOR = { claude: T.s1, codex: T.bloom, gemini: T.s3, grok: T.s4, antigravity: '#FFC93D' };
+let BLOCKS = [];
+const KIND = { user: { c: T.s1, def: true }, assistant: { c: T.bloom, def: true }, thinking: { c: T.steel }, 'tool use': { c: T.s3, def: true }, 'tool result': { c: T.s3, def: true }, 'hook fire': { c: T.s4 }, 'hook context': { c: T.s4 } };
+let CHIPS = [];
+
+let AUDITS = [];
+let ALERTS = [];
+let SERVICES = [];
+let LOGS = [];
+const NAV = [['usage', 'Usage', 'monitor + usage'], ['quotas', 'Quotas', 'quotas · CLI native · cap forensics'], ['archive', 'Archive', 'browse · search · reader'], ['pipeline', 'Pipeline', 'indexer + audit'], ['system', 'System', 'control + alerts']];
+const segOn = on => ({ on: on ? 'true' : 'false', state: on ? 'checked' : 'unchecked', bg: on ? 'linear-gradient(160deg, #2A2A3A, #16161F)' : 'transparent', color: on ? '#ECE6FF' : '#8A8AA8', shadow: on ? '0 2px 6px rgba(6,6,12,0.6), inset 1px 1px 0 rgba(214,214,230,0.08)' : 'none' });
+const CHART_KINDS = ['area', 'hstack', 'hbars', 'sankey', 'calendar', 'river', 'rose', 'gauges', 'weeks', 'dual'];
+
+function optFor(s, mini) {
+  const f = s.fmt || fmt;
+  const lg = mini ? { show: false } : { type: 'scroll', bottom: 0, left: 0 };
+  const g = mini ? { left: 0, right: 0, top: 4, bottom: 0 } : { containLabel: true, left: '1%', right: '3%', top: 34, bottom: 40 };
+  const tip = { trigger: 'axis', confine: true, valueFormatter: v => f(v) };
+  const shadowTip = { ...tip, axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(155,107,255,0.08)' } } };
+  if (s.kind === 'area') return { grid: g, legend: lg, tooltip: tip,
+    xAxis: { type: 'category', boundaryGap: false, data: s.cats, show: !mini },
+    yAxis: { type: 'value', show: !mini, name: s.units, max: s.max, axisLabel: { formatter: f } },
+    series: s.series.map(x => ({ type: 'line', name: x.name, stack: s.stack ? 'a' : undefined, smooth: s.step ? false : 0.35, step: s.step, showSymbol: !mini && s.cats.length <= 31, symbolSize: 5, triggerLineEvent: true, connectNulls: false, data: x.data, itemStyle: { color: x.color }, lineStyle: { color: x.color, width: mini ? 1.5 : 2, type: x.dashed ? 'dashed' : 'solid' }, areaStyle: x.noFill ? undefined : { color: areaFill(fade(x.color, s.stack ? 0.32 : 0.16)) }, emphasis: { focus: 'series' } })) };
+  if (s.kind === 'hstack') return { grid: g, legend: lg, tooltip: shadowTip,
+    yAxis: { type: 'category', inverse: true, data: s.cats, show: !mini, axisLine: { show: false } }, xAxis: { type: 'value', show: !mini, axisLabel: { formatter: f } },
+    series: s.series.map(x => ({ type: 'bar', name: x.name, stack: 'a', data: x.data, barMaxWidth: mini ? 10 : 18, itemStyle: { color: fade(x.color, 0.55), borderColor: x.color }, emphasis: { focus: 'series' } })) };
+  if (s.kind === 'hbars') { const n = mini ? 4 : s.cats.length, c = s.color || T.luminous; return {
+    grid: mini ? { left: 0, right: 4, top: 0, bottom: 0, containLabel: true } : { containLabel: true, left: '1%', right: '12%', top: 8, bottom: 8 }, tooltip: shadowTip,
+    xAxis: { type: 'value', show: false }, yAxis: { type: 'category', inverse: true, data: s.cats.slice(0, n), axisLine: { show: false }, axisLabel: { ...label, fontSize: mini ? 11 : 12, width: mini ? 150 : 260, overflow: 'truncate' } },
+    series: [{ type: 'bar', data: s.values.slice(0, n), barMaxWidth: mini ? 9 : 16, itemStyle: { color: fade(c, 0.4), borderColor: c }, label: { show: !mini, position: 'right', formatter: p => f(p.value) }, emphasis: { focus: 'series' } }] }; }
+  if (s.kind === 'sankey') return { tooltip: { trigger: 'item', confine: true, valueFormatter: v => f(v) }, series: [{ type: 'sankey', data: s.nodes, links: s.links, left: mini ? 0 : '2%', right: mini ? 0 : '20%', top: mini ? 2 : '3%', bottom: mini ? 2 : '3%', nodeWidth: mini ? 5 : 12, nodeGap: mini ? 3 : 10, layoutIterations: 0, draggable: false, label: { show: !mini, ...label, color: T.text }, lineStyle: { color: 'source', opacity: 0.3 }, itemStyle: { borderColor: T.bloom, borderWidth: mini ? 0 : 1 }, emphasis: { focus: 'adjacency' } }] };
+  if (s.kind === 'calendar') return { tooltip: { trigger: 'item', confine: true, formatter: p => p.value[0] + ' · ' + (p.value[2] == null ? 'not reported' : fmt(p.value[2]) + ' tokens') },
+    visualMap: { show: !mini, min: 0, max: s.max, orient: 'horizontal', left: 'center', bottom: 0, calculable: false, text: ['more', 'fewer'], inRange: { color: ['#140A24', '#2A1650', '#4A2590', '#7B3FE0', '#9B6BFF', '#C4A8FF'] }, textStyle: label },
+    calendar: { range: s.range, top: mini ? 14 : 34, left: mini ? 2 : 44, right: mini ? 2 : 16, bottom: mini ? 0 : 54, cellSize: ['auto', 'auto'], yearLabel: { show: false }, dayLabel: { ...label, fontSize: 10, show: !mini, firstDay: 0 }, monthLabel: { ...label, fontSize: 10 }, itemStyle: { color: '#0E0E16', borderColor: '#09090E', borderWidth: 2 }, splitLine: { show: false } },
+    series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: s.points }] };
+  if (s.kind === 'river') return { color: PAL.concat(['#C4A8FF', '#3B8FA0']), legend: lg, tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'line', lineStyle: { color: T.edge } } },
+    singleAxis: { type: 'time', top: mini ? 2 : 16, bottom: mini ? 2 : 60, left: mini ? 0 : 30, right: mini ? 0 : 30, axisLabel: { ...label, show: !mini }, axisLine: { show: !mini, lineStyle: { color: T.slate } }, axisTick: { show: false }, splitLine: { show: false } },
+    series: [{ type: 'themeRiver', data: s.points, label: { show: false }, itemStyle: { opacity: 0.55 }, emphasis: { focus: 'self', itemStyle: { opacity: 1 } } }] };
+  if (s.kind === 'rose') return { tooltip: { trigger: 'item', confine: true, valueFormatter: v => f(v) + ' ' + s.units }, legend: mini ? { show: false } : { type: 'scroll', orient: 'vertical', right: 0, top: 'middle' },
+    series: [{ type: 'pie', roseType: 'area', radius: mini ? ['10%', '96%'] : ['12%', '80%'], center: mini ? ['50%', '50%'] : ['40%', '52%'], label: { show: !mini, ...label, color: T.text }, data: s.items.map((x, i) => ({ ...x, itemStyle: { color: fade(PAL[i % 4], i < 4 ? 0.5 : 0.22), borderColor: PAL[i % 4], borderWidth: 1 } })) }] };
+  if (s.kind === 'gauges') { const n = s.items.length; return { series: s.items.map((x, i) => ({ type: 'gauge', center: [((i + 0.5) / n * 100) + '%', mini ? '52%' : '50%'], radius: mini ? '84%' : '60%', startAngle: 90, endAngle: -270, min: 0, max: 100,
+    progress: { show: true, width: mini ? 5 : 10, itemStyle: { color: x.color } }, axisLine: { lineStyle: { width: mini ? 5 : 10, color: [[1, '#1F1F2B']] } }, pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
+    title: { show: !mini, offsetCenter: [0, '34%'], ...label }, detail: { offsetCenter: [0, mini ? '0%' : '-6%'], fontFamily: MONO, fontSize: mini ? 12 : 22, color: T.text, formatter: v => v.toFixed(1) + '%' },
+    data: [{ value: x.value, name: x.name }] })) }; }
+  if (s.kind === 'weeks') { const W = mini ? s.weeks.slice(0, 1) : s.weeks, n = W.length, D7 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const grid = [], xAxis = [], yAxis = [], series = [], title = [];
+    W.forEach((w, i) => { const l = i / n * 100 + (mini ? 0 : 3), wd = 100 / n - (mini ? 0 : 5);
+      grid.push({ left: l + '%', width: wd + '%', top: mini ? 2 : 64, height: mini ? '60%' : '44%' }, { left: l + '%', width: wd + '%', top: mini ? '70%' : '72%', height: mini ? '28%' : '16%' });
+      xAxis.push({ type: 'category', gridIndex: i * 2, data: D7, show: !mini, axisLabel: { ...label, fontSize: 10 } }, { type: 'category', gridIndex: i * 2 + 1, data: D7, show: !mini, axisLabel: { ...label, fontSize: 10 } });
+      yAxis.push({ type: 'value', gridIndex: i * 2, max: 100, show: !mini, splitNumber: 2, axisLabel: { ...label, fontSize: 10 } }, { type: 'value', gridIndex: i * 2 + 1, show: false });
+      series.push({ type: 'line', name: 'Anthropic closing', xAxisIndex: i * 2, yAxisIndex: i * 2, data: w.cap, smooth: 0.3, symbolSize: 5, showSymbol: !mini, itemStyle: { color: T.s1 }, lineStyle: { color: T.s1, width: mini ? 1.5 : 2 }, areaStyle: { color: areaFill(fade(T.s1, 0.14)) } },
+        { type: 'line', name: 'Palimpsest estimate', xAxisIndex: i * 2, yAxisIndex: i * 2, data: w.est, smooth: 0.3, symbolSize: 5, showSymbol: !mini, itemStyle: { color: T.s2 }, lineStyle: { color: T.s2, type: 'dashed', width: mini ? 1.5 : 2 } },
+        { type: 'bar', name: 'tokens', xAxisIndex: i * 2 + 1, yAxisIndex: i * 2 + 1, data: w.tokens, barMaxWidth: 14, itemStyle: { color: fade(T.s3, 0.45), borderColor: T.s3 } });
+      if (!mini) title.push({ text: 'week of ' + w.label, left: l + '%', top: 36, textStyle: { ...label, color: T.text } }); });
+    return { grid, xAxis, yAxis, series, title, tooltip: { trigger: 'axis', confine: true, valueFormatter: v => v == null ? 'not yet' : v > 100 ? fmt(v) : v.toFixed(1) + '%' }, legend: mini ? { show: false } : { top: 0, left: 0, data: ['Anthropic closing', 'Palimpsest estimate', 'tokens'] } }; }
+  if (s.kind === 'dual') return { grid: mini ? g : { ...g, right: '5%' }, legend: lg, tooltip: { trigger: 'axis', confine: true },
+    xAxis: { type: 'category', data: s.cats, show: !mini, boundaryGap: false, axisLabel: { ...label, interval: 47 } },
+    yAxis: [{ type: 'value', name: mini ? '' : 'implied capacity', show: !mini, axisLabel: { formatter: fmt } }, { type: 'value', name: mini ? '' : 'week %', max: 100, show: !mini, splitLine: { show: false } }],
+    series: [{ type: 'line', name: 'implied capacity', step: 'end', data: s.cap, showSymbol: false, itemStyle: { color: T.s1 }, lineStyle: { color: T.s1, width: 1.5 } },
+      { type: 'line', name: 'week %', yAxisIndex: 1, data: s.pct, showSymbol: false, itemStyle: { color: T.s2 }, lineStyle: { color: T.s2, width: 1.5 }, areaStyle: { color: areaFill(fade(T.s2, 0.16)) } }] };
+  return {};
+}
+
+// Endpoint stand-in: system health signals and per-service tone as the server sends them. Example values.
+let SYS_HEALTH = [];
 class Component extends DCLogic {
-  state = { page: null, sources: {}, data: {}, dlg: null, err: null };
-  r = {}; charts = {};
+  state = { page: new URLSearchParams(location.search).get('area') || null, range: 14, on: { claude: true, codex: true, gemini: true, grok: true }, project: 'all projects', heroHelp: false, modal: null, armed: false, mNote: '',
+    query: '', src: 'all', scope: 'all', conv: null, chip: 'default', copied: '', rebuildArmed: false, pipeNote: '', alertTab: 'open', alertState: {}, journal: {} };
+  r = {}; charts = {}; sigs = {};
   ref(k) { return this.r[k] || (this.r[k] = React.createRef()); }
-  componentDidMount() {
-    const here = location.href;
-    const json = p => fetch(new URL(p, here)).then(r => r.ok ? r.json() : Promise.reject(new Error(p + ': http ' + r.status)));
-    Promise.all([json('../config/page.json'), json('../config/sources.json'), json('../config/api.json'), import(new URL('./mock-endpoint.js', here).href)])
-      .then(([page, sources, api, ep]) => { this.ep = ep; this.setState({ page, sources, api }, () => this.load()); })
-      .catch(e => this.setState({ err: String(e && e.message || e) }));
-    this.onKey = e => { if (e.key === 'Escape' && this.state.dlg) this.setState({ dlg: null }); };
-    window.addEventListener('keydown', this.onKey);
-    this.onResize = () => this.fit();
-    window.addEventListener('resize', this.onResize);
+  setShowcaseData(data) {
+    const resolve = value => Array.isArray(value) ? value.map(resolve) : value && typeof value === 'object'
+      ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolve(item)]))
+      : typeof value === 'string' && value.startsWith('@style:') ? T[value.slice(7)] : value;
+    const inputs = data.generator_inputs;
+    SRC = inputs.SRC; BASE = inputs.BASE; PRICE = inputs.PRICE; MODELS = inputs.MODELS; SHARE = inputs.SHARE; PROJ = inputs.PROJ;
+    END = new Date(inputs.end_date_local);
+    const content = resolve(data.sections);
+    PROVIDERS = content.PROVIDERS; CONVS = content.CONVS; BLOCKS = content.BLOCKS; CHIPS = content.CHIPS;
+    AUDITS = content.AUDITS; ALERTS = content.ALERTS; SERVICES = content.SERVICES; LOGS = content.LOGS; SYS_HEALTH = content.SYS_HEALTH;
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); Object.values(this.charts).forEach(c => c && c.dispose()); this.gridRO && this.gridRO.disconnect(); }
-  componentDidUpdate() { this.paint(); }
-  screen() { const p = this.state.page; if (!p) return null; const id = new URLSearchParams(location.search).get('area') || this.props.startPage || p.screens[0].id; return p.screens.find(s => s.id === id) || p.screens[0]; }
-  load() {
-    const s = this.screen(); if (!s) return;
-    const routes = new Set([this.state.page.status_strip.route].concat(s.cards.filter(c => c.route).map(c => c.route)));
-    routes.forEach(n => { if (this.state.data[n]) return; this.ep.get(n).then(b => this.put(n, b), e => this.put(n, e && e.error ? e : { ok: false, error: { code: 'fetch_failed', message: String(e) } })); });
+  showcaseText(group, key) {
+    const value = this.state.strings && this.state.strings.showcase && this.state.strings.showcase[group];
+    return key == null ? (value || '') : (value && value[key]) || '';
   }
-  put(n, b) { this.setState(s => ({ data: { ...s.data, [n]: b } })); }
-  tone(by, v, fixed) {
-    if (fixed) return fixed;
-    const m = by && this.state.page.tones[by]; if (!m) return 'quiet';
-    const k = String(v); return m[k] || (by === 'count_alarm' ? 'critical' : 'quiet');
+  panelTitle(id, days) { return this.showcaseText('panels', id).replace('{days}', String(days ?? '')); }
+  openSrc(id, match) {
+    this.setState({ srcOpen: id, srcReq: null, srcMatch: match || null });
+    const e = (this.state.sources || {})[id];
+    if (!e || !this.api) return;
+    const params = this.state.project === 'all projects' ? {} : { project: this.state.project };
+    this.api.requestFor(e.route, params, { template: true })
+      .then(r => this.setState({ srcReq: r || ('route ' + e.route + ' is not in config/api.json') }))
+      .catch(err => this.setState({ srcReq: (err && err.error && err.error.message) || 'config/api.json could not be read' }));
   }
-  fmt(v, f) { return v == null ? 'not reported' : (FORMAT[f] || FORMAT.text)(v); }
-  // A list route sends rows; a single-object route (health) is shown as its one row, unchanged.
-  rowsOf(c) { const b = this.state.data[c.route]; if (!b || b.error) return null; return Array.isArray(b.rows) ? b.rows : [b]; }
-  // Charts live in elements found by data-chart-id each paint (no refs inside the card list).
-  // One ResizeObserver on the card grid resizes every chart whose canvas width differs from its box.
-  fit() {
-    if (!window.echarts) return;
-    document.querySelectorAll('[id^="chart-"]').forEach(el => { const inst = window.echarts.getInstanceByDom(el); if (inst && Math.round(el.clientWidth) !== Math.round(inst.getWidth())) inst.resize(); });
-  }
-  paint() {
-    if (!window.echarts) { clearTimeout(this.wait); this.wait = setTimeout(() => this.paint(), 120); return; }
-    const s = this.screen(); if (!s) return;
-    const grid = document.querySelector('[data-card-grid]');
-    if (grid && window.ResizeObserver && this.gridObserved !== grid) { this.gridRO && this.gridRO.disconnect(); this.gridRO = new ResizeObserver(() => this.fit()); this.gridRO.observe(grid); this.gridObserved = grid; }
-    this.sigs = this.sigs || {};
-    for (const c of s.cards.filter(c => c.kind === 'bar' || c.kind === 'line')) {
-      const el = document.getElementById('chart-' + c.id), rows = this.rowsOf(c); if (!el || !rows) continue;
-      let ch = this.charts[c.id];
-      const fresh = !ch || ch.isDisposed() || ch.getDom() !== el;
-      if (fresh) { ch && !ch.isDisposed() && ch.dispose(); ch = this.charts[c.id] = window.echarts.init(el); this.sigs[c.id] = null; }
-      if (this.gridRO && !el.__fitObserved) { this.gridRO.observe(el); el.__fitObserved = true; }
-      const sig = rows.length + ':' + (this.state.data[c.route] ? 1 : 0);
-      if (this.sigs[c.id] === sig) continue;
-      this.sigs[c.id] = sig;
-      const ser = c.kind === 'bar' ? [{ field: c.y_field, label: c.y_field, tone: c.tone }] : c.y_fields;
-      const text = cssVar('--cortex-steel-bright'), edge = cssVar('--cortex-slate') || text;
-      ch.setOption({
-        textStyle: { fontFamily: cssVar('--cortex-font-mono'), color: text }, grid: { left: 56, right: 16, top: 28, bottom: 40 },
-        tooltip: { trigger: 'axis', valueFormatter: v => this.fmt(v, c.y_format) }, legend: { show: ser.length > 1, textStyle: { color: text }, top: 0 },
-        xAxis: { type: 'category', data: rows.map(r => r[c.x_field]), axisLabel: { color: text }, axisLine: { lineStyle: { color: edge } } },
-        yAxis: { type: 'value', axisLabel: { color: text, formatter: v => this.fmt(v, c.y_format) }, splitLine: { lineStyle: { color: edge, opacity: 0.4 } } },
-        series: ser.map(y => ({ name: y.label, type: c.kind, data: rows.map(r => r[y.field]), itemStyle: { color: cssVar(TONE_VAR[y.tone] || TONE_VAR.frost) }, lineStyle: { color: cssVar(TONE_VAR[y.tone] || TONE_VAR.frost) }, showSymbol: false, connectNulls: false }))
-      }, true);
-    }
-    this.fit(); requestAnimationFrame(() => this.fit());
-  }
-
-  card(c) {
-    const st = this.state, b = c.route ? st.data[c.route] : null, rows = this.rowsOf(c);
-    const base = { id: c.id, title: c.title, span: c.width === 'full' ? '1 / -1' : 'auto', info: () => this.setState({ dlg: { kind: 'info', id: c.id } }), canOpen: !!c.route, open: () => this.setState({ dlg: { kind: 'rows', id: c.id } }),
-      isLoading: !!c.route && !b, isError: !!(b && b.error), error: b && b.error ? b.error.code + ': ' + b.error.message : '', isEmpty: !!rows && rows.length === 0,
-      isNotReported: c.kind === 'not_reported', note: c.note || '', isFacts: false, isTiles: false, isTable: false, isChart: false, hasCount: false, hasMore: false, ref: this.ref(c.id) };
-    if (b && !b.error && b.available != null) { base.hasCount = true; base.count = b.returned + ' of ' + b.available; }
-    if (!rows || !rows.length) return base;
-    if (c.kind === 'facts') { const r = rows[0]; return { ...base, isFacts: true, facts: c.items.map(i => ({ label: i.label, value: this.fmt(r[i.field], i.format), tone: this.tone(i.tone_by, r[i.field], i.tone) })) }; }
-    if (c.kind === 'tiles') return { ...base, isTiles: true, tiles: rows.map(r => ({ title: c.title_fields.map(f => r[f]).join(' · '), value: this.fmt(r[c.value_field], c.value_format), tone: this.tone(c.tone_by && c.tone_by[0], r[c.tone_by && c.tone_by[1]]),
-      hasMeter: !!c.meter_field && r[c.meter_field] != null, meter: r[c.meter_field] + '%',
-      tags: (c.tags || []).filter(t => r[t.field] != null).map(t => ({ text: (t.label ? t.label + ' ' : '') + this.fmt(r[t.field], t.format), tone: this.tone(t.tone_by, r[t.field], t.tone) })) })) };
-    if (c.kind === 'table') { const shown = rows.slice(0, INLINE_ROWS); return { ...base, isTable: true, cols: c.columns.map(h => ({ label: h.label })),
-      rows: shown.map(r => ({ cells: c.columns.map(h => ({ text: this.fmt(r[h.field], h.format), chip: !!h.chip || !!h.tone_by, plain: !h.chip && !h.tone_by, tone: this.tone(h.tone_by, r[h.field], h.tone || (r[h.field] == null ? 'quiet' : null)) })) })),
-      hasMore: rows.length > INLINE_ROWS, more: INLINE_ROWS + ' shown here · open for all ' + rows.length }; }
-    return { ...base, isChart: true };
-  }
-  dlg() {
-    const d = this.state.dlg; const close = () => this.setState({ dlg: null });
-    if (!d) return { open: false, close, fields: [], caveats: [], cols: [], rows: [] };
-    const c = this.screen().cards.find(x => x.id === d.id), e = this.state.sources[d.id] || {}, rows = this.rowsOf(c) || [];
-    const live = e.status === 'live';
-    const head = { open: true, close, title: c.title, status: live ? 'v7 route · sample data' : 'no v7 route', tone: live ? 'ok' : 'warning' };
-    if (d.kind === 'rows') { const keys = rows.length ? Object.keys(rows[0]) : []; return { ...head, isRows: true, isInfo: false, cols: keys, rows: rows.map(r => keys.map(k => r[k] == null ? '—' : typeof r[k] === 'object' ? JSON.stringify(r[k]) : String(r[k]))), fields: [], caveats: [] }; }
-    const r0 = rows[0] || {}, route = this.state.api && this.state.api.routes[c.route];
-    const caveats = e.caveats || [];
-    return { ...head, isInfo: true, isRows: false, shows: e.shows || '', read: e.read || '', request: route ? route.method + ' ' + route.path : 'none', view: e.sql_view || 'none', file: e.sql_file || '—',
-      fields: (e.fields || []).map(f => ({ name: f.name, meaning: f.meaning || '', value: f.name in r0 ? '= ' + (r0[f.name] == null ? 'null' : String(r0[f.name])) : '' })),
-      formula: e.formula || '', filters: e.filters || '', freshness: e.freshness || '', caveats, hasCaveats: caveats.length > 0, cols: [], rows: [] };
-  }
-  renderVals() {
-    const st = this.state, s = this.screen();
-    if (!s) return { screenId: 'usage', screenTitle: st.err ? 'Could not load the page config' : 'Loading', screenDescription: st.err || '', strip: [], cards: [], modeLabel: '', modeWhy: '', dlg: { open: false } };
-    const sp = st.page.status_strip, hrows = this.rowsOf({ route: sp.route }), hr = hrows && hrows[0];
-    const mode = st.api && st.api.mode;
+  // Usage reads routes only. Values are rendered as sent; FORMAT_USAGE only formats.
+  usageVals() {
+    const a = this.state.apiData || {}, st = this.state;
+    const row = (n) => a[n] && !a[n].error && a[n].rows ? a[n].rows[0] : null;
+    const err = (n) => a[n] && a[n].error ? a[n].error.message : null;
+    const sum = row('usage-summary'), fresh = row('usage-daily-state');
+    const series = a['usage-daily-by-source'] && a['usage-daily-by-source'].rows || [];
+    const val = (v, f) => v == null ? null : f(v);
+    const off = st.srcOff || {};
     return {
-      screenId: s.id, screenTitle: s.title, screenDescription: s.description,
-      strip: hr ? sp.items.map(i => ({ label: i.label, value: this.fmt(hr[i.field], i.format), tone: this.tone(i.tone_by, hr[i.field], i.tone) })) : [],
-      modeLabel: mode === 'live' ? 'live data' : 'sample data', modeWhy: mode === 'live' ? 'Reading the v7 API.' : 'Reading the v7 sample files in mockup/samples/. Set "mode": "live" in config/api.json to read the API.',
-      cards: s.cards.map(c => this.card(c)), dlg: this.dlg()
+      loaded: !!a['usage-summary'],
+      rangeText: sum ? sum.from + ' → ' + sum.to : (err('usage-summary') || 'loading'),
+      fresh: fresh ? fresh.store_state : null,
+      tokens: val(sum && sum.tracked_tokens, FORMAT_USAGE.tokens), tokensNote: sum ? (sum.usage_lanes || sum.sources) + ' lanes · ' + sum.projects + ' projects' : '',
+      events: val(sum && sum.events, FORMAT_USAGE.count), eventsNote: 'token-usage entries',
+      cost: val(sum && sum.cost_usd, FORMAT_USAGE.usd), costNote: !sum ? '' : sum.cost_usd == null ? 'needs a price table' : sum.cost_usd_state === 'example' ? 'example prices · ' + sum.priced_models + ' models priced' : sum.priced_models + ' models priced',
+      cache: val(sum && sum.cache_savings_usd, FORMAT_USAGE.usd), cacheNote: !sum ? '' : sum.cache_savings_usd == null ? 'needs a price table' : sum.cache_savings_usd_state === 'example' ? 'example prices · vs uncached input' : 'vs uncached input price',
+      sources: series.map((r, i) => ({ id: r.usage_lane, color: PAL[i % PAL.length], on: !off[r.usage_lane] })),
+      missing: ((a['usage-lanes'] && a['usage-lanes'].rows) || []).filter(r => r.usage_state !== 'reported').map(r => ({ label: r.usage_lane, why: r.note || 'Adapter is indexed but its tokens never reach the usage view.' })),
+      projects: ['all projects'].concat(((a.projects && a.projects.rows) || []).map(r => r.project)),
+      chart: series.length ? { kind: 'area', stack: true, units: 'tokens', sig: 'live:' + series.length + ':' + Object.keys(off).filter(k => off[k]).join(','),
+        cats: series[0].local_date, series: series.filter(r => !off[r.usage_lane]).map((r, i) => ({ name: r.usage_lane, color: PAL[series.indexOf(r) % PAL.length], data: r.tracked_tokens })) } : null,
+      failed: ['usage-summary', 'usage-daily-by-source'].map(err).filter(Boolean)
+    };
+  }
+  liveVals() {
+    const b = (this.state.apiData || {})['claude-rate-limits-live'], r = b && b.rows && b.rows[0];
+    if (!r) return { five: b && b.error ? 'not reported' : '…', fiveReset: '…', seven: '…', sevenReset: '…', age: '…' };
+    return { five: r.five_hour_used_percentage + '%', fiveReset: r.five_hour_resets_at_local, seven: r.seven_day_used_percentage + '%', sevenReset: r.seven_day_resets_at_local, age: FORMAT_USAGE.age(r.sampled_age_seconds) };
+  }
+  isEx(id) { const e = (this.state.sources || {})[id]; return !!e && (e.status === 'proposed' || e.wired === false); }
+  exWhy(id) { const e = (this.state.sources || {})[id]; return !e ? '' : e.status === 'proposed' ? 'No route sends this yet. Example data.' : 'Route exists; this card still shows placeholder values.'; }
+  srcVals() {
+    const id = this.state.srcOpen, close = () => this.setState({ srcOpen: null });
+    if (!id) return { open: false, fields: [], close };
+    const e = (this.state.sources || {})[id];
+    if (!e) return { open: true, title: id, statusLabel: 'no source entry', tone: 'critical', shows: '', read: '', filters: '', caveats: [], hasCaveats: false, request: '', view: '', fields: [], formula: this.state.sourcesError || 'Help is not configured for this card.', freshness: '', hasOpen: false, close };
+    const body = (this.state.apiData || {})[e.route], m = this.state.srcMatch, rows = body && body.rows || [];
+    const sameRowCard = ['cost', 'cache', 'tokens', 'events', 'range'].includes(id) && e.route === 'usage-summary';
+    const row = id === 'calendar' && e.route === 'usage-calendar' ? rows.find(r => r.is_busiest_day) : ['flow', 'streams', 'models', 'daily', 'costProv'].includes(id) && ['usage-flow', 'usage-model-streams', 'usage-models', 'usage-daily-by-lane', 'usage-cost-by-provider'].includes(e.route) ? rows[0] : sameRowCard ? rows[0] : null;
+    const show = v => v == null ? 'not reported' : typeof v === 'object' ? JSON.stringify(v).slice(0, 80) : String(v);
+    const fields = (e.fields || []).map(x => typeof x === 'string' ? { name: x, meaning: '' } : x)
+      .map(x => ({ name: x.name, meaning: x.meaning || '', value: row && x.name in row ? '= ' + show(row[x.name]) : '= not reported' }));
+    const caveats = (e.caveats || []).concat(e.open ? [e.open] : []);
+    const live = e.status === 'live';
+    return { open: true, title: e.title + (m ? ' · ' + m.value : ''), statusLabel: (this.state.dialogText || {})[live ? (e.wired === false ? 'route_unwired' : 'route_available') : 'route_proposed'] || '',
+      tone: live && e.wired !== false ? 'ok' : 'warning', footer: (this.state.dialogText || {})[live && e.wired !== false ? 'reported_footer' : 'example_footer'] || '', shows: e.shows || '', read: e.read || '', request: this.state.srcReq || e.route, view: e.sql_view, fields,
+      filters: e.filters || 'None.', formula: e.formula, freshness: e.freshness, caveats, hasCaveats: caveats.length > 0, close };
+  }
+  componentDidMount() {
+    const registryURL = new URL('../../../../config/paths.json', location.href);
+    const rootURL = new URL('../', registryURL);
+    const readJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
+    readJSON(registryURL).then(registry => {
+      const paths = registry.pages.palimpsest;
+      const resolve = path => new URL(path, rootURL);
+      return Promise.all([readJSON(resolve(paths.strings)), readJSON(resolve(paths.page_config)), readJSON(resolve(paths.showcase_data)), readJSON(resolve(paths.help)), readJSON(resolve(paths.presentation_series)), import(resolve(paths.endpoint).href)])
+        .then(([strings, pageConfig, showcaseData, helpConfig, presentation, api]) => {
+          api.configurePaths({ api: resolve(paths.api) });
+          this.api = api;
+          this.setShowcaseData(showcaseData);
+          HELP = helpConfig.$panel_descriptions || {};
+          document.title = strings.page_title || 'Palimpsest';
+          this._s = null;
+          this.setState({ sources: helpConfig.$showcase_cards, dialogText: helpConfig.$dialog, strings, pageConfig, presentation, header: showcaseData.header, contentReady: true, conv: CONVS[0] ? CONVS[0].id : null });
+          return Promise.all(pageConfig.showcase.routes.map(n => api.get(n).then(b => [n, b], e => [n, e && e.error ? e : { error: { code: 'fetch_failed', message: String(e && e.message || e) } }])));
+        });
+    }).then(list => { this._s = null; this.setState({ apiData: Object.fromEntries(list) }); })
+      .catch(err => this.setState({ sourcesError: 'Page configuration could not be loaded: ' + (err.message || String(err)) }));
+    this.onEsc = e => { if (e.key === 'Escape' && this.state.srcOpen) this.setState({ srcOpen: null }); }; window.addEventListener('keydown', this.onEsc);
+    const go = () => window.echarts ? (this.safe(), setTimeout(() => this.onResize && this.onResize(), 300)) : (this.wait = setTimeout(go, 80)); go();
+    this.onResize = () => Object.values(this.charts).forEach(c => c && !c.isDisposed() && c.resize()); window.addEventListener('resize', this.onResize);
+    this.onKey = e => { if (!this.state.modal || e.key !== 'Escape') return; this.state.modal.picks.length ? this.back() : this.setState({ modal: null }); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentDidUpdate() { if (window.echarts) setTimeout(() => this.safe(), 0); }
+  componentWillUnmount() { clearTimeout(this.wait); window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); Object.values(this.charts).forEach(c => c && !c.isDisposed() && c.dispose()); }
+  safe() { try { this.draw(); } catch (e) { console.warn('palimpsest draw: ' + (e && e.message)); } }
+  paint(k, spec, mini, onClick) {
+    const el = this.r[k] && this.r[k].current; if (!el || !spec || (spec.kind === 'calendar' && !spec.points.length)) return;
+    if (!window.__palTheme) { window.echarts.registerTheme('cortex', THEME); window.__palTheme = true; }
+    let c = this.charts[k];
+    if (!c || c.isDisposed() || c.getDom() !== el) { if (c && !c.isDisposed()) c.dispose(); c = this.charts[k] = window.echarts.init(el, 'cortex'); this.sigs[k] = null;
+      if (window.ResizeObserver) { const ch = c; (this.ros || (this.ros = [])).push(new ResizeObserver(() => ch && !ch.isDisposed() && ch.resize()).observe(el) || el); } }
+    const sig = spec.sig + (mini ? 'm' : '');
+    if (this.sigs[k] === sig) return;
+    this.sigs[k] = sig; c.setOption(optFor(spec, mini), true); c.off('click');
+    if (onClick) c.on('click', p => onClick({ name: p.name, series: p.seriesName, data: p.data }));
+  }
+  draw() {
+    if (!this.state.contentReady) return;
+    const D = this.data(), S = this.specs(D), page = this.page();
+    this.tileIds(page).forEach(id => this.paint('t_' + id, S[id], true));
+    if (page === 'usage') { const U = this.usageVals(); if (U.chart) this.paint('hero', { ...S.trend, ...U.chart }, false); }
+    const ms = this.modalSpec(S);
+    if (ms && CHART_KINDS.includes(ms.kind)) this.paint('modal', ms, false, ms.next ? p => ms.next(p) && this.setState(st => ({ modal: { ...st.modal, picks: [...st.modal.picks, p] }, armed: false, mNote: '' })) : null);
+  }
+  page() { return this.state.page || this.props.startPage || 'usage'; }
+  tileIds(page) { return page === 'usage' ? ['daily', 'cost', 'models', 'flow', 'calendar', 'streams', 'blocks', 'tools', 'hooks', 'agents', 'projects', 'ledger'] : page === 'quotas' ? ['capTrend', 'weeks', 'capacity', 'windows', 'cliUsage'] : page === 'system' ? ['dbTables'] : []; }
+  data() {
+    const { range, on, project } = this.state, k = PROJ[project] ?? 1;
+    const sig = [range, SRC.filter(s => on[s]).join(','), project].join('|');
+    if (this._d && this._d.sig === sig) return this._d;
+    const days = dayList(range), n = days.length, src = SRC.filter(s => on[s]);
+    const by = Object.fromEntries(SRC.map(s => [s, days.map((_, i) => tok(s, n - 1 - i, k))]));
+    return (this._d = { sig, days, cats: days.map(lab), n, src, by, k, rangeText: `${lab(days[0])} – ${lab(days[n - 1])}, 2026 · ${n} days` });
+  }
+  specs(D) {
+    if (this._s && this._s.sig === D.sig) return this._s;
+    const on = D.src, rt = D.rangeText, sc = D.n / 14 * D.k;
+    const md = (m, s, w) => D.by[s].map((v, i) => v == null ? null : Math.round(v * w * (0.8 + 0.4 * pr(H(m) + i))));
+    const models = on.flatMap(s => MODELS[s].map((m, i) => ({ m, s, w: SHARE[s][i] }))).map(x => { const d = md(x.m, x.s, x.w), t = sum(d); return { ...x, d, tokens: t, cost: t / 1e6 * PRICE[x.s] * (x.m.includes('opus') ? 3 : 1) }; }).sort((a, b) => b.cost - a.cost);
+    const M = Object.fromEntries(models.map(x => [x.m, x]));
+    const hourly = (m, day, total) => ({ kind: 'area', sig: 'h' + m + day, title: `${m} · hourly · ${day}`, units: 'tokens', help: 'Tokens per hour for this model on this day. Hours with no activity are zero only when the source reported them; otherwise they are gaps.', harness: 'area-trend-drill · terminal level', cats: Array.from({ length: 24 }, (_, h) => String(h).padStart(2, '0') + ':00'), series: [{ name: m, color: SC[M[m] ? M[m].s : 'claude'], data: Array.from({ length: 24 }, (_, h) => h > 1 && h < 6 ? null : Math.round(total / 18 * (0.3 + 1.4 * pr(H(m) + h)))) }] });
+    const modelArea = x => ({ kind: 'area', sig: 'ma' + x.m + D.sig, title: `${x.m} · daily tokens`, units: 'tokens', help: 'Tokens per day for this model. Click a day for its hours.', harness: 'area-trend-drill', cats: D.cats, series: [{ name: x.m, color: SC[x.s], data: x.d }], next: p => hourly(x.m, p.name, x.d[D.cats.indexOf(p.name)] || 0) });
+    const dayModels = (day, srcs) => { const i = D.cats.indexOf(day); const rows = models.filter(x => srcs.includes(x.s)).map(x => [x.m, x.d[i] || 0]).sort((a, b) => b[1] - a[1]);
+      return { kind: 'hbars', sig: 'dm' + day + srcs + D.sig, title: `Models · ${day}${srcs.length === 1 ? ' · ' + srcs[0] : ''}`, units: 'tokens', help: 'Tokens per model on this day. Click a model for its hours that day.', harness: 'ranked-bar-drill · level', cats: rows.map(r => r[0]), values: rows.map(r => r[1]), next: p => M[p.name] ? hourly(p.name, day, M[p.name].d[i] || 0) : null }; };
+    const totalBy = D.days.map((_, i) => sum(on.map(s => D.by[s][i])));
+    const k7 = Math.min(7, D.n);
+    const blocks = [['tool_use', 616831], ['tool_result', 543005], ['hook_fire', 536544], ['hook_context', 372112], ['user', 337330], ['thinking', 318924], ['assistant', 248580]].map(([a, b]) => ({ name: a, value: Math.round(b * sc / 2.14) }));
+    const tools = [['success', 76.4, T.ok], ['error', 23.6, T.crit], ['blocked', 0.0, T.warn]].map(([a, b, c]) => ({ name: a, value: b, color: c }));
+    const agents = [['cortex-toolbox:heimdall', 78], ['career-vulture:livery-sweeper', 16], ['career-vulture:livery-pursuivant', 4], ['fork', 4], ['caledon:repo-weaver', 3], ['myelindrite:saga', 2], ['career-vulture:livery-marshal', 1]].map(([a, b]) => [a, Math.max(1, Math.round(b * sc))]);
+    const projects = Object.entries(PROJ).slice(1).map(([p, w]) => [p, Math.round(sum(totalBy) / D.k * w)]);
+    const calendarBody = (this.state.apiData || {})['usage-calendar'];
+    const calendarRows = calendarBody && Array.isArray(calendarBody.rows) ? calendarBody.rows : [];
+    const calPts = calendarRows.map(r => [r.local_date, r.intensity_band, r.tracked_tokens]);
+    const peak = calendarRows.find(r => r.is_busiest_day);
+    const calTop = peak ? [peak.local_date, peak.busiest_day_tracked_tokens] : [null, null];
+    const calRange = calendarRows.length ? [calendarRows[0].local_date, calendarRows.at(-1).local_date] : [];
+    const flowBody = (this.state.apiData || {})['usage-flow'];
+    const flowRows = flowBody && Array.isArray(flowBody.rows) ? flowBody.rows : [];
+    const flowSources = [...new Set(flowRows.map(r => r.source == null ? 'not reported' : r.source))];
+    const flowModelsCaptured = [...new Set(flowRows.map(r => r.exact_model == null ? 'not reported' : r.exact_model))];
+    const flowCapture = this.state.pageConfig?.showcase?.capture_ranges?.['usage-flow'];
+    const flowRange = flowCapture ? flowCapture.from + ' → ' + flowCapture.to : 'captured range not reported';
+    const streamBody = (this.state.apiData || {})['usage-model-streams'];
+    const streamRows = streamBody && Array.isArray(streamBody.rows) ? streamBody.rows : [];
+    const streamCapture = this.state.pageConfig?.showcase?.capture_ranges?.['usage-model-streams'];
+    const streamRange = streamCapture ? streamCapture.from + ' → ' + streamCapture.to : 'captured range not reported';
+    const modelBody = (this.state.apiData || {})['usage-models'];
+    const modelRows = modelBody && Array.isArray(modelBody.rows) ? modelBody.rows : [];
+    const modelCapture = this.state.pageConfig?.showcase?.capture_ranges?.['usage-models'];
+    const modelRange = modelCapture ? modelCapture.from + ' → ' + modelCapture.to : 'captured range not reported';
+    const firstPricedModel = modelRows.find(r => r.cost_usd != null && r.cost_rank === 1);
+    const dailyCapture = (this.state.presentation || {})['usage-daily-by-lane'] || {};
+    const costCapture = (this.state.presentation || {})['usage-cost-by-provider'] || {};
+    const captureRange = capture => capture.range ? capture.range.from + ' → ' + capture.range.to : 'captured range not reported';
+    const captureSeries = capture => (capture.series || []).map((entry, i) => ({ name: entry.name, color: PAL[i % PAL.length], data: entry.values }));
+    const top6 = [...models].sort((a, b) => b.tokens - a.tokens).slice(0, 6);
+    const flowModels = [...models].sort((a, b) => b.tokens - a.tokens).slice(0, 8);
+    const capDays = dayList(30).map(lab);
+    const cap4 = capDays.map((_, i) => pr(i * 5.3) < 0.07 ? null : Math.round(Math.max(0, Math.sin(i * 1.7) * 50 + 30 + 20 * pr(i))));
+    const capW = capDays.map((_, i) => { const d = (i + 3) % 7; return pr(i * 2.9) < 0.05 ? null : Math.min(100, Math.round(14 + d * 14 + 6 * pr(i + 9))); });
+    const W = [['Nov 8', 5], ['Nov 1', 7], ['Oct 25', 7], ['Oct 18', 7]].map(([l, len], wi) => { let c = 0, e = 0; return { label: l,
+      cap: Array.from({ length: 7 }, (_, d) => d >= len ? null : (c = Math.min(100, c + (wi === 0 ? 18 : 15) + 10 * pr(wi * 7 + d)))),
+      est: Array.from({ length: 7 }, (_, d) => d >= len ? null : (e = Math.min(100, e + 14 + 14 * pr(wi * 13 + d)))),
+      tokens: Array.from({ length: 7 }, (_, d) => d >= len ? null : Math.round(1.2e9 + 2.4e9 * pr(wi * 3 + d))) }; });
+    const capCats = [], capV = [], capP = []; let cv = 5.6e9;
+    for (let h = 0; h < 336; h++) { const d = new Date(END); d.setHours(d.getHours() - (335 - h)); capCats.push(lab(d) + ' ' + String(d.getHours()).padStart(2, '0') + ':00'); if (pr(h * 1.3) < 0.03) cv = 4.8e9 + 1.6e9 * pr(h); capV.push(Math.round(cv)); capP.push(Math.min(100, Math.round(((h + 60) % 168) / 168 * 100 + 4 * pr(h)))); }
+    const tag = { 'active': [T.s1, '#0B2A33'], 'high cost': [T.warn, '#31250B'], '+1% jump': [T.critBright, '#3A0F1C'] };
+    const WINS = [['Nov 12 07:58 → 08:13', '92.0 → 92.0 (0.0)', '46,278 → 46,011', '8 events · 5.36M tok · 5.34M cached', 'active'], ['Nov 12 07:43 → 07:58', '92.0 → 92.0 (0.0)', '46,541 → 46,278', '4 events · 2.64M tok · 2.64M cached', 'active'], ['Nov 12 07:28 → 07:43', '92.0 → 92.0 (0.0)', '46,744 → 46,541', '17 events · 10.92M tok · 10.87M cached', 'high cost'], ['Nov 12 07:12 → 07:28', '92.0 → 92.0 (0.0)', '46,823 → 46,744', '29 events · 11.94M tok · 10.73M cached', 'high cost'], ['Nov 11 20:06 → 20:21', '91.0 → 92.0 (+1.0)', '47,709 → 47,805', '96 events · 32.54M tok · 32.26M cached', '+1% jump'], ['Nov 11 19:50 → 20:06', '91.0 → 91.0 (0.0)', '47,661 → 47,709', '49 events · 15.73M tok · 15.53M cached', 'high cost']];
+    const cli = [['mcp · axon-filetools', 38], ['mcp · plugin:myelindrite:synapse', 35], ['plugin · cortex-toolbox', 10], ['mcp · sqlite-mcp', 5], ['subagent · cortex-toolbox:heimdall', 3], ['plugin · cortex-valhalla', 2], ['skill · /cortex-toolbox:anti-slop-code', 1]];
+    const tables = [['corpus_events', 4759346], ['message_blocks', 4180676], ['claude', 3365383], ['usage_events', 538348], ['codex', 412907], ['transcript_events', 288114], ['usage_snapshots', 9157], ['gemini', 6604], ['grok', 2210]];
+    const cell = (t, o = {}) => ({ t, color: o.color || '#D6D6E6', align: o.align || 'left', bg: o.bg || 'transparent', pad: o.bg ? '0 8px' : '0' });
+    const S = {
+      trend: { kind: 'area', stack: true, title: this.panelTitle('trend', D.n), units: 'tokens', help: HELP.trend, harness: 'area-trend-drill', range: rt, cats: D.cats, series: on.map(s => ({ name: s, color: SC[s], data: D.by[s] })), next: p => D.cats.includes(p.name) ? dayModels(p.name, on) : null },
+      daily: { kind: 'hstack', title: this.panelTitle('daily'), units: 'tokens', help: HELP.daily, harness: 'stacked-bar-drill', range: captureRange(dailyCapture), cats: dailyCapture.series?.[0]?.dates || [], series: captureSeries(dailyCapture) },
+      cost: { kind: 'area', title: this.panelTitle('cost'), units: 'USD', fmt: usd, help: HELP.cost, harness: 'area-trend-drill', range: captureRange(costCapture), cats: costCapture.series?.[0]?.dates || [], series: captureSeries(costCapture) },
+      models: { kind: 'hbars', title: this.panelTitle('models'), units: 'USD', fmt: usd, help: HELP.models, harness: 'ranked-bar-drill', range: modelRange, cats: modelRows.map(r => r.exact_model == null ? 'not reported' : r.exact_model), values: modelRows.map(r => r.cost_usd) },
+      flow: { kind: 'sankey', title: this.panelTitle('flow'), units: 'tokens', help: HELP.flow, harness: 'sankey', range: flowRange, nodes: flowSources.map((name, i) => ({ name, itemStyle: { color: PAL[i % PAL.length] } })).concat(flowModelsCaptured.map(name => ({ name }))), links: flowRows.map(r => ({ source: r.source == null ? 'not reported' : r.source, target: r.exact_model == null ? 'not reported' : r.exact_model, value: r.tracked_tokens })) },
+      calendar: { kind: 'calendar', title: this.panelTitle('calendar'), units: 'tokens', help: HELP.calendar, harness: 'calendar-heatmap', range: '13 weeks', height: '300px', points: calPts, max: 4, range2: calRange },
+      streams: { kind: 'river', title: this.panelTitle('streams'), units: 'tokens', help: HELP.streams, harness: 'streamgraph', range: streamRange, points: streamRows.map(r => [r.local_date, r.tracked_tokens, r.exact_model == null ? 'not reported' : r.exact_model]) },
+      blocks: { kind: 'rose', title: this.panelTitle('blocks'), units: 'blocks', help: HELP.blocks, harness: 'rose-drill', range: rt, items: blocks, next: p => { const b = blocks.find(x => x.name === p.name); if (!b) return null; const w = { claude: 0.82, codex: 0.11, gemini: 0.04, grok: 0.03 }; return { kind: 'hbars', sig: 'bk' + p.name + D.sig, title: `${p.name} blocks by source`, units: 'blocks', help: 'Blocks of this type per source over the range.', harness: 'ranked-bar-drill · level', cats: on, values: on.map(s => Math.round(b.value * w[s])) }; } },
+      tools: { kind: 'gauges', title: this.panelTitle('tools'), units: '%', fmt: pctf, help: HELP.tools, harness: 'ring-gauge-drill', range: rt, items: tools, next: p => tools.find(x => x.name === p.name) ? { kind: 'hbars', sig: 'tl' + p.name + D.sig, title: `Tools · ${p.name}`, units: 'calls', color: tools.find(x => x.name === p.name).color, help: 'Tool calls with this outcome, by tool.', harness: 'ranked-bar-drill · level', cats: ['Bash', 'Read', 'Edit', 'Grep', 'mcp__synapse__post', 'Write', 'Task'], values: [41, 33, 21, 12, 9, 6, 3].map(v => Math.round(v * 420 * sc * (p.name === 'success' ? 1 : p.name === 'error' ? 0.3 : 0.001))) } : null },
+      hooks: { kind: 'hbars', title: this.panelTitle('hooks'), units: 'fires', help: HELP.hooks, harness: 'metric-drill', range: rt, cats: ['PostToolUse', 'PreToolUse', 'UserPromptSubmit', 'SessionStart', 'SubagentStop', 'Stop'], values: [211000, 198000, 61000, 38000, 19000, 9500].map(v => Math.round(v * sc / 2.14)) },
+      agents: { kind: 'hbars', title: this.panelTitle('agents'), units: 'dispatches', help: HELP.agents, harness: 'row-detail-drill', range: rt, cats: agents.map(a => a[0]), values: agents.map(a => a[1]), next: p => { const a = agents.find(x => x[0] === p.name); return a ? { kind: 'fields', sig: 'ag' + p.name, title: p.name, units: 'dispatches', help: 'Detail for this agent over the range. Rates are shown with the sample they come from; a missing value means the source never reported it.', harness: 'row-detail-drill · detail', fields: [{ label: 'dispatches', value: num(a[1]), color: T.text }, { label: 'success rate', value: (92 - (H(p.name) % 17)) + '%', color: T.text }, { label: 'outcome known', value: Math.round(a[1] * 0.8) + ' of ' + a[1], color: T.steelBright }, { label: 'average runtime', value: (40 + H(p.name) % 120) + 's', color: T.text }, { label: 'runtime samples', value: Math.round(a[1] * 0.6) + ' of ' + a[1], color: T.steelBright }, { label: 'last dispatched', value: 'Nov 12 07:41', color: T.text }] } : null; } },
+      projects: { kind: 'hbars', title: this.panelTitle('projects'), units: 'tokens', help: HELP.projects, harness: 'ranked-bar-drill', range: rt, cats: projects.map(p => p[0]), values: projects.map(p => p[1]), next: p => { const w = PROJ[p.name]; return w ? { kind: 'area', sig: 'pj' + p.name + D.sig, title: `${p.name} · daily tokens`, units: 'tokens', help: 'Tokens per day attributed to this project.', harness: 'area-trend-drill · level', cats: D.cats, series: [{ name: p.name, color: T.s2, data: totalBy.map(v => Math.round(v / D.k * w)) }] } : null; } },
+      ledger: { kind: 'table', title: this.panelTitle('ledger'), units: 'tokens · turns · USD', help: HELP.ledger, harness: '+ ledger-table', range: rt, grid: 'minmax(90px,1fr) minmax(90px,1fr) minmax(70px,0.7fr) minmax(80px,0.8fr) minmax(70px,0.6fr)', cols: [['day', 'left'], ['tokens', 'right'], ['turns', 'right'], ['est. cost', 'right'], ['share', 'right']].map(([l, a]) => ({ label: l, align: a })),
+        rows: D.days.map((d, i) => i).reverse().map(i => { const t = totalBy[i]; return { bg: i % 2 ? 'transparent' : 'rgba(31,31,43,0.35)', stripe: 'none', cells: [cell(D.cats[i]), cell(fmt(t), { align: 'right' }), cell(num(t / 140000), { align: 'right', color: T.steelBright }), cell(usd(sum(on.map(s => (D.by[s][i] || 0) / 1e6 * PRICE[s]))), { align: 'right' }), cell((t / sum(totalBy) * 100).toFixed(1) + '%', { align: 'right', color: T.steelBright })] }; }) },
+      cache: { kind: 'area', title: this.panelTitle('cache'), units: 'tokens', help: HELP.cache, harness: 'area-trend-drill', range: rt, cats: D.cats, series: [{ name: 'cache read', color: T.s3, data: totalBy.map(v => Math.round(v * 0.86)) }] },
+      capTrend: { kind: 'area', title: this.panelTitle('capTrend'), units: '%', fmt: v => v == null ? 'missed capture' : v + '%', max: 100, help: HELP.capTrend, harness: 'area-trend-drill', range: '30 days', cats: capDays, series: [{ name: 'week cap %', color: T.s2, data: capW }, { name: '4h reset %', color: T.s1, data: cap4, noFill: true }] },
+      weeks: { kind: 'weeks', title: this.panelTitle('weeks'), units: '% · tokens', help: HELP.weeks, harness: '+ week-compare', range: '4 weeks', height: '420px', weeks: W },
+      capacity: { kind: 'dual', title: this.panelTitle('capacity'), units: 'tokens · %', help: HELP.capacity, harness: '+ dual-axis-timeline', range: '14 days · hourly', cats: capCats, cap: capV, pct: capP },
+      windows: { kind: 'table', title: this.panelTitle('windows'), units: '15-minute windows', help: HELP.windows, harness: '+ ledger-table', range: '14 days', grid: 'minmax(150px,1.2fr) minmax(130px,1fr) minmax(120px,0.9fr) minmax(200px,1.6fr) 96px', cols: [['window', 'left'], ['week cap %', 'left'], ['CLI 7d requests', 'left'], ['corpus evidence', 'left'], ['', 'right']].map(([l, a]) => ({ label: l, align: a })),
+        rows: WINS.map(w => ({ bg: 'rgba(31,31,43,0.35)', stripe: 'inset 2px 0 0 ' + tag[w[4]][0], cells: [cell(w[0]), cell(w[1], { color: T.steelBright }), cell(w[2], { color: T.steelBright }), cell(w[3], { color: T.steelBright }), cell(w[4], { align: 'right', color: tag[w[4]][0], bg: tag[w[4]][1] })] })) },
+      cliUsage: { kind: 'hbars', title: this.panelTitle('cliUsage'), units: '% of requests', fmt: v => v + '%', help: HELP.cliUsage, harness: 'ranked-bar-drill', range: '7 days', cats: cli.map(c => c[0]), values: cli.map(c => c[1]) },
+      dbTables: { kind: 'hbars', title: this.panelTitle('dbTables'), units: 'rows', help: HELP.dbTables, harness: 'ranked-bar-drill', range: '81.16 GB', cats: tables.map(t => t[0]), values: tables.map(t => t[1]) }
+    };
+    Object.entries(S).forEach(([id, s]) => { s.sig = id + D.sig; if (s.kind === 'calendar') s.range = s.range2; });
+    S._tok = { totalBy, models, calTop, flowBody, streamBody, firstPricedModel, dailyCapture, costCapture, blocks, agents, projects, top6, flowModels, k7 };
+    return (this._s = Object.assign(S, { sig: D.sig }));
+  }
+  modalSpec(S) {
+    const m = this.state.modal; if (!m) return null;
+    if (m.custom) return m.custom;
+    let s = S[m.id]; for (const p of m.picks) { const n = s && s.next ? s.next(p) : null; if (!n) break; s = n; }
+    return s;
+  }
+  open(id) { this.setState({ modal: { id, picks: [] }, armed: false, mNote: '' }); }
+  back() { this.setState(st => ({ modal: { ...st.modal, picks: st.modal.picks.slice(0, -1) }, armed: false, mNote: '' })); }
+  renderVals() {
+    const st = this.state, page = this.page();
+    if (!st.contentReady) return { shellPage: page, isUsage: false, isQuotas: false, isArchive: false, isPipeline: false, isSystem: false,
+      src: { open: false }, header: {}, modalOpen: false, hasDeck: false, hasConfigError: !!st.sourcesError, configError: st.sourcesError || '',
+      openAlerts: '', goSystem: () => {} };
+    const D = this.data(), S = this.specs(D), X = S._tok, showHarness = this.props.showHarness ?? true, U = this.usageVals();
+    const nr = 'not reported';
+    const custom = (o) => this.setState({ modal: { custom: o, picks: [] }, armed: false, mNote: '' });
+    const tileVal = {
+      daily: [X.dailyCapture.returned == null ? 'not reported' : num(X.dailyCapture.returned), this.showcaseText('daily_records')],
+      cost: ['not reported', this.showcaseText('cost_unavailable')],
+      models: [X.firstPricedModel ? usd(X.firstPricedModel.cost_usd) : 'not reported', X.firstPricedModel ? (X.firstPricedModel.exact_model || 'not reported') : 'model prices not reported'],
+      flow: [X.flowBody && X.flowBody.returned != null ? num(X.flowBody.returned) : 'not reported', this.showcaseText('flow_records')],
+      calendar: [X.calTop[1] == null ? 'not reported' : fmt(X.calTop[1]), X.calTop[0] ? 'busiest day · ' + X.calTop[0] : 'captured calendar unavailable'],
+      streams: [X.streamBody && X.streamBody.returned != null ? num(X.streamBody.returned) : 'not reported', this.showcaseText('stream_records')],
+      blocks: [fmt(sum(X.blocks.map(b => b.value))), 'blocks'],
+      tools: ['76.4%', 'succeeded · ' + num(125563 * D.n / 14 * D.k) + ' calls'],
+      agents: [num(sum(X.agents.map(a => a[1]))), 'dispatches · top ' + X.agents[0][0]],
+      projects: [X.projects[0][0], fmt(X.projects[0][1]) + ' tokens'],
+      ledger: [fmt(X.totalBy[X.totalBy.length - 1]), 'today · ' + D.cats[D.n - 1]],
+      capTrend: ['92%', 'week cap · 4h session 2%', T.warn],
+      weeks: ['4 weeks', 'Anthropic gauge vs Palimpsest estimate'],
+      capacity: [fmt(S.capacity.cap[S.capacity.cap.length - 1]), 'tokens, implied for this week'],
+      windows: ['5 of 6', 'flagged windows, last 90 minutes', T.warn],
+      cliUsage: ['38%', 'axon-filetools · top MCP server'],
+      dbTables: ['81.16 GB', '9 tables · 13.56M rows']
+    };
+    const hookNums = [['fires', num(536544 * D.n / 30 * D.k), T.text, '#2A2A3A'], ['context', num(372112 * D.n / 30 * D.k), T.text, '#2A2A3A'], ['▲ blocked', num(Math.round(14 * D.n / 30)), T.warn, T.warn], ['◆ errors', num(2914 * D.n / 30 * D.k), T.critBright, T.crit]];
+    const tiles = this.tileIds(page).map(id => { const s = S[id], v = tileVal[id] || ['', '']; const isNew = s.harness.startsWith('+');
+      const sid = id === 'cost' ? 'costProv' : id;
+      return { info: () => this.openSrc(sid), example: this.isEx(sid), exampleWhy: this.exWhy(sid), title: s.title.replace(/ · \d+ days$/, ''), range: id === 'calendar' ? '13 weeks' : (s.range === D.rangeText ? D.n + ' days' : s.range), value: id === 'hooks' ? '' : v[0], note: id === 'hooks' ? '' : v[1], valueColor: v[2] || '#ECE6FF', help: s.help,
+        hasMini: id !== 'hooks' && CHART_KINDS.includes(s.kind), hasNums: id === 'hooks' || s.kind === 'table', ref: this.ref('t_' + id),
+        nums: id === 'hooks' ? hookNums.map(([l, val, c, sp]) => ({ label: l, value: val, color: c, stripe: sp })) : s.kind === 'table' ? s.rows.slice(0, 4).map(r => ({ label: r.cells[0].t, value: id === 'windows' ? r.cells[4].t : r.cells[1].t, color: id === 'windows' ? r.cells[4].color : T.text, stripe: id === 'windows' ? r.cells[4].color : '#2A2A3A' })) : [],
+        harness: isNew ? s.harness + ' (new harness)' : '● ' + s.harness, harnessColor: isNew ? '#C4A8FF' : '#8A8AA8',
+        open: () => this.open(id), key: e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), this.open(id)) }; });
+
+    const ms = this.modalSpec(S), m = st.modal;
+    let mv = {};
+    if (ms) {
+      const chain = []; if (m && !m.custom) { let s = S[m.id]; chain.push(s); for (const p of m.picks) { const n = s.next ? s.next(p) : null; if (!n) break; chain.push(n); s = n; } }
+      const n = ms.kind === 'area' ? ms.cats.length * ms.series.length : ms.kind === 'hbars' || ms.kind === 'hstack' ? ms.cats.length * (ms.series ? ms.series.length : 1) : ms.kind === 'table' ? ms.rows.length : ms.kind === 'weeks' ? ms.weeks.length * 7 : ms.kind === 'dual' ? ms.cats.length : ms.items ? ms.items.length : ms.points ? ms.points.length : ms.fields ? ms.fields.length : ms.links ? ms.links.length : 0;
+      const isNew = (ms.harness || '').startsWith('+'), act = ms.action;
+      mv = { title: ms.title, help: ms.help, harness: (isNew ? '' : '● ') + ms.harness + (isNew ? ' (new harness)' : ''), harnessColor: isNew ? '#C4A8FF' : '#8A8AA8',
+        meta: [ms.units, ms.kind === 'calendar' ? '13 weeks' : (ms.range || D.rangeText), 'returned ' + num(n), 'complete'].filter(Boolean).join(' · '),
+        canBack: chain.length > 1, backLabel: chain.length > 1 ? chain[chain.length - 2].title : '',
+        hint: ms.next ? 'click a mark to go deeper · Esc goes back' : chain.length > 1 ? 'last level · Esc goes back' : 'Esc closes',
+        isChart: CHART_KINDS.includes(ms.kind), isTable: ms.kind === 'table', isFields: ms.kind === 'fields', height: ms.height || '440px',
+        grid: ms.grid || '1fr', cols: ms.cols || [], rows: ms.rows || [], fields: ms.fields || [],
+        hasAction: !!act, actionLabel: act ? (st.armed && act.confirm ? 'Confirm · ' + act.label : act.label) : '', actionVariant: act && act.confirm ? 'consequential' : 'primary',
+        hasNote: !!(st.mNote || (st.armed && act && act.confirm)), note: st.mNote || (act && act.confirm ? act.confirm : ''), noteColor: st.mNote ? '#3DFFB0' : '#FF8FA3' };
+    }
+    const toneOf = a => a.status === 'confirmed';
+    return {
+      sectionText: Object.fromEntries(['adapters', 'audit', 'alerts', 'services'].map(id => [id, this.showcaseText('sections', id)])),
+      header: st.header || {},
+      hasConfigError: !!st.sourcesError, configError: st.sourcesError || '',
+      screenText: Object.fromEntries(['usage', 'quotas', 'archive', 'pipeline', 'system'].map(id => [id, (st.strings && st.strings.screens && st.strings.screens[id]) || { title: '', description: '' }])),
+      showHarness,
+      nav: NAV.map(([id, l, note]) => ({ label: l, note, current: page === id ? 'page' : undefined, color: page === id ? '#ECE6FF' : '#ADA9C4',
+        bg: page === id ? 'linear-gradient(160deg, #2A2A3A, #16161F)' : 'transparent', shadow: page === id ? '0 4px 12px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.08), inset 2px 0 0 #9B6BFF' : 'none',
+        badge: id === 'system' ? ALERTS.filter(a => !st.alertState[a.id]).length + ' ▲' : '', badgeColor: '#FFC93D', go: () => this.setState({ page: id, modal: null }) })),
+      openAlerts: ALERTS.filter(a => !st.alertState[a.id]).length, goSystem: () => this.setState({ page: 'system', modal: null }),
+      shellPage: page || 'usage', isUsage: page === 'usage', isQuotas: page === 'quotas', isArchive: page === 'archive', isPipeline: page === 'pipeline', isSystem: page === 'system',
+      ranges: [7, 14, 30, 90].map(r => ({ label: r + 'D', on: r === st.range ? 'true' : 'false', ...segOn(r === st.range), select: () => this.setState({ range: r }) })),
+      sources: U.sources.map(s => ({ label: s.id, on: s.on ? 'true' : 'false', swatch: s.on ? s.color : 'var(--cortex-slate)', toggle: () => this.setState(x => ({ srcOff: { ...(x.srcOff || {}), [s.id]: s.on } })) })),
+      missingLanes: U.missing, hasMissing: U.missing.length > 0, missingCount: U.missing.length + ' not reported',
+      projects: U.projects, project: st.project, onProject: e => this.setState({ project: e.target.value }), rangeText: U.rangeText, infoRange: () => this.openSrc('range'), live: this.liveVals(), info: Object.fromEntries(['adapters', 'audit', 'alerts', 'services', 'providers', 'live', 'convs', 'reader', 'lanes'].map(k => [k, () => this.openSrc(k)])), src: this.srcVals(),
+      heads: [
+        { tone: U.cost ? 'sodium' : 'quiet', example: this.isEx('cost'), info: () => this.openSrc('cost'), label: this.showcaseText('headings', 'cost'), value: U.cost || nr, note: U.costNote, help: this.showcaseText('head_help', 'cost'), open: () => this.open('models') },
+        { tone: 'frost', example: this.isEx('tokens'), info: () => this.openSrc('tokens'), label: this.showcaseText('headings', 'tokens'), value: U.tokens || nr, note: U.tokensNote, help: this.showcaseText('head_help', 'tokens'), open: () => this.open('trend') },
+        { tone: 'violet', example: this.isEx('events'), info: () => this.openSrc('events'), label: this.showcaseText('headings', 'events'), value: U.events || nr, note: U.eventsNote, help: this.showcaseText('head_help', 'events'), open: () => this.open('blocks') },
+        { tone: U.cache ? 'ok' : 'quiet', example: this.isEx('cache'), info: () => this.openSrc('cache'), label: this.showcaseText('headings', 'cache'), value: U.cache || nr, note: U.cacheNote, help: this.showcaseText('head_help', 'cache'), open: () => this.open('cache') }],
+      hero: { example: this.isEx('trend'), info: () => this.openSrc('trend'), title: S.trend.title, meta: this.showcaseText('hero_meta'), help: HELP.trend, helpOpen: st.heroHelp,
+        toggleHelp: () => this.setState(x => ({ heroHelp: !x.heroHelp })), open: () => this.open('trend') },
+      heroRef: this.ref('hero'),
+      providers: PROVIDERS.map(p => { const rows = [...p.rows].sort((a, b) => usedOf(b) - usedOf(a)), worst = usedOf(rows[0]);
+        return { info: () => this.openSrc('providers', { field: 'provider', value: p.name.toLowerCase() }), name: p.name, vendor: p.vendor, seal: p.seal, sealBg: p.stale ? '#31250B' : '#0A2E20', sealFg: p.stale ? T.warn : T.ok, edge: sevOf(worst).f === '#7B3FE0' ? 'rgba(155,107,255,0.25)' : sevOf(worst).f,
+          top: rows.slice(0, 2).map(r => { const u = usedOf(r), sv = sevOf(u); return { label: r[0], value: r[2].toFixed(1) + '%', kind: r[1], valueColor: sv.c, width: Math.min(100, r[2]) + '%', fill: r[4] ? sv.f : T.warn, reset: r[3], captured: r[4] ? r[5] : '▲ stale · ' + r[5] }; }),
+          more: p.rows.length > 2 ? `all ${p.rows.length} windows ›` : 'detail ›',
+          open: () => custom({ kind: 'table', title: p.name + ' quota windows', units: 'as reported', range: 'latest capture', help: 'Every window this provider reports, with what it reports (used or remaining), its reset and how fresh the capture is. Source: ' + p.source + '.', harness: 'ledger-table', sig: 'pv' + p.name,
+            grid: 'minmax(160px,1.4fr) 90px 80px minmax(130px,1fr) minmax(120px,1fr)', cols: [['window', 'left'], ['reports', 'left'], ['value', 'right'], ['reset', 'left'], ['captured', 'left']].map(([l, a]) => ({ label: l, align: a })),
+            rows: p.rows.map(r => { const sv = sevOf(usedOf(r)); return { bg: 'rgba(31,31,43,0.35)', stripe: 'inset 2px 0 0 ' + (r[4] ? sv.f : T.warn), cells: [{ t: r[0], color: T.text, align: 'left', bg: 'transparent', pad: '0' }, { t: r[1], color: T.steel, align: 'left', bg: 'transparent', pad: '0' }, { t: r[2].toFixed(1) + '%', color: sv.c, align: 'right', bg: 'transparent', pad: '0' }, { t: r[3], color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' }, { t: r[4] ? '● ' + r[5] : '▲ stale · ' + r[5], color: r[4] ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' }] }; }) }) }; }),
+      ...this.archiveVals(custom),
+      ...this.pipelineVals(custom),
+      ...this.systemVals(custom),
+      hasDeck: tiles.length > 0, tiles, deckTitle: (this.showcaseText('deck', page) || this.showcaseText('deck', 'usage') || {}).title || '', deckNote: (this.showcaseText('deck', page) || this.showcaseText('deck', 'usage') || {}).note || '',
+      modalOpen: !!ms, m: mv, modalRef: this.ref('modal'),
+      closeModal: () => this.setState({ modal: null, armed: false, mNote: '' }), stop: e => e.stopPropagation(), back: () => this.back(),
+      act: () => { const a = ms && ms.action; if (!a) return; if (a.confirm && !st.armed) return this.setState({ armed: true }); this.setState({ armed: false, mNote: a.done }); }
+    };
+  }
+  archiveVals(custom) {
+    const st = this.state, q = st.query.trim().toLowerCase();
+    const list = CONVS.filter(c => (st.src === 'all' || c.src === st.src) && (st.scope === 'all' || !c.sub) && (!q || (c.title + ' ' + c.snip).toLowerCase().includes(q)));
+    const conv = CONVS.find(c => c.id === st.conv) || CONVS[0];
+    const split = (text) => { if (!q) return []; const out = []; let i = 0, lower = text.toLowerCase(); while (i < text.length) { const j = lower.indexOf(q, i); if (j < 0) { out.push(text.slice(i)); break; } if (j > i) out.push(text.slice(i, j)); out.push({ hit: text.slice(j, j + q.length) }); i = j + q.length; } return out.map(p => typeof p === 'string' ? { t: p, color: '#8A8AA8', bg: 'transparent' } : { t: p.hit, color: '#ECE6FF', bg: '#3B1D6E' }); };
+    const shown = BLOCKS.filter(b => st.chip === 'all' || (st.chip === 'default' ? KIND[b.kind] && KIND[b.kind].def : b.kind === st.chip));
+    const blockText = b => `[${b.kind}${b.sub ? ' · ' + b.sub : ''}] ${b.time}\n${b.body}`;
+    return {
+      query: st.query, onQuery: e => this.setState({ query: e.target.value }), hasQuery: !!st.query, clearQuery: () => this.setState({ query: '' }),
+      srcChips: ['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(s => ({ label: s, on: st.src === s ? 'true' : 'false', bg: st.src === s ? '#2A2A3A' : 'transparent', color: st.src === s ? '#ECE6FF' : '#8A8AA8', select: () => this.setState({ src: s }) })),
+      scopes: [['all', 'main + subagents'], ['top', 'top-level only']].map(([id, l]) => ({ label: l, on: st.scope === id ? 'true' : 'false', ...segOn(st.scope === id), select: () => this.setState({ scope: id }) })),
+      resultLine: q ? `${list.length} match${list.length === 1 ? '' : 'es'}` : `${list.length} most recent`,
+      convs: list.map(c => ({ title: c.title, src: c.src, srcColor: SRC_COLOR[c.src] || T.steelBright, project: c.project, sub: c.sub || '', hasSub: !!c.sub, time: c.time,
+        hasSnip: !!q && c.snip.toLowerCase().includes(q), snip: split(c.snip), current: c.id === conv.id ? 'true' : undefined,
+        bg: c.id === conv.id ? 'linear-gradient(160deg, #2A2A3A, #16161F)' : 'transparent', shadow: c.id === conv.id ? 'inset 2px 0 0 #9B6BFF' : 'none', open: () => this.setState({ conv: c.id, chip: 'default' }) })),
+      noConvs: list.length === 0,
+      reader: { title: conv.title, meta: `${conv.src} · ${conv.project} · ${conv.msgs.toLocaleString()} messages · ${conv.dur} · modified ${conv.time}`,
+        copyLabel: st.copied === 'all' ? 'copied ✓' : `copy ${shown.length} shown`, copyAll: () => { copyText(`# ${conv.title}\n${conv.src} · ${conv.project} · ${conv.id}\n\n` + shown.map(blockText).join('\n\n')); this.setState({ copied: 'all' }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: '' }), 1600); },
+        provenance: () => custom({ kind: 'fields', title: 'Provenance', units: '', range: conv.id, help: 'Where this conversation came from and how Palimpsest indexed it.', harness: 'row-detail-drill · detail', sig: 'prov' + conv.id,
+          fields: [['id', conv.id], ['source', conv.src], ['project', '~/projects/' + conv.project], ['cwd', '~/projects/' + conv.project], ['messages', conv.msgs.toLocaleString()], ['duration', conv.dur], ['modified', conv.time + ' -08:00'], ['schema', 'v42 · current'], ['source file', 'present · unchanged since index']].map(([l, v]) => ({ label: l, value: v, color: T.text })) }) },
+      blockChips: CHIPS.map(([id, l, n]) => ({ label: l, count: n.toLocaleString(), on: st.chip === id ? 'true' : 'false', bg: st.chip === id ? '#2A2A3A' : 'transparent', color: st.chip === id ? '#ECE6FF' : '#8A8AA8', countColor: st.chip === id ? '#C4A8FF' : '#5C5C78', select: () => this.setState({ chip: id }) })),
+      blocks: shown.map((b, i) => ({ kind: b.kind, sub: b.sub || '', hasSub: !!b.sub, time: b.time, body: b.body, stripe: (KIND[b.kind] || {}).c || T.steel,
+        bg: b.kind === 'user' ? 'rgba(94,231,255,0.05)' : 'rgba(31,31,43,0.35)', font: b.mono ? MONO : "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif", size: b.mono ? '0.8125rem' : '0.9375rem', color: b.kind === 'thinking' || b.mono ? '#ADA9C4' : '#D6D6E6',
+        copyLabel: st.copied === 'b' + i + b.time ? 'copied ✓' : 'copy', copy: () => { copyText(blockText(b)); this.setState({ copied: 'b' + i + b.time }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: '' }), 1600); } }))
+    };
+  }
+  pipelineVals(custom) {
+    const st = this.state;
+    const adapterBody = (st.apiData || {})['adapter-status'];
+    const adapterRows = adapterBody && Array.isArray(adapterBody.rows) ? adapterBody.rows : [];
+    const adapterEngine = adapterRows[0] || {};
+    return {
+      rebuildArmed: st.rebuildArmed, rebuildLabel: st.rebuildArmed ? 'Confirm full rebuild' : 'Full rebuild', hasPipeNote: !!st.pipeNote, pipeNote: st.pipeNote,
+      triggerPass: () => this.setState({ pipeNote: 'Index pass queued.', rebuildArmed: false }),
+      rebuild: () => st.rebuildArmed ? this.setState({ rebuildArmed: false, pipeNote: 'Full rebuild queued.' }) : this.setState({ rebuildArmed: true, pipeNote: '' }),
+      counts: [['conversations', '33,316', 'across 16 adapters'], ['message blocks', '4,759,336', 'text, tools, thinking'], ['usage events', '538,348', 'atomic token events'], ['usage snapshots', '9,157', '15-minute quota captures']].map(([l, v, n]) => ({ label: l, value: v, note: n, info: () => this.openSrc('count_' + l.replace(/ /g, '_')) })),
+      adapterLine: adapterBody && !adapterBody.error ? `${adapterBody.returned ?? 'not reported'} adapters · engine ${adapterEngine.engine_state ?? 'not reported'} · run ${adapterEngine.engine_run_id ?? 'not reported'}` : 'adapter data not reported',
+      adapterGroups: [['tail', 'Tails', 'files read as they grow'], ['documents', 'Documents', 'whole files, captured by content hash']].map(([k, label, note]) => ({ label, note,
+        items: adapterRows.filter(r => r.kind === k).map(r => {
+          const tone = r.failures_since_success > 0 ? 'critical' : r.freshness !== 'current' ? 'warning' : 'ok';
+          const info = () => this.openSrc('adapterTile', { field: 'source', value: r.source });
+          return { info, name: r.source, pct: r.percent_done + '%', files: `${r.files_done.toLocaleString()} / ${r.files_discovered.toLocaleString()} files`, tone,
+            stateTag: r.adapter_state, stateTone: r.adapter_state === 'processing' ? 'violet' : 'quiet', fresh: r.freshness, hasErr: !!r.last_error, errTag: r.last_error ? 'last error ' + (r.last_failure_at || '').slice(5, 10) : '',
+            open: () => custom({ kind: 'fields', title: r.source, units: r.kind, range: (r.roots.join(' · ') || 'read from captured documents'), harness: 'row-detail-drill', sig: 'ad' + r.source,
+              help: 'From GET /api/adapter/status. A last error with no failures since the last success is history, not a current fault.',
+              fields: [['state', r.adapter_state], ['freshness', r.freshness], ['done', r.percent_done + '%'], ['files', r.files_done + ' of ' + r.files_discovered], ['indexed lines', r.indexed_lines == null ? 'not tracked' : r.indexed_lines.toLocaleString()],
+                ['changes, 24h', String(r.changes_24h)], ['new keys', String(r.new_keys)], ['missing keys', String(r.missing_keys)], ['failures since success', String(r.failures_since_success)],
+                ['last error', r.last_error || 'none'], ['last failure', r.last_failure_at || 'none'], ['reading now', r.current_file_path || 'nothing']].map(([label, value]) => ({ label, value, color: 'var(--cortex-text-primary)' })) }) };
+        }) })),
+      audits: AUDITS.map(a => { const tot = sum(a.share.map(s => s[1]));
+        const aid = 'audit_' + a.id;
+        return { info: () => this.openSrc(aid), example: this.isEx(aid), title: a.title, value: a.value, color: a.color, note: a.note, detail: a.detail, share: a.share.map(([t, v, c]) => ({ title: `${t} ${v.toLocaleString()}`, flex: String(Math.max(v / tot, 0.006)), color: c })),
+          open: () => custom({ kind: 'table', title: a.title + ' · issue queue', units: 'conversations', range: a.value + ' ' + a.note, help: a.detail + ' The queue lists the affected conversations; the repair runs on all of them.', harness: '+ ledger-table', sig: 'au' + a.id,
+            grid: 'minmax(220px,2fr) minmax(110px,0.8fr) minmax(160px,1.2fr)', cols: [['conversation', 'left'], ['project', 'left'], ['issue', 'left']].map(([l, al]) => ({ label: l, align: al })),
+            rows: a.queue.map(r => ({ bg: 'rgba(31,31,43,0.35)', stripe: 'inset 2px 0 0 ' + a.color, cells: [{ t: r[0], color: T.text, align: 'left', bg: 'transparent', pad: '0' }, { t: r[1], color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' }, { t: r[2], color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' }] })),
+            action: { label: a.action, confirm: 'Rewrites stored metadata for every row in this queue. Click again to run.', done: a.action + ' queued.' } }) }; })
+    };
+  }
+  systemVals(custom) {
+    const st = this.state;
+    const visible = ALERTS.filter(a => st.alertTab === 'open' ? st.alertState[a.id] !== 'resolved' : st.alertState[a.id] === 'resolved');
+    const set = (id, v) => this.setState(x => ({ alertState: { ...x.alertState, [id]: v } }));
+    return {
+      alertTabs: [['open', 'open'], ['resolved', 'resolved']].map(([id, l]) => ({ label: l, on: st.alertTab === id ? 'true' : 'false', ...segOn(st.alertTab === id), select: () => this.setState({ alertTab: id }) })),
+      sev: { crit: 0, warn: ALERTS.filter(a => st.alertState[a.id] !== 'resolved').length, info: 0 },
+      noAlerts: visible.length === 0,
+      sysHealth: SYS_HEALTH.map(h => ({ ...h, info: () => this.openSrc('sys_' + h.label.replace(/ /g, '_')) })),
+      alerts: visible.map(a => ({ ...a, tone: 'warning', stateTone: st.alertState[a.id] === 'ack' ? 'violet' : st.alertState[a.id] === 'resolved' ? 'ok' : 'sodium', openAttr: st.journal[a.id] ? 'true' : 'false', chev: st.journal[a.id] ? '▴' : '▾', stripe: T.warn, badgeBg: '#31250B', state: st.alertState[a.id] === 'ack' ? 'acknowledged' : st.alertState[a.id] === 'resolved' ? 'resolved' : 'new', stateColor: st.alertState[a.id] ? '#8A8AA8' : T.warn,
+        open: !!st.journal[a.id], toggleLabel: st.journal[a.id] ? 'Hide journal' : 'Show journal', toggle: () => this.setState(x => ({ journal: { ...x.journal, [a.id]: !x.journal[a.id] } })),
+        canAct: st.alertState[a.id] !== 'resolved', ack: () => set(a.id, 'ack'), resolve: () => set(a.id, 'resolved') })),
+      services: SERVICES.map(s => { const arm = st.svcArm || {}, one = act => ({ [act + 'Label']: arm.name === s.name && arm.act === act ? 'Confirm ' + act : act[0].toUpperCase() + act.slice(1), [act]: () => this.setState(arm.name === s.name && arm.act === act ? { svcArm: null } : { svcArm: { name: s.name, act } }) });
+        return { name: s.name, state: s.state, tone: s.tone || 'ok', ...one('restart'), ...one('stop'), stateColor: s.color, facts: s.facts.map(([k, v]) => ({ k, v })),
+        log: () => custom({ kind: 'table', title: s.name + ' log', units: 'last 100 events', range: 'live · auto-scroll', help: 'The most recent events from this service, newest last. Warnings and errors keep their colour; everything else is quiet.', harness: '+ log-stream (component)', sig: 'lg' + s.id,
+          grid: '76px 60px minmax(110px,0.8fr) minmax(240px,3fr)', cols: [['time', 'left'], ['level', 'left'], ['source', 'left'], ['message', 'left']].map(([l, a]) => ({ label: l, align: a })),
+          rows: LOGS.map(r => ({ bg: 'transparent', stripe: r[1] === 'warn' ? 'inset 2px 0 0 ' + T.warn : 'none', cells: [{ t: r[0], color: '#8A8AA8', align: 'left', bg: 'transparent', pad: '0' }, { t: r[1], color: r[1] === 'warn' ? T.warn : T.s1, align: 'left', bg: 'transparent', pad: '0' }, { t: r[2], color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' }, { t: r[3], color: T.text, align: 'left', bg: 'transparent', pad: '0' }] })) }) }; })
     };
   }
 }
