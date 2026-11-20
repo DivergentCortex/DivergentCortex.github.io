@@ -25,19 +25,18 @@
 <div style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:#06060C;color:#D6D6E6;font-family:var(--cortex-font-sans);font-size:0.9375rem;line-height:1.6;overflow-x:hidden;">
   <div style="position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg, rgba(6,6,12,0.86) 0%, rgba(6,6,12,0.7) 40%, #06060C 96%), url(assets/portal-master.png) center 28% / cover no-repeat;pointer-events:none;"></div>
 
-  <header data-screen-label="Watch bar" style="position:relative;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:12px 20px;">
-    <nav aria-label="Projects" style="flex:1 1 520px;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:4px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.08);">
-      <button type="button" class="cortex-chip-bar__chip" onClick="{{ allProjects.toggle }}" aria-pressed="{{ allProjects.on }}">All projects</button>
-      <sc-for list="{{ projectChips }}" as="p" hint-placeholder-count="6">
-        <button type="button" class="cortex-chip-bar__chip" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" title="{{ p.title }}" style="--chip-swatch:{{ p.hue }};"><span class="cortex-chip-bar__swatch"></span>{{ p.name }}<sc-if value="{{ p.hasNew }}" hint-placeholder-val="{{ false }}"><span class="cortex-watch-project__new" role="img" aria-label="{{ watchBarLabels.new }}" title="{{ watchBarLabels.new }}"></span></sc-if><span class="cortex-chip-bar__counter" data-tone="ok">{{ p.working }}</span><span class="cortex-chip-bar__counter" data-tone="warning">{{ p.alert }}</span><span class="cortex-chip-bar__counter" data-tone="sodium" style="display:{{ p.youDisplay }};">{{ p.you }}</span></button>
+  <header class="cortex-watch-projects" data-screen-label="Watch bar">
+    <nav class="cortex-watch-projects__list" aria-label="Project agent status">
+      <button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ allProjects.toggle }}" aria-pressed="{{ allProjects.on }}"><span class="cortex-button__face">All projects</span></button>
+      <sc-for list="{{ projectChips }}" as="p" hint-placeholder-count="5">
+        <div class="cortex-watch-project" data-selected="{{ p.selected }}" style="--project-color:{{ p.hue }};">
+          <button type="button" class="cortex-watch-project__select" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" title="{{ p.title }}"><span class="cortex-watch-project__swatch" aria-hidden="true"></span><span class="cortex-watch-project__name">{{ p.name }}</span><sc-if value="{{ p.hasNew }}" hint-placeholder-val="{{ false }}"><span class="cortex-watch-project__new" role="img" aria-label="{{ watchBarLabels.new }}" title="{{ watchBarLabels.new }}"></span></sc-if><span class="cortex-watch-project__you" style="display:{{ p.youDisplay }};">{{ p.you }}</span></button>
+          <span class="cortex-watch-project__states"><sc-for list="{{ p.statuses }}" as="s" hint-placeholder-count="3"><button type="button" class="cortex-watch-project__state" data-tone="{{ s.tone }}" onClick="{{ s.open }}" title="{{ s.title }}" aria-label="{{ s.title }}"><sc-if value="{{ s.hasIcon }}" hint-placeholder-val="{{ false }}"><img class="cortex-watch-stat__icon" src="{{ s.icon }}" alt=""></img></sc-if><span class="cortex-watch-stat__number">{{ s.value }}</span><span class="cortex-watch-project__state-label">{{ s.label }}</span></button></sc-for></span>
+        </div>
       </sc-for>
     </nav>
+    <span class="cortex-watch-overview__scope" role="status" title="{{ threadScopeTip }}"><span class="cortex-watch-overview__scope-mark" aria-hidden="true"></span>{{ threadScope }}</span>
   </header>
-
-  <div class="cortex-watch-overview" aria-label="Fleet status and thread scope">
-    <div class="cortex-watch-overview__cards"><sc-for list="{{ fleetCards }}" as="s" hint-placeholder-count="3"><button type="button" class="cortex-button cortex-watch-stat" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ s.open }}" title="{{ s.title }}"><span class="cortex-button__face"><sc-if value="{{ s.hasIcon }}" hint-placeholder-val="{{ false }}"><img class="cortex-watch-stat__icon" src="{{ s.icon }}" alt=""></img></sc-if><span class="cortex-watch-stat__number" data-tone="{{ s.tone }}">{{ s.value }}</span><span>{{ s.label }}</span></span></button></sc-for></div>
-    <span class="cortex-watch-overview__scope" role="status" title="{{ threadScopeTip }}"><span class="cortex-watch-overview__scope-mark" aria-hidden="true">◆</span>{{ threadScope }}</span>
-  </div>
 
   <sc-if value="{{ isStream }}" hint-placeholder-val="{{ true }}">
   <main style="position:relative;flex:1;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;padding:0 20px 20px;min-height:0;">
@@ -909,7 +908,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-    this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', fleetAllProjects: false, msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
+    this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', fleetAllProjects: false, fleetProject: null, msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
       sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id),
       mode: 'skill', skill: '', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
       lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdDialogOpen: false, cmdPhase: 'compose', cmdResults: [], cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
@@ -930,7 +929,7 @@ class Component extends DCLogic {
     if (!this.state.fleet && (e.key === 't' || e.key === 'T') && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) { this.setState({ tasksOpen: true }); return; }
     const tag = (e.target && e.target.tagName) || '';
     if (this.state.advisor && !this.state.fleet) { if (e.key === 'Escape') this.setState({ advisor: false }); return; }
-    if (!this.state.fleet) { if ((e.key === 'a' || e.key === 'A') && !/INPUT|TEXTAREA|SELECT/.test(tag)) this.setState({ fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true }); return; }
+    if (!this.state.fleet) { if ((e.key === 'a' || e.key === 'A') && !/INPUT|TEXTAREA|SELECT/.test(tag)) this.setState({ fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true, fleetProject: null }); return; }
     if (this.state.cmdDialogOpen) { if (e.key === 'Escape') this.closeAgentAction(); return; }
     if (e.key === 'Escape') { this.state.drill ? this.setState({ drill: null, relieveArmed: false, cmdNote: '' }) : this.setState({ fleet: false }); return; }
     if (!this.state.drill || /INPUT|TEXTAREA|SELECT/.test(tag)) return;
@@ -960,7 +959,7 @@ class Component extends DCLogic {
         this.setState({ configLoaded: true, skill: SKILLS[0]?.[0] || '', tasks: TASKS.map(t => ({ ...t })), projects: saved.projects || PROJECTS.map(p => p[0]),
           sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id) }); })
       .catch(e => this.setState({ configError: String(e && e.message || e) }));
-    window.addEventListener('keydown', this.onKey); const o = new URLSearchParams(location.search).get('open'); if (o === 'advisor') this.setState({ advisor: true }); else if (o === 'tasks') this.setState({ tasksOpen: true }); else if (o === 'fleet') this.setState({ fleet: true, agentFilter: 'all', fleetAllProjects: true }); }
+    window.addEventListener('keydown', this.onKey); const o = new URLSearchParams(location.search).get('open'); if (o === 'advisor') this.setState({ advisor: true }); else if (o === 'tasks') this.setState({ tasksOpen: true }); else if (o === 'fleet') this.setState({ fleet: true, agentFilter: 'all', fleetAllProjects: true, fleetProject: null }); }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.skillDeliveryTimer); }
   step(d) { const o = this.order, i = o.indexOf(this.state.drill); if (o.length) this.setState({ drill: o[(i + d + o.length) % o.length], relieveArmed: false, cmdNote: '' }); }
   fleetVals(dA, selA) {
@@ -976,7 +975,7 @@ class Component extends DCLogic {
     return {
       fleetOpen: st.fleet, isOverview: st.fleet && !dA, isDrill: !!dA, drill: dA ? this.drillVals(dA) : {},
       modalWidth: dA ? '760px' : '1180px', modalHue: dA ? HUE[dA.p] : '#9B6BFF',
-      openFleet: () => this.setState({ fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true }), closeFleet: close, stop: e => e.stopPropagation(),
+      openFleet: () => this.setState({ fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true, fleetProject: null }), closeFleet: close, stop: e => e.stopPropagation(),
       fleetLine: `${this.order.length} agents in ${this.fleetProjects.length} project${this.fleetProjects.length > 1 ? 's' : ''} · click one to drill in`,
       cmdIdle: !n, cmdReady: n > 0, cmdShowClear: !dA && n > 0,
       cmdModes: CM.map(o => ({ ...o, select: () => this.openAgentAction(o.id) })), cmdDialogOpen: st.cmdDialogOpen, cmdActionTitle: CM.find(o => o.id === mode)?.label || mode, closeAgentAction: e => { if (e) e.stopPropagation(); this.closeAgentAction(); }, agentActionKey: e => this.taskActionKey(e), agentReasonRef: this.agentReasonInput,
@@ -1274,7 +1273,7 @@ class Component extends DCLogic {
       toggleNav: () => this.setState(s => ({ navOpen: !s.navOpen })), closeNav: close,
       navSynapse: [
         { id: 'watch', label: 'Watch board', note: 'threads, hand-off, project bar', dot: '#9B6BFF', run: () => this.setState({ navOpen: false, fleet: false, drill: null }) },
-        { id: 'fleet', label: 'Fleet', note: 'every agent, drill-downs, commands, relieve', dot: '#3DFFB0', tag: waiting ? waiting + ' for you · A' : 'A', tagColor: waiting ? '#FF9E1B' : '#5C5C78', run: () => this.setState({ navOpen: false, fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true }) },
+        { id: 'fleet', label: 'Fleet', note: 'every agent, drill-downs, commands, relieve', dot: '#3DFFB0', tag: waiting ? waiting + ' for you · A' : 'A', tagColor: waiting ? '#FF9E1B' : '#5C5C78', run: () => this.setState({ navOpen: false, fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true, fleetProject: null }) },
         { id: 'tasks', label: 'Tasks', note: 'remove, reconcile, release · one or many', dot: '#7FD9A8', tag: taskAttn ? taskAttn + ' need you · T' : 'T', tagColor: taskAttn ? '#FF9E1B' : '#5C5C78', run: () => this.setState({ navOpen: false, tasksOpen: true }) },
         { id: 'roadmap', label: 'Roadmap', note: 'lifecycle, next steps, blockers, decisions, history', dot: '#C4A8FF', href: 'Synapse Pop-outs.dc.html?p=roadmap' },
         { id: 'requests', label: 'Requests & research', note: 'parked requests, research records', dot: '#A8A5C4', href: 'Synapse Pop-outs.dc.html?p=requests' },
@@ -1402,7 +1401,7 @@ class Component extends DCLogic {
     const fil = a => st.agentFilter === 'all' ? true : st.agentFilter === 'attention' ? ['stuck', 'stalling', 'unknown'].includes(a.st) || a.waiting : st.agentFilter === 'stalled' ? ['stuck', 'stalling'].includes(a.st) : st.agentFilter === 'idle' ? ['idle', 'unknown'].includes(a.st) : ['working', 'reviewing'].includes(a.st);
     const youCount = msgs.filter(m => m.you).length, allYou = this.live().filter(m => m.you && st.projects.includes(m.p)).length;
     const selA = st.selAgents;
-    const fleetProjects = st.fleetAllProjects ? PROJECTS.map(([name]) => name) : st.projects;
+    const fleetProjects = st.fleetProject ? [st.fleetProject] : st.fleetAllProjects ? PROJECTS.map(([name]) => name) : st.projects;
     this.fleetProjects = fleetProjects;
     const groupsList = PROJECTS.filter(([n]) => fleetProjects.includes(n)).flatMap(([name]) => AGENTS.filter(a => a.p === name && fil(a)).sort((x, y) => STATE[x.st].rank - STATE[y.st].rank || y.tpm - x.tpm));
     this.order = groupsList.map(a => a.id);
@@ -1418,18 +1417,21 @@ class Component extends DCLogic {
             show: () => this.setState({ taskView: 'list', taskQuery: e.project.split('/').pop() }) })) }; })(),
       allProjects: { ...seg(allOn), toggle: () => this.persist({ projects: PROJECTS.map(p => p[0]), topicFilter: null }) },
       projectChips: PROJECTS.map(([name, hue]) => {
-        const on = st.projects.includes(name), list = AGENTS.filter(a => a.p === name), q = sum(list), you = this.live().filter(m => m.p === name && m.you).length, hasNew = this.live().some(m => m.p === name && m.from !== 'operator' && m.isNew && !st.read.includes(m.id));
-        return { name, hue, hasNew, ...seg(on), opacity: on ? 1 : 0.7, working: q.w ? `● ${q.w}` : '', alert: q.bad ? `▲ ${q.bad}` : '', alertColor: list.some(a => a.st === 'stuck') ? '#FF8FA3' : '#FFC93D',
-          you: you ? `${you} for you` : '', youDisplay: you ? 'inline' : 'none', title: `${list.length} agents online`,
-          toggle: () => this.persist({ projects: [name], topicFilter: null }) };
+        const on = st.projects.includes(name), you = this.live().filter(m => m.p === name && m.you).length, hasNew = this.live().some(m => m.p === name && m.from !== 'operator' && m.isNew && !st.read.includes(m.id));
+        const labels = FLEET_LABELS.watch_bar || {}, counts = PROJECT_FLEET_COUNTS[name] || {};
+        const statuses = [['working', 'working', 'ok'], ['stalled', 'stuck', 'warning'], ['idle', 'idle', 'quiet']].map(([filter, glyph, tone]) => {
+          const pair = FLEET_GLYPH_URLS[glyph], icon = pair ? pair[st.fleetMotionPaused ? 'still' : 'animated'] : '';
+          const label = labels[filter] || ({ working: 'Working', stalled: 'Stalled or stuck', idle: 'Idle or no signal' })[filter];
+          return { value: counts[filter] ?? '—', label, title: `${name}: ${counts[filter] ?? "not reported"} ${label}`, tone, icon, hasIcon: !!icon, open: () => this.setState({ fleet: true, drill: null, agentFilter: filter, fleetAllProjects: false, fleetProject: name }) };
+        });
+        return { name, hue, hasNew, statuses, selected: !allOn && on ? 'true' : 'false', ...seg(!allOn && on), you: you ? `${you} for you` : '', youDisplay: you ? 'inline' : 'none', title: `Show ${name} threads`, toggle: () => this.persist({ projects: [name], topicFilter: null }) };
       }),
       views: [['stream', 'One list'], ['lanes', 'By project']].map(([k, label]) => ({ label, ...seg(view === k), select: () => this.setState({ view: k }) })),
       ...(() => {
-        const labels = FLEET_LABELS.watch_bar || {}, counts = allOn ? FLEET_TOTALS : st.projects.length === 1 ? PROJECT_FLEET_COUNTS[st.projects[0]] || {} : {};
+        const labels = FLEET_LABELS.watch_bar || {};
         const filtered = st.msgFilter !== 'all' || !!st.topicFilter;
         const scope = allOn ? (filtered ? labels.filtered_threads || 'Viewing filtered threads' : labels.all_threads || 'Viewing all threads') : (filtered ? labels.project_filtered || 'Viewing {project} · filtered threads' : labels.project_threads || 'Viewing {project} threads').replace('{project}', st.projects.join(', '));
-        const entries = [['working', 'working', 'ok'], ['stalled', 'stuck', 'warning'], ['idle', 'idle', 'quiet']];
-        return { watchBarLabels: { new: labels.new || 'New messages' }, threadScope: scope, threadScopeTip: 'Project scope; thread and topic filters also apply.', fleetCards: entries.map(([filter, glyph, tone]) => { const pair = FLEET_GLYPH_URLS[glyph], icon = pair ? pair[st.fleetMotionPaused ? 'still' : 'animated'] : ''; const label = labels[filter] || ({ working: 'Working', stalled: 'Stalled or stuck', idle: 'Idle or no signal' })[filter]; return { value: counts[filter] ?? '—', label, title: `Show ${label.toLowerCase()} agents`, tone, icon, hasIcon: !!icon, open: () => this.setState({ fleet: true, drill: null, agentFilter: filter, fleetAllProjects: false }) }; }) };
+        return { watchBarLabels: { new: labels.new || 'New messages' }, threadScope: scope, threadScopeTip: 'Project scope; thread and topic filters also apply.' };
       })(),
       isStream: view === 'stream', isLanes: view === 'lanes',
       fleetMotion: st.fleetMotionPaused ? 'paused' : 'running', fleetMotionLabel: st.fleetMotionPaused ? FLEET_LABELS.resume_motion : FLEET_LABELS.pause_motion, toggleFleetMotion: () => this.setState({ fleetMotionPaused: !st.fleetMotionPaused }),
