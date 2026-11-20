@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added distinct Fleet state icons with brief motion and reduced-motion support.
+
 - Added compact indicators to Fleet card text while retaining the card layout.
 
 - Restored the original Fleet card layout after review, with its presentation in Foundation.
