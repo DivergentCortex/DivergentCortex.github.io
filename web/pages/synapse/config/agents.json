@@ -68,7 +68,11 @@
           "id": "4215",
           "status": "reviewing"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 62.54
+      }
     },
     {
       "id": "threat-hunter-i3",
@@ -104,7 +108,11 @@
           "id": "4215",
           "status": "reviewing"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 35.68
+      }
     },
     {
       "id": "orbital-physicist-i2",
@@ -189,7 +197,11 @@
           "id": "4503",
           "status": "rework"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 258400,
+        "used_percentage": 22.59
+      }
     },
     {
       "id": "the-doctor-i8",

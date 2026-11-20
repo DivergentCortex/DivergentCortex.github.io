@@ -43,3 +43,6 @@
 
 .cortex-fleet-card__context { display:flex; align-items:center; gap:var(--cortex-space-sm); color:var(--cortex-steel-bright); font:var(--cortex-text-label) var(--cortex-font-mono); white-space:nowrap; }
 .cortex-fleet-card__context .cortex-meter { flex:1; min-width:0; }
+
+.cortex-fleet-card__identity-icons { display:flex; align-items:center; gap:var(--cortex-space-xs); }
+.cortex-fleet-card__utility-icon { display:inline-block; inline-size:18px; block-size:18px; flex:none; }
