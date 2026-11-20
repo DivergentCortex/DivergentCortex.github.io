@@ -156,6 +156,16 @@
       "done": "Done",
       "arguments": "Arguments (not supported by the current skill API)",
       "choose": "Choose a skill."
+    },
+    "watch_bar": {
+      "working": "Working",
+      "stalled": "Stalled or stuck",
+      "idle": "Idle or no signal",
+      "new": "New messages",
+      "all_threads": "Viewing all threads",
+      "filtered_threads": "Viewing filtered threads",
+      "project_threads": "Viewing {project} threads",
+      "project_filtered": "Viewing {project} · filtered threads"
     }
   }
 }
