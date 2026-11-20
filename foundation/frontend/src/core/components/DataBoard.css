@@ -17,6 +17,7 @@
 .cortex-fleet-card__meta { color: var(--cortex-mist); }
 .cortex-fleet-card__identity, .cortex-fleet-card__status, .cortex-fleet-card__activity-label, .cortex-fleet-card__metric { padding: 0 3px; border-radius: var(--cortex-radius-sm); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-background)); box-shadow: var(--cortex-panel-well); }
 .cortex-fleet-card__status { color: var(--fleet-status-color); }
+.cortex-fleet-card__identity { color: var(--cortex-mist); text-transform: lowercase; }
 .cortex-fleet-card__activity-label { color: var(--fleet-activity-color); }
 .cortex-fleet-card__metric { color: var(--fleet-metric-color); font-variant-numeric: tabular-nums; }
 .cortex-fleet-card__task { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .8125rem; line-height: 1.45; color: var(--fleet-task-color); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
