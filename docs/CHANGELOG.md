@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.20.004] - Clarified Axon workflow illustration
+Clarified Axon workflow illustration
+
+The Axon mockup identifies its displayed checks as a proposed workflow.
+
+## [2026.11.20.003] - Qualified Axon integration status
+Qualified Axon integration status
+
+The Axon page distinguishes journaled mutations from incomplete Synapse task attribution and evidence projection.
+
+## [2026.11.20.002] - Corrected Axon introduction
+Corrected Axon introduction
+
+The Axon introduction describes its governed interface without claiming universal task attribution or enforcement.
+
+## [2026.11.20.001] - Clarified Axon showcase data
+Clarified Axon showcase data
+
+The Axon mockup identifies its operations and counts as simulated rather than live records.
+
 ## Unreleased
 
 - Restored Fleet context meters with captured Codex examples, unavailable states and terminal movement icons.
