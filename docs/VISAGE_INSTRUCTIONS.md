@@ -15,7 +15,7 @@ This collection does not replace the showcase's own architecture, configuration,
 
 ## Current Synapse showcase changes to transfer
 
-The operator is refining these screens as the reference for Synapse in Visage. Transfer the appearance, information hierarchy, interactions and meanings below, then connect them to the current providers. The showcase demonstrates them with local configuration and in-memory actions; it does not establish that they have been implemented or verified in Visage. Check the current source and contracts when taking up each item.
+The design and interaction notes below describe intended Synapse behavior. Design and build the React and TypeScript application in this showcase first, using Vite, shared Foundation and the six consolidated local captures. Once verified, copy the same page code to Visage and use the matching live endpoints there. The local React Synapse implementation has not yet been verified. Historical mockups are references only.
 
 ### Source map and implementation boundary
 
@@ -29,7 +29,7 @@ The operator is refining these screens as the reference for Synapse in Visage. T
 | [Design specification](DESIGN.md#synapse-task-list-and-actions-operator-direction-nov-19) and [Fleet section](DESIGN.md#fleet-cards-and-agent-detail) | Current design and interaction decisions |
 | [Card information contract](CARD_INFO.md) | Source, calculation and missing-data help requirements |
 
-The showcase page is a `.dc.html` component using `x-dc`, `sc-if`, `sc-for`, `DCLogic` and `support.js`; the current Visage Synapse page is React and TypeScript. They are not interchangeable by changing only the data URL. Reuse compatible assets, tokens and styles where they fit, and translate the showcase markup and behavior into Visage components. Preserve the visual result and interaction contract while replacing mock data and in-memory actions with live reads and writes. The current Visage `sites/web/pages/synapse/AgentCard.tsx`, `AgentDrill.tsx`, `FleetOverview.tsx`, `AgentControls.tsx` and `api.ts` are starting points, not evidence that the changes below are complete.
+Build React and TypeScript components against shared Foundation and preserve provider field names. The existing Visage `sites/web/pages/synapse/AgentCard.tsx`, `AgentDrill.tsx`, `FleetOverview.tsx`, `AgentControls.tsx` and `api.ts` are starting points, not evidence that the changes below are complete. Do not treat the historical HTML runtime as an implementation target.
 
 ### Watch project scope and fleet controls
 
@@ -42,7 +42,7 @@ Use the project bar to select one project or all projects for the threads, with 
 - A task well contains its number once, a state glyph and, for review or documentation, a distinct stage indicator. Place the task title beneath it without copying the task description into the card. Support multiple returned task references. Do not label review as complete or infer progress from the stage.
 - Retain terminal movement, session cost, daily token usage and context-window indicators when the source supplies them. Preserve missing-data states, use the provider's current percentage and capacity, and expose the full meaning and source through the card-help contract. Do not assume a model's advertised window is the operator's effective limit, infer a capacity, or calculate a percentage on the page. Sample readings in the showcase are not live readings for its fictional seats.
 - Preserve configured state glyphs, accessible labels, reduced-motion behavior and the motion-pause control, including still variants. The icon set's provider artwork is supplied design artwork, not verified official branding.
-- The showcase has shared CSS but the card's structure is still in Synapse's `.dc.html`. Visage's current `AgentCard.tsx` is Synapse-specific and uses Foundation `OverviewCard`. Establish a reusable Foundation agent-card interface for identity, provider, role, status, optional tasks, activity, context and actions; page code supplies data and does not duplicate the shared presentation. Verify ownership and existing components before extraction.
+- Visage's current `AgentCard.tsx` is Synapse-specific and uses Foundation `OverviewCard`. Verify shared component ownership and existing interfaces before any extraction; page code supplies provider data without duplicating shared presentation.
 
 ### Agent detail and actions
 
@@ -57,7 +57,7 @@ Use the project bar to select one project or all projects for the threads, with 
 
 - The Tasks filter uses the provider status `resolved`; it does not call resolved, retired and superseded tasks “closed”. Retired and superseded remain distinct statuses. Task detail includes a compact status-history disclosure when transitions are provided, alongside the revision/work/review ledger and recorded resolution time. The Tasks list uses aligned task, status, project, owner and activity columns, recessed wells, state icons and compact attention indicators. A task number appears once; the task detail retains the full blocker and next step. Keep selection, filtering, searching, opening a task and bulk actions.
 - Status, Reassign, Release claim and Remove open separate action dialogs. Preserve the status choices, required reason and owner validation, focus on an empty required reason, Enter to submit and Shift+Enter for a new line, and Remove confirmation. Keep the action outcome and failure visible. Implement real provider writes rather than copying the showcase's in-memory behavior.
-- Efficiency uses shared aligned headings and recessed value wells. Its help describes source, operands and calculation from the provider's same returned row. The showcase's efficiency rates are unverified examples that do not match the documented provider formula; do not carry them over as live figures. The showcase uses a disclosure; the shared Foundation help modal and verified provider fields remain necessary.
+- Efficiency uses shared aligned headings and recessed value wells. Its help describes source, operands and calculation from the provider's same returned row. The consolidated tasks capture does not include an efficiency slice; verify the provider fields before displaying metrics. The shared Foundation help contract remains necessary.
 
 ### Verification for the Visage implementation
 

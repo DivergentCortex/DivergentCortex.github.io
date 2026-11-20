@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.20.027] - Begin React thread binding to captured messages
+Begin React thread binding to captured messages
+
+Add a React thread-row component using the existing Foundation row styles and connect it to the consolidated messages slice. Keep incomplete and empty response states explicit; correct documentation and a null test for refreshed captures. Integration into the page and visual parity remain open.
+
+## [2026.11.20.026] - Clarify showcase-first Synapse ownership and capture access
+Clarify showcase-first Synapse ownership and capture access
+
+Record that the React application is designed and built in this checkout before copying it to Visage. Add a typed capture-slice selector and focused checks for unchanged responses, null values, keyed details and missing slices.
+
+## [2026.11.20.025] - Correct Synapse React and data-contract documentation
+Correct Synapse React and data-contract documentation
+
+Clarify the React and Foundation target, distinguish historical mockups from implementation, and document the actual consolidated capture slices and missing values. Record that the React showcase and efficiency source remain unverified.
+
 ## [2026.11.20.024] - Preserve visual principles without private image references
 Preserve visual principles without private image references
 
