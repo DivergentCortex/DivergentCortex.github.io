@@ -39,7 +39,7 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `id` | string | unique seat id, e.g. `python-expert-i3` | Messages and tasks naming it can't open its drill-down; its provider colour is lost |
 | `p` | string | a project name | The seat sits under no project |
 | `prov` | string | `claude`, `codex`, `gemini`, `grok`, `deepseek` | The seat avatar and provider colour are blank |
-| `role` | string | `maestro`, `builder`, `reviewer`, `advisor` | Wrong grouping in the fleet overview |
+| `role` | string | functional authority role from MyelinDrite, such as `platform`, `security`, `engineering`, `quality`, `aggregation`, `behavior`, `reviewer`, or `advisor` | The displayed role is incorrect |
 | `st` | string | `working`, `reviewing`, `stuck`, `stalling`, `idle`, `unknown` | No status light; it counts in none of the fleet-line groups |
 | `age` | string | time since last activity: `15s`, `4m`, `2h` | Blank age |
 | `term` | string or null | 12 characters of `0` and `1`, newest last; `null` = no signal | The activity strip is empty. The page reads each character as a terminal tick; it must agree with `st` (a stuck seat is mostly `0`) |
