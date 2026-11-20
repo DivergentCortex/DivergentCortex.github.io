@@ -1,173 +1,173 @@
 {
-  "advisor": "synapse-advisor-i21",
+  "advisor": "synapse-advisor-i1",
   "agents": [
     {
-      "id": "myelind-maestro",
-      "p": "myelindrite",
-      "prov": "claude",
-      "role": "maestro",
-      "st": "working",
-      "age": "4m",
-      "term": "111011111111",
-      "task": "#2869 Wake bridge restart sequencing",
-      "tpm": 21.4,
-      "total": 3.8
-    },
-    {
-      "id": "python-expert-i3",
-      "p": "myelindrite",
-      "prov": "codex",
-      "role": "builder",
-      "st": "working",
-      "age": "15s",
-      "term": "011111111111",
-      "task": "#2905 R3 Read-receipt index rework",
-      "tpm": 9.2,
-      "total": 1.1
-    },
-    {
-      "id": "synapse-advisor-i21",
-      "p": "myelindrite",
+      "id": "synapse-advisor-i1",
+      "p": "axon-core",
       "prov": "claude",
       "role": "advisor",
       "st": "working",
-      "age": "42s",
-      "term": "000110011011",
+      "age": "9s",
+      "term": "111011111111",
       "task": "",
-      "tpm": 4.1,
-      "total": 0.6,
-      "waiting": "Restart the wake bridge now, or after the evening sweep?",
-      "waitMsg": 18244
+      "tpm": 5.4,
+      "total": 1.8,
+      "waiting": "Reload the Axon governor daemon now to activate the UID-1000 SO_PEERCRED identity fix (#4102), or hold until the Blackwatch key rotation completes?",
+      "waitMsg": 24118
     },
     {
-      "id": "huginn-i8",
-      "p": "myelindrite",
-      "prov": "codex",
-      "role": "reviewer",
-      "st": "reviewing",
-      "age": "2m",
-      "term": "110111011111",
-      "task": "#2905 review",
-      "tpm": 12.7,
-      "total": 0.9
-    },
-    {
-      "id": "axon-maestro-i24",
-      "p": "cortex-axon",
+      "id": "axon-maestro-i4",
+      "p": "axon-core",
       "prov": "claude",
       "role": "maestro",
       "st": "working",
-      "age": "8m",
-      "term": "111111111111",
-      "task": "#3392 R1 Axon edit frictions: reload path",
-      "tpm": 18,
-      "total": 2.4
+      "age": "22s",
+      "term": "111111101111",
+      "task": "#4102 Enforce SO_PEERCRED & /proc/exe ancestry binding in tsidentity",
+      "tpm": 14.2,
+      "total": 2.3
     },
     {
-      "id": "developer-i9",
-      "p": "cortex-axon",
-      "prov": "gemini",
-      "role": "builder",
-      "st": "idle",
-      "age": "11m",
-      "term": "000000000000",
-      "task": "",
-      "tpm": 0,
-      "total": 0.3
-    },
-    {
-      "id": "livery-scrivener-i5",
-      "p": "career-vulture",
+      "id": "huginn-i2",
+      "p": "axon-core",
       "prov": "claude",
-      "role": "builder",
-      "st": "stuck",
-      "age": "13m",
-      "term": "100000000000",
-      "task": "#3401 Daily run outcome summaries",
-      "tpm": 0,
-      "total": 1.7
+      "role": "reviewer",
+      "st": "reviewing",
+      "age": "18s",
+      "term": "110111111111",
+      "task": "#4102 review",
+      "tpm": 11.8,
+      "total": 1.4
     },
     {
-      "id": "livery-sweeper-i6",
-      "p": "career-vulture",
+      "id": "muninn-i5",
+      "p": "axon-core",
+      "prov": "codex",
+      "role": "reviewer",
+      "st": "reviewing",
+      "age": "31s",
+      "term": "101111110111",
+      "task": "#4215 review",
+      "tpm": 10.6,
+      "total": 1.1
+    },
+    {
+      "id": "threat-hunter-i3",
+      "p": "blackwatch",
+      "prov": "claude",
+      "role": "maestro",
+      "st": "working",
+      "age": "14s",
+      "term": "111111111111",
+      "task": "#4208 Trace outbound TLS beacon from staging runner build-09",
+      "tpm": 19.6,
+      "total": 3.1
+    },
+    {
+      "id": "sec-analyst-i7",
+      "p": "blackwatch",
       "prov": "codex",
       "role": "builder",
       "st": "working",
-      "age": "1m",
-      "term": "101111011111",
-      "task": "#3398 Listing sweep",
-      "tpm": 7.5,
-      "total": 0.8
+      "age": "27s",
+      "term": "111011111111",
+      "task": "#4215 Revoke compromised CI deploy keys & pin eBPF execve policy",
+      "tpm": 13.4,
+      "total": 1.9
     },
     {
-      "id": "developer-i4",
-      "p": "cortex-pg-mcp",
+      "id": "orbital-physicist-i2",
+      "p": "helios-sim",
+      "prov": "gemini",
+      "role": "builder",
+      "st": "working",
+      "age": "35s",
+      "term": "110111111101",
+      "task": "#4310 Fix quaternion gimbal singularity in LEO conjunction burn solver",
+      "tpm": 16.1,
+      "total": 2.6
+    },
+    {
+      "id": "rust-compute-i6",
+      "p": "helios-sim",
+      "prov": "codex",
+      "role": "builder",
+      "st": "idle",
+      "age": "19m",
+      "term": "000000000000",
+      "task": "",
+      "tpm": 0,
+      "total": 0.7
+    },
+    {
+      "id": "dsp-kernel-i4",
+      "p": "forge-dsp",
       "prov": "claude",
       "role": "builder",
-      "st": "stalling",
-      "age": "2m",
-      "term": "111111110000",
-      "task": "#3363 Pool saturation alert threshold",
-      "tpm": 1.2,
-      "total": 1.2
+      "st": "working",
+      "age": "41s",
+      "term": "111101111111",
+      "task": "#4404 Eliminate DMA ring-buffer underrun in AVX2 spatial reverb",
+      "tpm": 15.8,
+      "total": 2.2
     },
     {
-      "id": "the-doctor-i12",
-      "p": "cortex-toolbox",
+      "id": "firmware-qa-i9",
+      "p": "forge-dsp",
+      "prov": "grok",
+      "role": "builder",
+      "st": "stuck",
+      "age": "24m",
+      "term": "100000000000",
+      "task": "#4411 Hardware-in-the-loop latency harness on Cortex-M7 devkit",
+      "tpm": 0.2,
+      "total": 3.9
+    },
+    {
+      "id": "storage-architect-i1",
+      "p": "chronicle-db",
       "prov": "codex",
       "role": "builder",
       "st": "stalling",
-      "age": "2m",
-      "term": "110100000000",
-      "task": "",
-      "tpm": 0.4,
-      "total": 0.5
+      "age": "6m",
+      "term": "111100000000",
+      "task": "#4503 Throttle leveled LSM compaction during 2M/s ingest burst",
+      "tpm": 1.1,
+      "total": 1.5
     },
     {
-      "id": "the-mentor-i11",
-      "p": "cortex-toolbox",
+      "id": "the-doctor-i8",
+      "p": "chronicle-db",
       "prov": "gemini",
       "role": "builder",
-      "st": "stalling",
-      "age": "3m",
-      "term": "101000000000",
-      "task": "",
-      "tpm": 0.3,
-      "total": 0.4
-    },
-    {
-      "id": "dowser-i7",
-      "p": "dowser-vscode",
-      "prov": "grok",
-      "role": "builder",
       "st": "unknown",
-      "age": "7m",
+      "age": "47m",
       "term": null,
       "task": "",
       "tpm": 0,
-      "total": 0.2
+      "total": 0.4
     }
   ],
   "advisor_seat": {
     "provider": "anthropic/claude · active",
     "reach": "reachable · post_to_thread",
-    "lastSeen": "2026-11-16 17:54:09"
+    "lastSeen": "2026-11-19 16:38:42"
   },
   "attention": [
     {
       "tone": "critical",
-      "meta": "career-vulture · agent",
-      "text": "livery-scrivener-i5: terminal stalled 37m, no task claimed"
+      "meta": "blackwatch · task #4208",
+      "text": "Active outbound C2 beacon isolated on build-09 (185.220.101.44:8443); egress quarantine staged"
     },
     {
       "tone": "critical",
-      "meta": "cortex-pg-mcp · agent",
-      "text": "developer-i4: terminal stalled 1h, tools stalled 3h"
+      "meta": "forge-dsp · agent",
+      "text": "firmware-qa-i9: stalled 24m on USB-JTAG lock with 3.9M session tokens burned"
     },
     {
       "tone": "warning",
-      "meta": "myelindrite · task #2630",
-      "text": "Add Codex reload and baseline controls to Agents and Comms: rework, attempt 3"
+      "meta": "axon-core · task #4102",
+      "text": "tsidentity SO_PEERCRED & /proc/exe patch in R2 Raven review; governor reload pending"
     }
   ],
   "authority": [
@@ -199,20 +199,20 @@
         "label": "refresh-skills · reload skill definitions"
       },
       {
-        "id": "status-report",
-        "label": "status-report · post a status to the thread"
+        "id": "incident-triage",
+        "label": "incident-triage · isolate host and snapshot process tree"
       },
       {
-        "id": "handoff-notes",
-        "label": "handoff-notes · write handoff before release"
+        "id": "identity-audit",
+        "label": "identity-audit · verify /proc/exe and SO_PEERCRED bindings"
       },
       {
         "id": "review-pass",
         "label": "review-pass · self-review before submitting"
       },
       {
-        "id": "frontend-echarts",
-        "label": "frontend-echarts · cortex-toolbox chart standard"
+        "id": "perf-flamegraph",
+        "label": "perf-flamegraph · capture SIMD & kernel latency profile"
       }
     ],
     "mcps": [
@@ -221,16 +221,16 @@
         "label": "synapse"
       },
       {
-        "id": "palimpsest",
-        "label": "palimpsest"
+        "id": "axon-filetools",
+        "label": "axon-filetools"
       },
       {
-        "id": "connexon",
-        "label": "connexon"
+        "id": "blackwatch-edr",
+        "label": "blackwatch-edr"
       },
       {
-        "id": "cortex-pg",
-        "label": "cortex-pg"
+        "id": "chronicle-pg",
+        "label": "chronicle-pg"
       }
     ],
     "history": [

@@ -1,0 +1,2930 @@
+{
+  "$comment": "One entry per data card on the Palimpsest page. The card and this dialog read the same returned row. Formulas, views and files were carried over from the Nov 18 sources.json and must be checked against the palimpsest-v7 view before checked_against is set. Fields: docs/CARD_INFO.md.",
+  "status_strip": {
+    "kind": "state",
+    "plain": "The engine is {engine_state}. Degraded: {degraded}. {commands_pending:count} commands are waiting.",
+    "source_line": "Read from the health record the engine writes on every tick.",
+    "request": {
+      "route": "health",
+      "params": {}
+    },
+    "freshness": {
+      "field": "engine_heartbeat_age_seconds",
+      "format": "age"
+    },
+    "state": {
+      "field": "engine_state",
+      "label": "engine"
+    },
+    "measured": [
+      {
+        "field": "engine_heartbeat_age_seconds",
+        "label": "heartbeat"
+      }
+    ],
+    "fields": [
+      {
+        "field": "last_tick_at",
+        "label": "last tick",
+        "format": "text"
+      },
+      {
+        "field": "adapters_failing",
+        "label": "adapters failing",
+        "format": "count"
+      },
+      {
+        "field": "collectors_failing",
+        "label": "collectors failing",
+        "format": "count"
+      },
+      {
+        "field": "commands_pending",
+        "label": "commands pending",
+        "format": "count"
+      },
+      {
+        "field": "degraded",
+        "label": "degraded"
+      }
+    ],
+    "view": null,
+    "view_file": null,
+    "checked_against": null,
+    "caveats": [
+      "The row does not send the threshold used to set engine_state. Palimpsest needs to add it."
+    ]
+  },
+  "usage_store": {
+    "kind": "state",
+    "plain": "The usage store is {store_state}. It holds {usage_rows:count} usage rows across {token_days:count} days.",
+    "source_line": "Read from the usage store's own record of its last rebuild.",
+    "request": {
+      "route": "usage-daily-state",
+      "params": {}
+    },
+    "freshness": {
+      "field": "refreshed_age_seconds",
+      "format": "age"
+    },
+    "state": {
+      "field": "store_state",
+      "label": "state"
+    },
+    "measured": [
+      {
+        "field": "refreshed_age_seconds",
+        "label": "refreshed",
+        "format": "age"
+      }
+    ],
+    "fields": [
+      {
+        "field": "usage_rows",
+        "label": "rows",
+        "format": "count"
+      },
+      {
+        "field": "token_days",
+        "label": "days",
+        "format": "count"
+      }
+    ],
+    "view": "api.usage_daily_state",
+    "view_file": "views/usage/75_daily_stores.sql",
+    "checked_against": null,
+    "caveats": [
+      "The row does not send the threshold used to set store_state. Palimpsest needs to add it."
+    ]
+  },
+  "cost": {
+    "kind": "value",
+    "plain": "Not reported yet. No provider view prices usage.",
+    "source_line": "Needs a price table and a cost view in Palimpsest.",
+    "request": null,
+    "freshness": null,
+    "view": null,
+    "view_file": null,
+    "checked_against": null,
+    "needs": "cost_usd (estimated USD for priced rows); priced_models (models with a price in the range); unpriced_models (models left out because they have no price)",
+    "caveats": [
+      "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: Show per-session cost as served, or wait for v7's planned cost views (views/index.md).",
+      "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
+      "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+    ]
+  },
+  "cache": {
+    "kind": "value",
+    "plain": "Not reported yet. No provider view reports cache savings.",
+    "source_line": "Needs a price table and a savings view in Palimpsest.",
+    "request": null,
+    "freshness": null,
+    "view": null,
+    "view_file": null,
+    "checked_against": null,
+    "needs": "cache_savings_usd (USD saved by cache reads); cache_read_tokens (tokens served from cache)",
+    "caveats": [
+      "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: No savings figure is served.",
+      "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
+      "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+    ]
+  },
+  "ledger": {
+    "kind": "series",
+    "plain": "On {local_date}, {source} using {exact_model} recorded {tracked_tokens:count} tracked tokens in {events:count} events.",
+    "source_line": "One row per day, source, provider, model and project from the usage store.",
+    "request": {
+      "route": "usage-daily",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "local_date",
+        "label": "date"
+      },
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "provider",
+        "label": "provider"
+      },
+      {
+        "field": "exact_model",
+        "label": "model"
+      },
+      {
+        "field": "project",
+        "label": "project"
+      },
+      {
+        "field": "events",
+        "label": "events",
+        "format": "count"
+      },
+      {
+        "field": "tracked_tokens",
+        "label": "tracked",
+        "format": "tokens"
+      },
+      {
+        "field": "total_tokens",
+        "label": "total",
+        "format": "tokens"
+      }
+    ],
+    "view": "api.usage_daily",
+    "view_file": "views/usage/30_usage_events.sql",
+    "checked_against": null,
+    "needs": "local_date (day); tracked_tokens; events; cost_usd (null until a price table exists)",
+    "caveats": [
+      "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish.",
+      "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+    ]
+  },
+  "blocks": {
+    "kind": "series",
+    "plain": "{block_type}: {blocks:count} blocks, {block_share_percent:percent} of all blocks from {first_local_date} to {last_local_date}.",
+    "source_line": "Counted from every Claude message block in the range.",
+    "request": {
+      "route": "block-composition",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "block_type"
+      },
+      {
+        "field": "blocks",
+        "label": "blocks",
+        "format": "count"
+      },
+      {
+        "field": "block_share_percent"
+      },
+      {
+        "field": "first_local_date",
+        "label": "first"
+      },
+      {
+        "field": "last_local_date",
+        "label": "last"
+      }
+    ],
+    "formula": "One row per block type for the range: blocks, subagent_blocks, block_share_percent of every block in the range, text_characters, input_characters, unmeasured_blocks (no stored length: unknown, not zero), first_local_date, last_local_date. Counts and characters, never tokens. A line copied into another file is counted once by event_uuid. A reader that shows a period reads this and never adds daily rows together.",
+    "view": "api.claude_block_composition(from, to)",
+    "view_file": "views/usage/66_claude_block_composition.sql",
+    "checked_against": null,
+    "caveats": [
+      "Claude Code only; Codex blocks are not split by type.",
+      "Route is slow (17 s first call in the capture).",
+      "Mockup card not yet wired to the sample."
+    ]
+  },
+  "agents": {
+    "kind": "series",
+    "plain": "{agent_label} used {total_tokens:tokens} tokens on {local_date} across {sessions:count} sessions.",
+    "source_line": "One row per agent, source and day, from the session records.",
+    "request": {
+      "route": "agent-usage-daily",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "local_date",
+        "label": "date"
+      },
+      {
+        "field": "agent_label",
+        "label": "agent"
+      },
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "sessions",
+        "label": "sessions",
+        "format": "count"
+      },
+      {
+        "field": "total_tokens",
+        "label": "total",
+        "format": "tokens"
+      },
+      {
+        "field": "output_share_percent",
+        "label": "output %",
+        "format": "percent"
+      }
+    ],
+    "formula": "One row per agent, source (claude_code, codex) and local day, from the session rows of api.claude_session_daily and api.codex_session_daily. Each *_share_percent is that token kind's share of the row's own share_basis_tokens (input + output + cache read + cache write). The cache write share is NULL for codex; the reasoning share is part of the output share. Formulas in the file header.",
+    "view": "api.agent_usage_daily",
+    "view_file": "views/usage/65_agent_usage_daily.sql",
+    "checked_against": null,
+    "caveats": [
+      "469 rows for 14 days; the route pages (limit/offset).",
+      "Mockup card not yet wired to the sample."
+    ]
+  },
+  "tools": {
+    "kind": "series",
+    "plain": "{agent_label} made {tool_calls:count} tool calls in the last {window_minutes} minutes.",
+    "source_line": "Counted from the transcripts over windows of 5, 30 and 60 minutes back from now.",
+    "request": {
+      "route": "agent-activity-windows",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "agent_label",
+        "label": "agent"
+      },
+      {
+        "field": "window_minutes",
+        "label": "window",
+        "format": "minutes"
+      },
+      {
+        "field": "tool_calls",
+        "label": "tool calls",
+        "format": "count"
+      },
+      {
+        "field": "usage_events",
+        "label": "events",
+        "format": "count"
+      },
+      {
+        "field": "tokens_per_minute",
+        "label": "tokens/min",
+        "format": "tokens"
+      },
+      {
+        "field": "last_activity_local",
+        "label": "last"
+      }
+    ],
+    "formula": "Per agent and window of 5, 30 and 60 minutes back from now: tool calls counted exactly from the transcripts, distinct tool names, tokens per minute of the window. Formulas in the file header.",
+    "view": "api.agent_activity_windows",
+    "view_file": "views/usage/67_agent_activity_windows.sql",
+    "checked_against": null
+  },
+  "providers": {
+    "kind": "series",
+    "plain": "{provider}'s {bucket_name} is {used_percent:percent} used. It resets {resets_at_local}.",
+    "source_line": "Read from each provider's latest quota capture.",
+    "request": {
+      "route": "provider-usage-latest",
+      "params": {}
+    },
+    "freshness": {
+      "field": "captured_age_seconds",
+      "format": "age"
+    },
+    "columns": [
+      {
+        "field": "provider",
+        "label": "provider"
+      },
+      {
+        "field": "bucket_name"
+      },
+      {
+        "field": "used_percent",
+        "format": "percent"
+      },
+      {
+        "field": "resets_at_local",
+        "label": "resets"
+      },
+      {
+        "field": "captured_age_seconds",
+        "label": "captured",
+        "format": "age"
+      }
+    ],
+    "formula": "used_percent and is_capped are derived in SQL (usage.quota_latest).",
+    "view": "api.provider_usage_latest_buckets, api.claude_usage_latest, api.provider_quota_limits",
+    "view_file": "views/usage/40_provider_usage_latest.sql",
+    "checked_against": null,
+    "caveats": [
+      "Codex plan type disagrees between sources (API.md).",
+      "Claude session row not reported since Oct 31."
+    ]
+  },
+  "live": {
+    "kind": "value",
+    "plain": "Claude's seven-day limit is {seven_day_used_percentage:percent} used. It resets {seven_day_resets_at_local}.",
+    "source_line": "Reported by Claude Code in its newest live rate-limit sample.",
+    "request": {
+      "route": "claude-rate-limits-live",
+      "params": {}
+    },
+    "freshness": {
+      "field": "sampled_age_seconds",
+      "format": "age"
+    },
+    "result": {
+      "field": "seven_day_used_percentage",
+      "label": "7-day",
+      "format": "percent"
+    },
+    "fields": [
+      {
+        "field": "five_hour_used_percentage",
+        "label": "5-hour",
+        "format": "percent"
+      },
+      {
+        "field": "five_hour_resets_at_local",
+        "label": "resets"
+      },
+      {
+        "field": "seven_day_resets_at_local",
+        "label": "resets"
+      },
+      {
+        "field": "sampled_age_seconds",
+        "label": "sampled",
+        "format": "age"
+      }
+    ],
+    "formula": "No calculation. The newest live rate-limit sample.",
+    "view": "api.claude_rate_limits_live",
+    "view_file": "views/telemetry/10_claude_context.sql",
+    "checked_against": null,
+    "caveats": [
+      "Replaces the old \"current Anthropic window\" strip, whose dates and 92% were hard-coded.",
+      "The \"Configure reset window\" button is removed (API.md: resets come from the provider)."
+    ]
+  },
+  "codexLive": {
+    "kind": "value",
+    "plain": "Codex's main limit is {rate_limit_primary_used_percent:percent} used. It resets {rate_limit_primary_resets_at_local}.",
+    "source_line": "Reported by Codex in its newest live rate-limit sample.",
+    "request": {
+      "route": "codex-rate-limits-live",
+      "params": {}
+    },
+    "freshness": {
+      "field": "sampled_age_seconds",
+      "format": "age"
+    },
+    "result": {
+      "field": "rate_limit_primary_used_percent",
+      "label": "primary",
+      "format": "percent"
+    },
+    "fields": [
+      {
+        "field": "rate_limit_plan_type",
+        "label": "plan"
+      },
+      {
+        "field": "rate_limit_primary_resets_at_local",
+        "label": "resets"
+      },
+      {
+        "field": "rate_limit_secondary_used_percent",
+        "label": "secondary",
+        "format": "percent"
+      },
+      {
+        "field": "rate_limit_secondary_resets_at_local",
+        "label": "resets"
+      },
+      {
+        "field": "sampled_age_seconds",
+        "label": "sampled",
+        "format": "age"
+      }
+    ],
+    "view": "api.codex_rate_limits_live",
+    "view_file": "views/telemetry/20_codex_context.sql",
+    "checked_against": null
+  },
+  "capTrend": {
+    "kind": "series",
+    "plain": "On {local_date}, Claude's weekly gauge rose {anthropic_week_percent_gain} points to {anthropic_week_percent_end:percent}.",
+    "source_line": "One row per day from the quota captures and the usage store.",
+    "request": {
+      "route": "cap-forensics-daily",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "local_date",
+        "label": "date"
+      },
+      {
+        "field": "anthropic_week_percent_end",
+        "label": "gauge at day end"
+      },
+      {
+        "field": "anthropic_week_percent_gain",
+        "label": "gain that day"
+      }
+    ],
+    "formula": "Same-weekday comparison: observed gauge movement, tokens per cap point, modeled gauge, coverage_state, comparison_direction. Contract in docs/CAP_FORENSICS.md.",
+    "view": "api.claude_cap_forensics_daily(from, to)",
+    "view_file": "views/usage/70_cap_forensics.sql",
+    "checked_against": null,
+    "caveats": [
+      "Overlapping weeks and the daily reset flag are wrong in v7 (API.md: CLI prints the same reset as 11:59pm and 12am).",
+      "Gauge missing Oct 24–26; mid-week gauge drops not explained.",
+      "Mockup card not yet wired."
+    ]
+  },
+  "capacity": {
+    "kind": "series",
+    "plain": "In the week of {week_start_local_date}, about {implied_week_capacity_tokens:tokens} tokens would fill the weekly cap.",
+    "source_line": "Worked out per week from the tokens used and how far the weekly gauge moved.",
+    "request": {
+      "route": "cap-forensics-weekly",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "week_start_local_date"
+      },
+      {
+        "field": "implied_week_capacity_tokens",
+        "label": "implied_week_capacity_tokens",
+        "format": "tokens"
+      }
+    ],
+    "formula": "implied_week_capacity_tokens and outage days per week, as defined in the file and docs/CAP_FORENSICS.md (it divides by the week's peak gauge, 70_cap_forensics.sql:301).",
+    "view": "api.claude_cap_forensics_weekly(from, to)",
+    "view_file": "views/usage/70_cap_forensics.sql",
+    "checked_against": null,
+    "caveats": [
+      "A week with collector outage days is marked in week_state; do not compare it."
+    ]
+  },
+  "windows": {
+    "kind": "series",
+    "plain": "{provider} had no quota reading for {gap_seconds:duration}, from {gap_started_local} to {gap_ended_local}.",
+    "source_line": "Every stretch with no stored quota reading, from the capture times.",
+    "request": {
+      "route": "provider-quota-capture-gaps",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "provider",
+        "label": "provider"
+      },
+      {
+        "field": "gap_started_local",
+        "label": "from"
+      },
+      {
+        "field": "gap_ended_local",
+        "label": "to"
+      },
+      {
+        "field": "gap_seconds",
+        "label": "length",
+        "format": "duration"
+      }
+    ],
+    "formula": "Every stretch longer than 150 s with no stored quota reading, by the time each reading was taken.",
+    "view": "api.provider_quota_capture_gaps",
+    "view_file": "views/usage/40_provider_usage_latest.sql",
+    "checked_against": null,
+    "caveats": [
+      "Gaps line up with engine restarts (API.md)."
+    ]
+  },
+  "count_conversations": {
+    "kind": "series",
+    "plain": "{source} holds {records:count} records in {files:count} files, from {first_local_date} to {last_local_date}.",
+    "source_line": "One row per archive source, from the indexed files.",
+    "request": {
+      "route": "corpus-coverage",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "source",
+        "label": "lane"
+      },
+      {
+        "field": "files",
+        "label": "files",
+        "format": "count"
+      },
+      {
+        "field": "records",
+        "label": "records",
+        "format": "count"
+      },
+      {
+        "field": "first_local_date",
+        "label": "first"
+      },
+      {
+        "field": "last_local_date",
+        "label": "last"
+      }
+    ],
+    "formula": "Per corpus lane: files, records, date span and the inventory's own file count. No calculation.",
+    "view": "api.corpus_coverage",
+    "view_file": "views/corpus/10_corpus.sql",
+    "checked_against": null,
+    "caveats": [
+      "Show per lane. There is no all-lane total; don't add the lanes. /api/claude/sessions available (6,776) is the Claude session count."
+    ]
+  },
+  "convs": {
+    "kind": "series",
+    "plain": "This conversation started {first_local_date}, has {messages:count} messages and used {total_tokens:tokens} tokens.",
+    "source_line": "One row per Cortex conversation in the archive.",
+    "request": {
+      "route": "corpus-cortex-sessions",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "first_local_date",
+        "label": "date"
+      },
+      {
+        "field": "last_model",
+        "label": "model"
+      },
+      {
+        "field": "messages",
+        "label": "messages",
+        "format": "count"
+      },
+      {
+        "field": "compactions",
+        "label": "compactions",
+        "format": "count"
+      },
+      {
+        "field": "total_tokens",
+        "label": "tokens",
+        "format": "tokens"
+      },
+      {
+        "field": "source_cost_usd",
+        "label": "cost (as the stream reported it)",
+        "format": "usd"
+      }
+    ],
+    "formula": "No calculation. Other lanes: /api/corpus/claude-desktop-conversations, /api/corpus/chatgpt-conversations, /api/corpus/perplexity-conversations; Claude Code sessions: /api/claude/sessions.",
+    "view": "api.corpus_cortex_sessions",
+    "view_file": "views/corpus/10_corpus.sql",
+    "checked_against": null,
+    "caveats": [
+      "corpus-cortex-sessions covers Cortex sessions only; claude-sessions is 6.5 MB with no paging and needs limit/offset.",
+      "The eight corpus message routes are left out of the samples on purpose (chat text)."
+    ]
+  },
+  "adapterTile": {
+    "kind": "series",
+    "plain": "The {source} adapter is {adapter_state} and {percent_done:percent} through its files. Its data is {freshness}.",
+    "source_line": "One row per adapter, from the engine's sweep records.",
+    "request": {
+      "route": "adapter-status",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "percent_done",
+        "format": "percent"
+      },
+      {
+        "field": "adapter_state"
+      },
+      {
+        "field": "freshness"
+      },
+      {
+        "field": "last_failure_at",
+        "label": "last failure"
+      }
+    ],
+    "formula": "One row per adapter. Formulas and thresholds in the file header.",
+    "view": "api.adapter_status",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null,
+    "caveats": [
+      "The tile colour is still decided in the mockup page (failures_since_success > 0 → red, freshness ≠ current → amber). That rule belongs in the view as a tone or severity column; the page must only map it to a colour.",
+      "claude_code reads 11.4% because it was mid-sweep (processing) when the sample was captured; that is real, not an error."
+    ]
+  },
+  "collectors": {
+    "kind": "series",
+    "plain": "The {collector} collector is {collector_state}. Its last capture was {since_capture_seconds:age}.",
+    "source_line": "One row per collector, from its run records.",
+    "request": {
+      "route": "collector-status",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "collector"
+      },
+      {
+        "field": "collector_state"
+      },
+      {
+        "field": "freshness"
+      },
+      {
+        "field": "since_capture_seconds",
+        "label": "captured",
+        "format": "age"
+      },
+      {
+        "field": "consecutive_failures",
+        "label": "failures",
+        "format": "count"
+      }
+    ],
+    "view": "api.collector_status",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null
+  },
+  "audit": {
+    "kind": "series",
+    "plain": "A {trigger} sweep of {source} is {sweep_state}: {files_done:count} files read, {rows_inserted:count} rows added.",
+    "source_line": "One row per sweep, newest first.",
+    "request": {
+      "route": "sweeps",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "trigger",
+        "label": "trigger"
+      },
+      {
+        "field": "sweep_state",
+        "label": "state"
+      },
+      {
+        "field": "files_done",
+        "label": "files",
+        "format": "count"
+      },
+      {
+        "field": "rows_inserted",
+        "label": "rows",
+        "format": "count"
+      },
+      {
+        "field": "files_failed",
+        "label": "failed",
+        "format": "count"
+      },
+      {
+        "field": "duration_seconds",
+        "label": "took",
+        "format": "duration"
+      }
+    ],
+    "formula": "Also api.engine_commands, api.ingest_failures, api.source_file_changes and api.source_keys from the same file.",
+    "view": "api.sweeps",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null,
+    "caveats": [
+      "Also reads engine-commands, ingest-failures, source-file-changes and source-keys; each tile's dialog will name its own route once wired.",
+      "Mockup tiles still show placeholder counts."
+    ]
+  },
+  "commands": {
+    "kind": "series",
+    "plain": "{command} for {source} is {command_state}. It was requested {requested_at}.",
+    "source_line": "One row per engine command, newest first.",
+    "request": {
+      "route": "engine-commands",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "command",
+        "label": "command"
+      },
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "command_state",
+        "label": "state"
+      },
+      {
+        "field": "requested_at",
+        "label": "requested"
+      },
+      {
+        "field": "rows_inserted",
+        "label": "rows",
+        "format": "count"
+      }
+    ],
+    "view": "api.engine_commands",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null
+  },
+  "failures": {
+    "kind": "series",
+    "plain": "{source} failed at {failed_at}: {reason}",
+    "source_line": "One row per file the engine could not read, newest first.",
+    "request": {
+      "route": "ingest-failures",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "source",
+        "label": "source"
+      },
+      {
+        "field": "failed_at",
+        "label": "when"
+      },
+      {
+        "field": "reason",
+        "label": "reason"
+      }
+    ],
+    "view": "api.ingest_failures",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null
+  },
+  "health": {
+    "kind": "state",
+    "plain": "The engine is {engine_state}. {adapters_failing:count} adapters and {collectors_failing:count} collectors are failing.",
+    "source_line": "Read from the health record the engine writes on every tick.",
+    "request": {
+      "route": "health",
+      "params": {}
+    },
+    "freshness": {
+      "field": "engine_heartbeat_age_seconds",
+      "format": "age"
+    },
+    "state": {
+      "field": "engine_state",
+      "label": "engine"
+    },
+    "measured": [
+      {
+        "field": "engine_heartbeat_age_seconds",
+        "label": "heartbeat",
+        "format": "age"
+      },
+      {
+        "field": "adapters_failing",
+        "label": "adapters failing",
+        "format": "count"
+      },
+      {
+        "field": "collectors_failing",
+        "label": "collectors failing",
+        "format": "count"
+      }
+    ],
+    "fields": [
+      {
+        "field": "degraded",
+        "label": "degraded"
+      },
+      {
+        "field": "adapters_processing",
+        "label": "adapters processing",
+        "format": "count"
+      },
+      {
+        "field": "commands_orphaned",
+        "label": "commands orphaned",
+        "format": "count"
+      },
+      {
+        "field": "migrations_applied",
+        "label": "migrations",
+        "format": "count"
+      },
+      {
+        "field": "latest_migration",
+        "label": "latest"
+      }
+    ],
+    "formula": "Every operational state derived in SQL from ops.engine_runs, ops.sweeps, ops.collector_runs and ops.ingest_failures; thresholds in the file header.",
+    "view": "api.health",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null,
+    "caveats": [
+      "The row does not send the threshold used to set engine_state. Palimpsest needs to add it."
+    ]
+  },
+  "sys_services": {
+    "kind": "series",
+    "plain": "{component} is {state}. Its last activity was {last_activity_at}.",
+    "source_line": "One row per component: the API, the engine, each adapter and each collector.",
+    "request": {
+      "route": "component-health",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "component"
+      },
+      {
+        "field": "state"
+      },
+      {
+        "field": "kind"
+      },
+      {
+        "field": "last_activity_at",
+        "label": "last"
+      }
+    ],
+    "formula": "No calculation. One row per component (api, engine, every adapter, every collector), each with its own state.",
+    "view": "api.component_health",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null,
+    "caveats": [
+      "Show each component's state as a row or light. There is no \"N of M healthy\" count; don't compute one.",
+      "The number on the card is a placeholder from the old screens until this card is wired.",
+      "component-health sends rows only; the two counts must be added to the view."
+    ]
+  },
+  "alerts": {
+    "kind": "series",
+    "plain": "{severity} alert: {alert_kind} in {project}, seen {observed_at}.",
+    "source_line": "Raised by Palimpsest from the Claude Code session records.",
+    "request": {
+      "route": "claude-alerts",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "alert_kind",
+        "label": "kind"
+      },
+      {
+        "field": "severity",
+        "label": "severity"
+      },
+      {
+        "field": "project",
+        "label": "project"
+      },
+      {
+        "field": "observed_at",
+        "label": "when"
+      }
+    ],
+    "formula": "Thresholds in the file header (context high 75 % and critical 90 %, compaction storm 3 in an hour, burn above the session's own p95). Token-check alerts come from api.claude_token_check_alerts (views/usage/80_token_checks.sql).",
+    "view": "api.claude_alerts",
+    "view_file": "views/usage/60_claude_monitoring.sql",
+    "checked_against": null,
+    "caveats": [
+      "claude-alerts times out (EXPLAIN plan in scripts/palimpsest-explain/), so only token-check alerts have a sample.",
+      "Field list for claude-alerts is from INDEX.md, not a sample."
+    ]
+  },
+  "tokenAlerts": {
+    "kind": "series",
+    "plain": "{exact_model}: {alert_kind}, a shift of {text_only_median_shift_tokens:count} tokens, seen {observed_on}.",
+    "source_line": "Raised by Palimpsest when a model's token counts change.",
+    "request": {
+      "route": "claude-token-check-alerts",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "exact_model",
+        "label": "model"
+      },
+      {
+        "field": "alert_kind",
+        "label": "kind"
+      },
+      {
+        "field": "text_only_median_shift_tokens",
+        "label": "shift",
+        "format": "tokens"
+      },
+      {
+        "field": "observed_on",
+        "label": "on"
+      }
+    ],
+    "view": "api.claude_token_check_alerts",
+    "view_file": "views/usage/80_token_checks.sql",
+    "checked_against": null
+  },
+  "sys_node": {
+    "kind": "series",
+    "plain": "Engine run {run_id} started {started_at}. It is {engine_state} after {sweeps:count} sweeps.",
+    "source_line": "One row per engine run, newest first.",
+    "request": {
+      "route": "engine-runs",
+      "params": {}
+    },
+    "freshness": null,
+    "columns": [
+      {
+        "field": "run_id",
+        "label": "run"
+      },
+      {
+        "field": "engine_state",
+        "label": "state"
+      },
+      {
+        "field": "started_at",
+        "label": "started"
+      },
+      {
+        "field": "engine_version",
+        "label": "version"
+      },
+      {
+        "field": "sweeps",
+        "label": "sweeps",
+        "format": "count"
+      }
+    ],
+    "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
+    "view": "api.engine_runs",
+    "view_file": "views/ops/20_operations.sql",
+    "checked_against": null
+  },
+  "$panel_descriptions": {
+    "trend": "Total tokens per day for each selected source, stacked. Days with no indexed activity are gaps, never drawn as zero. Click a day to see which models used those tokens.",
+    "daily": "Captured daily tracked tokens by provider and source. The sample covers the range shown; changing the filters does not refetch it.",
+    "cost": "Captured estimated daily cost by provider. Prices are not reported in this capture.",
+    "models": "Captured provider-reported cost by model. This capture does not report model prices, so costs are not reported.",
+    "flow": "Captured tracked tokens by source and model. The sample covers the range shown; changing the filters does not refetch it.",
+    "calendar": "Captured daily tokens for 13 weeks. The provider supplies each day's shade; days without a total are not reported.",
+    "streams": "Captured daily tracked tokens for the provider-ranked models. The sample covers the range shown; changing the filters does not refetch it.",
+    "blocks": "What conversations in range are made of: message-level block types, by count. Click a type to see which sources produced it.",
+    "tools": "Share of tool calls in range that succeeded, returned an error, or were blocked by a hook. Click an outcome for the tools behind it.",
+    "hooks": "Hook activity in range: total fires, context injections, blocks and hook errors, then fires by hook event.",
+    "agents": "Sub-agent dispatches in range, most frequent first. Click an agent for its success rate and runtime, with sample counts.",
+    "projects": "Tokens per project over the range. Click a project for its daily tokens.",
+    "ledger": "One row per day: tokens, turns, estimated cost and the day’s share of the range total. This replaces the old Anthropic token week table and covers every source.",
+    "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
+    "capTrend": "Anthropic-reported usage for the 4-hour session and the 7-day week, as captured every 15 minutes. Gaps are missed captures.",
+    "weeks": "Each week from Sunday: Anthropic’s reported closing gauge against Palimpsest’s estimate from its own token evidence, with tokens per day underneath. Days that have not happened are empty, not zero.",
+    "capacity": "Implied weekly capacity in tokens (tokens used divided by reported week %) against the reported week %. Steps are where the implied capacity changed.",
+    "windows": "Each 15-minute capture window: the cap reading at start and end, CLI request counts and the corpus evidence inside it. Flagged windows had a cost spike or a cap jump.",
+    "cliUsage": "What Claude’s own /usage report says drove the last 7 days: share of requests by MCP server, skill, subagent and plugin.",
+    "dbTables": "Row counts per table in the Palimpsest database."
+  },
+  "$showcase_cards": {
+    "range": {
+      "title": "Date range",
+      "status": "proposed",
+      "route": "usage-summary",
+      "sql_view": null,
+      "shows": "The recorded range for the captured usage data.",
+      "read": "The range controls change the example panels. The captured usage sample is not refetched for the selected range.",
+      "fields": [
+        {
+          "name": "from",
+          "meaning": ""
+        },
+        {
+          "name": "to",
+          "meaning": ""
+        }
+      ],
+      "formula": "The captured summary reports its recorded from and to dates. No range calculation is shown here.",
+      "filters": "The selected range does not currently filter the captured usage requests.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [
+        "The displayed dates come from the example usage summary. Changing the range does not refetch captured data."
+      ],
+      "sql_file": null,
+      "wired": false
+    },
+    "cost": {
+      "title": "Est. generation cost",
+      "status": "proposed",
+      "route": "usage-summary",
+      "sql_view": null,
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "shows": "What the selected usage would cost at list API prices, for models that have a price.",
+      "read": "Sodium (amber) = money. \"not reported\" means the server has no price table, not that the cost is zero.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "caveats": [
+        "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: Show per-session cost as served, or wait for v7's planned cost views (views/index.md).",
+        "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
+        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "cost_usd (estimated USD for priced rows); priced_models (models with a price in the range); unpriced_models (models left out because they have no price)"
+    },
+    "tokens": {
+      "title": "Tracked tokens",
+      "status": "proposed",
+      "route": "usage-summary",
+      "sql_view": null,
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "open": "Comes from the proposed usage-summary route. The sample shown is built from usage-daily rows to show the shape.",
+      "shows": "Input plus output tokens recorded by every indexed source in the range.",
+      "read": "Frost = tokens. Cache reads and writes are excluded here because they dwarf real work (one Claude row: 176,510 tracked vs 134,377,250 total).",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "caveats": [
+        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Show the rows as served (ledger), or drop the range total.",
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "tracked_tokens (input_tokens + output_tokens, summed); sources (distinct sources with rows in range); projects (distinct projects with rows in range)"
+    },
+    "events": {
+      "title": "Usage events",
+      "status": "proposed",
+      "route": "usage-summary",
+      "sql_view": null,
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "open": "Comes from the proposed usage-summary route. The sample shown is built from usage-daily rows to show the shape.",
+      "shows": "How many token-usage entries the transcripts recorded in the range.",
+      "read": "Violet = counts. One event is one assistant turn that reported a usage block.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "caveats": [
+        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Show the rows as served, or drop the range total.",
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "events (count of usage entries); events_without_total (entries whose usage block had no total (counted, tokens unknown))"
+    },
+    "cache": {
+      "title": "Cache savings",
+      "status": "proposed",
+      "route": "usage-summary",
+      "sql_view": null,
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "open": "Same price table as cost. Shows \"not reported\" until it exists.",
+      "shows": "What cached reads saved compared with paying the normal input price for the same tokens.",
+      "read": "Green = savings. \"not reported\" means no price table, not zero savings.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "caveats": [
+        "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: No savings figure is served.",
+        "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
+        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "cache_savings_usd (USD saved by cache reads); cache_read_tokens (tokens served from cache)"
+    },
+    "trend": {
+      "title": "Token usage",
+      "status": "proposed",
+      "route": "usage-daily-by-source",
+      "sql_view": null,
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "open": "Proposed route usage-daily?group_by=source. The sample shown is built from usage-daily rows to show the shape; grouping belongs in the view.",
+      "shows": "Tracked tokens per day, one coloured band per source, stacked.",
+      "read": "The top edge of the stack is the day's total. Turn a source off with its chip; the chart hides that row, it does not recalculate.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "caveats": [
+        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Chart the rows as served, or use /api/agent/usage-daily (per agent, source and day, with total_tokens and shares).",
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "usage_lane (provider · source, so DeepSeek inside Claude Code is its own band); local_date[] (shared date axis); tracked_tokens[] (tokens per day, null = no rows that day)"
+    },
+    "daily": {
+      "title": "Daily breakdown",
+      "status": "live",
+      "wired": true,
+      "route": "usage-daily-by-lane",
+      "sql_view": "api.usage_daily_by_lane",
+      "shows": "Captured daily tracked tokens by provider and source.",
+      "read": "Each bar shows the returned token counts for the captured day and lanes.",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": "Day for this example row."
+        },
+        {
+          "name": "usage_lane",
+          "meaning": "Provider and source for this row."
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "Tracked tokens on that day."
+        },
+        {
+          "name": "lane_tracked_tokens",
+          "meaning": "Tracked tokens for this lane over the range."
+        },
+        {
+          "name": "calendar_days",
+          "meaning": "Calendar days in the range."
+        },
+        {
+          "name": "tracked_tokens_avg_per_day",
+          "meaning": "Provider-reported average per day for this lane."
+        }
+      ],
+      "formula": "The provider returns each day's tracked tokens and the lane average. The page does not calculate them.",
+      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "Technical fields show one example row, not a total for the whole chart."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "models": {
+      "title": "Top models by cost",
+      "status": "live",
+      "wired": true,
+      "route": "usage-models",
+      "sql_view": "api.usage_models",
+      "shows": "Captured estimated costs by provider and model.",
+      "read": "The provider supplies each model cost and its rank. A model with no price has no reported cost.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": "Provider for this example row."
+        },
+        {
+          "name": "exact_model",
+          "meaning": "Model for this example row."
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "Tracked tokens for the model."
+        },
+        {
+          "name": "cost_usd",
+          "meaning": "Provider-reported estimated cost."
+        },
+        {
+          "name": "is_priced",
+          "meaning": "Whether a price was available."
+        },
+        {
+          "name": "cost_rank",
+          "meaning": "Provider-reported cost rank."
+        }
+      ],
+      "formula": "The provider sums the daily priced costs for a model and rounds the result to four decimal places.",
+      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "The captured model-price list is empty; the captured model costs are not reported. Technical fields show one example row."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "flow": {
+      "title": "Token flow",
+      "status": "live",
+      "wired": true,
+      "route": "usage-flow",
+      "sql_view": "api.usage_flow",
+      "shows": "Tracked tokens by source and model for the captured range.",
+      "read": "Each link shows the provider-reported token count for one source and model. A missing model is not reported.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": "Source for this example row."
+        },
+        {
+          "name": "provider",
+          "meaning": "Provider for this example row."
+        },
+        {
+          "name": "exact_model",
+          "meaning": "Model for this example row."
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "Tracked tokens for this source and model."
+        }
+      ],
+      "formula": "The provider returns tracked token totals for each source and model. The page does not sum them.",
+      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "Technical fields show one example row, not a total for the whole chart."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "calendar": {
+      "title": "Usage calendar",
+      "status": "live",
+      "wired": true,
+      "route": "usage-calendar",
+      "sql_view": "api.usage_calendar",
+      "shows": "The 91-day captured usage calendar and its busiest day.",
+      "read": "Each square is one day. Its shade is the intensity band returned by the provider.",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": "Date of the busiest day."
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "Tracked tokens for that day."
+        },
+        {
+          "name": "intensity_band",
+          "meaning": "Provider-reported display band."
+        },
+        {
+          "name": "busiest_day_tracked_tokens",
+          "meaning": "Tracked tokens on the busiest day."
+        }
+      ],
+      "formula": "The provider divides tracked tokens into five bands relative to the busiest day; missing days have band 0.",
+      "filters": "This captured sample has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "Days without usage are not reported as token totals. The shade is the provider-reported band."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "streams": {
+      "title": "Model streams",
+      "status": "live",
+      "wired": true,
+      "route": "usage-model-streams",
+      "sql_view": "api.usage_model_streams",
+      "shows": "Captured daily tracked tokens for the provider-ranked models.",
+      "read": "Each stream shows the tracked token count returned for a model on each day.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": "Provider for this example row."
+        },
+        {
+          "name": "exact_model",
+          "meaning": "Model for this example row."
+        },
+        {
+          "name": "local_date",
+          "meaning": "Day for this example row."
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "Tracked tokens for that model and day."
+        },
+        {
+          "name": "model_rank",
+          "meaning": "Provider-reported rank."
+        }
+      ],
+      "formula": "The provider reports tracked token totals for each model and day. The page does not calculate these totals.",
+      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "Technical fields show one example row, not a total for the whole chart."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "blocks": {
+      "title": "Block composition",
+      "status": "live",
+      "wired": false,
+      "route": "block-composition",
+      "sql_view": "api.claude_block_composition(from, to)",
+      "shows": "What Claude Code transcripts are made of: text, thinking, tool calls, tool results and so on.",
+      "read": "Each petal is one block type; its share is block_share_percent from the server.",
+      "fields": [
+        {
+          "name": "block_type",
+          "meaning": "kind of content block"
+        },
+        {
+          "name": "blocks",
+          "meaning": "count in range"
+        }
+      ],
+      "formula": "One row per block type for the range: blocks, subagent_blocks, block_share_percent of every block in the range, text_characters, input_characters, unmeasured_blocks (no stored length: unknown, not zero), first_local_date, last_local_date. Counts and characters, never tokens. A line copied into another file is counted once by event_uuid. A reader that shows a period reads this and never adds daily rows together.",
+      "filters": "Range only (Claude Code only).",
+      "freshness": "first_local_date and last_local_date on each row.",
+      "caveats": [
+        "Claude Code only; Codex blocks are not split by type.",
+        "Route is slow (17 s first call in the capture).",
+        "Mockup card not yet wired to the sample."
+      ],
+      "sql_file": "views/usage/66_claude_block_composition.sql"
+    },
+    "tools": {
+      "title": "Agent activity, last hour",
+      "status": "live",
+      "wired": false,
+      "route": "agent-activity-windows",
+      "sql_view": "api.agent_activity_windows",
+      "shows": "Share of tool calls that succeeded, failed or were never answered.",
+      "read": "Green ring = succeeded; red = failed; grey = unanswered.",
+      "fields": [
+        {
+          "name": "agent_label",
+          "meaning": ""
+        },
+        {
+          "name": "window_minutes",
+          "meaning": ""
+        },
+        {
+          "name": "tool_calls",
+          "meaning": ""
+        },
+        {
+          "name": "usage_events",
+          "meaning": ""
+        },
+        {
+          "name": "tokens_per_minute",
+          "meaning": ""
+        },
+        {
+          "name": "last_activity_local",
+          "meaning": ""
+        }
+      ],
+      "formula": "Per agent and window of 5, 30 and 60 minutes back from now: tool calls counted exactly from the transcripts, distinct tool names, tokens per minute of the window. Formulas in the file header.",
+      "filters": "As requested in config/api.json for agent-activity-windows.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [],
+      "sql_file": "views/usage/67_agent_activity_windows.sql"
+    },
+    "hooks": {
+      "title": "Hook activity",
+      "status": "proposed",
+      "wired": false,
+      "route": "hook-activity",
+      "sql_view": null,
+      "shows": "How often hooks ran, added context, blocked an action or errored.",
+      "read": "Amber edge = blocked (a hook stopped something); red edge = errors.",
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [
+        "What v7 serves today: nothing in v7 serves hook activity. Open decision for the operator: Drop the card, or ask the v7 owner."
+      ],
+      "sql_file": null,
+      "reads_today": null,
+      "needs": "fires (hook runs); context (runs that added context); blocked (runs that blocked the tool call); errors (runs that failed)"
+    },
+    "agents": {
+      "title": "Usage by agent",
+      "status": "live",
+      "wired": false,
+      "route": "agent-usage-daily",
+      "sql_view": "api.agent_usage_daily",
+      "shows": "Which agents used the most tokens in the range.",
+      "read": "Longest bar = heaviest agent. Shares come from the server.",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": ""
+        },
+        {
+          "name": "agent_label",
+          "meaning": "agent name"
+        },
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "sessions",
+          "meaning": "sessions"
+        },
+        {
+          "name": "total_tokens",
+          "meaning": "all tokens incl. cache"
+        },
+        {
+          "name": "output_share_percent",
+          "meaning": "share of output tokens"
+        }
+      ],
+      "formula": "One row per agent, source (claude_code, codex) and local day, from the session rows of api.claude_session_daily and api.codex_session_daily. Each *_share_percent is that token kind's share of the row's own share_basis_tokens (input + output + cache read + cache write). The cache write share is NULL for codex; the reasoning share is part of the output share. Formulas in the file header.",
+      "filters": "As requested in config/api.json for agent-usage-daily.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [
+        "469 rows for 14 days; the route pages (limit/offset).",
+        "Mockup card not yet wired to the sample."
+      ],
+      "sql_file": "views/usage/65_agent_usage_daily.sql"
+    },
+    "projects": {
+      "title": "Projects",
+      "status": "proposed",
+      "wired": false,
+      "route": "usage-by-project",
+      "sql_view": null,
+      "shows": "Tracked tokens per project in the range, ranked.",
+      "read": "Longest bar = busiest project.",
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [
+        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind; /api/claude/session-daily and /api/codex/session-daily (per session per day with project). Open decision for the operator: Show sessions per project as served, or drop the ranking.",
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+      ],
+      "sql_file": null,
+      "reads_today": "api.usage_daily",
+      "needs": "project (project path); tracked_tokens (tokens); project_rank (rank)"
+    },
+    "ledger": {
+      "title": "Daily ledger",
+      "status": "live",
+      "wired": false,
+      "route": "usage-daily",
+      "sql_view": "api.usage_daily",
+      "shows": "One line per day: tracked tokens, events and cost.",
+      "read": "Newest day first (the view's ORDER BY local_date DESC).",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": ""
+        },
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "provider",
+          "meaning": ""
+        },
+        {
+          "name": "exact_model",
+          "meaning": ""
+        },
+        {
+          "name": "project",
+          "meaning": ""
+        },
+        {
+          "name": "events",
+          "meaning": ""
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": ""
+        },
+        {
+          "name": "total_tokens",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation in the page. Any computed column is defined in views/usage/30_usage_events.sql (see its header).",
+      "filters": "As requested in config/api.json for usage-daily.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "caveats": [
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish.",
+        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+      ],
+      "sql_file": "views/usage/30_usage_events.sql",
+      "reads_today": "api.usage_daily",
+      "needs": "local_date (day); tracked_tokens; events; cost_usd (null until a price table exists)"
+    },
+    "capTrend": {
+      "title": "Claude weekly gauge by day",
+      "status": "live",
+      "wired": false,
+      "route": "cap-forensics-daily",
+      "sql_view": "api.claude_cap_forensics_daily(from, to)",
+      "shows": "Claude's weekly cap meter at the end of each day, against Palimpsest's own token count for that day.",
+      "read": "Line = Anthropic's week percent; a gap = a day with no capture.",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": "day"
+        },
+        {
+          "name": "anthropic_week_percent_end",
+          "meaning": "cap meter at last capture"
+        },
+        {
+          "name": "anthropic_week_percent_gain",
+          "meaning": "end − start that day"
+        }
+      ],
+      "formula": "Same-weekday comparison: observed gauge movement, tokens per cap point, modeled gauge, coverage_state, comparison_direction. Contract in docs/CAP_FORENSICS.md.",
+      "filters": "30 days, Claude only.",
+      "freshness": "last_captured_at on each row.",
+      "caveats": [
+        "Overlapping weeks and the daily reset flag are wrong in v7 (API.md: CLI prints the same reset as 11:59pm and 12am).",
+        "Gauge missing Oct 24–26; mid-week gauge drops not explained.",
+        "Mockup card not yet wired."
+      ],
+      "sql_file": "views/usage/70_cap_forensics.sql"
+    },
+    "weeks": {
+      "title": "Same-weekday comparison",
+      "status": "live",
+      "wired": false,
+      "route": "cap-forensics-daily",
+      "sql_view": "api.claude_cap_forensics_daily",
+      "shows": "Each weekday compared with the same weekday last week: cap gained and tokens used.",
+      "read": "Up arrow = more cap per token than last week.",
+      "fields": [
+        {
+          "name": "prior_same_weekday_date",
+          "meaning": ""
+        },
+        {
+          "name": "prior_anthropic_week_percent_gain",
+          "meaning": ""
+        },
+        {
+          "name": "prior_palimpsest_total_tokens",
+          "meaning": ""
+        },
+        {
+          "name": "comparison_direction",
+          "meaning": "up / down / flat, set in the view"
+        },
+        {
+          "name": "week_comparison_ready_day_count",
+          "meaning": ""
+        }
+      ],
+      "formula": "Same-weekday comparison and comparison_direction are set in the view. Contract in docs/CAP_FORENSICS.md.",
+      "filters": "4 weeks.",
+      "freshness": "last_captured_at.",
+      "caveats": [
+        "Inherits the overlapping-week bug above."
+      ],
+      "sql_file": "views/usage/70_cap_forensics.sql"
+    },
+    "capacity": {
+      "title": "Implied week capacity",
+      "status": "live",
+      "wired": false,
+      "route": "cap-forensics-weekly",
+      "sql_view": "api.claude_cap_forensics_weekly(from, to)",
+      "shows": "How many tokens a full Claude week would allow, judged from how fast the meter moved.",
+      "read": "Bars = implied capacity per week; state shows whether the week has enough data.",
+      "fields": [
+        {
+          "name": "week_start_local_date",
+          "meaning": ""
+        },
+        {
+          "name": "implied_week_capacity_tokens",
+          "meaning": "tokens_per_cap_point × 100"
+        }
+      ],
+      "formula": "implied_week_capacity_tokens and outage days per week, as defined in the file and docs/CAP_FORENSICS.md (it divides by the week's peak gauge, 70_cap_forensics.sql:301).",
+      "filters": "Weeks from Aug 1.",
+      "freshness": "week_end_local_date.",
+      "caveats": [
+        "A week with collector outage days is marked in week_state; do not compare it."
+      ],
+      "sql_file": "views/usage/70_cap_forensics.sql"
+    },
+    "windows": {
+      "title": "Capture gaps",
+      "status": "live",
+      "wired": false,
+      "route": "provider-quota-capture-gaps",
+      "sql_view": "api.provider_quota_capture_gaps",
+      "shows": "Times the quota collector missed its 15-minute capture.",
+      "read": "Each row is one gap: when it started, ended and how long.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": ""
+        },
+        {
+          "name": "gap_started_local",
+          "meaning": ""
+        },
+        {
+          "name": "gap_ended_local",
+          "meaning": ""
+        },
+        {
+          "name": "gap_seconds",
+          "meaning": "length of the gap"
+        }
+      ],
+      "formula": "Every stretch longer than 150 s with no stored quota reading, by the time each reading was taken.",
+      "filters": "14 days.",
+      "freshness": "gap_ended_local of the newest row.",
+      "caveats": [
+        "Gaps line up with engine restarts (API.md)."
+      ],
+      "sql_file": "views/usage/40_provider_usage_latest.sql"
+    },
+    "cliUsage": {
+      "title": "Claude /usage report",
+      "status": "live",
+      "wired": false,
+      "route": "claude-usage-latest",
+      "sql_view": "api.claude_usage_latest",
+      "shows": "The last /usage report Claude Code printed: quota windows and what used them.",
+      "read": "Bars = share of requests per item, as the CLI printed it.",
+      "fields": [
+        {
+          "name": "latest",
+          "meaning": "capture time and status"
+        },
+        {
+          "name": "quota",
+          "meaning": "quota block"
+        },
+        {
+          "name": "windows",
+          "meaning": "quota windows"
+        },
+        {
+          "name": "behaviors",
+          "meaning": "behaviour lines"
+        },
+        {
+          "name": "items",
+          "meaning": "per-item shares"
+        }
+      ],
+      "formula": "The latest reading with reading_since and the week start and end; quota, windows, window behaviors and window items come from api.claude_usage_latest_quota, _windows, _window_behaviors and _window_items.",
+      "filters": "Latest capture.",
+      "freshness": "latest.captured_at.",
+      "caveats": [
+        "Response is nested objects, not rows; it carries no returned/available/complete fields."
+      ],
+      "sql_file": "views/usage/40_provider_usage_latest.sql"
+    },
+    "dbTables": {
+      "title": "Table rows",
+      "status": "proposed",
+      "wired": false,
+      "route": "db-tables",
+      "sql_view": null,
+      "shows": "Rows and size of each Palimpsest database table.",
+      "read": "Longest bar = biggest table.",
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "filters": "None.",
+      "freshness": "Read on request.",
+      "caveats": [
+        "What v7 serves today: nothing in v7 serves table sizes. Open decision for the operator: Drop the card, or ask the v7 owner."
+      ],
+      "sql_file": null,
+      "reads_today": null,
+      "needs": "table_name; rows_estimate (pg_class.reltuples); total_bytes (pg_total_relation_size)"
+    },
+    "providers": {
+      "title": "Provider quota buckets",
+      "status": "live",
+      "route": "provider-usage-latest",
+      "sql_view": "api.provider_usage_latest_buckets, api.claude_usage_latest, api.provider_quota_limits",
+      "shows": "The latest quota reading for each provider bucket: how much is used and when it resets.",
+      "read": "Fill = used_percent. Red = is_capped. A stale seal = captured_age_seconds above the cadence.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": ""
+        },
+        {
+          "name": "bucket_name",
+          "meaning": "quota bucket"
+        },
+        {
+          "name": "used_percent",
+          "meaning": "percent used"
+        },
+        {
+          "name": "resets_at_local",
+          "meaning": "when it resets"
+        },
+        {
+          "name": "captured_age_seconds",
+          "meaning": "age of the reading"
+        }
+      ],
+      "formula": "used_percent and is_capped are derived in SQL (usage.quota_latest).",
+      "filters": "None.",
+      "freshness": "captured_age_seconds on each row.",
+      "caveats": [
+        "Codex plan type disagrees between sources (API.md).",
+        "Claude session row not reported since Oct 31."
+      ],
+      "sql_file": "views/usage/40_provider_usage_latest.sql",
+      "wired": true
+    },
+    "adapters": {
+      "title": "Source adapters",
+      "status": "live",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status",
+      "shows": "Every source Palimpsest reads, whether it is current and how far its last sweep got.",
+      "read": "Green = current; amber = lagging; red = failing. Click a tile for its last error and files.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "adapter_state",
+          "meaning": "idle / processing / failing"
+        },
+        {
+          "name": "freshness",
+          "meaning": "current / lagging / stale"
+        },
+        {
+          "name": "percent_done",
+          "meaning": "sweep progress"
+        },
+        {
+          "name": "files_tracked",
+          "meaning": ""
+        },
+        {
+          "name": "last_success_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_error",
+          "meaning": ""
+        },
+        {
+          "name": "failures_since_success",
+          "meaning": ""
+        },
+        {
+          "name": "ingestion_lag_seconds",
+          "meaning": "newest source change → ingested"
+        }
+      ],
+      "formula": "Adds changes_24h, last_change_at and last_change_kind. Formulas and thresholds in the file header.",
+      "filters": "None.",
+      "freshness": "since_success_seconds.",
+      "caveats": [],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "health": {
+      "title": "Health",
+      "status": "live",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "Whether the engine, adapters, collectors and command queue are healthy.",
+      "read": "Each light is one count from the server; degraded = true turns the header amber.",
+      "fields": [
+        {
+          "name": "engine_state",
+          "meaning": ""
+        },
+        {
+          "name": "engine_heartbeat_age_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "degraded",
+          "meaning": ""
+        },
+        {
+          "name": "adapters_processing",
+          "meaning": ""
+        },
+        {
+          "name": "adapters_failing",
+          "meaning": ""
+        },
+        {
+          "name": "collectors_failing",
+          "meaning": ""
+        },
+        {
+          "name": "commands_orphaned",
+          "meaning": ""
+        },
+        {
+          "name": "migrations_applied",
+          "meaning": ""
+        },
+        {
+          "name": "latest_migration",
+          "meaning": ""
+        }
+      ],
+      "formula": "Every operational state derived in SQL from ops.engine_runs, ops.sweeps, ops.collector_runs and ops.ingest_failures; thresholds in the file header.",
+      "filters": "None.",
+      "freshness": "now, last_tick_at.",
+      "caveats": [],
+      "sql_file": "views/ops/20_operations.sql",
+      "wired": true
+    },
+    "components": {
+      "title": "Components",
+      "status": "live",
+      "route": "component-health",
+      "sql_view": "api.component_health",
+      "shows": "Each engine component and its last activity.",
+      "read": "state as the server sends it.",
+      "fields": [
+        {
+          "name": "component",
+          "meaning": ""
+        },
+        {
+          "name": "kind",
+          "meaning": ""
+        },
+        {
+          "name": "state",
+          "meaning": ""
+        },
+        {
+          "name": "detail",
+          "meaning": ""
+        },
+        {
+          "name": "last_activity_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. state values seen in the samples: idle, processing, ok, running.",
+      "filters": "None.",
+      "freshness": "last_activity_at.",
+      "caveats": [],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "costProv": {
+      "title": "Cost by provider",
+      "status": "live",
+      "wired": true,
+      "route": "usage-cost-by-provider",
+      "sql_view": "api.usage_cost_by_provider",
+      "shows": "Captured estimated daily cost by provider.",
+      "read": "Each series shows provider-reported daily costs. Missing prices are not reported.",
+      "fields": [
+        {
+          "name": "local_date",
+          "meaning": "Day for this example row."
+        },
+        {
+          "name": "provider",
+          "meaning": "Provider for this example row."
+        },
+        {
+          "name": "cost_usd",
+          "meaning": "Provider-reported daily cost."
+        },
+        {
+          "name": "unpriced_tracked_tokens",
+          "meaning": "Tracked tokens without a price."
+        }
+      ],
+      "formula": "The provider sums the daily priced costs per provider. The page does not calculate the costs.",
+      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
+      "freshness": "The sample is a captured response.",
+      "caveats": [
+        "The captured model-price list is empty, so this capture does not report daily costs.",
+        "Technical fields show one example row."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
+    },
+    "audit": {
+      "title": "Sweeps",
+      "status": "live",
+      "wired": true,
+      "route": "sweeps",
+      "sql_view": "api.sweeps",
+      "shows": "Recent sweeps, engine commands, ingest failures and source file changes: the evidence that ingestion ran and what it did.",
+      "read": "Each tile opens its list. A failed sweep or orphaned command turns its tile amber or red (the state comes from the server).",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "trigger",
+          "meaning": "what started it"
+        },
+        {
+          "name": "sweep_state",
+          "meaning": ""
+        },
+        {
+          "name": "files_done",
+          "meaning": ""
+        },
+        {
+          "name": "rows_inserted",
+          "meaning": ""
+        },
+        {
+          "name": "files_failed",
+          "meaning": ""
+        },
+        {
+          "name": "duration_seconds",
+          "meaning": ""
+        }
+      ],
+      "formula": "Also api.engine_commands, api.ingest_failures, api.source_file_changes and api.source_keys from the same file.",
+      "filters": "Newest first; limit/offset paging.",
+      "freshness": "progress_at / finished_at of the newest sweep.",
+      "caveats": [
+        "Also reads engine-commands, ingest-failures, source-file-changes and source-keys; each tile's dialog will name its own route once wired.",
+        "Mockup tiles still show placeholder counts."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "alerts": {
+      "title": "Claude alerts",
+      "status": "live",
+      "wired": true,
+      "route": "claude-alerts",
+      "sql_view": "api.claude_alerts",
+      "shows": "Open problems Palimpsest found: token checks that disagree with the provider, stale collectors, failing adapters.",
+      "read": "Open / resolved tabs are a filter sent to the server. Each row's tone is the severity the server sends.",
+      "fields": [
+        {
+          "name": "alert_kind",
+          "meaning": ""
+        },
+        {
+          "name": "severity",
+          "meaning": ""
+        },
+        {
+          "name": "project",
+          "meaning": ""
+        },
+        {
+          "name": "observed_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "Thresholds in the file header (context high 75 % and critical 90 %, compaction storm 3 in an hour, burn above the session's own p95). Token-check alerts come from api.claude_token_check_alerts (views/usage/80_token_checks.sql).",
+      "filters": "status = open | resolved.",
+      "freshness": "last_seen_at.",
+      "caveats": [
+        "claude-alerts times out (EXPLAIN plan in scripts/palimpsest-explain/), so only token-check alerts have a sample.",
+        "Field list for claude-alerts is from INDEX.md, not a sample."
+      ],
+      "sql_file": "views/usage/60_claude_monitoring.sql"
+    },
+    "services": {
+      "title": "Services",
+      "status": "live",
+      "route": "component-health",
+      "sql_view": "api.component_health",
+      "shows": "The engine's running components and services, their state and last activity, with Log, Restart and Stop.",
+      "read": "Green = running, amber = degraded, red = down; the state is the server's. Restart and Stop ask twice.",
+      "fields": [
+        {
+          "name": "component",
+          "meaning": ""
+        },
+        {
+          "name": "kind",
+          "meaning": ""
+        },
+        {
+          "name": "state",
+          "meaning": ""
+        },
+        {
+          "name": "detail",
+          "meaning": ""
+        },
+        {
+          "name": "last_activity_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. state values seen in the samples: idle, processing, ok, running.",
+      "filters": "None.",
+      "freshness": "last_activity_at.",
+      "caveats": [
+        "Restart and Stop need command routes (engine-commands shows the queue; no POST route captured)."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "adapterTile": {
+      "title": "Source adapters",
+      "status": "live",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status",
+      "shows": "One source Palimpsest reads: how far its last sweep got, whether it is running, whether its data is current, and its last error.",
+      "read": "Percent and bar = last sweep progress (files done of files found). First tag = adapter_state (processing = sweeping now). Second tag = freshness. A sodium tag = the last error date; open the tile to read it. Tails are files read as they grow; documents are whole files captured by content hash.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": "adapter name"
+        },
+        {
+          "name": "percent_done",
+          "meaning": "files_done ÷ files_discovered × 100, from the view"
+        },
+        {
+          "name": "adapter_state",
+          "meaning": "idle / processing / failing"
+        },
+        {
+          "name": "freshness",
+          "meaning": "current / lagging / stale"
+        },
+        {
+          "name": "last_failure_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "One row per adapter. Formulas and thresholds in the file header.",
+      "filters": "None.",
+      "freshness": "since_success_seconds and last_sweep_finished_at.",
+      "caveats": [
+        "The tile colour is still decided in the mockup page (failures_since_success > 0 → red, freshness ≠ current → amber). That rule belongs in the view as a tone or severity column; the page must only map it to a colour.",
+        "claude_code reads 11.4% because it was mid-sweep (processing) when the sample was captured; that is real, not an error."
+      ],
+      "sql_file": "views/ops/20_operations.sql",
+      "wired": true
+    },
+    "live": {
+      "title": "Claude live limits",
+      "status": "live",
+      "route": "claude-rate-limits-live",
+      "sql_view": "api.claude_rate_limits_live",
+      "shows": "Claude's 5-hour and 7-day usage meters from the newest live sample, and when each resets.",
+      "read": "Frost = the 5-hour window, amber = the 7-day window. \"sampled\" is how old the reading is.",
+      "fields": [
+        {
+          "name": "five_hour_used_percentage",
+          "meaning": ""
+        },
+        {
+          "name": "five_hour_resets_at_local",
+          "meaning": ""
+        },
+        {
+          "name": "seven_day_used_percentage",
+          "meaning": ""
+        },
+        {
+          "name": "seven_day_resets_at_local",
+          "meaning": ""
+        },
+        {
+          "name": "sampled_age_seconds",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. The newest live rate-limit sample.",
+      "filters": "None.",
+      "freshness": "sampled_age_seconds.",
+      "caveats": [
+        "Replaces the old \"current Anthropic window\" strip, whose dates and 92% were hard-coded.",
+        "The \"Configure reset window\" button is removed (API.md: resets come from the provider)."
+      ],
+      "sql_file": "views/telemetry/10_claude_context.sql",
+      "wired": true
+    },
+    "audit_attr": {
+      "title": "Project attribution",
+      "status": "live",
+      "wired": false,
+      "route": "agent-sessions",
+      "sql_view": "api.agent_sessions",
+      "shows": "How many conversations are filed under the wrong project, and how each conversation's project was decided.",
+      "read": "The big number is the problem count (green when 0). The bar splits conversations by how their project was found: agreed with the folder they ran in, ran from a git worktree, or fell back to the session's working directory.",
+      "fields": [
+        {
+          "name": "provider_session_id",
+          "meaning": ""
+        },
+        {
+          "name": "agent_id",
+          "meaning": ""
+        },
+        {
+          "name": "provider",
+          "meaning": ""
+        },
+        {
+          "name": "project_path",
+          "meaning": ""
+        },
+        {
+          "name": "project_slug",
+          "meaning": ""
+        },
+        {
+          "name": "role",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_source",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_state",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_basis",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_confidence",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_method",
+          "meaning": ""
+        }
+      ],
+      "formula": "One row per provider session: Synapse's record first (bound), then the transcript backfill (reconstructed, provider_only) with confidence and method.",
+      "filters": "None. Whole corpus.",
+      "freshness": "Newest observed_at / sampled_at in the route.",
+      "caveats": [
+        "Rows are served (available 31,125). A count by attribution_state is not served; that still needs a view. Don't page through the rows to count."
+      ],
+      "sql_file": "views/agents/10_agent_sessions.sql"
+    },
+    "audit_titles": {
+      "title": "Title quality",
+      "status": "proposed",
+      "wired": false,
+      "route": "audit-session-titles",
+      "sql_view": null,
+      "shows": "How many sessions have a weak title the Archive would show badly.",
+      "read": "Amber number = weak fallback titles. The bar splits sessions by where their title came from: a strong title, the first command, or a fallback.",
+      "fields": [],
+      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "filters": "None. Whole corpus.",
+      "freshness": "Newest observed_at / sampled_at in the route.",
+      "caveats": [
+        "What v7 serves today: nothing in v7 serves title quality. Open decision for the operator: Drop the card, or ask the v7 owner."
+      ],
+      "sql_file": null,
+      "reads_today": null,
+      "needs": "title_source (strong / command / fallback); sessions (count per title_source)"
+    },
+    "audit_subagent": {
+      "title": "Subagent metadata",
+      "status": "live",
+      "wired": false,
+      "route": "claude-context-sessions",
+      "sql_view": "api.claude_context_sessions",
+      "shows": "How many subagent transcripts have no agent name recorded.",
+      "read": "Amber number = subagents with no agent name. The bar splits subagents into named and unnamed.",
+      "fields": [
+        {
+          "name": "session_id",
+          "meaning": ""
+        },
+        {
+          "name": "agent_name",
+          "meaning": ""
+        },
+        {
+          "name": "agent_role",
+          "meaning": ""
+        },
+        {
+          "name": "attribution_state",
+          "meaning": ""
+        },
+        {
+          "name": "agent_id",
+          "meaning": ""
+        }
+      ],
+      "formula": "One row per Claude Code session with the agent from api.agent_sessions.",
+      "filters": "None. Whole corpus.",
+      "freshness": "Newest observed_at / sampled_at in the route.",
+      "caveats": [
+        "Rows are served. A count of subagents with no agent name is not served; that still needs a view."
+      ],
+      "sql_file": "views/telemetry/10_claude_context.sql"
+    },
+    "audit_fresh": {
+      "title": "Index freshness",
+      "status": "live",
+      "wired": false,
+      "route": "ingest-file-state",
+      "sql_view": "api.ingest_file_state",
+      "shows": "How many sessions were indexed with an older parser schema and may need re-indexing.",
+      "read": "The big number = sessions on an older schema. The bar splits current schema from older schemas.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "file_path",
+          "meaning": ""
+        },
+        {
+          "name": "parse_version",
+          "meaning": ""
+        },
+        {
+          "name": "generation_no",
+          "meaning": ""
+        },
+        {
+          "name": "last_ingest_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_decision",
+          "meaning": ""
+        }
+      ],
+      "formula": "One row per indexed file with its parse_version. No calculation.",
+      "filters": "None. Whole corpus.",
+      "freshness": "Newest observed_at / sampled_at in the route.",
+      "caveats": [
+        "Rows are served but the route returns every file (up to 27 MB, no paging). A count by parse_version is not served; that still needs a view."
+      ],
+      "sql_file": "views/ops/10_ingest_health.sql"
+    },
+    "count_conversations": {
+      "status": "live",
+      "wired": true,
+      "filters": "None. Whole corpus.",
+      "title": "Corpus coverage",
+      "route": "corpus-coverage",
+      "sql_view": "api.corpus_coverage",
+      "shows": "How many conversations Palimpsest has indexed across every adapter.",
+      "read": "One conversation = one session or exported chat, whatever the source calls it.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "files",
+          "meaning": ""
+        },
+        {
+          "name": "records",
+          "meaning": ""
+        },
+        {
+          "name": "first_local_date",
+          "meaning": ""
+        },
+        {
+          "name": "last_local_date",
+          "meaning": ""
+        }
+      ],
+      "formula": "Per corpus lane: files, records, date span and the inventory's own file count. No calculation.",
+      "freshness": "last_tick_at (health).",
+      "caveats": [
+        "Show per lane. There is no all-lane total; don't add the lanes. /api/claude/sessions available (6,776) is the Claude session count."
+      ],
+      "sql_file": "views/corpus/10_corpus.sql"
+    },
+    "count_message_blocks": {
+      "status": "live",
+      "wired": false,
+      "filters": "None. Whole corpus.",
+      "title": "Message blocks",
+      "route": "block-composition",
+      "sql_view": "api.claude_block_composition(from, to)",
+      "shows": "How many content blocks (text, thinking, tool calls, tool results) are indexed.",
+      "read": "A message can hold several blocks.",
+      "fields": [
+        {
+          "name": "block_type",
+          "meaning": ""
+        },
+        {
+          "name": "blocks",
+          "meaning": ""
+        },
+        {
+          "name": "subagent_blocks",
+          "meaning": ""
+        },
+        {
+          "name": "block_share_percent",
+          "meaning": ""
+        }
+      ],
+      "formula": "Per block type over the range; counted once by event_uuid. Formulas in the file header.",
+      "freshness": "last_tick_at (health).",
+      "caveats": [
+        "Claude Code only. Per type, not a single total."
+      ],
+      "sql_file": "views/usage/66_claude_block_composition.sql"
+    },
+    "count_usage_events": {
+      "status": "live",
+      "wired": false,
+      "filters": "None. Whole corpus.",
+      "title": "Usage events",
+      "route": "usage-daily-state",
+      "sql_view": "api.usage_daily_state",
+      "shows": "How many token-usage entries are indexed, all time.",
+      "read": "Same unit as the Usage page's usage events, without a date range.",
+      "fields": [
+        {
+          "name": "refreshed_at",
+          "meaning": ""
+        },
+        {
+          "name": "refreshed_age_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "usage_rows",
+          "meaning": ""
+        },
+        {
+          "name": "token_days",
+          "meaning": ""
+        },
+        {
+          "name": "usage_rows_changed",
+          "meaning": ""
+        },
+        {
+          "name": "store_state",
+          "meaning": ""
+        }
+      ],
+      "formula": "store_state (computed, current, stale) is set in the view.",
+      "freshness": "refreshed_at (usage-daily-state).",
+      "caveats": [
+        "Re-scoped to the usage store: v7 serves its rows and days and when it last refreshed, not an all-time event count."
+      ],
+      "sql_file": "views/usage/75_daily_stores.sql"
+    },
+    "count_usage_snapshots": {
+      "status": "live",
+      "wired": false,
+      "filters": "None. Whole corpus.",
+      "title": "Usage snapshots",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "How many 15-minute quota captures the collectors have stored.",
+      "read": "One snapshot = one provider reading at one time.",
+      "fields": [
+        {
+          "name": "last_quota_capture_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_anthropic_capture_at",
+          "meaning": ""
+        },
+        {
+          "name": "collectors_failing",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. From api.health.",
+      "freshness": "last_quota_capture_at (health).",
+      "caveats": [
+        "Re-scoped to capture freshness. Gaps are in /api/provider/quota-capture-gaps."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "sys_services": {
+      "status": "live",
+      "wired": true,
+      "filters": "None. Whole corpus.",
+      "title": "Components",
+      "route": "component-health",
+      "sql_view": "api.component_health",
+      "shows": "How many engine services are healthy, and the state of each.",
+      "read": "Green when every service is healthy; the note lists each service's state.",
+      "fields": [
+        {
+          "name": "component",
+          "meaning": ""
+        },
+        {
+          "name": "state",
+          "meaning": ""
+        },
+        {
+          "name": "kind",
+          "meaning": ""
+        },
+        {
+          "name": "last_activity_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. One row per component (api, engine, every adapter, every collector), each with its own state.",
+      "freshness": "last_activity_at.",
+      "caveats": [
+        "Show each component's state as a row or light. There is no \"N of M healthy\" count; don't compute one.",
+        "The number on the card is a placeholder from the old screens until this card is wired.",
+        "component-health sends rows only; the two counts must be added to the view."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "sys_open_alerts": {
+      "status": "live",
+      "wired": false,
+      "filters": "None. Whole corpus.",
+      "title": "Open alerts",
+      "route": "claude-alerts",
+      "sql_view": "api.claude_alerts",
+      "shows": "How many alerts are open, by severity.",
+      "read": "The light takes the worst open severity.",
+      "fields": [
+        {
+          "name": "alert_kind",
+          "meaning": ""
+        }
+      ],
+      "formula": "The count is the response's own available field (api.page_metadata). Kinds: context_critical, context_high, burn_excessive, compaction_storm, newest first; thresholds in the file header.",
+      "freshness": "last_seen_at.",
+      "caveats": [
+        "Token-check alerts are a second list (/api/claude/token-check-alerts) with its own available. Show the two side by side; don't add them."
+      ],
+      "sql_file": "views/usage/60_claude_monitoring.sql"
+    },
+    "sys_database": {
+      "status": "live",
+      "wired": false,
+      "filters": "None. Whole corpus.",
+      "title": "Database",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "Total database size and how many conversations it holds.",
+      "read": "Green while size is under the threshold the view sets.",
+      "fields": [
+        {
+          "name": "database",
+          "meaning": ""
+        },
+        {
+          "name": "migrations_applied",
+          "meaning": ""
+        },
+        {
+          "name": "latest_migration",
+          "meaning": ""
+        },
+        {
+          "name": "open_generations",
+          "meaning": ""
+        },
+        {
+          "name": "degraded",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. From api.health.",
+      "freshness": "Read on request.",
+      "caveats": [
+        "Re-scoped: v7 serves the database name, migrations and open generations, not size."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "sys_node": {
+      "status": "live",
+      "wired": true,
+      "filters": "None. Whole corpus.",
+      "title": "Engine runs",
+      "route": "engine-runs",
+      "sql_view": "api.engine_runs",
+      "shows": "CPU and memory of the engine process.",
+      "read": "Green while load is under the threshold the view sets.",
+      "fields": [
+        {
+          "name": "run_id",
+          "meaning": ""
+        },
+        {
+          "name": "engine_state",
+          "meaning": ""
+        },
+        {
+          "name": "started_at",
+          "meaning": ""
+        },
+        {
+          "name": "engine_version",
+          "meaning": ""
+        },
+        {
+          "name": "sweeps",
+          "meaning": ""
+        }
+      ],
+      "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
+      "freshness": "heartbeat_age_seconds (engine-runs).",
+      "caveats": [],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "convs": {
+      "title": "Cortex sessions",
+      "status": "live",
+      "wired": true,
+      "route": "corpus-cortex-sessions",
+      "sql_view": "api.corpus_cortex_sessions",
+      "shows": "Every indexed conversation, newest first, filtered by source and scope; search matches every block.",
+      "read": "Each row: title, source, date, size. Click to open it in the reader.",
+      "fields": [
+        {
+          "name": "first_local_date",
+          "meaning": ""
+        },
+        {
+          "name": "last_model",
+          "meaning": ""
+        },
+        {
+          "name": "messages",
+          "meaning": ""
+        },
+        {
+          "name": "compactions",
+          "meaning": ""
+        },
+        {
+          "name": "total_tokens",
+          "meaning": ""
+        },
+        {
+          "name": "source_cost_usd",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. Other lanes: /api/corpus/claude-desktop-conversations, /api/corpus/chatgpt-conversations, /api/corpus/perplexity-conversations; Claude Code sessions: /api/claude/sessions.",
+      "filters": "source, scope and query are sent to the route; limit/offset paging.",
+      "freshness": "last_ts of the newest row.",
+      "caveats": [
+        "corpus-cortex-sessions covers Cortex sessions only; claude-sessions is 6.5 MB with no paging and needs limit/offset.",
+        "The eight corpus message routes are left out of the samples on purpose (chat text)."
+      ],
+      "sql_file": "views/corpus/10_corpus.sql"
+    },
+    "reader": {
+      "title": "Reader",
+      "status": "live",
+      "wired": false,
+      "route": "corpus-cortex-sessions",
+      "sql_view": "api.corpus_cortex_sessions",
+      "shows": "The selected conversation, block by block, with filters for block type.",
+      "read": "Each block shows its type, time and text. Block chips filter by type; their counts come from the server.",
+      "fields": [
+        {
+          "name": "session_id",
+          "meaning": ""
+        },
+        {
+          "name": "messages",
+          "meaning": ""
+        },
+        {
+          "name": "last_model",
+          "meaning": ""
+        }
+      ],
+      "formula": "Messages per lane: /api/corpus/claude-desktop-messages, /api/corpus/chatgpt-messages, /api/corpus/perplexity-entries. No calculation.",
+      "filters": "conversation id, block type.",
+      "freshness": "last_ts.",
+      "caveats": [
+        "Cortex sessions have no messages route in v7. Message samples are withheld (conversation text)."
+      ],
+      "sql_file": null
+    },
+    "lanes": {
+      "title": "Usage lanes",
+      "status": "live",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status",
+      "shows": "Every lane the operator expects to see, and whether its tokens reach the usage view.",
+      "read": "Amber = indexed but not counted in usage.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "kind",
+          "meaning": ""
+        },
+        {
+          "name": "adapter_state",
+          "meaning": ""
+        },
+        {
+          "name": "freshness",
+          "meaning": ""
+        },
+        {
+          "name": "last_ingest_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "One row per source Palimpsest reads. No calculation.",
+      "filters": "Range.",
+      "freshness": "refreshed_at (usage-daily-state).",
+      "caveats": [
+        "Lists every lane and its freshness. Whether a lane has rows in api.usage_daily for the range is not served; don't join the two in the page.",
+        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+      ],
+      "sql_file": "views/ops/20_operations.sql",
+      "wired": false
+    },
+    "usage_store": {
+      "title": "Usage store",
+      "status": "live",
+      "wired": true,
+      "route": "usage-daily-state",
+      "sql_view": "api.usage_daily_state",
+      "sql_file": "views/usage/75_daily_stores.sql",
+      "fields": [
+        {
+          "name": "store_state",
+          "meaning": ""
+        },
+        {
+          "name": "refreshed_age_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "usage_rows",
+          "meaning": ""
+        },
+        {
+          "name": "token_days",
+          "meaning": ""
+        }
+      ],
+      "shows": "Usage store, as usage-daily-state serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/usage/75_daily_stores.sql (see its header).",
+      "filters": "As requested in config/api.json for usage-daily-state.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    },
+    "codexLive": {
+      "title": "Codex live limits",
+      "status": "live",
+      "wired": true,
+      "route": "codex-rate-limits-live",
+      "sql_view": "api.codex_rate_limits_live",
+      "sql_file": "views/telemetry/20_codex_context.sql",
+      "fields": [
+        {
+          "name": "rate_limit_plan_type",
+          "meaning": ""
+        },
+        {
+          "name": "rate_limit_primary_used_percent",
+          "meaning": ""
+        },
+        {
+          "name": "rate_limit_primary_resets_at_local",
+          "meaning": ""
+        },
+        {
+          "name": "rate_limit_secondary_used_percent",
+          "meaning": ""
+        },
+        {
+          "name": "rate_limit_secondary_resets_at_local",
+          "meaning": ""
+        },
+        {
+          "name": "sampled_age_seconds",
+          "meaning": ""
+        }
+      ],
+      "shows": "Codex live limits, as codex-rate-limits-live serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/telemetry/20_codex_context.sql (see its header).",
+      "filters": "As requested in config/api.json for codex-rate-limits-live.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    },
+    "collectors": {
+      "title": "Collectors",
+      "status": "live",
+      "wired": true,
+      "route": "collector-status",
+      "sql_view": "api.collector_status",
+      "sql_file": "views/ops/20_operations.sql",
+      "fields": [
+        {
+          "name": "collector",
+          "meaning": ""
+        },
+        {
+          "name": "collector_state",
+          "meaning": ""
+        },
+        {
+          "name": "freshness",
+          "meaning": ""
+        },
+        {
+          "name": "since_capture_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "consecutive_failures",
+          "meaning": ""
+        }
+      ],
+      "shows": "Collectors, as collector-status serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/ops/20_operations.sql (see its header).",
+      "filters": "As requested in config/api.json for collector-status.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    },
+    "commands": {
+      "title": "Engine commands",
+      "status": "live",
+      "wired": true,
+      "route": "engine-commands",
+      "sql_view": "api.engine_commands",
+      "sql_file": "views/ops/20_operations.sql",
+      "fields": [
+        {
+          "name": "command",
+          "meaning": ""
+        },
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "command_state",
+          "meaning": ""
+        },
+        {
+          "name": "requested_at",
+          "meaning": ""
+        },
+        {
+          "name": "rows_inserted",
+          "meaning": ""
+        }
+      ],
+      "shows": "Engine commands, as engine-commands serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/ops/20_operations.sql (see its header).",
+      "filters": "As requested in config/api.json for engine-commands.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    },
+    "failures": {
+      "title": "Ingest failures",
+      "status": "live",
+      "wired": true,
+      "route": "ingest-failures",
+      "sql_view": "api.ingest_failures",
+      "sql_file": "views/ops/20_operations.sql",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "failed_at",
+          "meaning": ""
+        },
+        {
+          "name": "reason",
+          "meaning": ""
+        }
+      ],
+      "shows": "Ingest failures, as ingest-failures serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/ops/20_operations.sql (see its header).",
+      "filters": "As requested in config/api.json for ingest-failures.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    },
+    "tokenAlerts": {
+      "title": "Token-check alerts",
+      "status": "live",
+      "wired": true,
+      "route": "claude-token-check-alerts",
+      "sql_view": "api.claude_token_check_alerts",
+      "sql_file": "views/usage/80_token_checks.sql",
+      "fields": [
+        {
+          "name": "exact_model",
+          "meaning": ""
+        },
+        {
+          "name": "alert_kind",
+          "meaning": ""
+        },
+        {
+          "name": "text_only_median_shift_tokens",
+          "meaning": ""
+        },
+        {
+          "name": "observed_on",
+          "meaning": ""
+        }
+      ],
+      "shows": "Token-check alerts, as claude-token-check-alerts serves it.",
+      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
+      "formula": "No calculation in the page. Any computed column is defined in views/usage/80_token_checks.sql (see its header).",
+      "filters": "As requested in config/api.json for claude-token-check-alerts.",
+      "freshness": "See the route's own timestamp fields.",
+      "caveats": []
+    }
+  },
+  "$dialog": {
+    "details": "Technical details",
+    "example_footer": "This card contains example data. Verify its source before using it.",
+    "reported_footer": "Source details are shown above; missing fields are not reported.",
+    "route_available": "configured route",
+    "route_unwired": "configured route · example value",
+    "route_proposed": "proposed route · example value"
+  }
+}

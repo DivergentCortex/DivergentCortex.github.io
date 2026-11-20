@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "site": "web/config/site.json",
+  "pages": {
+    "palimpsest": {
+      "page": "web/pages/palimpsest/mockup/Palimpsest.dc.html",
+      "endpoint": "web/pages/palimpsest/mockup/mock-endpoint.js",
+      "api": "web/pages/palimpsest/config/api.json",
+      "sources": "web/pages/palimpsest/config/sources.json",
+      "strings": "web/pages/palimpsest/config/strings.json",
+      "help": "web/pages/palimpsest/config/help.config.json",
+      "page_config": "web/pages/palimpsest/config/page.json",
+      "showcase_data": "web/pages/palimpsest/config/showcase-data.json",
+      "historical_adapter_capture": "web/pages/palimpsest/config/adapter-status-handoff.json",
+      "presentation_series": "web/pages/palimpsest/config/usage-series.json"
+    },
+    "synapse": {
+      "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
+      "config": "web/pages/synapse/config/",
+      "message_module": "web/pages/synapse/mockup/synapse-messages.mjs"
+    },
+    "myelindrite": {
+      "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",
+      "config": "web/pages/myelindrite/config/"
+    },
+    "axon": {
+      "page": "web/pages/axon/mockup/axon.dc.html"
+    }
+  }
+}

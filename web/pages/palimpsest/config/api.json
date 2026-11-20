@@ -1,5 +1,5 @@
 {
-  "$comment": "Palimpsest data wiring for the mockup. Live routes, their paths and views are copied from palimpsest-v7 api/README.md (main, read Nov 18). Samples: palimpsest-v7@78c8035, with usage-daily, usage-daily-state, provider-usage-latest and adapter-status refreshed from the 2411365 capture. mode=mock reads samples; mode=live calls base_url. Routes marked needed do not exist in v7; their ids are mockup-only keys and v7 names them.",
+  "$comment": "Palimpsest mockup data wiring. The seven added usage captures come from the November 19 capture at 4a62fa9; other sample provenance varies. mode=mock reads local samples; mode=live calls base_url. Route status records availability, not live demo data.",
   "mode": "mock",
   "base_url": "http://127.0.0.1:7771",
   "samples_dir": "../mockup/samples/",
@@ -592,24 +592,27 @@
       "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
     },
     "usage-flow": {
-      "group": "proposed",
+      "group": "usage",
       "method": "GET",
-      "path": null,
-      "params": {},
-      "sample": null,
-      "status": "needed",
-      "view": null,
-      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+      "path": "/api/usage/flow",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-flow.json",
+      "view": "api.usage_flow",
+      "status": "live"
     },
     "usage-calendar": {
-      "group": "proposed",
+      "group": "usage",
       "method": "GET",
-      "path": null,
-      "params": {},
-      "sample": null,
-      "status": "needed",
-      "view": null,
-      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+      "path": "/api/usage/calendar",
+      "params": {
+        "to": "{to}"
+      },
+      "sample": "samples/usage-calendar.json",
+      "view": "api.usage_calendar",
+      "status": "live"
     },
     "usage-daily-by-model": {
       "group": "proposed",
@@ -779,6 +782,63 @@
       "sample": "samples/claude-alerts.json",
       "status": "live",
       "view": "api.claude_alerts"
+    },
+    "usage-cost-by-provider": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/cost-by-provider",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-cost-by-provider.json",
+      "view": "api.usage_cost_by_provider",
+      "status": "live"
+    },
+    "usage-daily-by-lane": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/daily-by-lane",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-daily-by-lane.json",
+      "view": "api.usage_daily_by_lane",
+      "status": "live"
+    },
+    "usage-model-streams": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/model-streams",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-model-streams.json",
+      "view": "api.usage_model_streams",
+      "status": "live"
+    },
+    "usage-models": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/models",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-models.json",
+      "view": "api.usage_models",
+      "status": "live"
+    },
+    "usage-model-prices": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/model-prices",
+      "params": {},
+      "sample": "samples/usage-model-prices.json",
+      "view": "api.usage_model_prices",
+      "status": "live"
     }
   },
   "naming": "view api.<scope>_<subject> is served at /api/<scope>/<subject>, underscores in the subject written as hyphens (palimpsest-v7 api/README.md)",
