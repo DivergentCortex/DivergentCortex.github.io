@@ -1,372 +1,405 @@
 {
-  "advisor": "synapse-advisor-i1",
-  "agents": [
-    {
-      "id": "synapse-advisor-i1",
-      "p": "axon-core",
-      "prov": "claude",
-      "role": "advisor",
-      "st": "working",
-      "age": "9s",
-      "term": "111011111111",
-      "task": "",
-      "tpm": 5.4,
-      "total": 1.8,
-      "waiting": "Reload the Axon governor daemon now to activate the UID-1000 SO_PEERCRED identity fix (#4102), or hold until the Blackwatch key rotation completes?",
-      "waitMsg": 24118,
-      "task_refs": [],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 15.0
-      },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "axon-maestro-i4",
-      "p": "axon-core",
-      "prov": "claude",
-      "role": "platform",
-      "st": "working",
-      "age": "22s",
-      "term": "111111101111",
-      "task": "#4102 Enforce SO_PEERCRED & /proc/exe ancestry binding in tsidentity",
-      "tpm": 14.2,
-      "total": 2.3,
-      "task_refs": [
-        {
-          "id": "4102",
-          "status": "reviewing"
+  "roster": {
+    "ok": true,
+    "items": [
+      {
+        "agent_id": "myelindrite-synapse-advisor-i12-codex",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-20 13:37:22",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "model_provider": "openai/codex",
+        "display_name": "myelindrite-synapse-advisor-i12-codex",
+        "last_woken_at": "2026-11-20 13:36:44",
+        "last_woken_for_message_id": null,
+        "last_activity_at": "2026-11-20 13:36:47",
+        "last_activity_tool": "fetch_messages",
+        "lifecycle": "active",
+        "role": "advisor",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "myelindrite-synapse-advisor-i12-codex",
+        "seat_key": "myelindrite-synapse-advisor-codex",
+        "instance_no": 12,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.19.8811",
+        "diverged_count": 9,
+        "persona": "synapse-advisor",
+        "model": null,
+        "first_tool_at": "2026-11-19 15:11:47",
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Kitty",
+        "runtime_presence": "live",
+        "activity": "working",
+        "activity_group": "active",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-20 13:37:22",
+        "activity_reason": null,
+        "routing_suppressed": false,
+        "advisor_reachable": true,
+        "presentation": {
+          "canonical_agent_id": "myelindrite-synapse-advisor-i12-codex",
+          "display_name": "myelindrite-synapse-advisor-i12-codex",
+          "specialty": "synapse-advisor",
+          "runtime_client": "codex",
+          "provider": "openai/codex",
+          "model": "unavailable",
+          "role": "advisor",
+          "surface": "Kitty"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3567
+          ]
+        },
+        "codex_controls": {
+          "eligible": true,
+          "reason": null,
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is working; reload it when it is idle."
+        },
+        "codex_execution": {
+          "state": "unknown"
         }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 48.0
       },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "huginn-i2",
-      "p": "axon-core",
-      "prov": "claude",
-      "role": "reviewer",
-      "st": "reviewing",
-      "age": "18s",
-      "term": "110111111111",
-      "task": "#4102 review",
-      "tpm": 11.8,
-      "total": 1.4,
-      "task_refs": [
-        {
-          "id": "4102",
-          "status": "reviewing"
+      {
+        "agent_id": "myelindrite-myelind-maestro-i48-claude",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-20 13:37:12",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "model_provider": "anthropic/claude",
+        "display_name": "myelindrite-myelind-maestro-i48-claude",
+        "last_woken_at": "2026-11-20 13:34:18",
+        "last_woken_for_message_id": null,
+        "last_activity_at": "2026-11-20 13:36:53",
+        "last_activity_tool": "wait_for_messages",
+        "lifecycle": "active",
+        "role": "platform",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "myelindrite-myelind-maestro-i48-claude",
+        "seat_key": "myelindrite-myelind-maestro-claude",
+        "instance_no": 48,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.20.8926",
+        "diverged_count": 1,
+        "persona": "myelind-maestro",
+        "model": null,
+        "first_tool_at": "2026-11-20 11:12:16",
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Kitty",
+        "runtime_presence": "live",
+        "activity": "working",
+        "activity_group": "active",
+        "last_seen_age_minutes": 0.2,
+        "last_seen_display": "2026-11-20 13:37:12",
+        "activity_reason": null,
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "canonical_agent_id": "myelindrite-myelind-maestro-i48-claude",
+          "display_name": "myelindrite-myelind-maestro-i48-claude",
+          "specialty": "myelind-maestro",
+          "runtime_client": "claude",
+          "provider": "anthropic/claude",
+          "model": "unavailable",
+          "role": "platform",
+          "surface": "Kitty"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3575
+          ]
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
         }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 29.0
       },
-      "skill_delivery": "non_tmux"
-    },
-    {
-      "id": "muninn-i5",
-      "p": "axon-core",
-      "prov": "codex",
-      "role": "reviewer",
-      "st": "reviewing",
-      "age": "31s",
-      "term": "101111110111",
-      "task": "#4215 review",
-      "tpm": 10.6,
-      "total": 1.1,
-      "task_refs": [
-        {
-          "id": "4215",
-          "status": "reviewing"
+      {
+        "agent_id": "myelindrite-myelind-maestro-i26-codex",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-20 13:37:09",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "model_provider": "openai/codex",
+        "display_name": "myelindrite-myelind-maestro-i26-codex",
+        "last_woken_at": "2026-11-20 13:34:18",
+        "last_woken_for_message_id": null,
+        "last_activity_at": "2026-11-20 13:34:23",
+        "last_activity_tool": "send_message",
+        "lifecycle": "active",
+        "role": "platform",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "myelindrite-myelind-maestro-i26-codex",
+        "seat_key": "myelindrite-myelind-maestro-codex",
+        "instance_no": 26,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.20.8894",
+        "diverged_count": 3,
+        "persona": "myelind-maestro",
+        "model": null,
+        "first_tool_at": "2026-11-20 09:44:38",
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Kitty",
+        "runtime_presence": "live",
+        "activity": "stuck",
+        "activity_group": "attention",
+        "last_seen_age_minutes": 0.3,
+        "last_seen_display": "2026-11-20 13:37:09",
+        "activity_reason": {
+          "code": "terminal_frame_static",
+          "summary": "No terminal movement for two minutes.",
+          "task_id": 3579
+        },
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "canonical_agent_id": "myelindrite-myelind-maestro-i26-codex",
+          "display_name": "myelindrite-myelind-maestro-i26-codex",
+          "specialty": "myelind-maestro",
+          "runtime_client": "codex",
+          "provider": "openai/codex",
+          "model": "unavailable",
+          "role": "platform",
+          "surface": "Kitty"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3579
+          ]
+        },
+        "codex_controls": {
+          "eligible": true,
+          "reason": null,
+          "reload_eligible": true,
+          "reload_reason": null
+        },
+        "codex_execution": {
+          "state": "unknown"
         }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 62.54
       },
-      "skill_delivery": "non_tmux"
-    },
-    {
-      "id": "threat-hunter-i3",
-      "p": "blackwatch",
-      "prov": "claude",
-      "role": "security",
-      "st": "working",
-      "age": "14s",
-      "term": "111111111111",
-      "task": "#4208 Trace outbound TLS beacon from staging runner build-09",
-      "tpm": 19.6,
-      "total": 3.1,
-      "task_refs": [
-        {
-          "id": "4208",
-          "status": "in_progress"
+      {
+        "agent_id": "myelindrite-backend-architect-i8-codex",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-20 13:37:08",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "model_provider": "openai/codex",
+        "display_name": "myelindrite-backend-architect-i8-codex",
+        "last_woken_at": "2026-11-20 13:34:17",
+        "last_woken_for_message_id": null,
+        "last_activity_at": "2026-11-20 13:34:23",
+        "last_activity_tool": "send_message",
+        "lifecycle": "active",
+        "role": "aggregation",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "myelindrite-backend-architect-i8-codex",
+        "seat_key": "myelindrite-backend-architect-codex",
+        "instance_no": 8,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.19.8818",
+        "diverged_count": 8,
+        "persona": "backend-architect",
+        "model": null,
+        "first_tool_at": "2026-11-19 20:16:29",
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Kitty",
+        "runtime_presence": "live",
+        "activity": "stuck",
+        "activity_group": "attention",
+        "last_seen_age_minutes": 0.3,
+        "last_seen_display": "2026-11-20 13:37:08",
+        "activity_reason": {
+          "code": "terminal_frame_static",
+          "summary": "No terminal movement for two minutes.",
+          "task_id": 3570
+        },
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "canonical_agent_id": "myelindrite-backend-architect-i8-codex",
+          "display_name": "myelindrite-backend-architect-i8-codex",
+          "specialty": "backend-architect",
+          "runtime_client": "codex",
+          "provider": "openai/codex",
+          "model": "unavailable",
+          "role": "aggregation",
+          "surface": "Kitty"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3570,
+            3568
+          ]
+        },
+        "codex_controls": {
+          "eligible": true,
+          "reason": null,
+          "reload_eligible": true,
+          "reload_reason": null
+        },
+        "codex_execution": {
+          "state": "unknown"
         }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 66.0
       },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "sec-analyst-i7",
-      "p": "blackwatch",
-      "prov": "codex",
-      "role": "security",
-      "st": "working",
-      "age": "27s",
-      "term": "111011111111",
-      "task": "#4215 Revoke compromised CI deploy keys & pin eBPF execve policy",
-      "tpm": 13.4,
-      "total": 1.9,
-      "task_refs": [
-        {
-          "id": "4215",
-          "status": "reviewing"
+      {
+        "agent_id": "myelindrite-synapse-advisor-i23-claude",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-20 13:37:06",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "model_provider": "anthropic/claude",
+        "display_name": "myelindrite-synapse-advisor-i23-claude",
+        "last_woken_at": "2026-11-20 13:36:47",
+        "last_woken_for_message_id": null,
+        "last_activity_at": "2026-11-20 13:37:06",
+        "last_activity_tool": "resolve_thread_message",
+        "lifecycle": "active",
+        "role": "advisor",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "myelindrite-synapse-advisor-i23-claude",
+        "seat_key": "myelindrite-synapse-advisor-claude",
+        "instance_no": 23,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.19.8828",
+        "diverged_count": 8,
+        "persona": "synapse-advisor",
+        "model": null,
+        "first_tool_at": "2026-11-20 07:22:06",
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Kitty",
+        "runtime_presence": "live",
+        "activity": "working",
+        "activity_group": "active",
+        "last_seen_age_minutes": 0.3,
+        "last_seen_display": "2026-11-20 13:37:06",
+        "activity_reason": null,
+        "routing_suppressed": false,
+        "advisor_reachable": true,
+        "presentation": {
+          "canonical_agent_id": "myelindrite-synapse-advisor-i23-claude",
+          "display_name": "myelindrite-synapse-advisor-i23-claude",
+          "specialty": "synapse-advisor",
+          "runtime_client": "claude",
+          "provider": "anthropic/claude",
+          "model": "unavailable",
+          "role": "advisor",
+          "surface": "Kitty"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": []
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
         }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 35.68
+      }
+    ],
+    "page": 1,
+    "page_size": 25,
+    "total": 5,
+    "available": 5,
+    "returned": 5,
+    "complete": true,
+    "continuation": null,
+    "group_counts": [
+      {
+        "activity_group": "attention",
+        "count": 2
       },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "orbital-physicist-i2",
-      "p": "helios-sim",
-      "prov": "gemini",
-      "role": "engineering",
-      "st": "working",
-      "age": "35s",
-      "term": "110111111101",
-      "task": "#4310 Fix quaternion gimbal singularity in LEO conjunction burn solver",
-      "tpm": 16.1,
-      "total": 2.6,
-      "task_refs": [
-        {
-          "id": "4310",
-          "status": "in_progress"
-        }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 41.0
+      {
+        "activity_group": "active",
+        "count": 3
       },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "rust-compute-i6",
-      "p": "helios-sim",
-      "prov": "codex",
-      "role": "engineering",
-      "st": "idle",
-      "age": "19m",
-      "term": "000000000000",
-      "task": "",
-      "tpm": 0,
-      "total": 0.7,
-      "task_refs": [],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 8.0
+      {
+        "activity_group": "idle",
+        "count": 0
       },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "dsp-kernel-i4",
-      "p": "forge-dsp",
-      "prov": "claude",
-      "role": "engineering",
-      "st": "working",
-      "age": "41s",
-      "term": "111101111111",
-      "task": "#4404 Eliminate DMA ring-buffer underrun in AVX2 spatial reverb",
-      "tpm": 15.8,
-      "total": 2.2,
-      "task_refs": [
-        {
-          "id": "4404",
-          "status": "in_progress"
-        }
-      ],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 44.0
-      },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "firmware-qa-i9",
-      "p": "forge-dsp",
-      "prov": "grok",
-      "role": "quality",
-      "st": "stuck",
-      "age": "24m",
-      "term": "100000000000",
-      "task": "#4411 Hardware-in-the-loop latency harness on Cortex-M7 devkit",
-      "tpm": 0.2,
-      "total": 3.9,
-      "task_refs": [
-        {
-          "id": "4411",
-          "status": "in_progress"
-        }
-      ],
-      "context": {
-        "context_window_size": 258400,
-        "used_percentage": 71.0
-      },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "storage-architect-i1",
-      "p": "chronicle-db",
-      "prov": "codex",
-      "role": "aggregation",
-      "st": "stalling",
-      "age": "6m",
-      "term": "111100000000",
-      "task": "#4503 Throttle leveled LSM compaction during 2M/s ingest burst",
-      "tpm": 1.1,
-      "total": 1.5,
-      "task_refs": [
-        {
-          "id": "4503",
-          "status": "rework"
-        }
-      ],
-      "context": {
-        "context_window_size": 258400,
-        "used_percentage": 22.59
-      },
-      "skill_delivery": "tmux"
-    },
-    {
-      "id": "the-doctor-i8",
-      "p": "chronicle-db",
-      "prov": "gemini",
-      "role": "behavior",
-      "st": "unknown",
-      "age": "47m",
-      "term": null,
-      "task": "",
-      "tpm": 0,
-      "total": 0.4,
-      "task_refs": [],
-      "context": {
-        "context_window_size": 475000,
-        "used_percentage": 5.0
-      },
-      "skill_delivery": "tmux"
-    }
-  ],
-  "advisor_seat": {
-    "provider": "anthropic/claude · active",
-    "reach": "reachable · post_to_thread",
-    "lastSeen": "2026-11-19 16:38:42"
+      {
+        "activity_group": "offline",
+        "count": 0
+      }
+    ],
+    "idle_agent_ids": []
   },
-  "attention": [
-    {
-      "tone": "critical",
-      "meta": "blackwatch · task #4208",
-      "text": "Active outbound C2 beacon isolated on build-09 (185.220.101.44:8443); egress quarantine staged"
-    },
-    {
-      "tone": "critical",
-      "meta": "forge-dsp · agent",
-      "text": "firmware-qa-i9: stalled 24m on USB-JTAG lock with 3.9M session tokens burned"
-    },
-    {
-      "tone": "warning",
-      "meta": "axon-core · task #4102",
-      "text": "tsidentity SO_PEERCRED & /proc/exe patch in R2 Raven review; governor reload pending"
-    }
-  ],
-  "authority": [
-    {
-      "key": "read",
-      "label": "Read and analyze"
-    },
-    {
-      "key": "post",
-      "label": "Post as advisor"
-    },
-    {
-      "key": "tasks",
-      "label": "Create, edit and assign tasks"
-    },
-    {
-      "key": "lifecycle",
-      "label": "Ordinary lifecycle transitions"
-    },
-    {
-      "key": "backlog",
-      "label": "Reconcile ordinary backlog"
-    }
-  ],
-  "commands": {
-    "skills": [
-      {
-        "id": "cortex-toolbox:frontend-standards",
-        "label": "cortex-toolbox:frontend-standards"
-      },
-      {
-        "id": "cortex-toolbox:database-standards",
-        "label": "cortex-toolbox:database-standards"
-      },
-      {
-        "id": "cortex-toolbox:api-standards",
-        "label": "cortex-toolbox:api-standards"
-      },
-      {
-        "id": "cortex-toolbox:documentation-standards",
-        "label": "cortex-toolbox:documentation-standards"
-      },
-      {
-        "id": "cortex-toolbox:view-standards",
-        "label": "cortex-toolbox:view-standards"
-      },
-      {
-        "id": "cortex-toolbox:testing-standards",
-        "label": "cortex-toolbox:testing-standards"
-      },
-      {
-        "id": "cortex-toolbox:modularization-standards",
-        "label": "cortex-toolbox:modularization-standards"
-      },
-      {
-        "id": "cortex-toolbox:project-synapse",
-        "label": "cortex-toolbox:project-synapse"
-      }
-    ],
-    "mcps": [
-      {
-        "id": "synapse",
-        "label": "synapse"
-      },
-      {
-        "id": "axon-filetools",
-        "label": "axon-filetools"
-      },
-      {
-        "id": "blackwatch-edr",
-        "label": "blackwatch-edr"
-      },
-      {
-        "id": "chronicle-pg",
-        "label": "chronicle-pg"
-      }
-    ],
-    "history": [
-      "/compact",
-      "/clear",
-      "/review",
-      "/mcp"
-    ]
-  }
+  "readiness": {
+    "ok": true,
+    "ready": true,
+    "reason": "connected",
+    "agent_id": "myelindrite-backend-architect-i8-codex",
+    "reservation_id": 6687,
+    "first_tool_at": "2026-11-19 20:16:29"
+  },
+  "performance": null,
+  "scoreboard": null,
+  "tokens": null
 }

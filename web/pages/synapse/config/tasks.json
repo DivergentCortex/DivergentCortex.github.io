@@ -1,559 +1,990 @@
 {
-  "tasks": [
-    {
-      "id": 4102,
-      "p": "axon-core",
-      "title": "Enforce SO_PEERCRED & /proc/exe ancestry binding in tsidentity",
-      "st": "reviewing",
-      "owner": "axon-maestro-i4",
-      "reviewer": "huginn-i2",
-      "age": "11m",
-      "prio": 1,
-      "attempts": 2,
-      "lane": "identity",
-      "desc": "Replace mutable argv[0] cmdline matching in tsidentity with kernel /proc/<pid>/exe symlink resolution and Unix domain socket SO_PEERCRED UID-1000 verification so unwrapped MCP adapters bind without env-var wrappers.",
-      "creator": "synapse-advisor-i1",
-      "milestone": "R2",
-      "rev": 2,
-      "queue": 3,
-      "kind": "bug fix",
-      "created": "2026-11-19 13:10:00",
-      "next": "Awaiting Huginn R2 verdict and operator governor reload sign-off",
-      "ledger": [
-        [
-          "R",
-          0,
-          "Specification (initial)",
-          "synapse-advisor-i1",
-          "2026-11-19 13:10:00",
-          "Eliminate SYNAPSE_AGENT_ID env-var dependency in tsidentity/pyidentity; resolve caller seat via /proc/<pid>/exe ancestry and SO_PEERCRED."
+  "ok": true,
+  "project_path": "/workspace/myelindrite",
+  "list": {
+    "ok": true,
+    "items": [
+      {
+        "lane": "backend",
+        "title": "Add request duration logging and per-route hit counters to the telemetry middleware",
+        "status": "in_progress",
+        "task_id": 4108,
+        "owner_id": "myelindrite-api-engineer-claude",
+        "priority": 9,
+        "milestone": "R1 · W4 · V1",
+        "claimed_at": "2026-11-20 13:14:22",
+        "created_at": "2026-11-20 12:45:10",
+        "updated_at": "2026-11-20 13:18:05",
+        "activity_at": "2026-11-20 13:18:05",
+        "created_age": "1h ago",
+        "description": "Record method, route template, HTTP status, and duration_ms in structured logs on every request, and maintain a durable per-route hit counter backed by v_route_usage_summary.",
+        "updated_age": "48m ago",
+        "age_severity": "fresh",
+        "completed_at": null,
+        "project_path": "/workspace/myelindrite",
+        "target_phase": null,
+        "artifact_path": "src/api/middleware/request_metrics.py",
+        "needs_operator": false,
+        "queue_position": 1,
+        "assignment_time": "52m ago",
+        "review_attempts": 1,
+        "last_activity_at": "2026-11-20 13:18:05",
+        "last_activity_age": "48m ago",
+        "resolved_recently": false,
+        "roadmap_milestone": "R1",
+        "age_severity_label": "fresh",
+        "created_age_severity": "fresh",
+        "updated_age_severity": "fresh",
+        "updated_status_recorded": true,
+        "last_activity_age_severity": "fresh",
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6402,
+        "revision_seq": 1,
+        "stage_executor_id": null,
+        "stage_executor_ids": [],
+        "stage_executor_presentation": null,
+        "owner_presentation": {
+          "canonical_agent_id": "myelindrite-api-engineer-claude",
+          "display_name": "myelindrite-api-engineer-claude",
+          "specialty": "api-engineer",
+          "runtime_client": "claude",
+          "provider": "anthropic/claude",
+          "model": "claude-sonnet-4-6",
+          "role": "builder"
+        }
+      },
+      {
+        "lane": "frontend",
+        "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+        "status": "review",
+        "task_id": 4105,
+        "owner_id": "myelindrite-frontend-architect-claude",
+        "priority": 10,
+        "milestone": "R2 · W6 · V1",
+        "claimed_at": "2026-11-20 11:12:18",
+        "created_at": "2026-11-20 10:30:00",
+        "updated_at": "2026-11-20 13:40:14",
+        "activity_at": "2026-11-20 13:40:14",
+        "created_age": "3h ago",
+        "description": "Replace fragmented single-slice endpoints with six parameterized resource routes (?view=, ?id=, ?include=) reading directly from SQL views with Rule 0 field identity.",
+        "updated_age": "26m ago",
+        "age_severity": "fresh",
+        "completed_at": null,
+        "project_path": "/workspace/myelindrite",
+        "target_phase": null,
+        "artifact_path": "web/api/endpoints/synapse/tasks.py",
+        "needs_operator": false,
+        "queue_position": 2,
+        "assignment_time": "2h ago",
+        "review_attempts": 1,
+        "last_activity_at": "2026-11-20 13:40:14",
+        "last_activity_age": "26m ago",
+        "resolved_recently": false,
+        "roadmap_milestone": "R2",
+        "age_severity_label": "fresh",
+        "created_age_severity": "fresh",
+        "updated_age_severity": "fresh",
+        "updated_status_recorded": true,
+        "last_activity_age_severity": "fresh",
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6398,
+        "revision_seq": 2,
+        "stage_executor_id": "huginn",
+        "stage_executor_ids": [
+          "huginn",
+          "muninn"
         ],
-        [
-          "W",
-          0,
-          "Kernel ancestry walker & socket check",
-          "axon-maestro-i4",
-          "2026-11-19 14:02:18",
-          "Implemented realpath(/proc/<pid>/exe) 8-level ancestry walk and getsockopt(SO_PEERCRED) check in tsidentity/src/binding.ts."
-        ],
-        [
-          "V",
-          0,
-          "Round 1 verdict REWORK",
-          "huginn-i2",
-          "2026-11-19 14:48:05",
-          "REWORK: missing EACCES fallback when a short-lived wrapper exits mid-walk, and missing negative test for UID != 1000."
-        ],
-        [
-          "X",
-          1,
-          "Mid-walk exit guard & negative UID test",
-          "axon-maestro-i4",
-          "2026-11-19 15:54:30",
-          "Added ENOENT/ESRCH ancestor caching and unit tests covering spoofed x-axon-attribution headers from non-owner UIDs."
-        ],
-        [
-          "H",
-          2,
-          "Submitted R2 to Raven review",
-          "axon-maestro-i4",
-          "2026-11-19 16:27:12",
-          "All 19 identity binding tests pass; handed off R2 diff to huginn-i2."
-        ]
-      ]
+        "stage_executor_presentation": "Huginn, Muninn",
+        "owner_presentation": {
+          "canonical_agent_id": "myelindrite-frontend-architect-claude",
+          "display_name": "myelindrite-frontend-architect-claude",
+          "specialty": "frontend-architect",
+          "runtime_client": "claude",
+          "provider": "anthropic/claude",
+          "model": "claude-sonnet-4-6",
+          "role": "builder"
+        }
+      },
+      {
+        "lane": "governance",
+        "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+        "status": "resolved",
+        "task_id": 4099,
+        "owner_id": "myelindrite-backend-architect-codex",
+        "priority": 10,
+        "milestone": "R3 · W9 · V2",
+        "claimed_at": "2026-11-20 08:15:00",
+        "created_at": "2026-11-20 07:45:12",
+        "updated_at": "2026-11-20 10:42:43",
+        "activity_at": "2026-11-20 10:42:43",
+        "created_age": "6h ago",
+        "description": "Allow concurrent active advisor seats to hold advisor_fleet_scope across myelindrite, sccm, winget, sentinel, schema, and conduxon while preserving explicit operator revocations.",
+        "updated_age": "3h ago",
+        "age_severity": null,
+        "completed_at": "2026-11-20 10:42:43",
+        "project_path": "/workspace/myelindrite",
+        "target_phase": null,
+        "artifact_path": "src/data/advisor_project_scope.py",
+        "needs_operator": false,
+        "queue_position": null,
+        "assignment_time": "5h ago",
+        "review_attempts": 2,
+        "last_activity_at": "2026-11-20 10:42:43",
+        "last_activity_age": "3h ago",
+        "resolved_recently": true,
+        "roadmap_milestone": "R3",
+        "age_severity_label": null,
+        "created_age_severity": null,
+        "updated_age_severity": null,
+        "updated_status_recorded": true,
+        "last_activity_age_severity": null,
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6385,
+        "revision_seq": 3,
+        "stage_executor_id": null,
+        "stage_executor_ids": [],
+        "stage_executor_presentation": null,
+        "owner_presentation": {
+          "canonical_agent_id": "myelindrite-backend-architect-codex",
+          "display_name": "myelindrite-backend-architect-codex",
+          "specialty": "backend-architect",
+          "runtime_client": "codex",
+          "provider": "openai/codex",
+          "model": "gpt-5-codex",
+          "role": "aggregation"
+        }
+      },
+      {
+        "lane": "repair",
+        "title": "Deduplicate context-threshold notices when set fingerprint is unchanged",
+        "status": "open",
+        "task_id": 4110,
+        "owner_id": null,
+        "priority": 8,
+        "milestone": "R0",
+        "claimed_at": null,
+        "created_at": "2026-11-20 13:50:00",
+        "updated_at": null,
+        "activity_at": "2026-11-20 13:50:00",
+        "created_age": "16m ago",
+        "description": "Suppress repeated context-threshold inbox notices when an agent's context bucket and set fingerprint have not changed since the previous sweep.",
+        "updated_age": null,
+        "age_severity": "fresh",
+        "completed_at": null,
+        "project_path": "/workspace/myelindrite",
+        "target_phase": null,
+        "artifact_path": null,
+        "needs_operator": false,
+        "queue_position": 3,
+        "assignment_time": null,
+        "review_attempts": 0,
+        "last_activity_at": "2026-11-20 13:50:00",
+        "last_activity_age": "16m ago",
+        "resolved_recently": false,
+        "roadmap_milestone": null,
+        "age_severity_label": "fresh",
+        "created_age_severity": "fresh",
+        "updated_age_severity": null,
+        "updated_status_recorded": false,
+        "last_activity_age_severity": "fresh",
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6405,
+        "revision_seq": 0,
+        "stage_executor_id": null,
+        "stage_executor_ids": [],
+        "stage_executor_presentation": null,
+        "owner_presentation": null
+      }
+    ],
+    "page": 1,
+    "page_size": 50,
+    "total": 4
+  },
+  "attention": {
+    "ok": true,
+    "project_path": "/workspace/myelindrite",
+    "counts": {
+      "operator_action": 0,
+      "blocked_rework": 0,
+      "in_review": 1,
+      "in_progress": 1,
+      "resolved_recently": 1,
+      "open_unassigned": 1,
+      "deferred": 0,
+      "historical_unresolved": 0,
+      "active": 3,
+      "needs_attention": 0
     },
-    {
-      "id": 4109,
-      "p": "axon-core",
-      "title": "Scrub residual SYNAPSE_DSN exports from child script spawns",
-      "st": "resolved",
-      "owner": "axon-maestro-i4",
-      "reviewer": "muninn-i5",
-      "age": "2h",
-      "prio": 2,
-      "attempts": 1,
-      "lane": "security",
-      "desc": "Load DB credentials into closed-over memory at daemon boot and delete them from process.env before spawning child shells or analyzers."
-    },
-    {
-      "id": 4208,
-      "p": "blackwatch",
-      "title": "Trace outbound TLS beacon from staging runner build-09",
-      "st": "in_progress",
-      "owner": "threat-hunter-i3",
-      "reviewer": "muninn-i5",
-      "age": "16m",
-      "prio": 1,
-      "lane": "forensics",
-      "needsOp": true,
-      "desc": "Correlate eBPF connect() events with container overlayfs upperdir on build-09 after an unauthorized binary /tmp/.cache-sync initiated periodic 64-byte TLS heartbeats to 185.220.101.44:8443.",
-      "creator": "synapse-advisor-i1",
-      "milestone": "R1 · W2",
-      "rev": 1,
-      "queue": 1,
-      "kind": "bug fix",
-      "created": "2026-11-19 15:12:00",
-      "next": "Capture memory core dump and apply nftables egress drop rule",
-      "ledger": [
-        [
-          "R",
-          0,
-          "Incident triage scope",
-          "synapse-advisor-i1",
-          "2026-11-19 15:12:00",
-          "Preserve volatile /proc/<pid>/mem and overlayfs diff on build-09 before killing beacon PID 88412."
-        ],
-        [
-          "W",
-          0,
-          "Binary hash & C2 extraction",
-          "threat-hunter-i3",
-          "2026-11-19 15:49:10",
-          "Extracted ELF payload SHA256=e91f4b02...9c3a; injected via poisoned npm postinstall script in PR #1184."
-        ],
-        [
-          "W",
-          1,
-          "Egress quarantine staged",
-          "threat-hunter-i3",
-          "2026-11-19 16:31:00",
-          "Isolated build-09 into quarantine VLAN and queued key revocation under #4215."
-        ]
-      ]
-    },
-    {
-      "id": 4215,
-      "p": "blackwatch",
-      "title": "Revoke compromised CI deploy keys & pin eBPF execve policy",
-      "st": "reviewing",
-      "owner": "sec-analyst-i7",
-      "reviewer": "muninn-i5",
-      "age": "8m",
-      "prio": 1,
-      "attempts": 1,
-      "lane": "containment",
-      "desc": "Rotate all SSH/OIDC deploy credentials exposed to runner build-09 and block execution from /tmp and /dev/shm across all CI nodes via Tetragon eBPF policy."
-    },
-    {
-      "id": 4310,
-      "p": "helios-sim",
-      "title": "Fix quaternion gimbal singularity in LEO conjunction burn solver",
-      "st": "in_progress",
-      "owner": "orbital-physicist-i2",
-      "reviewer": "huginn-i2",
-      "age": "21m",
-      "prio": 1,
-      "lane": "astrodynamics",
-      "desc": "Switch attitude slew integrator from Euler-angle conversion to direct SLERP/Markley quaternion error feedback so polar-orbit debris avoidance burns never hit NaN pitch singularities at +/-90 deg."
-    },
-    {
-      "id": 4318,
-      "p": "helios-sim",
-      "title": "Vectorize SGP4 covariance propagation across 14k TLE catalog",
-      "st": "documentation",
-      "owner": "rust-compute-i6",
-      "reviewer": "huginn-i2",
-      "age": "42m",
-      "prio": 2,
-      "attempts": 1,
-      "lane": "performance",
-      "desc": "Batched 8-wide SIMD SGP4 propagation cuts full-catalog 72-hour conjunction screening from 68ms to 19ms; updating telemetry schema docs."
-    },
-    {
-      "id": 4404,
-      "p": "forge-dsp",
-      "title": "Eliminate DMA ring-buffer underrun in AVX2 spatial reverb",
-      "st": "in_progress",
-      "owner": "dsp-kernel-i4",
-      "reviewer": "muninn-i5",
-      "age": "14m",
-      "prio": 1,
-      "lane": "audio-engine",
-      "desc": "Replace heap-allocating std::vector scratch buffers inside the 48kHz real-time audio callback with pre-aligned 64-byte arena slabs to guarantee <180us worst-case frame time."
-    },
-    {
-      "id": 4411,
-      "p": "forge-dsp",
-      "title": "Hardware-in-the-loop latency harness on Cortex-M7 devkit",
-      "st": "in_progress",
-      "owner": "firmware-qa-i9",
-      "stuckOwner": true,
-      "age": "24m",
-      "prio": 2,
-      "lane": "hil-testing",
-      "next": "Relieve firmware-qa-i9 (wedged on /dev/ttyACM0 OpenOCD lock) and reset USB hub",
-      "desc": "Automate impulse-response round-trip jitter capture over I2S loopback on the Cortex-M7 reference board."
-    },
-    {
-      "id": 4503,
-      "p": "chronicle-db",
-      "title": "Throttle leveled LSM compaction during 2M/s ingest burst",
-      "st": "rework",
-      "owner": "storage-architect-i1",
-      "reviewer": "huginn-i2",
-      "age": "33m",
-      "prio": 1,
-      "attempts": 2,
-      "lane": "storage",
-      "blocker": "Token-bucket I/O rate limiter starves L0->L1 flush when WAL backlog exceeds 4 GB",
-      "desc": "Dynamically partition NVMe write bandwidth between foreground WAL appends and background SSTable compaction so P99 insert latency stays below 4ms."
-    },
-    {
-      "id": 4512,
-      "p": "chronicle-db",
-      "title": "Drop legacy SQLite fallback adapter from ingest router",
-      "st": "open",
-      "owner": null,
-      "age": "2d",
-      "prio": 3,
-      "lane": "cleanup",
-      "desc": "Remove dead SQLite compatibility shim now that all telemetry writers target partitioned PostgreSQL and ChronicleDB shards."
-    },
-    {
-      "id": 4504,
-      "p": "chronicle-db",
-      "title": "Verify checkpoint recovery after an interrupted write",
-      "st": "resolved",
-      "owner": "storage-architect-i1",
-      "reviewer": "huginn-i2",
-      "age": "2d",
-      "prio": 10,
-      "attempts": 2,
-      "lane": "storage",
-      "desc": "Verify that a storage checkpoint can recover cleanly after an interrupted write and that review evidence records the result.",
-      "creator": "synapse-advisor-i1",
-      "milestone": "R4",
-      "rev": 4,
-      "kind": "feature",
-      "created": "2026-11-16 11:45:30",
-      "ledger": [
-        [
-          "R",
-          0,
-          "Specification revision",
-          "synapse-advisor-i1",
-          "2026-11-16 11:45:30",
-          "Clarified the checkpoint recovery requirements and acceptance criteria."
-        ],
-        [
-          "W",
-          1,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 11:48:25",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "W",
-          2,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 11:50:57",
-          "Updated the implementation and attached verification evidence."
-        ],
-        [
-          "R",
-          1,
-          "Specification revision",
-          "synapse-advisor-i1",
-          "2026-11-16 11:51:01",
-          "Clarified the checkpoint recovery requirements and acceptance criteria."
-        ],
-        [
-          "W",
-          3,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 11:53:25",
-          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
-        ],
-        [
-          "W",
-          4,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 12:28:53",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "W",
-          5,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 13:08:47",
-          "Updated the implementation and attached verification evidence."
-        ],
-        [
-          "W",
-          6,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 13:28:11",
-          "Reviewed the edge cases and recorded the follow-up work."
-        ],
-        [
-          "W",
-          7,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 13:54:56",
-          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
-        ],
-        [
-          "W",
-          8,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:27:57",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "W",
-          9,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:31:00",
-          "Updated the implementation and attached verification evidence."
-        ],
-        [
-          "W",
-          10,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:32:38",
-          "Reviewed the edge cases and recorded the follow-up work."
-        ],
-        [
-          "R",
-          2,
-          "Specification revision",
-          "synapse-advisor-i1",
-          "2026-11-16 14:33:05",
-          "Clarified the checkpoint recovery requirements and acceptance criteria."
-        ],
-        [
-          "W",
-          11,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:34:57",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "V",
-          1,
-          "Review verdict · rework",
-          "huginn-i2",
-          "2026-11-16 14:38:08",
-          "The reviewer requested corrections before acceptance."
-        ],
-        [
-          "V",
-          2,
-          "Review verdict · rework",
-          "huginn-i2",
-          "2026-11-16 14:38:10",
-          "The reviewer requested corrections before acceptance."
-        ],
-        [
-          "R",
-          3,
-          "Specification revision",
-          "synapse-advisor-i1",
-          "2026-11-16 14:45:10",
-          "Clarified the checkpoint recovery requirements and acceptance criteria."
-        ],
-        [
-          "X",
-          1,
-          "Rework response",
-          "storage-architect-i1",
-          "2026-11-16 14:45:41",
-          "Addressed the review findings and prepared the next revision."
-        ],
-        [
-          "X",
-          2,
-          "Rework response",
-          "storage-architect-i1",
-          "2026-11-16 14:45:45",
-          "Addressed the review findings and prepared the next revision."
-        ],
-        [
-          "W",
-          12,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:46:18",
-          "Reviewed the edge cases and recorded the follow-up work."
-        ],
-        [
-          "W",
-          13,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 14:49:26",
-          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
-        ],
-        [
-          "W",
-          14,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 15:15:29",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "R",
-          4,
-          "Specification revision",
-          "synapse-advisor-i1",
-          "2026-11-16 15:15:30",
-          "Clarified the checkpoint recovery requirements and acceptance criteria."
-        ],
-        [
-          "V",
-          3,
-          "Review verdict · pass",
-          "huginn-i2",
-          "2026-11-16 15:17:41",
-          "The reviewer accepted the recorded recovery evidence."
-        ],
-        [
-          "V",
-          4,
-          "Review verdict · pass",
-          "huginn-i2",
-          "2026-11-16 15:17:43",
-          "The reviewer accepted the recorded recovery evidence."
-        ],
-        [
-          "W",
-          15,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-16 15:23:14",
-          "Ran the recovery checks and captured the observed outcome."
-        ],
-        [
-          "W",
-          16,
-          "Work record",
-          "storage-architect-i1",
-          "2026-11-17 18:42:42",
-          "Updated the implementation and attached verification evidence."
-        ]
-      ],
-      "resolved_at": "2026-11-17 18:42:43",
-      "status_history": [
+    "buckets": {
+      "active": [
         {
-          "previous_status": "open",
-          "new_status": "claimed",
-          "changed_at": "2026-11-16 11:45:44"
+          "task_id": 4108,
+          "title": "Add request duration logging and per-route hit counters to the telemetry middleware",
+          "owner_id": "myelindrite-api-engineer-claude",
+          "status": "in_progress",
+          "bucket": "active",
+          "creator_id": "myelindrite-synapse-advisor-claude",
+          "revision_id": 6402,
+          "revision_seq": 1,
+          "description": "Record method, route template, HTTP status, and duration_ms in structured logs on every request, and maintain a durable per-route hit counter backed by v_route_usage_summary.",
+          "stage_executor_id": null,
+          "stage_executor_ids": [],
+          "stage_executor_presentation": null,
+          "owner_presentation": {
+            "canonical_agent_id": "myelindrite-api-engineer-claude",
+            "display_name": "myelindrite-api-engineer-claude",
+            "specialty": "api-engineer",
+            "runtime_client": "claude",
+            "provider": "anthropic/claude",
+            "model": "claude-sonnet-4-6",
+            "role": "builder"
+          }
         },
         {
-          "previous_status": "claimed",
-          "new_status": "review",
-          "changed_at": "2026-11-16 14:34:57"
+          "task_id": 4105,
+          "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+          "owner_id": "myelindrite-frontend-architect-claude",
+          "status": "review",
+          "bucket": "active",
+          "creator_id": "myelindrite-synapse-advisor-claude",
+          "revision_id": 6398,
+          "revision_seq": 2,
+          "description": "Replace fragmented single-slice endpoints with six parameterized resource routes (?view=, ?id=, ?include=) reading directly from SQL views with Rule 0 field identity.",
+          "stage_executor_id": "huginn",
+          "stage_executor_ids": [
+            "huginn",
+            "muninn"
+          ],
+          "stage_executor_presentation": "Huginn, Muninn",
+          "owner_presentation": {
+            "canonical_agent_id": "myelindrite-frontend-architect-claude",
+            "display_name": "myelindrite-frontend-architect-claude",
+            "specialty": "frontend-architect",
+            "runtime_client": "claude",
+            "provider": "anthropic/claude",
+            "model": "claude-sonnet-4-6",
+            "role": "builder"
+          }
         },
         {
-          "previous_status": "review",
-          "new_status": "reviewing",
-          "changed_at": "2026-11-16 14:35:07"
-        },
-        {
-          "previous_status": "reviewing",
-          "new_status": "rework",
-          "changed_at": "2026-11-16 14:38:08"
-        },
-        {
-          "previous_status": "rework",
-          "new_status": "review",
-          "changed_at": "2026-11-16 15:15:30"
-        },
-        {
-          "previous_status": "review",
-          "new_status": "reviewing",
-          "changed_at": "2026-11-16 15:15:39"
-        },
-        {
-          "previous_status": "reviewing",
-          "new_status": "documentation",
-          "changed_at": "2026-11-16 15:17:43"
-        },
-        {
-          "previous_status": "documentation",
-          "new_status": "resolved",
-          "changed_at": "2026-11-17 18:42:43"
+          "task_id": 4110,
+          "title": "Deduplicate context-threshold notices when set fingerprint is unchanged",
+          "owner_id": null,
+          "status": "open",
+          "bucket": "active",
+          "creator_id": "myelindrite-synapse-advisor-claude",
+          "revision_id": 6405,
+          "revision_seq": 0,
+          "description": "Suppress repeated context-threshold inbox notices when an agent's context bucket and set fingerprint have not changed since the previous sweep.",
+          "stage_executor_id": null,
+          "stage_executor_ids": [],
+          "stage_executor_presentation": null,
+          "owner_presentation": null
         }
       ]
+    },
+    "presentation": {
+      "change_revision": 9712,
+      "change_kind": "task_change",
+      "presentation_state": "stable",
+      "relative_change_label": "Updated 4 minutes ago",
+      "operator_attention_state": "clear"
     }
-  ],
-  "efficiency": [
-    {
-      "project": "axon-core",
-      "resolved": 42,
-      "pass": 36,
-      "rate": "85.7%",
-      "tone": "ok",
-      "clean": 31,
-      "unreviewed": 0,
-      "entries": "1.24",
-      "rework": "0.19",
-      "created": "9d 14h",
-      "claimed": "8d 21h"
+  },
+  "lanes": {
+    "ok": true,
+    "lanes": [
+      "backend",
+      "chore",
+      "control-plane",
+      "documentation",
+      "feature",
+      "frontend",
+      "governance",
+      "identity",
+      "infrastructure",
+      "repair",
+      "security",
+      "test"
+    ]
+  },
+  "filter_options": {
+    "ok": true,
+    "project_path": "/workspace/myelindrite",
+    "statuses": [
+      "claimed",
+      "deferred",
+      "documentation",
+      "in_progress",
+      "invalid",
+      "open",
+      "resolved",
+      "retired",
+      "review",
+      "reviewing",
+      "rework",
+      "superseded",
+      "sync"
+    ],
+    "owners": [
+      "__unassigned__",
+      "myelindrite-api-engineer-claude",
+      "myelindrite-backend-architect-codex",
+      "myelindrite-frontend-architect-claude",
+      "myelindrite-myelind-maestro-claude",
+      "myelindrite-synapse-advisor-claude",
+      "sccm-backend-architect-codex",
+      "winget-python-expert-claude",
+      "sentinel-security-engineer-claude",
+      "schema-database-architect-codex",
+      "conduxon-mcp-developer-claude"
+    ],
+    "lanes": [
+      "backend",
+      "chore",
+      "control-plane",
+      "documentation",
+      "feature",
+      "frontend",
+      "governance",
+      "identity",
+      "infrastructure",
+      "repair",
+      "security",
+      "test"
+    ],
+    "milestones": [
+      "__unassigned__",
+      "R0",
+      "R1 · W4 · V1",
+      "R2 · W6 · V1",
+      "R3 · W9 · V2"
+    ],
+    "age_severities": [
+      "aging",
+      "fresh",
+      "stale"
+    ]
+  },
+  "matrix": {
+    "ok": true,
+    "project_path": "/workspace/myelindrite",
+    "session_id": null,
+    "quarters": [
+      {
+        "tasks": [
+          {
+            "lane": "governance",
+            "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+            "status": "resolved",
+            "task_id": 4099,
+            "owner_id": "myelindrite-backend-architect-codex",
+            "priority": 10,
+            "milestone": "R3 · W9 · V2",
+            "board_lane": "closed",
+            "claimed_at": "2026-11-20 08:15:00",
+            "created_at": "2026-11-20 07:45:12",
+            "depends_on": [],
+            "description": "Allow concurrent active advisor seats to hold advisor_fleet_scope across myelindrite, sccm, winget, sentinel, schema, and conduxon while preserving explicit operator revocations.",
+            "is_unlocked": true,
+            "completed_at": "2026-11-20 10:42:43",
+            "target_phase": null,
+            "artifact_path": "src/data/advisor_project_scope.py",
+            "review_attempts": 2,
+            "stage_executor_id": null,
+            "stage_executor_ids": [],
+            "stage_executor_presentation": null,
+            "owner_presentation": {
+              "canonical_agent_id": "myelindrite-backend-architect-codex",
+              "display_name": "myelindrite-backend-architect-codex",
+              "specialty": "backend-architect",
+              "runtime_client": "codex",
+              "provider": "openai/codex",
+              "model": "gpt-5-codex",
+              "role": "aggregation"
+            }
+          }
+        ],
+        "is_complete": true,
+        "is_unlocked": true,
+        "total_tasks": 1,
+        "progress_pct": 100,
+        "project_path": "/workspace/myelindrite",
+        "quarter_label": "Quarter 1",
+        "resolved_tasks": 1,
+        "quarter_ordinal": 1,
+        "matrix_session_id": 52,
+        "progression_status": "complete"
+      },
+      {
+        "tasks": [
+          {
+            "lane": "frontend",
+            "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+            "status": "review",
+            "task_id": 4105,
+            "owner_id": "myelindrite-frontend-architect-claude",
+            "priority": 10,
+            "milestone": "R2 · W6 · V1",
+            "board_lane": "review",
+            "claimed_at": "2026-11-20 11:12:18",
+            "created_at": "2026-11-20 10:30:00",
+            "depends_on": [
+              4099
+            ],
+            "description": "Replace fragmented single-slice endpoints with six parameterized resource routes (?view=, ?id=, ?include=) reading directly from SQL views with Rule 0 field identity.",
+            "is_unlocked": true,
+            "completed_at": null,
+            "target_phase": null,
+            "artifact_path": "web/api/endpoints/synapse/tasks.py",
+            "review_attempts": 1,
+            "stage_executor_id": "huginn",
+            "stage_executor_ids": [
+              "huginn",
+              "muninn"
+            ],
+            "stage_executor_presentation": "Huginn, Muninn",
+            "owner_presentation": {
+              "canonical_agent_id": "myelindrite-frontend-architect-claude",
+              "display_name": "myelindrite-frontend-architect-claude",
+              "specialty": "frontend-architect",
+              "runtime_client": "claude",
+              "provider": "anthropic/claude",
+              "model": "claude-sonnet-4-6",
+              "role": "builder"
+            }
+          },
+          {
+            "lane": "backend",
+            "title": "Add request duration logging and per-route hit counters to the telemetry middleware",
+            "status": "in_progress",
+            "task_id": 4108,
+            "owner_id": "myelindrite-api-engineer-claude",
+            "priority": 9,
+            "milestone": "R1 · W4 · V1",
+            "board_lane": "in_progress",
+            "claimed_at": "2026-11-20 13:14:22",
+            "created_at": "2026-11-20 12:45:10",
+            "depends_on": [],
+            "description": "Record method, route template, HTTP status, and duration_ms in structured logs on every request, and maintain a durable per-route hit counter backed by v_route_usage_summary.",
+            "is_unlocked": true,
+            "completed_at": null,
+            "target_phase": null,
+            "artifact_path": "src/api/middleware/request_metrics.py",
+            "review_attempts": 1,
+            "stage_executor_id": null,
+            "stage_executor_ids": [],
+            "stage_executor_presentation": null,
+            "owner_presentation": {
+              "canonical_agent_id": "myelindrite-api-engineer-claude",
+              "display_name": "myelindrite-api-engineer-claude",
+              "specialty": "api-engineer",
+              "runtime_client": "claude",
+              "provider": "anthropic/claude",
+              "model": "claude-sonnet-4-6",
+              "role": "builder"
+            }
+          }
+        ],
+        "is_complete": false,
+        "is_unlocked": true,
+        "total_tasks": 2,
+        "progress_pct": 0,
+        "project_path": "/workspace/myelindrite",
+        "quarter_label": "Quarter 2",
+        "resolved_tasks": 0,
+        "quarter_ordinal": 2,
+        "matrix_session_id": 52,
+        "progression_status": "active"
+      },
+      {
+        "tasks": [
+          {
+            "lane": "repair",
+            "title": "Deduplicate context-threshold notices when set fingerprint is unchanged",
+            "status": "open",
+            "task_id": 4110,
+            "owner_id": null,
+            "priority": 8,
+            "milestone": "R0",
+            "board_lane": "open",
+            "claimed_at": null,
+            "created_at": "2026-11-20 13:50:00",
+            "depends_on": [],
+            "description": "Suppress repeated context-threshold inbox notices when an agent's context bucket and set fingerprint have not changed since the previous sweep.",
+            "is_unlocked": true,
+            "completed_at": null,
+            "target_phase": null,
+            "artifact_path": null,
+            "review_attempts": 0,
+            "stage_executor_id": null,
+            "stage_executor_ids": [],
+            "stage_executor_presentation": null,
+            "owner_presentation": null
+          }
+        ],
+        "is_complete": false,
+        "is_unlocked": true,
+        "total_tasks": 1,
+        "progress_pct": 0,
+        "project_path": "/workspace/myelindrite",
+        "quarter_label": "Quarter 3",
+        "resolved_tasks": 0,
+        "quarter_ordinal": 3,
+        "matrix_session_id": 52,
+        "progression_status": "active"
+      }
+    ]
+  },
+  "detail": {
+    "4099": {
+      "ok": true,
+      "task": {
+        "task_id": 4099,
+        "project_path": "/workspace/myelindrite",
+        "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+        "description": "Allow concurrent active advisor seats to hold advisor_fleet_scope across myelindrite, sccm, winget, sentinel, schema, and conduxon while preserving explicit operator revocations.",
+        "owner_id": "myelindrite-backend-architect-codex",
+        "lane": "governance",
+        "milestone": "R3 · W9 · V2",
+        "roadmap_milestone": "R3",
+        "queue_position": null,
+        "status": "resolved",
+        "target_phase": null,
+        "artifact_path": "src/data/advisor_project_scope.py",
+        "review_attempts": 2,
+        "created_at": "2026-11-20 07:45:12",
+        "claimed_at": "2026-11-20 08:15:00",
+        "completed_at": "2026-11-20 10:42:43",
+        "priority": 10,
+        "needs_operator": false,
+        "resolved_recently": true,
+        "activity_at": "2026-11-20 10:42:43",
+        "last_activity_at": "2026-11-20 10:42:43",
+        "updated_at": "2026-11-20 10:42:43",
+        "updated_status_recorded": true,
+        "created_age": "6h ago",
+        "updated_age": "3h ago",
+        "last_activity_age": "3h ago",
+        "assignment_time": "5h ago",
+        "age_severity": null,
+        "age_severity_label": null,
+        "created_age_severity": null,
+        "updated_age_severity": null,
+        "last_activity_age_severity": null,
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6385,
+        "revision_seq": 3,
+        "stage_executor_id": null,
+        "stage_executor_ids": [],
+        "stage_executor_presentation": null,
+        "owner_presentation": {
+          "canonical_agent_id": "myelindrite-backend-architect-codex",
+          "display_name": "myelindrite-backend-architect-codex",
+          "specialty": "backend-architect",
+          "runtime_client": "codex",
+          "provider": "openai/codex",
+          "model": "gpt-5-codex",
+          "role": "aggregation"
+        },
+        "relations": [
+          {
+            "relation_type": "blocks",
+            "target_task_id": 4105
+          }
+        ],
+        "axon_evidence": [
+          {
+            "evidence_id": "ev_20261120_4099_01",
+            "kind": "GIT_COMMIT",
+            "candidate_sha": "9c4a12e8b7710f43d2a9e0185f3c4b71a8d92e04",
+            "recorded_at": "2026-11-20 10:15:10"
+          }
+        ],
+        "axon_evidence_status": "available",
+        "axon_evidence_error": null,
+        "axon_operations": {
+          "items": [
+            {
+              "operation_id": "op_4099_01",
+              "tool_name": "axon_surgical_edit",
+              "path": "src/data/advisor_project_scope.py",
+              "effect": "modified",
+              "recorded_at": "2026-11-20 10:12:40"
+            }
+          ],
+          "task_id": 4099,
+          "complete": true,
+          "returned": 1,
+          "available": 1,
+          "revision_id": 6385,
+          "snapshot_id": 104,
+          "continuation": null,
+          "coverage_scope": "received_reports_only"
+        },
+        "axon_operations_status": "available",
+        "axon_operations_error": null
+      },
+      "accountability": {
+        "ok": true,
+        "task_id": 4099,
+        "project_path": "/workspace/myelindrite",
+        "status": "resolved",
+        "original_builder_id": "myelindrite-backend-architect-codex",
+        "current_owner_id": "myelindrite-backend-architect-codex",
+        "review_executor_ids": [
+          "huginn",
+          "muninn"
+        ],
+        "documentation_executor_ids": [
+          "myelindrite-documentation-engineer-codex"
+        ],
+        "sync_executor_ids": [],
+        "resolved_at": "2026-11-20 10:42:43",
+        "resolved_by_id": "synapse-system",
+        "ownership_transfers": [
+          {
+            "transfer_id": 211,
+            "previous_owner_id": "myelindrite-synapse-advisor-claude",
+            "new_owner_id": "myelindrite-backend-architect-codex",
+            "transferred_by_id": "myelindrite-synapse-advisor-claude",
+            "transferred_at": "2026-11-20 08:15:00",
+            "note": "assigned to backend-architect for scope and SQL guard update"
+          }
+        ]
+      },
+      "ledger_bundle": {
+        "ok": true,
+        "task_id": 4099,
+        "current_revision": "R3",
+        "effective_specification": {
+          "revision_id": 6385,
+          "task_id": 4099,
+          "revision_seq": 3,
+          "label": "R3",
+          "change_kind": "scope",
+          "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+          "description": "Allow concurrent active advisor seats to hold advisor_fleet_scope across myelindrite, sccm, winget, sentinel, schema, and conduxon while preserving explicit operator revocations.",
+          "artifact_path": "src/data/advisor_project_scope.py",
+          "test_evidence": "pytest tests/test_advisor_fleet_scope.py: 14 passed in 0.42s.",
+          "parent_revision_id": 6380,
+          "caused_by_rework_id": null,
+          "author_id": "myelindrite-backend-architect-codex",
+          "created_at": "2026-11-20 10:14:55"
+        },
+        "operational_state": {
+          "status": "resolved",
+          "owner_id": "myelindrite-backend-architect-codex",
+          "lane": "governance",
+          "milestone": "R3 · W9 · V2",
+          "priority": 10,
+          "queue_position": null,
+          "rework_advisor_id": null,
+          "rework_previous_owner_id": null,
+          "rework_escalation_reason": null,
+          "rework_escalated_at": null,
+          "rework_trigger_verdict_id": null,
+          "rework_handoff_id": null,
+          "rework_accepted_work_id": null,
+          "rework_confirmation_work_id": null,
+          "rework_confirmed_revision_id": null,
+          "rework_confirmed_candidate_sha": null,
+          "rework_confirmed_verdict_id": null
+        },
+        "ledger": [
+          {
+            "type": "R",
+            "label": "B0",
+            "revision_id": 6372,
+            "revision_seq": 1,
+            "change_kind": "scope",
+            "author_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-11-20 07:45:12",
+            "parent_revision_id": null,
+            "caused_by_rework_id": null,
+            "title": "Grant fleet scope across all registered workspace projects for active advisor seats"
+          },
+          {
+            "type": "W",
+            "label": "W1",
+            "work_id": 9101,
+            "work_seq": 1,
+            "against_revision": "B0",
+            "revision_id": 6372,
+            "author_id": "myelindrite-backend-architect-codex",
+            "summary": "Removed single-holder lock in advisor_project_scope.py and fn_advisor_serves_project; added multi-advisor concurrency tests (14/14 passed).",
+            "artifact_path": "src/data/advisor_project_scope.py",
+            "test_evidence": "14 passed in 0.42s",
+            "candidate_sha": "9c4a12e8b7710f43d2a9e0185f3c4b71a8d92e04",
+            "created_at": "2026-11-20 10:15:10"
+          },
+          {
+            "type": "V",
+            "label": "V1",
+            "verdict_id": 712,
+            "execution_id": "huginn_91a4c201",
+            "verdict": "PASS",
+            "reviewer_id": "huginn",
+            "against_revision": "R3",
+            "revision_id": 6385,
+            "summary": "Verified concurrent advisor fleet scope admission and preserved operator revocation precedence. OVERALL VERDICT: PASS.",
+            "findings": [],
+            "finding_details": [],
+            "created_at": "2026-11-20 10:29:18"
+          },
+          {
+            "type": "V",
+            "label": "V2",
+            "verdict_id": 713,
+            "execution_id": "muninn_44f8e109",
+            "verdict": "PASS",
+            "reviewer_id": "muninn",
+            "against_revision": "R3",
+            "revision_id": 6385,
+            "summary": "Confirmed fn_advisor_serves_project and Python registration checks agree across all six registered workspace projects. OVERALL VERDICT: PASS.",
+            "findings": [],
+            "finding_details": [],
+            "created_at": "2026-11-20 10:35:02"
+          }
+        ],
+        "revisions": [
+          {
+            "revision_id": 6372,
+            "task_id": 4099,
+            "revision_seq": 1,
+            "label": "B0",
+            "change_kind": "scope",
+            "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+            "parent_revision_id": null,
+            "caused_by_rework_id": null,
+            "author_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-11-20 07:45:12"
+          },
+          {
+            "revision_id": 6385,
+            "task_id": 4099,
+            "revision_seq": 3,
+            "label": "R3",
+            "change_kind": "scope",
+            "title": "Grant fleet scope across all registered workspace projects for active advisor seats",
+            "parent_revision_id": 6380,
+            "caused_by_rework_id": null,
+            "author_id": "myelindrite-backend-architect-codex",
+            "created_at": "2026-11-20 10:14:55"
+          }
+        ]
+      }
     },
-    {
-      "project": "helios-sim",
-      "resolved": 29,
-      "pass": 25,
-      "rate": "86.2%",
-      "tone": "ok",
-      "clean": 22,
-      "unreviewed": 1,
-      "entries": "1.19",
-      "rework": "0.14",
-      "created": "7d 08h",
-      "claimed": "6d 19h"
-    },
-    {
-      "project": "blackwatch",
-      "resolved": 18,
-      "pass": 15,
-      "rate": "83.3%",
-      "tone": "ok",
-      "clean": 13,
-      "unreviewed": 0,
-      "entries": "1.31",
-      "rework": "0.22",
-      "created": "4d 11h",
-      "claimed": "4d 05h"
-    },
-    {
-      "project": "forge-dsp",
-      "resolved": 21,
-      "pass": 14,
-      "rate": "66.7%",
-      "tone": "warning",
-      "clean": 11,
-      "unreviewed": 2,
-      "entries": "1.72",
-      "rework": "0.48",
-      "created": "11d 03h",
-      "claimed": "9d 16h"
-    },
-    {
-      "project": "chronicle-db",
-      "resolved": 16,
-      "pass": 9,
-      "rate": "56.3%",
-      "tone": "critical",
-      "clean": 7,
-      "unreviewed": 1,
-      "entries": "2.05",
-      "rework": "0.75",
-      "created": "12d 18h",
-      "claimed": "10d 02h"
+    "4105": {
+      "ok": true,
+      "task": {
+        "task_id": 4105,
+        "project_path": "/workspace/myelindrite",
+        "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+        "description": "Replace fragmented single-slice endpoints with six parameterized resource routes (?view=, ?id=, ?include=) reading directly from SQL views with Rule 0 field identity.",
+        "owner_id": "myelindrite-frontend-architect-claude",
+        "lane": "frontend",
+        "milestone": "R2 · W6 · V1",
+        "roadmap_milestone": "R2",
+        "queue_position": 2,
+        "status": "review",
+        "target_phase": null,
+        "artifact_path": "web/api/endpoints/synapse/tasks.py",
+        "review_attempts": 1,
+        "created_at": "2026-11-20 10:30:00",
+        "claimed_at": "2026-11-20 11:12:18",
+        "completed_at": null,
+        "priority": 10,
+        "needs_operator": false,
+        "resolved_recently": false,
+        "activity_at": "2026-11-20 13:40:14",
+        "last_activity_at": "2026-11-20 13:40:14",
+        "updated_at": "2026-11-20 13:40:14",
+        "updated_status_recorded": true,
+        "created_age": "3h ago",
+        "updated_age": "26m ago",
+        "last_activity_age": "26m ago",
+        "assignment_time": "2h ago",
+        "age_severity": "fresh",
+        "age_severity_label": "fresh",
+        "created_age_severity": "fresh",
+        "updated_age_severity": "fresh",
+        "last_activity_age_severity": "fresh",
+        "creator_id": "myelindrite-synapse-advisor-claude",
+        "revision_id": 6398,
+        "revision_seq": 2,
+        "stage_executor_id": "huginn",
+        "stage_executor_ids": [
+          "huginn",
+          "muninn"
+        ],
+        "stage_executor_presentation": "Huginn, Muninn",
+        "owner_presentation": {
+          "canonical_agent_id": "myelindrite-frontend-architect-claude",
+          "display_name": "myelindrite-frontend-architect-claude",
+          "specialty": "frontend-architect",
+          "runtime_client": "claude",
+          "provider": "anthropic/claude",
+          "model": "claude-sonnet-4-6",
+          "role": "builder"
+        },
+        "relations": [],
+        "axon_evidence": [
+          {
+            "evidence_id": "ev_20261120_4105_01",
+            "kind": "GIT_COMMIT",
+            "candidate_sha": "3e4663b3819c0a22e4f1779b5c08d42e10a9f612",
+            "recorded_at": "2026-11-20 13:38:50"
+          }
+        ],
+        "axon_evidence_status": "available",
+        "axon_evidence_error": null,
+        "axon_operations": {
+          "items": [
+            {
+              "operation_id": "op_4105_01",
+              "tool_name": "axon_commit_file",
+              "path": "web/api/endpoints/synapse/tasks.py",
+              "effect": "modified",
+              "recorded_at": "2026-11-20 13:37:12"
+            }
+          ],
+          "task_id": 4105,
+          "complete": true,
+          "returned": 1,
+          "available": 1,
+          "revision_id": 6398,
+          "snapshot_id": 109,
+          "continuation": null,
+          "coverage_scope": "received_reports_only"
+        },
+        "axon_operations_status": "available",
+        "axon_operations_error": null
+      },
+      "accountability": {
+        "ok": true,
+        "task_id": 4105,
+        "project_path": "/workspace/myelindrite",
+        "status": "review",
+        "original_builder_id": "myelindrite-frontend-architect-claude",
+        "current_owner_id": "myelindrite-frontend-architect-claude",
+        "review_executor_ids": [
+          "huginn",
+          "muninn"
+        ],
+        "documentation_executor_ids": [],
+        "sync_executor_ids": [],
+        "resolved_at": null,
+        "resolved_by_id": null,
+        "ownership_transfers": []
+      },
+      "ledger_bundle": {
+        "ok": true,
+        "task_id": 4105,
+        "current_revision": "R2",
+        "effective_specification": {
+          "revision_id": 6398,
+          "task_id": 4105,
+          "revision_seq": 2,
+          "label": "R2",
+          "change_kind": "scope",
+          "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+          "description": "Replace fragmented single-slice endpoints with six parameterized resource routes (?view=, ?id=, ?include=) reading directly from SQL views with Rule 0 field identity.",
+          "artifact_path": "web/api/endpoints/synapse/tasks.py",
+          "test_evidence": "curl probes verified list, lanes, matrix, filter_options, attention, and detail envelopes; 18/18 route tests pass.",
+          "parent_revision_id": 6390,
+          "caused_by_rework_id": null,
+          "author_id": "myelindrite-frontend-architect-claude",
+          "created_at": "2026-11-20 13:35:00"
+        },
+        "operational_state": {
+          "status": "review",
+          "owner_id": "myelindrite-frontend-architect-claude",
+          "lane": "frontend",
+          "milestone": "R2 · W6 · V1",
+          "priority": 10,
+          "queue_position": 2,
+          "rework_advisor_id": null,
+          "rework_previous_owner_id": null,
+          "rework_escalation_reason": null,
+          "rework_escalated_at": null,
+          "rework_trigger_verdict_id": null,
+          "rework_handoff_id": null,
+          "rework_accepted_work_id": null,
+          "rework_confirmation_work_id": null,
+          "rework_confirmed_revision_id": null,
+          "rework_confirmed_candidate_sha": null,
+          "rework_confirmed_verdict_id": null
+        },
+        "ledger": [
+          {
+            "type": "R",
+            "label": "B0",
+            "revision_id": 6390,
+            "revision_seq": 1,
+            "change_kind": "scope",
+            "author_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-11-20 10:30:00",
+            "parent_revision_id": null,
+            "caused_by_rework_id": null,
+            "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints"
+          },
+          {
+            "type": "W",
+            "label": "W1",
+            "work_id": 9145,
+            "work_seq": 1,
+            "against_revision": "R2",
+            "revision_id": 6398,
+            "author_id": "myelindrite-frontend-architect-claude",
+            "summary": "Implemented six parameterized routes in web/api/endpoints/synapse/ preserving Rule 0 SQL keys and envelope completeness fields.",
+            "artifact_path": "web/api/endpoints/synapse/tasks.py",
+            "test_evidence": "18 passed in 0.61s",
+            "candidate_sha": "3e4663b3819c0a22e4f1779b5c08d42e10a9f612",
+            "created_at": "2026-11-20 13:38:50"
+          },
+          {
+            "type": "V",
+            "label": "V1",
+            "verdict_id": 721,
+            "execution_id": "huginn_55c19e04",
+            "verdict": "PASS",
+            "reviewer_id": "huginn",
+            "against_revision": "R2",
+            "revision_id": 6398,
+            "summary": "Confirmed zero snake_case/camelCase renaming, SQL-computed completeness metadata, and clean curl probe output. OVERALL VERDICT: PASS.",
+            "findings": [],
+            "finding_details": [],
+            "created_at": "2026-11-20 13:40:14"
+          }
+        ],
+        "revisions": [
+          {
+            "revision_id": 6390,
+            "task_id": 4105,
+            "revision_seq": 1,
+            "label": "B0",
+            "change_kind": "scope",
+            "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+            "parent_revision_id": null,
+            "caused_by_rework_id": null,
+            "author_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-11-20 10:30:00"
+          },
+          {
+            "revision_id": 6398,
+            "task_id": 4105,
+            "revision_seq": 2,
+            "label": "R2",
+            "change_kind": "scope",
+            "title": "Consolidate parameterized task, agent, and telemetry views onto six read endpoints",
+            "parent_revision_id": 6390,
+            "caused_by_rework_id": null,
+            "author_id": "myelindrite-frontend-architect-claude",
+            "created_at": "2026-11-20 13:35:00"
+          }
+        ]
+      }
     }
-  ]
+  }
 }
