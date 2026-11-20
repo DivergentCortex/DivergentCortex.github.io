@@ -3,52 +3,28 @@
     "ok": true,
     "projects": [
       {
-        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "display_name": "myelindrite",
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 5,
-        "thread_messages": 27348
-      },
-      {
-        "project_path": "/home/savage-henry/projects/modules",
-        "display_name": "Cortex Modules",
+        "project_path": "/home/savage-henry/projects/visage",
+        "display_name": null,
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 2,
-        "thread_messages": 2434
+        "thread_messages": 1324
       },
       {
         "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
         "display_name": null,
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 2,
-        "thread_messages": 26
+        "active_agents": 1,
+        "thread_messages": 29
       },
       {
-        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
-        "display_name": "Cortex Toolbox",
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "display_name": "myelindrite",
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 1,
-        "thread_messages": 5613
-      },
-      {
-        "project_path": "/home/savage-henry/projects/visage",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 1,
-        "thread_messages": 1263
-      },
-      {
-        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 1,
-        "thread_messages": 882
+        "active_agents": 0,
+        "thread_messages": 27375
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
@@ -67,12 +43,36 @@
         "thread_messages": 6064
       },
       {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "display_name": "Cortex Toolbox",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 5644
+      },
+      {
         "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
         "display_name": "Career Vulture",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
         "thread_messages": 5155
+      },
+      {
+        "project_path": "/home/savage-henry/projects/modules",
+        "display_name": "Cortex Modules",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 2436
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 893
       },
       {
         "project_path": "/home/savage-henry/projects/local-commit",
@@ -363,7 +363,7 @@
         "thread_messages": 8
       }
     ],
-    "active_project": "/home/savage-henry/projects/cortex-plugins/myelindrite"
+    "active_project": "/home/savage-henry/projects/visage"
   },
   "settings": {
     "auto_sync": {
