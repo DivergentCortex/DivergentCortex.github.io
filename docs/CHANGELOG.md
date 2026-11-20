@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added compact indicators to Fleet card text while retaining the card layout.
+
 - Restored the original Fleet card layout after review, with its presentation in Foundation.
 
 - Extended the shared recessed data-board treatment to Fleet agents and Synapse service, request, and research rows.
