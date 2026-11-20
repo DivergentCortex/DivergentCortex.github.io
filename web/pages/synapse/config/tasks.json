@@ -208,6 +208,285 @@
       "prio": 3,
       "lane": "cleanup",
       "desc": "Remove dead SQLite compatibility shim now that all telemetry writers target partitioned PostgreSQL and ChronicleDB shards."
+    },
+    {
+      "id": 4504,
+      "p": "chronicle-db",
+      "title": "Verify checkpoint recovery after an interrupted write",
+      "st": "resolved",
+      "owner": "storage-architect-i1",
+      "reviewer": "huginn-i2",
+      "age": "2d",
+      "prio": 10,
+      "attempts": 2,
+      "lane": "storage",
+      "desc": "Verify that a storage checkpoint can recover cleanly after an interrupted write and that review evidence records the result.",
+      "creator": "synapse-advisor-i1",
+      "milestone": "R4",
+      "rev": 4,
+      "kind": "feature",
+      "created": "2026-11-16 11:45:30",
+      "ledger": [
+        [
+          "R",
+          0,
+          "Specification revision",
+          "synapse-advisor-i1",
+          "2026-11-16 11:45:30",
+          "Clarified the checkpoint recovery requirements and acceptance criteria."
+        ],
+        [
+          "W",
+          1,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 11:48:25",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "W",
+          2,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 11:50:57",
+          "Updated the implementation and attached verification evidence."
+        ],
+        [
+          "R",
+          1,
+          "Specification revision",
+          "synapse-advisor-i1",
+          "2026-11-16 11:51:01",
+          "Clarified the checkpoint recovery requirements and acceptance criteria."
+        ],
+        [
+          "W",
+          3,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 11:53:25",
+          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
+        ],
+        [
+          "W",
+          4,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 12:28:53",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "W",
+          5,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 13:08:47",
+          "Updated the implementation and attached verification evidence."
+        ],
+        [
+          "W",
+          6,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 13:28:11",
+          "Reviewed the edge cases and recorded the follow-up work."
+        ],
+        [
+          "W",
+          7,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 13:54:56",
+          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
+        ],
+        [
+          "W",
+          8,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:27:57",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "W",
+          9,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:31:00",
+          "Updated the implementation and attached verification evidence."
+        ],
+        [
+          "W",
+          10,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:32:38",
+          "Reviewed the edge cases and recorded the follow-up work."
+        ],
+        [
+          "R",
+          2,
+          "Specification revision",
+          "synapse-advisor-i1",
+          "2026-11-16 14:33:05",
+          "Clarified the checkpoint recovery requirements and acceptance criteria."
+        ],
+        [
+          "W",
+          11,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:34:57",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "V",
+          1,
+          "Review verdict · rework",
+          "huginn-i2",
+          "2026-11-16 14:38:08",
+          "The reviewer requested corrections before acceptance."
+        ],
+        [
+          "V",
+          2,
+          "Review verdict · rework",
+          "huginn-i2",
+          "2026-11-16 14:38:10",
+          "The reviewer requested corrections before acceptance."
+        ],
+        [
+          "R",
+          3,
+          "Specification revision",
+          "synapse-advisor-i1",
+          "2026-11-16 14:45:10",
+          "Clarified the checkpoint recovery requirements and acceptance criteria."
+        ],
+        [
+          "X",
+          1,
+          "Rework response",
+          "storage-architect-i1",
+          "2026-11-16 14:45:41",
+          "Addressed the review findings and prepared the next revision."
+        ],
+        [
+          "X",
+          2,
+          "Rework response",
+          "storage-architect-i1",
+          "2026-11-16 14:45:45",
+          "Addressed the review findings and prepared the next revision."
+        ],
+        [
+          "W",
+          12,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:46:18",
+          "Reviewed the edge cases and recorded the follow-up work."
+        ],
+        [
+          "W",
+          13,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 14:49:26",
+          "Prepared the recovery scenario and recorded the expected checkpoint behavior."
+        ],
+        [
+          "W",
+          14,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 15:15:29",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "R",
+          4,
+          "Specification revision",
+          "synapse-advisor-i1",
+          "2026-11-16 15:15:30",
+          "Clarified the checkpoint recovery requirements and acceptance criteria."
+        ],
+        [
+          "V",
+          3,
+          "Review verdict · pass",
+          "huginn-i2",
+          "2026-11-16 15:17:41",
+          "The reviewer accepted the recorded recovery evidence."
+        ],
+        [
+          "V",
+          4,
+          "Review verdict · pass",
+          "huginn-i2",
+          "2026-11-16 15:17:43",
+          "The reviewer accepted the recorded recovery evidence."
+        ],
+        [
+          "W",
+          15,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-16 15:23:14",
+          "Ran the recovery checks and captured the observed outcome."
+        ],
+        [
+          "W",
+          16,
+          "Work record",
+          "storage-architect-i1",
+          "2026-11-17 18:42:42",
+          "Updated the implementation and attached verification evidence."
+        ]
+      ],
+      "resolved_at": "2026-11-17 18:42:43",
+      "status_history": [
+        {
+          "previous_status": "open",
+          "new_status": "claimed",
+          "changed_at": "2026-11-16 11:45:44"
+        },
+        {
+          "previous_status": "claimed",
+          "new_status": "review",
+          "changed_at": "2026-11-16 14:34:57"
+        },
+        {
+          "previous_status": "review",
+          "new_status": "reviewing",
+          "changed_at": "2026-11-16 14:35:07"
+        },
+        {
+          "previous_status": "reviewing",
+          "new_status": "rework",
+          "changed_at": "2026-11-16 14:38:08"
+        },
+        {
+          "previous_status": "rework",
+          "new_status": "review",
+          "changed_at": "2026-11-16 15:15:30"
+        },
+        {
+          "previous_status": "review",
+          "new_status": "reviewing",
+          "changed_at": "2026-11-16 15:15:39"
+        },
+        {
+          "previous_status": "reviewing",
+          "new_status": "documentation",
+          "changed_at": "2026-11-16 15:17:43"
+        },
+        {
+          "previous_status": "documentation",
+          "new_status": "resolved",
+          "changed_at": "2026-11-17 18:42:43"
+        }
+      ]
     }
   ],
   "efficiency": [

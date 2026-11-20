@@ -70,7 +70,7 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `id` | number | 4 digits, unique | `#id` links in messages and agents don't resolve |
 | `p` | string | a project name | The task is in no project lane |
 | `title` | string | | Blank row |
-| `st` | string | `open`, `claimed`, `in_progress`, `review`, `reviewing`, `documentation`, `sync`, `resolved`, `rework`, `deferred`, `retired`, `superseded`, `invalid` | No status pill. The Tasks lanes are in-flight (claimed, in_progress, review, reviewing, documentation, sync), attention (rework, invalid), backlog (open, deferred) and closed (resolved, retired, superseded) |
+| `st` | string | `open`, `claimed`, `in_progress`, `review`, `reviewing`, `documentation`, `sync`, `resolved`, `rework`, `deferred`, `retired`, `superseded`, `invalid` | No status pill. The Tasks lanes are in-flight (claimed, in_progress, review, reviewing, documentation, sync), attention (rework, invalid), backlog (open, deferred) and resolved (resolved only); retired and superseded remain in All |
 | `owner` | string or null | an agent id, or `null` = unassigned | "unassigned" |
 | `age` | string | `4m`, `1h`, `3d` | Blank age |
 | `prio` | number | integer, 1 = highest | Sorting and the priority line break. **Must be a number**, not `"high"` |
@@ -85,6 +85,8 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `needsOp` | boolean | waiting on the operator | No "needs you" tag |
 | `next` | string | next step | Blank |
 | `creator`, `milestone`, `rev`, `queue`, `kind`, `created` | string, string, number, number, string, string | detail fields for the task with a ledger. `milestone` is the Synapse task milestone as served (e.g. `R2`, or `R0 · W1`); `created` is `YYYY-MM-DD HH:MM:SS`; `kind` is one of `scope change`, `bug fix`, `feature`, `refactor`, `docs` | The detail panel shows blanks |
+| `resolved_at` | string | Captured completion timestamp, when available | Resolution shows relative age instead |
+| `status_history` | array | Captured `previous_status`, `new_status`, `changed_at` transitions | No status-history disclosure |
 | `ledger` | array | entries `[type, revision, heading, agent, "YYYY-MM-DD HH:MM:SS", text]`. `type` is `R` spec, `W` work, `H` handoff, `V` verdict, `X` rework or `B` operator; `revision` is a number | No ledger in the detail panel |
 
 **`efficiency[]`** (Tasks → Efficiency): `{ project, resolved, pass, rate, tone, clean, unreviewed, entries, rework, created, claimed }`. `resolved`, `pass`, `clean` and `unreviewed` are numbers. `rate` is a string like `"60.4%"`. `tone` is `ok`, `warning` or `critical`. `entries` and `rework` are strings like `"1.59"`. `created` and `claimed` are durations like `"13d 17h"`. All of these are shown as served.
@@ -151,3 +153,5 @@ Fleet card stage labels are configured in `strings.json` under `fleet.task_stage
 `commands.skills` contains a small selection of canonical marketplace skill IDs. The skill dialog previews a simulated per-seat dispatch using `skill_delivery`; it does not send skills or confirm execution. The current live invoke route accepts agent and skill IDs, not arguments.
 
 `strings.json` supplies `fleet.watch_bar` labels. The project new marker indicates unread messages flagged new, not a count of new threads. Each project card uses its precomputed fleet counts and opens the corresponding project and status subset without changing the thread selection.
+
+The resolved checkpoint-recovery task is a fictionalized example shaped from a captured resolved task. Its revision and event sequence, status transitions, event timestamps, priority and review-attempt count come from that capture; its project, agent names, task ID and wording are stand-ins. The private source and full records remain outside this public repository.

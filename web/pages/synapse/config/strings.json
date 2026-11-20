@@ -89,7 +89,8 @@
         "icon": "↺"
       }
     ],
-    "action_scope": "Current session"
+    "action_scope": "Current session",
+    "filter_resolved": "resolved"
   },
   "fleet": {
     "pause_motion": "Pause motion",
