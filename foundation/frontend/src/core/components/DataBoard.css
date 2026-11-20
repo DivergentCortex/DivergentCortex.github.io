@@ -65,3 +65,17 @@
 .cortex-fleet-card__task-ref .cortex-status-glyph__asset { inline-size: 22px; block-size: 22px; flex: none; }
 .cortex-fleet-card__task-stage { margin-inline-start: auto; padding: 0 var(--cortex-space-xs); color: var(--cortex-status-ok); background: var(--cortex-status-ok-deep); }
 .cortex-fleet-card__task-stage[data-stage="documentation"] { color: var(--cortex-data-frost); background: var(--cortex-surface-elevated); }
+
+/* Agent activity: consistent columns for direction, kind, reference and time. */
+.cortex-fleet-detail__message-meta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(4.5rem, .75fr) minmax(5rem, .65fr) auto; gap: var(--cortex-space-xs); align-items: stretch; }
+.cortex-fleet-detail__message-party, .cortex-fleet-detail__message-kind, .cortex-fleet-detail__message-id { min-width: 0; }
+.cortex-fleet-detail__direction, .cortex-fleet-detail__topic-mark { color: var(--cortex-threshold-luminous); flex: none; }
+.cortex-fleet-detail__party-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cortex-fleet-detail__message-id { white-space: nowrap; }
+.cortex-fleet-detail__message-ref { color: var(--cortex-threshold-bloom); flex: none; }
+.cortex-fleet-detail__message-time { grid-column: 4; margin-inline-start: 0; justify-content: center; font-variant-numeric: tabular-nums; }
+.cortex-fleet-detail__message-topic { display: flex; min-width: 0; align-items: baseline; gap: var(--cortex-space-xs); color: var(--cortex-text-primary); font: var(--cortex-text-label) / var(--cortex-leading-body) var(--cortex-font-mono); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .cortex-fleet-detail__message-meta { grid-template-columns: minmax(0, 1fr) minmax(4rem, auto) auto; } .cortex-fleet-detail__message-time { grid-column: auto; } }
+
+.cortex-fleet-detail__direction { display: inline-flex; align-items: center; padding: 0 var(--cortex-space-xs); color: var(--cortex-data-frost); background: color-mix(in srgb, var(--cortex-data-frost) 13%, var(--cortex-void)); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-data-frost) 35%, transparent); }
+.cortex-fleet-detail__direction[data-direction="from"] { color: var(--cortex-threshold-bloom); background: color-mix(in srgb, var(--cortex-threshold-luminous) 14%, var(--cortex-void)); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-threshold-luminous) 35%, transparent); }
