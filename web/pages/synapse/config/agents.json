@@ -14,7 +14,11 @@
       "total": 1.8,
       "waiting": "Reload the Axon governor daemon now to activate the UID-1000 SO_PEERCRED identity fix (#4102), or hold until the Blackwatch key rotation completes?",
       "waitMsg": 24118,
-      "task_refs": []
+      "task_refs": [],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 15.0
+      }
     },
     {
       "id": "axon-maestro-i4",
@@ -32,7 +36,11 @@
           "id": "4102",
           "status": "reviewing"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 48.0
+      }
     },
     {
       "id": "huginn-i2",
@@ -50,7 +58,11 @@
           "id": "4102",
           "status": "reviewing"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 29.0
+      }
     },
     {
       "id": "muninn-i5",
@@ -90,7 +102,11 @@
           "id": "4208",
           "status": "in_progress"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 66.0
+      }
     },
     {
       "id": "sec-analyst-i7",
@@ -130,7 +146,11 @@
           "id": "4310",
           "status": "in_progress"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 41.0
+      }
     },
     {
       "id": "rust-compute-i6",
@@ -143,7 +163,11 @@
       "task": "",
       "tpm": 0,
       "total": 0.7,
-      "task_refs": []
+      "task_refs": [],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 8.0
+      }
     },
     {
       "id": "dsp-kernel-i4",
@@ -161,7 +185,11 @@
           "id": "4404",
           "status": "in_progress"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 44.0
+      }
     },
     {
       "id": "firmware-qa-i9",
@@ -179,7 +207,11 @@
           "id": "4411",
           "status": "in_progress"
         }
-      ]
+      ],
+      "context": {
+        "context_window_size": 258400,
+        "used_percentage": 71.0
+      }
     },
     {
       "id": "storage-architect-i1",
@@ -214,28 +246,32 @@
       "task": "",
       "tpm": 0,
       "total": 0.4,
-      "task_refs": []
+      "task_refs": [],
+      "context": {
+        "context_window_size": 475000,
+        "used_percentage": 5.0
+      }
     }
   ],
   "advisor_seat": {
-    "provider": "anthropic/claude · active",
-    "reach": "reachable · post_to_thread",
+    "provider": "anthropic/claude \u00b7 active",
+    "reach": "reachable \u00b7 post_to_thread",
     "lastSeen": "2026-11-19 16:38:42"
   },
   "attention": [
     {
       "tone": "critical",
-      "meta": "blackwatch · task #4208",
+      "meta": "blackwatch \u00b7 task #4208",
       "text": "Active outbound C2 beacon isolated on build-09 (185.220.101.44:8443); egress quarantine staged"
     },
     {
       "tone": "critical",
-      "meta": "forge-dsp · agent",
+      "meta": "forge-dsp \u00b7 agent",
       "text": "firmware-qa-i9: stalled 24m on USB-JTAG lock with 3.9M session tokens burned"
     },
     {
       "tone": "warning",
-      "meta": "axon-core · task #4102",
+      "meta": "axon-core \u00b7 task #4102",
       "text": "tsidentity SO_PEERCRED & /proc/exe patch in R2 Raven review; governor reload pending"
     }
   ],
@@ -265,23 +301,23 @@
     "skills": [
       {
         "id": "refresh-skills",
-        "label": "refresh-skills · reload skill definitions"
+        "label": "refresh-skills \u00b7 reload skill definitions"
       },
       {
         "id": "incident-triage",
-        "label": "incident-triage · isolate host and snapshot process tree"
+        "label": "incident-triage \u00b7 isolate host and snapshot process tree"
       },
       {
         "id": "identity-audit",
-        "label": "identity-audit · verify /proc/exe and SO_PEERCRED bindings"
+        "label": "identity-audit \u00b7 verify /proc/exe and SO_PEERCRED bindings"
       },
       {
         "id": "review-pass",
-        "label": "review-pass · self-review before submitting"
+        "label": "review-pass \u00b7 self-review before submitting"
       },
       {
         "id": "perf-flamegraph",
-        "label": "perf-flamegraph · capture SIMD & kernel latency profile"
+        "label": "perf-flamegraph \u00b7 capture SIMD & kernel latency profile"
       }
     ],
     "mcps": [
