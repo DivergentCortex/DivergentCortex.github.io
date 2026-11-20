@@ -4,9 +4,15 @@
 // Errors follow v7: {ok:false, error:{code, message}}. No fallback data stands in for a failed read.
 let cfgPromise = null;
 const here = new URL('.', import.meta.url);
+let configURL = new URL('../config/api.json', here);
+
+export function configurePaths(paths) {
+  configURL = new URL(paths.api);
+  cfgPromise = null;
+}
 
 export function config() {
-  if (!cfgPromise) cfgPromise = fetch(new URL('../config/api.json', here)).then(r => {
+  if (!cfgPromise) cfgPromise = fetch(configURL).then(r => {
     if (!r.ok) throw { ok: false, error: { code: 'config_unreadable', message: 'config/api.json returned http ' + r.status + '. Fix the path, then reload.' } };
     return r.json();
   });
@@ -43,7 +49,7 @@ export async function get(name, params = {}) {
     url.search = query(route, params, false).toString();
   } else {
     if (!route.sample) throw { ok: false, error: { code: 'not_found', message: name + ' has no sample file.' } };
-    url = new URL(cfg.samples_dir + name + '.json', new URL('../config/', here));
+    url = new URL(cfg.samples_dir + name + '.json', configURL);
   }
   const r = await fetch(url);
   const body = await r.json().catch(() => null);

@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 </head>
-<body>
+<body class="cortex-links-plain">
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="../../../../foundation/frontend/src/core/foundation.css">
-<style>html{color-scheme:dark;}html,body{margin:0;background:#06060C;color:#D6D6E6;}a{color:#C4A8FF;text-decoration:none;}a:hover{color:#D6D6E6;}*{box-sizing:border-box;}</style>
 </helmet>
 <x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="synapse" page="watch" hint-size="100%,100vh">
 <div slot="tray" style="display:flex;align-items:center;gap:var(--cortex-space-sm);flex-wrap:nowrap;">
@@ -651,7 +650,6 @@
                 <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}"><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
               </sc-for>
             </div>
-            <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ taskLine }}</span>
             <span style="flex:1;"></span>
             <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" data-icon-only="" onClick="{{ closeTasks }}" title="Close (Esc)" aria-label="Close"><span class="cortex-button__face"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="flex:none;"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button>
           </div>
@@ -659,7 +657,7 @@
           <div style="display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;">
             <div role="radiogroup"  data-segmented="true" class="cortex-radio-group" style="flex-wrap:wrap;">
               <sc-for list="{{ taskFilters }}" as="o" hint-placeholder-count="4">
-                <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}" ><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}{{ o.count }}</span></label>
+                <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}" ><span class="cortex-radio__indicator"></span></button><span>{{ o.label }} <span class="cortex-task-board__filter-count">{{ o.count }}</span></span></label>
               </sc-for>
             </div>
             <div style="flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);">
@@ -672,36 +670,32 @@
         </div>
         <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:12px 20px 16px;">
           <sc-if value="{{ effView }}" hint-placeholder-val="{{ false }}">
-            <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ effLine }}</span>
-            <sc-for list="{{ efficiency }}" as="e" hint-placeholder-count="3">
-              <article class="cortex-row" data-plain="" style="--row-hue:{{ e.hue }};">
-                <div class="cortex-row__main">
-                  <div class="cortex-row__head" style="align-items:center;"><div class="cortex-row__chips"><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" onClick="{{ e.show }}" title="Show this project's tasks"><span class="cortex-chip-bar__swatch" style="--chip-swatch:{{ e.hue }};"></span>{{ e.project }}</button><span class="cortex-tag" data-tone="{{ e.tone }}">{{ e.rate }} pass rate</span><span class="cortex-tag" data-tone="quiet">{{ e.resolved }} resolved</span></div><span class="cortex-row__end">claimed → resolved {{ e.claimed }}</span></div>
-                  <span class="cortex-meter" role="meter" aria-label="Pass rate {{ e.project }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ e.rateN }}"><span class="cortex-meter__fill" style="inline-size:{{ e.rate }};"></span></span>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="cortex-tag" data-tone="quiet">{{ e.pass }} with a recorded pass</span><span class="cortex-tag" data-tone="ok">{{ e.clean }} passed with no rework</span><span class="cortex-tag" data-tone="{{ e.unreviewedTone }}">{{ e.unreviewed }} never reviewed</span><span class="cortex-tag" data-tone="quiet">{{ e.entries }} review entries each</span><span class="cortex-tag" data-tone="{{ e.reworkTone }}">{{ e.rework }} rework verdicts each</span><span class="cortex-tag" data-tone="quiet">created → resolved {{ e.created }}</span></div>
-                </div>
-              </article>
-            </sc-for>
+            <dc-import name="SynapseEfficiency" efficiency="{{ efficiency }}" labels="{{ efficiencyLabels }}" help="{{ efficiencyHelp }}"></dc-import>
           </sc-if>
-          <sc-if value="{{ noTasks }}" hint-placeholder-val="{{ false }}"><span style="padding:14px 4px;font-size:0.875rem;color:#8A8AA8;">{{ noTasksText }}</span></sc-if>
-          <sc-for list="{{ taskRows }}" as="t" hint-placeholder-count="6">
-            <article style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:11px 14px;border-radius:3px;background:{{ t.bg }};box-shadow:{{ t.shadow }};">
-              <button type="button" class="cortex-select-box" data-state="{{ t.boxState }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}" aria-label="Select task {{ t.idLabel }}" style="margin-top:4px;"></button>
-              <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
-                <div role="button" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.openKey }}" title="Open task {{ t.idLabel }}" style="display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;outline:none;">
-                  <div style="display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.75rem;">
-                    <span style="color:#8A8AA8;">{{ t.idLabel }}</span>
-                    <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ t.statusBg }};color:{{ t.statusColor }};box-shadow:inset 0 0 0 1px {{ t.statusRing }};">{{ t.status }}</span>
-                    <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ t.hueBg }};color:{{ t.hue }};">{{ t.project }}</span>
-                    <sc-for list="{{ t.flags }}" as="f" hint-placeholder-count="1"><span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ f.bg }};color:{{ f.color }};">{{ f.label }}</span></sc-for>
-                    <span style="margin-left:auto;display:flex;align-items:center;gap:10px;white-space:nowrap;"><span style="color:{{ t.ownerColor }};">{{ t.owner }}</span><span style="color:#5C5C78;">{{ t.age }}</span><span aria-hidden="true" style="color:#5C5C78;font-size:0.9375rem;line-height:1;">›</span></span>
-                  </div>
-                  <span style="font-size:0.9375rem;font-weight:500;line-height:1.35;color:#ECE6FF;text-wrap:pretty;">{{ t.title }}</span>
-                  <sc-if value="{{ t.hasLine }}" hint-placeholder-val="{{ false }}"><span style="font-size:0.8125rem;line-height:1.5;color:{{ t.lineColor }};">{{ t.line }}</span></sc-if>
-                </div>
-              </div>
-            </article>
-          </sc-for>
+          <sc-if value="{{ taskListView }}" hint-placeholder-val="{{ true }}">
+            <div class="cortex-task-board" aria-label="Tasks">
+              <div class="cortex-task-board__columns" aria-hidden="true"><span></span><span>{{ taskLabels.task }}</span><span>{{ taskLabels.status }}</span><span>{{ taskLabels.project }}</span><span>{{ taskLabels.owner }}</span><span>{{ taskLabels.activity }}</span></div>
+              <sc-if value="{{ noTasks }}" hint-placeholder-val="{{ false }}"><span class="cortex-metric-pill cortex-tone--quiet">{{ noTasksText }}</span></sc-if>
+              <sc-for list="{{ taskRows }}" as="t" hint-placeholder-count="6">
+                <article class="cortex-row cortex-metric-list__row cortex-task-board__row" data-plain="" data-selected="{{ t.on }}" style="--row-hue:{{ t.hue }};--task-status:{{ t.stripe }};">
+                  <div class="cortex-metric-list__jamb"><div class="cortex-metric-list__face cortex-task-board__face">
+                    <button type="button" class="cortex-select-box" data-state="{{ t.boxState }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}" aria-label="Select task {{ t.idLabel }}"></button>
+                    <div role="button" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.openKey }}" title="Open task {{ t.idLabel }}" class="cortex-task-board__open">
+                      <span class="cortex-task-board__identity"><span class="cortex-task-board__id">{{ t.idLabel }}</span><span class="cortex-task-board__title">{{ t.title }}</span></span>
+                      <span class="cortex-task-board__cell" data-label="{{ taskLabels.status }}" style="--cell-tone:{{ t.statusColor }};">{{ t.status }}</span>
+                      <span class="cortex-task-board__cell" data-label="{{ taskLabels.project }}" style="--cell-tone:{{ t.hue }};">{{ t.project }}</span>
+                      <span class="cortex-task-board__cell" data-label="{{ taskLabels.owner }}" style="--cell-tone:{{ t.ownerColor }};">{{ t.owner }}</span>
+                      <span class="cortex-task-board__cell cortex-task-board__activity" data-label="{{ taskLabels.activity }}">{{ t.age }}<span class="cortex-task-board__chevron" aria-hidden="true">›</span></span>
+                    </div>
+                    <div class="cortex-task-board__context" role="button" tabindex="0" onClick="{{ t.open }}" onKeyDown="{{ t.openKey }}" aria-label="Open task {{ t.idLabel }} context">
+                      <sc-for list="{{ t.flags }}" as="f" hint-placeholder-count="1"><span class="cortex-task-board__flag cortex-task-board__symbol" title="{{ f.label }}" aria-label="{{ f.label }}" style="--cell-tone:{{ f.color }};"><span aria-hidden="true">{{ f.icon }}</span></span></sc-for>
+                      <sc-if value="{{ t.hasLine }}" hint-placeholder-val="{{ false }}"><span class="cortex-task-board__flag" title="{{ t.line }}" style="--cell-tone:{{ t.lineColor }};"><span aria-hidden="true">{{ t.contextIcon }}</span> {{ t.contextLabel }}</span></sc-if>
+                    </div>
+                  </div></div>
+                </article>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
         </sc-if>
         <sc-if value="{{ isTaskDrill }}" hint-placeholder-val="{{ false }}">
@@ -710,12 +704,12 @@
             <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ td.back }}" title="Back to all tasks (Esc)"><span class="cortex-button__face">All tasks</span></button>
             <div style="display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.75rem;">
               <span style="color:#8A8AA8;">{{ td.idLabel }}</span>
-              <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ td.statusBg }};color:{{ td.statusColor }};box-shadow:inset 0 0 0 1px {{ td.statusRing }};">{{ td.status }}</span>
-              <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ td.hueBg }};color:{{ td.hue }};">{{ td.project }}</span>
+              <span class="cortex-task-board__flag" style="--cell-tone:{{ td.statusColor }};">{{ td.status }}</span>
+              <span class="cortex-task-board__flag" style="--cell-tone:{{ td.hue }};">{{ td.project }}</span>
               <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:#1F1F2B;color:#ADA9C4;">lane {{ td.lane }}</span>
               <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:#1F1F2B;color:#ADA9C4;">milestone {{ td.milestone }}</span>
               <span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:#1B0F2E;color:#C4A8FF;" title="Current specification revision">spec {{ td.rev }}</span>
-              <sc-for list="{{ td.flags }}" as="f" hint-placeholder-count="1"><span style="white-space:nowrap;padding:1px 8px;border-radius:999px;background:{{ f.bg }};color:{{ f.color }};">{{ f.label }}</span></sc-for>
+              <sc-for list="{{ td.flags }}" as="f" hint-placeholder-count="1"><span class="cortex-task-board__flag" style="--cell-tone:{{ f.color }};">{{ f.label }}</span></sc-for>
             </div>
             <h2 style="margin:0;font-size:1.375rem;font-weight:500;line-height:1.3;color:#ECE6FF;text-wrap:pretty;">{{ td.title }}</h2>
           </div>
@@ -728,7 +722,13 @@
         </div>
         <div style="flex:1;min-height:0;overflow-y:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;padding:14px 20px 18px;">
           <div style="flex:1.3 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px;">
-            <section aria-label="Accountability" style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:3px;background:linear-gradient(160deg, rgba(31,31,43,0.7), rgba(14,14,22,0.85));box-shadow:0 8px 20px -6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);">
+            <sc-if value="{{ td.hasContext }}" hint-placeholder-val="{{ false }}">
+              <section aria-label="{{ taskLabels.context }}" class="cortex-task-board__panel">
+                <sc-if value="{{ td.hasBlocker }}" hint-placeholder-val="{{ false }}"><div class="cortex-task-board__fact cortex-task-board__context-detail" data-tone="warning"><span class="cortex-task-board__detail-label">{{ taskLabels.blocker }}</span><span>{{ td.blocker }}</span></div></sc-if>
+                <sc-if value="{{ td.hasNext }}" hint-placeholder-val="{{ false }}"><div class="cortex-task-board__fact cortex-task-board__context-detail"><span class="cortex-task-board__detail-label">{{ taskLabels.next_step }}</span><span>{{ td.nextStep }}</span></div></sc-if>
+              </section>
+            </sc-if>
+            <section aria-label="Accountability" class="cortex-task-board__panel">
               <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;">Accountability</span>
               <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));gap:2px;">
                 <sc-for list="{{ td.steps }}" as="s" hint-placeholder-count="6">
@@ -745,7 +745,7 @@
               <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">ownership transfers · <span style="color:#ADA9C4;">{{ td.transfers }}</span></span>
             </section>
 
-            <section aria-label="Specification" style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:3px;background:linear-gradient(160deg, rgba(31,31,43,0.7), rgba(14,14,22,0.85));box-shadow:0 8px 20px -6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);">
+            <section aria-label="Specification" class="cortex-task-board__panel">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;">Specification · {{ td.rev }}</span>
                 <span style="flex:1;"></span>
@@ -755,7 +755,7 @@
                 <p style="margin:0;font-size:0.9375rem;line-height:1.65;color:#C9C6DC;white-space:pre-wrap;text-wrap:pretty;max-width:80ch;">{{ td.desc }}</p>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;">
                   <sc-for list="{{ td.specFacts }}" as="f" hint-placeholder-count="3">
-                    <div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">{{ f.label }}</span><span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:{{ f.color }};overflow-wrap:anywhere;">{{ f.value }}</span></div>
+                    <div class="cortex-task-board__fact"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">{{ f.label }}</span><span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:{{ f.color }};overflow-wrap:anywhere;">{{ f.value }}</span></div>
                   </sc-for>
                 </div>
               </sc-if>
@@ -776,7 +776,7 @@
               </sc-if>
             </section>
 
-            <section aria-label="Details" style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:3px;background:linear-gradient(160deg, rgba(31,31,43,0.7), rgba(14,14,22,0.85));box-shadow:0 8px 20px -6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);">
+            <section aria-label="Details" class="cortex-task-board__panel">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;">Details</span>
                 <span style="flex:1;"></span>
@@ -792,13 +792,13 @@
               </sc-if>
               <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;">
                 <sc-for list="{{ td.facts }}" as="f" hint-placeholder-count="6">
-                  <div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:3px;background:linear-gradient(155deg, #06060C, #0E0E16);box-shadow:inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1);"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">{{ f.label }}</span><span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:{{ f.color }};overflow-wrap:anywhere;">{{ f.value }}</span></div>
+                  <div class="cortex-task-board__fact"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">{{ f.label }}</span><span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:{{ f.color }};overflow-wrap:anywhere;">{{ f.value }}</span></div>
                 </sc-for>
               </div>
             </section>
           </div>
 
-          <section aria-label="Ledger" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:3px;background:linear-gradient(160deg, rgba(31,31,43,0.7), rgba(14,14,22,0.85));box-shadow:0 8px 20px -6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);">
+          <section aria-label="Ledger" class="cortex-task-board__panel cortex-task-board__ledger">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;">Ledger</span>
               <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">{{ td.ledgerLine }}</span>
@@ -826,38 +826,32 @@
           </section>
         </div>
         </sc-if>
-        <div aria-label="Task actions" style="flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 20px 16px;box-shadow:inset 0 1px 0 rgba(214,214,230,0.08);background:rgba(6,6,12,0.35);">
-          <sc-if value="{{ taskIdle }}" hint-placeholder-val="{{ true }}">
-            <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">Agents manage tasks. Tick one or more to reconcile, release or remove them, or open one for its detail.</span>
-          </sc-if>
+        <sc-if value="{{ taskListView }}" hint-placeholder-val="{{ true }}">
+        <div aria-label="Task actions" class="cortex-task-action-bar">
+          <sc-if value="{{ taskIdle }}" hint-placeholder-val="{{ true }}"><span class="cortex-metric-pill cortex-tone--quiet">{{ taskLabels.idle }}</span></sc-if>
           <sc-if value="{{ taskReady }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;">
-              <div role="radiogroup" aria-label="Action" data-segmented="true" class="cortex-radio-group" style="flex-wrap:wrap;">
-                <sc-for list="{{ taskModes }}" as="o" hint-placeholder-count="3">
-                  <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}" ><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
-                </sc-for>
-              </div>
-              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;">{{ taskSelLine }}</span>
-              <span style="flex:1;"></span>
+            <div class="cortex-task-action-bar__buttons">
+              <sc-for list="{{ taskModes }}" as="o" hint-placeholder-count="3"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ o.variant }}" data-size="small" onClick="{{ o.select }}"><span class="cortex-button__face">{{ o.label }}</span></button></sc-for>
+              <span class="cortex-metric-pill cortex-tone--quiet">{{ taskSelLine }}</span>
               <sc-if value="{{ taskShowClear }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ clearTasks }}"><span class="cortex-button__face">Clear selection</span></button></sc-if>
             </div>
-            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
-              <sc-if value="{{ isReassign }}" hint-placeholder-val="{{ false }}">
-                <select class="cortex-select" data-compact="true" value="{{ assignTo }}" onChange="{{ onAssignTo }}" aria-label="Reassign to" >
-                  <sc-for list="{{ assignees }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for>
-                </select>
-              </sc-if>
-              <sc-if value="{{ isReconcile }}" hint-placeholder-val="{{ true }}">
-                <select class="cortex-select" data-compact="true" value="{{ taskTo }}" onChange="{{ onTaskTo }}" aria-label="New status" >
-                  <sc-for list="{{ taskTargets }}" as="k" hint-placeholder-count="6"><option value="{{ k.id }}" selected="{{ k.sel }}">{{ k.label }}</option></sc-for>
-                </select>
-              </sc-if>
-              <input class="cortex-input" data-slot="input" data-compact="true" value="{{ taskReason }}" onChange="{{ onTaskReason }}" placeholder="Reason (required, goes to the task history and the thread)" aria-label="Reason" style="flex:1 1 280px;min-width:0;width:auto;"></input>
-              <button type="button" class="cortex-button" data-slot="button" data-variant="{{ taskVariant }}" data-size="small" onClick="{{ taskApply }}"><span class="cortex-button__face">{{ taskSendLabel }}</span></button>
-            </div>
-            <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;line-height:1.5;color:{{ taskNoteColor }};">{{ taskNote }}</span>
           </sc-if>
+          <sc-if value="{{ hasTaskResult }}" hint-placeholder-val="{{ false }}"><span class="cortex-metric-pill cortex-tone--ok" role="status">{{ taskNote }}</span></sc-if>
         </div>
+        <sc-if value="{{ taskActionOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="cortex-dialog-overlay cortex-task-action__overlay" onClick="{{ closeTaskAction }}">
+            <div class="cortex-dialog cortex-task-action__dialog" id="task-action-dialog" role="dialog" aria-modal="true" aria-labelledby="task-action-title" tabindex="-1" onClick="{{ stop }}" onKeyDown="{{ taskActionKey }}">
+              <div class="cortex-dialog-heading cortex-task-action__heading"><div><span class="cortex-task-action__eyebrow">{{ taskLabels.action_impact }}</span><h2 id="task-action-title">{{ taskActionTitle }}</h2></div><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeTaskAction }}" aria-label="{{ taskLabels.action_close }}"><span class="cortex-button__face">×</span></button></div>
+              <div class="cortex-task-action__context"><span class="cortex-task-action__context-mark" aria-hidden="true">◆</span><span>{{ taskSelLine }}</span><span class="cortex-task-action__scope">{{ taskLabels.action_scope }}</span></div>
+              <sc-if value="{{ isReassign }}" hint-placeholder-val="{{ false }}"><select class="cortex-select" data-compact="true" value="{{ assignTo }}" onChange="{{ onAssignTo }}" aria-label="Reassign to"><sc-for list="{{ assignees }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select></sc-if>
+              <sc-if value="{{ isReconcile }}" hint-placeholder-val="{{ true }}"><div class="cortex-task-action__choices"><span class="cortex-field-label">{{ taskLabels.action_choose_status }}</span><div class="cortex-choice-tiles cortex-task-action__choice-grid" role="group" aria-label="{{ taskLabels.action_choose_status }}"><sc-for list="{{ taskTargets }}" as="k" hint-placeholder-count="6"><button type="button" class="cortex-choice-tile cortex-task-action__choice" aria-pressed="{{ k.pressed }}" onClick="{{ k.select }}" style="--choice-tone:{{ k.color }};"><span class="cortex-task-action__choice-icon" aria-hidden="true">{{ k.icon }}</span><span class="cortex-choice-tile__name">{{ k.label }}</span><span class="cortex-choice-tile__meta">{{ k.description }}</span></button></sc-for></div></div></sc-if>
+              <label class="cortex-task-action__field"><span class="cortex-field-label">{{ taskLabels.action_reason }}</span><span class="cortex-composer cortex-task-action__well" data-compact="true"><textarea class="cortex-textarea" data-slot="textarea" rows="3" ref="{{ taskReasonRef }}" value="{{ taskReason }}" onChange="{{ onTaskReason }}" onKeyDown="{{ onTaskReasonKey }}" aria-required="true" placeholder="{{ taskLabels.action_reason_hint }}"></textarea></span></label>
+              <p class="cortex-task-action__note" role="status" data-attention="{{ taskNoteIsError }}" style="--task-note-tone:{{ taskNoteColor }};"><span class="cortex-task-action__note-mark" aria-hidden="true">◆</span>{{ taskNote }}</p>
+              <div class="cortex-task-action__buttons"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeTaskAction }}"><span class="cortex-button__face">{{ taskLabels.action_cancel }}</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="{{ taskVariant }}" data-size="small" onClick="{{ taskApply }}"><span class="cortex-button__face">{{ taskSendLabel }}</span></button></div>
+            </div>
+          </div>
+        </sc-if>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -880,6 +874,9 @@ let PROV = {};
 let ADVISOR = ''; // from ../config (see config/README.md)
 // Endpoint stand-in: task efficiency per project, as the server sends it (moved here from System).
 let EFFICIENCY = []; // from ../config (see config/README.md)
+let TASK_LABELS = {};
+let EFFICIENCY_LABELS = {};
+let EFFICIENCY_HELP = {};
 let ADVISOR_SEAT = {}; // from ../config (see config/README.md)
 let ADVISOR_ATTENTION = []; // from ../config (see config/README.md)
 let ADVISOR_AUTHORITY = []; // from ../config (see config/README.md)
@@ -897,7 +894,6 @@ const LANES = ['identity', 'infrastructure', 'repair', 'feature', 'receipts', 'w
 const KINDS = ['scope change', 'bug fix', 'feature', 'refactor', 'docs'];
 const stripeOf = s => ({ open: '#8A8AA8', claimed: '#7B3FE0', in_progress: '#9B6BFF', review: '#5EE7FF', reviewing: '#5EE7FF', documentation: '#4A5470', sync: '#7B3FE0', resolved: '#3DFFB0', rework: '#FFC93D', deferred: '#3B3B50', retired: '#3B3B50', superseded: '#4A5470', invalid: '#FF4D6A' })[s];
 let MSGS = []; // from ../config/messages.json
-const shapeMsgs = list => list.map(([id, p, from, to, kind, topic, body, time, f], i) => ({ id, p, from, to, kind, topic, body, time, ...(([, ref, title]) => ({ threadRef: ref || '', threadTitle: (title || '').trim() }))((topic || '').match(/^(#\d+(?: R\d+)?)?\s*(.*)$/) || []), created: `2026-11-14 ${time}:${String(7 + i * 4).padStart(2, '0')}.412+00`, isNew: id >= 18246 && from !== 'operator', sentAt: id <= 18243 && id !== 18241 ? '14:57' : null, ...f }));
 let SKILLS = []; // from ../config (see config/README.md)
 let MCPS = []; // from ../config (see config/README.md)
 let HISTORY = []; // from ../config (see config/README.md)
@@ -911,7 +907,6 @@ const threadKey = m => m.p + '|' + (m.topic || '');
 // Endpoint stand-in: thread_topics, one row per topic on the board (agent_threads), with the server's counts and last post time.
 // Picking one in the composer posts into that topic, which links the post to every thread carrying it.
 let THREAD_TOPICS = []; // from ../config/messages.json
-const shapeTopics = list => list.map(([project, topic, thread_message_count, last_posted_at]) => ({ project, topic, thread_message_count, last_posted_at, value: project + '|' + topic }));
 const KIND = { proposal: ['#5EE7FF', 'rgba(94,231,255,0.1)'], decision: ['#3DFFB0', '#0A2E20'], critique: ['#FFC93D', '#31250B'], steering: ['#C4A8FF', '#1B0F2E'], question: ['#ADA9C4', '#1F1F2B'] };
 const kindOf = k => KIND[k] || ['#ADA9C4', 'transparent'];
 const fmtTpm = v => v ? (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + 'k/m' : '—';
@@ -922,15 +917,15 @@ const seg = on => ({ bg: on ? 'linear-gradient(155deg, #262A34 0%, #16171D 60%, 
 const box = (on, col) => ({ boxBg: on ? (col || '#9B6BFF') : '#06060C', boxShadow: on ? '0 0 8px rgba(155,107,255,0.5)' : 'inset 0 1px 3px rgba(6,6,12,0.9), 0 0 0 1px #3B3B50', tick: on ? '✓' : '', boxState: on ? 'staged' : 'empty' });
 
 // Demo content lives in ../config/*.json (one file per kind; fields in config/README.md). The page holds only styling tables and UI logic.
-const SYNAPSE_CONFIG = ['projects', 'agents', 'tasks', 'messages'];
-function applySynapseConfig(c) {
+const SYNAPSE_CONFIG = ['projects', 'agents', 'tasks', 'messages', 'strings', 'help.config'];
+function applySynapseConfig(c, messages) {
   PROJECTS = c.projects.projects.map(p => [p.name, p.color]); HUE = Object.fromEntries(PROJECTS);
   AGENTS = c.agents.agents.map(a => ({ ...a, term: a.term == null ? null : String(a.term).split('').map(Number) })); PROV = Object.fromEntries(AGENTS.map(a => [a.id, a.prov]));
   ADVISOR = c.agents.advisor; ADVISOR_SEAT = c.agents.advisor_seat; ADVISOR_ATTENTION = c.agents.attention; ADVISOR_AUTHORITY = c.agents.authority.map(x => [x.key, x.label]);
   SKILLS = c.agents.commands.skills.map(x => [x.id, x.label]); MCPS = c.agents.commands.mcps.map(x => [x.id, x.label]); HISTORY = c.agents.commands.history;
-  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency;
-  MSGS = shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
-  THREAD_TOPICS = shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
+  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  MSGS = messages.shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
+  THREAD_TOPICS = messages.shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
 
 class Component extends DCLogic {
@@ -940,13 +935,15 @@ class Component extends DCLogic {
     this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
       sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id),
       mode: 'skill', skill: 'refresh-skills', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
-      lastN: '10', lastScope: 'all', drill: null, fleet: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
+      lastN: '10', lastScope: 'all', drill: null, fleet: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
   }
   ta = React.createRef();
+  taskReasonInput = React.createRef();
   order = [];
   onKey = e => {
     if (this.state.navOpen) { if (e.key === 'Escape') this.setState({ navOpen: false }); return; }
     if (this.state.tasksOpen) {
+      if (this.state.taskActionOpen) { if (e.key === 'Escape') this.closeTaskAction(); return; }
       const tg = (e.target && e.target.tagName) || '';
       if (e.key === 'Escape') { this.state.taskDrill ? this.setState({ taskDrill: null, specEdit: null, metaEdit: null, taskArmed: false, taskNote: '' }) : this.setState({ tasksOpen: false }); return; }
       if (this.state.taskDrill && !/INPUT|TEXTAREA|SELECT/.test(tg) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) this.stepTask(e.key === 'ArrowRight' ? 1 : -1);
@@ -962,8 +959,17 @@ class Component extends DCLogic {
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.step(e.key === 'ArrowLeft' ? -1 : 1);
   };
   componentDidMount() {
-    Promise.all(SYNAPSE_CONFIG.map(n => fetch(new URL('../config/' + n + '.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error('config/' + n + '.json: http ' + r.status)))))
-      .then(list => { applySynapseConfig(Object.fromEntries(SYNAPSE_CONFIG.map((n, i) => [n, list[i]])));
+    const registryURL = new URL('../../../../config/paths.json', location.href);
+    const rootURL = new URL('../', registryURL);
+    const readJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
+    readJSON(registryURL).then(registry => {
+      const paths = registry.pages.synapse;
+      const configURL = new URL(paths.config, rootURL);
+      return Promise.all([
+        Promise.all(SYNAPSE_CONFIG.map(n => readJSON(new URL(n + '.json', configURL)))),
+        import(new URL(paths.message_module, rootURL).href)
+      ]);
+    }).then(([list, messages]) => { applySynapseConfig(Object.fromEntries(SYNAPSE_CONFIG.map((n, i) => [n, list[i]])), messages);
         let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
         this.setState({ configLoaded: true, tasks: TASKS.map(t => ({ ...t })), projects: saved.projects || PROJECTS.map(p => p[0]),
           sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id) }); })
@@ -1092,6 +1098,9 @@ class Component extends DCLogic {
     if (t.dup && this.state.tasks.some(x => x.id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.st)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
     return out;
   }
+  closeTaskAction() { this.setState({ taskActionOpen: false, taskArmed: false, taskNote: '' }); if (this.taskActionReturnFocus && this.taskActionReturnFocus.isConnected) this.taskActionReturnFocus.focus(); }
+  openTaskAction(mode) { this.taskActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ taskActionOpen: true, taskMode: mode, taskArmed: false, taskNote: '', taskReason: '', assignTo: '' }, () => { const dialog = document.getElementById('task-action-dialog'); if (dialog) dialog.focus(); }); }
+  taskActionKey(e) { if (e.key !== 'Tab') return; const items = [...e.currentTarget.querySelectorAll('button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]')]; if (!items.length) { e.preventDefault(); return; } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
   stepTask(d) { const o = this.taskOrder || [], i = o.indexOf(this.state.taskDrill); if (o.length && i >= 0) this.setState({ taskDrill: o[(i + d + o.length) % o.length], specEdit: null, metaEdit: null, taskArmed: false, taskNote: '', ledgerExp: [] }); }
   taskDrillVals(t, shown) {
     const st = this.state, S = TST[t.st], hue = HUE[t.p] || '#9B6BFF';
@@ -1117,6 +1126,7 @@ class Component extends DCLogic {
       pos: i >= 0 ? `${i + 1} / ${shown.length}` : '', prev: () => this.stepTask(-1), next: () => this.stepTask(1),
       back: () => this.setState({ taskDrill: null, specEdit: null, metaEdit: null, taskArmed: false, taskNote: '' }),
       steps, transfers: t.transfers ? t.transfers + ' recorded' : 'none recorded',
+      hasContext: !!(t.blocker || t.next), hasBlocker: !!t.blocker, blocker: t.blocker || '', hasNext: !!t.next, nextStep: t.next || '',
       desc: t.desc,
       specFacts: [['artifact', t.artifact || 'not recorded'], ['change kind', t.kind || 'not recorded'], ['test evidence', t.evidence || 'not recorded']].map(([l, v]) => ({ label: l, value: v, color: /not recorded/.test(v) ? '#5C5C78' : '#D6D6E6' })),
       notEditingSpec: !e, isEditingSpec: !!e,
@@ -1152,18 +1162,18 @@ class Component extends DCLogic {
     const sel = dT ? [dT.id] : st.taskSel.filter(id => st.tasks.some(t => t.id === id)), n = sel.length;
     const mode = st.taskMode, reason = st.taskReason.trim();
     const allShownOn = shown.length > 0 && shown.every(t => sel.includes(t.id));
-    const TO = [['resolved', 'resolved · work is done'], ['superseded', 'superseded · replaced by another task'], ['retired', 'retired · no longer wanted'], ['invalid', 'invalid · should never have existed'], ['deferred', 'deferred · later'], ['open', 'open · back to the queue, owner cleared']];
-    const toLabel = (TO.find(x => x[0] === st.taskTo) || TO[0])[0];
+    const TO = TASK_LABELS.status_options;
+    const toLabel = (TO.find(x => x.id === st.taskTo) || TO[0]).id;
     const ids = sel.map(id => '#' + id).join(', ');
     const nm = dT ? '#' + dT.id : String(n);
     const label = mode === 'reconcile' ? `Set ${nm} to ${toLabel}` : mode === 'reassign' ? `Reassign ${nm}` : mode === 'release' ? `Release ${nm}` : st.taskArmed ? `Confirm remove ${nm}` : `Remove ${nm}`;
     const hist = (id, line) => ({ ...st.taskHist, [id]: [...(st.taskHist[id] || []), line] });
     const apply = () => {
       if (!n) return;
-      if (!reason) return this.setState({ taskNote: 'A reason is required. It is written to each task\u2019s history and posted to its project thread.' });
+      if (!reason) { if (this.taskReasonInput.current) this.taskReasonInput.current.focus(); return this.setState({ taskNote: TASK_LABELS.reason_required }); }
       if (mode === 'remove' && !st.taskArmed) return this.setState({ taskArmed: true, taskNote: `Removes ${ids} permanently, with their history. Click again to remove.` });
       let H = { ...st.taskHist };
-      if (mode === 'reassign' && !st.assignTo) return this.setState({ taskNote: 'Pick an agent to reassign to.' });
+      if (mode === 'reassign' && !st.assignTo) return this.setState({ taskNote: TASK_LABELS.choose_owner });
       const tasks = mode === 'remove' ? st.tasks.filter(t => !sel.includes(t.id)) : st.tasks.map(t => {
         if (!sel.includes(t.id)) return t;
         if (mode === 'reassign') { H[t.id] = [...(H[t.id] || []), `you · owner ${t.owner || 'unassigned'} → ${st.assignTo} · "${reason}"`]; return { ...t, owner: st.assignTo, st: t.st === 'open' ? 'claimed' : t.st, offline: false, stuckOwner: false, needsOp: false, age: 'now', transfers: (t.transfers || 0) + 1 }; }
@@ -1171,10 +1181,10 @@ class Component extends DCLogic {
         H[t.id] = [...(H[t.id] || []), `you · ${TST[t.st][0]} → ${TST[to][0]} · "${reason}"`];
         return { ...t, st: to, owner: to === 'open' || mode === 'release' ? null : t.owner, offline: false, stuckOwner: false, needsOp: false, age: 'now' };
       });
-      this.setState({ tasks, taskHist: H, taskSel: [], taskReason: '', taskArmed: false, assignTo: '', taskDrill: mode === 'remove' ? null : st.taskDrill, taskNote: (mode === 'remove' ? `Removed ${ids}.` : mode === 'reassign' ? `Reassigned ${ids} to ${st.assignTo}.` : mode === 'release' ? `Released ${ids} back to the queue.` : `Set ${ids} to ${toLabel}.`) + ' Posted to the project thread.' });
+      this.setState({ tasks, taskHist: H, taskSel: [], taskReason: '', taskArmed: false, assignTo: '', taskDrill: mode === 'remove' ? null : st.taskDrill, taskActionOpen: false, taskNote: (mode === 'remove' ? `Removed ${ids}.` : mode === 'reassign' ? `Reassigned ${ids} to ${st.assignTo}.` : mode === 'release' ? `Released ${ids} back to the queue.` : `Set ${ids} to ${toLabel}.`) + ' Saved for this session.' }, () => { if (this.taskActionReturnFocus && this.taskActionReturnFocus.isConnected) this.taskActionReturnFocus.focus(); });
     };
     return {
-      tasksOpen: st.tasksOpen, closeTasks: () => this.setState({ tasksOpen: false, taskArmed: false, taskDrill: null, specEdit: null, metaEdit: null }),
+      tasksOpen: st.tasksOpen, closeTasks: () => this.setState({ tasksOpen: false, taskActionOpen: false, taskArmed: false, taskDrill: null, specEdit: null, metaEdit: null }),
       isTaskList: !dT, isTaskDrill: !!dT, td: dT ? this.taskDrillVals(dT, shown) : {},
       isReassign: mode === 'reassign', assignTo: st.assignTo, onAssignTo: e => this.setState({ assignTo: e.target.value, taskNote: '' }),
       assignees: [{ id: '', label: 'reassign to…' }].concat(AGENTS.filter(x => !dT || x.p === dT.p).map(x => ({ id: x.id, label: `${x.id} · ${x.role} · ${x.st}` }))),
@@ -1183,14 +1193,14 @@ class Component extends DCLogic {
       taskQuery: st.taskQuery, onTaskQuery: e => this.setState({ taskQuery: e.target.value }),
       selectShownLabel: allShownOn ? 'untick shown' : `tick ${shown.length} shown`,
       selectShown: () => this.setState({ taskSel: allShownOn ? sel.filter(id => !shown.some(t => t.id === id)) : [...new Set([...sel, ...shown.map(t => t.id)])], taskArmed: false, taskNote: '' }),
-      noTasks: !shown.length, noTasksText: fil[0] === 'attention' ? 'Nothing needs you. Agents are managing every task in these projects.' : 'No task matches.',
+      taskLabels: TASK_LABELS, noTasks: !shown.length, noTasksText: fil[0] === 'attention' ? TASK_LABELS.no_attention : TASK_LABELS.no_matches,
       taskRows: shown.map(t => { const S = TST[t.st], on = sel.includes(t.id), exp = st.taskExp.includes(t.id), iss = this.taskIssues(t), hue = HUE[t.p] || '#9B6BFF';
         const rgba = (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; };
         const line = t.blocker ? 'blocker: ' + t.blocker : t.next ? 'next: ' + t.next : '';
         const H = st.taskHist[t.id] || [];
-        return { idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, hueBg: rgba(hue, 0.14),
-          flags: iss.map(([l, c, b]) => ({ label: l, color: c, bg: b })), owner: t.owner || 'unassigned', ownerColor: t.owner ? (SEAT[PROV[t.owner]] || '#ADA9C4') : '#5C5C78', age: t.age,
-          hasLine: !!line, line, lineColor: t.blocker ? '#FFC93D' : '#8A8AA8',
+        return { idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, stripe: stripeOf(t.st), hueBg: rgba(hue, 0.14),
+          flags: iss.map(([l, c, b]) => ({ label: l, color: c, bg: b, icon: l.startsWith('rework') ? '↻' : '!' })), owner: t.owner || 'unassigned', ownerColor: t.owner ? (SEAT[PROV[t.owner]] || '#ADA9C4') : '#5C5C78', age: t.age,
+          hasLine: !!line, line, lineColor: t.blocker ? '#FFC93D' : '#8A8AA8', contextLabel: t.blocker ? TASK_LABELS.blocker : TASK_LABELS.next_step, contextIcon: t.blocker ? '!' : '→',
           bg: on ? 'linear-gradient(90deg, rgba(155,107,255,0.2) 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)' : `linear-gradient(90deg, ${rgba(stripeOf(t.st), 0.1)} 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)`,
           shadow: `inset 3px 0 0 ${stripeOf(t.st)}, 0 8px 18px -8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.05)${on ? ', inset 0 0 0 1px rgba(155,107,255,0.5)' : ''}`,
           on: on ? 'true' : 'false', ...box(on), toggle: () => this.setState({ taskSel: on ? sel.filter(x => x !== t.id) : [...sel, t.id], taskArmed: false, taskNote: '' }),
@@ -1203,15 +1213,16 @@ class Component extends DCLogic {
           hasHistory: H.length > 0, history: H,
           only: () => this.setState({ taskSel: [t.id], taskArmed: false, taskNote: '' }),
           thread: () => this.setState({ tasksOpen: false, msgFilter: 'all', projects: [t.p] }) }; }),
-      taskIdle: !n, taskReady: n > 0,
-      taskModes: (dT ? [['reconcile', 'Status'], ['reassign', 'Reassign'], ['release', 'Release claim'], ['remove', 'Remove']] : [['reconcile', 'Reconcile'], ['release', 'Release claim'], ['remove', 'Remove']]).map(([k, l]) => ({ label: l, on: mode === k ? 'true' : 'false', ...seg(mode === k), select: () => this.setState({ taskMode: k, taskArmed: false, taskNote: '' }) })),
-      taskSelLine: dT ? `for #${dT.id} · ${dT.owner || 'unassigned'}` : `${n} selected: ${sel.slice(0, 6).map(id => '#' + id).join(' ')}${n > 6 ? ' +' + (n - 6) : ''}`, taskShowClear: !dT,
+      taskIdle: !n, taskReady: n > 0, taskActionOpen: st.taskActionOpen, closeTaskAction: e => { if (e) e.stopPropagation(); this.closeTaskAction(); }, taskActionKey: e => this.taskActionKey(e), taskActionTitle: ({ reconcile: 'Status', reassign: 'Reassign', release: 'Release claim', remove: 'Remove' })[mode], hasTaskResult: !st.taskActionOpen && !!st.taskNote,
+      taskModes: (dT ? [['reconcile', 'Status'], ['reassign', 'Reassign'], ['release', 'Release claim'], ['remove', 'Remove']] : [['reconcile', 'Reconcile'], ['release', 'Release claim'], ['remove', 'Remove']]).map(([k, l]) => ({ label: l, variant: k === 'remove' ? 'consequential' : 'secondary', select: () => this.openTaskAction(k) })),
+      taskSelLine: dT ? `#${dT.id} · ${dT.owner || 'unassigned'}` : `${n} selected: ${sel.slice(0, 6).map(id => '#' + id).join(' ')}${n > 6 ? ' +' + (n - 6) : ''}`, taskShowClear: !dT,
       clearTasks: () => this.setState({ taskSel: [], taskArmed: false, taskNote: '' }),
-      isReconcile: mode === 'reconcile', taskTargets: TO.map(([id, l]) => ({ id, label: l, sel: id === st.taskTo })), taskTo: st.taskTo, onTaskTo: e => this.setState({ taskTo: e.target.value, taskNote: '' }),
-      taskReason: st.taskReason, onTaskReason: e => this.setState({ taskReason: e.target.value, taskArmed: false }),
+      isReconcile: mode === 'reconcile', taskTargets: TO.map(option => ({ ...option, color: TST[option.id][1], pressed: option.id === st.taskTo ? 'true' : 'false', select: () => this.setState({ taskTo: option.id, taskNote: '' }) })), taskTo: st.taskTo, onTaskTo: e => this.setState({ taskTo: e.target.value, taskNote: '' }),
+      taskReason: st.taskReason, taskReasonRef: this.taskReasonInput, onTaskReason: e => this.setState({ taskReason: e.target.value, taskArmed: false, taskNote: '' }), onTaskReasonKey: e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); apply(); } },
       taskVariant: mode === 'remove' ? 'consequential' : 'primary', taskSendLabel: label, taskApply: apply,
-      taskNote: st.taskNote || (mode === 'reassign' ? 'Moves ownership. An open task becomes claimed by the new owner; the transfer is recorded.' : mode === 'release' ? 'Returns the tasks to open, clears the owner and releases their file reservations.' : mode === 'remove' ? 'Deletes the tasks and their history. Prefer Reconcile → retired or superseded unless the task is junk.' : 'Sets the status directly, the same disposition advisor_reconcile applies.'),
-      taskNoteColor: st.taskArmed ? '#FF8FA3' : /^(Removed|Released|Set)/.test(st.taskNote) ? '#3DFFB0' : /required/.test(st.taskNote) ? '#FFC93D' : '#8A8AA8'
+      taskNote: st.taskNote || (mode === 'reassign' ? TASK_LABELS.reassign_note : mode === 'release' ? TASK_LABELS.release_note : mode === 'remove' ? TASK_LABELS.remove_note : TASK_LABELS.status_note),
+      taskNoteIsError: (st.taskNote === TASK_LABELS.reason_required || st.taskNote === TASK_LABELS.choose_owner) ? 'true' : 'false',
+      taskNoteColor: st.taskArmed ? '#FF8FA3' : /^(Removed|Released|Set)/.test(st.taskNote) ? '#3DFFB0' : (st.taskNote === TASK_LABELS.reason_required || st.taskNote === TASK_LABELS.choose_owner) ? '#FFC93D' : '#8A8AA8'
     };
   }
   navVals() {
@@ -1370,9 +1381,9 @@ class Component extends DCLogic {
       ...this.fleetVals(dA, selA), ...this.navVals(), ...this.taskVals(), ...this.advisorVals(),
       ...(() => { const v = st.taskView || 'list', effV = v === 'efficiency';
         return { taskViews: [['list', 'Tasks'], ['efficiency', 'Efficiency']].map(([k, label]) => ({ label, ...seg(v === k), select: () => this.setState({ taskView: k }) })),
-          taskListView: !effV, effView: effV, openTasksTop: () => this.setState({ tasksOpen: true, fleet: false, advisor: false, navOpen: false }), effLine: 'Task efficiency · 3 of 20 projects shown · example values',
+          taskListView: !effV, effView: effV, openTasksTop: () => this.setState({ tasksOpen: true, fleet: false, advisor: false, navOpen: false }), efficiencyLabels: EFFICIENCY_LABELS, efficiencyHelp: EFFICIENCY_HELP,
           ...(effV ? { taskRows: [], noTasks: false } : {}),
-          efficiency: EFFICIENCY.map(e => ({ ...e, hue: HUE[e.project.split('/').pop()] || '#9B6BFF', rateN: parseFloat(e.rate), unreviewedTone: e.unreviewed ? 'warning' : 'ok', reworkTone: parseFloat(e.rework) >= 1 ? 'critical' : parseFloat(e.rework) >= 0.5 ? 'warning' : 'ok',
+          efficiency: EFFICIENCY.map(e => ({ ...e, hue: HUE[e.project.split('/').pop()] || 'var(--cortex-threshold-luminous)', rateN: parseFloat(e.rate),
             show: () => this.setState({ taskView: 'list', taskQuery: e.project.split('/').pop() }) })) }; })(),
       allProjects: { ...seg(allOn), toggle: () => this.persist({ projects: allOn ? [PROJECTS[0][0]] : PROJECTS.map(p => p[0]) }) },
       projectChips: PROJECTS.map(([name, hue]) => {
