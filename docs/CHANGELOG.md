@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended the shared recessed data-board treatment to Fleet agents and Synapse service, request, and research rows.
+
 - Documented the task-board, action-dialog, validation and compact efficiency-help designs and their Visage migration status.
 
 - Recorded the task-efficiency board as the shared data-board design direction and made the Foundation column layout configurable.

@@ -213,7 +213,7 @@
           <sc-for list="{{ sysBar.ops }}" as="o" hint-placeholder-count="2"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ o.variant }}" data-size="small" onClick="{{ o.run }}" disabled="{{ o.disabled }}" title="Each action arms on the first click and runs on the second"><span class="cortex-button__face">{{ o.label }}</span></button></sc-for>
         </div>
         <sc-for list="{{ services }}" as="v" hint-placeholder-count="3">
-          <article class="cortex-row" data-tone="ok" data-selected="{{ v.selected }}">
+          <article class="cortex-row cortex-data-board-row" data-tone="ok" data-selected="{{ v.selected }}">
             <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ v.box }}" aria-pressed="{{ v.on }}" aria-label="Select {{ v.name }}" title="Select for stop or restart" onClick="{{ v.toggle }}"></button>
             <div class="cortex-row__main">
               <div class="cortex-row__head" style="align-items:center;"><div class="cortex-row__chips"><span class="cortex-tag" data-tone="ok">● running</span><span class="cortex-row__title" style="font-family:var(--cortex-font-sans);font-size:0.9375rem;">{{ v.name }}</span><button type="button" class="cortex-chip-bar__chip" aria-pressed="false" title="Unit {{ v.unit }}">{{ v.unit }}</button></div><span class="cortex-row__end">up {{ v.up }}</span></div>
@@ -275,7 +275,7 @@
           <button type="button" class="cortex-button" data-slot="button" data-variant="consequential" data-size="small" onClick="{{ reqBar.retire }}" disabled="{{ reqBar.none }}" title="Retire the selected requests. Asks for a reason."><span class="cortex-button__face">Retire {{ reqBar.count }}</span></button>
         </div>
         <sc-for list="{{ requests }}" as="q" hint-placeholder-count="6">
-          <article class="cortex-row" data-selected="{{ q.on }}" data-open="{{ q.expanded }}">
+          <article class="cortex-row cortex-data-board-row" data-selected="{{ q.on }}" data-open="{{ q.expanded }}">
             <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ q.box }}" onClick="{{ q.toggle }}" aria-pressed="{{ q.on }}" aria-label="{{ q.boxTitle }}" title="{{ q.boxTitle }}"></button>
             <div class="cortex-row__main">
               <div class="cortex-row__hit" role="button" tabindex="0" onClick="{{ q.expand }}" aria-expanded="{{ q.expanded }}" title="{{ q.expandTitle }}">
@@ -299,7 +299,7 @@
           <button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ resBar.link }}" disabled="{{ resBar.none }}" title="Link the selected records to a task"><span class="cortex-button__face">Link to task {{ resBar.count }}</span></button>
         </div>
         <sc-for list="{{ research }}" as="r" hint-placeholder-count="5">
-          <article class="cortex-row" data-selected="{{ r.on }}" data-open="{{ r.expanded }}" style="--row-hue:var(--cortex-data-frost);">
+          <article class="cortex-row cortex-data-board-row" data-selected="{{ r.on }}" data-open="{{ r.expanded }}" style="--row-hue:var(--cortex-data-frost);">
             <button type="button" class="cortex-select-box cortex-row__box" data-state="{{ r.box }}" onClick="{{ r.toggle }}" aria-pressed="{{ r.on }}" aria-label="{{ r.boxTitle }}" title="{{ r.boxTitle }}"></button>
             <div class="cortex-row__main">
               <div class="cortex-row__hit" role="button" tabindex="0" onClick="{{ r.expand }}" aria-expanded="{{ r.expanded }}" title="{{ r.expandTitle }}">

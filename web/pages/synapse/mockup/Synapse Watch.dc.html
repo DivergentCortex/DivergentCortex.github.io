@@ -496,22 +496,13 @@
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:8px;">
                 <sc-for list="{{ g.agents }}" as="a" hint-placeholder-count="3">
-                  <div style="display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:3px;background:{{ a.tileBg }};box-shadow:{{ a.tileShadow }};" style-hover="background:#1F1F2B;">
-                    <button type="button" class="cortex-select-box" data-state="{{ a.boxState }}" onClick="{{ a.toggle }}" aria-pressed="{{ a.on }}" aria-label="Select {{ a.name }}" title="Select to command several agents at once" style="margin-top:4px;"></button>
-                    <button onClick="{{ a.open }}" title="Open {{ a.name }}" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font-family:var(--cortex-font-mono);font-size:0.75rem;">
-                      <span style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
-                        <span style="color:{{ a.stateColor }};">{{ a.glyph }}</span>
-                        <span style="font-size:0.8125rem;color:{{ a.seat }};">{{ a.name }}</span>
-                        <sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;padding:0 6px;border-radius:999px;background:#3A2410;color:#FF9E1B;">for you</span></sc-if>
-                      </span>
-                      <span style="color:#5C5C78;">{{ a.role }} · {{ a.prov }} · <span style="color:{{ a.stateColor }};">{{ a.state }}</span></span>
-                      <span style="font-family:ui-sans-serif,system-ui,sans-serif;font-size:0.8125rem;line-height:1.45;color:{{ a.taskColor }};display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;">{{ a.task }}</span>
-                      <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;color:#8A8AA8;">
-                        <span aria-hidden="true" style="flex:none;display:flex;gap:1px;align-items:flex-end;height:10px;"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span style="width:3px;height:{{ t.hs }};border-radius:1px;background:{{ t.c }};"></span></sc-for></span>
-                        <span style="color:{{ a.termColor }};">{{ a.termLabel }}</span>
-                        <span style="flex:1;"></span>
-                        <span style="color:{{ a.tpmColor }};font-variant-numeric:tabular-nums;" title="tokens per minute · this session">{{ a.tpm }} · {{ a.total }}</span>
-                      </span>
+                  <div class="cortex-data-board-tile" data-selected="{{ a.on }}" style="--data-board-hue:{{ a.stateColor }};">
+                    <button type="button" class="cortex-select-box" data-state="{{ a.boxState }}" onClick="{{ a.toggle }}" aria-pressed="{{ a.on }}" aria-label="Select {{ a.name }}" title="Select to command several agents at once"></button>
+                    <button type="button" class="cortex-data-board-tile__open" onClick="{{ a.open }}" title="Open {{ a.name }}">
+                      <span class="cortex-data-board-tile__head"><span class="cortex-data-board-tile__well" style="--data-board-value:{{ a.stateColor }};"><span aria-hidden="true">{{ a.glyph }}</span> {{ a.state }}</span><span class="cortex-data-board-tile__well" style="--data-board-value:{{ a.seat }};">{{ a.name }}</span><sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span class="cortex-tag" data-tone="sodium">for you</span></sc-if></span>
+                      <span class="cortex-data-board-tile__well">{{ a.role }} · {{ a.prov }}</span>
+                      <span class="cortex-data-board-tile__task" style="--data-board-value:{{ a.taskColor }};">{{ a.task }}</span>
+                      <span class="cortex-data-board-tile__stats"><span class="cortex-data-board-tile__well"><span class="cortex-data-board-tile__activity" aria-hidden="true"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span class="cortex-data-board-tile__bar" style="--activity-height:{{ t.hs }};--activity-color:{{ t.c }};"></span></sc-for></span><span style="color:{{ a.termColor }};">{{ a.termLabel }}</span></span><span class="cortex-data-board-tile__well" style="--data-board-value:{{ a.tpmColor }};" title="tokens per minute · this session">{{ a.tpm }} · {{ a.total }}</span></span>
                     </button>
                   </div>
                 </sc-for>
