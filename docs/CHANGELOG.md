@@ -1,5 +1,35 @@
 # Changelog
 
+## [2026.11.20.024] - Preserve visual principles without private image references
+Preserve visual principles without private image references
+
+Describe the relevant visual treatment directly in the design contract.
+
+## [2026.11.20.023] - Clarify cinematic depth ownership
+Clarify cinematic depth ownership
+
+State the design and shared chart behavior without the historical conversation excerpt.
+
+## [2026.11.20.022] - Correct task history data description
+Correct task history data description
+
+Preserve the specified ledger behavior without claiming current operational data is fictional.
+
+## [2026.11.20.021] - Point design to card help contract
+Point design to card help contract
+
+Use the maintained card information document instead of the historical handoff.
+
+## [2026.11.20.020] - Correct design token path
+Correct design token path
+
+Point the card treatment rule to the Foundation token file.
+
+## [2026.11.20.019] - Clarify task board migration status
+Clarify task board migration status
+
+Replace the obsolete page reference with the documented behavior and an explicit verification limit.
+
 ## [2026.11.20.018] - Remove obsolete design reference
 Remove obsolete design reference
 
