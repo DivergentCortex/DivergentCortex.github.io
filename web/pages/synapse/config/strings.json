@@ -93,6 +93,55 @@
   },
   "fleet": {
     "pause_motion": "Pause motion",
-    "resume_motion": "Resume motion"
+    "resume_motion": "Resume motion",
+    "providers": {
+      "claude": {
+        "glyph": "C",
+        "label": "Claude"
+      },
+      "codex": {
+        "glyph": "O",
+        "label": "Codex"
+      },
+      "gemini": {
+        "glyph": "G",
+        "label": "Gemini"
+      },
+      "grok": {
+        "glyph": "X",
+        "label": "Grok"
+      },
+      "deepseek": {
+        "glyph": "D",
+        "label": "DeepSeek"
+      }
+    },
+    "actions": [
+      {
+        "id": "skill",
+        "label": "Skill",
+        "icon": "✦"
+      },
+      {
+        "id": "command",
+        "label": "Slash command",
+        "icon": "⌘"
+      },
+      {
+        "id": "mcp",
+        "label": "MCP reload",
+        "icon": "↻"
+      },
+      {
+        "id": "whisper",
+        "label": "Whisper",
+        "icon": "✉"
+      },
+      {
+        "id": "relieve",
+        "label": "Relieve",
+        "icon": "⏻"
+      }
+    ]
   }
 }

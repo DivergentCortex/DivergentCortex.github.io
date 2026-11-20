@@ -13,7 +13,8 @@
       "tpm": 5.4,
       "total": 1.8,
       "waiting": "Reload the Axon governor daemon now to activate the UID-1000 SO_PEERCRED identity fix (#4102), or hold until the Blackwatch key rotation completes?",
-      "waitMsg": 24118
+      "waitMsg": 24118,
+      "task_refs": []
     },
     {
       "id": "axon-maestro-i4",
@@ -25,7 +26,13 @@
       "term": "111111101111",
       "task": "#4102 Enforce SO_PEERCRED & /proc/exe ancestry binding in tsidentity",
       "tpm": 14.2,
-      "total": 2.3
+      "total": 2.3,
+      "task_refs": [
+        {
+          "id": "4102",
+          "status": "reviewing"
+        }
+      ]
     },
     {
       "id": "huginn-i2",
@@ -37,7 +44,13 @@
       "term": "110111111111",
       "task": "#4102 review",
       "tpm": 11.8,
-      "total": 1.4
+      "total": 1.4,
+      "task_refs": [
+        {
+          "id": "4102",
+          "status": "reviewing"
+        }
+      ]
     },
     {
       "id": "muninn-i5",
@@ -49,7 +62,13 @@
       "term": "101111110111",
       "task": "#4215 review",
       "tpm": 10.6,
-      "total": 1.1
+      "total": 1.1,
+      "task_refs": [
+        {
+          "id": "4215",
+          "status": "reviewing"
+        }
+      ]
     },
     {
       "id": "threat-hunter-i3",
@@ -61,7 +80,13 @@
       "term": "111111111111",
       "task": "#4208 Trace outbound TLS beacon from staging runner build-09",
       "tpm": 19.6,
-      "total": 3.1
+      "total": 3.1,
+      "task_refs": [
+        {
+          "id": "4208",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "sec-analyst-i7",
@@ -73,7 +98,13 @@
       "term": "111011111111",
       "task": "#4215 Revoke compromised CI deploy keys & pin eBPF execve policy",
       "tpm": 13.4,
-      "total": 1.9
+      "total": 1.9,
+      "task_refs": [
+        {
+          "id": "4215",
+          "status": "reviewing"
+        }
+      ]
     },
     {
       "id": "orbital-physicist-i2",
@@ -85,7 +116,13 @@
       "term": "110111111101",
       "task": "#4310 Fix quaternion gimbal singularity in LEO conjunction burn solver",
       "tpm": 16.1,
-      "total": 2.6
+      "total": 2.6,
+      "task_refs": [
+        {
+          "id": "4310",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "rust-compute-i6",
@@ -97,7 +134,8 @@
       "term": "000000000000",
       "task": "",
       "tpm": 0,
-      "total": 0.7
+      "total": 0.7,
+      "task_refs": []
     },
     {
       "id": "dsp-kernel-i4",
@@ -109,7 +147,13 @@
       "term": "111101111111",
       "task": "#4404 Eliminate DMA ring-buffer underrun in AVX2 spatial reverb",
       "tpm": 15.8,
-      "total": 2.2
+      "total": 2.2,
+      "task_refs": [
+        {
+          "id": "4404",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "firmware-qa-i9",
@@ -121,7 +165,13 @@
       "term": "100000000000",
       "task": "#4411 Hardware-in-the-loop latency harness on Cortex-M7 devkit",
       "tpm": 0.2,
-      "total": 3.9
+      "total": 3.9,
+      "task_refs": [
+        {
+          "id": "4411",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "storage-architect-i1",
@@ -133,7 +183,13 @@
       "term": "111100000000",
       "task": "#4503 Throttle leveled LSM compaction during 2M/s ingest burst",
       "tpm": 1.1,
-      "total": 1.5
+      "total": 1.5,
+      "task_refs": [
+        {
+          "id": "4503",
+          "status": "rework"
+        }
+      ]
     },
     {
       "id": "the-doctor-i8",
@@ -145,7 +201,8 @@
       "term": null,
       "task": "",
       "tpm": 0,
-      "total": 0.4
+      "total": 0.4,
+      "task_refs": []
     }
   ],
   "advisor_seat": {
