@@ -1,0 +1,94 @@
+{
+  "efficiency": {
+    "subtitle": "Example data",
+    "pass_rate": "pass rate",
+    "resolved": "resolved",
+    "pass": "pass recorded",
+    "clean": "no rework",
+    "unreviewed": "unreviewed",
+    "entries": "reviews each",
+    "rework": "reworks each",
+    "claimed": "claimed to resolved",
+    "created": "created to resolved",
+    "project_action": "Show this project's tasks",
+    "pass_title": "Tasks with a recorded pass",
+    "clean_title": "Tasks passed without rework",
+    "unreviewed_title": "Tasks that were never reviewed",
+    "entries_title": "Review entries per task",
+    "rework_title": "Rework verdicts per task",
+    "pass_column": "Recorded pass",
+    "clean_column": "No rework",
+    "unreviewed_column": "No reviews",
+    "entries_column": "Reviews / task",
+    "rework_column": "Rework / task",
+    "created_column": "Created → resolved",
+    "project_column": "Project",
+    "rate_column": "Example rate",
+    "resolved_column": "Resolved",
+    "claimed_column": "Claimed → resolved"
+  },
+  "tasks": {
+    "task": "Task",
+    "status": "Status",
+    "project": "Project",
+    "owner": "Owner",
+    "activity": "Activity",
+    "idle": "Select tasks to see actions.",
+    "no_attention": "No tasks need attention.",
+    "no_matches": "No matching tasks.",
+    "context": "Current task context",
+    "blocker": "Blocker",
+    "next_step": "Next step",
+    "action_reason": "Reason",
+    "action_reason_hint": "Required for the task history",
+    "action_cancel": "Cancel",
+    "action_close": "Close",
+    "status_note": "Updates the selected status.",
+    "reassign_note": "Changes the task owner.",
+    "release_note": "Returns the task to open and clears its owner.",
+    "remove_note": "Removes the task and its history.",
+    "reason_required": "Enter a reason.",
+    "choose_owner": "Choose an agent.",
+    "action_choose_status": "Choose a status",
+    "action_impact": "Action",
+    "status_options": [
+      {
+        "id": "resolved",
+        "label": "Resolved",
+        "description": "Work is complete",
+        "icon": "✓"
+      },
+      {
+        "id": "superseded",
+        "label": "Superseded",
+        "description": "Replaced by another task",
+        "icon": "↗"
+      },
+      {
+        "id": "retired",
+        "label": "Retired",
+        "description": "No longer needed",
+        "icon": "⊖"
+      },
+      {
+        "id": "invalid",
+        "label": "Invalid",
+        "description": "Should not have existed",
+        "icon": "×"
+      },
+      {
+        "id": "deferred",
+        "label": "Deferred",
+        "description": "Return to it later",
+        "icon": "Ⅱ"
+      },
+      {
+        "id": "open",
+        "label": "Open",
+        "description": "Return to queue; clear owner",
+        "icon": "↺"
+      }
+    ],
+    "action_scope": "Current session"
+  }
+}
