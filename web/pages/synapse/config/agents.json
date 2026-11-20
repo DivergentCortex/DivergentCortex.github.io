@@ -18,7 +18,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 15.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "axon-maestro-i4",
@@ -40,7 +41,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 48.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "huginn-i2",
@@ -62,7 +64,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 29.0
-      }
+      },
+      "skill_delivery": "non_tmux"
     },
     {
       "id": "muninn-i5",
@@ -84,7 +87,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 62.54
-      }
+      },
+      "skill_delivery": "non_tmux"
     },
     {
       "id": "threat-hunter-i3",
@@ -106,7 +110,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 66.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "sec-analyst-i7",
@@ -128,7 +133,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 35.68
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "orbital-physicist-i2",
@@ -150,7 +156,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 41.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "rust-compute-i6",
@@ -167,7 +174,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 8.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "dsp-kernel-i4",
@@ -189,7 +197,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 44.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "firmware-qa-i9",
@@ -211,7 +220,8 @@
       "context": {
         "context_window_size": 258400,
         "used_percentage": 71.0
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "storage-architect-i1",
@@ -233,7 +243,8 @@
       "context": {
         "context_window_size": 258400,
         "used_percentage": 22.59
-      }
+      },
+      "skill_delivery": "tmux"
     },
     {
       "id": "the-doctor-i8",
@@ -250,7 +261,8 @@
       "context": {
         "context_window_size": 475000,
         "used_percentage": 5.0
-      }
+      },
+      "skill_delivery": "tmux"
     }
   ],
   "advisor_seat": {
@@ -300,24 +312,36 @@
   "commands": {
     "skills": [
       {
-        "id": "refresh-skills",
-        "label": "refresh-skills · reload skill definitions"
+        "id": "cortex-toolbox:frontend-standards",
+        "label": "cortex-toolbox:frontend-standards"
       },
       {
-        "id": "incident-triage",
-        "label": "incident-triage · isolate host and snapshot process tree"
+        "id": "cortex-toolbox:database-standards",
+        "label": "cortex-toolbox:database-standards"
       },
       {
-        "id": "identity-audit",
-        "label": "identity-audit · verify /proc/exe and SO_PEERCRED bindings"
+        "id": "cortex-toolbox:api-standards",
+        "label": "cortex-toolbox:api-standards"
       },
       {
-        "id": "review-pass",
-        "label": "review-pass · self-review before submitting"
+        "id": "cortex-toolbox:documentation-standards",
+        "label": "cortex-toolbox:documentation-standards"
       },
       {
-        "id": "perf-flamegraph",
-        "label": "perf-flamegraph · capture SIMD & kernel latency profile"
+        "id": "cortex-toolbox:view-standards",
+        "label": "cortex-toolbox:view-standards"
+      },
+      {
+        "id": "cortex-toolbox:testing-standards",
+        "label": "cortex-toolbox:testing-standards"
+      },
+      {
+        "id": "cortex-toolbox:modularization-standards",
+        "label": "cortex-toolbox:modularization-standards"
+      },
+      {
+        "id": "cortex-toolbox:project-synapse",
+        "label": "cortex-toolbox:project-synapse"
       }
     ],
     "mcps": [

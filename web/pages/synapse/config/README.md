@@ -44,6 +44,7 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 | `age` | string | time since last activity: `15s`, `4m`, `2h` | Blank age |
 | `term` | string or null | 12 characters of `0` and `1`, newest last; `null` = no signal | The activity strip is empty. The page reads each character as a terminal tick; it must agree with `st` (a stuck seat is mostly `0`) |
 | `task` | string | `"#id title"` of a task in tasks.json, or `""` | The drill-down shows no current task |
+| `skill_delivery` | string | `tmux`, `non_tmux`, or absent when unknown; demo-only seat capability | Skill delivery preview bypasses non-tmux and unknown seats |
 | `task_refs` | array of `{ id, status }` | References shown on the Fleet card; `status` is the captured fallback if the task is unavailable | Cards cannot show task references. The current in-session task status takes precedence when present |
 | `context` | object, optional | Captured `context_window_size`, `used_percentage`, `peak_used_percentage`, `cost_total_usd` | The context meter and session cost are omitted when their readings are unavailable |
 | `usage` | object, optional | Captured `total_tokens` for the local day | Today’s token figure is omitted when unavailable |
@@ -143,3 +144,5 @@ Fleet action labels and provider symbols are configured in `strings.json` under 
 Fleet context examples for three fictional Codex seats retain percentage and window values from three distinct captured Codex sessions. These are examples, not readings of those seats. Claude context is unavailable until its effective limit can be verified; a reported 1M model window does not establish the operator’s actual limit. Other missing readings render an empty context meter. The page does not calculate percentages.
 
 Fleet card stage labels are configured in `strings.json` under `fleet.task_stages`. Task titles come from the matching `tasks.json` record; task descriptions are not shown on the cards. Display roles remain the values in `agents.json`.
+
+`commands.skills` contains a small selection of canonical marketplace skill IDs. The skill dialog previews a simulated per-seat dispatch using `skill_delivery`; it does not send skills or confirm execution. The current live invoke route accepts agent and skill IDs, not arguments.

@@ -146,6 +146,16 @@
     "task_stages": {
       "review": "in review",
       "documentation": "documentation"
+    },
+    "skill_delivery": {
+      "preview": "Delivery preview",
+      "sending": "Sending",
+      "dispatched": "Dispatched to tmux",
+      "bypassed": "Bypassed · non-tmux",
+      "unknown": "Bypassed · tmux unknown",
+      "done": "Done",
+      "arguments": "Arguments (not supported by the current skill API)",
+      "choose": "Choose a skill."
     }
   }
 }
