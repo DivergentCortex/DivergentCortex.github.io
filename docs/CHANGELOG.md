@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restored Fleet context meters with captured Codex examples, unavailable states and terminal movement icons.
+
 - Restored Fleet status glyph paths and removed context readings attributed to unrelated seats.
 
 - Removed Fleet provider initials and role labels, and aligned the card metrics with Visage using captured context and usage examples.

@@ -93,7 +93,29 @@
             "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/blocked.still.svg"
           }
         }
-      }
+      },
+      "fleet_icons": {
+        "moving": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/moving.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/moving.still.svg"
+        },
+        "static": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/static.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/static.svg"
+        },
+        "no_capture": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg"
+        }
+      },
+      "provider_icons": {
+        "claude": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/claude.svg",
+        "codex": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/codex.svg",
+        "gemini": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/gemini.svg",
+        "grok": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/grok.svg",
+        "deepseek": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/deepseek.svg"
+      },
+      "task_empty_icon": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/task.svg"
     },
     "myelindrite": {
       "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",
