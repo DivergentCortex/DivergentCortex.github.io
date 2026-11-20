@@ -573,7 +573,13 @@
             <sc-if value="{{ drill.noMsgs }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__indicator">Nothing in the thread from or to this agent yet.</span></sc-if>
             <sc-for list="{{ drill.msgs }}" as="m" hint-placeholder-count="3">
               <div class="cortex-fleet-detail__message" style="--fleet-message-bg:{{ m.bg }};--fleet-message-stripe:{{ m.stripe }};">
-                <span class="cortex-fleet-detail__message-meta"><span class="cortex-fleet-detail__indicator">{{ m.dir }} <span style="color:{{ m.otherColor }};">{{ m.other }}</span></span><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ m.kindColor }};">{{ m.kind }}</span><span class="cortex-fleet-detail__indicator">{{ m.topic }}</span><span class="cortex-fleet-detail__message-time">{{ m.time }}</span></span>
+                <span class="cortex-fleet-detail__message-meta">
+                  <span class="cortex-fleet-detail__indicator cortex-fleet-detail__message-party" title="{{ m.directionLabel }}" aria-label="{{ m.directionLabel }}"><span class="cortex-fleet-detail__direction" data-direction="{{ m.dir }}" aria-hidden="true">{{ m.directionIcon }} {{ m.dir }}</span><span class="cortex-fleet-detail__party-name" style="color:{{ m.otherColor }};">{{ m.other }}</span></span>
+                  <span class="cortex-fleet-detail__indicator cortex-fleet-detail__message-kind" style="--fleet-detail-color:{{ m.kindColor }};">{{ m.kind }}</span>
+                  <span class="cortex-fleet-detail__indicator cortex-fleet-detail__message-id" title="Thread message ID" aria-label="Thread message {{ m.messageId }}">msg {{ m.messageId }}</span>
+                  <span class="cortex-fleet-detail__message-time">{{ m.time }}</span>
+                </span>
+                <sc-if value="{{ m.hasTopicTitle }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__message-topic" title="Thread topic"><span class="cortex-fleet-detail__topic-mark" aria-hidden="true">◆</span><sc-if value="{{ m.hasRef }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__message-ref" title="Topic reference">{{ m.threadRef }}</span></sc-if>{{ m.topicTitle }}</span></sc-if><sc-if value="{{ m.refOnly }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__message-topic"><span class="cortex-fleet-detail__message-ref" title="Topic reference">{{ m.threadRef }}</span></span></sc-if>
                 <span class="cortex-fleet-detail__message-body">{{ m.body }}</span>
               </div>
             </sc-for>
@@ -1007,8 +1013,10 @@ class Component extends DCLogic {
     const moves = a.term ? a.term.filter(Boolean).length : 0;
     const msgs = this.live().filter(m => m.from === a.id || m.to === a.id).slice(-5).reverse().map(m => {
       const out = m.from === a.id, other = out ? m.to : m.from, [kc] = kindOf(m.kind);
-      return { dir: out ? 'to' : 'from', other: other === 'operator' ? 'you' : other, otherColor: other === 'operator' ? '#FF9E1B' : SEAT[PROV[other]] || '#ADA9C4',
-        kind: m.kind, kindColor: kc, topic: m.topic || '', time: m.time, body: m.body,
+      const [, threadRef = '', title = ''] = (m.topic || '').match(/^(#\d+(?: R\d+)?)?\s*(.*)$/) || [];
+      const displayOther = other === 'operator' ? 'you' : other;
+      return { dir: out ? 'to' : 'from', directionIcon: out ? '↗' : '↙', directionLabel: `${out ? 'To' : 'From'} ${displayOther}`, other: displayOther, otherColor: other === 'operator' ? '#FF9E1B' : SEAT[PROV[other]] || '#ADA9C4',
+        kind: m.kind, kindColor: kc, messageId: '#' + m.id, topic: m.topic || '', threadRef, hasRef: !!threadRef, refOnly: !!threadRef && !title.trim(), topicTitle: title.trim(), hasTopicTitle: !!title.trim(), time: m.time, body: m.body,
         bg: m.to === 'operator' && out ? 'rgba(58,36,16,0.55)' : 'rgba(6,6,12,0.4)', stripe: m.to === 'operator' && out ? '#FF9E1B' : m.kind === 'critique' ? '#FFC93D' : 'transparent' };
     });
     return {
