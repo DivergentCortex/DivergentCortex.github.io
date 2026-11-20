@@ -26,7 +26,7 @@
 .cortex-fleet-card__bar { width: 3px; height: var(--fleet-bar-height); border-radius: 1px; background: var(--fleet-bar-color); }
 .cortex-fleet-card__spacer { flex: 1; }
 
-.cortex-fleet-card__name { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: .8125rem; color: var(--fleet-seat-color); }
+.cortex-fleet-card__name { min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; color: var(--fleet-seat-color); }
 .cortex-fleet-card__status .cortex-status-glyph__asset { inline-size: 24px; block-size: 24px; }
 .cortex-fleet-card__provider { display: inline-grid; place-items: center; min-inline-size: var(--cortex-space-lg); block-size: var(--cortex-space-lg); color: var(--cortex-threshold-bloom); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); border-radius: var(--cortex-radius-sm); font: var(--cortex-weight-medium) var(--cortex-text-label) var(--cortex-font-mono); }
 .cortex-fleet-card__tasks { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); }
@@ -49,7 +49,8 @@
 .cortex-fleet-card__utility-icon { display:inline-block; inline-size:18px; block-size:18px; flex:none; }
 
 /* Agent identity and task wells share the available card width. */
-.cortex-fleet-card__head { align-items: center; flex-wrap: nowrap; }
+.cortex-fleet-card__head { align-items: center; flex-wrap: nowrap; min-width: 0; width: 100%; }
+.cortex-fleet-card__head .cortex-fleet-card__status, .cortex-fleet-card__head .cortex-fleet-card__waiting { flex: none; }
 .cortex-fleet-card__head .cortex-fleet-card__utility-icon { flex: none; }
 .cortex-fleet-card__identity[data-role="maestro"] { color: var(--cortex-threshold-bloom); }
 .cortex-fleet-card__identity[data-role="reviewer"] { color: var(--cortex-data-frost); }
