@@ -17,7 +17,33 @@
     "synapse": {
       "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
       "config": "web/pages/synapse/config/",
-      "message_module": "web/pages/synapse/mockup/synapse-messages.mjs"
+      "message_module": "web/pages/synapse/mockup/synapse-messages.mjs",
+      "status_glyphs": {
+        "working": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/working.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/working.still.svg"
+        },
+        "reviewing": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/reviewing.still.svg"
+        },
+        "idle": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/idle.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/idle.still.svg"
+        },
+        "stuck": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/stalled.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/stalled.still.svg"
+        },
+        "stalling": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/attention.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/attention.still.svg"
+        },
+        "unknown": {
+          "animated": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.svg",
+          "still": "foundation/frontend/src/core/components/animated-icons/cortex-status-glyphs/offline.still.svg"
+        }
+      }
     },
     "myelindrite": {
       "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",

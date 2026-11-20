@@ -501,11 +501,10 @@
                     <button type="button" data-state="{{ a.boxState }}" onClick="{{ a.toggle }}" aria-pressed="{{ a.on }}" aria-label="Select {{ a.name }}" title="Select to command several agents at once" class="cortex-select-box cortex-fleet-card__select"></button>
                     <button onClick="{{ a.open }}" title="Open {{ a.name }}" class="cortex-fleet-card__open">
                       <span class="cortex-fleet-card__head">
-                        <span class="cortex-fleet-card__state-icon" data-kind="{{ a.stateKind }}" data-motion="{{ fleetMotion }}" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.glyph }}</span>
                         <span style="font-size:0.8125rem;color:{{ a.seat }};">{{ a.name }}</span>
                         <sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__waiting">for you</span></sc-if>
                       </span>
-                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__identity">{{ a.role }} · {{ a.prov }}</span> · <span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></span>
+                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__identity">{{ a.role }} · {{ a.prov }}</span> · <sc-if value="{{ a.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><span class="cortex-status-glyph cortex-fleet-card__status" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};"><img class="cortex-status-glyph__asset" src="{{ a.statusGlyph }}" alt=""></img><span aria-hidden="true">{{ a.statusAge }}</span></span></sc-if><sc-if value="{{ a.missingStatusGlyph }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></sc-if></span>
                       <span class="cortex-fleet-card__task" style="--fleet-task-color:{{ a.taskColor }};">{{ a.task }}</span>
                       <span class="cortex-fleet-card__stats">
                         <span aria-hidden="true" class="cortex-fleet-card__activity"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span class="cortex-fleet-card__bar" style="--fleet-bar-height:{{ t.hs }};--fleet-bar-color:{{ t.c }};"></span></sc-for></span>
@@ -878,6 +877,7 @@ let EFFICIENCY = []; // from ../config (see config/README.md)
 let TASK_LABELS = {};
 const DEFAULT_FLEET_LABELS = { pause_motion: 'Pause motion', resume_motion: 'Resume motion' };
 let FLEET_LABELS = DEFAULT_FLEET_LABELS;
+let FLEET_GLYPH_URLS = {};
 let EFFICIENCY_LABELS = {};
 let EFFICIENCY_HELP = {};
 let ADVISOR_SEAT = {}; // from ../config (see config/README.md)
@@ -967,6 +967,7 @@ class Component extends DCLogic {
     const readJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
     readJSON(registryURL).then(registry => {
       const paths = registry.pages.synapse;
+      FLEET_GLYPH_URLS = Object.fromEntries(Object.entries(paths.status_glyphs || {}).map(([state, pair]) => [state, { animated: new URL(pair.animated, rootURL).href, still: new URL(pair.still, rootURL).href }]));
       const configURL = new URL(paths.config, rootURL);
       return Promise.all([
         Promise.all(SYNAPSE_CONFIG.map(n => readJSON(new URL(n + '.json', configURL)))),
@@ -1073,8 +1074,10 @@ class Component extends DCLogic {
     const S = STATE[a.st], on = this.state.selAgents.includes(a.id);
     const term = (a.term || Array(12).fill(null)).map(v => ({ h: v == null ? '2px' : v ? '12px' : '3px', hs: v == null ? '2px' : v ? '10px' : '3px', hb: v == null ? '2px' : v ? '24px' : '4px', c: v == null ? '#2A2A3A' : v ? (a.st === 'working' || a.st === 'reviewing' ? '#7B3FE0' : '#6E6B85') : '#2A2A3A' }));
     const moving = a.term && a.term.slice(-3).some(Boolean);
+    const glyph = FLEET_GLYPH_URLS[a.st];
+    const statusGlyph = glyph ? glyph[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
     return {
-      name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color,
+      name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.st === 'unknown' ? '' : a.age,
       state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',
       tpm: fmtTpm(a.tpm), total: a.total.toFixed(1) + 'M', tpmColor: a.tpm >= 15 ? '#FF9E1B' : a.tpm ? '#D6D6E6' : '#5C5C78',

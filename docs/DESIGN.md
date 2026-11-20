@@ -807,7 +807,7 @@ The showcase implements this direction in the Tasks > Efficiency modal. Its labe
 Foundation's `components/MetricList.css`, imported by `foundation.css`, owns the current row, well, heading and responsive treatments. The current markup has nine columns; another board can supply a Foundation-owned `--cortex-metric-list-columns` definition suited to its own columns. The current implementation is a showcase reference, not evidence that other boards or the private Visage Foundation have been migrated.
 
 
-Fleet cards use distinct state shapes for working, reviewing, idle, stuck, stalling, and no signal. The card shows the state and age beside the icon, and the icon also exposes them through its accessible name and tooltip. Working and attention states pulse, reviewing turns, and idle and no-signal states remain still. The Fleet control can pause motion; reduced-motion settings use the same static shapes. The icon represents the configured state and does not infer whether an agent is working.
+Fleet cards replace status text with the supplied status glyph and elapsed time. The state remains available through an accessible name and tooltip. Working, reviewing, idle, stuck, stalling, and no signal map to the working, reviewing, idle, stalled, attention, and offline glyph artwork respectively; no signal remains labeled as no signal. The Fleet motion control switches to still variants, and the SVGs honor reduced-motion preferences. The icon represents the configured state and does not infer whether an agent is working.
 
 ## Synapse task list and actions (operator direction, Nov 19)
 
