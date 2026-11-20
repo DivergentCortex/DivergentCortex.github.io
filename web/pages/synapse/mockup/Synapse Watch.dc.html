@@ -711,6 +711,8 @@
               <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;font-size:0.6875rem;">ownership transfers · <span style="color:#ADA9C4;">{{ td.transfers }}</span></span>
             </section>
 
+            <sc-if value="{{ td.hasStatusHistory }}" hint-placeholder-val="{{ false }}"><details class="cortex-task-board__panel cortex-task-history"><summary class="cortex-task-history__heading">Status history</summary><div class="cortex-task-history__list"><sc-for list="{{ td.statusHistory }}" as="h" hint-placeholder-count="3"><div class="cortex-task-history__row"><span class="cortex-task-board__cell">{{ h.previous }}</span><span class="cortex-task-history__arrow" aria-hidden="true">→</span><span class="cortex-task-board__cell">{{ h.next }}</span><time class="cortex-task-history__time">{{ h.at }}</time></div></sc-for></div></details></sc-if>
+
             <section aria-label="Specification" class="cortex-task-board__panel">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:#ADA9C4;white-space:nowrap;">Specification · {{ td.rev }}</span>
@@ -864,7 +866,7 @@ const TST = {
   sync: ['sync', '#9B6BFF', 'rgba(123,63,224,0.2)', 'rgba(155,107,255,0.5)'], resolved: ['resolved', '#3DFFB0', '#0A2E20', 'rgba(61,255,176,0.5)'], rework: ['needs rework', '#FFC93D', '#31250B', 'rgba(255,201,61,0.6)'],
   deferred: ['deferred', '#8A8AA8', 'transparent', 'rgba(110,107,133,0.5)'], retired: ['retired', '#8A8AA8', 'transparent', 'rgba(110,107,133,0.5)'], superseded: ['superseded', '#ADA9C4', 'rgba(74,84,112,0.3)', '#4A5470'], invalid: ['invalid', '#FF8FA3', '#380F18', 'rgba(255,77,106,0.6)']
 };
-const LANE = { 'in-flight': ['claimed', 'in_progress', 'review', 'reviewing', 'documentation', 'sync'], attention: ['rework', 'invalid'], backlog: ['open', 'deferred'], closed: ['resolved', 'retired', 'superseded'] };
+const LANE = { 'in-flight': ['claimed', 'in_progress', 'review', 'reviewing', 'documentation', 'sync'], attention: ['rework', 'invalid'], backlog: ['open', 'deferred'], resolved: ['resolved'] };
 const LTYPE = { B: ['operator', '#FFB84F', '#3A2410', 'rgba(255,158,27,0.5)'], R: ['spec', '#C4A8FF', '#1B0F2E', 'rgba(155,107,255,0.55)'], W: ['work', '#7FD9A8', 'rgba(127,217,168,0.12)', 'rgba(127,217,168,0.5)'], H: ['handoff', '#5EE7FF', 'rgba(94,231,255,0.1)', 'rgba(94,231,255,0.5)'], V: ['verdict', '#3DFFB0', '#0A2E20', 'rgba(61,255,176,0.5)'], X: ['rework', '#FFC93D', '#31250B', 'rgba(255,201,61,0.55)'] };
 const LANES = ['identity', 'infrastructure', 'repair', 'feature', 'receipts', 'wake', 'none'];
 const KINDS = ['scope change', 'bug fix', 'feature', 'refactor', 'docs'];
@@ -1135,7 +1137,7 @@ class Component extends DCLogic {
     const rev = t.rev || 0, i = shown.findIndex(x => x.id === t.id);
     const creator = t.creator || 'synapse-advisor-i21';
     const who = id => id ? { value: id, color: SEAT[PROV[id]] || '#D6D6E6', dot: SEAT[PROV[id]] || '#C4A8FF', set: true } : { value: 'none recorded', color: '#5C5C78', dot: 'transparent', set: false };
-    const STEPS = [['built by', creator], ['owner', t.owner], ['review', t.reviewer], ['documentation', t.st === 'documentation' ? t.owner : null], ['sync', t.st === 'sync' ? t.owner : null], ['resolved', t.st === 'resolved' ? t.age + ' ago' : null]];
+    const STEPS = [['built by', creator], ['owner', t.owner], ['review', t.reviewer], ['documentation', t.st === 'documentation' ? t.owner : null], ['sync', t.st === 'sync' ? t.owner : null], ['resolved', t.st === 'resolved' ? (t.resolved_at || t.age + ' ago') : null]];
     const steps = STEPS.map(([l, v], k) => { const w = k === 5 ? (v ? { value: v, color: '#3DFFB0', dot: '#3DFFB0', set: true } : { value: 'not resolved', color: '#5C5C78', dot: 'transparent', set: false }) : who(v);
       return { label: l, value: w.value, color: w.color, dot: w.set ? w.dot : 'transparent', glow: w.set ? '0 0 8px ' + w.dot : 'inset 0 0 0 1.5px #3B3B50', rail: k === 5 ? 'transparent' : 'rgba(214,214,230,0.08)' }; });
     const L = (t.ledger || [['R', 0, 'Specification (initial)', creator, t.created || '2026-11-14 09:10:00', '']]).concat((st.taskHist[t.id] || []).map((x, k) => ['B', k + 1, 'Operator · ' + x.split(' · ')[1], 'you', 'just now', x]));
@@ -1152,7 +1154,7 @@ class Component extends DCLogic {
       flags: this.taskIssues(t).map(([l, c, b]) => ({ label: l, color: c, bg: b })),
       pos: i >= 0 ? `${i + 1} / ${shown.length}` : '', prev: () => this.stepTask(-1), next: () => this.stepTask(1),
       back: () => this.setState({ taskDrill: null, specEdit: null, metaEdit: null, taskArmed: false, taskNote: '' }),
-      steps, transfers: t.transfers ? t.transfers + ' recorded' : 'none recorded',
+      steps, transfers: t.transfers ? t.transfers + ' recorded' : 'none recorded', hasStatusHistory: !!t.status_history?.length, statusHistory: (t.status_history || []).map(h => ({ previous: TST[h.previous_status]?.[0] || h.previous_status, next: TST[h.new_status]?.[0] || h.new_status, at: h.changed_at })),
       hasContext: !!(t.blocker || t.next), hasBlocker: !!t.blocker, blocker: t.blocker || '', hasNext: !!t.next, nextStep: t.next || '',
       desc: t.desc,
       specFacts: [['artifact', t.artifact || 'not recorded'], ['change kind', t.kind || 'not recorded'], ['test evidence', t.evidence || 'not recorded']].map(([l, v]) => ({ label: l, value: v, color: /not recorded/.test(v) ? '#5C5C78' : '#D6D6E6' })),
@@ -1181,7 +1183,7 @@ class Component extends DCLogic {
   taskVals() {
     const st = this.state, q = st.taskQuery.trim().toLowerCase();
     const inP = st.tasks.filter(t => st.projects.includes(t.p));
-    const FIL = [['attention', 'needs attention', t => this.taskIssues(t).length > 0], ['in-flight', 'in flight', t => LANE['in-flight'].includes(t.st)], ['backlog', 'backlog', t => LANE.backlog.includes(t.st)], ['closed', 'closed', t => LANE.closed.includes(t.st)], ['all', 'all', () => true]];
+    const FIL = [['attention', 'needs attention', t => this.taskIssues(t).length > 0], ['in-flight', 'in flight', t => LANE['in-flight'].includes(t.st)], ['backlog', 'backlog', t => LANE.backlog.includes(t.st)], ['resolved', TASK_LABELS.filter_resolved || 'resolved', t => LANE.resolved.includes(t.st)], ['all', 'all', () => true]];
     const fil = FIL.find(f => f[0] === st.taskFilter) || FIL[0];
     const shown = inP.filter(fil[2]).filter(t => !q || ('#' + t.id + ' ' + t.title + ' ' + (t.owner || '')).toLowerCase().includes(q)).sort((a, b) => this.taskIssues(b).length - this.taskIssues(a).length || a.prio - b.prio || b.id - a.id);
     const dT = st.taskDrill != null ? st.tasks.find(t => t.id === st.taskDrill) : null;
