@@ -24,3 +24,19 @@
 .cortex-fleet-card__activity { flex: none; display: flex; gap: 1px; align-items: flex-end; height: 10px; }
 .cortex-fleet-card__bar { width: 3px; height: var(--fleet-bar-height); border-radius: 1px; background: var(--fleet-bar-color); }
 .cortex-fleet-card__spacer { flex: 1; }
+
+.cortex-fleet-card__name { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: .8125rem; color: var(--fleet-seat-color); }
+.cortex-fleet-card__status .cortex-status-glyph__asset { inline-size: 24px; block-size: 24px; }
+.cortex-fleet-card__provider { display: inline-grid; place-items: center; min-inline-size: var(--cortex-space-lg); block-size: var(--cortex-space-lg); color: var(--cortex-threshold-bloom); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); border-radius: var(--cortex-radius-sm); font: var(--cortex-weight-medium) var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-fleet-card__tasks { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); }
+.cortex-fleet-card__task-ref { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: 0 var(--cortex-space-xs); color: var(--cortex-text-primary); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); }
+.cortex-fleet-detail__context, .cortex-fleet-detail__message-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-xs); }
+.cortex-fleet-detail__indicator, .cortex-fleet-detail__status, .cortex-fleet-detail__message-time { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs) var(--cortex-space-sm); color: var(--fleet-detail-color, var(--cortex-steel-bright)); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-fleet-detail__status { color: var(--fleet-status-color); align-self: flex-start; }
+.cortex-fleet-detail__swatch { inline-size: var(--cortex-space-sm); block-size: var(--cortex-space-sm); background: var(--fleet-detail-color); }
+.cortex-fleet-detail__message { display: flex; flex-direction: column; gap: var(--cortex-space-xs); padding: var(--cortex-space-sm); background: var(--fleet-message-bg); box-shadow: inset var(--cortex-stripe) 0 0 var(--fleet-message-stripe); }
+.cortex-fleet-detail__message-time { margin-inline-start: auto; }
+.cortex-fleet-detail__message-body { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-body) var(--cortex-font-sans);  }
+
+.cortex-agent-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 20px 16px; box-shadow:inset 0 1px 0 var(--cortex-blue-ash); }
+.cortex-agent-actions__icon { color:var(--cortex-threshold-luminous); font-size:1.05em; }

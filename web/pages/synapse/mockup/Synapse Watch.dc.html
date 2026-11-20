@@ -501,11 +501,12 @@
                     <button type="button" data-state="{{ a.boxState }}" onClick="{{ a.toggle }}" aria-pressed="{{ a.on }}" aria-label="Select {{ a.name }}" title="Select to command several agents at once" class="cortex-select-box cortex-fleet-card__select"></button>
                     <button onClick="{{ a.open }}" title="Open {{ a.name }}" class="cortex-fleet-card__open">
                       <span class="cortex-fleet-card__head">
-                        <span style="font-size:0.8125rem;color:{{ a.seat }};">{{ a.name }}</span>
+                        <span class="cortex-fleet-card__name" style="--fleet-seat-color:{{ a.seat }};">{{ a.name }}</span>
                         <sc-if value="{{ a.waiting }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__waiting">for you</span></sc-if>
+                        <sc-if value="{{ a.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><span class="cortex-status-glyph cortex-fleet-card__status" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};"><img class="cortex-status-glyph__asset" src="{{ a.statusGlyph }}" alt=""></img><span aria-hidden="true">{{ a.statusAge }}</span></span></sc-if><sc-if value="{{ a.missingStatusGlyph }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></sc-if>
                       </span>
-                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__identity">{{ a.role }} · {{ a.prov }}</span> · <sc-if value="{{ a.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><span class="cortex-status-glyph cortex-fleet-card__status" role="img" aria-label="{{ a.state }}" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};"><img class="cortex-status-glyph__asset" src="{{ a.statusGlyph }}" alt=""></img><span aria-hidden="true">{{ a.statusAge }}</span></span></sc-if><sc-if value="{{ a.missingStatusGlyph }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__status" title="{{ a.state }}" style="--fleet-status-color:{{ a.stateColor }};">{{ a.state }}</span></sc-if></span>
-                      <span class="cortex-fleet-card__task" style="--fleet-task-color:{{ a.taskColor }};">{{ a.task }}</span>
+                      <span class="cortex-fleet-card__meta"><span class="cortex-fleet-card__provider" role="img" aria-label="{{ a.providerLabel }}" title="{{ a.providerLabel }}">{{ a.providerGlyph }}</span><sc-if value="{{ a.showRole }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-card__identity">{{ a.role }}</span></sc-if></span>
+                      <span class="cortex-fleet-card__tasks"><sc-for list="{{ a.taskRefs }}" as="t" hint-placeholder-count="2"><span class="cortex-fleet-card__task-ref" title="{{ t.label }}" aria-label="{{ t.label }}"><span>{{ t.idLabel }}</span><sc-if value="{{ t.hasGlyph }}" hint-placeholder-val="{{ false }}"><img class="cortex-status-glyph__asset" src="{{ t.glyph }}" alt=""></img></sc-if><sc-if value="{{ t.missingGlyph }}" hint-placeholder-val="{{ true }}"><span>{{ t.status }}</span></sc-if></span></sc-for><sc-if value="{{ a.noTaskRefs }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-card__task" style="--fleet-task-color:{{ a.taskColor }};">{{ a.task }}</span></sc-if></span>
                       <span class="cortex-fleet-card__stats">
                         <span aria-hidden="true" class="cortex-fleet-card__activity"><sc-for list="{{ a.term }}" as="t" hint-placeholder-count="12"><span class="cortex-fleet-card__bar" style="--fleet-bar-height:{{ t.hs }};--fleet-bar-color:{{ t.c }};"></span></sc-for></span>
                         <span class="cortex-fleet-card__activity-label" style="--fleet-activity-color:{{ a.termColor }};">{{ a.termLabel }}</span>
@@ -524,9 +525,9 @@
           <div style="display:flex;align-items:flex-start;gap:12px;">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
               <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ drill.back }}"><span class="cortex-button__face">All agents</span></button>
-              <span style="display:flex;align-items:center;gap:8px;font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;"><span style="width:8px;height:8px;border-radius:2px;background:{{ drill.hue }};"></span>{{ drill.project }} · {{ drill.role }} · {{ drill.provider }}</span>
+              <span class="cortex-fleet-detail__context"><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ drill.hue }};"><span class="cortex-fleet-detail__swatch"></span>{{ drill.project }}</span><span class="cortex-fleet-detail__indicator">{{ drill.role }}</span><span class="cortex-fleet-card__provider" role="img" aria-label="{{ drill.providerLabel }}" title="{{ drill.providerLabel }}">{{ drill.providerGlyph }}</span></span>
               <h2 style="margin:0;font-family:var(--cortex-font-mono);font-weight:400;font-size:1.25rem;line-height:1.3;color:{{ drill.seat }};">{{ drill.name }}</h2>
-              <span style="font-family:var(--cortex-font-mono);font-size:0.8125rem;color:{{ drill.stateColor }};">{{ drill.glyph }} {{ drill.state }}</span>
+              <sc-if value="{{ drill.hasStatusGlyph }}" hint-placeholder-val="{{ false }}"><span class="cortex-status-glyph cortex-fleet-detail__status" role="img" aria-label="{{ drill.state }}" title="{{ drill.state }}" style="--fleet-status-color:{{ drill.stateColor }};"><img class="cortex-status-glyph__asset" src="{{ drill.statusGlyph }}" alt=""></img><span aria-hidden="true">{{ drill.statusAge }}</span></span></sc-if><sc-if value="{{ drill.missingStatusGlyph }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ drill.stateColor }};">{{ drill.glyph }} {{ drill.state }}</span></sc-if>
             </div>
             <div style="flex:none;display:flex;align-items:center;gap:4px;font-family:var(--cortex-font-mono);font-size:0.75rem;">
               <button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" data-icon-only="" onClick="{{ drill.prev }}" title="Previous agent (←)" aria-label="Previous agent"><span class="cortex-button__face"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style="flex:none;"><path d="M15 18l-6-6 6-6"></path></svg></span></button>
@@ -562,79 +563,40 @@
 
           <div style="display:flex;flex-direction:column;gap:4px;">
             <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">claimed task</span>
-            <span style="font-size:0.9375rem;line-height:1.5;color:{{ drill.taskColor }};">{{ drill.task }}</span>
+            <span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ drill.taskColor }};">{{ drill.task }}</span>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:6px;">
             <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">recent thread activity</span>
-            <sc-if value="{{ drill.noMsgs }}" hint-placeholder-val="{{ false }}"><span style="font-size:0.875rem;color:#5C5C78;">Nothing in the thread from or to this agent yet.</span></sc-if>
+            <sc-if value="{{ drill.noMsgs }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__indicator">Nothing in the thread from or to this agent yet.</span></sc-if>
             <sc-for list="{{ drill.msgs }}" as="m" hint-placeholder-count="3">
-              <div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:2px;background:{{ m.bg }};box-shadow:inset 2px 0 0 {{ m.stripe }};">
-                <span style="display:flex;gap:4px 8px;flex-wrap:wrap;font-family:var(--cortex-font-mono);font-size:0.75rem;white-space:nowrap;"><span style="color:#5C5C78;">{{ m.dir }}</span><span style="color:{{ m.otherColor }};">{{ m.other }}</span><span style="color:{{ m.kindColor }};">{{ m.kind }}</span><span style="color:#8A8AA8;">{{ m.topic }}</span><span style="margin-left:auto;color:#8A8AA8;">{{ m.time }}</span></span>
-                <span style="font-size:0.8125rem;line-height:1.5;color:#ADA9C4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;">{{ m.body }}</span>
+              <div class="cortex-fleet-detail__message" style="--fleet-message-bg:{{ m.bg }};--fleet-message-stripe:{{ m.stripe }};">
+                <span class="cortex-fleet-detail__message-meta"><span class="cortex-fleet-detail__indicator">{{ m.dir }} <span style="color:{{ m.otherColor }};">{{ m.other }}</span></span><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ m.kindColor }};">{{ m.kind }}</span><span class="cortex-fleet-detail__indicator">{{ m.topic }}</span><span class="cortex-fleet-detail__message-time">{{ m.time }}</span></span>
+                <span class="cortex-fleet-detail__message-body">{{ m.body }}</span>
               </div>
             </sc-for>
           </div>
         </sc-if>
         </div>
 
-        <div aria-label="Agent controls" style="flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 20px 16px;box-shadow:inset 0 1px 0 rgba(214,214,230,0.08);background:rgba(6,6,12,0.35);">
-          <sc-if value="{{ cmdIdle }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">Open an agent to control it, tick several, or select all to command every agent at once.</span>
-              <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ selAllVariant }}" data-size="small" onClick="{{ selectAll }}" aria-pressed="{{ allSelected }}" title="{{ selAllTitle }}"><span class="cortex-button__face">{{ selAllLabel }}</span></button></sc-if>
-            </div>
-          </sc-if>
-          <sc-if value="{{ cmdReady }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;">
-              <div role="radiogroup"  data-segmented="true" class="cortex-radio-group" style="flex-wrap:wrap;">
-              <sc-for list="{{ cmdModes }}" as="o" hint-placeholder-count="4">
-                <label class="cortex-choice"><button type="button" role="radio" class="cortex-radio" data-state="{{ o.state }}" aria-checked="{{ o.on }}" onClick="{{ o.select }}" ><span class="cortex-radio__indicator"></span></button><span>{{ o.label }}</span></label>
-              </sc-for>
-            </div>
-              <span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;">to</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;min-width:0;">
-                <sc-for list="{{ cmdTargets }}" as="t" hint-placeholder-count="2">
-                  <span style="padding:1px 9px;border-radius:999px;background:#1B0F2E;color:{{ t.color }};font-family:var(--cortex-font-mono);font-size:0.75rem;white-space:nowrap;">{{ t.label }}</span>
-                </sc-for>
-              </div>
-              <span style="flex:1;"></span>
-              <sc-if value="{{ cmdShowClear }}" hint-placeholder-val="{{ false }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ clearAgents }}"><span class="cortex-button__face">Clear selection</span></button></sc-if>
-            </div>
-            <div style="display:flex;gap:10px;align-items:flex-end;">
-              <div style="flex:1;min-width:0;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-                <sc-if value="{{ isSkill }}" hint-placeholder-val="{{ false }}">
-                  <select class="cortex-select" data-compact="true" value="{{ skill }}" onChange="{{ onSkill }}" aria-label="Skill" >
-                    <sc-for list="{{ skills }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for>
-                  </select>
-                  <input class="cortex-input" data-slot="input" data-compact="true" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="arguments (optional)" aria-label="Skill arguments" style="flex:1 1 180px;min-width:0;width:auto;"></input>
-                </sc-if>
-                <sc-if value="{{ isMcp }}" hint-placeholder-val="{{ false }}">
-                  <select class="cortex-select" data-compact="true" value="{{ mcp }}" onChange="{{ onMcp }}" aria-label="MCP server to reconnect" >
-                    <sc-for list="{{ mcps }}" as="k" hint-placeholder-count="4"><option value="{{ k.id }}">{{ k.label }}</option></sc-for>
-                  </select>
-                  <span style="flex:1 1 200px;font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;line-height:1.5;">{{ mcpNote }}</span>
-                </sc-if>
-                <sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}">
-                  <select class="cortex-select" data-compact="true" value="" onChange="{{ onHistory }}" aria-label="Previous commands" >
-                    <option value="">previous commands…</option>
-                    <sc-for list="{{ history }}" as="k" hint-placeholder-count="4"><option value="{{ k }}">{{ k }}</option></sc-for>
-                  </select>
-                  <input class="cortex-input" data-slot="input" data-compact="true" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="/command" aria-label="Slash command" style="flex:1 1 220px;min-width:0;width:auto;"></input>
-                </sc-if>
-                <sc-if value="{{ isWhisper }}" hint-placeholder-val="{{ false }}">
-                  <span class="cortex-composer" data-compact="true" style="flex:1;min-width:0;"><textarea class="cortex-textarea" data-slot="textarea" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="Private message" rows="2" aria-label="Whisper" ></textarea></span>
-                </sc-if>
-                <sc-if value="{{ isRelieve }}" hint-placeholder-val="{{ false }}">
-                  <input class="cortex-input" data-slot="input" data-compact="true" value="{{ relieveReason }}" onChange="{{ onRelieveReason }}" placeholder="Reason (required)" aria-label="Reason for relieving" style="flex:1 1 220px;min-width:0;width:auto;"></input>
-                  <span style="flex:1 1 220px;font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;line-height:1.5;color:{{ relieveNoteColor }};">{{ relieveNote }}</span>
-                </sc-if>
-              </div>
-              <button type="button" class="cortex-button" data-slot="button" data-variant="{{ sendVariant }}" data-size="small" onClick="{{ cmdSend }}"><span class="cortex-button__face">{{ cmdSendLabel }}</span></button>
-            </div>
-            <sc-if value="{{ hasCmdNote }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--cortex-font-mono);font-size:0.75rem;color:#8A8AA8;color:#3DFFB0;">{{ cmdNote }}</span></sc-if>
-          </sc-if>
+        <div class="cortex-agent-actions" aria-label="Agent controls">
+          <sc-if value="{{ cmdIdle }}" hint-placeholder-val="{{ true }}"><span class="cortex-fleet-detail__indicator">Select an agent to see actions.</span><sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}"><button type="button" class="cortex-button" data-slot="button" data-variant="{{ selAllVariant }}" data-size="small" onClick="{{ selectAll }}" aria-pressed="{{ allSelected }}"><span class="cortex-button__face">{{ selAllLabel }}</span></button></sc-if></sc-if>
+          <sc-if value="{{ cmdReady }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ cmdModes }}" as="o" hint-placeholder-count="5"><button type="button" class="cortex-button" data-slot="button" data-variant="secondary" data-size="small" onClick="{{ o.select }}"><span class="cortex-button__face"><span class="cortex-agent-actions__icon" aria-hidden="true">{{ o.icon }}</span> {{ o.label }}</span></button></sc-for><sc-if value="{{ cmdShowClear }}" hint-placeholder-val="{{ false }}"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ clearAgents }}"><span class="cortex-button__face">Clear selection</span></button></sc-if></sc-if>
+          <sc-if value="{{ hasCmdNote }}" hint-placeholder-val="{{ false }}"><span class="cortex-fleet-detail__indicator" role="status">{{ cmdNote }}</span></sc-if>
         </div>
+        <sc-if value="{{ cmdDialogOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="cortex-dialog-overlay cortex-task-action__overlay" onClick="{{ closeAgentAction }}"><div class="cortex-dialog cortex-task-action__dialog" id="agent-action-dialog" role="dialog" aria-modal="true" aria-labelledby="agent-action-title" tabindex="-1" onClick="{{ stop }}" onKeyDown="{{ agentActionKey }}">
+            <div class="cortex-dialog-heading cortex-task-action__heading"><h2 id="agent-action-title">{{ cmdActionTitle }}</h2><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeAgentAction }}" aria-label="Close"><span class="cortex-button__face">×</span></button></div>
+            <div class="cortex-task-action__context"><sc-for list="{{ cmdTargets }}" as="t" hint-placeholder-count="1"><span class="cortex-fleet-detail__indicator" style="--fleet-detail-color:{{ t.color }};">{{ t.label }}</span></sc-for></div>
+            <sc-if value="{{ isSkill }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Skill</span><select class="cortex-select" value="{{ skill }}" onChange="{{ onSkill }}"><sc-for list="{{ skills }}" as="k" hint-placeholder-count="5"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select></label><input class="cortex-input" data-slot="input" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="Arguments (optional)" aria-label="Skill arguments"></input></sc-if>
+            <sc-if value="{{ isMcp }}" hint-placeholder-val="{{ false }}"><select class="cortex-select" value="{{ mcp }}" onChange="{{ onMcp }}" aria-label="MCP server"><sc-for list="{{ mcps }}" as="k" hint-placeholder-count="4"><option value="{{ k.id }}">{{ k.label }}</option></sc-for></select><p class="cortex-task-action__note">{{ mcpNote }}</p></sc-if>
+            <sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}"><select class="cortex-select" value="" onChange="{{ onHistory }}" aria-label="Previous commands"><option value="">Previous commands…</option><sc-for list="{{ history }}" as="k" hint-placeholder-count="4"><option value="{{ k }}">{{ k }}</option></sc-for></select><input class="cortex-input" data-slot="input" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" placeholder="/command" aria-label="Slash command"></input></sc-if>
+            <sc-if value="{{ isWhisper }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Message</span><span class="cortex-composer cortex-task-action__well"><textarea class="cortex-textarea" data-slot="textarea" value="{{ cmdDraft }}" onChange="{{ onCmdDraft }}" rows="3" aria-label="Whisper"></textarea></span></label></sc-if>
+            <sc-if value="{{ isRelieve }}" hint-placeholder-val="{{ false }}"><label class="cortex-task-action__field"><span class="cortex-field-label">Reason</span><span class="cortex-composer cortex-task-action__well"><textarea class="cortex-textarea" data-slot="textarea" ref="{{ agentReasonRef }}" value="{{ relieveReason }}" onChange="{{ onRelieveReason }}" rows="3" aria-required="true"></textarea></span></label><p class="cortex-task-action__note" role="status">{{ relieveNote }}</p></sc-if>
+            <sc-if value="{{ hasCmdNote }}" hint-placeholder-val="{{ false }}"><p class="cortex-task-action__note" role="status" data-attention="true">{{ cmdNote }}</p></sc-if>
+            <div class="cortex-task-action__buttons"><button type="button" class="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick="{{ closeAgentAction }}"><span class="cortex-button__face">Cancel</span></button><button type="button" class="cortex-button" data-slot="button" data-variant="{{ sendVariant }}" data-size="small" onClick="{{ cmdSend }}"><span class="cortex-button__face">{{ cmdSendLabel }}</span></button></div>
+          </div></div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -929,7 +891,7 @@ function applySynapseConfig(c, messages) {
   AGENTS = c.agents.agents.map(a => ({ ...a, term: a.term == null ? null : String(a.term).split('').map(Number) })); PROV = Object.fromEntries(AGENTS.map(a => [a.id, a.prov]));
   ADVISOR = c.agents.advisor; ADVISOR_SEAT = c.agents.advisor_seat; ADVISOR_ATTENTION = c.agents.attention; ADVISOR_AUTHORITY = c.agents.authority.map(x => [x.key, x.label]);
   SKILLS = c.agents.commands.skills.map(x => [x.id, x.label]); MCPS = c.agents.commands.mcps.map(x => [x.id, x.label]); HISTORY = c.agents.commands.history;
-  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = { pause_motion: c.strings.fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c.strings.fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion }; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = { pause_motion: c.strings.fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c.strings.fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c.strings.fleet?.providers || {}, actions: c.strings.fleet?.actions || [] }; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
   MSGS = messages.shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
   THREAD_TOPICS = messages.shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
@@ -941,10 +903,11 @@ class Component extends DCLogic {
     this.state = { projects: saved.projects || PROJECTS.map(p => p[0]), view: null, agentFilter: 'all', msgFilter: 'all', selAgents: [], selMsgs: [], expanded: [],
       sent: saved.sent || Object.fromEntries(MSGS.filter(m => m.sentAt).map(m => [m.id, m.sentAt])), read: saved.read || MSGS.filter(m => !m.isNew).map(m => m.id),
       mode: 'skill', skill: 'refresh-skills', mcp: 'synapse', draft: '', exportText: null, copied: false, copyNote: '', resetArmed: false,
-      lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
+      lastN: '10', lastScope: 'all', drill: null, fleet: false, fleetMotionPaused: false, tasksOpen: false, tasks: TASKS.map(t => ({ ...t })), taskFilter: 'attention', taskQuery: '', taskSel: [], taskExp: [], taskMode: 'reconcile', taskActionOpen: false, taskTo: 'resolved', taskReason: '', taskArmed: false, taskNote: '', taskHist: {}, taskDrill: null, ledgerF: 'all', ledgerExp: [], specEdit: null, metaEdit: null, assignTo: '', cmdDialogOpen: false, cmdMode: 'skill', cmdDraft: '', relieveReason: '', relieveArmed: false, cmdNote: '', postProject: null, edits: saved.edits || {}, deleted: saved.deleted || [], editing: null, editBody: '', editReason: '', deleting: null, deleteReason: '' };
   }
   ta = React.createRef();
   taskReasonInput = React.createRef();
+  agentReasonInput = React.createRef();
   order = [];
   onKey = e => {
     if (this.state.navOpen) { if (e.key === 'Escape') this.setState({ navOpen: false }); return; }
@@ -959,6 +922,7 @@ class Component extends DCLogic {
     const tag = (e.target && e.target.tagName) || '';
     if (this.state.advisor && !this.state.fleet) { if (e.key === 'Escape') this.setState({ advisor: false }); return; }
     if (!this.state.fleet) { if ((e.key === 'a' || e.key === 'A') && !/INPUT|TEXTAREA|SELECT/.test(tag)) this.setState({ fleet: true }); return; }
+    if (this.state.cmdDialogOpen) { if (e.key === 'Escape') this.closeAgentAction(); return; }
     if (e.key === 'Escape') { this.state.drill ? this.setState({ drill: null, relieveArmed: false, cmdNote: '' }) : this.setState({ fleet: false }); return; }
     if (!this.state.drill || /INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (false) {}
@@ -990,18 +954,18 @@ class Component extends DCLogic {
   fleetVals(dA, selA) {
     const st = this.state, targets = dA ? [dA.id] : selA, n = targets.length;
     const mode = st.cmdMode, reason = st.relieveReason.trim();
-    const CM = [['skill', 'Skill'], ['command', 'Slash command'], ['mcp', 'MCP reload'], ['whisper', 'Whisper'], ['relieve', 'Relieve']];
+    const CM = FLEET_LABELS.actions?.length ? FLEET_LABELS.actions : [{id:'skill',label:'Skill',icon:'✦'},{id:'command',label:'Slash command',icon:'⌘'},{id:'mcp',label:'MCP reload',icon:'↻'},{id:'whisper',label:'Whisper',icon:'✉'},{id:'relieve',label:'Relieve',icon:'⏻'}];
     const label = { skill: 'Send skill', command: 'Run', mcp: 'Reload', whisper: 'Whisper', relieve: st.relieveArmed ? 'Confirm relieve' : 'Relieve' }[mode];
     const provs = [...new Set(targets.map(id => PROV[id]))];
     const who = n === 1 ? targets[0] : `${n} agents`;
-    const close = () => this.setState({ fleet: false, drill: null, relieveArmed: false, cmdNote: '' });
+    const close = () => this.setState({ fleet: false, drill: null, cmdDialogOpen: false, relieveArmed: false, cmdNote: '' });
     return {
       fleetOpen: st.fleet, isOverview: st.fleet && !dA, isDrill: !!dA, drill: dA ? this.drillVals(dA) : {},
       modalWidth: dA ? '760px' : '1180px', modalHue: dA ? HUE[dA.p] : '#9B6BFF',
       openFleet: () => this.setState({ fleet: true, drill: null }), closeFleet: close, stop: e => e.stopPropagation(),
       fleetLine: `${this.order.length} agents in ${st.projects.length} project${st.projects.length > 1 ? 's' : ''} · click one to drill in`,
       cmdIdle: !n, cmdReady: n > 0, cmdShowClear: !dA && n > 0,
-      cmdModes: CM.map(([k, l]) => ({ label: l, ...seg(mode === k), select: () => this.setState({ cmdMode: k, relieveArmed: false, cmdNote: '' }) })),
+      cmdModes: CM.map(o => ({ ...o, select: () => this.openAgentAction(o.id) })), cmdDialogOpen: st.cmdDialogOpen, cmdActionTitle: CM.find(o => o.id === mode)?.label || mode, closeAgentAction: e => { if (e) e.stopPropagation(); this.closeAgentAction(); }, agentActionKey: e => this.taskActionKey(e), agentReasonRef: this.agentReasonInput,
       cmdTargets: targets.map(id => ({ label: id, color: SEAT[PROV[id]] })),
       ...(() => { const all = this.order || [], every = all.length > 0 && all.every(id => st.selAgents.includes(id));
         return { allSelected: every ? 'true' : 'false', selAllVariant: every ? 'primary' : 'quiet', selAllLabel: every ? 'Clear all' : `Select all ${all.length}`,
@@ -1013,19 +977,19 @@ class Component extends DCLogic {
       mcps: MCPS.map(([id, l]) => ({ id, label: l })), mcp: st.mcp, onMcp: e => this.setState({ mcp: e.target.value }),
       mcpNote: provs.length ? `Reconnects on ${provs.join(', ')} seats. Each provider uses its own verified reload command.` : '',
       history: HISTORY, onHistory: e => e.target.value && this.setState({ cmdDraft: e.target.value }),
-      relieveReason: st.relieveReason, onRelieveReason: e => this.setState({ relieveReason: e.target.value, relieveArmed: false }),
+      relieveReason: st.relieveReason, onRelieveReason: e => this.setState({ relieveReason: e.target.value, relieveArmed: false, cmdNote: '' }),
       relieveNote: st.relieveArmed ? `Click again to relieve ${who}. Claimed tasks are released and the session ends.` : 'Releases claimed tasks and ends the session.',
       relieveNoteColor: st.relieveArmed ? '#FF8FA3' : '#8A8AA8',
       sendVariant: mode === 'relieve' ? 'consequential' : 'primary', cmdSendLabel: label,
       cmdSend: () => {
         if (!n) return;
         if (mode === 'relieve') {
-          if (!reason) return this.setState({ cmdNote: '' });
+          if (!reason) { this.setState({ cmdNote: 'Enter a reason.' }); if (this.agentReasonInput.current) this.agentReasonInput.current.focus(); return; }
           if (!st.relieveArmed) return this.setState({ relieveArmed: true });
-          return this.setState({ relieveArmed: false, relieveReason: '', cmdNote: `Relieve sent to ${who}.` });
+          return this.setState({ cmdDialogOpen: false, relieveArmed: false, relieveReason: '', cmdNote: `Relieve recorded for ${who}.` });
         }
         const what = { skill: st.skill, command: st.cmdDraft || '(empty)', mcp: `${st.mcp} reload`, whisper: 'whisper' }[mode];
-        this.setState({ cmdDraft: '', cmdNote: `${what} sent to ${who}.` });
+        this.setState({ cmdDialogOpen: false, cmdDraft: '', cmdNote: `${what} recorded for ${who}.` });
       },
       hasCmdNote: !!st.cmdNote, cmdNote: st.cmdNote
     };
@@ -1040,7 +1004,7 @@ class Component extends DCLogic {
         bg: m.to === 'operator' && out ? 'rgba(58,36,16,0.55)' : 'rgba(6,6,12,0.4)', stripe: m.to === 'operator' && out ? '#FF9E1B' : m.kind === 'critique' ? '#FFC93D' : 'transparent' };
     });
     return {
-      name: a.id, seat: SEAT[a.prov], role: a.role, provider: a.prov, project: a.p, hue: HUE[a.p], glyph: v.glyph, state: v.state, stateColor: v.stateColor,
+      name: a.id, seat: SEAT[a.prov], role: a.role, provider: a.prov, providerGlyph: v.providerGlyph, providerLabel: v.providerLabel, project: a.p, hue: HUE[a.p], glyph: v.glyph, state: v.state, stateColor: v.stateColor, statusGlyph: v.statusGlyph, hasStatusGlyph: v.hasStatusGlyph, missingStatusGlyph: v.missingStatusGlyph, statusAge: v.statusAge,
       task: a.task || 'No task claimed', taskColor: a.task ? '#D6D6E6' : '#5C5C78',
       facts: [
         { label: 'tokens / min', value: v.tpm, color: v.tpmColor },
@@ -1082,7 +1046,9 @@ class Component extends DCLogic {
     const moving = a.term && a.term.slice(-3).some(Boolean);
     const glyph = FLEET_GLYPH_URLS[a.st];
     const statusGlyph = glyph ? glyph[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
-    return {
+    const provider = FLEET_LABELS.providers?.[a.prov] || { glyph: '?', label: a.prov || 'not reported' };
+    const taskRefs = (a.task_refs || []).map(ref => { const current = this.state.tasks.find(t => String(t.id) === String(ref.id)); const taskStatus = current ? current.st : ref.status; const pair = TASK_STATE_GLYPH_URLS[taskStatus]; const status = TST[taskStatus]?.[0] || 'not reported'; const glyph = pair ? pair[this.state.fleetMotionPaused ? 'still' : 'animated'] : ''; return { idLabel: '#' + ref.id, status, label: '#' + ref.id + ' · ' + status, glyph, hasGlyph: !!glyph, missingGlyph: !glyph }; });
+    return { providerGlyph: provider.glyph, providerLabel: provider.label, showRole: !a.id.split('-').includes(a.role), taskRefs, noTaskRefs: !taskRefs.length,
       name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.st === 'unknown' ? '' : a.age,
       state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',
@@ -1110,6 +1076,8 @@ class Component extends DCLogic {
     if (t.dup && this.state.tasks.some(x => x.id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.st)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
     return out;
   }
+  closeAgentAction() { this.setState({ cmdDialogOpen: false, relieveArmed: false, cmdNote: '' }); if (this.agentActionReturnFocus?.isConnected) this.agentActionReturnFocus.focus(); }
+  openAgentAction(mode) { this.agentActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ cmdDialogOpen: true, cmdMode: mode, relieveArmed: false, cmdNote: '' }, () => { const dialog = document.getElementById('agent-action-dialog'); if (dialog) dialog.focus(); }); }
   closeTaskAction() { this.setState({ taskActionOpen: false, taskArmed: false, taskNote: '' }); if (this.taskActionReturnFocus && this.taskActionReturnFocus.isConnected) this.taskActionReturnFocus.focus(); }
   openTaskAction(mode) { this.taskActionReturnFocus = typeof document === 'undefined' ? null : document.activeElement; this.setState({ taskActionOpen: true, taskMode: mode, taskArmed: false, taskNote: '', taskReason: '', assignTo: '' }, () => { const dialog = document.getElementById('task-action-dialog'); if (dialog) dialog.focus(); }); }
   taskActionKey(e) { if (e.key !== 'Tab') return; const items = [...e.currentTarget.querySelectorAll('button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]')]; if (!items.length) { e.preventDefault(); return; } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
@@ -1334,7 +1302,7 @@ class Component extends DCLogic {
       toggle: () => sent ? this.persist({ sent: Object.fromEntries(Object.entries(this.state.sent).filter(([k]) => Number(k) !== m.id)) }) : this.tog('selMsgs', m.id),
       expand: () => this.tog('expanded', m.id),
       respond: () => this.setState({ draft: `Re #${m.id}: `, postProject: m.p, postKind: m.kind, postTopic: m.topic ? m.p + '|' + m.topic : '', postNote: '' }),
-      whisper: () => this.setState({ fleet: true, drill: m.from, cmdMode: 'whisper', cmdDraft: '', cmdNote: '' })
+      whisper: () => this.setState({ fleet: true, drill: m.from, cmdDialogOpen: true, cmdMode: 'whisper', cmdDraft: '', cmdNote: '' })
     };
   }
   copyVals(scope) {

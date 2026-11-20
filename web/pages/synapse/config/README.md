@@ -38,12 +38,13 @@ Order is the order of the chips in the project bar. Every `p` in the other files
 |---|---|---|---|
 | `id` | string | unique seat id, e.g. `python-expert-i3` | Messages and tasks naming it can't open its drill-down; its provider colour is lost |
 | `p` | string | a project name | The seat sits under no project |
-| `prov` | string | `claude`, `codex`, `gemini`, `grok` | The seat avatar and provider colour are blank |
+| `prov` | string | `claude`, `codex`, `gemini`, `grok`, `deepseek` | The seat avatar and provider colour are blank |
 | `role` | string | `maestro`, `builder`, `reviewer`, `advisor` | Wrong grouping in the fleet overview |
 | `st` | string | `working`, `reviewing`, `stuck`, `stalling`, `idle`, `unknown` | No status light; it counts in none of the fleet-line groups |
 | `age` | string | time since last activity: `15s`, `4m`, `2h` | Blank age |
 | `term` | string or null | 12 characters of `0` and `1`, newest last; `null` = no signal | The activity strip is empty. The page reads each character as a terminal tick; it must agree with `st` (a stuck seat is mostly `0`) |
 | `task` | string | `"#id title"` of a task in tasks.json, or `""` | The drill-down shows no current task |
+| `task_refs` | array of `{ id, status }` | References shown on the Fleet card; `status` is the captured fallback if the task is unavailable | Cards cannot show task references. The current in-session task status takes precedence when present |
 | `tpm` | number | thousand tokens per minute, 0–25 | Blank rate |
 | `total` | number | million tokens this session | Blank total |
 | `waiting` | string | advisor only: the question it's waiting on the operator for | No "waiting on you" line on the advisor |
@@ -134,3 +135,5 @@ The earlier draft differed from the page configuration as follows:
 7. **Location:** `efficiency` belongs in tasks.json and `attention` in agents.json.
 8. **Same shape already:** projects (`name`, `color`), agents (`term` as a 0/1 string), messages (`id`, `p`, `from`, `to`, `kind`, `topic`, `body`, `time`, `flags`), efficiency rows and attention items.
 9. **Check:** demo.json uses `"advisor"` as a message `to`/`from` id. That works once agents.json `advisor` is set to the same id.
+
+Fleet action labels and provider symbols are configured in `strings.json` under `fleet.actions` and `fleet.providers`. Provider symbols are text monograms.
