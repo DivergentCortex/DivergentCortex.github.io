@@ -52,10 +52,14 @@
 .cortex-fleet-card__head { align-items: center; flex-wrap: nowrap; min-width: 0; width: 100%; }
 .cortex-fleet-card__head .cortex-fleet-card__status, .cortex-fleet-card__head .cortex-fleet-card__waiting { flex: none; }
 .cortex-fleet-card__head .cortex-fleet-card__utility-icon { flex: none; }
-.cortex-fleet-card__identity[data-role="maestro"] { color: var(--cortex-threshold-bloom); }
+.cortex-fleet-card__identity[data-role="platform"] { color: var(--cortex-threshold-bloom); }
 .cortex-fleet-card__identity[data-role="reviewer"] { color: var(--cortex-data-frost); }
 .cortex-fleet-card__identity[data-role="advisor"] { color: var(--cortex-far-sodium); }
-.cortex-fleet-card__identity[data-role="builder"] { color: var(--cortex-steel-bright); }
+.cortex-fleet-card__identity[data-role="engineering"] { color: var(--cortex-steel-bright); }
+.cortex-fleet-card__identity[data-role="security"] { color: var(--cortex-status-warning); }
+.cortex-fleet-card__identity[data-role="quality"] { color: var(--cortex-status-ok); }
+.cortex-fleet-card__identity[data-role="aggregation"] { color: var(--cortex-data-frost); }
+.cortex-fleet-card__identity[data-role="behavior"] { color: var(--cortex-threshold-bloom); }
 .cortex-fleet-card__tasks, .cortex-fleet-card__task-item { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-width: 0; gap: var(--cortex-space-xs); }
 .cortex-fleet-card__task-ref { min-height: 24px; width: 100%; box-sizing: border-box; gap: var(--cortex-space-sm); }
 .cortex-fleet-card__task-ref .cortex-status-glyph__asset { inline-size: 22px; block-size: 22px; flex: none; }

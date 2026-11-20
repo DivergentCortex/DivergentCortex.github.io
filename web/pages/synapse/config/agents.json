@@ -24,7 +24,7 @@
       "id": "axon-maestro-i4",
       "p": "axon-core",
       "prov": "claude",
-      "role": "maestro",
+      "role": "platform",
       "st": "working",
       "age": "22s",
       "term": "111111101111",
@@ -90,7 +90,7 @@
       "id": "threat-hunter-i3",
       "p": "blackwatch",
       "prov": "claude",
-      "role": "maestro",
+      "role": "security",
       "st": "working",
       "age": "14s",
       "term": "111111111111",
@@ -112,7 +112,7 @@
       "id": "sec-analyst-i7",
       "p": "blackwatch",
       "prov": "codex",
-      "role": "builder",
+      "role": "security",
       "st": "working",
       "age": "27s",
       "term": "111011111111",
@@ -134,7 +134,7 @@
       "id": "orbital-physicist-i2",
       "p": "helios-sim",
       "prov": "gemini",
-      "role": "builder",
+      "role": "engineering",
       "st": "working",
       "age": "35s",
       "term": "110111111101",
@@ -156,7 +156,7 @@
       "id": "rust-compute-i6",
       "p": "helios-sim",
       "prov": "codex",
-      "role": "builder",
+      "role": "engineering",
       "st": "idle",
       "age": "19m",
       "term": "000000000000",
@@ -173,7 +173,7 @@
       "id": "dsp-kernel-i4",
       "p": "forge-dsp",
       "prov": "claude",
-      "role": "builder",
+      "role": "engineering",
       "st": "working",
       "age": "41s",
       "term": "111101111111",
@@ -195,7 +195,7 @@
       "id": "firmware-qa-i9",
       "p": "forge-dsp",
       "prov": "grok",
-      "role": "builder",
+      "role": "quality",
       "st": "stuck",
       "age": "24m",
       "term": "100000000000",
@@ -217,7 +217,7 @@
       "id": "storage-architect-i1",
       "p": "chronicle-db",
       "prov": "codex",
-      "role": "builder",
+      "role": "aggregation",
       "st": "stalling",
       "age": "6m",
       "term": "111100000000",
@@ -239,7 +239,7 @@
       "id": "the-doctor-i8",
       "p": "chronicle-db",
       "prov": "gemini",
-      "role": "builder",
+      "role": "behavior",
       "st": "unknown",
       "age": "47m",
       "term": null,
@@ -254,24 +254,24 @@
     }
   ],
   "advisor_seat": {
-    "provider": "anthropic/claude \u00b7 active",
-    "reach": "reachable \u00b7 post_to_thread",
+    "provider": "anthropic/claude · active",
+    "reach": "reachable · post_to_thread",
     "lastSeen": "2026-11-19 16:38:42"
   },
   "attention": [
     {
       "tone": "critical",
-      "meta": "blackwatch \u00b7 task #4208",
+      "meta": "blackwatch · task #4208",
       "text": "Active outbound C2 beacon isolated on build-09 (185.220.101.44:8443); egress quarantine staged"
     },
     {
       "tone": "critical",
-      "meta": "forge-dsp \u00b7 agent",
+      "meta": "forge-dsp · agent",
       "text": "firmware-qa-i9: stalled 24m on USB-JTAG lock with 3.9M session tokens burned"
     },
     {
       "tone": "warning",
-      "meta": "axon-core \u00b7 task #4102",
+      "meta": "axon-core · task #4102",
       "text": "tsidentity SO_PEERCRED & /proc/exe patch in R2 Raven review; governor reload pending"
     }
   ],
@@ -301,23 +301,23 @@
     "skills": [
       {
         "id": "refresh-skills",
-        "label": "refresh-skills \u00b7 reload skill definitions"
+        "label": "refresh-skills · reload skill definitions"
       },
       {
         "id": "incident-triage",
-        "label": "incident-triage \u00b7 isolate host and snapshot process tree"
+        "label": "incident-triage · isolate host and snapshot process tree"
       },
       {
         "id": "identity-audit",
-        "label": "identity-audit \u00b7 verify /proc/exe and SO_PEERCRED bindings"
+        "label": "identity-audit · verify /proc/exe and SO_PEERCRED bindings"
       },
       {
         "id": "review-pass",
-        "label": "review-pass \u00b7 self-review before submitting"
+        "label": "review-pass · self-review before submitting"
       },
       {
         "id": "perf-flamegraph",
-        "label": "perf-flamegraph \u00b7 capture SIMD & kernel latency profile"
+        "label": "perf-flamegraph · capture SIMD & kernel latency profile"
       }
     ],
     "mcps": [
