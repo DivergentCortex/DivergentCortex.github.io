@@ -411,19 +411,9 @@ Related standards in the private Visage repository govern how applications share
 
 ## Cinematic Depth with Transparent Data Surfaces (specified)
 
-Operator #61165, adopted by decision #370:
+The environment provides depth, data provides structure, and interaction reveals the next layer. Shared chart mechanics, interactions and drilldowns belong in Foundation. Pages consume those behaviors without copying a legacy visual skin.
 
-> So don't be pulling too much from the Palimpsis other than the way we're doing things over there with the charts, but the way it looks and feels should be more like this right here. Check the screenshot.
-
-Operator #61171 and decision #371 establish this as Visage's defining language, not a Palimpsest theme. The environment provides depth, data provides structure, and interaction reveals the next layer. Palimpsest supplies working chart mechanics, interactions and drilldowns, never its legacy skin.
-
-Visual sources opened for this specification were stored with the private design handoff:
-
-| Source | Role |
-|---|---|
-| `s69_9ae8a1f7d4f241318677c1861edf427f.png` (#61165), repeated as `s69_d36b1059d5914d75b5c04f6c62b5cb7d.png` (#61171) | Dashboard target: open chart regions, uppercase mono labels, violet structure and selective consequential Sodium |
-| `s69_c7662c0b9cad482b93e15900543c92df.png` | Transparent data planes within an environment; not permission for illegible perspective plots |
-| `s69_ebb772b15b4c44f3b02585becef8da43.png`, `s69_b09c6b47e3a04f41a52b3a3bdf88b17e.png` | Operator-identified DivergentCortex media: immense near-black space, recessed architecture, violet near-light and sodium beyond |
+The visual direction uses open chart regions, uppercase mono labels, violet structure and selective consequential Sodium. Transparent data planes sit within a near-black environment with recessed architecture, violet near-light and sodium beyond. Perspective must not make plots illegible.
 
 These are specified Foundation defaults, not claims that the reference families or environmental system are built or running. Implementation belongs to #3183. This ruling supersedes earlier blanket bans on uppercase tracked labels and resting atmosphere/glow, including their former copy in ARCHITECTURE.md section 23, which now points here instead of restating them; the Two-Light rule remains unchanged.
 
@@ -773,11 +763,11 @@ Every piece of text on a screen is one of two things:
 1. **A control** — looks clickable: Button, Chip, Tile, Select, Row with hover.
 2. **An indicator** — carries state through colour, icon, light or shape: StatusPill, HealthLight, coloured metric value, range chip.
 
-Not allowed: free-floating labels, dates, counts or values in plain body colour with no affordance. Examples fixed by this rule: the range readout ("Oct 30 – Nov 12, 2026 · 14 days") becomes a range indicator chip; metric tile values take the semantic colour of what they measure (cost, tokens, events, savings) from tokens/cortex.css. Page titles and one-line page descriptions are the only exempt prose.
+Not allowed: free-floating labels, dates, counts or values in plain body colour with no affordance. Examples fixed by this rule: the range readout ("Oct 30 – Nov 12, 2026 · 14 days") becomes a range indicator chip; metric tile values take the semantic colour of what they measure (cost, tokens, events, savings) from `foundation/frontend/src/core/theme/tokens.css`. Page titles and one-line page descriptions are the only exempt prose.
 
 ## A15 — Every data card explains its numbers (operator rule, Nov 18)
 
-The current card-help contract is recorded in [Visage instructions](VISAGE_INSTRUCTIONS.md). Each page owns a help configuration with an entry per data card. The shared Foundation modal reads the same returned row as the card. The existing Palimpsest `sources.json` is historical handoff configuration, not proof that the proposed contract is implemented.
+The card-help contract is recorded in [CARD_INFO.md](CARD_INFO.md). Each page owns a help configuration with an entry per data card. The shared Foundation modal reads the same returned row as the card. Configuration file presence alone does not prove the contract is implemented.
 Every card, tile, chart panel or row that shows data or a calculated number carries an info button (?) in its header. It opens a dialog that states:
 - **Source** — endpoint and the SQL table/columns the value comes from.
 - **Calculation** — the exact formula the server applies, written out with the real values currently on screen (e.g. `cost = Σ(input_tokens × input_price + output_tokens × output_price) = …`).
@@ -815,7 +805,7 @@ The task list uses aligned task, status, project, owner, and activity columns, w
 
 Task actions are buttons, with the action-specific controls and reason in a separate dialog. The Status dialog presents choices as labeled tiles with icons and descriptions. Task context and the reason use recessed surfaces. A missing reason focuses its field and highlights the validation message; typing clears that message. Enter submits and Shift+Enter adds a line. Remove retains a second confirmation. The showcase action changes local session state; it does not call a backend.
 
-`foundation/frontend/src/core/components/TaskBoard.css` holds the task-board and action-dialog treatments and `MetricList.css` holds the shared metric-list treatment. `DataBoard.css` supplies recessed treatment for the Synapse service, request, and research rows, and preserves the compact Fleet card layout with recessed indicators for role, state, activity, and token values. Each retains its status indicators and actions. The current showcase markup and action logic remain in `web/pages/synapse/mockup/Synapse Watch.dc.html`; `web/pages/synapse/config/strings.json` supplies the task labels and status choices. These changes have not been transferred to Visage. The Visage implementation must use its React and TypeScript components and canonical Foundation, with real provider data and the shared help contract. Existing inline styles and the showcase runtime are not evidence of that migration.
+`foundation/frontend/src/core/components/TaskBoard.css` holds the task-board and action-dialog treatments and `MetricList.css` holds the shared metric-list treatment. `DataBoard.css` supplies recessed treatment for the Synapse service, request, and research rows, and preserves the compact Fleet card layout with recessed indicators for role, state, activity, and token values. Each retains its status indicators and actions. `web/pages/synapse/config/strings.json` supplies task labels and status choices in the earlier showcase. Transfer of these behaviors to Visage has not been verified. The Visage implementation must use its React and TypeScript components and canonical Foundation, with real provider data and the shared help contract. Existing inline styles and the showcase runtime are not evidence of that migration.
 
 ## Fleet cards and agent detail
 
@@ -831,4 +821,4 @@ The Fleet skill dialog offers canonical skill IDs and shows a per-seat delivery 
 
 The project bar selects one project or all projects for the thread view. A visible scope indicator names the current selection and notes when thread filters apply. Project indicators show unread new messages without representing them as a count of new threads. Each project card contains separate Foundation controls for its working or reviewing, stalled or stuck, and idle or no signal agents. Each opens the Fleet modal filtered to that project and status without changing the selected thread project. The thread scope is a glowing status indicator with a gentle pulse that respects reduced motion. The sidebar Fleet entry opens the full fleet. Status counts come from configured or provider-supplied summaries; the page does not calculate new counts for these controls. The operator-facing message indicator is separate from agent status.
 
-The Tasks filter calls the resolved status “resolved”. Retired and superseded tasks remain distinct statuses and are available in All. The resolved checkpoint-recovery example shows a multi-revision ledger and a collapsed status-history disclosure using captured event types, transitions and timestamps with fictional identities and wording.
+The Tasks filter calls the resolved status "resolved". Retired and superseded tasks remain distinct statuses and are available in All. Task details support a multi-revision ledger and a collapsed status-history disclosure. The configuration contains operational data and requires review before publication.
