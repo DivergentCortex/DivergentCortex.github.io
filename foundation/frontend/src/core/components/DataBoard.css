@@ -67,7 +67,7 @@
 .cortex-fleet-card__task-stage[data-stage="documentation"] { color: var(--cortex-data-frost); background: var(--cortex-surface-elevated); }
 
 /* Agent activity: consistent columns for direction, kind, reference and time. */
-.cortex-fleet-detail__message-meta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(4.5rem, .75fr) minmax(5rem, .65fr) auto; gap: var(--cortex-space-xs); align-items: stretch; }
+.cortex-fleet-detail__message-meta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(4.5rem, .75fr) minmax(6.5rem, .8fr) auto; gap: var(--cortex-space-xs); align-items: stretch; }
 .cortex-fleet-detail__message-party, .cortex-fleet-detail__message-kind, .cortex-fleet-detail__message-id { min-width: 0; }
 .cortex-fleet-detail__direction, .cortex-fleet-detail__topic-mark { color: var(--cortex-threshold-luminous); flex: none; }
 .cortex-fleet-detail__party-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -90,3 +90,13 @@
 .cortex-skill-delivery__row[data-state="pending"] .cortex-skill-delivery__marker { display: inline-block; animation: cortex-skill-turn 1s linear infinite; color: var(--cortex-data-frost); }
 @keyframes cortex-skill-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cortex-skill-delivery__marker { animation: none !important; } }
+
+.cortex-watch-overview { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); padding: 0 20px 14px; }
+.cortex-watch-overview__cards { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
+.cortex-watch-stat__icon { inline-size: 20px; block-size: 20px; }
+.cortex-watch-stat__number { color: var(--cortex-steel-bright); font-variant-numeric: tabular-nums; }
+.cortex-watch-stat__number[data-tone="ok"] { color: var(--cortex-status-ok); }
+.cortex-watch-stat__number[data-tone="warning"] { color: var(--cortex-status-warning); }
+.cortex-watch-overview__scope { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); margin-inline-start: auto; padding: var(--cortex-space-xs) var(--cortex-space-sm); color: var(--cortex-steel-bright); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-watch-overview__scope-mark { color: var(--cortex-threshold-luminous); }
+.cortex-watch-project__new { inline-block; inline-size: 7px; block-size: 7px; flex: none; border-radius: 50%; background: var(--cortex-far-sodium); box-shadow: 0 0 6px var(--cortex-far-sodium); }

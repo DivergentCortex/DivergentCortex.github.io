@@ -19,12 +19,15 @@ Watch resolves its configuration and message module through the root `config/pat
 ---
 
 ## projects.json
-`{ "projects": [ { "name", "color" } ] }`
+`{ "projects": [ { "name", "color", "fleet_counts" } ], "fleet_totals" }`
 
 | Field | Type | Allowed | If missing or wrong |
 |---|---|---|---|
 | `name` | string | short lowercase name, unique | Its messages, tasks and agents don't appear under any project chip, and the project filter can't select them |
 | `color` | string | hex `#RRGGBB`, readable on a dark page | The project chip, thread stripe and swatches lose their colour |
+| `fleet_counts` | object | `working`, `stalled`, `idle` counts precomputed for the sample project | Fleet status cards show unavailable counts |
+
+`fleet_totals` carries the same precomputed counts for all projects. Working includes reviewing; stalled includes stuck; idle includes no signal. Update these sample values when changing the agent fixtures.
 
 Order is the order of the chips in the project bar. Every `p` in the other files must be one of these names.
 
@@ -146,3 +149,5 @@ Fleet context examples for three fictional Codex seats retain percentage and win
 Fleet card stage labels are configured in `strings.json` under `fleet.task_stages`. Task titles come from the matching `tasks.json` record; task descriptions are not shown on the cards. Display roles remain the values in `agents.json`.
 
 `commands.skills` contains a small selection of canonical marketplace skill IDs. The skill dialog previews a simulated per-seat dispatch using `skill_delivery`; it does not send skills or confirm execution. The current live invoke route accepts agent and skill IDs, not arguments.
+
+`strings.json` supplies `fleet.watch_bar` labels. The project new marker indicates unread messages flagged new, not a count of new threads. The fleet status cards use precomputed project or fleet counts and open the corresponding status subset.

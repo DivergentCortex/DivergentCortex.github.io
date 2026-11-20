@@ -2,23 +2,53 @@
   "projects": [
     {
       "name": "axon-core",
-      "color": "#9B6BFF"
+      "color": "#9B6BFF",
+      "fleet_counts": {
+        "working": 4,
+        "stalled": 0,
+        "idle": 0
+      }
     },
     {
       "name": "blackwatch",
-      "color": "#F87171"
+      "color": "#F87171",
+      "fleet_counts": {
+        "working": 2,
+        "stalled": 0,
+        "idle": 0
+      }
     },
     {
       "name": "helios-sim",
-      "color": "#38BDF8"
+      "color": "#38BDF8",
+      "fleet_counts": {
+        "working": 1,
+        "stalled": 0,
+        "idle": 1
+      }
     },
     {
       "name": "forge-dsp",
-      "color": "#34D399"
+      "color": "#34D399",
+      "fleet_counts": {
+        "working": 1,
+        "stalled": 1,
+        "idle": 0
+      }
     },
     {
       "name": "chronicle-db",
-      "color": "#FBBF24"
+      "color": "#FBBF24",
+      "fleet_counts": {
+        "working": 0,
+        "stalled": 1,
+        "idle": 1
+      }
     }
-  ]
+  ],
+  "fleet_totals": {
+    "working": 8,
+    "stalled": 2,
+    "idle": 2
+  }
 }
