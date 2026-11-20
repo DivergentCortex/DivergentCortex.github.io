@@ -150,4 +150,4 @@ Fleet card stage labels are configured in `strings.json` under `fleet.task_stage
 
 `commands.skills` contains a small selection of canonical marketplace skill IDs. The skill dialog previews a simulated per-seat dispatch using `skill_delivery`; it does not send skills or confirm execution. The current live invoke route accepts agent and skill IDs, not arguments.
 
-`strings.json` supplies `fleet.watch_bar` labels. The project new marker indicates unread messages flagged new, not a count of new threads. The fleet status cards use precomputed project or fleet counts and open the corresponding status subset.
+`strings.json` supplies `fleet.watch_bar` labels. The project new marker indicates unread messages flagged new, not a count of new threads. Each project card uses its precomputed fleet counts and opens the corresponding project and status subset without changing the thread selection.
