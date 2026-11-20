@@ -1,5 +1,75 @@
 # Changelog
 
+## [2026.11.20.018] - Remove obsolete design reference
+Remove obsolete design reference
+
+Keep the navigation rule without a reference to a missing amendment file.
+
+## [2026.11.20.017] - Clarify Advisor navigation design
+Clarify Advisor navigation design
+
+Describe the modal behavior without the obsolete page URL.
+
+## [2026.11.20.016] - Qualify card help drift test
+Qualify card help drift test
+
+State the test as a requirement until its implementation is verified.
+
+## [2026.11.20.015] - Correct card help handoff status
+Correct card help handoff status
+
+Describe observed per-area help files and retain the requirement to verify each card binding.
+
+## [2026.11.20.014] - Correct Synapse configuration index
+Correct Synapse configuration index
+
+Direct readers to the observed consolidated response keys and mark the older area guide.
+
+## [2026.11.20.013] - Document Synapse response keys
+Document Synapse response keys
+
+List the observed consolidated keys and distinguish the proposed missing key and null values.
+
+## [2026.11.20.012] - Identify consolidated Synapse configuration
+Identify consolidated Synapse configuration
+
+Mark the area guide as historical pending reconciliation with the six response files.
+
+## [2026.11.20.011] - Correct README data description
+Correct README data description
+
+Identify captured and operational data without treating all configuration as fictional.
+
+## [2026.11.20.010] - Clarify configuration data handling
+Clarify configuration data handling
+
+Distinguish operational validation data from publication-ready material.
+
+## [2026.11.20.009] - Retain showcase link
+Retain showcase link
+
+Keep the site link while identifying its verification status.
+
+## [2026.11.20.008] - Clarify showcase README deployment state
+Clarify showcase README deployment state
+
+Separate the approved frontend direction from the current workflow and publication review.
+
+## [2026.11.20.007] - Distinguish frontend target from deployment
+Distinguish frontend target from deployment
+
+Describe the approved frontend stack without claiming the current workflow compiles it.
+
+## [2026.11.20.006] - Clarify data and component boundaries
+Clarify data and component boundaries
+
+Record the approved validation and publication sequence and the provider-owned data boundary.
+
+## [2026.11.20.005] - Clarify showcase architecture state
+Clarify showcase architecture state
+
+Distinguish the approved React direction from the page sources and current deployment evidence.
+
 ## [2026.11.20.004] - Clarified Axon workflow illustration
 Clarified Axon workflow illustration
 

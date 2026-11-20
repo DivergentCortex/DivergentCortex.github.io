@@ -4,14 +4,14 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 
 ## Pages and data
 
-`index.html` is the portal. Its four doors open standalone component pages in `web/pages/`, each run by the `support.js` beside it. The portal loads its name, tagline, doors, actions, and mockup destinations from `web/config/site.json`.
+The checkout contains a root HTML portal and React and TypeScript page sources under `web/pages/`. The portal configuration in `web/config/site.json` names four areas and their destinations. The approved direction is a React, TypeScript and Vite site; the presence of page sources does not establish that this checkout builds or deploys that site.
 
 - **Palimpsest** loads page, source, and route configuration from `web/pages/palimpsest/config/`. In the checked-in mock mode, its endpoint stand-in reads captured responses from `mockup/samples/`. Missing samples produce an error rather than a live response.
 - **Synapse** Watch loads projects, agents, tasks, messages and strings from `web/pages/synapse/config/`; the pop-out page loads its own content file. Interaction state is local to the demo.
 - **MyelinDrite** reads its mock registry, projects, and agents from `web/pages/myelindrite/config/`. Its endpoint stand-in also contains example providers and seats; it does not launch agents.
 - **Axon** is a standalone mockup under `web/pages/axon/mockup/`.
 
-The pages load shared Foundation styles from `foundation/frontend/src/core/`. The task-efficiency data board uses the reusable metric-list styles in `components/MetricList.css`; its content and help remain in the Synapse configuration. Other boards have not yet been migrated to that treatment. Palimpsest also loads ECharts from a content delivery network. No build step or backend is needed to serve the static site. Browser fetches and module imports require an HTTP-served copy for normal use.
+The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
 
 ## Publishing
 
@@ -21,9 +21,9 @@ The GitHub Pages workflow assembles the site from the repository and deploys onl
 
 The private Visage repository owns the current design and page contracts. The [Visage instruction collection](VISAGE_INSTRUCTIONS.md) preserves the detailed handoff, proposed Foundation work, historical screen requirements and open questions for transfer and review. The extracts are historical records, not evidence that the work is complete. The showcase's [design](DESIGN.md) describes its inherited visual direction.
 
-The demo uses configuration and captured or example responses, not live private services. Review and sanitize projects, agents, conversations, paths and identifiers before publication without changing captured numbers, timestamps, model names or providers. The intended demo has six projects: myelindrite, axon, identity, sccm, winget and sentinel. One advisor belongs to myelindrite. Use stable stand-ins consistently across files. A rerunnable mapping script belongs under `.github/` when the data pass is implemented. These are requirements, not claims that the current data meets them.
+The approved data workflow uses operational responses in local configuration to validate layout and null handling first, then requires a public sanitization pass before publication. The current data has not been cleared for publication. Preserve the original values while working on documentation.
 
-Content belongs in configuration rather than page code. Pages must not calculate data values; report existing exceptions. Keep the shared Foundation, avoid editing the mockup `support.js` files, and do not run a preview or the manual deployment workflow without the operator's direction. Work on `main`; the operator controls publication.
+The approved architecture places reusable UI in Visage Foundation and area pages in Visage web. Cortex Modules owns shared engineering behavior. SQL views provide computed values and their field names pass unchanged through the API and frontend. Page code must not calculate data values; existing exceptions require correction at their owning layer. These are requirements, not a claim that every current page conforms.
 
 Before declaring the public cleanup complete, check forbidden identifying terms and paths across the tree, parse every JSON file, validate project and cross-reference integrity, and check local HTML and JavaScript references. Report counts and command output. The current privacy and data cleanup is unfinished.
 

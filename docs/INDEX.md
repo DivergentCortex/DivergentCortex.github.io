@@ -19,7 +19,7 @@ The historical Synapse data notes include page-side status calculations that con
 ## Area configuration
 
 - [Palimpsest](../web/pages/palimpsest/config/README.md): screens, sources, routes and captured samples.
-- [Synapse](../web/pages/synapse/config/README.md): projects, agents, tasks, messages and pop-outs.
+- [Synapse](../web/pages/synapse/config/README.md): historical area guide. The current consolidated response keys are listed in [configuration](CONFIGURATION.md#synapse-response-files).
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): mock registry, projects and agents.
 - Axon is a standalone mockup. Its page has no separate configuration guide in this checkout.
 
