@@ -1,3 +1,4 @@
 web/config/handoff_with_configs.zip
 .archive/
 web/pages/backup.zip
+web/pages/synapse/config/syn_data_examples
