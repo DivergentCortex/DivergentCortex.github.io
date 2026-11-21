@@ -1,5 +1,174 @@
 # Changelog
 
+## [2026.11.21.168] - Bind captured usage summary
+Bind captured usage summary
+
+Read the configured summary response without renaming its SQL fields.
+
+## [2026.11.21.167] - Use matching heading color tokens
+Use matching heading color tokens
+
+Preserve reference colors through their Foundation tokens.
+
+## [2026.11.21.166] - Port Palimpsest area headings
+Port Palimpsest area headings
+
+Preserve the reference title and description treatment in React.
+
+## [2026.11.21.165] - Add captured response selector
+Add captured response selector
+
+Select configured response slices without transforming their fields.
+
+## [2026.11.21.164] - Create Palimpsest React source directory
+Create Palimpsest React source directory
+
+## [2026.11.21.163] - Configure Palimpsest React build
+Configure Palimpsest React build
+
+Build the page as a site-local Vite bundle.
+
+## [2026.11.21.162] - Define Palimpsest React dependencies
+Define Palimpsest React dependencies
+
+Use the existing site React and Vite versions for the Palimpsest page.
+
+## [2026.11.21.161] - Restore mockup endpoint reference
+Restore mockup endpoint reference
+
+Return the reference endpoint to its committed content.
+
+## [2026.11.21.160] - Restore the Palimpsest visual reference
+Restore the Palimpsest visual reference
+
+Return the mockup to its committed reference content.
+
+## [2026.11.21.159] - Withdraw mockup engine wiring
+Withdraw mockup engine wiring
+
+Keep the approved mockup unchanged while the React page is built.
+
+## [2026.11.21.158] - Preserve engine response keys
+Preserve engine response keys
+
+Keep the engine row intact for display.
+
+## [2026.11.21.157] - Read the captured engine run
+Read the captured engine run
+
+Expose the newest run's state, process ID and heartbeat to the Pipeline panel.
+
+## [2026.11.21.156] - Load captured engine runs
+Load captured engine runs
+
+Request the newest engine run for the Pipeline daemon panel.
+
+## [2026.11.21.155] - Correct Palimpsest price configuration guide
+Correct Palimpsest price configuration guide
+
+Describe the captured empty price list instead of an archived example configuration.
+
+## [2026.11.21.154] - Preserve supplied project identity
+Preserve supplied project identity
+
+Show the supplied project path when its display name is unavailable.
+
+## [2026.11.21.153] - Show readable leaderboard durations
+Show readable leaderboard durations
+
+Render median held time with the captured units preserved.
+
+## [2026.11.21.152] - Connect the leaderboard duration formatter
+Connect the leaderboard duration formatter
+
+## [2026.11.21.151] - Format displayed ISO durations
+Format displayed ISO durations
+
+Provide readable duration units without changing their values.
+
+## [2026.11.21.150] - Create Synapse display formatting directory
+Create Synapse display formatting directory
+
+## [2026.11.21.149] - Record Synapse capture coverage
+Record Synapse capture coverage
+
+List captured sections and panels retaining example inputs.
+
+## [2026.11.21.148] - Wire captured roadmap decisions
+Wire captured roadmap decisions
+
+Use the decisions response for the existing roadmap feed.
+
+## [2026.11.21.147] - Wire matching Synapse capture sections
+Wire matching Synapse capture sections
+
+Read fleet health, services and the performance scoreboard from the captured API responses.
+
+## [2026.11.21.146] - Record unmatched capture panel contracts
+Record unmatched capture panel contracts
+
+Identify the fields needed by quota and archive panels that their captured slices do not supply.
+
+## [2026.11.21.145] - Record unavailable health tile fields
+Record unavailable health tile fields
+
+Identify the health tile values missing from the capture.
+
+## [2026.11.21.144] - Record grouped quota requirement
+Record grouped quota requirement
+
+Identify the grouped provider view needed by the quota cards.
+
+## [2026.11.21.143] - Configure additional capture slices
+Configure additional capture slices
+
+Register quota, operations, corpus and usage capture views.
+
+## [2026.11.21.142] - Record capture coverage
+Record capture coverage
+
+List captured slices and page bindings for the display worklist.
+
+## [2026.11.21.141] - Preserve unmigrated mock controls
+Preserve unmigrated mock controls
+
+Retain legacy sample access for unmapped routes until their controls have captured data.
+
+## [2026.11.21.140] - Read captured usage summary fields
+Read captured usage summary fields
+
+Use the captured date and source fields in usage summary labels.
+
+## [2026.11.21.139] - Report missing mock captures
+Report missing mock captures
+
+Stop substituting legacy samples when a captured response is not configured.
+
+## [2026.11.21.138] - Route mock reads to captured views
+Route mock reads to captured views
+
+Configure captured API responses for the Palimpsest showcase routes.
+
+## [2026.11.21.137] - Select configured captured responses
+Select configured captured responses
+
+Use configured capture paths and view keys for mock route responses.
+
+## [2026.11.21.136] - Read capture routing configuration
+Read capture routing configuration
+
+Read the capture selection table alongside mock route metadata.
+
+## [2026.11.21.135] - Support captured response views
+Support captured response views
+
+Allow configured mock routes to select a response from a captured API file.
+
+## [2026.11.21.134] - Archive example model prices
+Archive example model prices
+
+Archived the made-up model price configuration.
+
 ## [2026.11.21.133] - chore(palimpsest config): archive the six corpus conversation-text golden samples
 chore(palimpsest config): archive the six corpus conversation-text golden samples
 
