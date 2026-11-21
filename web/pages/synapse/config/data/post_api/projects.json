@@ -1,0 +1,418 @@
+{
+  "capture": {
+    "stage": "post_api",
+    "service_version": "2026.11.21.1597",
+    "service_version_basis": "http://127.0.0.1:8710/health version",
+    "run": "20261121T173336Z",
+    "api": "http://127.0.0.1:8710",
+    "seeds": {
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "task_id": "2056",
+      "session_id": "50",
+      "agent_id": "myelindrite-myelind-maestro-gemini"
+    },
+    "reads": 116,
+    "reads_served": 43,
+    "responses_carrying_service_version": 0
+  },
+  "requests": {
+    "list": "/api/synapse/projects",
+    "settings": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite"
+  },
+  "not_captured": {},
+  "list": {
+    "ok": true,
+    "projects": [
+      {
+        "project_path": "~/projects/visage",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 4,
+        "thread_messages": 1385
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "display_name": "Cortex Toolbox",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 5703
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 1005
+      },
+      {
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 313
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "display_name": "myelindrite",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 27436
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "display_name": "Cortex Axon",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 7245
+      },
+      {
+        "project_path": "~/projects/palimpsest",
+        "display_name": "Palimpsest",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 6066
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "display_name": "Sample Tracker",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 5166
+      },
+      {
+        "project_path": "~/projects/modules",
+        "display_name": "Cortex Modules",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 2459
+      },
+      {
+        "project_path": "~/projects/local-commit",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 698
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "display_name": "Cortex-PG",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 679
+      },
+      {
+        "project_path": "~/projects/cortex-murmur",
+        "display_name": "Cortex Murmur",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 545
+      },
+      {
+        "project_path": "~/projects/OBS",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 436
+      },
+      {
+        "project_path": "~/projects/Script_Mgmt",
+        "display_name": "Script-Management",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 426
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "display_name": "Cortex Caledon",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 418
+      },
+      {
+        "project_path": "~/projects/local-llm-rig",
+        "display_name": "Rig Dashboard",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 409
+      },
+      {
+        "project_path": "~/projects/Dowser",
+        "display_name": "Dowser",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 358
+      },
+      {
+        "project_path": "~/projects/corvex",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 350
+      },
+      {
+        "project_path": "~/projects/cortex-ventures",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 329
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 302
+      },
+      {
+        "project_path": "~/.hermes",
+        "display_name": "Hermes",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 270
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "display_name": "Liber Aerie",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 267
+      },
+      {
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 210
+      },
+      {
+        "project_path": "~/projects/cortex-mcp",
+        "display_name": "Cortex MCP",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 207
+      },
+      {
+        "project_path": "~/projects/b&r",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 206
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "display_name": "Cortex Codex",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 204
+      },
+      {
+        "project_path": "~/projects/curts_resumes",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/General_Scripts",
+        "display_name": "General Scripts",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "display_name": "Mathematician",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/myenv/number_predictions",
+        "display_name": "Number Predictions",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "display_name": "SCCM Client Health",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/lab",
+        "display_name": "SCCM Lab",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/SccmScripts",
+        "display_name": "SccmScripts",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "display_name": "SccmToolkit",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 202
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "display_name": "Synapse Co-Lab",
+        "phase": "build",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 187
+      },
+      {
+        "project_path": "~/projects/Write-Log",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 144
+      },
+      {
+        "project_path": "~/projects/cortex-plugins/warden",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 142
+      },
+      {
+        "project_path": "~/projects/cortex-plugins",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 127
+      },
+      {
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 77
+      },
+      {
+        "project_path": "~/Claude/transcript_inventory",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 70
+      },
+      {
+        "project_path": "~/projects/DbDowser",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 31
+      },
+      {
+        "project_path": "~/projects",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 21
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 19
+      },
+      {
+        "project_path": "~/projects/img_gen",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 10
+      },
+      {
+        "project_path": "~/projects/metanoia",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 10
+      }
+    ],
+    "active_project": "~/projects/visage"
+  },
+  "settings": {
+    "auto_sync": {
+      "ok": true,
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "auto_sync_enabled": false
+    },
+    "auto_wait": {
+      "ok": true,
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "auto_wait_enabled": false
+    },
+    "review_dispatch": {
+      "ok": true,
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "review_dispatch_enabled": true
+    },
+    "documentation_dispatch": {
+      "ok": true,
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "documentation_dispatch_enabled": true
+    },
+    "review_quota_override": {
+      "ok": true,
+      "project_path": "~/projects/cortex-plugins/myelindrite",
+      "review_quota_override_enabled": false,
+      "is_global_enabled": false,
+      "is_project_enabled": false
+    }
+  }
+}
