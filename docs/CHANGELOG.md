@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.104] - Correct card help handoff reference
+Correct card help handoff reference
+
+Link the preserved handoff instead of a missing proposal path.
+
 ## [2026.11.20.103] - Update Synapse configuration index
 Update Synapse configuration index
 

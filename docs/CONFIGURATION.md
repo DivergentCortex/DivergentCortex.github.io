@@ -5,7 +5,7 @@ The checkout contains local JSON and captured responses. Some configuration cont
 | Area | Files | Purpose |
 | --- | --- | --- |
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
-| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Six consolidated response files plus page strings and help configuration. The linked area guide describes an earlier layout and needs reconciliation. |
+| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Six consolidated response files plus page labels and help configuration. The area guide describes captured and authored showcase slices. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
 | Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
 | Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
@@ -16,10 +16,10 @@ The consolidated files contain the following top-level response keys. Presence o
 
 | File | Response keys |
 | --- | --- |
-| `tasks.json` | `list`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` |
+| `tasks.json` | `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` |
 | `projects.json` | `list`, `settings` |
-| `agents.json` | `roster`, `readiness`, `performance`, `scoreboard`, `tokens` |
-| `messages.json` | `messages`, `transcript`, `topics`, `read_state` |
+| `agents.json` | `roster`, `roster_views`, `agent_details`, `readiness`, `performance`, `scoreboard`, `tokens` |
+| `messages.json` | `messages`, `message_views`, `transcript`, `topics`, `read_state`, `advisor_message_views` |
 | `sessions.json` | `list`, `active`, `summary`, `detail` |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `terminal_frames`, `token_burn`, `decisions`, `telemetry`, `fleet_operations` |
 
