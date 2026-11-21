@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import '../styles/popouts.css'
-import { messageViewKey, readAdvisorMessageViews, readSentMessageIds } from '../data/messageViews'
+import { messageViewKey, readAdvisorMessageViews } from '../data/messageViews'
 import { showcaseCaptures } from '../data/showcaseData'
 import type { ComposerLabels } from '../threads/ThreadComposer'
 import { ThreadsPanel } from '../threads/ThreadsPanel'
@@ -25,7 +25,7 @@ const advisorComposerLabels: ComposerLabels = {
 /** The Advisor pop-out body of Synapse Watch.dc.html: the conversation with the advisor, the advisor seat, the attention list and the authority switches. */
 export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
   const advisor = readAdvisor()
-  const selection = useThreadSelection(readSentMessageIds(showcaseCaptures))
+  const selection = useThreadSelection(null)
   const [authority, setAuthority] = useState<Readonly<Record<string, boolean>>>(readAuthorityDefaults)
   return <div className="synapse-popouts__advisor">
     <ThreadsPanel title="Conversation" label="Conversation with the advisor" scope="advisor" views={advisorViews} selection={selection}

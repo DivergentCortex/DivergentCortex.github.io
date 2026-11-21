@@ -29,7 +29,7 @@ export function ThreadsPanel({ title, label, scope, views, selection, project_pa
   return <section className="synapse-threads" aria-label={label} data-scope={scope}>
     <ThreadControls title={title} filter={selection.filter} order={selection.order} onFilter={selection.setFilter} onOrder={selection.setOrder} />
     {selection.topic && <button type="button" className="cortex-chip-bar__chip" onClick={() => selection.setTopic(null)}>topic · {selection.topic} ×</button>}
-    <ThreadHandoffBar messages={handoffMessages} staged={selection.staged} sent={selection.sent} read={selection.read} clearStaged={selection.clearStaged}
+    <ThreadHandoffBar messages={handoffMessages} staged={selection.staged} sent={selection.sent} unsent={selection.unsent} unread={selection.unread} hasProjection={selection.hasProjection} unreadLabel={selection.unreadLabel} clearStaged={selection.clearStaged}
       onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
     <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage} onReply={selection.setReply} />
     <ThreadComposer projects={projects} topics={topics} openFleet={openFleet} reply={selection.reply} labels={composerLabels}

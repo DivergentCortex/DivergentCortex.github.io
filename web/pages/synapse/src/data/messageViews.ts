@@ -20,7 +20,14 @@ export function readAdvisorMessageViews(captures: SynapseCaptures): MessageViews
   return capturedSlice(captures, 'messages', 'advisor_message_views') as MessageViews
 }
 
-/** The ids the messages response's copy projection lists as sent to the advisor. */
-export function readSentMessageIds(captures: SynapseCaptures): readonly number[] {
-  return (capturedSlice(captures, 'messages', 'messages') as { copy_projection: { sent_message_ids: number[] } }).copy_projection.sent_message_ids
+/** The hand-off buckets the messages response supplies for the loaded page: counts and the message ids in each bucket. */
+export interface CopyProjection {
+  sent_message_ids: readonly number[]
+  unsent_message_ids: readonly number[]
+  unread_message_ids: readonly number[]
+  unread_count_label: string
+}
+
+export function readCopyProjection(captures: SynapseCaptures): CopyProjection {
+  return (capturedSlice(captures, 'messages', 'messages') as { copy_projection: CopyProjection }).copy_projection
 }
