@@ -6,7 +6,7 @@ import { FleetToolbar } from './FleetToolbar'
 import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type RosterViews } from '../data/rosterViews'
-import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
+import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 
 const statusKeys: readonly string[] = ['working', 'reviewing', 'idle', 'stalled', 'attention', 'queued', 'starting', 'offline', 'paused', 'completed', 'rework', 'blocked']
 function statusIcon(agent: AgentRow) {
