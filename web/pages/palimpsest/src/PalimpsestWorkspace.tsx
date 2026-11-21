@@ -1,0 +1,246 @@
+import { useCallback, useEffect, useState } from 'react'
+import strings from '../config/strings.json'
+import { ArchiveArea } from './areas/ArchiveArea'
+import { PipelineArea } from './areas/PipelineArea'
+import { QuotasArea } from './areas/QuotasArea'
+import { SystemArea } from './areas/SystemArea'
+import { UsageArea } from './areas/UsageArea'
+import { AREA_ROUTES, loadCaptureRoute } from './captureLoader'
+import { DetailModal } from './DetailModal'
+import { formatCount, NOT_REPORTED } from './format'
+import { PalimpsestShell } from './PalimpsestShell'
+import { SourceDialog } from './SourceDialog'
+import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './types'
+
+const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
+
+function readInitialArea(): AreaId {
+  const param = new URLSearchParams(window.location.search).get('area')
+  if (param && (VALID_AREAS as readonly string[]).includes(param)) {
+    return param as AreaId
+  }
+  return 'usage'
+}
+
+export function PalimpsestWorkspace() {
+  const [area, setArea] = useState<AreaId>(readInitialArea)
+  const [range, setRange] = useState<number>(14)
+  const [srcOff, setSrcOff] = useState<Record<string, boolean>>({})
+  const [project, setProject] = useState<string>('all projects')
+  const [apiData, setApiData] = useState<Record<string, unknown>>({})
+  const [configError, setConfigError] = useState<string>('')
+  const [sourceModal, setSourceModal] = useState<{ id: string; match?: { field: string; value: string } | null } | null>(null)
+  const [modalChain, setModalChain] = useState<ChartOrModalSpec[]>([])
+  const showHarness = true
+
+  useEffect(() => {
+    document.title = strings.page_title || 'Palimpsest'
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => setArea(readInitialArea())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    const needed = AREA_ROUTES[area]
+    Promise.all(
+      needed.map(routeId =>
+        loadCaptureRoute(routeId).then(
+          body => [routeId, body] as const,
+          error => [routeId, { error: { code: 'fetch_failed', message: error instanceof Error ? error.message : String(error) } }] as const,
+        ),
+      ),
+    )
+      .then(entries => {
+        if (cancelled) return
+        setApiData(prev => {
+          const next = { ...prev }
+          for (const [routeId, body] of entries) {
+            next[routeId] = body
+          }
+          return next
+        })
+      })
+      .catch(error => {
+        if (cancelled) return
+        setConfigError(error instanceof Error ? error.message : String(error))
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [area])
+
+  const selectArea = useCallback((nextArea: AreaId) => {
+    setArea(nextArea)
+    setModalChain([])
+    const url = new URL(window.location.href)
+    url.searchParams.set('area', nextArea)
+    window.history.replaceState(null, '', url.toString())
+  }, [])
+
+  const toggleSource = useCallback((name: string) => {
+    setSrcOff(prev => ({ ...prev, [name]: !prev[name] }))
+  }, [])
+
+  const openSource = useCallback((id: string, match?: { field: string; value: string }) => {
+    setSourceModal({ id, match: match ?? null })
+  }, [])
+
+  const closeSource = useCallback(() => {
+    setSourceModal(null)
+  }, [])
+
+  const openModal = useCallback((spec: ChartOrModalSpec) => {
+    setModalChain([spec])
+  }, [])
+
+  const closeModal = useCallback(() => {
+    setModalChain([])
+  }, [])
+
+  const backModal = useCallback(() => {
+    setModalChain(prev => prev.slice(0, -1))
+  }, [])
+
+  const drillModal = useCallback((nextSpec: ChartOrModalSpec) => {
+    setModalChain(prev => [...prev, nextSpec])
+  }, [])
+
+  const health = apiData.health as HealthCapture | undefined
+  const dailyStateEnvelope = apiData['usage-daily-state'] as CaptureEnvelope<UsageDailyStateRow> | undefined
+  const dailyState = dailyStateEnvelope?.rows?.[0] ?? null
+  const tokenAlertEnvelope = apiData['claude-token-check-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
+
+  const headerEngine = health?.engine_state ? `● engine ${health.engine_state}` : NOT_REPORTED
+  const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
+  const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
+  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
+  const headerStatus = health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED
+  const openAlertsText = tokenAlertEnvelope?.available != null ? String(tokenAlertEnvelope.available) : NOT_REPORTED
+
+  return (
+    <PalimpsestShell currentPage={area} onSelectPage={selectArea}>
+      <div
+        style={{
+          display: 'flex',
+          minHeight: '100vh',
+          backgroundColor: '#06060C',
+          backgroundImage:
+            'radial-gradient(ellipse at 82% 78%, rgba(155,107,255,0.13), transparent 52%), radial-gradient(ellipse at 22% 24%, rgba(155,107,255,0.10), transparent 46%)',
+          color: '#D6D6E6',
+          fontFamily: 'var(--cortex-font-sans)',
+          fontSize: '0.9375rem',
+          lineHeight: 1.6,
+        }}
+      >
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+          {configError && (
+            <div className="cortex-tag" data-tone="critical" role="alert">
+              {configError}
+            </div>
+          )}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px 22px',
+              flexWrap: 'wrap',
+              padding: '10px 28px',
+              background: 'rgba(9,9,14,0.7)',
+              boxShadow: '0 6px 16px rgba(6,6,12,0.4)',
+              fontFamily: 'var(--cortex-font-mono)',
+              fontSize: '0.75rem',
+              color: '#8A8AA8',
+            }}
+          >
+            <span className="cortex-tag" data-tone="ok">{headerEngine}</span>
+            <span className="cortex-tag">{headerLastIndexed}</span>
+            <span className="cortex-tag" data-tone="frost">{headerGenerations}</span>
+            <span className="cortex-tag" data-tone="frost">{headerRows}</span>
+            <span className="cortex-tag" data-tone="warning">{headerStatus}</span>
+            <span style={{ flex: 1 }} />
+            <button
+              type="button"
+              className="cortex-button"
+              data-slot="button"
+              data-variant="consequential"
+              data-size="small"
+              onClick={() => selectArea('system')}
+            >
+              <span className="cortex-button__face">▲ {openAlertsText} open alerts</span>
+            </button>
+          </div>
+
+          {area === 'usage' && (
+            <UsageArea
+              apiData={apiData}
+              range={range}
+              onRange={setRange}
+              srcOff={srcOff}
+              onToggleSource={toggleSource}
+              project={project}
+              onProject={setProject}
+              showHarness={showHarness}
+              onOpenSource={openSource}
+              onOpenModal={openModal}
+            />
+          )}
+
+          {area === 'quotas' && (
+            <QuotasArea
+              apiData={apiData}
+              showHarness={showHarness}
+              onOpenSource={openSource}
+              onOpenModal={openModal}
+            />
+          )}
+
+          {area === 'archive' && (
+            <ArchiveArea
+              apiData={apiData}
+              onOpenSource={openSource}
+              onOpenModal={openModal}
+            />
+          )}
+
+          {area === 'pipeline' && (
+            <PipelineArea
+              apiData={apiData}
+              showHarness={showHarness}
+              onOpenSource={openSource}
+              onOpenModal={openModal}
+            />
+          )}
+
+          {area === 'system' && (
+            <SystemArea
+              apiData={apiData}
+              showHarness={showHarness}
+              onOpenSource={openSource}
+              onOpenModal={openModal}
+            />
+          )}
+
+          <SourceDialog
+            sourceId={sourceModal?.id ?? null}
+            match={sourceModal?.match ?? null}
+            project={project}
+            apiData={apiData}
+            onClose={closeSource}
+          />
+        </div>
+
+        <DetailModal
+          chain={modalChain}
+          showHarness={showHarness}
+          onClose={closeModal}
+          onBack={backModal}
+          onDrill={drillModal}
+        />
+      </div>
+    </PalimpsestShell>
+  )
+}
