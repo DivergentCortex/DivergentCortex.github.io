@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.093] - Watch mockup Threads, messages and Efficiency read the config keys directly
+Watch mockup Threads, messages and Efficiency read the config keys directly
+
+Synapse Watch.dc.html reads messages.json and the topics by their keys (message_id, project_name, sender_id, created_at, response_requested, operator_unread, advisor_sent_at, edited_at, unread_agent_count; topic project_name, last_used_at) and SynapseEfficiency.dc.html reads the agents.json performance keys (project_name, first_pass_rate_pct, tasks_completed, first_pass_tasks, avg_review_iterations, rework_rounds, avg_completion_time). The page loads the config files as served; synapse-config-adapter.mjs and synapse-messages.mjs are archived because nothing reads them.
+
 ## [2026.11.20.092] - Watch mockup Tasks read the config keys directly
 Watch mockup Tasks read the config keys directly
 

@@ -1,2 +1,0 @@
-export const shapeMsgs = list => list.map(([id, p, from, to, kind, topic, body, time, f = {}]) => ({ id, p, from, to, kind, topic, body, time, ...(([, ref, title]) => ({ threadRef: ref || '', threadTitle: (title || '').trim() }))((topic || '').match(/^(#\d+(?: R\d+)?)?\s*(.*)$/) || []), created: time, isNew: f.isNew === true, sentAt: f.sentAt ?? null, ...f }));
-export const shapeTopics = list => list.map(([project, topic, thread_message_count, last_posted_at]) => ({ project, topic, thread_message_count, last_posted_at, value: project + '|' + topic }));
