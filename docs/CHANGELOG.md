@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.20.109] - Correct efficiency column count
+Correct efficiency column count
+
+Match the documented React board to its eight defined columns.
+
+## [2026.11.20.108] - Update rendered efficiency status
+Update rendered efficiency status
+
+Separate the observed React board from the remaining design and data verification.
+
+## [2026.11.20.107] - Correct Synapse labels reference
+Correct Synapse labels reference
+
+Point the design notes to the existing legacy labels file.
+
+## [2026.11.20.106] - Complete task response key inventory
+Complete task response key inventory
+
+Include the top-level status and project path fields.
+
 ## [2026.11.20.105] - Roadmap milestone rows carry their served project path
 Roadmap milestone rows carry their served project path
 
