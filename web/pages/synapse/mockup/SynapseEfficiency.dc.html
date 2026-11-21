@@ -26,15 +26,15 @@
   <sc-for list="{{ efficiency }}" as="e" hint-placeholder-count="3">
     <article class="cortex-row cortex-metric-list__row" data-plain="" style="--row-hue:{{ e.hue }};">
       <div class="cortex-metric-list__jamb"><div class="cortex-metric-list__face cortex-metric-list__values">
-        <button type="button" class="cortex-chip-bar__chip" onClick="{{ e.show }}" title="{{ labels.project_action }}"><span class="cortex-chip-bar__swatch" style="--chip-swatch:{{ e.hue }};"></span>{{ e.project }}</button>
-        <span class="cortex-metric-pill cortex-tone--{{ e.tone }}" data-label="{{ labels.rate_column }}" title="{{ help.warning }}">{{ e.rate }}</span>
-        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.resolved_column }}" aria-label="{{ labels.resolved_column }}: {{ e.resolved }}">{{ e.resolved }}</span>
-        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.pass_column }}" aria-label="{{ labels.pass_title }}: {{ e.pass }}" title="{{ labels.pass_title }}">{{ e.pass }}</span>
+        <button type="button" class="cortex-chip-bar__chip" onClick="{{ e.show }}" title="{{ labels.project_action }}"><span class="cortex-chip-bar__swatch" style="--chip-swatch:{{ e.hue }};"></span>{{ e.project_name }}</button>
+        <span class="cortex-metric-pill cortex-tone--{{ e.tone }}" data-label="{{ labels.rate_column }}" title="{{ help.warning }}">{{ e.first_pass_rate_pct }}</span>
+        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.resolved_column }}" aria-label="{{ labels.resolved_column }}: {{ e.tasks_completed }}">{{ e.tasks_completed }}</span>
+        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.pass_column }}" aria-label="{{ labels.pass_title }}: {{ e.first_pass_tasks }}" title="{{ labels.pass_title }}">{{ e.first_pass_tasks }}</span>
         <span class="cortex-metric-pill cortex-tone--ok" data-label="{{ labels.clean_column }}" aria-label="{{ labels.clean_title }}: {{ e.clean }}" title="{{ labels.clean_title }}">{{ e.clean }}</span>
         <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.unreviewed_column }}" aria-label="{{ labels.unreviewed_title }}: {{ e.unreviewed }}" title="{{ labels.unreviewed_title }}">{{ e.unreviewed }}</span>
-        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.entries_column }}" aria-label="{{ labels.entries_title }}: {{ e.entries }}" title="{{ labels.entries_title }}">{{ e.entries }}</span>
-        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.rework_column }}" aria-label="{{ labels.rework_title }}: {{ e.rework }}" title="{{ labels.rework_title }}">{{ e.rework }}</span>
-        <span class="cortex-metric-list__times"><span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.claimed_column }}" aria-label="{{ labels.claimed }}: {{ e.claimed }}">{{ e.claimed }}</span><span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.created_column }}" aria-label="{{ labels.created }}: {{ e.created }}">{{ e.created }}</span></span>
+        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.entries_column }}" aria-label="{{ labels.entries_title }}: {{ e.avg_review_iterations }}" title="{{ labels.entries_title }}">{{ e.avg_review_iterations }}</span>
+        <span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.rework_column }}" aria-label="{{ labels.rework_title }}: {{ e.rework_rounds }}" title="{{ labels.rework_title }}">{{ e.rework_rounds }}</span>
+        <span class="cortex-metric-list__times"><span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.claimed_column }}" aria-label="{{ labels.claimed }}: {{ e.avg_completion_time }}">{{ e.avg_completion_time }}</span><span class="cortex-metric-pill cortex-tone--quiet" data-label="{{ labels.created_column }}" aria-label="{{ labels.created }}: {{ e.created }}">{{ e.created }}</span></span>
       </div></div>
     </article>
   </sc-for>
