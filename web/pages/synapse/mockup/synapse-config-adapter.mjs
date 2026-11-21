@@ -1,21 +1,8 @@
+
 // Data loading for Synapse Watch.dc.html: reads the config/*.json files as they are now (captured API responses) and
-// hands the page the structures its own logic reads. Every value is a renamed field of the JSON; a field the JSON does
-// not carry is left empty and listed in the task receipt, never invented.
-
-const PROVIDER_PREFIXES = [['anthropic/claude', 'claude'], ['openai/codex', 'codex'], ['google/gemini', 'gemini'], ['xai/grok', 'grok'], ['deepseek', 'deepseek']];
-
-function providerName(full) {
-  const match = PROVIDER_PREFIXES.find(function (pair) { return (full || '').startsWith(pair[0]); });
-  return match ? match[1] : full || null;
-}
-
-function readToken(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-
-function projectColor(displayName) {
-  return readToken('--cortex-project-' + String(displayName).toLowerCase().replace(/\s+/g, '-')) || readToken('--cortex-project-fallback');
-}
+// hands the page the structures its own logic reads. Every value is a field of the JSON carried over as written (project
+// names, provider names and project colours are fields of the config records); a field the JSON does not carry is left
+// empty and listed in the task receipt, never invented.
 
 function ledgerRow(entry) {
   return [entry.type, entry.revision_seq, entry.title || entry.label, entry.author_id || entry.reviewer_id, entry.created_at, entry.summary || ''];
@@ -27,25 +14,23 @@ function efficiencyRow(row) {
 }
 
 export function adaptConfig(files) {
-  const listed = files.projects.list.projects;
-  const nameOf = Object.fromEntries(listed.map(function (project) { return [project.project_path, project.display_name]; }));
   const counts = files['demo-status'];
   const details = files.agents.agent_details || {};
 
   function projectOf(project) {
-    return { name: project.display_name, color: projectColor(project.display_name), fleet_counts: counts[project.project_path] };
+    return { name: project.display_name, color: project.project_color, fleet_counts: counts[project.project_path] };
   }
 
   function agentOf(agent) {
     const detail = details[agent.agent_id];
-    return { id: agent.agent_id, p: nameOf[agent.project_path], prov: providerName(agent.model_provider), role: agent.role, st: agent.activity, age: agent.last_seen_display,
+    return { id: agent.agent_id, p: agent.project_name, prov: agent.provider, role: agent.role, st: agent.activity, age: agent.last_seen_display,
       term: null, task: '', tpm: 0, total: 0,
       task_refs: detail ? detail.tasks.items.map(function (task) { return { id: task.task_id, status: task.status }; }) : [],
       usage: detail && detail.tokens ? { total_tokens: Number(detail.tokens.assigned_total_tokens_observed_sum) } : {} };
   }
 
   function taskOf(task, detail) {
-    const row = { id: task.task_id, p: nameOf[task.project_path], title: task.title, st: task.status, owner: task.owner_id, age: task.last_activity_age, prio: task.priority, desc: task.description,
+    const row = { id: task.task_id, p: task.project_name, title: task.title, st: task.status, owner: task.owner_id, age: task.last_activity_age, prio: task.priority, desc: task.description,
       lane: task.lane, needsOp: task.needs_operator, attempts: task.review_attempts, creator: task.creator_id, milestone: task.milestone, rev: task.revision_seq, queue: task.queue_position,
       created: task.created_at, resolved_at: task.completed_at, artifact: task.artifact_path };
     if (detail) {
@@ -56,12 +41,12 @@ export function adaptConfig(files) {
   }
 
   function messageOf(message) {
-    return { id: message.message_id, p: nameOf[message.project_path], from: message.sender_id, to: '', kind: message.kind, topic: message.topic, body: message.body, time: message.created_at,
+    return { id: message.message_id, p: message.project_name, from: message.sender_id, to: '', kind: message.kind, topic: message.topic, body: message.body, time: message.created_at,
       flags: { isNew: message.operator_unread === true, resp: !!message.response_requested, sentAt: message.advisor_sent_at } };
   }
 
   function topicOf(topic) {
-    return { project: nameOf[topic.project_path], topic: topic.topic, thread_message_count: undefined, last_posted_at: topic.last_used_at };
+    return { project: topic.project_name, topic: topic.topic, thread_message_count: undefined, last_posted_at: topic.last_used_at };
   }
 
   const detailCaptures = files.tasks.detail;
@@ -73,7 +58,7 @@ export function adaptConfig(files) {
 
   const advisor = files['legacy.popouts'].advisor;
   return {
-    projects: { projects: listed.map(projectOf), fleet_totals: {} },
+    projects: { projects: files.projects.list.projects.map(projectOf), fleet_totals: {} },
     agents: { agents: files.agents.roster.items.map(agentOf), advisor: '', advisor_seat: {}, attention: advisor.attention, authority: advisor.authority, commands: { skills: [], mcps: [], history: [] } },
     tasks: { tasks: taskRows, efficiency: files.agents.performance.items.map(efficiencyRow) },
     messages: { messages: files.messages.messages.items.map(messageOf), thread_topics: files.messages.topics.topics.map(topicOf) },
