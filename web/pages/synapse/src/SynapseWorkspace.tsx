@@ -9,7 +9,6 @@ import type { ThreadMessageResponse } from './threads/ThreadMessages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
 import { readCopyProjection, readMessageViews } from './data/messageViews'
-import { projectColor } from './threads/threadAppearance'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard } from './boards/FleetBoard'
 import type { FleetScope } from './boards/fleetFilter'
@@ -21,8 +20,9 @@ import { AdvisorView } from './popouts/AdvisorView'
 import { readAdvisor, readAdvisorMeta } from './popouts/readers/advisorReader'
 import './SynapseWorkspace.css'
 
-interface ProjectRow { project_path: string; display_name: string | null; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> }
+interface ProjectRow { project_path: string; display_name: string | null; project_color?: string; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> }
 const NOT_REPORTED = String.fromCodePoint(0x2014)
+const watchBarLabels = showcasePageConfig.strings.fleet.watch_bar
 const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
 const projects = (showcaseCaptures.projects.list as { projects: ProjectRow[] }).projects
@@ -66,13 +66,13 @@ export function SynapseWorkspace() {
             <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
             {projects.map(project => <div key={project.project_path} className="cortex-watch-project"
               data-selected={project_path === project.project_path}
-              style={{ '--project-color': projectColor(project.display_name) } as CSSProperties}>
+              style={{ '--project-color': project.project_color } as CSSProperties}>
               <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path} title={project.project_path}
                 onClick={() => setProjectPath(project.project_path)}>
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name ?? project.project_path.split('/').filter(Boolean).at(-1) ?? project.project_path}</span>
               </button>
-              <span className="cortex-watch-project__states">{([['working', 'Working'], ['stalled', 'Stalled'], ['idle', 'Idle']] as const).map(([status, label]) => <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? project.project_path}`} title={`${label} agents: ${project.demo_status?.[status] ?? 'not supplied'}`} onClick={() => { setFleetScope({ project_path: project.project_path, activity: status }); setModal('fleet') }}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{project.demo_status?.[status] ?? NOT_REPORTED}</span><span className="cortex-watch-project__state-label">{label}</span></button>)}</span>
+              <span className="cortex-watch-project__states">{(['working', 'stalled', 'idle'] as const).map(status => { const label = watchBarLabels[status]; return <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? project.project_path}`} title={`${label} agents: ${project.demo_status?.[status] ?? 'not supplied'}`} onClick={() => { setFleetScope({ project_path: project.project_path, activity: status }); setModal('fleet') }}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{project.demo_status?.[status] ?? NOT_REPORTED}</span><span className="cortex-watch-project__state-label">{label}</span></button> })}</span>
             </div>)}
           </nav>
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>

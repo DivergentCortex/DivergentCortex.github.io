@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.096] - Project chips read their served colour and the mockup's state labels
+### Project chips read their served colour and the mockup's state labels
+
+The project chips in SynapseWorkspace take their swatch colour from the project_color the projects response serves and their state labels from the watch_bar strings the mockup reads (Working, Stalled or stuck, Idle or no signal), instead of a local colour function and hard-coded labels. The chip swatches and labels now render the same values as the Watch mockup.
+
 ## [2026.11.20.095] - Advisor view drops the two buttons the Watch modal lacks and shows the 'to you' filter as unavailable
 Advisor view drops the two buttons the Watch modal lacks and shows the 'to you' filter as unavailable
 
