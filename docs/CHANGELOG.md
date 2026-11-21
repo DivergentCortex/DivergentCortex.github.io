@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026.11.21.130] - Icons consolidated into one Foundation folder and recoloured to Divergent Cortex tokens
+Icons consolidated into one Foundation folder and recoloured to Divergent Cortex tokens
+
+All icons now live in `foundation/frontend/src/core/components/icons/` (`VisageIcons.tsx`, `visage-icons.css`, `status/`, `utility/`, `providers/`, README). The folder was copied from `animated-icons/visage-icon-set-attempt-4`, which already held every icon name from attempts 0 to 3.
+
+- Colour: every status and utility icon, and the Claude, Codex, Gemini and Grok provider symbols, now write `var(--cortex-*, <token hex>)` in place of raw hex, in both the SVG files and `VisageIcons.tsx`. The other 12 provider symbols keep their own colours. The mapping is in the folder README and `docs/DESIGN.md` (Icons).
+- Still variants: each of the 12 status icons gained a `.still.svg` generated from attempt 4's artwork by stopping its animation. The static Watch mockup needs them for its motion control; the attempt 0 stills it used before were the older design.
+- References: Synapse imports in `SynapseWorkspace.tsx`, `tasks/TaskListRow.tsx`, `tasks/taskPresentation.ts` and `boards/FleetBoard.tsx`, and all 48 icon paths in `config/paths.json`, point at the new folder. Synapse rebuilt with `npm run build` and renders without console errors; fleet icons resolve to token colours.
+- Archived to `.archive/`: the whole `animated-icons/` folder (attempts 0, 1, 2 and 4 plus the four zips, 148 entries), attempt 4's static `index.html` gallery, and the two one-off scripts used for the recolour and stills.
+- `docs/DESIGN.md`: new Icons section; the Fleet cards paragraph now says how motion pauses in React and in the static mockup.
+
 ## [2026.11.20.129] - Describe the current Roadmap data source.
 Describe the current Roadmap data source.
 
