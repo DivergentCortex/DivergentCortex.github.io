@@ -79,10 +79,10 @@ export function ThreadMessages({ response, project_path = null, topic = null, fi
                 <div className="cortex-row__head">
                   <div className="cortex-row__chips">
                     <span className="cortex-chip-bar__chip">#{message.message_id}</span>
-                    {message.project_name != null && <span className="cortex-chip-bar__chip" style={{ color: projectColor(message.project_name) }}>{message.project_name}</span>}
-                    {message.sender_display_name != null && <span className="cortex-chip-bar__chip" style={{ color: providerColor(message.sender_model_provider) }}>{message.sender_display_name}</span>}
-                    {message.kind != null && <span className="cortex-tag">{message.kind}</span>}
-                    {!!message.response_requested && <span className="cortex-tag" data-tone="warning">Response requested</span>}
+                    {message.project_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': projectColor(message.project_name) } as CSSProperties} /><span style={{ color: projectColor(message.project_name) }}>{message.project_name}</span></span>}
+                    {message.sender_display_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': providerColor(message.sender_model_provider) } as CSSProperties} /><span style={{ color: providerColor(message.sender_model_provider) }}>{message.sender_display_name}</span></span>}
+                    {message.kind != null && <span className="cortex-tag" data-kind={message.kind}>{message.kind}</span>}
+                    {!!message.response_requested && <span className="cortex-tag" data-tone="warning">▲ response requested</span>}
                   </div>
                   <span className="cortex-row__end">
                     {message.operator_unread && !read.has(message.message_id) && <span className="synapse-thread-new">● new</span>}
