@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { SiteShell } from '../../../../foundation/frontend/src/core/layout/SiteShell'
 import { OverviewDialog } from '../../../../foundation/frontend/src/core/components/OverviewDialog'
 import { Button } from '../../../../foundation/frontend/src/core/components/Button'
@@ -8,6 +8,7 @@ import { SynapseThreads } from './threads/SynapseThreads'
 import { ThreadControls, type ThreadFilter, type ThreadOrder } from './threads/ThreadControls'
 import { ThreadHandoffBar } from './threads/ThreadHandoffBar'
 import { ThreadComposer } from './threads/ThreadComposer'
+import { projectColor } from './threads/threadAppearance'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { TaskDetail } from './boards/TaskDetail'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
@@ -58,9 +59,16 @@ export function SynapseWorkspace() {
       <div className="synapse-workspace">
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
-            <Action onClick={() => setProjectPath(null)}>All projects</Action>
-            {projects.map(project => <button key={project.project_path} className="cortex-chip-bar__chip" type="button"
-              aria-pressed={project_path === project.project_path} onClick={() => setProjectPath(project.project_path)}>{project.display_name ?? project.project_path}</button>)}
+            <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
+            {projects.map(project => <div key={project.project_path} className="cortex-watch-project"
+              data-selected={project_path === project.project_path}
+              style={{ '--project-color': projectColor(project.display_name) } as CSSProperties}>
+              <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path}
+                onClick={() => setProjectPath(project.project_path)}>
+                <span className="cortex-watch-project__swatch" aria-hidden="true" />
+                <span className="cortex-watch-project__name">{project.display_name ?? project.project_path}</span>
+              </button>
+            </div>)}
           </nav>
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
