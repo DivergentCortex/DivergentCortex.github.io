@@ -10115,6 +10115,609 @@
       "continuation": null
     }
   },
+  "agent_details": {
+    "myelindrite-vscode-i17-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-vscode-i17-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-synapse-advisor-i10-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-synapse-advisor-i10-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i7-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i7-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i51-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i51-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i50-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i50-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i46-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i46-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i45-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i45-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i5-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i5-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i43-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i43-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-i15-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-i15-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-i13-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-i13-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i35-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i35-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-i12-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-i12-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-i11-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-i11-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-syn-i2-gemini": {
+      "ok": true,
+      "agent_id": "myelindrite-syn-i2-gemini",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-typescript-expert-gemini": {
+      "ok": true,
+      "agent_id": "myelindrite-typescript-expert-gemini",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-gemini": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-gemini",
+      "tokens": {
+        "agent_id": "myelindrite-myelind-maestro-gemini",
+        "display_name": "myelindrite-myelind-maestro-gemini",
+        "model_provider": "google/gemini-3.8-flash-high",
+        "tasks_worked": 25,
+        "tasks_resolved": 17,
+        "work_submissions": 48,
+        "rework_submissions": 2,
+        "tasks_reviewed": 17,
+        "tasks_first_verdict_pass": 10,
+        "review_pass_verdicts": 47,
+        "review_rework_verdicts": 56,
+        "review_incomplete_verdicts": 0,
+        "blocked_transitions": 4,
+        "active_work_seconds": 2668308,
+        "measured_sessions": 0,
+        "measured_segments": 0,
+        "measured_seconds": null,
+        "unassigned_seconds": null,
+        "usage_event_count": null,
+        "assigned_usage_event_count": null,
+        "unassigned_usage_event_count": null,
+        "tool_event_count": null,
+        "assigned_input_tokens_observed_sum": null,
+        "unassigned_input_tokens_observed_sum": null,
+        "input_tokens_unknown_event_count": null,
+        "assigned_output_tokens_observed_sum": null,
+        "unassigned_output_tokens_observed_sum": null,
+        "output_tokens_unknown_event_count": null,
+        "assigned_cache_read_tokens_observed_sum": null,
+        "unassigned_cache_read_tokens_observed_sum": null,
+        "cache_read_tokens_unknown_event_count": null,
+        "assigned_cache_create_tokens_observed_sum": null,
+        "unassigned_cache_create_tokens_observed_sum": null,
+        "cache_create_tokens_unknown_event_count": null,
+        "assigned_reasoning_tokens_observed_sum": null,
+        "unassigned_reasoning_tokens_observed_sum": null,
+        "reasoning_tokens_unknown_event_count": null,
+        "assigned_total_tokens_observed_sum": null,
+        "unassigned_total_tokens_observed_sum": null,
+        "total_tokens_unknown_event_count": null,
+        "segments_parse_incomplete": 0
+      },
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-huginn-i28-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-huginn-i28-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-typescript-expert-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-typescript-expert-claude",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-myelind-maestro-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-myelind-maestro-claude",
+      "tokens": {
+        "agent_id": "myelindrite-myelind-maestro-claude",
+        "display_name": "myelindrite-myelind-maestro-claude",
+        "model_provider": "anthropic/claude",
+        "tasks_worked": 53,
+        "tasks_resolved": 34,
+        "work_submissions": 106,
+        "rework_submissions": 4,
+        "tasks_reviewed": 33,
+        "tasks_first_verdict_pass": 19,
+        "review_pass_verdicts": 82,
+        "review_rework_verdicts": 56,
+        "review_incomplete_verdicts": 0,
+        "blocked_transitions": 10,
+        "active_work_seconds": 2488558,
+        "measured_sessions": 2,
+        "measured_segments": 59,
+        "measured_seconds": 82984,
+        "unassigned_seconds": 28659,
+        "usage_event_count": 2870,
+        "assigned_usage_event_count": 2080,
+        "unassigned_usage_event_count": 790,
+        "tool_event_count": 6785,
+        "assigned_input_tokens_observed_sum": "4143",
+        "unassigned_input_tokens_observed_sum": "1568",
+        "input_tokens_unknown_event_count": 0,
+        "assigned_output_tokens_observed_sum": "1635408",
+        "unassigned_output_tokens_observed_sum": "692896",
+        "output_tokens_unknown_event_count": 0,
+        "assigned_cache_read_tokens_observed_sum": "1037791579",
+        "unassigned_cache_read_tokens_observed_sum": "442630926",
+        "cache_read_tokens_unknown_event_count": 0,
+        "assigned_cache_create_tokens_observed_sum": "7677854",
+        "unassigned_cache_create_tokens_observed_sum": "3382828",
+        "cache_create_tokens_unknown_event_count": 0,
+        "assigned_reasoning_tokens_observed_sum": "926699",
+        "unassigned_reasoning_tokens_observed_sum": "457454",
+        "reasoning_tokens_unknown_event_count": 274,
+        "assigned_total_tokens_observed_sum": "1047108984",
+        "unassigned_total_tokens_observed_sum": "446718346",
+        "total_tokens_unknown_event_count": 0,
+        "segments_parse_incomplete": 0
+      },
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-backend-architect-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-backend-architect-claude",
+      "tokens": {
+        "agent_id": "myelindrite-backend-architect-claude",
+        "display_name": "myelindrite-backend-architect-claude",
+        "model_provider": "anthropic/claude",
+        "tasks_worked": 84,
+        "tasks_resolved": 53,
+        "work_submissions": 154,
+        "rework_submissions": 2,
+        "tasks_reviewed": 33,
+        "tasks_first_verdict_pass": 18,
+        "review_pass_verdicts": 67,
+        "review_rework_verdicts": 38,
+        "review_incomplete_verdicts": 0,
+        "blocked_transitions": 14,
+        "active_work_seconds": 3637662,
+        "measured_sessions": 6,
+        "measured_segments": 245,
+        "measured_seconds": 918390,
+        "unassigned_seconds": 451989,
+        "usage_event_count": 17518,
+        "assigned_usage_event_count": 10611,
+        "unassigned_usage_event_count": 6907,
+        "tool_event_count": 43974,
+        "assigned_input_tokens_observed_sum": "21470",
+        "unassigned_input_tokens_observed_sum": "13748",
+        "input_tokens_unknown_event_count": 0,
+        "assigned_output_tokens_observed_sum": "8841149",
+        "unassigned_output_tokens_observed_sum": "5312014",
+        "output_tokens_unknown_event_count": 0,
+        "assigned_cache_read_tokens_observed_sum": "5787123656",
+        "unassigned_cache_read_tokens_observed_sum": "3240791325",
+        "cache_read_tokens_unknown_event_count": 0,
+        "assigned_cache_create_tokens_observed_sum": "38976020",
+        "unassigned_cache_create_tokens_observed_sum": "34280691",
+        "cache_create_tokens_unknown_event_count": 0,
+        "assigned_reasoning_tokens_observed_sum": "3971526",
+        "unassigned_reasoning_tokens_observed_sum": "2496454",
+        "reasoning_tokens_unknown_event_count": 860,
+        "assigned_total_tokens_observed_sum": "5835016304",
+        "unassigned_total_tokens_observed_sum": "3280424323",
+        "total_tokens_unknown_event_count": 0,
+        "segments_parse_incomplete": 0
+      },
+      "tasks": {
+        "items": [
+          {
+            "task_id": 2056,
+            "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+            "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)",
+            "description": "REVISION R25 (2026-10-06, owner backend). Revision R24 (revision_id 2319) remains in force in full, including its governing directives, withdrawn lines and items O1 to O11; this revision ADDS items O12 to O17 and changes nothing it says. Sources: operators #27081, #27086, #27088; career-vulture advisor DMs 62642, 62644, 62683; myelindrite advisor DMs 62688, 62694.\n\nO12. A valid PASS on the current candidate was filed stale (operator #27081). Cause, read from rows: apply_review_verdict superseded a job as \"Candidate mutated after dispatch\" by comparing its candidate with the task's artifact_path text, which receipts do not refresh. Career-vulture #2100: job auto-2100-r2330-w401 (receipt w401, b5b00242) superseded at 13:34:12.450783 with artifact_path still 88c80569. Required rule (#27081, verbatim): quorum from TASK + CURRENT REVISION + CURRENT CANDIDATE; \"DO NOT RELAUNCH ANOTHER PAIR JUST TO MANUFACTURE A DIFFERENT JOB ID\". State: 2c8a8b87 (data/review_candidate.py): a job bound to a receipt is mutated only by a newer receipt carrying another candidate; tests/test_review_candidate.py 4 tests, advisor ran them, loaded at the 13:41 restart; first live result: career-vulture #2121 PASS/PASS counted at 13:50:20. Acceptance: no valid PASS on the current candidate is filed stale; met for new verdicts. Rows already filed stale stay as they are.\n\nO13. A task in review that never had a job is invisible to the recovery sweep (operator #27086). Career-vulture 2183, 2121, 2115, 2098 had zero review_jobs rows with a 40-hex candidate receipt. State: 4512f040 (wake/review_retry._REVIEW_STATE_SQL also selects a task in review with no review job, a 40-hex receipt from the last three days, and nothing newer than the 300 s cooldown; the relaunch is the existing path) and d716dd8b (tests/test_review_retry.py, two tests pinning the SQL shape and the attempt bound); the selection was run against the live database and returned exactly those four tasks; loaded 13:41. Live result: jobs launched for 2098, 2121 and 2183 at 13:43; 2115's first launch failed at Valhalla's quota preflight (\"Palimpsest provider quota preflight failed: This operation was aborted\"), counted as one attempt, retried by the sweep after the cooldown; the abort points at Palimpsest being unavailable (not verified) and is not Synapse code. Acceptance: met for the four.\n\nO14. A review pair that covers nothing of the task must not advance it (advisor 62688; #2205: receipts W6, W7, W8 were recorded with candidate_sha NULL, job auto-2205-r2335-w402 froze 1082cd1b whose range is docs/CHANGELOG.md only, PASS/PASS at 13:51:47 with both ravens stating no board code was in the range, task advanced to DOCUMENTATION). Required: (a) a review job whose frozen range changes no file of the task's manifest (the files its receipts name) is marked as not covering the task and does not move it; (b) record_task_work refuses a receipt that names changed code but carries no candidate_sha. Acceptance: replaying #2205's job through the gate leaves the task in REVIEW with the reason recorded; a code-changing receipt without a sha is refused with the reason. NOT BUILT.\n\nO15. A task past review whose code moved after its pair passed. Sanctioned path to put a pair on a newer commit without hopping the status (#27015): none exists today; a pair launches on a receipt only for a task in REVIEW. Needs the operator's one-line request for the status move on #2205 and a decision on the general rule. NOT BUILT; the operator is asked through the advisor.\n\nO16. Two PASS verdicts on the current candidate that the gate cannot count (career-vulture #2098: huginn PASS 2026-10-05 13:33 and muninn PASS 13:51:54 on the same candidate; the new job ended failed at 13:52:09 \"reviewer 'huginn' has already submitted a PASS verdict on task 2098 in this cycle\"). The fix is b4a4cf90, shipped OFF (data.tasks.REPEAT_PASS_GATE_LIVE False; the sweep skips such a task, 31bdb103). Turning it on needs a restart of every process that applies verdicts and the operator's explicit go, because tests/test_repeat_pass.py needs the scratch-schema fixture that Axon refuses to every seat (operator #27088: no untested review-gate fix). Required in addition (the gate acts only when a verdict arrives, so it will not move 2098 on the rows it holds): a promotion step that re-reads a task's current cycle and, when both ravens hold a PASS on the current candidate, applies the same transition as a dual PASS, with no new job. NOT BUILT and the switch NOT FLIPPED; both go to the operator, with O15, after he answers #27130 (advisor 62694).\n\nO17. Approved-candidate record for a task whose reviews were hand-started (operator #27102). approved_candidate returned the newest PASS target whatever it held, so a hand-started review's file path counted as the approved candidate (career-vulture 1895, 2094, 2095, 2177). State: 0a917da2 (data/task_resolution.py; tests/test_approved_candidate.py, 5 tests): only a commit id counts, else the newest 40-hex receipt before the latest entry into DOCUMENTATION. Open: #2109's record names a documentation commit (bdd2b940) that its review froze, and #2177's real code is in myelindrite; both wait on the operator to name the reviewed commits (advisor 27105).\n\nEverything marked built is Python only. Reviews of this task still grade O1 to O11 as R24 states them.",
+            "owner_id": "myelindrite-backend-architect-claude",
+            "lane": null,
+            "milestone": "R25 · W37 · V3",
+            "roadmap_milestone": null,
+            "queue_position": null,
+            "status": "resolved",
+            "target_phase": null,
+            "artifact_path": "72936f8f96c8decc14ab33e414c2825dcd710148",
+            "review_attempts": 5,
+            "created_at": "2026-09-29 10:11:17",
+            "claimed_at": "2026-10-04 05:45:01",
+            "completed_at": "2026-10-14 08:14:16",
+            "priority": 10,
+            "needs_operator": false,
+            "resolved_recently": false,
+            "activity_at": "2026-10-14 08:14:16",
+            "last_activity_at": "2026-10-14 08:14:16",
+            "updated_at": "2026-10-14 08:14:16",
+            "updated_status_recorded": true,
+            "created_age": "52d ago",
+            "updated_age": "37d ago",
+            "last_activity_age": "37d ago",
+            "assignment_time": "47d ago",
+            "age_severity": null,
+            "age_severity_label": null,
+            "created_age_severity": null,
+            "updated_age_severity": null,
+            "last_activity_age_severity": null,
+            "creator_id": "myelindrite-synapse-advisor-i3-claude",
+            "revision_id": 2342,
+            "revision_seq": 26,
+            "stage_executor_id": null,
+            "stage_executor_ids": [],
+            "stage_executor_presentation": null,
+            "owner_presentation": {
+              "canonical_agent_id": "myelindrite-backend-architect-claude",
+              "display_name": "myelindrite-backend-architect-claude",
+              "specialty": "backend-architect",
+              "runtime_client": "claude",
+              "provider": "anthropic/claude",
+              "model": "unavailable",
+              "role": "aggregation"
+            },
+            "relations": [],
+            "axon_evidence": [],
+            "axon_evidence_status": "available",
+            "axon_evidence_error": null,
+            "axon_operations": {
+              "items": [],
+              "task_id": 2056,
+              "complete": true,
+              "returned": 0,
+              "available": 0,
+              "revision_id": null,
+              "snapshot_id": 0,
+              "continuation": null,
+              "coverage_scope": "received_reports_only"
+            },
+            "axon_operations_status": "available",
+            "axon_operations_error": null
+          }
+        ],
+        "returned": 1,
+        "available": 1,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-mcp-developer-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-mcp-developer-claude",
+      "tokens": {
+        "agent_id": "myelindrite-mcp-developer-claude",
+        "display_name": "myelindrite-mcp-developer-claude",
+        "model_provider": "anthropic/claude",
+        "tasks_worked": 12,
+        "tasks_resolved": 4,
+        "work_submissions": 27,
+        "rework_submissions": 0,
+        "tasks_reviewed": 8,
+        "tasks_first_verdict_pass": 2,
+        "review_pass_verdicts": 15,
+        "review_rework_verdicts": 18,
+        "review_incomplete_verdicts": 0,
+        "blocked_transitions": 0,
+        "active_work_seconds": 1284227,
+        "measured_sessions": 1,
+        "measured_segments": 2,
+        "measured_seconds": 12551,
+        "unassigned_seconds": 298,
+        "usage_event_count": 1129,
+        "assigned_usage_event_count": 1097,
+        "unassigned_usage_event_count": 32,
+        "tool_event_count": 3744,
+        "assigned_input_tokens_observed_sum": "2234",
+        "unassigned_input_tokens_observed_sum": "66",
+        "input_tokens_unknown_event_count": 0,
+        "assigned_output_tokens_observed_sum": "468021",
+        "unassigned_output_tokens_observed_sum": "5901",
+        "output_tokens_unknown_event_count": 0,
+        "assigned_cache_read_tokens_observed_sum": "540871083",
+        "unassigned_cache_read_tokens_observed_sum": "3922527",
+        "cache_read_tokens_unknown_event_count": 0,
+        "assigned_cache_create_tokens_observed_sum": "4714636",
+        "unassigned_cache_create_tokens_observed_sum": "303074",
+        "cache_create_tokens_unknown_event_count": 0,
+        "assigned_reasoning_tokens_observed_sum": "123538",
+        "unassigned_reasoning_tokens_observed_sum": "1522",
+        "reasoning_tokens_unknown_event_count": 531,
+        "assigned_total_tokens_observed_sum": "546060677",
+        "unassigned_total_tokens_observed_sum": "4231568",
+        "total_tokens_unknown_event_count": 0,
+        "segments_parse_incomplete": 0
+      },
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-the-doctor-claude": {
+      "ok": true,
+      "agent_id": "myelindrite-the-doctor-claude",
+      "tokens": {
+        "agent_id": "myelindrite-the-doctor-claude",
+        "display_name": "myelindrite-the-doctor-claude",
+        "model_provider": "anthropic/claude",
+        "tasks_worked": 11,
+        "tasks_resolved": 4,
+        "work_submissions": 106,
+        "rework_submissions": 4,
+        "tasks_reviewed": 7,
+        "tasks_first_verdict_pass": 5,
+        "review_pass_verdicts": 18,
+        "review_rework_verdicts": 6,
+        "review_incomplete_verdicts": 0,
+        "blocked_transitions": 11,
+        "active_work_seconds": 925844,
+        "measured_sessions": 1,
+        "measured_segments": 10,
+        "measured_seconds": 71864,
+        "unassigned_seconds": 66785,
+        "usage_event_count": 224,
+        "assigned_usage_event_count": 58,
+        "unassigned_usage_event_count": 166,
+        "tool_event_count": 512,
+        "assigned_input_tokens_observed_sum": "83",
+        "unassigned_input_tokens_observed_sum": "255",
+        "input_tokens_unknown_event_count": 0,
+        "assigned_output_tokens_observed_sum": "48406",
+        "unassigned_output_tokens_observed_sum": "62877",
+        "output_tokens_unknown_event_count": 0,
+        "assigned_cache_read_tokens_observed_sum": "7135253",
+        "unassigned_cache_read_tokens_observed_sum": "20901642",
+        "cache_read_tokens_unknown_event_count": 0,
+        "assigned_cache_create_tokens_observed_sum": "188017",
+        "unassigned_cache_create_tokens_observed_sum": "557483",
+        "cache_create_tokens_unknown_event_count": 0,
+        "assigned_reasoning_tokens_observed_sum": "19338",
+        "unassigned_reasoning_tokens_observed_sum": "23301",
+        "reasoning_tokens_unknown_event_count": 3,
+        "assigned_total_tokens_observed_sum": "7371759",
+        "unassigned_total_tokens_observed_sum": "21522257",
+        "total_tokens_unknown_event_count": 0,
+        "segments_parse_incomplete": 0
+      },
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-syn-gemini": {
+      "ok": true,
+      "agent_id": "myelindrite-syn-gemini",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i27-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i27-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-huginn-i24-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-huginn-i24-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    },
+    "myelindrite-muninn-i28-codex": {
+      "ok": true,
+      "agent_id": "myelindrite-muninn-i28-codex",
+      "tokens": null,
+      "tasks": {
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null
+      }
+    }
+  },
   "readiness": {
     "ok": true,
     "ready": false,

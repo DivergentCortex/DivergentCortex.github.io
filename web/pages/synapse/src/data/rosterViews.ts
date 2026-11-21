@@ -1,4 +1,5 @@
-import type { AgentRow } from '../boards/FleetBoard'
+import type { AgentRow, AgentTokens } from '../boards/FleetBoard'
+import type { TaskRow } from '../tasks/types'
 import type { FleetFilter } from '../boards/fleetFilter'
 import { capturedSlice, type SynapseCaptures } from './slices'
 
@@ -14,4 +15,12 @@ export function rosterViewKey(activity: FleetFilter, project_path: string | null
 
 export function readRosterViews(captures: SynapseCaptures): RosterViews {
   return capturedSlice(captures, 'agents', 'roster_views') as RosterViews
+}
+
+/** The supplied detail response for one agent: its observed work and token record, and the tasks it owns or executes. */
+export interface AgentDetail { ok: boolean; agent_id: string; tokens: AgentTokens | null; tasks: { items: readonly TaskRow[]; returned: number; available: number; complete: boolean; continuation: number | null } }
+export type AgentDetails = Readonly<Record<string, AgentDetail>>
+
+export function readAgentDetails(captures: SynapseCaptures): AgentDetails {
+  return capturedSlice(captures, 'agents', 'agent_details') as AgentDetails
 }

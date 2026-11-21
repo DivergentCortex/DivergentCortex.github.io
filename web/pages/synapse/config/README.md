@@ -4,14 +4,26 @@ The six consolidated files contain operational captures and must not be publishe
 
 | File | Captured slices |
 |---|---|
-| `tasks.json` | `list`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` keyed by task ID |
+| `tasks.json` | `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` keyed by task ID |
 | `projects.json` | `list`, `settings` |
-| `agents.json` | `roster`, `readiness`, `performance`, `scoreboard`, `tokens` |
+| `agents.json` | `roster`, `roster_views`, `agent_details`, `readiness`, `performance`, `scoreboard`, `tokens` |
 | `messages.json` | `messages`, `transcript`, `topics`, `read_state` |
 | `sessions.json` | `list`, `active`, `summary`, `detail` keyed by session ID |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
 
 `help.config.json` is customizable page help and currently carries explanatory detail while the provider views and captures are being completed. As the provider makes supporting data available, bind the help to the returned fields and operands; retain page-authored wording in help configuration. View compliance has not been verified. `legacy.popouts.json` and `legacy.strings.json` contain existing page configuration and labels to consult while preserving the design. These three are page configuration, not API response bodies. Agent slices can be null or populated as captures are refreshed. Missing or null values must remain distinguishable from zero and empty results. Records retain provider field names; the client does not calculate or convert dates.
+
+### Authored showcase responses in agents.json and tasks.json
+
+`roster_views`, `agent_details` and `list_views` are not captured API responses. They are showcase result sets authored from the captured `roster`, `tokens` and `tasks.json` records, one response per request the page makes, so the page selects a supplied response and does no filtering, grouping, joining or status mapping of its own. A Visage build replaces each with the live call.
+
+| Slice | Stands in for | Keyed by | Each value |
+|---|---|---|---|
+| `roster_views` | the roster call with `activity` (`all`, `working`, `stalled`, `idle`, `attention`) and an optional `project_path` | `activity=<value>` or `activity=<value>&project_path=<path>` | `{ ok, groups: [{ project_path, display_name, items }], returned, available, complete, continuation }`; `items` carry the roster item keys unchanged. The `working` response includes rows whose activity is `reviewing`, as the roster call serves them for that parameter |
+| `list_views` (tasks.json) | the tasks list call with any of `status`, `project_path` and `query` | the parameters present, in the order `status`, `project_path`, `query`, joined by `&`: `status=<value>`, `status=<value>&project_path=<path>`, `project_path=<path>`, `query=<text>` | `{ ok, items, page, page_size, total }` as `list` carries it. `items` are the captured page-1 task records with that status (and project); `total` is the number of records in that supplied set, not a project-wide count. `query=#2056` and `query=2056` return the one task the `detail` capture holds. Only the captured project has task records, so any other `project_path`, any other status and any other query text has no supplied response |
+| `agent_details` | the agent detail call | `agent_id` | `{ ok, agent_id, tokens, tasks: { items, returned, available, complete, continuation } }`; `tokens` is the captured `tokens` item for that agent or `null`, `tasks.items` are the captured task records the agent owns or executes |
+
+The two showcase agents added to the roster (`activity_reason.code` of `showcase_sample`) are sample state, not live fleet state. A missing key is shown by the page as a missing supplied response, never filled in.
 
 ## Historical configuration guide
 
