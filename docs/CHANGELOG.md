@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.091] - Watch mockup Fleet and agents read the config keys directly
+Watch mockup Fleet and agents read the config keys directly
+
+Synapse Watch.dc.html reads projects, agents and their details by the config keys (display_name, project_color, agent_id, project_name, provider, activity, last_seen_display, agent_details tasks and tokens) instead of the renamed demo fields. The adapter no longer builds the project and agent structures; fields the config does not carry (terminal capture, claimed task, token rates) are left absent and show as not reported.
+
 ## [2026.11.20.090] - Hand-off bar reads the supplied copy projection
 ### Hand-off bar reads the supplied copy projection
 

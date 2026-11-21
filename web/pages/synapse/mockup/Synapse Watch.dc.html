@@ -841,6 +841,7 @@ const STATE = {
 const T = s => s.split('').map(Number);
 let AGENTS = []; // from ../config (see config/README.md)
 let PROV = {};
+let AGENT_DETAILS = {}; // from ../config/agents.json agent_details
 let ADVISOR = ''; // from ../config (see config/README.md)
 // Endpoint stand-in: task efficiency per project, as the server sends it (moved here from System).
 let EFFICIENCY = []; // from ../config (see config/README.md)
@@ -897,13 +898,13 @@ const box = (on, col) => ({ boxBg: on ? (col || '#9B6BFF') : '#06060C', boxShado
 // Demo content lives in ../config/*.json (one file per kind; fields in config/README.md). The page holds only styling tables and UI logic.
 const SYNAPSE_CONFIG = ['projects', 'agents', 'tasks', 'messages', 'legacy.strings', 'help.config', 'legacy.popouts', 'demo-status'];
 function applySynapseConfig(c, messages) {
-  PROJECTS = c.projects.projects.map(p => [p.name, p.color]); HUE = Object.fromEntries(PROJECTS); PROJECT_FLEET_COUNTS = Object.fromEntries(c.projects.projects.map(p => [p.name, p.fleet_counts || {}])); FLEET_TOTALS = c.projects.fleet_totals || {};
-  AGENTS = c.agents.agents.map(a => ({ ...a, term: a.term == null ? null : String(a.term).split('').map(Number) })); PROV = Object.fromEntries(AGENTS.map(a => [a.id, a.prov]));
-  ADVISOR = c.agents.advisor; ADVISOR_SEAT = c.agents.advisor_seat; ADVISOR_ATTENTION = c.agents.attention; ADVISOR_AUTHORITY = c.agents.authority.map(x => [x.key, x.label]);
-  SKILLS = c.agents.commands.skills.map(x => [x.id, x.label]); MCPS = c.agents.commands.mcps.map(x => [x.id, x.label]); HISTORY = c.agents.commands.history;
-  TASKS = c.tasks.tasks; EFFICIENCY = c.tasks.efficiency; TASK_LABELS = c.strings.tasks; FLEET_LABELS = { pause_motion: c.strings.fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c.strings.fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c.strings.fleet?.providers || {}, actions: c.strings.fleet?.actions || [], task_stages: c.strings.fleet?.task_stages || {}, skill_delivery: c.strings.fleet?.skill_delivery || {}, watch_bar: c.strings.fleet?.watch_bar || {} }; EFFICIENCY_LABELS = c.strings.efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
-  MSGS = messages.shapeMsgs(c.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
-  THREAD_TOPICS = messages.shapeTopics(c.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
+  PROJECTS = c.projects.list.projects.map(p => [p.display_name, p.project_color]); HUE = Object.fromEntries(PROJECTS); PROJECT_FLEET_COUNTS = Object.fromEntries(c.projects.list.projects.map(p => [p.display_name, c['demo-status'][p.project_path] || {}])); FLEET_TOTALS = {};
+  AGENTS = c.agents.roster.items; AGENT_DETAILS = c.agents.agent_details || {}; PROV = Object.fromEntries(AGENTS.map(a => [a.agent_id, a.provider]));
+  ADVISOR = ''; ADVISOR_SEAT = {}; ADVISOR_ATTENTION = c['legacy.popouts'].advisor.attention; ADVISOR_AUTHORITY = c['legacy.popouts'].advisor.authority.map(x => [x.key, x.label]);
+  SKILLS = []; MCPS = []; HISTORY = [];
+  TASKS = c.shaped.tasks.tasks; EFFICIENCY = c.shaped.tasks.efficiency; TASK_LABELS = c['legacy.strings'].tasks; FLEET_LABELS = { pause_motion: c['legacy.strings'].fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c['legacy.strings'].fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c['legacy.strings'].fleet?.providers || {}, actions: c['legacy.strings'].fleet?.actions || [], task_stages: c['legacy.strings'].fleet?.task_stages || {}, skill_delivery: c['legacy.strings'].fleet?.skill_delivery || {}, watch_bar: c['legacy.strings'].fleet?.watch_bar || {} }; EFFICIENCY_LABELS = c['legacy.strings'].efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  MSGS = messages.shapeMsgs(c.shaped.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
+  THREAD_TOPICS = messages.shapeTopics(c.shaped.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
 
 class Component extends DCLogic {
@@ -966,7 +967,7 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.skillDeliveryTimer); }
   step(d) { const o = this.order, i = o.indexOf(this.state.drill); if (o.length) this.setState({ drill: o[(i + d + o.length) % o.length], relieveArmed: false, cmdNote: '' }); }
   fleetVals(dA, selA) {
-    const st = this.state, targets = dA ? [dA.id] : selA, n = targets.length;
+    const st = this.state, targets = dA ? [dA.agent_id] : selA, n = targets.length;
     const mode = st.cmdMode, reason = st.relieveReason.trim();
     const delivery = FLEET_LABELS.skill_delivery || {};
     const resultsVisible = mode === 'skill' && st.cmdPhase !== 'compose';
@@ -977,7 +978,7 @@ class Component extends DCLogic {
     const close = () => this.setState({ fleet: false, drill: null, cmdDialogOpen: false, relieveArmed: false, cmdNote: '' });
     return {
       fleetOpen: st.fleet, isOverview: st.fleet && !dA, isDrill: !!dA, drill: dA ? this.drillVals(dA) : {},
-      modalWidth: dA ? '760px' : '1180px', modalHue: dA ? HUE[dA.p] : '#9B6BFF',
+      modalWidth: dA ? '760px' : '1180px', modalHue: dA ? HUE[dA.project_name] : '#9B6BFF',
       openFleet: () => this.setState({ fleet: true, drill: null, agentFilter: 'all', fleetAllProjects: true, fleetProject: null }), closeFleet: close, stop: e => e.stopPropagation(),
       fleetLine: `${this.order.length} agents in ${this.fleetProjects.length} project${this.fleetProjects.length > 1 ? 's' : ''} · click one to drill in`,
       cmdIdle: !n, cmdReady: n > 0, cmdShowClear: !dA && n > 0,
@@ -1001,7 +1002,7 @@ class Component extends DCLogic {
         if (!n) return;
         if (mode === 'skill') {
           if (!st.skill || !SKILLS.some(([id]) => id === st.skill)) return this.setState({ cmdNote: delivery.choose || 'Choose a skill.' });
-          const results = targets.map(id => { const seat = AGENTS.find(a => a.id === id); return { id, state: seat?.skill_delivery === 'tmux' ? 'pending' : seat?.skill_delivery === 'non_tmux' ? 'bypassed' : 'unknown' }; });
+          const results = targets.map(id => { const seat = AGENTS.find(a => a.agent_id === id); return { id, state: seat?.skill_delivery === 'tmux' ? 'pending' : seat?.skill_delivery === 'non_tmux' ? 'bypassed' : 'unknown' }; });
           this.setState({ cmdPhase: 'sending', cmdResults: results, cmdNote: '' });
           clearTimeout(this.skillDeliveryTimer);
           this.skillDeliveryTimer = setTimeout(() => { if (this.state.cmdDialogOpen && this.state.cmdMode === 'skill') this.setState(state => ({ cmdPhase: 'complete', cmdResults: state.cmdResults.map(r => r.state === 'pending' ? { ...r, state: 'dispatched' } : r) })); }, 900);
@@ -1019,10 +1020,10 @@ class Component extends DCLogic {
     };
   }
   drillVals(a) {
-    const v = this.agentVals(a), st = this.state, i = this.order.indexOf(a.id), selected = st.selAgents.includes(a.id);
+    const v = this.agentVals(a), st = this.state, i = this.order.indexOf(a.agent_id), selected = st.selAgents.includes(a.agent_id);
     const moves = a.term ? a.term.filter(Boolean).length : 0;
-    const msgs = this.live().filter(m => m.from === a.id || m.to === a.id).slice(-5).reverse().map(m => {
-      const out = m.from === a.id, other = out ? m.to : m.from, [kc] = kindOf(m.kind);
+    const msgs = this.live().filter(m => m.from === a.agent_id || m.to === a.agent_id).slice(-5).reverse().map(m => {
+      const out = m.from === a.agent_id, other = out ? m.to : m.from, [kc] = kindOf(m.kind);
       const [, threadRef = '', title = ''] = (m.topic || '').match(/^(#\d+(?: R\d+)?)?\s*(.*)$/) || [];
       const displayOther = other === 'operator' ? 'you' : other;
       return { dir: out ? 'to' : 'from', directionIcon: out ? '↗' : '↙', directionLabel: `${out ? 'To' : 'From'} ${displayOther}`, other: displayOther, otherColor: other === 'operator' ? '#FF9E1B' : SEAT[PROV[other]] || '#ADA9C4',
@@ -1030,13 +1031,13 @@ class Component extends DCLogic {
         bg: m.to === 'operator' && out ? 'rgba(58,36,16,0.55)' : 'rgba(6,6,12,0.4)', stripe: m.to === 'operator' && out ? '#FF9E1B' : m.kind === 'critique' ? '#FFC93D' : 'transparent' };
     });
     return {
-      name: a.id, seat: SEAT[a.prov], role: a.role, provider: a.prov, providerGlyph: v.providerGlyph, providerLabel: v.providerLabel, project: a.p, hue: HUE[a.p], glyph: v.glyph, state: v.state, stateColor: v.stateColor, statusGlyph: v.statusGlyph, hasStatusGlyph: v.hasStatusGlyph, missingStatusGlyph: v.missingStatusGlyph, statusAge: v.statusAge,
+      name: a.agent_id, seat: SEAT[a.provider], role: a.role, provider: a.provider, providerGlyph: v.providerGlyph, providerLabel: v.providerLabel, project: a.project_name, hue: HUE[a.project_name], glyph: v.glyph, state: v.state, stateColor: v.stateColor, statusGlyph: v.statusGlyph, hasStatusGlyph: v.hasStatusGlyph, missingStatusGlyph: v.missingStatusGlyph, statusAge: v.statusAge,
       task: a.task || 'No task claimed', taskColor: a.task ? '#D6D6E6' : '#5C5C78',
       facts: [
         { label: 'tokens / min', value: v.tpm, color: v.tpmColor, icon: '', hasIcon: false },
         { label: 'this session', value: v.total + ' tokens', color: '#D6D6E6', icon: '', hasIcon: false },
         { label: 'terminal', value: v.termLabel, color: v.termColor === '#8A8AA8' ? '#D6D6E6' : v.termColor, icon: v.termIcon, hasIcon: v.hasTermIcon, iconLabel: v.termLabel },
-        { label: 'last heartbeat', value: a.st === 'unknown' ? 'no signal' : a.age + ' ago', color: '#D6D6E6', icon: v.heartbeatIcon, hasIcon: v.hasHeartbeatIcon, iconLabel: a.st === 'unknown' ? 'no signal' : `last heartbeat ${a.age} ago` }
+        { label: 'last heartbeat', value: a.activity === 'unknown' ? 'no signal' : a.last_seen_display + ' ago', color: '#D6D6E6', icon: v.heartbeatIcon, hasIcon: v.hasHeartbeatIcon, iconLabel: a.activity === 'unknown' ? 'no signal' : `last heartbeat ${a.last_seen_display} ago` }
       ],
       term: v.term, termAria: a.term ? `Terminal moved in ${moves} of the last 12 minutes` : 'No terminal capture',
       waiting: v.waiting, waitText: v.waitText, answer: v.answer,
@@ -1067,20 +1068,20 @@ class Component extends DCLogic {
     }, 30);
   }
   agentVals(a, compact) {
-    const S = STATE[a.st], on = this.state.selAgents.includes(a.id);
-    const term = (a.term || Array(12).fill(null)).map(v => ({ h: v == null ? '2px' : v ? '12px' : '3px', hs: v == null ? '2px' : v ? '10px' : '3px', hb: v == null ? '2px' : v ? '24px' : '4px', c: v == null ? '#2A2A3A' : v ? (a.st === 'working' || a.st === 'reviewing' ? '#7B3FE0' : '#6E6B85') : '#2A2A3A' }));
+    const S = STATE[a.activity], on = this.state.selAgents.includes(a.agent_id);
+    const term = (a.term || Array(12).fill(null)).map(v => ({ h: v == null ? '2px' : v ? '12px' : '3px', hs: v == null ? '2px' : v ? '10px' : '3px', hb: v == null ? '2px' : v ? '24px' : '4px', c: v == null ? '#2A2A3A' : v ? (a.activity === 'working' || a.activity === 'reviewing' ? '#7B3FE0' : '#6E6B85') : '#2A2A3A' }));
     const moving = a.term && a.term.slice(-3).some(Boolean);
     const termKind = !a.term ? 'no_capture' : moving ? 'moving' : 'static';
     const termPair = FLEET_ICON_URLS[termKind];
     const termIcon = termPair ? termPair[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
-    const providerIcon = PROVIDER_ICON_URLS[a.prov] || '';
+    const providerIcon = PROVIDER_ICON_URLS[a.provider] || '';
     const hbPair = FLEET_ICON_URLS.heartbeat;
-    const heartbeatIcon = (a.st !== 'unknown' && hbPair) ? hbPair[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
-    const glyph = FLEET_GLYPH_URLS[a.st];
+    const heartbeatIcon = (a.activity !== 'unknown' && hbPair) ? hbPair[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
+    const glyph = FLEET_GLYPH_URLS[a.activity];
     const statusGlyph = glyph ? glyph[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
-    const provider = FLEET_LABELS.providers?.[a.prov] || { glyph: '?', label: a.prov || 'not reported' };
-    const taskRefs = (a.task_refs || []).map(ref => {
-      const current = this.state.tasks.find(t => String(t.id) === String(ref.id));
+    const provider = FLEET_LABELS.providers?.[a.provider] || { glyph: '?', label: a.provider || 'not reported' };
+    const taskRefs = (AGENT_DETAILS[a.agent_id]?.tasks?.items || []).map(ref => {
+      const current = this.state.tasks.find(t => String(t.id) === String(ref.task_id));
       const taskStatus = current ? current.st : ref.status;
       const pair = TASK_STATE_GLYPH_URLS[taskStatus];
       const status = TST[taskStatus]?.[0] || 'not reported';
@@ -1088,31 +1089,31 @@ class Component extends DCLogic {
       const stage = taskStatus === 'review' || taskStatus === 'reviewing' ? 'review' : taskStatus === 'documentation' ? 'documentation' : '';
       const stageLabel = FLEET_LABELS.task_stages?.[stage] || (stage === 'review' ? 'in review' : stage === 'documentation' ? 'documentation' : '');
       const title = current?.title || '';
-      return { idLabel: '#' + ref.id, status, label: '#' + ref.id + ' · ' + status, glyph, hasGlyph: !!glyph, missingGlyph: !glyph && !stage, stage, stageLabel, showStage: !!stage, title, hasTitle: !!title };
+      return { idLabel: '#' + ref.task_id, status, label: '#' + ref.task_id + ' · ' + status, glyph, hasGlyph: !!glyph, missingGlyph: !glyph && !stage, stage, stageLabel, showStage: !!stage, title, hasTitle: !!title };
     });
-    const context = a.context || {}, usage = a.usage || {};
+    const context = a.context || {}, tokens = AGENT_DETAILS[a.agent_id]?.tokens;
     const hasContext = context.used_percentage != null && context.context_window_size != null;
     const number = new Intl.NumberFormat('en-US');
     const compactTokens = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
     const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-    const usageFigures = [context.cost_total_usd != null ? currency.format(context.cost_total_usd) : '', usage.total_tokens != null ? compactTokens.format(usage.total_tokens) : ''].filter(Boolean).join(' · ');
+    const usageFigures = [context.cost_total_usd != null ? currency.format(context.cost_total_usd) : '', tokens ? compactTokens.format(Number(tokens.assigned_total_tokens_observed_sum)) : ''].filter(Boolean).join(' · ');
     const contextLabel = hasContext ? `${context.used_percentage}% / ${compactTokens.format(context.context_window_size)}` : '';
     const contextTitle = hasContext ? `Context used: ${context.used_percentage}% of ${number.format(context.context_window_size)} tokens. Provider-reported reading.` : '';
-    return { providerGlyph: provider.glyph, providerLabel: provider.label, providerIcon, hasProviderIcon: !!providerIcon, termIcon, hasTermIcon: !!termIcon, missingTermIcon: !termIcon, heartbeatIcon, hasHeartbeatIcon: !!heartbeatIcon, missingHeartbeatIcon: !heartbeatIcon, taskRefs, noTaskRefs: !taskRefs.length, emptyTaskIcon: EMPTY_TASK_ICON_URL, hasEmptyTaskIcon: !!EMPTY_TASK_ICON_URL, hasContext, missingContext: !hasContext, contextLabel, contextTitle, contextPercent: context.used_percentage, hasContextPeak: context.peak_used_percentage != null, contextPeak: context.peak_used_percentage, usageFigures, usageTitle: 'Session cost · tokens today', metricText: usageFigures || `${fmtTpm(a.tpm)} · ${a.total.toFixed(1)}M`, metricTitle: usageFigures ? 'Session cost · tokens today' : 'Tokens per minute · session tokens',
-      name: a.id, role: a.role, seat: SEAT[a.prov], glyph: S.glyph, stateKind: a.st, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.st === 'unknown' ? '' : a.age,
-      state: a.st === 'stuck' ? `stuck ${a.age}` : a.st === 'stalling' ? `stalling ${a.age}` : a.st === 'idle' ? `idle ${a.age}` : a.st === 'unknown' ? 'no signal' : `${a.st} ${a.age}`,
+    return { providerGlyph: provider.glyph, providerLabel: provider.label, providerIcon, hasProviderIcon: !!providerIcon, termIcon, hasTermIcon: !!termIcon, missingTermIcon: !termIcon, heartbeatIcon, hasHeartbeatIcon: !!heartbeatIcon, missingHeartbeatIcon: !heartbeatIcon, taskRefs, noTaskRefs: !taskRefs.length, emptyTaskIcon: EMPTY_TASK_ICON_URL, hasEmptyTaskIcon: !!EMPTY_TASK_ICON_URL, hasContext, missingContext: !hasContext, contextLabel, contextTitle, contextPercent: context.used_percentage, hasContextPeak: context.peak_used_percentage != null, contextPeak: context.peak_used_percentage, usageFigures, usageTitle: 'Session cost · tokens today', metricText: usageFigures || 'not reported', metricTitle: usageFigures ? 'Session cost · tokens today' : 'Tokens per minute · session tokens',
+      name: a.agent_id, role: a.role, seat: SEAT[a.provider], glyph: S.glyph, stateKind: a.activity, stateColor: S.color, statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, statusAge: a.activity === 'unknown' ? '' : a.last_seen_display,
+      state: a.activity === 'stuck' ? `stuck ${a.last_seen_display}` : a.activity === 'stalling' ? `stalling ${a.last_seen_display}` : a.activity === 'idle' ? `idle ${a.last_seen_display}` : a.activity === 'unknown' ? 'no signal' : `${a.activity} ${a.last_seen_display}`,
       task: a.task || 'no task claimed', taskColor: a.task ? '#ADA9C4' : '#5C5C78',
-      tpm: fmtTpm(a.tpm), total: a.total.toFixed(1) + 'M', tpmColor: a.tpm >= 15 ? '#FF9E1B' : a.tpm ? '#D6D6E6' : '#5C5C78',
-      term, termLabel: !a.term ? 'no capture' : moving ? 'moving' : `static ${a.age}`, termColor: !a.term ? '#5C5C78' : moving ? '#8A8AA8' : S.color,
+      tpm: fmtTpm(a.tpm), total: a.total == null ? 'not reported' : a.total.toFixed(1) + 'M', tpmColor: a.tpm >= 15 ? '#FF9E1B' : a.tpm ? '#D6D6E6' : '#5C5C78',
+      term, termLabel: !a.term ? 'no capture' : moving ? 'moving' : `static ${a.last_seen_display}`, termColor: !a.term ? '#5C5C78' : moving ? '#8A8AA8' : S.color,
       on: on ? 'true' : 'false', ...box(on),
-      toggle: () => this.setState(s => ({ selAgents: s.selAgents.includes(a.id) ? s.selAgents.filter(x => x !== a.id) : [...s.selAgents, a.id], relieveArmed: false, cmdNote: '' })),
-      bg: on ? 'rgba(27,15,46,0.9)' : (compact ? (a.st === 'stuck' ? 'rgba(56,15,24,0.6)' : 'transparent') : 'rgba(6,6,12,0.35)'),
-      shadow: on ? 'inset 0 0 0 1px rgba(155,107,255,0.45)' : a.st === 'stuck' ? 'inset 2px 0 0 #FF4D6A' : a.st === 'stalling' ? 'inset 2px 0 0 #FFC93D' : 'none',
-      waiting: !!a.waiting, waitText: a.waiting || '', answer: () => this.setState({ msgFilter: 'you', selMsgs: [a.waitMsg], draft: '', drill: null, fleet: false, postProject: a.p }),
-      open: () => this.setState({ fleet: true, drill: a.id, relieveArmed: false, cmdNote: '' }), role: a.role, prov: a.prov,
-      tileBg: on ? 'linear-gradient(160deg, #2A1748, #150B26)' : a.st === 'stuck' ? 'linear-gradient(160deg, #2E1019, #160A10)' : 'linear-gradient(160deg, #1C1D26, #0E0F15)',
-      tileShadow: on ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(155,107,255,0.55), inset 0 1px 0 rgba(255,255,255,0.1)' : a.st === 'stuck' ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 2px 0 0 #FF4D6A, inset 0 1px 0 rgba(255,255,255,0.08)' : a.st === 'stalling' ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 2px 0 0 #FFC93D, inset 0 1px 0 rgba(255,255,255,0.08)' : 'inset 1px 1px 0 rgba(214,214,230,0.05), 0 2px 6px rgba(6,6,12,0.5)',
-      tileTitle: `${a.id} · ${a.st === 'unknown' ? 'no signal' : a.st + ' ' + a.age} · ${a.task || 'no task claimed'}`
+      toggle: () => this.setState(s => ({ selAgents: s.selAgents.includes(a.agent_id) ? s.selAgents.filter(x => x !== a.agent_id) : [...s.selAgents, a.agent_id], relieveArmed: false, cmdNote: '' })),
+      bg: on ? 'rgba(27,15,46,0.9)' : (compact ? (a.activity === 'stuck' ? 'rgba(56,15,24,0.6)' : 'transparent') : 'rgba(6,6,12,0.35)'),
+      shadow: on ? 'inset 0 0 0 1px rgba(155,107,255,0.45)' : a.activity === 'stuck' ? 'inset 2px 0 0 #FF4D6A' : a.activity === 'stalling' ? 'inset 2px 0 0 #FFC93D' : 'none',
+      waiting: !!a.waiting, waitText: a.waiting || '', answer: () => this.setState({ msgFilter: 'you', selMsgs: [a.waitMsg], draft: '', drill: null, fleet: false, postProject: a.project_name }),
+      open: () => this.setState({ fleet: true, drill: a.agent_id, relieveArmed: false, cmdNote: '' }), role: a.role, prov: a.provider,
+      tileBg: on ? 'linear-gradient(160deg, #2A1748, #150B26)' : a.activity === 'stuck' ? 'linear-gradient(160deg, #2E1019, #160A10)' : 'linear-gradient(160deg, #1C1D26, #0E0F15)',
+      tileShadow: on ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(155,107,255,0.55), inset 0 1px 0 rgba(255,255,255,0.1)' : a.activity === 'stuck' ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 2px 0 0 #FF4D6A, inset 0 1px 0 rgba(255,255,255,0.08)' : a.activity === 'stalling' ? '0 8px 18px -4px rgba(0,0,0,0.85), inset 2px 0 0 #FFC93D, inset 0 1px 0 rgba(255,255,255,0.08)' : 'inset 1px 1px 0 rgba(214,214,230,0.05), 0 2px 6px rgba(6,6,12,0.5)',
+      tileTitle: `${a.agent_id} · ${a.activity === 'unknown' ? 'no signal' : a.activity + ' ' + a.last_seen_display} · ${a.task || 'no task claimed'}`
     };
   }
   attnTasks() { const st = this.state; return st.tasks.filter(t => st.projects.includes(t.p) && this.taskIssues(t).length); }
@@ -1217,7 +1218,7 @@ class Component extends DCLogic {
       tasksOpen: st.tasksOpen, closeTasks: () => this.setState({ tasksOpen: false, taskActionOpen: false, taskArmed: false, taskDrill: null, specEdit: null, metaEdit: null }),
       isTaskList: !dT, isTaskDrill: !!dT, td: dT ? this.taskDrillVals(dT, shown) : {},
       isReassign: mode === 'reassign', assignTo: st.assignTo, onAssignTo: e => this.setState({ assignTo: e.target.value, taskNote: '' }),
-      assignees: [{ id: '', label: 'reassign to…' }].concat(AGENTS.filter(x => !dT || x.p === dT.p).map(x => ({ id: x.id, label: `${x.id} · ${x.role} · ${x.st}` }))),
+      assignees: [{ id: '', label: 'reassign to…' }].concat(AGENTS.filter(x => !dT || x.project_name === dT.p).map(x => ({ id: x.agent_id, label: `${x.agent_id} · ${x.role} · ${x.activity}` }))),
       taskLine: `${inP.length} tasks in ${st.projects.length} project${st.projects.length > 1 ? 's' : ''} · ${this.attnTasks().length} need you · agents manage the rest`,
       taskFilters: FIL.map(([id, l, f]) => { const c = inP.filter(f).length; return { label: l, count: String(c), countColor: id === 'attention' && c ? '#FF9E1B' : '#8A8AA8', on: st.taskFilter === id ? 'true' : 'false', ...seg(st.taskFilter === id), select: () => this.setState({ taskFilter: id }) }; }),
       taskQuery: st.taskQuery, onTaskQuery: e => this.setState({ taskQuery: e.target.value }),
@@ -1400,16 +1401,16 @@ class Component extends DCLogic {
     const st = this.state, view = st.view ?? this.props.view ?? 'stream';
     const msgs = this.visibleMsgs();
     const allOn = st.projects.length === PROJECTS.length;
-    const sum = list => { const w = list.filter(a => ['working', 'reviewing'].includes(a.st)).length, bad = list.filter(a => ['stuck', 'stalling'].includes(a.st)).length, idle = list.filter(a => ['idle', 'unknown'].includes(a.st)).length; return { w, bad, idle }; };
-    const fil = a => st.agentFilter === 'all' ? true : st.agentFilter === 'attention' ? ['stuck', 'stalling', 'unknown'].includes(a.st) || a.waiting : st.agentFilter === 'stalled' ? ['stuck', 'stalling'].includes(a.st) : st.agentFilter === 'idle' ? ['idle', 'unknown'].includes(a.st) : ['working', 'reviewing'].includes(a.st);
+    const sum = list => { const w = list.filter(a => ['working', 'reviewing'].includes(a.activity)).length, bad = list.filter(a => ['stuck', 'stalling'].includes(a.activity)).length, idle = list.filter(a => ['idle', 'unknown'].includes(a.activity)).length; return { w, bad, idle }; };
+    const fil = a => st.agentFilter === 'all' ? true : st.agentFilter === 'attention' ? ['stuck', 'stalling', 'unknown'].includes(a.activity) || a.waiting : st.agentFilter === 'stalled' ? ['stuck', 'stalling'].includes(a.activity) : st.agentFilter === 'idle' ? ['idle', 'unknown'].includes(a.activity) : ['working', 'reviewing'].includes(a.activity);
     const youCount = msgs.filter(m => m.you).length, allYou = this.live().filter(m => m.you && st.projects.includes(m.p)).length;
     const selA = st.selAgents;
     const fleetProjects = st.fleetProject ? [st.fleetProject] : st.fleetAllProjects ? PROJECTS.map(([name]) => name) : st.projects;
     this.fleetProjects = fleetProjects;
-    const groupsList = PROJECTS.filter(([n]) => fleetProjects.includes(n)).flatMap(([name]) => AGENTS.filter(a => a.p === name && fil(a)).sort((x, y) => STATE[x.st].rank - STATE[y.st].rank || y.tpm - x.tpm));
-    this.order = groupsList.map(a => a.id);
+    const groupsList = PROJECTS.filter(([n]) => fleetProjects.includes(n)).flatMap(([name]) => AGENTS.filter(a => a.project_name === name && fil(a)).sort((x, y) => STATE[x.activity].rank - STATE[y.activity].rank || y.tpm - x.tpm));
+    this.order = groupsList.map(a => a.agent_id);
     if (st.drill && !this.order.includes(st.drill)) this.order = [...this.order, st.drill];
-    const dA = st.drill ? AGENTS.find(a => a.id === st.drill) : null;
+    const dA = st.drill ? AGENTS.find(a => a.agent_id === st.drill) : null;
     return {
       ...this.fleetVals(dA, selA), ...this.navVals(), ...this.taskVals(), ...this.advisorVals(),
       ...(() => { const v = st.taskView || 'list', effV = v === 'efficiency';
@@ -1440,7 +1441,7 @@ class Component extends DCLogic {
       fleetMotion: st.fleetMotionPaused ? 'paused' : 'running', fleetMotionLabel: st.fleetMotionPaused ? FLEET_LABELS.resume_motion : FLEET_LABELS.pause_motion, toggleFleetMotion: () => this.setState({ fleetMotionPaused: !st.fleetMotionPaused }),
       agentFilters: [['all', 'all'], ['working', 'working'], ['stalled', 'stalled'], ['idle', 'idle'], ['attention', 'needs a look']].map(([k, label]) => ({ label, ...seg(st.agentFilter === k), select: () => this.setState({ agentFilter: k }) })),
       agentGroups: PROJECTS.filter(([n]) => fleetProjects.includes(n)).map(([name, hue]) => {
-        const list = AGENTS.filter(a => a.p === name && fil(a)).sort((x, y) => STATE[x.st].rank - STATE[y.st].rank || y.tpm - x.tpm), q = sum(AGENTS.filter(a => a.p === name));
+        const list = AGENTS.filter(a => a.project_name === name && fil(a)).sort((x, y) => STATE[x.activity].rank - STATE[y.activity].rank || y.tpm - x.tpm), q = sum(AGENTS.filter(a => a.project_name === name));
         return { name, hue, summary: `${q.w} working${q.bad ? ` · ${q.bad} stalled` : ''}`, agents: list.map(a => this.agentVals(a)) };
       }).filter(g => g.agents.length),
       selLine: selA.length ? `${selA.length} selected for commands` : 'click an agent to open it · tick to command',
@@ -1471,7 +1472,7 @@ class Component extends DCLogic {
       post: () => { const sel = THREAD_TOPICS.find(t => t.value === st.postTopic), topic = sel ? sel.topic : (st.newTopic || '').trim();
         if (!st.draft.trim()) return; this.setState({ draft: '', newTopic: '', postNote: topic ? `Posted to "${topic}"${sel ? ', linked to its threads' : ' as a new topic'}.` : 'Posted.' }); },
       lanes: PROJECTS.filter(([n]) => st.projects.includes(n)).map(([name, hue]) => {
-        const list = AGENTS.filter(a => a.p === name).sort((x, y) => STATE[x.st].rank - STATE[y.st].rank), q = sum(list), you = this.live().filter(m => m.p === name && m.you).length;
+        const list = AGENTS.filter(a => a.project_name === name).sort((x, y) => STATE[x.activity].rank - STATE[y.activity].rank), q = sum(list), you = this.live().filter(m => m.p === name && m.you).length;
         return { name, hue, summary: `${q.w} working${q.bad ? ` · ${q.bad} stalled` : ''}${you ? ` · ${you} for you` : ''}`,
           agents: list.map(a => this.agentVals(a, true)),
           msgs: this.live().filter(m => m.p === name).slice(-5).reverse().map(m => { const v = this.msgVals(m); return { sender: v.sender, seat: v.seat, kind: v.kind, kindColor: v.kindColor, time: v.time, body: v.body, bg: m.you ? 'rgba(58,36,16,0.55)' : 'rgba(6,6,12,0.35)', stripe: v.stripe }; }),
