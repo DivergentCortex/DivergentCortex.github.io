@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.077] - Thread stream reads a supplied messages response per request
+### Thread stream reads a supplied messages response per request
+
+messages.json gains message_views, one authored response per filter, project and topic the stream can request, with the captured page's completeness on the all view and incomplete responses with no total for the filtered ones; only the newest-first order is supplied because the capture holds only that page. SynapseThreads looks the response up by key and ThreadMessages renders it, so the browser no longer filters messages by sender, response flag, kind, project or topic, nor reverses them for the order control. A selection with no supplied response shows the unavailable state. README.md documents the slice.
+
 ## [2026.11.20.076] - Correct current card help file inventory
 Correct current card help file inventory
 
