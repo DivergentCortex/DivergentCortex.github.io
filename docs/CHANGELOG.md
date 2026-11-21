@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.090] - Hand-off bar reads the supplied copy projection
+### Hand-off bar reads the supplied copy projection
+
+The hand-off bar no longer counts unsent, unread and sent messages from the rows in the browser. Its sent, unsent and unread buckets start as the lists the messages response's copy projection supplies (7 unsent, 43 sent, unread labelled 50+, 0 staged on the captured page) and copy, mark read and reset sent move ids between those buckets. The Advisor conversation has no supplied projection, so its bucket counts show as not reported and those three actions stay disabled. The scoped message filter that fed the bar is removed.
+
 ## [2026.11.20.089] - Advisor dialog takes the mockup width and title size through a view name on OverviewDialog
 Advisor dialog takes the mockup width and title size through a view name on OverviewDialog
 
