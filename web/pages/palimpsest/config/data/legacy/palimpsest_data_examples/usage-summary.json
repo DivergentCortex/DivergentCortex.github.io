@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "from_date": "2026-10-23",
+      "to_date": "2026-11-21",
+      "calendar_days": 30,
+      "days_with_usage": 30,
+      "events": 282891,
+      "events_without_total": 0,
+      "input_tokens": 498594297,
+      "output_tokens": 161468344,
+      "tracked_tokens": 660062641,
+      "cache_read_tokens": 79845216463,
+      "cache_create_tokens": 0,
+      "cache_create_5m_tokens": 0,
+      "cache_create_1h_tokens": 657218953,
+      "total_tokens": 81188619602,
+      "sources": 4,
+      "projects": 50,
+      "models": 17,
+      "cost_usd": null,
+      "priced_tracked_tokens": 0,
+      "unpriced_tracked_tokens": 660062641,
+      "priced_models": 0,
+      "unpriced_models": 17,
+      "cache_savings_usd": null,
+      "cache_savings_cache_read_tokens": 0
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

@@ -1,0 +1,1060 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "local_date": "2026-10-23",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 0,
+      "unpriced_tracked_tokens": 0
+    },
+    {
+      "local_date": "2026-10-23",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-23",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 123007,
+      "unpriced_tracked_tokens": 123007
+    },
+    {
+      "local_date": "2026-10-23",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 33090274,
+      "unpriced_tracked_tokens": 33090274
+    },
+    {
+      "local_date": "2026-10-23",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": 159228,
+      "unpriced_tracked_tokens": 159228
+    },
+    {
+      "local_date": "2026-10-24",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 0,
+      "unpriced_tracked_tokens": 0
+    },
+    {
+      "local_date": "2026-10-24",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-24",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 4464391,
+      "unpriced_tracked_tokens": 4464391
+    },
+    {
+      "local_date": "2026-10-24",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 13561084,
+      "unpriced_tracked_tokens": 13561084
+    },
+    {
+      "local_date": "2026-10-24",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-25",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 3117848,
+      "unpriced_tracked_tokens": 3117848
+    },
+    {
+      "local_date": "2026-10-25",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-25",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-25",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 26080717,
+      "unpriced_tracked_tokens": 26080717
+    },
+    {
+      "local_date": "2026-10-25",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-26",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2032709,
+      "unpriced_tracked_tokens": 2032709
+    },
+    {
+      "local_date": "2026-10-26",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-26",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-26",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 32664099,
+      "unpriced_tracked_tokens": 32664099
+    },
+    {
+      "local_date": "2026-10-26",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-27",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 12500223,
+      "unpriced_tracked_tokens": 12500223
+    },
+    {
+      "local_date": "2026-10-27",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-27",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-27",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 9749623,
+      "unpriced_tracked_tokens": 9749623
+    },
+    {
+      "local_date": "2026-10-27",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": 167484,
+      "unpriced_tracked_tokens": 167484
+    },
+    {
+      "local_date": "2026-10-28",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2259061,
+      "unpriced_tracked_tokens": 2259061
+    },
+    {
+      "local_date": "2026-10-28",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-28",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-28",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 10264124,
+      "unpriced_tracked_tokens": 10264124
+    },
+    {
+      "local_date": "2026-10-28",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-29",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 7159535,
+      "unpriced_tracked_tokens": 7159535
+    },
+    {
+      "local_date": "2026-10-29",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-29",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-29",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 22133590,
+      "unpriced_tracked_tokens": 22133590
+    },
+    {
+      "local_date": "2026-10-29",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-30",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 828204,
+      "unpriced_tracked_tokens": 828204
+    },
+    {
+      "local_date": "2026-10-30",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-30",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 2186048,
+      "unpriced_tracked_tokens": 2186048
+    },
+    {
+      "local_date": "2026-10-30",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 4725146,
+      "unpriced_tracked_tokens": 4725146
+    },
+    {
+      "local_date": "2026-10-30",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-31",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2746834,
+      "unpriced_tracked_tokens": 2746834
+    },
+    {
+      "local_date": "2026-10-31",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-10-31",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 22305764,
+      "unpriced_tracked_tokens": 22305764
+    },
+    {
+      "local_date": "2026-10-31",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 8843102,
+      "unpriced_tracked_tokens": 8843102
+    },
+    {
+      "local_date": "2026-10-31",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-01",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 14782022,
+      "unpriced_tracked_tokens": 14782022
+    },
+    {
+      "local_date": "2026-11-01",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-01",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 5684147,
+      "unpriced_tracked_tokens": 5684147
+    },
+    {
+      "local_date": "2026-11-01",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 4135348,
+      "unpriced_tracked_tokens": 4135348
+    },
+    {
+      "local_date": "2026-11-01",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-02",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 3426826,
+      "unpriced_tracked_tokens": 3426826
+    },
+    {
+      "local_date": "2026-11-02",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-02",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-02",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 17104102,
+      "unpriced_tracked_tokens": 17104102
+    },
+    {
+      "local_date": "2026-11-02",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-03",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2516655,
+      "unpriced_tracked_tokens": 2516655
+    },
+    {
+      "local_date": "2026-11-03",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-03",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-03",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 28474828,
+      "unpriced_tracked_tokens": 28474828
+    },
+    {
+      "local_date": "2026-11-03",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-04",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 1269194,
+      "unpriced_tracked_tokens": 1269194
+    },
+    {
+      "local_date": "2026-11-04",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-04",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 2736824,
+      "unpriced_tracked_tokens": 2736824
+    },
+    {
+      "local_date": "2026-11-04",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 15552440,
+      "unpriced_tracked_tokens": 15552440
+    },
+    {
+      "local_date": "2026-11-04",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-05",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 1119002,
+      "unpriced_tracked_tokens": 1119002
+    },
+    {
+      "local_date": "2026-11-05",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-05",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 2597481,
+      "unpriced_tracked_tokens": 2597481
+    },
+    {
+      "local_date": "2026-11-05",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 19589077,
+      "unpriced_tracked_tokens": 19589077
+    },
+    {
+      "local_date": "2026-11-05",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-06",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 35725,
+      "unpriced_tracked_tokens": 35725
+    },
+    {
+      "local_date": "2026-11-06",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 1184326,
+      "unpriced_tracked_tokens": 1184326
+    },
+    {
+      "local_date": "2026-11-06",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 243570,
+      "unpriced_tracked_tokens": 243570
+    },
+    {
+      "local_date": "2026-11-06",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 22250529,
+      "unpriced_tracked_tokens": 22250529
+    },
+    {
+      "local_date": "2026-11-06",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-07",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 0,
+      "unpriced_tracked_tokens": 0
+    },
+    {
+      "local_date": "2026-11-07",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 15060078,
+      "unpriced_tracked_tokens": 15060078
+    },
+    {
+      "local_date": "2026-11-07",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 860944,
+      "unpriced_tracked_tokens": 860944
+    },
+    {
+      "local_date": "2026-11-07",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 20473979,
+      "unpriced_tracked_tokens": 20473979
+    },
+    {
+      "local_date": "2026-11-07",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-08",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 4299419,
+      "unpriced_tracked_tokens": 4299419
+    },
+    {
+      "local_date": "2026-11-08",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 9148838,
+      "unpriced_tracked_tokens": 9148838
+    },
+    {
+      "local_date": "2026-11-08",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 15860403,
+      "unpriced_tracked_tokens": 15860403
+    },
+    {
+      "local_date": "2026-11-08",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 14932478,
+      "unpriced_tracked_tokens": 14932478
+    },
+    {
+      "local_date": "2026-11-08",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-09",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 4175222,
+      "unpriced_tracked_tokens": 4175222
+    },
+    {
+      "local_date": "2026-11-09",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 9347239,
+      "unpriced_tracked_tokens": 9347239
+    },
+    {
+      "local_date": "2026-11-09",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 18265036,
+      "unpriced_tracked_tokens": 18265036
+    },
+    {
+      "local_date": "2026-11-09",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 27498367,
+      "unpriced_tracked_tokens": 27498367
+    },
+    {
+      "local_date": "2026-11-09",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-10",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 7414267,
+      "unpriced_tracked_tokens": 7414267
+    },
+    {
+      "local_date": "2026-11-10",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 7591613,
+      "unpriced_tracked_tokens": 7591613
+    },
+    {
+      "local_date": "2026-11-10",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-10",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 3971012,
+      "unpriced_tracked_tokens": 3971012
+    },
+    {
+      "local_date": "2026-11-10",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-11",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 7022094,
+      "unpriced_tracked_tokens": 7022094
+    },
+    {
+      "local_date": "2026-11-11",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-11",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-11",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 2772158,
+      "unpriced_tracked_tokens": 2772158
+    },
+    {
+      "local_date": "2026-11-11",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-12",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 3883932,
+      "unpriced_tracked_tokens": 3883932
+    },
+    {
+      "local_date": "2026-11-12",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-12",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-12",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 1243706,
+      "unpriced_tracked_tokens": 1243706
+    },
+    {
+      "local_date": "2026-11-12",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-13",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2879564,
+      "unpriced_tracked_tokens": 2879564
+    },
+    {
+      "local_date": "2026-11-13",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-13",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-13",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-13",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-14",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 3944485,
+      "unpriced_tracked_tokens": 3944485
+    },
+    {
+      "local_date": "2026-11-14",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": 4583676,
+      "unpriced_tracked_tokens": 4583676
+    },
+    {
+      "local_date": "2026-11-14",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-14",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-14",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-15",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 6653095,
+      "unpriced_tracked_tokens": 6653095
+    },
+    {
+      "local_date": "2026-11-15",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-15",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-15",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-15",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-16",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 10303335,
+      "unpriced_tracked_tokens": 10303335
+    },
+    {
+      "local_date": "2026-11-16",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-16",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 4885642,
+      "unpriced_tracked_tokens": 4885642
+    },
+    {
+      "local_date": "2026-11-16",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-16",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-17",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 2747854,
+      "unpriced_tracked_tokens": 2747854
+    },
+    {
+      "local_date": "2026-11-17",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-17",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 16654586,
+      "unpriced_tracked_tokens": 16654586
+    },
+    {
+      "local_date": "2026-11-17",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-17",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-18",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 1987860,
+      "unpriced_tracked_tokens": 1987860
+    },
+    {
+      "local_date": "2026-11-18",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-18",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 23249094,
+      "unpriced_tracked_tokens": 23249094
+    },
+    {
+      "local_date": "2026-11-18",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 11664328,
+      "unpriced_tracked_tokens": 11664328
+    },
+    {
+      "local_date": "2026-11-18",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-19",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 1854562,
+      "unpriced_tracked_tokens": 1854562
+    },
+    {
+      "local_date": "2026-11-19",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-19",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": 2240603,
+      "unpriced_tracked_tokens": 2240603
+    },
+    {
+      "local_date": "2026-11-19",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 9386229,
+      "unpriced_tracked_tokens": 9386229
+    },
+    {
+      "local_date": "2026-11-19",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-20",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 3771859,
+      "unpriced_tracked_tokens": 3771859
+    },
+    {
+      "local_date": "2026-11-20",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-20",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-20",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 14789747,
+      "unpriced_tracked_tokens": 14789747
+    },
+    {
+      "local_date": "2026-11-20",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-21",
+      "provider": "anthropic",
+      "cost_usd": null,
+      "tracked_tokens": 249817,
+      "unpriced_tracked_tokens": 249817
+    },
+    {
+      "local_date": "2026-11-21",
+      "provider": "deepseek",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-21",
+      "provider": "google",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    },
+    {
+      "local_date": "2026-11-21",
+      "provider": "openai",
+      "cost_usd": null,
+      "tracked_tokens": 531329,
+      "unpriced_tracked_tokens": 531329
+    },
+    {
+      "local_date": "2026-11-21",
+      "provider": "xai",
+      "cost_usd": null,
+      "tracked_tokens": null,
+      "unpriced_tracked_tokens": null
+    }
+  ],
+  "returned": 150,
+  "available": 150,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "refreshed_at": "2026-11-21T15:59:07.008Z",
+      "refreshed_age_seconds": 105,
+      "refresh_duration_ms": 21775,
+      "refreshes": 851,
+      "usage_rows": 2726,
+      "usage_rows_changed": 4,
+      "usage_rows_changed_before_yesterday": 0,
+      "token_days": 221,
+      "token_days_changed": 2,
+      "token_days_changed_before_yesterday": 0,
+      "last_change_before_yesterday_at": "2026-11-18T21:33:26.968Z",
+      "store_state": "current"
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

@@ -1,0 +1,520 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+      "events": 101936,
+      "tracked_tokens": 197464355,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 197464355,
+      "project_rank": 1,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "29.9"
+    },
+    {
+      "project": null,
+      "events": 21255,
+      "tracked_tokens": 122357540,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 122357540,
+      "project_rank": 2,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "18.5"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+      "events": 35511,
+      "tracked_tokens": 82912039,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 82912039,
+      "project_rank": 3,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "12.6"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+      "events": 34718,
+      "tracked_tokens": 72164197,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 72164197,
+      "project_rank": 4,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "10.9"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+      "events": 16864,
+      "tracked_tokens": 35267556,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 35267556,
+      "project_rank": 5,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "5.3"
+    },
+    {
+      "project": "/home/savage-henry/projects/modules",
+      "events": 14606,
+      "tracked_tokens": 34253138,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 34253138,
+      "project_rank": 6,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "5.2"
+    },
+    {
+      "project": "/home/savage-henry/projects/visage",
+      "events": 12078,
+      "tracked_tokens": 32085675,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 32085675,
+      "project_rank": 7,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "4.9"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+      "events": 4785,
+      "tracked_tokens": 11725250,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 11725250,
+      "project_rank": 8,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "1.8"
+    },
+    {
+      "project": "/home/savage-henry/projects/local-commit",
+      "events": 5186,
+      "tracked_tokens": 11444972,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 11444972,
+      "project_rank": 9,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "1.7"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+      "events": 4587,
+      "tracked_tokens": 8429097,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 8429097,
+      "project_rank": 10,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "1.3"
+    },
+    {
+      "project": "/home/savage-henry/Documents/ChatGPT/divergentcortex.github.io",
+      "events": 1300,
+      "tracked_tokens": 6803220,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 6803220,
+      "project_rank": 11,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "1.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-murmur",
+      "events": 2365,
+      "tracked_tokens": 6504584,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 6504584,
+      "project_rank": 12,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "1.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/Script_Mgmt",
+      "events": 1553,
+      "tracked_tokens": 6084205,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 6084205,
+      "project_rank": 13,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.9"
+    },
+    {
+      "project": "/home/savage-henry/projects/DivergentCortex.github.io",
+      "events": 4503,
+      "tracked_tokens": 5261937,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 5261937,
+      "project_rank": 14,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.8"
+    },
+    {
+      "project": "/home/savage-henry/.hermes",
+      "events": 865,
+      "tracked_tokens": 4693272,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 4693272,
+      "project_rank": 15,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.7"
+    },
+    {
+      "project": "/home/savage-henry/projects/corvex",
+      "events": 1767,
+      "tracked_tokens": 4456436,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 4456436,
+      "project_rank": 16,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.7"
+    },
+    {
+      "project": "/home/savage-henry/projects/palimpsest",
+      "events": 1903,
+      "tracked_tokens": 3532440,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 3532440,
+      "project_rank": 17,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.5"
+    },
+    {
+      "project": "/home/savage-henry/projects/b&r",
+      "events": 8178,
+      "tracked_tokens": 3453074,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 3453074,
+      "project_rank": 18,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.5"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/caledon",
+      "events": 2102,
+      "tracked_tokens": 2429738,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 2429738,
+      "project_rank": 19,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.4"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+      "events": 1073,
+      "tracked_tokens": 2087554,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 2087554,
+      "project_rank": 20,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.3"
+    },
+    {
+      "project": "/home/savage-henry/projects/Dowser",
+      "events": 933,
+      "tracked_tokens": 1101771,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 1101771,
+      "project_rank": 21,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.2"
+    },
+    {
+      "project": "/home/savage-henry/projects/OBS",
+      "events": 897,
+      "tracked_tokens": 1014261,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 1014261,
+      "project_rank": 22,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.2"
+    },
+    {
+      "project": "/home/savage-henry/projects",
+      "events": 945,
+      "tracked_tokens": 883082,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 883082,
+      "project_rank": 23,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.1"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+      "events": 305,
+      "tracked_tokens": 574936,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 574936,
+      "project_rank": 24,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.1"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg/.claude/worktrees/pypostgres-adoption",
+      "events": 485,
+      "tracked_tokens": 472069,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 472069,
+      "project_rank": 25,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.1"
+    },
+    {
+      "project": "/home/savage-henry/projects/DbDowser",
+      "events": 324,
+      "tracked_tokens": 370200,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 370200,
+      "project_rank": 26,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.1"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp",
+      "events": 135,
+      "tracked_tokens": 289579,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 289579,
+      "project_rank": 27,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/myelindrite/.claude/worktrees/3359-3a",
+      "events": 499,
+      "tracked_tokens": 288825,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 288825,
+      "project_rank": 28,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/Write-Log",
+      "events": 75,
+      "tracked_tokens": 282192,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 282192,
+      "project_rank": 29,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/local-llm-rig",
+      "events": 394,
+      "tracked_tokens": 239795,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 239795,
+      "project_rank": 30,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/github-tools",
+      "events": 27,
+      "tracked_tokens": 167410,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 167410,
+      "project_rank": 31,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+      "events": 3,
+      "tracked_tokens": 159228,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 159228,
+      "project_rank": 32,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins",
+      "events": 24,
+      "tracked_tokens": 115997,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 115997,
+      "project_rank": 33,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+      "events": 179,
+      "tracked_tokens": 109928,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 109928,
+      "project_rank": 34,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "%2Fhome%2Fsavage-henry%2Fprojects%2Fpalimpsest",
+      "events": 1,
+      "tracked_tokens": 97679,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 97679,
+      "project_rank": 35,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/Claude/transcript_inventory",
+      "events": 85,
+      "tracked_tokens": 86313,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 86313,
+      "project_rank": 36,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-mcp%2Fcortex-axon",
+      "events": 1,
+      "tracked_tokens": 69805,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 69805,
+      "project_rank": 37,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-plugins/myelindrite/.claude/worktrees/3375-wake-escalation-logging",
+      "events": 75,
+      "tracked_tokens": 55363,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 55363,
+      "project_rank": 38,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/s3-3295-tsidentity",
+      "events": 51,
+      "tracked_tokens": 50543,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 50543,
+      "project_rank": 39,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/task-3029-witness-records",
+      "events": 48,
+      "tracked_tokens": 38843,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 38843,
+      "project_rank": 40,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/b&r/.claude/worktrees/janus-3495-check",
+      "events": 32,
+      "tracked_tokens": 33815,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 33815,
+      "project_rank": 41,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/b&r/.claude/worktrees/janus-3496-check",
+      "events": 27,
+      "tracked_tokens": 28524,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 28524,
+      "project_rank": 42,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/task-3000-r6-logging",
+      "events": 44,
+      "tracked_tokens": 27820,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 27820,
+      "project_rank": 43,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/b&r/.claude/worktrees/janus-3494-check",
+      "events": 29,
+      "tracked_tokens": 23303,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 23303,
+      "project_rank": 44,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/.config/Claude/scratch-workspaces/c9d0c17b-713b-4dbf-acb1-1fe4bd381230/3fef0a9d-688b-473c-a705-cceb094d478b/scratch-2026-10-29-f7bbbe",
+      "events": 36,
+      "tracked_tokens": 20659,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 20659,
+      "project_rank": 45,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/.config/Claude/scratch-workspaces/c9d0c17b-713b-4dbf-acb1-1fe4bd381230/3fef0a9d-688b-473c-a705-cceb094d478b/scratch-2026-10-26-d03897",
+      "events": 28,
+      "tracked_tokens": 17826,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 17826,
+      "project_rank": 46,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/Fooocus",
+      "events": 18,
+      "tracked_tokens": 12268,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 12268,
+      "project_rank": 47,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/cr-3261-rework",
+      "events": 4,
+      "tracked_tokens": 7207,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 7207,
+      "project_rank": 48,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/tmp/claude-1000/-home-savage-henry-projects-cortex-plugins-cortex-toolbox/05d6c701-2c86-48ed-bebe-1bd1fbe9ccee/scratchpad/probe_out",
+      "events": 18,
+      "tracked_tokens": 3980,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 3980,
+      "project_rank": 49,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry/.config/Claude/scratch-workspaces/c9d0c17b-713b-4dbf-acb1-1fe4bd381230/3fef0a9d-688b-473c-a705-cceb094d478b/scratch-2026-10-29-c1dc43",
+      "events": 1,
+      "tracked_tokens": 715,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 715,
+      "project_rank": 50,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    },
+    {
+      "project": "/home/savage-henry",
+      "events": 3,
+      "tracked_tokens": 0,
+      "cost_usd": null,
+      "unpriced_tracked_tokens": 0,
+      "project_rank": 51,
+      "range_tracked_tokens": 660054215,
+      "share_pct": "0.0"
+    }
+  ],
+  "returned": 51,
+  "available": 51,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}
