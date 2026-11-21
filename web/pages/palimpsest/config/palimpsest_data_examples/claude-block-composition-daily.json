@@ -3,41 +3,41 @@
   "rows": [
     {
       "local_date": "2026-11-21",
-      "block_type": "text",
-      "blocks": 128,
-      "subagent_blocks": 0,
-      "block_share_percent": "33.51",
-      "text_characters": 76942,
-      "input_characters": 0,
-      "unmeasured_blocks": 0
-    },
-    {
-      "local_date": "2026-11-21",
       "block_type": "tool_use",
-      "blocks": 104,
+      "blocks": 153,
       "subagent_blocks": 0,
-      "block_share_percent": "27.23",
+      "block_share_percent": "30.54",
       "text_characters": 0,
-      "input_characters": 54165,
+      "input_characters": 69616,
       "unmeasured_blocks": 0
     },
     {
       "local_date": "2026-11-21",
       "block_type": "tool_result",
-      "blocks": 103,
+      "blocks": 151,
       "subagent_blocks": 0,
-      "block_share_percent": "26.96",
-      "text_characters": 113191,
+      "block_share_percent": "30.14",
+      "text_characters": 120355,
       "input_characters": 0,
-      "unmeasured_blocks": 81
+      "unmeasured_blocks": 123
+    },
+    {
+      "local_date": "2026-11-21",
+      "block_type": "text",
+      "blocks": 129,
+      "subagent_blocks": 0,
+      "block_share_percent": "25.75",
+      "text_characters": 77042,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
     },
     {
       "local_date": "2026-11-21",
       "block_type": "thinking",
-      "blocks": 47,
+      "blocks": 68,
       "subagent_blocks": 0,
-      "block_share_percent": "12.30",
-      "text_characters": 25412,
+      "block_share_percent": "13.57",
+      "text_characters": 34764,
       "input_characters": 0,
       "unmeasured_blocks": 0
     },

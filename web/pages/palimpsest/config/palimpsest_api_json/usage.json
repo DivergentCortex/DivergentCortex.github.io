@@ -23,7 +23,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 197344876,
         "project_rank": 1,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "29.9"
       },
       {
@@ -33,7 +33,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 122357540,
         "project_rank": 2,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "18.5"
       },
       {
@@ -43,7 +43,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 82912039,
         "project_rank": 3,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "12.6"
       },
       {
@@ -53,7 +53,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 72164197,
         "project_rank": 4,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "10.9"
       },
       {
@@ -63,7 +63,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 35267556,
         "project_rank": 5,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "5.3"
       },
       {
@@ -73,7 +73,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 34253138,
         "project_rank": 6,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "5.2"
       },
       {
@@ -83,17 +83,17 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 32085675,
         "project_rank": 7,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "4.9"
       },
       {
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "events": 4537,
-        "tracked_tokens": 11578864,
+        "events": 4558,
+        "tracked_tokens": 11603270,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 11578864,
+        "unpriced_tracked_tokens": 11603270,
         "project_rank": 8,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "1.8"
       },
       {
@@ -103,7 +103,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 11444972,
         "project_rank": 9,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "1.7"
       },
       {
@@ -113,7 +113,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 8429097,
         "project_rank": 10,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "1.3"
       },
       {
@@ -123,7 +123,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 6803220,
         "project_rank": 11,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "1.0"
       },
       {
@@ -133,7 +133,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 6504584,
         "project_rank": 12,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "1.0"
       },
       {
@@ -143,17 +143,17 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 6084205,
         "project_rank": 13,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.9"
       },
       {
         "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "events": 4190,
-        "tracked_tokens": 5102565,
+        "events": 4202,
+        "tracked_tokens": 5103861,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 5102565,
+        "unpriced_tracked_tokens": 5103861,
         "project_rank": 14,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.8"
       },
       {
@@ -163,7 +163,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 4693272,
         "project_rank": 15,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.7"
       },
       {
@@ -173,7 +173,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 4456436,
         "project_rank": 16,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.7"
       },
       {
@@ -183,7 +183,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3532440,
         "project_rank": 17,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.5"
       },
       {
@@ -193,7 +193,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3453074,
         "project_rank": 18,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.5"
       },
       {
@@ -203,7 +203,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 2429738,
         "project_rank": 19,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.4"
       },
       {
@@ -213,7 +213,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 2087554,
         "project_rank": 20,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.3"
       },
       {
@@ -223,7 +223,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 1101771,
         "project_rank": 21,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.2"
       },
       {
@@ -233,7 +233,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 1014261,
         "project_rank": 22,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.2"
       },
       {
@@ -243,7 +243,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 883082,
         "project_rank": 23,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.1"
       },
       {
@@ -253,7 +253,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 574936,
         "project_rank": 24,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.1"
       },
       {
@@ -263,7 +263,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 472069,
         "project_rank": 25,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.1"
       },
       {
@@ -273,7 +273,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 370200,
         "project_rank": 26,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.1"
       },
       {
@@ -283,7 +283,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 289579,
         "project_rank": 27,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -293,7 +293,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 288825,
         "project_rank": 28,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -303,7 +303,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 282192,
         "project_rank": 29,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -313,7 +313,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 239795,
         "project_rank": 30,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -323,7 +323,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 167410,
         "project_rank": 31,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -333,7 +333,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 159228,
         "project_rank": 32,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -343,7 +343,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 115997,
         "project_rank": 33,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -353,7 +353,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 109928,
         "project_rank": 34,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -363,7 +363,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 97679,
         "project_rank": 35,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -373,7 +373,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 86313,
         "project_rank": 36,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -383,7 +383,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 69805,
         "project_rank": 37,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -393,7 +393,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 55363,
         "project_rank": 38,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -403,7 +403,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 50543,
         "project_rank": 39,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -413,7 +413,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 38843,
         "project_rank": 40,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -423,7 +423,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 33815,
         "project_rank": 41,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -433,7 +433,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 28524,
         "project_rank": 42,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -443,7 +443,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 27820,
         "project_rank": 43,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -453,7 +453,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 23303,
         "project_rank": 44,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -463,7 +463,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 20659,
         "project_rank": 45,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -473,7 +473,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 17826,
         "project_rank": 46,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -483,7 +483,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 12268,
         "project_rank": 47,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -493,7 +493,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 7207,
         "project_rank": 48,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -503,7 +503,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3980,
         "project_rank": 49,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -513,7 +513,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 715,
         "project_rank": 50,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       },
       {
@@ -523,7 +523,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 0,
         "project_rank": 51,
-        "range_tracked_tokens": 659628978,
+        "range_tracked_tokens": 659654680,
         "share_pct": "0.0"
       }
     ],
@@ -546,12 +546,12 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 44635246,
+        "source_age_ms": 44931633,
         "evidence_class": "provider_reported",
         "window_minutes": 5,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 26758621.1,
+        "baseline_p95_tokens": 26655192.5,
         "baseline_mean_tokens": 9711091.606318347,
         "baseline_sample_count": 823,
         "source_latest_ts_epoch": 1795228663873
@@ -563,14 +563,14 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 44635246,
+        "source_age_ms": 44931633,
         "evidence_class": "provider_reported",
         "window_minutes": 10,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 50458707.29999999,
-        "baseline_mean_tokens": 17760507.537777778,
-        "baseline_sample_count": 450,
+        "baseline_p95_tokens": 51318537.9,
+        "baseline_mean_tokens": 17681921.221238937,
+        "baseline_sample_count": 452,
         "source_latest_ts_epoch": 1795228663873
       },
       {
@@ -580,12 +580,12 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 44635246,
+        "source_age_ms": 44931633,
         "evidence_class": "provider_reported",
         "window_minutes": 30,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 134851657.39999998,
+        "baseline_p95_tokens": 135154906.89999998,
         "baseline_mean_tokens": 44649320.62569832,
         "baseline_sample_count": 179,
         "source_latest_ts_epoch": 1795228663873
@@ -597,14 +597,14 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 27575690,
+        "source_age_ms": 27872077,
         "evidence_class": "provider_reported",
         "window_minutes": 5,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 18344440,
-        "baseline_mean_tokens": 5338904.251184834,
-        "baseline_sample_count": 211,
+        "baseline_p95_tokens": 18530237.599999987,
+        "baseline_mean_tokens": 5288773.694835681,
+        "baseline_sample_count": 213,
         "source_latest_ts_epoch": 1795245723429
       },
       {
@@ -614,14 +614,14 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 27575690,
+        "source_age_ms": 27872077,
         "evidence_class": "provider_reported",
         "window_minutes": 10,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 28134065.999999985,
-        "baseline_mean_tokens": 8800849.9765625,
-        "baseline_sample_count": 128,
+        "baseline_p95_tokens": 29387458,
+        "baseline_mean_tokens": 8599303.79389313,
+        "baseline_sample_count": 131,
         "source_latest_ts_epoch": 1795245723429
       },
       {
@@ -631,12 +631,12 @@
         "input_tokens": 0,
         "total_tokens": 0,
         "output_tokens": 0,
-        "source_age_ms": 27575690,
+        "source_age_ms": 27872077,
         "evidence_class": "provider_reported",
         "window_minutes": 30,
         "comparison_state": "stale",
         "cache_read_tokens": 0,
-        "baseline_p95_tokens": 59066480.54999998,
+        "baseline_p95_tokens": 60416904.89999999,
         "baseline_mean_tokens": 18775146.616666667,
         "baseline_sample_count": 60,
         "source_latest_ts_epoch": 1795245723429
@@ -650,7 +650,7 @@
       "event_source": "api.usage_events",
       "baseline_days": 7
     },
-    "as_of_epoch": 1795273299119,
+    "as_of_epoch": 1795273595506,
     "schema_version": 1
   },
   "usage_calendar": {
@@ -1288,7 +1288,7 @@
       },
       {
         "local_date": "2026-11-21",
-        "tracked_tokens": 373185,
+        "tracked_tokens": 389315,
         "intensity_band": 0,
         "is_busiest_day": false,
         "busiest_day_tracked_tokens": 59285864
@@ -2322,8 +2322,8 @@
         "local_date": "2026-11-21",
         "provider": "anthropic",
         "cost_usd": null,
-        "tracked_tokens": 43153,
-        "unpriced_tracked_tokens": 43153
+        "tracked_tokens": 59283,
+        "unpriced_tracked_tokens": 59283
       },
       {
         "local_date": "2026-11-21",
@@ -2369,17 +2369,17 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "events": 40,
-        "input_tokens": 88,
-        "output_tokens": 29854,
-        "cache_read_tokens": 8768513,
+        "events": 66,
+        "input_tokens": 142,
+        "output_tokens": 44526,
+        "cache_read_tokens": 17658153,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 291701,
+        "cache_create_1h_tokens": 349918,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 9090156,
-        "tracked_tokens": 29942,
+        "total_tokens": 18052739,
+        "tracked_tokens": 44668,
         "events_without_total": 0
       },
       {
@@ -2388,17 +2388,17 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "events": 42,
-        "input_tokens": 94,
-        "output_tokens": 13117,
-        "cache_read_tokens": 7055202,
+        "events": 57,
+        "input_tokens": 134,
+        "output_tokens": 14481,
+        "cache_read_tokens": 10183947,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 272139,
+        "cache_create_1h_tokens": 279005,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 7340552,
-        "tracked_tokens": 13211,
+        "total_tokens": 10477567,
+        "tracked_tokens": 14615,
         "events_without_total": 0
       },
       {
@@ -54117,9 +54117,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 9,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-23",
@@ -54172,9 +54172,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 7,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-24",
@@ -54227,9 +54227,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4041,
         "tracked_tokens": 3117848,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-25",
@@ -54282,9 +54282,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3478,
         "tracked_tokens": 2032709,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-26",
@@ -54337,9 +54337,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 12898,
         "tracked_tokens": 12500223,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-27",
@@ -54392,9 +54392,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 2744,
         "tracked_tokens": 2259061,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-28",
@@ -54447,9 +54447,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 7748,
         "tracked_tokens": 7159535,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-29",
@@ -54502,9 +54502,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 953,
         "tracked_tokens": 828204,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-30",
@@ -54557,9 +54557,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3026,
         "tracked_tokens": 2746834,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-10-31",
@@ -54612,9 +54612,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 13963,
         "tracked_tokens": 14782022,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-01",
@@ -54667,9 +54667,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4848,
         "tracked_tokens": 3426826,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-02",
@@ -54722,9 +54722,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3159,
         "tracked_tokens": 2516655,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-03",
@@ -54777,9 +54777,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 1754,
         "tracked_tokens": 1269194,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-04",
@@ -54832,9 +54832,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 1296,
         "tracked_tokens": 1119002,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-05",
@@ -54887,9 +54887,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 79,
         "tracked_tokens": 35725,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-06",
@@ -54942,9 +54942,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 38,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-07",
@@ -54997,9 +54997,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 6228,
         "tracked_tokens": 4299419,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-08",
@@ -55052,9 +55052,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 5171,
         "tracked_tokens": 4175222,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-09",
@@ -55107,9 +55107,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 8012,
         "tracked_tokens": 7414267,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-10",
@@ -55162,9 +55162,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 11940,
         "tracked_tokens": 7022094,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-11",
@@ -55217,9 +55217,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 6075,
         "tracked_tokens": 3883932,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-12",
@@ -55272,9 +55272,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4648,
         "tracked_tokens": 2879564,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-13",
@@ -55327,9 +55327,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 5858,
         "tracked_tokens": 3944485,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-14",
@@ -55382,9 +55382,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 9232,
         "tracked_tokens": 6653095,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-15",
@@ -55437,9 +55437,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 15674,
         "tracked_tokens": 10303335,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-16",
@@ -55492,9 +55492,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 13745,
         "tracked_tokens": 2747854,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-17",
@@ -55547,9 +55547,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 2694,
         "tracked_tokens": 1987860,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-18",
@@ -55602,9 +55602,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3267,
         "tracked_tokens": 1854562,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-19",
@@ -55657,9 +55657,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 8976,
         "tracked_tokens": 3771859,
-        "lane_tracked_tokens": 114774539,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-20",
@@ -55710,11 +55710,11 @@
         "provider": "anthropic",
         "source": "claude_code",
         "usage_lane": "anthropic / claude_code",
-        "events": 82,
-        "tracked_tokens": 43153,
-        "lane_tracked_tokens": 114774539,
+        "events": 123,
+        "tracked_tokens": 59283,
+        "lane_tracked_tokens": 114790669,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3825818"
+        "tracked_tokens_avg_per_day": "3826356"
       },
       {
         "local_date": "2026-11-21",
@@ -55771,10 +55771,10 @@
     "ok": true,
     "rows": [
       {
-        "refreshed_at": "2026-11-21T14:59:06.102Z",
-        "refreshed_age_seconds": 154,
-        "refresh_duration_ms": 20882,
-        "refreshes": 839,
+        "refreshed_at": "2026-11-21T15:04:06.649Z",
+        "refreshed_age_seconds": 149,
+        "refresh_duration_ms": 21427,
+        "refreshes": 840,
         "usage_rows": 2723,
         "usage_rows_changed": 4,
         "usage_rows_changed_before_yesterday": 0,
@@ -55847,8 +55847,8 @@
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
-        "events": 55046,
-        "tracked_tokens": 28736325
+        "events": 55087,
+        "tracked_tokens": 28752455
       },
       {
         "source": "gemini",
@@ -57616,7 +57616,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-23",
         "tracked_tokens": 0
       },
@@ -57624,7 +57624,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-24",
         "tracked_tokens": 0
       },
@@ -57632,7 +57632,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-25",
         "tracked_tokens": 1703398
       },
@@ -57640,7 +57640,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-26",
         "tracked_tokens": 1241892
       },
@@ -57648,7 +57648,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-27",
         "tracked_tokens": 3198460
       },
@@ -57656,7 +57656,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-28",
         "tracked_tokens": 1153846
       },
@@ -57664,7 +57664,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-29",
         "tracked_tokens": 1657572
       },
@@ -57672,7 +57672,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-30",
         "tracked_tokens": 574214
       },
@@ -57680,7 +57680,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-10-31",
         "tracked_tokens": 1124321
       },
@@ -57688,7 +57688,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-01",
         "tracked_tokens": 1905257
       },
@@ -57696,7 +57696,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-02",
         "tracked_tokens": 987401
       },
@@ -57704,7 +57704,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-03",
         "tracked_tokens": 605300
       },
@@ -57712,7 +57712,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-04",
         "tracked_tokens": 369416
       },
@@ -57720,7 +57720,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-05",
         "tracked_tokens": 404836
       },
@@ -57728,7 +57728,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-06",
         "tracked_tokens": 0
       },
@@ -57736,7 +57736,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-07",
         "tracked_tokens": 0
       },
@@ -57744,7 +57744,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-08",
         "tracked_tokens": 1618237
       },
@@ -57752,7 +57752,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-09",
         "tracked_tokens": 1553548
       },
@@ -57760,7 +57760,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-10",
         "tracked_tokens": 1282005
       },
@@ -57768,7 +57768,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-11",
         "tracked_tokens": 3171131
       },
@@ -57776,7 +57776,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-12",
         "tracked_tokens": 2029467
       },
@@ -57784,7 +57784,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-13",
         "tracked_tokens": 485373
       },
@@ -57792,7 +57792,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-14",
         "tracked_tokens": 178187
       },
@@ -57800,7 +57800,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-15",
         "tracked_tokens": 998495
       },
@@ -57808,7 +57808,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-16",
         "tracked_tokens": 552719
       },
@@ -57816,7 +57816,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-17",
         "tracked_tokens": 172360
       },
@@ -57824,7 +57824,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-18",
         "tracked_tokens": 12074
       },
@@ -57832,7 +57832,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-19",
         "tracked_tokens": 765173
       },
@@ -57840,7 +57840,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-20",
         "tracked_tokens": 948490
       },
@@ -57848,9 +57848,9 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 28736325,
+        "range_tracked_tokens": 28752455,
         "local_date": "2026-11-21",
-        "tracked_tokens": 43153
+        "tracked_tokens": 59283
       }
     ],
     "returned": 240,
@@ -57977,14 +57977,14 @@
       {
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
-        "events": 55046,
-        "input_tokens": 134058,
-        "output_tokens": 28602267,
-        "cache_read_tokens": 19714144334,
+        "events": 55087,
+        "input_tokens": 134152,
+        "output_tokens": 28618303,
+        "cache_read_tokens": 19726162719,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 207957903,
-        "tracked_tokens": 28736325,
+        "cache_create_1h_tokens": 208022986,
+        "tracked_tokens": 28752455,
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
@@ -58149,22 +58149,22 @@
         "to_date": "2026-11-21",
         "calendar_days": 30,
         "days_with_usage": 30,
-        "events": 282299,
+        "events": 282340,
         "events_without_total": 0,
-        "input_tokens": 498397420,
-        "output_tokens": 161257260,
-        "tracked_tokens": 659654680,
-        "cache_read_tokens": 79692162911,
+        "input_tokens": 498397514,
+        "output_tokens": 161273296,
+        "tracked_tokens": 659670810,
+        "cache_read_tokens": 79704181296,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 655587484,
-        "total_tokens": 81033526620,
+        "cache_create_1h_tokens": 655652567,
+        "total_tokens": 81045626218,
         "sources": 4,
         "projects": 50,
         "models": 17,
         "cost_usd": null,
         "priced_tracked_tokens": 0,
-        "unpriced_tracked_tokens": 659654680,
+        "unpriced_tracked_tokens": 659670810,
         "priced_models": 0,
         "unpriced_models": 17,
         "cache_savings_usd": null,
