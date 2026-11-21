@@ -1,5 +1,67 @@
 # Changelog
 
+## [2026.11.20.129] - Describe the current Roadmap data source.
+Describe the current Roadmap data source.
+
+## [2026.11.20.128] - Remove unused Roadmap fact helpers.
+Remove unused Roadmap fact helpers.
+
+## [2026.11.20.127] - Bind roadmap facts to each project's served summary.
+Bind roadmap facts to each project's served summary.
+
+## [2026.11.20.126] - Show an empty blocker state for projects without blockers.
+Show an empty blocker state for projects without blockers.
+
+## [2026.11.20.125] - Render project milestones and task lists from roadmap summaries.
+Render project milestones and task lists from roadmap summaries.
+
+## [2026.11.20.124] - Connect the Roadmap view to its captured project summaries.
+Connect the Roadmap view to its captured project summaries.
+
+## [2026.11.20.123] - Capture project roadmap summaries from the served view.
+Capture project roadmap summaries from the served view.
+
+## [2026.11.20.122] - Show a visible state when Synapse assets fail to load.
+Show a visible state when Synapse assets fail to load.
+
+## [2026.11.20.121] - Retain the visible leaderboard heading.
+Retain the visible leaderboard heading.
+
+## [2026.11.20.120] - Use Efficiency row and value wells for the performance leaderboard.
+Use Efficiency row and value wells for the performance leaderboard.
+
+## [2026.11.20.119] - Set the leaderboard metric column layout.
+Set the leaderboard metric column layout.
+
+## [2026.11.20.118] - Prepare the performance board for metric row layout.
+Prepare the performance board for metric row layout.
+
+## [2026.11.20.117] - Show the supplied empty blocker state in Roadmap.
+Show the supplied empty blocker state in Roadmap.
+
+## [2026.11.20.116] - Load Synapse assets using the current build hashes.
+Load Synapse assets using the current build hashes.
+
+## [2026.11.20.115] - Generate asset versions after bundled assets are emitted.
+Generate asset versions after bundled assets are emitted.
+
+## [2026.11.20.114] - Emit Synapse asset content hashes with the build.
+Emit Synapse asset content hashes with the build.
+
+## [2026.11.20.113] - Prepare content hashes for Synapse build assets.
+Prepare content hashes for Synapse build assets.
+
+## [2026.11.20.112] - Recess leaderboard rows and cells in the existing metric well.
+Recess leaderboard rows and cells in the existing metric well.
+
+## [2026.11.20.111] - Recess performance card captions in the existing metric well.
+Recess performance card captions in the existing metric well.
+
+## [2026.11.20.110] - Roadmap pop-out renders unsupplied fields as missing inside the mockup structure
+Roadmap pop-out renders unsupplied fields as missing inside the mockup structure
+
+The Roadmap subtitle no longer reads legacy.popouts.json (roadmapReader.ts removed) and shows as not reported. The Milestones table no longer presents matrix quarters as milestones: it shows one row of missing cells. The in-review note, blocker and next-step items and the progress figure show as not reported inside the mockup's own feed, fact and meter structure, and the two added paragraphs are gone. The quarter type additions are removed from tasks/types.ts and PopoutMeta from popouts/types.ts. PopoutFoot.tsx carries the plain footer line for the Roadmap and the Requests views. Foundation is untouched.
+
 ## [2026.11.20.109] - Correct efficiency column count
 Correct efficiency column count
 
