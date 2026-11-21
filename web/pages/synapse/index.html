@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Synapse Watch</title>
     <script type="module">
-      const response = await fetch('./dist/version.json', { cache: 'no-store' })
-      if (!response.ok) throw new Error('Synapse asset versions are unavailable')
-      const version = await response.json()
-      const style = document.createElement('link')
-      style.rel = 'stylesheet'
-      style.href = './dist/synapse.css?v=' + encodeURIComponent(version.css)
-      document.head.append(style)
-      await import('./dist/synapse.js?v=' + encodeURIComponent(version.js))
+      try {
+        const response = await fetch('./dist/version.json', { cache: 'no-store' })
+        if (!response.ok) throw new Error('Synapse asset versions are unavailable')
+        const version = await response.json()
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = './dist/synapse.css?v=' + encodeURIComponent(version.css)
+        document.head.append(style)
+        await import('./dist/synapse.js?v=' + encodeURIComponent(version.js))
+      } catch (error) {
+        document.getElementById('root').textContent = 'Synapse could not load. Reload the page to try again.'
+        throw error
+      }
     </script>
   </head>
   <body><div id="root"></div></body>
