@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.087] - Thread rows show the served meta line and reference chips
+### Thread rows show the served meta line and reference chips
+
+Each thread row now renders the mockup's meta line from the served edited_at, unread_agent_count and advisor_sent_at fields, and its reference chips from ref_task_id and ref_message_id, as supplied. The captured page shows 43 sent lines and 24 reference chips, equal to the number of non-empty fields in the response; no counting or filtering happens in the browser.
+
 ## [2026.11.20.086] - Mockup data loading reads project names, provider names and project colours from the config records
 Mockup data loading reads project names, provider names and project colours from the config records
 

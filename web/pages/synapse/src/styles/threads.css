@@ -11,6 +11,7 @@
 .synapse-threads__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cortex-space-sm); min-height: 0; overflow-y: auto; padding: 6px 8px 10px; }
 .synapse-threads__messages .cortex-row-list { gap: var(--cortex-space-sm); }
 .synapse-thread-new { color: var(--cortex-far-sodium); }
+.synapse-threads__meta { font-family: var(--cortex-font-mono); font-size: var(--synapse-text-caption); color: var(--cortex-mist); }
 .synapse-threads .cortex-row__body { white-space: pre-wrap; }
 .synapse-threads .cortex-tag[data-kind] { background: var(--cortex-surface-elevated); color: var(--cortex-steel-bright); }
 .synapse-threads .cortex-tag[data-kind='proposal'] { background: color-mix(in srgb, var(--cortex-data-frost) 10%, transparent); color: var(--cortex-data-frost); }

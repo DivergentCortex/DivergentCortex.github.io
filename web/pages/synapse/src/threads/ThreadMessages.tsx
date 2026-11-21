@@ -20,6 +20,10 @@ export interface ThreadMessage {
   created_at: string | null
   operator_unread: boolean | null
   response_requested: number | boolean | null
+  edited_at: string | null
+  unread_agent_count: number | null
+  ref_task_id: number | null
+  ref_message_id: number | null
 }
 
 export interface ThreadMessageResponse {
@@ -76,6 +80,8 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
                 <div className="cortex-row__head">
                   <div className="cortex-row__chips">
                     <span className="cortex-chip-bar__chip">#{message.message_id}</span>
+                    {message.ref_task_id != null && <span className="cortex-chip-bar__chip">task #{message.ref_task_id}</span>}
+                    {message.ref_message_id != null && <span className="cortex-chip-bar__chip">re #{message.ref_message_id}</span>}
                     {message.project_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': projectColor(message.project_name) } as CSSProperties} /><span style={{ color: projectColor(message.project_name) }}>{message.project_name}</span></span>}
                     {message.sender_display_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': providerColor(message.sender_model_provider) } as CSSProperties} /><span style={{ color: providerColor(message.sender_model_provider) }}>{message.sender_display_name}</span></span>}
                     {message.kind != null && <span className="cortex-tag" data-kind={message.kind}>{message.kind}</span>}
@@ -91,6 +97,9 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
                   {message.topic != null && <><span className="cortex-row__title">{titles[threadKey(message)] ?? message.topic}</span><span className="cortex-row__sep"> · </span></>}
                   {edits[message.message_id] ?? message.body}
                 </p>
+                {(message.edited_at != null || !!message.unread_agent_count || message.advisor_sent_at != null) && <span className="synapse-threads__meta">
+                  {[message.edited_at != null ? 'revised' : null, message.unread_agent_count ? `unread by ${message.unread_agent_count} ${message.unread_agent_count === 1 ? 'agent' : 'agents'}` : null, message.advisor_sent_at != null ? `sent ${message.advisor_sent_at}` : null].filter(Boolean).join(' · ')}
+                </span>}
               </div>
               {expanded.has(message.message_id) && <div className="cortex-row__actions">
                 {onReply && <div role="group" aria-label="Reply"><Button variant="quiet" size="small" onClick={() => onReply(message)}>Respond</Button></div>}
