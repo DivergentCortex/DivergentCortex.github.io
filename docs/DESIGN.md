@@ -385,7 +385,7 @@ components:
 
 This document carries the Visage design direction inherited by the showcase. It includes requirements and implementation references for the private Visage site; those statements do not establish what is implemented or deployed in this static demo. See [ARCHITECTURE.md](ARCHITECTURE.md) for this repository's boundaries.
 
-[Visage instructions](VISAGE_INSTRUCTIONS.md) preserve the Foundation and template system ownership handoff. The private Visage architecture defines its implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The Visage component indexes identify which specified capabilities are implemented.
+[Visage instructions](VISAGE_INSTRUCTIONS.md) preserve a historical Foundation and template ownership handoff; they are not the current design contract. The private Visage architecture defines the implementation contract. Every visual rule here must be delivered by canonical Foundation component defaults, including layout, states, accessibility and interactions. Applications supply data, content and supported options; ordinary use requires no application-specific CSS. Missing reusable behavior is implemented or extended at its Foundation owner. Domain-specific styling must preserve this visual system. The Visage component indexes identify which specified capabilities are implemented.
 
 Divergent Cortex is built around the idea of a threshold between two spaces.
 
@@ -421,14 +421,7 @@ These are specified Foundation defaults, not claims that the reference families 
 
 **Ownership.** The design specialist owns global theme/tokens, layout surface defaults and chart Foundation appearance. Chart Foundation owns axes, legends, tooltips and shared emphasis/revelation treatments; harnesses own reusable chart geometry and complete donor interactions and consume those defaults. Pages supply data, labels, filters and composition. The Excavator recovers behavior and consumes shared styles, never hardcodes atmosphere per chart. A change at the shared owner must propagate to consumers.
 
-**Flight Deck source evidence, not screenshot equivalence.** The paths below are relative to the private dashboard source. The inspected source supplied these patterns:
-
-- `src/index.css:24-42`: near-black depth and the violet/Sodium token families; `src/index.css:188-193` and `244-250`: mono label typography.
-- `src/index.css:262-285`: the `lit` utility combines a token-derived radial wash, tonal gradient, accent edge and inset highlight. `src/index.css:299-306` binds violet and Sodium independently. Reuse the lighting principle, not its rounded card anatomy; the reference's open chart regions remain square and mostly unboxed.
-- `src/index.css:331-340`: CSS reduced-motion guard; `src/components/shared/EpisodeTrendChart.tsx:36-55`: ECharts motion preference, token-resolved colors and supplied data points. `src/lib/chartTokens.ts:21-26` resolves CSS properties for canvas.
-- `src/components/shell/TabNav.tsx:83-86`: violet active underline; `src/components/operator/OperatorAttentionBanner.tsx:47-55`: consequential operator-attention control. These are related mechanics, not implementations of the screenshot's filter bar or critical banner.
-
-The inspected Flight Deck `src/index.css:364-368` still forbids resting glow. Its button hover/press implementation at `410-426` remains an interaction reference, not evidence that the new resting layer or the eight reference families are implemented. No live Flight Deck render is claimed here.
+**Shared visual mechanics.** Use token-derived lighting, distinct violet and Sodium treatments, and motion controls that honor reduced-motion preferences. Chart regions remain square and mostly unboxed. A reference implementation is not evidence that these treatments have been adopted by this showcase.
 
 ## Colors
 
@@ -544,7 +537,7 @@ Rendered check, headless Chromium at 1440px on `/`, `/synapse` and `/examples/co
 | `tracking-section` | 0.08em | Uppercase mono section labels |
 | `tracking-label` | 0.04em | Uppercase mono filter labels |
 
-The display tracking in use is +0.02em, set as a literal `letter-spacing: 0.02em` on page and section titles (`Workspace.css:4`, `6`) and matching the `display` front matter token. `--cortex-tracking-display` (`tokens.css:127`) is defined as -0.02em and no rule reads it, so it does not describe any built element.
+The display direction uses +0.02em letter spacing for page and section titles, matching the display token in this document. Verify the consuming Foundation styles against this direction before claiming visual alignment.
 
 ## Layout
 
@@ -596,9 +589,7 @@ Uniform generous rounding on every surface is a template signature. Squared regi
 
 Contained uses Surface or Elevated when the task needs an enclosure: dialogs, menus, focused details, forms and configuration. Not every card must be transparent. Contained panels stay square; overlays use radius-md. Text uses Text-primary/Steel Bright, controls retain Control Edge and visible focus, and no contained surface gains a permanent neon frame.
 
-Operator #61176:
-
-> So, not all cards have to be transparent, but the charts I'm thinking will put on transparent sections so that you can see behind the charts, right? Kind of give the page, like make the charts kind of pop off the page rather than being stuck in a card. I don't really like the cards all the time, it's kind of AI sloppish.
+Chart sections expose the shared environment; dialogs, menus and other focused tasks can use contained surfaces.
 
 | CSS token | Value | Role |
 |---|---|---|
@@ -624,7 +615,7 @@ Variants are primary, secondary, quiet, ghost, consequential and destructive (`B
 
 Hover and keyboard focus deepen the button (`--cortex-portal-depth-lifted`) and bring the jamb to full strength with a wider glow (`Button.css:113-123`); press tightens the glow and sets `--cortex-portal-depth-pressed` (`Button.css:132`). Hover also raises the button 4px, press seats it down 2px at 98.5% scale and a large button's icon grows, and these three movements exist only under `prefers-reduced-motion: no-preference` (`Button.css:145-158`). Focus is a 2px outline in the variant's light, offset 3px. Disabled drops to 45% opacity with a not-allowed cursor; pending keeps full opacity with a progress cursor. The optional `pulse` prop makes the jamb of a lit variant breathe on a 3.6s loop (`cortex-portal-breath`, `Button.css:140-143`, `151`); no page sets it today, and it is the one looping light in the system. Under `prefers-contrast: more` and forced colors the button is a flat Void face with a 1px CanvasText jamb, dashed when disabled, with no reflection or glow (`Button.css:160-168`). Button labels never wrap.
 
-Not built: the diagonal shine and the release overshoot that this section used to specify. Their tokens (`--cortex-motion-shine`, `--cortex-shine`, `--cortex-ease-release`) are defined in `tokens.css` and no component reads them. The contrast ratios recorded here for the earlier plate no longer describe a button and were retired with it; the stone-face labels have not been measured.
+The stone-face label contrast has not been measured. Do not treat measurements for an earlier button treatment as evidence for the current one.
 
 There is one Consequential button per view at most. If two actions both feel consequential, one of them is not.
 
