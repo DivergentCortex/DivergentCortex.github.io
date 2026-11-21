@@ -1,5 +1,39 @@
 # Changelog
 
+## [2026.11.21.173] - Align Portal page folder layout with Synapse
+### Align Portal page folder layout with Synapse
+
+- Relocated `Portal.tsx`, `PortalPage.tsx`, `Portal.css`, and `doors.ts` from `web/pages/portal/` into `web/pages/portal/src/` so no React/CSS/TypeScript sources sit in the page base directory.
+- Updated `web/pages/portal/src/doors.ts` to import `../../../config/site.json` and `web/pages/portal/src/main.tsx` to import `./PortalPage`, then rebuilt `web/pages/portal/dist/`.
+
+## [2026.11.21.172] - Silence favicon 404 on Palimpsest entry page
+### Silence favicon 404 on Palimpsest entry page
+
+- Added `<link rel="icon" href="data:,">` to `web/pages/palimpsest/index.html` so browser checks do not log a missing favicon error.
+
+## [2026.11.21.171] - Port Palimpsest mockup to React page wired to post_api captures
+### Port Palimpsest mockup to React page wired to post_api captures
+
+- Added `web/pages/palimpsest/index.html`, `src/main.tsx`, `src/vite-env.d.ts`, `src/palimpsest.css`, `src/PalimpsestShell.tsx`, `src/PalimpsestWorkspace.tsx`, `src/DeckSection.tsx`, `src/DetailModal.tsx`, `src/SourceDialog.tsx`, `src/ChartCanvas.tsx`, `src/chartOptions.ts`, `src/captureLoader.ts`, `src/format.ts`, `src/types.ts`, and `src/areas/{UsageArea,QuotasArea,ArchiveArea,PipelineArea,SystemArea}.tsx`.
+- Ported the DOM structure, classes, inline styles, and hover states from `web/pages/palimpsest/mockup/Palimpsest.dc.html`, reusing `src/PageHeader.tsx` and `src/capture.ts`.
+- Wired panels to `config/data/post_api` captures through `config/api.json` with SQL field names and `not reported` for missing values, bound the two series charts to `config/usage-series.json`, and omitted all page-side arithmetic.
+- Used relative sibling navigation links (`../synapse/`, `../myelindrite/`, `../axon/`, `../../../index.html`) and left `mockup/` untouched.
+- Verified with `tsc --noEmit` (0 errors) and `vite build` (exit code 0; `dist/palimpsest.css`, `dist/palimpsest.js`).
+
+## [2026.11.21.170] - Silence favicon 404 on Portal and Synapse entry pages
+### Silence favicon 404 on Portal and Synapse entry pages
+
+- Added `<link rel="icon" href="data:,">` to `web/pages/portal/index.html` and `web/pages/synapse/index.html` so fresh browser loads produce zero 404 network errors.
+
+## [2026.11.21.169] - Site navigation to relative page base directories
+### Site navigation to relative page base directories
+
+- Updated `web/config/site.json` so `home`, `portal.doors[].href`, and `pages[].href` use relative sibling base-directory links (`../portal/`, `../palimpsest/`, `../synapse/`, `../myelindrite/`, `../axon/`) with query parameters for sub-pages, removing mockup `.dc.html` navigation targets and bare root paths while keeping the MyelinDrite door and pages.
+- Extended `foundation/frontend/src/core/layout/SiteShell.tsx` with `homeHref` defaulting to `../portal/` instead of `/`, and updated `foundation/frontend/src/core/layout/app-shell.js` to resolve door, page, and portal links from `site.json` relative to the active page base directory.
+- Updated `web/pages/synapse/src/SynapseWorkspace.tsx` to consume `site.portal.doors` directly without a hardcoded `/web/pages/synapse/` override, pass `homeHref={site.home}` to `SiteShell`, and open `?open=` or `?p=` target views on initial load; set `base: './'` in `web/pages/synapse/vite.config.ts` and rebuilt `web/pages/synapse/dist/`.
+- Updated root `index.html` to read `door.href` from `web/config/site.json` and resolve door destinations relative to `web/pages/portal/`.
+- Added standalone Vite build and cache-busting entry files under `web/pages/portal/` (`index.html`, `package.json`, `vite.config.ts`, `.gitignore`, `src/main.tsx`, `src/portal-entry.css`) and built `web/pages/portal/dist/` so the Portal React page serves directly from its base directory.
+
 ## [2026.11.21.168] - Bind captured usage summary
 Bind captured usage summary
 
