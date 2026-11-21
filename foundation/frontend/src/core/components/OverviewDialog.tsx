@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import './OverviewModal.css'
 
-interface OverviewDialogProps { title: string; badge?: ReactNode; subtitle?: string; children: ReactNode; onClose: () => void }
+interface OverviewDialogProps { title: string; view?: string; badge?: ReactNode; subtitle?: string; children: ReactNode; onClose: () => void }
 
-/** An overview leaves the surrounding site navigation available. The badge and the subtitle sit beside the title. */
-export function OverviewDialog({ title, badge, subtitle, children, onClose }: OverviewDialogProps) {
+/** An overview leaves the surrounding site navigation available. The badge and the subtitle sit beside the title, and a view name lets a page size one dialog through data-view. */
+export function OverviewDialog({ title, view, badge, subtitle, children, onClose }: OverviewDialogProps) {
   const panel = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
   close.current = onClose
@@ -32,7 +32,7 @@ export function OverviewDialog({ title, badge, subtitle, children, onClose }: Ov
 
   return <>
     <div className="cortex-overview-backdrop" data-pass-through="" aria-hidden="true" />
-    <div ref={panel} className="cortex-overview" role="dialog" aria-labelledby="overview-title" tabIndex={-1}>
+    <div ref={panel} className="cortex-overview" data-view={view} role="dialog" aria-labelledby="overview-title" tabIndex={-1}>
       <div className="cortex-overview__head">
         <h2 className="cortex-overview__title" id="overview-title">{title}</h2>
         {badge}
