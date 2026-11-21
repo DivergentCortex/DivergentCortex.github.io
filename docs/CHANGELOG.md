@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.054] - Clarify Synapse migration state
+Clarify Synapse migration state
+
+Describe the existing Watch interface without claiming parity with the reference.
+
 ## [2026.11.20.053] - Use captured sample card wording
 Use captured sample card wording
 
