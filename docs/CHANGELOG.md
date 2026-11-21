@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.20.100] - Correct the card help index
+Correct the card help index
+
+Identify the maintained contract separately from the historical handoff.
+
+## [2026.11.20.099] - Watch mockup drops the browser-side colour lookup and reads each row's own project_color
+Watch mockup drops the browser-side colour lookup and reads each row's own project_color
+
+hueOf is removed from Synapse Watch.dc.html. The agent, drill, task, message and efficiency rows read row.project_color directly, and the unused postHue value is removed.
+
+## [2026.11.20.098] - Synapse Roadmap pop-out reads the supplied task, attention and decision responses
+Synapse Roadmap pop-out reads the supplied task, attention and decision responses
+
+RoadmapView.tsx renders the Pop-outs Roadmap view: milestones from the tasks matrix quarters, blocker and awaiting-assignment counts from the attention counts, in-review ids from the status=review list, recent decisions from the fleet decisions response; unsupplied figures and lists show as not reported. New readers (roadmapReader.ts, fleetDecisionsReader.ts), response types, and a foot prop on Foundation OverviewDialog for the footer line.
+
+## [2026.11.20.097] - Config rows carry their project's colour and the Watch mockup reads it directly
+Config rows carry their project's colour and the Watch mockup reads it directly
+
+agents.json, tasks.json and messages.json carry project_color on every roster, performance, task and message row, copied verbatim from that project's record in projects.json (byte-identical round trip checked before writing; archives 190334_750, 190335_225, 190335_812). Synapse Watch.dc.html reads row.project_color at its call sites instead of looking the colour up by name; the browser-side hueOf lookup is being removed.
+
 ## [2026.11.20.096] - Project chips read their served colour and the mockup's state labels
 ### Project chips read their served colour and the mockup's state labels
 

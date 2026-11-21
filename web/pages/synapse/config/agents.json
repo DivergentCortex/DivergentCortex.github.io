@@ -73,6 +73,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -146,6 +147,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -219,6 +221,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -295,6 +298,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -371,6 +375,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -447,6 +452,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -523,6 +529,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -596,6 +603,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -672,6 +680,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -745,6 +754,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -818,6 +828,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -894,6 +905,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -967,6 +979,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1040,6 +1053,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1113,6 +1127,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "gemini"
       },
       {
@@ -1186,6 +1201,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "gemini"
       },
       {
@@ -1259,6 +1275,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "gemini"
       },
       {
@@ -1335,6 +1352,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -1408,6 +1426,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1481,6 +1500,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1554,6 +1574,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1627,6 +1648,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1700,6 +1722,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "claude"
       },
       {
@@ -1773,6 +1796,7 @@
           "reload_reason": "The selected seat is not a Codex seat."
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "gemini"
       },
       {
@@ -1849,6 +1873,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -1925,6 +1950,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       },
       {
@@ -2001,6 +2027,7 @@
           "state": "unknown"
         },
         "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)",
         "provider": "codex"
       }
     ],
@@ -2136,6 +2163,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2209,6 +2237,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2282,6 +2311,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2358,6 +2388,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -2434,6 +2465,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -2510,6 +2542,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -2586,6 +2619,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -2659,6 +2693,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2735,6 +2770,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -2808,6 +2844,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2881,6 +2918,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -2957,6 +2995,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -3030,6 +3069,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3103,6 +3143,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3176,6 +3217,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -3249,6 +3291,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -3322,6 +3365,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -3398,6 +3442,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -3471,6 +3516,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3544,6 +3590,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3617,6 +3664,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3690,6 +3738,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3763,6 +3812,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -3836,6 +3886,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -3912,6 +3963,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -3988,6 +4040,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4064,6 +4117,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             }
           ]
@@ -4152,6 +4206,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4225,6 +4280,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4298,6 +4354,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4374,6 +4431,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4450,6 +4508,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4526,6 +4585,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4602,6 +4662,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4675,6 +4736,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4751,6 +4813,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -4824,6 +4887,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4897,6 +4961,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -4973,6 +5038,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -5046,6 +5112,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5119,6 +5186,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5192,6 +5260,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -5265,6 +5334,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -5338,6 +5408,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -5414,6 +5485,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -5487,6 +5559,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5560,6 +5633,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5633,6 +5707,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5706,6 +5781,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5779,6 +5855,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -5852,6 +5929,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -5928,6 +6006,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -6004,6 +6083,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -6080,6 +6160,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             }
           ]
@@ -6168,6 +6249,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6241,6 +6323,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6314,6 +6397,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6387,6 +6471,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             }
           ]
@@ -6473,6 +6558,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6546,6 +6632,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6619,6 +6706,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6692,6 +6780,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             }
           ]
@@ -6778,6 +6867,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6851,6 +6941,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -6924,6 +7015,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7000,6 +7092,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7076,6 +7169,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7152,6 +7246,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7228,6 +7323,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7301,6 +7397,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7377,6 +7474,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7450,6 +7548,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7523,6 +7622,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7599,6 +7699,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -7672,6 +7773,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7745,6 +7847,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -7818,6 +7921,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -7891,6 +7995,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -7964,6 +8069,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -8040,6 +8146,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8113,6 +8220,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -8186,6 +8294,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -8262,6 +8371,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8338,6 +8448,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8414,6 +8525,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             }
           ]
@@ -8500,6 +8612,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -8573,6 +8686,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -8646,6 +8760,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -8722,6 +8837,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8798,6 +8914,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8874,6 +8991,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -8950,6 +9068,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -9023,6 +9142,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9099,6 +9219,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -9172,6 +9293,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9245,6 +9367,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9321,6 +9444,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -9394,6 +9518,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9467,6 +9592,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9540,6 +9666,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -9613,6 +9740,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -9686,6 +9814,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -9762,6 +9891,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -9835,6 +9965,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "claude"
             },
             {
@@ -9908,6 +10039,7 @@
                 "reload_reason": "The selected seat is not a Codex seat."
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "gemini"
             },
             {
@@ -9984,6 +10116,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -10060,6 +10193,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             },
             {
@@ -10136,6 +10270,7 @@
                 "state": "unknown"
               },
               "project_name": "myelindrite",
+              "project_color": "var(--cortex-project-myelindrite)",
               "provider": "codex"
             }
           ]
@@ -10721,7 +10856,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "unmapped",
@@ -10742,7 +10878,8 @@
         "avg_review_iterations": "2.23",
         "avg_completion_seconds": 84516,
         "avg_completion_time": "23h 28m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "huginn",
@@ -10763,7 +10900,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "muninn",
@@ -10784,7 +10922,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "muninn",
@@ -10805,7 +10944,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "unmapped",
@@ -10826,7 +10966,8 @@
         "avg_review_iterations": "2.22",
         "avg_completion_seconds": 237746,
         "avg_completion_time": "2d 18h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mimir",
@@ -10847,7 +10988,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mimir",
@@ -10868,7 +11010,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 463,
         "avg_completion_time": "7m 43s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "saga",
@@ -10889,7 +11032,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "unmapped",
@@ -10910,7 +11054,8 @@
         "avg_review_iterations": "1.96",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -10931,7 +11076,8 @@
         "avg_review_iterations": "1.64",
         "avg_completion_seconds": 85927,
         "avg_completion_time": "23h 52m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -10952,7 +11098,8 @@
         "avg_review_iterations": "1.19",
         "avg_completion_seconds": 151590,
         "avg_completion_time": "1d 18h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -10973,7 +11120,8 @@
         "avg_review_iterations": "1.07",
         "avg_completion_seconds": 159590,
         "avg_completion_time": "1d 20h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "unmapped",
@@ -10994,7 +11142,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -11015,7 +11164,8 @@
         "avg_review_iterations": "1.40",
         "avg_completion_seconds": 30900,
         "avg_completion_time": "8h 35m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "syn",
@@ -11036,7 +11186,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -11057,7 +11208,8 @@
         "avg_review_iterations": "1.09",
         "avg_completion_seconds": 251757,
         "avg_completion_time": "2d 21h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "syn",
@@ -11078,7 +11230,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 2287,
         "avg_completion_time": "38m 7s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-scenographer",
@@ -11099,7 +11252,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "backend-architect",
@@ -11120,7 +11274,8 @@
         "avg_review_iterations": "1.38",
         "avg_completion_seconds": 151346,
         "avg_completion_time": "1d 18h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "backend-architect",
@@ -11141,7 +11296,8 @@
         "avg_review_iterations": "2.15",
         "avg_completion_seconds": 118089,
         "avg_completion_time": "1d 8h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "python-expert",
@@ -11162,7 +11318,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 783,
         "avg_completion_time": "13m 3s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "syn",
@@ -11183,7 +11340,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 1942,
         "avg_completion_time": "32m 22s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "syn",
@@ -11204,7 +11362,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 14459,
         "avg_completion_time": "4h 0m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mcp-developer",
@@ -11225,7 +11384,8 @@
         "avg_review_iterations": "1.11",
         "avg_completion_seconds": 73376,
         "avg_completion_time": "20h 22m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-doctor",
@@ -11246,7 +11406,8 @@
         "avg_review_iterations": "1.68",
         "avg_completion_seconds": 76169,
         "avg_completion_time": "21h 9m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "typescript-expert",
@@ -11267,7 +11428,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "backend-architect",
@@ -11288,7 +11450,8 @@
         "avg_review_iterations": "1.25",
         "avg_completion_seconds": 230046,
         "avg_completion_time": "2d 15h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -11309,7 +11472,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "obs-director",
@@ -11330,7 +11494,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "observability-engineer",
@@ -11351,7 +11516,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -11372,7 +11538,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 2826,
         "avg_completion_time": "47m 6s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "python-expert",
@@ -11393,7 +11560,8 @@
         "avg_review_iterations": "1.20",
         "avg_completion_seconds": 4384,
         "avg_completion_time": "1h 13m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -11414,7 +11582,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 50555,
         "avg_completion_time": "14h 2m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-horologist",
@@ -11435,7 +11604,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 927,
         "avg_completion_time": "15m 27s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "turing",
@@ -11456,7 +11626,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "api-designer",
@@ -11477,7 +11648,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "api-engineer",
@@ -11498,7 +11670,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "api-engineer",
@@ -11519,7 +11692,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "auris-vulture",
@@ -11540,7 +11714,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "davinci",
@@ -11561,7 +11736,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "feynman",
@@ -11582,7 +11758,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mcp-developer",
@@ -11603,7 +11780,8 @@
         "avg_review_iterations": "2.43",
         "avg_completion_seconds": 7120,
         "avg_completion_time": "1h 58m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "montaigne",
@@ -11624,7 +11802,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -11645,7 +11824,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "powershell-module-architect",
@@ -11666,7 +11846,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 302808,
         "avg_completion_time": "3d 12h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "project-conservator",
@@ -11687,7 +11868,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "react-expert",
@@ -11708,7 +11890,8 @@
         "avg_review_iterations": "2.20",
         "avg_completion_seconds": 91159,
         "avg_completion_time": "1d 1h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-doctor",
@@ -11729,7 +11912,8 @@
         "avg_review_iterations": "1.36",
         "avg_completion_seconds": 81353,
         "avg_completion_time": "22h 35m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-horologist",
@@ -11750,7 +11934,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 11416,
         "avg_completion_time": "3h 10m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-mentor",
@@ -11771,7 +11956,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 951343,
         "avg_completion_time": "11d 0h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "typescript-expert",
@@ -11792,7 +11978,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "anvil-vitalis",
@@ -11813,7 +12000,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "api-designer",
@@ -11834,7 +12022,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "api-engineer",
@@ -11855,7 +12044,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "axon-maestro",
@@ -11876,7 +12066,8 @@
         "avg_review_iterations": "2.40",
         "avg_completion_seconds": 36609,
         "avg_completion_time": "10h 10m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "axon-maestro",
@@ -11897,7 +12088,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "backend-architect",
@@ -11918,7 +12110,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "codex-rescue",
@@ -11939,7 +12132,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "davinci",
@@ -11960,7 +12154,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "devops-architect",
@@ -11981,7 +12176,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 4863,
         "avg_completion_time": "1h 21m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "devops-architect",
@@ -12002,7 +12198,8 @@
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": 704974,
         "avg_completion_time": "8d 3h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "devops-architect",
@@ -12023,7 +12220,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 669552,
         "avg_completion_time": "7d 17h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "feynman",
@@ -12044,7 +12242,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "heimdall",
@@ -12065,7 +12264,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "heimdall",
@@ -12086,7 +12286,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "heimdall",
@@ -12107,7 +12308,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "janus-caledon",
@@ -12128,7 +12330,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 8598,
         "avg_completion_time": "2h 23m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "livery-pursuivant",
@@ -12149,7 +12352,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mcp-developer",
@@ -12170,7 +12374,8 @@
         "avg_review_iterations": "1.33",
         "avg_completion_seconds": 5708,
         "avg_completion_time": "1h 35m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mimir",
@@ -12191,7 +12396,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "mimir",
@@ -12212,7 +12418,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "montaigne",
@@ -12233,7 +12440,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "montaigne",
@@ -12254,7 +12462,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -12275,7 +12484,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "observability-engineer",
@@ -12296,7 +12506,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -12317,7 +12528,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "powershell-module-architect",
@@ -12338,7 +12550,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "react-expert",
@@ -12359,7 +12572,8 @@
         "avg_review_iterations": "1.80",
         "avg_completion_seconds": 6720,
         "avg_completion_time": "1h 52m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "repo-weaver",
@@ -12380,7 +12594,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "repo-weaver",
@@ -12401,7 +12616,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "runtime-pursuivant",
@@ -12422,7 +12638,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "saga",
@@ -12443,7 +12660,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "saga",
@@ -12464,7 +12682,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "security-engineer",
@@ -12485,7 +12704,8 @@
         "avg_review_iterations": "2.29",
         "avg_completion_seconds": 131419,
         "avg_completion_time": "1d 12h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "showcase-architect",
@@ -12506,7 +12726,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 7131,
         "avg_completion_time": "1h 58m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "sidero-vulture",
@@ -12527,7 +12748,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -12548,7 +12770,8 @@
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -12569,7 +12792,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "testwright-maestro",
@@ -12590,7 +12814,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 255661,
         "avg_completion_time": "2d 23h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-doctor",
@@ -12611,7 +12836,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-doctor",
@@ -12632,7 +12858,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-horologist",
@@ -12653,7 +12880,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-mentor",
@@ -12674,7 +12902,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 696,
         "avg_completion_time": "11m 36s",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-mentor",
@@ -12695,7 +12924,8 @@
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": 245584,
         "avg_completion_time": "2d 20h",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "the-scenographer",
@@ -12716,7 +12946,8 @@
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 79367,
         "avg_completion_time": "22h 2m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "turing",
@@ -12737,7 +12968,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "typescript-expert",
@@ -12758,7 +12990,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "unmapped",
@@ -12779,7 +13012,8 @@
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 70008,
         "avg_completion_time": "19h 26m",
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "agent_persona": "verity-vulture",
@@ -12800,7 +13034,8 @@
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
         "avg_completion_time": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       }
     ],
     "returned": 100,

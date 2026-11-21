@@ -52,7 +52,8 @@
           "model": "unavailable",
           "role": "transformation"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -102,7 +103,8 @@
           "model": "unavailable",
           "role": "transformation"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "governance",
@@ -144,7 +146,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -194,7 +197,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "feature",
@@ -236,7 +240,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -289,7 +294,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -339,7 +345,8 @@
           "model": "unavailable",
           "role": "aggregation"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -381,7 +388,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -423,7 +431,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -465,7 +474,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "feature",
@@ -507,7 +517,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -557,7 +568,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -607,7 +619,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -657,7 +670,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -707,7 +721,8 @@
           "model": "unavailable",
           "role": "identity"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -757,7 +772,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -807,7 +823,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "control-plane",
@@ -857,7 +874,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "infrastructure",
@@ -907,7 +925,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -957,7 +976,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1007,7 +1027,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "feature",
@@ -1057,7 +1078,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1099,7 +1121,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "feature",
@@ -1141,7 +1164,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "feature",
@@ -1183,7 +1207,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1225,7 +1250,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1275,7 +1301,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1325,7 +1352,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1367,7 +1395,8 @@
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
         "owner_presentation": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1417,7 +1446,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1467,7 +1497,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1517,7 +1548,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1567,7 +1599,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1617,7 +1650,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -1667,7 +1701,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1717,7 +1752,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1767,7 +1803,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1817,7 +1854,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1867,7 +1905,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1917,7 +1956,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -1967,7 +2007,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2017,7 +2058,8 @@
           "model": "unavailable",
           "role": "builder"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2067,7 +2109,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2117,7 +2160,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2167,7 +2211,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2217,7 +2262,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -2267,7 +2313,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "backend",
@@ -2317,7 +2364,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -2367,7 +2415,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "lane": "repair",
@@ -2417,7 +2466,8 @@
           "model": "unavailable",
           "role": "platform"
         },
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       }
     ],
     "page": 1,
@@ -2476,7 +2526,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2526,7 +2577,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "governance",
@@ -2568,7 +2620,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2618,7 +2671,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -2660,7 +2714,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -2713,7 +2768,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2763,7 +2819,8 @@
             "model": "unavailable",
             "role": "aggregation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2805,7 +2862,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2847,7 +2905,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -2889,7 +2948,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -2931,7 +2991,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -2981,7 +3042,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3031,7 +3093,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3081,7 +3144,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3131,7 +3195,8 @@
             "model": "unavailable",
             "role": "identity"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3181,7 +3246,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3231,7 +3297,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "control-plane",
@@ -3281,7 +3348,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "infrastructure",
@@ -3331,7 +3399,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3381,7 +3450,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3431,7 +3501,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -3481,7 +3552,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3523,7 +3595,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -3565,7 +3638,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -3607,7 +3681,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3649,7 +3724,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3699,7 +3775,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3749,7 +3826,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3791,7 +3869,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -3841,7 +3920,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3891,7 +3971,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3941,7 +4022,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -3991,7 +4073,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -4041,7 +4124,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -4091,7 +4175,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4141,7 +4226,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4191,7 +4277,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4241,7 +4328,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4291,7 +4379,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4341,7 +4430,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4391,7 +4481,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4441,7 +4532,8 @@
             "model": "unavailable",
             "role": "builder"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4491,7 +4583,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4541,7 +4634,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4591,7 +4685,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4641,7 +4736,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -4691,7 +4787,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -4741,7 +4838,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -4791,7 +4889,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -4841,7 +4940,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -4899,7 +4999,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -4957,7 +5058,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -5015,7 +5117,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "governance",
@@ -5057,7 +5160,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5107,7 +5211,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -5149,7 +5254,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5199,7 +5305,8 @@
             "model": "unavailable",
             "role": "aggregation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5241,7 +5348,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5283,7 +5391,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5325,7 +5434,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -5367,7 +5477,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -5425,7 +5536,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "governance",
@@ -5467,7 +5579,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5517,7 +5630,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -5559,7 +5673,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5609,7 +5724,8 @@
             "model": "unavailable",
             "role": "aggregation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5651,7 +5767,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5693,7 +5810,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5735,7 +5853,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -5777,7 +5896,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -5835,7 +5955,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5885,7 +6006,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5935,7 +6057,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -5985,7 +6108,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "control-plane",
@@ -6035,7 +6159,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "infrastructure",
@@ -6085,7 +6210,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6135,7 +6261,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6185,7 +6312,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -6235,7 +6363,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -6277,7 +6406,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6327,7 +6457,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6377,7 +6508,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6427,7 +6559,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6477,7 +6610,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6527,7 +6661,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6577,7 +6712,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6627,7 +6763,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -6677,7 +6814,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6727,7 +6865,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6777,7 +6916,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6827,7 +6967,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6877,7 +7018,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6927,7 +7069,8 @@
             "model": "unavailable",
             "role": "builder"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -6977,7 +7120,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7027,7 +7171,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7077,7 +7222,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7127,7 +7273,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -7177,7 +7324,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7227,7 +7375,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -7277,7 +7426,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -7327,7 +7477,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -7385,7 +7536,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7435,7 +7587,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7485,7 +7638,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7535,7 +7689,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "control-plane",
@@ -7585,7 +7740,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "infrastructure",
@@ -7635,7 +7791,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7685,7 +7842,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7735,7 +7893,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -7785,7 +7944,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -7827,7 +7987,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -7877,7 +8038,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -7927,7 +8089,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -7977,7 +8140,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8027,7 +8191,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8077,7 +8242,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8127,7 +8293,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8177,7 +8344,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8227,7 +8395,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8277,7 +8446,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8327,7 +8497,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8377,7 +8548,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8427,7 +8599,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8477,7 +8650,8 @@
             "model": "unavailable",
             "role": "builder"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8527,7 +8701,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8577,7 +8752,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8627,7 +8803,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8677,7 +8854,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8727,7 +8905,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -8777,7 +8956,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8827,7 +9007,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8877,7 +9058,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -8935,7 +9117,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -8977,7 +9160,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -9019,7 +9203,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -9061,7 +9246,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9103,7 +9289,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9161,7 +9348,8 @@
             "model": "unavailable",
             "role": "transformation"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -9203,7 +9391,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "feature",
@@ -9245,7 +9434,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "repair",
@@ -9287,7 +9477,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9329,7 +9520,8 @@
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
           "owner_presentation": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9390,7 +9582,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9451,7 +9644,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9509,7 +9703,8 @@
             "model": "unavailable",
             "role": "identity"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9559,7 +9754,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9609,7 +9805,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9667,7 +9864,8 @@
             "model": "unavailable",
             "role": "identity"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9717,7 +9915,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         },
         {
           "lane": "backend",
@@ -9767,7 +9966,8 @@
             "model": "unavailable",
             "role": "platform"
           },
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9842,7 +10042,8 @@
           },
           "axon_operations_status": "available",
           "axon_operations_error": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -9917,7 +10118,8 @@
           },
           "axon_operations_status": "available",
           "axon_operations_error": null,
-          "project_name": "myelindrite"
+          "project_name": "myelindrite",
+          "project_color": "var(--cortex-project-myelindrite)"
         }
       ],
       "page": 1,
@@ -48138,7 +48340,8 @@
         },
         "axon_operations_status": "available",
         "axon_operations_error": null,
-        "project_name": "myelindrite"
+        "project_name": "myelindrite",
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       "accountability": {
         "ok": true,
