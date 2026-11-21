@@ -1,6 +1,10 @@
-/* Declarations of Synapse Watch.dc.html's Fleet header row that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. */
+/* Declarations of Synapse Watch.dc.html's Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow, written with Foundation tokens. */
 
 .synapse-fleet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .synapse-fleet-toolbar .cortex-radio-group { flex-wrap: wrap; }
 .synapse-fleet-toolbar__spacer { flex: 1; }
 .synapse-fleet[data-motion='paused'] .cv-status * { animation-play-state: paused !important; }
+
+.synapse-fleet .cortex-overview__swatch { box-shadow: 0 0 6px var(--swatch); }
+.synapse-fleet .cortex-fleet-card { --fleet-card-bg: var(--cortex-control-recess); --fleet-card-shadow: var(--cortex-panel-well); }
+.synapse-fleet .cortex-fleet-card[data-selected='true'] { --fleet-card-bg: linear-gradient(160deg, var(--cortex-threshold-deep), var(--cortex-control-recess)); --fleet-card-shadow: 0 8px 18px -4px color-mix(in srgb, var(--cortex-void) 85%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--cortex-threshold-luminous) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent); }

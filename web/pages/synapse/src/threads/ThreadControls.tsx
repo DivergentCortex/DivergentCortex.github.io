@@ -20,7 +20,7 @@ const filters: readonly { id: ThreadFilter; label: string }[] = [
 export function ThreadControls({ filter, order, onFilter, onOrder }: ThreadControlsProps) {
   return (
     <div className="synapse-threads__heading">
-      <h1>Threads</h1>
+      <h2>Threads</h2>
       <div role="radiogroup" aria-label="Thread filter" data-segmented="true" className="cortex-radio-group">
         {filters.map(item => <label className="cortex-choice" key={item.id}>
           <button type="button" role="radio" className="cortex-radio" data-state={filter === item.id ? 'checked' : 'unchecked'}

@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.069] - Threads and Fleet ported from the mockup's inline declarations
+### Threads and Fleet ported from the mockup's inline declarations
+
+The Threads section takes the mockup's height of max(560px, 100dvh minus 150px) and its h2 heading; message bodies keep their line breaks as the mockup's pre-wrap does; project and sender chips carry the mockup's swatch markup; kind tags take the mockup's per-kind colours written with Foundation tokens (proposal, decision, critique, steering, others on the elevated surface); the response flag reads as the mockup words it. Fleet group swatches carry the mockup's glow, and agent tiles take the mockup's selected tile background and shadow from a data-selected attribute instead of inline custom properties.
+
 ## [2026.11.20.068] - Tasks attention counts shown inline and the project clear chip removed
 Tasks attention counts shown inline and the project clear chip removed
 
