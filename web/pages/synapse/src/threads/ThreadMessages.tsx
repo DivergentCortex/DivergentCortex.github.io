@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { projectColor, providerColor } from './threadAppearance'
-import type { ThreadFilter, ThreadOrder } from './ThreadControls'
+import type { MessageView } from '../data/messageViews'
 import '../../../../../foundation/frontend/src/core/components/Row.css'
 import '../../../../../foundation/frontend/src/core/components/ChipFilterBar.css'
 
@@ -30,7 +30,7 @@ export interface ThreadMessageResponse {
 }
 
 /** Thread rows use the same Foundation row treatment as the existing design. */
-export function ThreadMessages({ response, project_path = null, topic = null, filter = 'all', order = 'newest', staged, sent = new Set(), read = new Set(), onStage, onReply }: { response: ThreadMessageResponse; project_path?: string | null; topic?: string | null; filter?: ThreadFilter; order?: ThreadOrder; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void }) {
+export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onReply }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const [edits, setEdits] = useState<Record<number, string>>({})
   const [titles, setTitles] = useState<Record<string, string>>({})
@@ -51,15 +51,12 @@ export function ThreadMessages({ response, project_path = null, topic = null, fi
     })
   }
 
-  const visible = response.items.filter(message => !deleted.has(threadKey(message)) && (project_path === null || message.project_path === project_path) && (topic === null || message.topic === topic) &&
-    (filter === 'all' || (filter === 'mine' && message.sender_id === 'operator') ||
-      (filter === 'response' && !!message.response_requested) ||
-      (filter === 'decisions' && ['decision', 'proposal', 'steering'].includes(message.kind ?? ''))))
-  const ordered = order === 'newest' ? visible : [...visible].reverse()
+  const ordered = (view?.items ?? []).filter(message => !deleted.has(threadKey(message)))
   return (
     <section className="synapse-threads__messages" aria-label="Thread messages">
-      {!response.complete && <p>{response.returned} of {response.available} messages shown</p>}
-      {ordered.length === 0 && <p>No messages in the captured page match this selection.</p>}
+      {view === undefined && <p>No messages response is supplied for this selection.</p>}
+      {view !== undefined && !view.complete && <p>{view.available === undefined ? `${view.returned} messages shown, the total is not verified` : `${view.returned} of ${view.available} messages shown`}</p>}
+      {view !== undefined && ordered.length === 0 && <p>The messages response for this selection returned no messages{view.complete ? '' : ', and does not verify that there are none'}.</p>}
       <div className="cortex-row-list">
         {ordered.map(message => (
           <article className="cortex-row" data-selected={staged.has(message.message_id)} data-open={expanded.has(message.message_id)}
