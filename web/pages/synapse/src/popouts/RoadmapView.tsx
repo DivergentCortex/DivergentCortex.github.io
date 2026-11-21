@@ -50,7 +50,7 @@ export function RoadmapView() {
               <thead><tr><th>milestone</th><th className="synapse-popouts__milestone-progress">progress</th><th>resolved</th></tr></thead>
               <tbody>
                 {quarters.map((row, index) => <tr key={index}>
-                  <td>{row.quarter_label}</td>
+                  <td title={row.project_path}>{row.quarter_label}</td>
                   <td><span className="cortex-meter synapse-popouts__milestone-meter" role="meter" aria-label={row.quarter_label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.progress_pct}><span className="cortex-meter__fill" style={{ inlineSize: `${row.progress_pct}%` }} /></span></td>
                   <td className="synapse-popouts__nowrap">{row.resolved_tasks} of {row.total_tasks} {row.is_complete && <span className="cortex-badge cortex-tone--ok">done</span>}</td>
                 </tr>)}
