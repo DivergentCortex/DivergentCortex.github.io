@@ -1,0 +1,92 @@
+import apiConfig from '../config/api.json'
+import { selectCapture, type CaptureLocation } from './capture'
+import type { AreaId } from './types'
+
+type CapturesMap = Record<string, CaptureLocation>
+type RoutesMap = Record<string, { method?: string; path?: string | null; params?: Record<string, string> }>
+
+const captures = apiConfig.captures as CapturesMap
+const routes = apiConfig.routes as RoutesMap
+const fileCache = new Map<string, Promise<unknown>>()
+
+export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
+  usage: [
+    'health',
+    'usage-summary',
+    'usage-daily-state',
+    'projects',
+    'usage-calendar',
+    'usage-flow',
+    'usage-model-streams',
+    'usage-models',
+    'usage-daily',
+    'agent-sessions',
+    'claude-token-check-alerts',
+  ],
+  quotas: [
+    'health',
+    'provider-usage-latest',
+    'claude-rate-limits-live',
+    'claude-session-windows',
+    'claude-token-check-alerts',
+  ],
+  archive: [
+    'health',
+    'corpus-cortex-sessions',
+    'corpus-coverage',
+    'claude-token-check-alerts',
+  ],
+  pipeline: [
+    'health',
+    'usage-daily-state',
+    'adapter-status',
+    'sweeps',
+    'engine-runs',
+    'claude-token-check-alerts',
+  ],
+  system: [
+    'health',
+    'component-health',
+    'claude-token-check-alerts',
+    'engine-runs',
+  ],
+}
+
+function fetchCaptureDocument(relativeFile: string): Promise<unknown> {
+  const existing = fileCache.get(relativeFile)
+  if (existing) return existing
+  const url = new URL('./config/' + relativeFile, window.location.href).href
+  const promise = fetch(url).then(response => {
+    if (!response.ok) {
+      throw new Error(`Capture ${relativeFile} returned HTTP ${response.status}`)
+    }
+    return response.json()
+  })
+  promise.catch(() => {
+    fileCache.delete(relativeFile)
+  })
+  fileCache.set(relativeFile, promise)
+  return promise
+}
+
+export async function loadCaptureRoute(routeId: string): Promise<unknown> {
+  const location = captures[routeId]
+  if (!location) {
+    return { error: { code: 'not_configured', message: `Route ${routeId} has no post_api capture` } }
+  }
+  const document = await fetchCaptureDocument(location.file)
+  return selectCapture(document, location.keys)
+}
+
+export function formatRequestLine(routeId: string, project: string): string {
+  const route = routes[routeId]
+  if (!route) return `route ${routeId} is not in config/api.json`
+  if (!route.path) return `no v7 route yet (${routeId} is a mockup-only key)`
+  const params = new URLSearchParams()
+  const merged = { ...(route.params ?? {}), ...(project !== 'all projects' ? { project } : {}) }
+  for (const [key, value] of Object.entries(merged)) {
+    if (value != null) params.set(key, value)
+  }
+  const query = decodeURIComponent(params.toString())
+  return `${route.method ?? 'GET'} ${route.path}${query ? '?' + query : ''}`
+}
