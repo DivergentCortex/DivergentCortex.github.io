@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { providerColor } from '../threads/threadAppearance'
+import { formatDuration } from '../format/duration'
 import '../styles/popouts.css'
 
 interface Score {
@@ -49,7 +50,7 @@ export function PerformanceBoard({ items, cards }: { items: Score[]; cards: read
           </span>
           <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="resolved">{value(row.tasks_resolved)}</span>
           <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="first-review pass">{row.first_pass_pct == null ? NOT_REPORTED : <span className={tone(row.first_pass_band)}>{row.first_pass_pct}%</span>}</span>
-          <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="median time held">{value(row.median_held_time_resolved)}</span>
+          <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="median time held">{value(formatDuration(row.median_held_time_resolved))}</span>
           <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="no-task output">{row.no_task_output_pct == null ? NOT_REPORTED : <span className={tone(row.no_task_band)}>{row.no_task_output_pct}%</span>}</span>
           <span className="cortex-metric-pill cortex-tone--quiet" role="cell" data-label="rework">{value(row.rework_submissions)}</span>
         </div></div>
