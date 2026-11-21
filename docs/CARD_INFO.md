@@ -117,7 +117,7 @@ Foundation owns the reusable help modal: its structure, styling, accessibility, 
 This document defines the requirement first. The existing handoff proposes SourceDialog and MetricTile (`foundation/PROPOSED_ADDITIONS.md`); it does not prove that the shared help modal or the per-page configuration contract has been built, approved or adopted. Until then, the mockups use `Dialog.css`, `.cortex-badge`, `.cortex-tag` and the `cortex-tone--*` classes.
 
 ## Handoff status
-The November 18 handoff described card help for Palimpsest. The checkout contains `help.config.json` and `strings.json` in the Palimpsest and Synapse config directories. The MyelinDrite config directory does not currently contain those files. File presence does not prove that every card, formula or response binding is wired. Verify each binding against its provider and page before claiming coverage.
+The checkout contains `help.config.json` in the Palimpsest and Synapse config directories. Palimpsest also has `strings.json`; Synapse has `legacy.strings.json`. The MyelinDrite config directory does not currently contain those files. File presence does not prove that every card, formula or response binding is wired. Verify each binding against its provider and page before claiming coverage.
 
 ## Text and data bindings live in config
 Each page's help configuration owns dialog wording, verified formulas, API request definitions or route references, parameters, response-field bindings and known issues. Page labels and empty states belong in `strings.json`. The page supplies its configuration and returned data to the shared Foundation modal rather than building a separate hard-coded contract for each card.
