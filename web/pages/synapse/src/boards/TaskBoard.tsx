@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import '../styles/tasks.css'
+import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { TaskActionBar } from '../tasks/TaskActionBar'
 import { TaskActionDialog } from '../tasks/TaskActionDialog'
 import { TaskDetailView } from '../tasks/TaskDetailView'
@@ -7,18 +8,18 @@ import { TaskEfficiencyView } from '../tasks/TaskEfficiencyView'
 import { TaskFilters } from '../tasks/TaskFilters'
 import { TaskListRow } from '../tasks/TaskListRow'
 import { projectNameOf } from '../tasks/projectName'
-import { readAgentRoster } from '../tasks/readers/agentRosterReader'
+import { readProjectAgents } from '../tasks/readers/agentRosterReader'
 import { readTaskDetail } from '../tasks/readers/taskDetailReader'
-import { readTaskList } from '../tasks/readers/taskListReader'
+import { readFullTaskList, readTaskList } from '../tasks/readers/taskListReader'
 import { taskLabels } from '../tasks/taskPresentation'
-import type { TaskListRequest } from '../tasks/types'
+import type { TaskListRequest, TaskRow } from '../tasks/types'
 import { useEscapeLayer } from '../tasks/useEscapeLayer'
 import { useShowcaseTasks, type TaskActionInput, type TaskActionMode } from '../tasks/useShowcaseTasks'
 
 export type { TaskRow } from '../tasks/types'
 
 type View = 'tasks' | 'efficiency'
-const views: readonly (readonly [View, string])[] = [['tasks', 'Tasks'], ['efficiency', 'Efficiency']]
+const views: readonly RadioOption<View>[] = [{ id: 'tasks', label: 'Tasks' }, { id: 'efficiency', label: 'Efficiency' }]
 const everyTask: TaskListRequest = { status: null, project_path: null, query: '' }
 const listedSelection = 6
 
@@ -27,9 +28,9 @@ function isTextEntry(target: EventTarget): boolean {
 }
 
 /** The Tasks overlay: list, filters, selection, efficiency, task detail and the showcase task actions. */
-export function TaskBoard({ initialTaskId }: { initialTaskId: number | null }) {
+export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
   const [view, setView] = useState<View>('tasks')
-  const [selectedId, setSelectedId] = useState<number | null>(initialTaskId)
+  const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
   const [request, setRequest] = useState<TaskListRequest>(everyTask)
   const [ticked, setTicked] = useState<ReadonlySet<number>>(() => new Set())
   const [action, setAction] = useState<TaskActionMode | null>(null)
@@ -38,8 +39,9 @@ export function TaskBoard({ initialTaskId }: { initialTaskId: number | null }) {
   const root = useRef<HTMLDivElement>(null)
 
   const response = readTaskList(request)
-  const shown = response.items.flatMap(task => showcase.apply(task) ?? [])
-  const known = new Map(readTaskList(everyTask).items.flatMap(task => showcase.apply(task) ?? []).map(task => [task.task_id, task]))
+  const shown = (response?.items ?? []).flatMap(task => showcase.apply(task) ?? [])
+  const reachable = [...readFullTaskList().items, ...(response?.items ?? []), ...(initialTask ? [initialTask] : [])]
+  const known = new Map(reachable.flatMap(task => showcase.apply(task) ?? []).map(task => [task.task_id, task]))
   const selected = selectedId === null ? null : known.get(selectedId) ?? null
   const order = shown.map(task => task.task_id)
   const selection: readonly number[] = selected ? [selected.task_id] : [...ticked].filter(id => known.has(id))
@@ -88,20 +90,15 @@ export function TaskBoard({ initialTaskId }: { initialTaskId: number | null }) {
   const selectionLine = selected
     ? `#${selected.task_id} · ${selected.owner_id ?? 'unassigned'}`
     : `${selection.length} selected: ${selection.slice(0, listedSelection).map(id => `#${id}`).join(' ')}${selection.length > listedSelection ? ' and more' : ''}`
-  const assignees = readAgentRoster().items.filter(agent => selected !== null && agent.project_path === selected.project_path)
+  const assignees = selected ? readProjectAgents(selected.project_path) : []
   const detail = selected ? readTaskDetail(selected.task_id) : null
-  const position = selectedId !== null && order.includes(selectedId) ? `${order.indexOf(selectedId) + 1} / ${order.length}` : ''
   const showingTasks = selected !== null || view === 'tasks'
 
   return <div ref={root} className="synapse-tasks" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
     {selected === null && <div className="synapse-tasks__bar">
-      <div role="radiogroup" aria-label="Tasks view" data-segmented="true" className="cortex-radio-group">
-        {views.map(([id, label]) => <label className="cortex-choice" key={id}>
-          <button type="button" role="radio" className="cortex-radio" data-state={view === id ? 'checked' : 'unchecked'} aria-checked={view === id} onClick={() => { setView(id); setResult('') }}><span className="cortex-radio__indicator" /></button><span>{label}</span>
-        </label>)}
-      </div>
+      <RadioGroup label="Tasks view" options={views} value={view} onChange={id => { setView(id); setResult('') }} />
     </div>}
-    {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase} project_name={projectNameOf(selected.project_path)} position={position}
+    {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase} project_name={projectNameOf(selected.project_path)}
       onBack={() => { setSelectedId(null); setResult('') }} onStep={step}
       onRevise={edit => setResult(showcase.reviseSpecification(selected.task_id, edit))} onSaveMeta={(lane, milestone) => setResult(showcase.saveMeta(selected.task_id, lane, milestone))} />}
     {selected === null && view === 'efficiency' && <div className="synapse-tasks__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
@@ -111,7 +108,8 @@ export function TaskBoard({ initialTaskId }: { initialTaskId: number | null }) {
       <div className="synapse-tasks__scroll">
         <div className="cortex-task-board" aria-label="Tasks">
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
-          {shown.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_matches}</span>}
+          {response === null && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_response}</span>}
+          {response !== null && shown.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_matches}</span>}
           {shown.map(task => <TaskListRow key={task.task_id} task={task} project_name={projectNameOf(task.project_path)} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
         </div>
       </div>

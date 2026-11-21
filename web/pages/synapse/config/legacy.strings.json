@@ -36,6 +36,7 @@
     "idle": "Select tasks to see actions.",
     "no_attention": "No tasks need attention.",
     "no_matches": "No matching tasks.",
+    "no_response": "No response is supplied for this request.",
     "context": "Current task context",
     "blocker": "Blocker",
     "next_step": "Next step",

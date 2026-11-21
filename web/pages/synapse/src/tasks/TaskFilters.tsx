@@ -1,14 +1,15 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import '../styles/tasks.css'
+import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { readTaskAttention } from './readers/taskAttentionReader'
 import { readTaskFilterOptions } from './readers/taskFilterOptionsReader'
 import { readTaskMatrix } from './readers/taskMatrixReader'
 import { statusText } from './taskPresentation'
-import type { TaskBoardLaneTotal, TaskListRequest } from './types'
+import type { TaskBoardLaneTotal, TaskListRequest, TaskListResponse } from './types'
 
 interface TaskFiltersProps {
   request: TaskListRequest
-  page: { page: number; page_size: number; total: number }
+  page: Pick<TaskListResponse, 'page' | 'page_size' | 'total'> | null
   allShownTicked: boolean
   onRequest: (request: TaskListRequest) => void
   onTickShown: () => void
@@ -27,17 +28,12 @@ function BoardLane({ lane }: { lane: TaskBoardLaneTotal }) {
 
 /** The status filter, search and tick control of the list, with the served board lane and attention totals. */
 export function TaskFilters({ request, page, allShownTicked, onRequest, onTickShown }: TaskFiltersProps) {
-  const statuses = readTaskFilterOptions().statuses
+  const statusOptions: readonly RadioOption<string | null>[] = [{ id: null, label: 'all' }, ...readTaskFilterOptions().statuses.map(status => ({ id: status, label: statusText(status) }))]
   const lanes = readTaskMatrix().board_lane_totals
   const attention = Object.entries(readTaskAttention().counts)
   return <>
     <div className="synapse-tasks__filters">
-      <div role="radiogroup" aria-label="Task status" data-segmented="true" className="cortex-radio-group">
-        {[null, ...statuses].map(status => <label className="cortex-choice" key={status ?? 'all'}>
-          <button type="button" role="radio" className="cortex-radio" data-state={request.status === status ? 'checked' : 'unchecked'} aria-checked={request.status === status} onClick={() => onRequest({ ...request, status })}><span className="cortex-radio__indicator" /></button>
-          <span>{status === null ? 'all' : statusText(status)}</span>
-        </label>)}
-      </div>
+      <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
       <div className="synapse-tasks__search">
         <span aria-hidden="true" className="synapse-tasks__search-mark">⌕</span>
         <input className="cortex-input" data-slot="input" data-compact="true" value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
@@ -50,7 +46,7 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
         <summary className="cortex-task-history__heading">Attention counts</summary>
         <div className="synapse-tasks__totals">{attention.map(([name, value]) => <ServedTotal key={name} name={name.replaceAll('_', ' ')} value={value} warn={attentionCounts.has(name)} />)}</div>
       </details>
-      <span className="synapse-tasks__served">Captured page {page.page} · {page.page_size} per page · {page.total} tasks in the project</span>
+      {page !== null && <span className="synapse-tasks__served">Captured page {page.page} · {page.page_size} per page · {page.total} matching</span>}
     </div>
   </>
 }
