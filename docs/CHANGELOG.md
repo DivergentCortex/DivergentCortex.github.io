@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.082] - Pop-outs stylesheet reads Foundation type tokens
+### Pop-outs stylesheet reads Foundation type tokens
+
+popouts.css takes the row title size from --cortex-text-body and the section title size from --cortex-text-panel-title instead of rem literals; the rendered sizes are unchanged.
+
 ## [2026.11.20.081] - Empty roster message states when the total is not verified
 ### Empty roster message states when the total is not verified
 
