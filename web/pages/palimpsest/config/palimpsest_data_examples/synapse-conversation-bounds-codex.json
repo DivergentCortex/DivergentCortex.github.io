@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "source": "codex",
+      "conversation_id": "01a0a601-131d-75b2-8daa-5fea74985e78",
+      "first_line_at": "2026-09-15T16:58:03.449Z",
+      "last_line_at": "2026-09-15T16:58:03.770Z"
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

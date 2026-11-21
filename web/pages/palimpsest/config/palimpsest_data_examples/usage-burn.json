@@ -1,0 +1,120 @@
+{
+  "scope": {
+    "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+    "attribution_basis": "exact_cwd"
+  },
+  "windows": [
+    {
+      "provider": "anthropic",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 44931633,
+      "evidence_class": "provider_reported",
+      "window_minutes": 5,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 26655192.5,
+      "baseline_mean_tokens": 9711091.606318347,
+      "baseline_sample_count": 823,
+      "source_latest_ts_epoch": 1795228663873
+    },
+    {
+      "provider": "anthropic",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 44931633,
+      "evidence_class": "provider_reported",
+      "window_minutes": 10,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 51318537.9,
+      "baseline_mean_tokens": 17681921.221238937,
+      "baseline_sample_count": 452,
+      "source_latest_ts_epoch": 1795228663873
+    },
+    {
+      "provider": "anthropic",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 44931633,
+      "evidence_class": "provider_reported",
+      "window_minutes": 30,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 135154906.89999998,
+      "baseline_mean_tokens": 44649320.62569832,
+      "baseline_sample_count": 179,
+      "source_latest_ts_epoch": 1795228663873
+    },
+    {
+      "provider": "openai",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 27872077,
+      "evidence_class": "provider_reported",
+      "window_minutes": 5,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 18530237.599999987,
+      "baseline_mean_tokens": 5288773.694835681,
+      "baseline_sample_count": 213,
+      "source_latest_ts_epoch": 1795245723429
+    },
+    {
+      "provider": "openai",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 27872077,
+      "evidence_class": "provider_reported",
+      "window_minutes": 10,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 29387458,
+      "baseline_mean_tokens": 8599303.79389313,
+      "baseline_sample_count": 131,
+      "source_latest_ts_epoch": 1795245723429
+    },
+    {
+      "provider": "openai",
+      "burn_ratio": 0,
+      "event_count": 0,
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "source_age_ms": 27872077,
+      "evidence_class": "provider_reported",
+      "window_minutes": 30,
+      "comparison_state": "stale",
+      "cache_read_tokens": 0,
+      "baseline_p95_tokens": 60416904.89999999,
+      "baseline_mean_tokens": 18775146.616666667,
+      "baseline_sample_count": 60,
+      "source_latest_ts_epoch": 1795245723429
+    }
+  ],
+  "coverage": {
+    "providers": [
+      "anthropic",
+      "openai"
+    ],
+    "event_source": "api.usage_events",
+    "baseline_days": 7
+  },
+  "as_of_epoch": 1795273595506,
+  "schema_version": 1
+}
