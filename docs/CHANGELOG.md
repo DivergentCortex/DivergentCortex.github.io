@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.081] - Empty roster message states when the total is not verified
+### Empty roster message states when the total is not verified
+
+FleetBoard adds the same qualifier to the empty roster message that the empty task message carries: when the supplied response is incomplete, it says it does not verify that there are no agents.
+
 ## [2026.11.20.080] - Synapse Tasks styles read Foundation tokens and the ledger filter selects a supplied response
 Synapse Tasks styles read Foundation tokens and the ledger filter selects a supplied response
 
