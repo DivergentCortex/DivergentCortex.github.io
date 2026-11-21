@@ -23,6 +23,8 @@ The six consolidated files contain operational captures and must not be publishe
 | `list_views` (tasks.json) | the tasks list call with any of `status`, `project_path` and `query` | the parameters present, in the order `status`, `project_path`, `query`, joined by `&`: `status=<value>`, `status=<value>&project_path=<path>`, `project_path=<path>`, `query=<text>` | `{ ok, items, page, page_size, total }` as `list` carries it. `items` are the captured page-1 task records with that status (and project); `total` is the number of records in that supplied set, not a project-wide count. `query=#2056` and `query=2056` return the one task the `detail` capture holds. Only the captured project has task records, so any other `project_path`, any other status and any other query text has no supplied response |
 | `agent_details` | the agent detail call | `agent_id` | `{ ok, agent_id, tokens, tasks: { items, returned, available, complete, continuation } }`; `tokens` is the captured `tokens` item for that agent or `null`, `tasks.items` are the captured task records the agent owns or executes |
 
+`legacy.popouts.json` carries one authored key for the Advisor pop-out, `advisor`: `{ messages: [{ sender, color, kind, tone, forYou?, hasShot?, time, body }], attention: [{ tone, meta, text }], authority: [{ key, label }] }`, copied from the data written in Synapse Pop-outs.dc.html. The starting state of each authority switch is `defaults['<key>']`. These are example values, as the mockup labels them.
+
 The two showcase agents added to the roster (`activity_reason.code` of `showcase_sample`) are sample state, not live fleet state. A missing key is shown by the page as a missing supplied response, never filled in.
 
 ## Historical configuration guide

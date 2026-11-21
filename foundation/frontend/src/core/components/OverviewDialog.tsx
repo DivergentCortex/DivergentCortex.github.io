@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import './OverviewModal.css'
 
-/** An overview leaves the surrounding site navigation available. */
-export function OverviewDialog({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+interface OverviewDialogProps { title: string; subtitle?: string; footer?: ReactNode; children: ReactNode; onClose: () => void }
+
+/** An overview leaves the surrounding site navigation available. The subtitle sits beside the title and the footer under the body. */
+export function OverviewDialog({ title, subtitle, footer, children, onClose }: OverviewDialogProps) {
   const panel = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
   close.current = onClose
@@ -33,11 +35,13 @@ export function OverviewDialog({ title, children, onClose }: { title: string; ch
     <div ref={panel} className="cortex-overview" role="dialog" aria-labelledby="overview-title" tabIndex={-1}>
       <div className="cortex-overview__head">
         <h2 className="cortex-overview__title" id="overview-title">{title}</h2>
+        {subtitle && <span className="cortex-overview__subtitle">{subtitle}</span>}
         <div className="cortex-overview__tools">
           <button className="cortex-overview__close" type="button" onClick={onClose} aria-label="Close">×</button>
         </div>
       </div>
       <div className="cortex-overview__body">{children}</div>
+      {footer && <footer className="cortex-overview__foot">{footer}</footer>}
     </div>
   </>
 }

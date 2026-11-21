@@ -13,3 +13,10 @@
 .synapse-popouts__row-head { align-items: center; }
 .synapse-popouts__row-title { font-family: var(--cortex-font-sans); font-size: 0.9375rem; }
 .synapse-popouts__row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.synapse-popouts__advisor { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
+.synapse-popouts__advisor-conversation { flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
+.synapse-popouts__advisor-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.synapse-popouts__card-body { padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
+.synapse-popouts__advisor-actions { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
+.synapse-popouts__spacer { flex: 1; }

@@ -4,4 +4,8 @@
   --synapse-stripe-slate: #4a5470;
   --synapse-ink-quiet: #e8e6f5;
   --synapse-surface-floor: #09090e;
+  --synapse-tile-top: #1c1d26;
+  --synapse-tile-bottom: #0e0f15;
+  --synapse-tile-stuck-top: #2e1019;
+  --synapse-tile-stuck-bottom: #160a10;
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.11.20.071] - Advisor view reads its starting switch states by key and the Pop-outs config documents the advisor key
+Advisor view reads its starting switch states by key and the Pop-outs config documents the advisor key
+
+The authority switches take their starting state from the configured defaults by each switch's key, and config/README.md describes the advisor key in legacy.popouts.json.
+
+## [2026.11.20.070] - Pop-outs Advisor view built from Synapse Pop-outs.dc.html
+Pop-outs Advisor view built from Synapse Pop-outs.dc.html
+
+- New src/popouts/AdvisorView.tsx and AdvisorComposer.tsx copy the mockup's Advisor body (lines 62-112) and footer composer (lines 321-330) on Foundation classes; popouts.css gains the inline layout declarations as synapse-popouts__advisor classes; the conversation, attention list and authority labels are the new `advisor` key in config/legacy.popouts.json, copied from the mockup script, with starting switch states from `defaults`.
+- Foundation OverviewDialog takes optional subtitle and footer props, rendered in the mockup's cortex-overview__subtitle and cortex-overview__foot positions; existing callers are unchanged.
+- mockup-values.css adds the mockup's default and stuck agent tile gradient stops.
+
 ## [2026.11.20.069] - Threads and Fleet ported from the mockup's inline declarations
 ### Threads and Fleet ported from the mockup's inline declarations
 
