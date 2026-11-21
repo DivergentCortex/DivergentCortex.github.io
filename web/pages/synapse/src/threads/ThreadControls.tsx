@@ -1,3 +1,5 @@
+import '../styles/threads.css'
+
 export type ThreadFilter = 'all' | 'mine' | 'response' | 'decisions'
 export type ThreadOrder = 'newest' | 'oldest'
 

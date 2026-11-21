@@ -1,0 +1,59 @@
+/* Declarations of Synapse Watch.dc.html's Threads section, hand-off bar, message editors, composer and project lanes that Foundation has no class for. The mockup's rgba values are written as colour-mix of the Foundation token they are made from; the one value no token carries is --synapse-surface-floor (mockup-values.css). */
+
+.synapse-threads, .synapse-lane { background: linear-gradient(160deg, color-mix(in srgb, var(--cortex-surface) 92%, transparent), color-mix(in srgb, var(--synapse-surface-floor) 94%, transparent)); border-radius: var(--cortex-radius-md); }
+.synapse-threads { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; box-shadow: 0 12px 28px color-mix(in srgb, var(--cortex-void) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 5%, transparent); }
+
+.synapse-threads__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px 10px; }
+.synapse-threads__heading h1 { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) 1.375rem / 1.2 var(--cortex-font-display); }
+.synapse-threads__heading .cortex-radio-group { flex-wrap: wrap; }
+.synapse-threads__order { margin-inline-start: auto; }
+.synapse-threads__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cortex-space-sm); min-height: 0; overflow-y: auto; padding: 6px 8px 10px; }
+.synapse-threads__messages .cortex-row-list { gap: var(--cortex-space-sm); }
+.synapse-thread-new { color: var(--cortex-far-sodium); }
+
+.synapse-threads .cortex-row__actions [role='group'] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.synapse-handoff { display: flex; flex-direction: column; gap: 6px; margin: 0 16px 10px; padding: var(--cortex-space-sm) 10px; border-radius: var(--cortex-radius-md); background: linear-gradient(155deg, var(--cortex-void), var(--cortex-background)); box-shadow: inset 0 2px 8px color-mix(in srgb, var(--cortex-void) 90%, transparent), 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
+.synapse-handoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.synapse-handoff__spacer { flex: 1; }
+.synapse-handoff__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 14px; color: var(--cortex-mist); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-handoff__legend > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.synapse-handoff__note { color: var(--cortex-steel-bright); white-space: normal; }
+.synapse-handoff__swatch { width: 10px; height: 10px; border-radius: var(--cortex-radius-sm); }
+.synapse-handoff__swatch[data-state='unsent'] { box-shadow: inset 0 1px 3px color-mix(in srgb, var(--cortex-void) 90%, transparent), 0 0 0 1px var(--cortex-blue-ash); }
+.synapse-handoff__swatch[data-state='staged'] { background: var(--cortex-threshold-luminous); }
+.synapse-handoff__swatch[data-state='sent'] { background: var(--cortex-blue-ash); }
+
+.synapse-export { display: flex; flex-direction: column; gap: 6px; padding: 0 16px 10px; }
+.synapse-export > div { display: flex; justify-content: space-between; gap: var(--cortex-space-sm); color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-export .cortex-composer { flex: 1; min-width: 0; }
+
+.synapse-row-editor { display: flex; flex-direction: column; gap: 6px; }
+.synapse-row-editor > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-row-editor .cortex-input { flex: 1 1 180px; min-width: 0; width: auto; }
+.synapse-row-editor--delete { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); padding: 6px var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); background: var(--cortex-status-critical-deep); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-row-editor--delete > span { color: var(--cortex-status-critical-bright); }
+.synapse-row-editor--delete .cortex-input { flex-basis: 160px; }
+.synapse-row-editor--delete > div { display: contents; }
+
+.synapse-composer { display: flex; flex-direction: column; gap: var(--cortex-space-sm); padding: 12px 16px 14px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }
+.synapse-composer__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-composer__controls .cortex-select { width: auto; max-width: 14rem; }
+.synapse-composer__controls .cortex-input { flex: 0 1 220px; min-width: 0; width: auto; }
+.synapse-composer__entry { display: flex; align-items: flex-end; gap: 10px; }
+.synapse-composer__entry .cortex-composer { flex: 1; min-width: 0; }
+.synapse-composer__link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-composer__link-label { color: var(--cortex-threshold-bloom); }
+.synapse-composer__link-topic { color: var(--synapse-ink-quiet); }
+.synapse-composer__note { color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
+
+.synapse-lanes { position: relative; display: flex; flex: 1; gap: 14px; min-height: 0; overflow-x: auto; align-items: flex-start; }
+.synapse-lane { display: flex; flex: 0 0 340px; flex-direction: column; min-width: 0; max-height: max(560px, calc(100dvh - 150px)); box-shadow: 0 12px 28px color-mix(in srgb, var(--cortex-void) 55%, transparent), inset 0 2px 0 var(--lane-hue); }
+.synapse-lane__header { display: flex; flex-direction: column; gap: 2px; padding: 14px 14px var(--cortex-space-sm); color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-lane__header > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cortex-space-sm); }
+.synapse-lane__header h2 { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) 1.25rem / 1.2 var(--cortex-font-display); overflow-wrap: anywhere; }
+.synapse-lane__agents { display: flex; flex-direction: column; gap: 1px; padding: 0 var(--cortex-space-sm) var(--cortex-space-sm); }
+.synapse-lane__agent { display: flex; align-items: center; gap: var(--cortex-space-sm); width: 100%; padding: 5px 6px; border: 0; border-radius: var(--cortex-radius-sm); background: transparent; color: inherit; font: var(--cortex-text-label) var(--cortex-font-mono); text-align: left; }
+.synapse-lane__agent:hover { background: color-mix(in srgb, var(--cortex-threshold-luminous) 7%, transparent); }
+.synapse-lane__agent > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.synapse-lane__messages { display: flex; flex: 1; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; padding: 6px var(--cortex-space-sm) 10px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }

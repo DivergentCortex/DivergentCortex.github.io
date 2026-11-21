@@ -57,7 +57,7 @@ export function ThreadMessages({ response, project_path = null, topic = null, fi
       (filter === 'decisions' && ['decision', 'proposal', 'steering'].includes(message.kind ?? ''))))
   const ordered = order === 'newest' ? visible : [...visible].reverse()
   return (
-    <section aria-label="Thread messages">
+    <section className="synapse-threads__messages" aria-label="Thread messages">
       {!response.complete && <p>{response.returned} of {response.available} messages shown</p>}
       {ordered.length === 0 && <p>No messages in the captured page match this selection.</p>}
       <div className="cortex-row-list">
@@ -102,7 +102,7 @@ export function ThreadMessages({ response, project_path = null, topic = null, fi
               </div>}
               {editing === message.message_id && <div className="synapse-row-editor"><textarea className="cortex-textarea" rows={4} aria-label="Revise message" value={draft} onChange={e => setDraft(e.target.value)} /><div><Button variant="primary" size="small" onClick={() => { setEdits(previous => ({ ...previous, [message.message_id]: draft })); setEditing(null) }}>Save revision</Button> <Button variant="quiet" size="small" onClick={() => setEditing(null)}>Cancel</Button></div></div>}
               {renaming === message.message_id && <div className="synapse-row-editor"><input className="cortex-input" aria-label="Thread title" value={draft} onChange={e => setDraft(e.target.value)} /><div><Button variant="primary" size="small" onClick={() => { setTitles(previous => ({ ...previous, [threadKey(message)]: draft })); setRenaming(null) }}>Save title</Button> <Button variant="quiet" size="small" onClick={() => setRenaming(null)}>Cancel</Button></div></div>}
-              {deleting === message.message_id && <div className="synapse-row-editor"><span>Delete thread “{titles[threadKey(message)] ?? message.topic}” and every message in it?</span><input className="cortex-input" placeholder="Reason (required)" aria-label="Reason for deleting the thread" value={reason} onChange={e => setReason(e.target.value)} /><div><Button variant="destructive" size="small" disabled={!reason.trim()} onClick={() => { setDeleted(previous => new Set([...previous, threadKey(message)])); setDeleting(null) }}>Delete thread</Button> <Button variant="quiet" size="small" onClick={() => setDeleting(null)}>Cancel</Button></div></div>}
+              {deleting === message.message_id && <div className="synapse-row-editor synapse-row-editor--delete"><span>Delete thread “{titles[threadKey(message)] ?? message.topic}” and every message in it?</span><input className="cortex-input" placeholder="Reason (required)" aria-label="Reason for deleting the thread" value={reason} onChange={e => setReason(e.target.value)} /><div><Button variant="destructive" size="small" disabled={!reason.trim()} onClick={() => { setDeleted(previous => new Set([...previous, threadKey(message)])); setDeleting(null) }}>Delete thread</Button> <Button variant="quiet" size="small" onClick={() => setDeleting(null)}>Cancel</Button></div></div>}
             </div>
           </article>
         ))}
