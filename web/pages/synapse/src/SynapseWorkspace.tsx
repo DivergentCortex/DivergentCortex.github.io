@@ -5,7 +5,7 @@ import { Button } from '../../../../foundation/frontend/src/core/components/Butt
 import { StatusIcon } from '../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
 import site from '../../../config/site.json'
 import demoStatus from '../config/demo-status.json'
-import { showcaseCaptures } from './data/showcaseData'
+import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
 import { SynapseThreads } from './threads/SynapseThreads'
 import type { ThreadMessage, ThreadMessageResponse } from './threads/ThreadMessages'
 import { ThreadControls, type ThreadFilter, type ThreadOrder } from './threads/ThreadControls'
@@ -114,7 +114,7 @@ export function SynapseWorkspace() {
       {modal !== null && <OverviewDialog title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal} subtitle={modal === 'advisor' ? readAdvisorMeta().subtitle : undefined} footer={modal === 'advisor' ? <AdvisorComposer /> : undefined} onClose={() => { setModal(null); setTask(null) }}>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
         {modal === 'fleet' && <FleetBoard rosterViews={rosterViews} details={agentDetails} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
-        {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} />}
+        {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView />}
         {!['tasks', 'fleet', 'performance', 'system', 'advisor'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
