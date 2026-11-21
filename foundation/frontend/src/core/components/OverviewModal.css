@@ -1,5 +1,7 @@
 .cortex-overview-backdrop { position: fixed; inset: 0; z-index: var(--cortex-layer-scrim); background: var(--cortex-scrim); backdrop-filter: blur(var(--cortex-space-xs)); }
+.cortex-overview-backdrop[data-pass-through] { pointer-events: none; }
 .cortex-overview {
+  border: 0;
   --overview-gutter: calc(var(--cortex-space-lg) + var(--cortex-space-xs));
   --overview-width: 1180px;
   position: fixed; inset: 0; z-index: var(--cortex-layer-overlay); display: flex; flex-direction: column; width: min(100% - 2 * var(--overview-gutter), var(--overview-width)); height: calc(100dvh - 2 * var(--overview-gutter)); margin: auto; border-radius: var(--cortex-radius-panel); background: var(--cortex-panel-surface); box-shadow: var(--cortex-panel-depth), inset 0 var(--cortex-stripe) 0 var(--overview-accent, var(--cortex-threshold-luminous)); color: var(--cortex-text-primary); font-family: var(--cortex-font-sans);

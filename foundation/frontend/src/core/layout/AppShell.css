@@ -46,6 +46,7 @@
    (bevel, depth, lift) and its light bar shows; pressed it sinks into the recess. The current page stays lit. */
 .app-shell__sidebar .app-shell__link { margin-inline: var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); transition: color var(--cortex-motion-fast) var(--cortex-ease-out), background var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out), transform var(--cortex-motion-fast) var(--cortex-ease-out); }
 .app-shell__sidebar .app-shell__link + .app-shell__link { margin-block-start: var(--cortex-space-xs); }
+button.app-shell__link { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; }
 .app-shell__link:hover { color: var(--cortex-text-primary); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth-hover); transform: translateY(var(--cortex-control-lift)); }
 .app-shell__link:hover::before { opacity: 0.7; transform: none; }
 .app-shell__link:active { background: var(--cortex-control-recess); box-shadow: var(--cortex-control-inset); transform: translateY(var(--cortex-control-press)); }
