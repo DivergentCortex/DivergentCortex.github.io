@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.088] - Project lanes read supplied roster and messages responses, and thread rows drop the unsourced reference chips
+### Project lanes read supplied roster and messages responses, and thread rows drop the unsourced reference chips
+
+ProjectLanes looks up the roster response and the messages response supplied for each project instead of filtering agents and messages by project and cutting the list to five rows in the browser; a project with no supplied response shows that its response is not supplied, and the lane lists the whole supplied response with its completeness line. The reference chips added to thread rows are removed because the mockup has no element for them and the served ref fields carry no mockup wording; the meta line stays.
+
 ## [2026.11.20.087] - Thread rows show the served meta line and reference chips
 ### Thread rows show the served meta line and reference chips
 
