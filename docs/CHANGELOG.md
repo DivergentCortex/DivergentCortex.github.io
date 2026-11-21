@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.20.103] - Update Synapse configuration index
+Update Synapse configuration index
+
+Describe the current area guide and retain the response-key link.
+
+## [2026.11.20.102] - Correct Synapse area guide reference
+Correct Synapse area guide reference
+
+Identify its current capture and showcase-slice documentation.
+
+## [2026.11.20.101] - Update Synapse response key inventory
+Update Synapse response key inventory
+
+Include the supplied showcase response views without describing them as live API results.
+
 ## [2026.11.20.100] - Correct the card help index
 Correct the card help index
 
