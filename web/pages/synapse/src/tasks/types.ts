@@ -71,6 +71,7 @@ export interface TaskAttentionResponse {
 export interface TaskBoardLaneTotal { board_lane: string; task_count: number }
 
 export interface TaskMatrixQuarter {
+  project_path: string
   quarter_label: string
   quarter_ordinal: number
   matrix_session_id: number

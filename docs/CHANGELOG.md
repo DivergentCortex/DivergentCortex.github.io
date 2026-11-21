@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.105] - Roadmap milestone rows carry their served project path
+Roadmap milestone rows carry their served project path
+
+Each milestone row in the Roadmap pop-out shows its served project_path as the cell tooltip, so the five repeated Quarter groups can be told apart without a lookup or any new element.
+
 ## [2026.11.20.104] - Correct card help handoff reference
 Correct card help handoff reference
 
