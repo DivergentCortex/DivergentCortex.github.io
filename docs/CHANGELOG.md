@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.073] - Fleet tiles take the mockup tile values and the Pop-outs stylesheet carries every declaration
+### Fleet tiles take the mockup tile values and the Pop-outs stylesheet carries every declaration
+
+fleet.css reads the default and stuck tile gradients from mockup-values.css and the default tile shadow from the mockup, and stalled agents take the stuck tile through a data-activity attribute copied from the served activity. popouts.css carries every inline declaration of Synapse Pop-outs.dc.html that Foundation has no class for, for all of its views, instead of only the views React renders.
+
 ## [2026.11.20.072] - Fleet responses keep the capture's completeness
 ### Fleet responses keep the capture's completeness
 

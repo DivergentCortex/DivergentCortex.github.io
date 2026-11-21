@@ -109,7 +109,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
     {groups.map(group => <section className="cortex-overview__group" key={group.project_path} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <div className="cortex-overview__grid">
-      {group.items.map(item => <article className="cortex-fleet-card" key={item.agent_id} data-selected={selected.has(item.agent_id)} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
+      {group.items.map(item => <article className="cortex-fleet-card" key={item.agent_id} data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? 'Not reported'}</span></span>
