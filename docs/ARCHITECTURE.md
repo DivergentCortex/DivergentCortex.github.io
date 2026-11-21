@@ -11,6 +11,8 @@ The checkout contains a root HTML portal and React and TypeScript page sources u
 - **MyelinDrite** reads its mock registry, projects, and agents from `web/pages/myelindrite/config/`. Its endpoint stand-in also contains example providers and seats; it does not launch agents.
 - **Axon** is a standalone mockup under `web/pages/axon/mockup/`.
 
+Synapse's `src/` holds the React entry and page composition, with `boards/`, `threads/` and `data/` for their respective features and readers. Its `config/`, `tests/` and reference `mockup/` remain at the Synapse base.
+
 The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
 
 ## Publishing
