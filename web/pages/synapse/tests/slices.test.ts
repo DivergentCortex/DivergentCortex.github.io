@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { capturedSlice, type SynapseCaptures, type SynapseSource } from '../slices.ts'
+import { capturedSlice, type SynapseCaptures, type SynapseSource } from '../src/data/slices.ts'
 
 const views: Record<SynapseSource, readonly string[]> = {
   tasks: ['list', 'attention', 'lanes', 'filter_options', 'matrix', 'detail'],
