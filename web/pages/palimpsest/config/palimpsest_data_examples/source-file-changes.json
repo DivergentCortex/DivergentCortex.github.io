@@ -1,0 +1,910 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "observed_at": "2026-11-21T07:29:08.576Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.max_matches",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T03:12:07.111Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.task_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T03:08:03.858Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pageSize",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T03:01:18.774Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.ref_b",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T03:01:18.774Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.ref_a",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:51:52.469Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.types",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 8 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:51:52.469Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pageId",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 9 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:11:13.790Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.filePath",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 5 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:09:07.629Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.ignoreCache",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped boolean on 22 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:09:07.629Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.viewport",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:09:07.629Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.prefersReducedMotion",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:09:07.629Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pageId",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 90 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:06:50.416Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.caseSensitive",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:05:35.636Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.rev",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T02:01:14.718Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.format",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:59:10.838Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.changelog_path",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:57:53.136Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.newString",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 3 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:57:53.136Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.oldString",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 3 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:57:28.095Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.height",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:57:28.094Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.width",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:45:22.095Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.repeat",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:36:14.749Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.duration",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped number on 10 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:35:08.823Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.onlyErrors",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped boolean on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:33:11.505Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pathspec",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:32:52.804Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.coordinate",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped array on 9 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:30:25.384Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.action_summary",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 18 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:29:36.480Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.save_to_disk",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped boolean on 30 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:27:36.078Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.text",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 77 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:27:31.003Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.tabId",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped number on 166 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:27:25.547Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.createIfEmpty",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped boolean on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:25:37.906Z",
+      "source": "claude_context",
+      "file_path": "/home/savage-henry/.palimpsest/live/claude-context-20261121.jsonl",
+      "change_kind": "identity_changed",
+      "file_generation_id": 1124298,
+      "generation_no": 2,
+      "detail": null
+    },
+    {
+      "observed_at": "2026-11-21T01:01:31.864Z",
+      "source": "codex",
+      "file_path": "payload.item.script_path",
+      "change_kind": "new_key",
+      "file_generation_id": 1124279,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T01:01:31.864Z",
+      "source": "codex",
+      "file_path": "payload.item.plugin_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124279,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-21T00:38:41.872Z",
+      "source": "anthropic_usage",
+      "file_path": "/home/savage-henry/.palimpsest/live/anthropic-usage-20261121.jsonl",
+      "change_kind": "identity_changed",
+      "file_generation_id": 1124282,
+      "generation_no": 2,
+      "detail": null
+    },
+    {
+      "observed_at": "2026-11-20T23:26:38.842Z",
+      "source": "codex",
+      "file_path": "payload.item.environmentId",
+      "change_kind": "new_key",
+      "file_generation_id": 1124293,
+      "generation_no": null,
+      "detail": "unmapped string on 8 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T22:56:56.133Z",
+      "source": "claude_code",
+      "file_path": "records[].source",
+      "change_kind": "new_key",
+      "file_generation_id": 1124444,
+      "generation_no": null,
+      "detail": "unmapped object on 308 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T22:26:25.631Z",
+      "source": "claude_code",
+      "file_path": "records[].touched",
+      "change_kind": "new_key",
+      "file_generation_id": 1124247,
+      "generation_no": null,
+      "detail": "unmapped object on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T22:22:04.763Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pid",
+      "change_kind": "new_key",
+      "file_generation_id": 1124238,
+      "generation_no": null,
+      "detail": "unmapped string on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T22:19:31.376Z",
+      "source": "codex",
+      "file_path": "payload.guardian_history[].tools",
+      "change_kind": "new_key",
+      "file_generation_id": 1124277,
+      "generation_no": null,
+      "detail": "unmapped array on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T22:19:31.376Z",
+      "source": "codex",
+      "file_path": "payload.replacement_history[].encrypted_content",
+      "change_kind": "new_key",
+      "file_generation_id": 1124277,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:29:28.885Z",
+      "source": "claude_code",
+      "file_path": "records[].no_message",
+      "change_kind": "new_key",
+      "file_generation_id": 1124444,
+      "generation_no": null,
+      "detail": "unmapped boolean on 164 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:23:28.891Z",
+      "source": "claude_code",
+      "file_path": "records[].mark_sent_by",
+      "change_kind": "new_key",
+      "file_generation_id": 1124155,
+      "generation_no": null,
+      "detail": "unmapped string on 193 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:22:17.255Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.max_results",
+      "change_kind": "new_key",
+      "file_generation_id": 1124224,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:22:01.208Z",
+      "source": "claude_code",
+      "file_path": "codes",
+      "change_kind": "new_key",
+      "file_generation_id": 1124223,
+      "generation_no": null,
+      "detail": "unmapped array on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:21:54.520Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.file_pattern",
+      "change_kind": "new_key",
+      "file_generation_id": 1124224,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:21:45.893Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.ignore_case",
+      "change_kind": "new_key",
+      "file_generation_id": 1124228,
+      "generation_no": null,
+      "detail": "unmapped boolean on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:19:35.796Z",
+      "source": "claude_code",
+      "file_path": "attachment.hookKinds",
+      "change_kind": "new_key",
+      "file_generation_id": 1124444,
+      "generation_no": null,
+      "detail": "unmapped array on 176 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:19:35.795Z",
+      "source": "claude_code",
+      "file_path": "sessions[].via",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 7 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:19:35.795Z",
+      "source": "claude_code",
+      "file_path": "sessions[].id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 7 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:19:35.795Z",
+      "source": "claude_code",
+      "file_path": "sessions[].type",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 7 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:19:35.795Z",
+      "source": "claude_code",
+      "file_path": "sessions",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped array on 7 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:16:48.493Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.run_in_background",
+      "change_kind": "new_key",
+      "file_generation_id": 1124227,
+      "generation_no": null,
+      "detail": "unmapped string on 5 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.809Z",
+      "source": "claude_code",
+      "file_path": "records[].mcp_tool_name",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 4578 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.809Z",
+      "source": "claude_code",
+      "file_path": "records[].server",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped object on 4578 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.809Z",
+      "source": "claude_code",
+      "file_path": "records[].tool_use_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 4587 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.809Z",
+      "source": "claude_code",
+      "file_path": "records[].listed",
+      "change_kind": "new_key",
+      "file_generation_id": 1124442,
+      "generation_no": null,
+      "detail": "unmapped array on 725 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "records[].response_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124442,
+      "generation_no": null,
+      "detail": "unmapped string on 739 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "snapshot",
+      "change_kind": "new_key",
+      "file_generation_id": 1124444,
+      "generation_no": null,
+      "detail": "unmapped boolean on 191 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "records[].event_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124444,
+      "generation_no": null,
+      "detail": "unmapped string on 350 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "records[].tool_name",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 4629 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "records",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped array on 5683 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T21:04:26.808Z",
+      "source": "claude_code",
+      "file_path": "dataFlowOn",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped boolean on 24509 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T20:46:23.879Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.summary",
+      "change_kind": "new_key",
+      "file_generation_id": 1124247,
+      "generation_no": null,
+      "detail": "unmapped string on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T20:46:23.879Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.to",
+      "change_kind": "new_key",
+      "file_generation_id": 1124247,
+      "generation_no": null,
+      "detail": "unmapped string on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T20:44:06.847Z",
+      "source": "codex",
+      "file_path": "payload.replacement_history_metadata[].model_search_state",
+      "change_kind": "new_key",
+      "file_generation_id": 1124375,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T17:43:08.952Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.context",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T17:40:15.136Z",
+      "source": "codex",
+      "file_path": "metadata.model_search_state",
+      "change_kind": "new_key",
+      "file_generation_id": 1124377,
+      "generation_no": null,
+      "detail": "unmapped string on 4373 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T17:22:37.102Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.shell",
+      "change_kind": "new_key",
+      "file_generation_id": 1124184,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T16:52:22.819Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.cwd",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 3 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T16:50:04.959Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.endLine",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T16:50:04.959Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.startLine",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T16:49:17.852Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.project_path",
+      "change_kind": "new_key",
+      "file_generation_id": 1124224,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T16:19:10.460Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.offset",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 12 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:58:09.402Z",
+      "source": "claude_code",
+      "file_path": "wireIngestContext.{id}.cwd",
+      "change_kind": "new_key",
+      "file_generation_id": 1124172,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:58:09.402Z",
+      "source": "claude_code",
+      "file_path": "wireIngestContext.{id}",
+      "change_kind": "new_key",
+      "file_generation_id": 1124172,
+      "generation_no": null,
+      "detail": "unmapped object on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:33:04.519Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.include",
+      "change_kind": "new_key",
+      "file_generation_id": 1124155,
+      "generation_no": null,
+      "detail": "unmapped string on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:32:50.524Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.task_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124238,
+      "generation_no": null,
+      "detail": "unmapped string on 4 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:32:45.337Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.depth",
+      "change_kind": "new_key",
+      "file_generation_id": 1124163,
+      "generation_no": null,
+      "detail": "unmapped string on 3 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:32:41.933Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.allow_large",
+      "change_kind": "new_key",
+      "file_generation_id": 1124301,
+      "generation_no": null,
+      "detail": "unmapped boolean on 2 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:32:30.655Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.search_id",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 5 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:32:24.000Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.glob",
+      "change_kind": "new_key",
+      "file_generation_id": 1124297,
+      "generation_no": null,
+      "detail": "unmapped string on 8 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:26:04.158Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.timeout_ms",
+      "change_kind": "new_key",
+      "file_generation_id": 1124206,
+      "generation_no": null,
+      "detail": "unmapped string on 17 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T15:25:02.464Z",
+      "source": "claude_code",
+      "file_path": "attachment.tellsWhenToLoad",
+      "change_kind": "new_key",
+      "file_generation_id": 1124442,
+      "generation_no": null,
+      "detail": "unmapped boolean on 54 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-20T04:07:11.705Z",
+      "source": "codex",
+      "file_path": "/home/savage-henry/.codex/sessions/2026/11/12/rollout-2026-11-12T07-32-30-01a1d063-9697-7003-a16c-be26c9c024f4.jsonl",
+      "change_kind": "compressed",
+      "file_generation_id": 381274,
+      "generation_no": 1,
+      "detail": "now /home/savage-henry/.codex/sessions/2026/11/12/rollout-2026-11-12T07-32-30-01a1d063-9697-7003-a16c-be26c9c024f4.jsonl.zst; original indexed 13566022 bytes, 3173 lines"
+    },
+    {
+      "observed_at": "2026-11-20T00:53:37.066Z",
+      "source": "anthropic_usage",
+      "file_path": "/home/savage-henry/.palimpsest/live/anthropic-usage-20261120.jsonl",
+      "change_kind": "identity_changed",
+      "file_generation_id": 1123943,
+      "generation_no": 2,
+      "detail": null
+    },
+    {
+      "observed_at": "2026-11-20T00:40:03.342Z",
+      "source": "claude_context",
+      "file_path": "/home/savage-henry/.palimpsest/live/claude-context-20261120.jsonl",
+      "change_kind": "identity_changed",
+      "file_generation_id": 1123940,
+      "generation_no": 2,
+      "detail": null
+    },
+    {
+      "observed_at": "2026-11-19T23:40:21.480Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.function",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 59 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T23:36:39.359Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.max_length",
+      "change_kind": "new_key",
+      "file_generation_id": 1123925,
+      "generation_no": null,
+      "detail": "unmapped number on 11 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T23:35:45.838Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.max_length_per_page",
+      "change_kind": "new_key",
+      "file_generation_id": 1123925,
+      "generation_no": null,
+      "detail": "unmapped number on 16 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T23:35:45.838Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.urls",
+      "change_kind": "new_key",
+      "file_generation_id": 1123925,
+      "generation_no": null,
+      "detail": "unmapped array on 16 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:18:03.692Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.area",
+      "change_kind": "new_key",
+      "file_generation_id": 1123884,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:18:03.692Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.task_category",
+      "change_kind": "new_key",
+      "file_generation_id": 1123884,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:18:03.692Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.failure_mode",
+      "change_kind": "new_key",
+      "file_generation_id": 1123884,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:18:03.692Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.details",
+      "change_kind": "new_key",
+      "file_generation_id": 1123884,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:18:03.692Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.type",
+      "change_kind": "new_key",
+      "file_generation_id": 1124300,
+      "generation_no": null,
+      "detail": "unmapped string on 28 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:16:49.651Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.pid",
+      "change_kind": "new_key",
+      "file_generation_id": 1124442,
+      "generation_no": null,
+      "detail": "unmapped number on 5 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:13:02.258Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.revision_range",
+      "change_kind": "new_key",
+      "file_generation_id": 1124302,
+      "generation_no": null,
+      "detail": "unmapped string on 6 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T21:04:35.272Z",
+      "source": "claude_code",
+      "file_path": "aiTitle",
+      "change_kind": "missing_key",
+      "file_generation_id": 1122597,
+      "generation_no": null,
+      "detail": "mapped string last seen 2026-11-19 13:04 after 23691 lines; newer lines carry it no more"
+    },
+    {
+      "observed_at": "2026-11-19T21:04:04.863Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.params",
+      "change_kind": "new_key",
+      "file_generation_id": 1123883,
+      "generation_no": null,
+      "detail": "unmapped array on 1 lines; the adapter does not read it"
+    },
+    {
+      "observed_at": "2026-11-19T20:22:15.681Z",
+      "source": "claude_code",
+      "file_path": "wireToolInputs.{id}.head",
+      "change_kind": "new_key",
+      "file_generation_id": 1123819,
+      "generation_no": null,
+      "detail": "unmapped string on 1 lines; the adapter does not read it"
+    }
+  ],
+  "returned": 100,
+  "available": 2491,
+  "offset": 0,
+  "complete": false,
+  "next_offset": 100
+}
