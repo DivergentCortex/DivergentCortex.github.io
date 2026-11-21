@@ -70,9 +70,21 @@ export interface TaskAttentionResponse {
 
 export interface TaskBoardLaneTotal { board_lane: string; task_count: number }
 
+export interface TaskMatrixQuarter {
+  quarter_label: string
+  quarter_ordinal: number
+  matrix_session_id: number
+  total_tasks: number
+  resolved_tasks: number
+  progress_pct: number
+  is_complete: boolean
+  progression_status: string
+}
+
 export interface TaskMatrixResponse {
   ok: boolean
   project_path: string
+  quarters: TaskMatrixQuarter[]
   board_lane_totals: TaskBoardLaneTotal[]
 }
 

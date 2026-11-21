@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import './OverviewModal.css'
 
-interface OverviewDialogProps { title: string; view?: string; badge?: ReactNode; subtitle?: string; children: ReactNode; onClose: () => void }
+interface OverviewDialogProps { title: string; view?: string; badge?: ReactNode; subtitle?: string; foot?: ReactNode; children: ReactNode; onClose: () => void }
 
-/** An overview leaves the surrounding site navigation available. The badge and the subtitle sit beside the title, and a view name lets a page size one dialog through data-view. */
-export function OverviewDialog({ title, view, badge, subtitle, children, onClose }: OverviewDialogProps) {
+/** An overview leaves the surrounding site navigation available. The badge and the subtitle sit beside the title, a view name lets a page size one dialog through data-view, and a foot is the footer line under the body. */
+export function OverviewDialog({ title, view, badge, subtitle, foot, children, onClose }: OverviewDialogProps) {
   const panel = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
   close.current = onClose
@@ -42,6 +42,7 @@ export function OverviewDialog({ title, view, badge, subtitle, children, onClose
         </div>
       </div>
       <div className="cortex-overview__body">{children}</div>
+      {foot && <footer className="cortex-overview__foot">{foot}</footer>}
     </div>
   </>
 }
