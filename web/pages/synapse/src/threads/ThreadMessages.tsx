@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { projectColor, providerColor } from './threadAppearance'
 import type { ThreadFilter, ThreadOrder } from './ThreadControls'
 import '../../../../../foundation/frontend/src/core/components/Row.css'
@@ -29,8 +30,17 @@ export interface ThreadMessageResponse {
 }
 
 /** Thread rows use the same Foundation row treatment as the existing design. */
-export function ThreadMessages({ response, project_path = null, filter = 'all', order = 'newest', staged, onStage }: { response: ThreadMessageResponse; project_path?: string | null; filter?: ThreadFilter; order?: ThreadOrder; staged: ReadonlySet<number>; onStage: (message_id: number) => void }) {
+export function ThreadMessages({ response, project_path = null, topic = null, filter = 'all', order = 'newest', staged, sent = new Set(), read = new Set(), onStage, onReply }: { response: ThreadMessageResponse; project_path?: string | null; topic?: string | null; filter?: ThreadFilter; order?: ThreadOrder; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
+  const [edits, setEdits] = useState<Record<number, string>>({})
+  const [titles, setTitles] = useState<Record<string, string>>({})
+  const [deleted, setDeleted] = useState<ReadonlySet<string>>(() => new Set())
+  const [editing, setEditing] = useState<number | null>(null)
+  const [renaming, setRenaming] = useState<number | null>(null)
+  const [deleting, setDeleting] = useState<number | null>(null)
+  const [draft, setDraft] = useState('')
+  const [reason, setReason] = useState('')
+  const threadKey = (message: ThreadMessage) => JSON.stringify([message.project_path, message.topic])
 
   function toggle(message_id: number) {
     setExpanded(previous => {
@@ -41,7 +51,7 @@ export function ThreadMessages({ response, project_path = null, filter = 'all', 
     })
   }
 
-  const visible = response.items.filter(message => (project_path === null || message.project_path === project_path) &&
+  const visible = response.items.filter(message => !deleted.has(threadKey(message)) && (project_path === null || message.project_path === project_path) && (topic === null || message.topic === topic) &&
     (filter === 'all' || (filter === 'mine' && message.sender_id === 'operator') ||
       (filter === 'response' && !!message.response_requested) ||
       (filter === 'decisions' && ['decision', 'proposal', 'steering'].includes(message.kind ?? ''))))
@@ -54,8 +64,8 @@ export function ThreadMessages({ response, project_path = null, filter = 'all', 
         {ordered.map(message => (
           <article className="cortex-row" data-selected={staged.has(message.message_id)} data-open={expanded.has(message.message_id)}
             style={{ '--row-hue': projectColor(message.project_name) } as CSSProperties} key={message.message_id}>
-            <button type="button" className="cortex-select-box cortex-row__box" data-state={message.advisor_sent_at ? 'done' : staged.has(message.message_id) ? 'staged' : 'empty'}
-              aria-pressed={staged.has(message.message_id)} disabled={message.advisor_sent_at != null} aria-label={'Stage message ' + message.message_id} onClick={() => onStage(message.message_id)} />
+            <button type="button" className="cortex-select-box cortex-row__box" data-state={sent.has(message.message_id) ? 'done' : staged.has(message.message_id) ? 'staged' : 'empty'}
+              aria-pressed={staged.has(message.message_id)} aria-label={'Stage message ' + message.message_id} onClick={() => onStage(message.message_id)} />
             <div className="cortex-row__main">
               <div className="cortex-row__hit" role="button" tabIndex={0}
                 aria-expanded={expanded.has(message.message_id)}
@@ -75,16 +85,24 @@ export function ThreadMessages({ response, project_path = null, filter = 'all', 
                     {!!message.response_requested && <span className="cortex-tag" data-tone="warning">Response requested</span>}
                   </div>
                   <span className="cortex-row__end">
-                    {message.operator_unread && <span className="synapse-thread-new">● new</span>}
+                    {message.operator_unread && !read.has(message.message_id) && <span className="synapse-thread-new">● new</span>}
                     {message.created_at}
                     <span className="cortex-row__chev" aria-hidden="true">{expanded.has(message.message_id) ? '⌃' : '⌄'}</span>
                   </span>
                 </div>
                 <p className="cortex-row__body">
-                  {message.topic != null && <><span className="cortex-row__title">{message.topic}</span><span className="cortex-row__sep"> · </span></>}
-                  {message.body}
+                  {message.topic != null && <><span className="cortex-row__title">{titles[threadKey(message)] ?? message.topic}</span><span className="cortex-row__sep"> · </span></>}
+                  {edits[message.message_id] ?? message.body}
                 </p>
               </div>
+              {expanded.has(message.message_id) && <div className="cortex-row__actions">
+                {onReply && <div role="group" aria-label="Reply"><Button variant="quiet" size="small" onClick={() => onReply(message)}>Respond</Button></div>}
+                <div role="group" aria-label="This message"><span className="cortex-field-label">Message </span><Button variant="quiet" size="small" onClick={() => { setEditing(message.message_id); setDraft(edits[message.message_id] ?? message.body ?? '') }}>Edit</Button></div>
+                <div role="group" aria-label="Whole thread"><span className="cortex-field-label">Thread </span><Button variant="quiet" size="small" onClick={() => { setRenaming(message.message_id); setDraft(titles[threadKey(message)] ?? message.topic ?? '') }}>Rename</Button><Button variant="quiet" size="small" onClick={() => { setDeleting(message.message_id); setReason('') }}>Delete thread</Button></div>
+              </div>}
+              {editing === message.message_id && <div className="synapse-row-editor"><textarea className="cortex-textarea" rows={4} aria-label="Revise message" value={draft} onChange={e => setDraft(e.target.value)} /><div><Button variant="primary" size="small" onClick={() => { setEdits(previous => ({ ...previous, [message.message_id]: draft })); setEditing(null) }}>Save revision</Button> <Button variant="quiet" size="small" onClick={() => setEditing(null)}>Cancel</Button></div></div>}
+              {renaming === message.message_id && <div className="synapse-row-editor"><input className="cortex-input" aria-label="Thread title" value={draft} onChange={e => setDraft(e.target.value)} /><div><Button variant="primary" size="small" onClick={() => { setTitles(previous => ({ ...previous, [threadKey(message)]: draft })); setRenaming(null) }}>Save title</Button> <Button variant="quiet" size="small" onClick={() => setRenaming(null)}>Cancel</Button></div></div>}
+              {deleting === message.message_id && <div className="synapse-row-editor"><span>Delete thread “{titles[threadKey(message)] ?? message.topic}” and every message in it?</span><input className="cortex-input" placeholder="Reason (required)" aria-label="Reason for deleting the thread" value={reason} onChange={e => setReason(e.target.value)} /><div><Button variant="destructive" size="small" disabled={!reason.trim()} onClick={() => { setDeleted(previous => new Set([...previous, threadKey(message)])); setDeleting(null) }}>Delete thread</Button> <Button variant="quiet" size="small" onClick={() => setDeleting(null)}>Cancel</Button></div></div>}
             </div>
           </article>
         ))}

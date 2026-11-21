@@ -1,5 +1,14 @@
 import { useState, type CSSProperties } from 'react'
 import { providerColor } from '../threads/threadAppearance'
+import type { TaskRow } from './TaskBoard'
+import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
+
+const statusKeys: readonly string[] = ['working', 'reviewing', 'idle', 'stalled', 'attention', 'queued', 'starting', 'offline', 'paused', 'completed', 'rework', 'blocked']
+function statusIcon(agent: AgentRow) {
+  const status = statusKeys.includes(agent.activity ?? '') ? agent.activity : agent.status
+  return status && statusKeys.includes(status) ? <StatusIcon status={status as StatusKey} /> : null
+}
 
 export interface AgentRow {
   agent_id: string
@@ -10,12 +19,30 @@ export interface AgentRow {
   model_provider: string | null
   project_path: string | null
   last_activity_tool: string | null
-  activity_reason: string | null
+  activity_reason: { code: string | null; summary: string | null; task_id: number | null } | null
+  status: string | null
+  lifecycle: string | null
+  runtime_presence: string | null
+  running_version: string | null
+  surface: string | null
 }
+export interface AgentTokens {
+  agent_id: string
+  assigned_total_tokens_observed_sum: string | null
+  assigned_output_tokens_observed_sum: string | null
+  tasks_worked: number | null
+  tasks_resolved: number | null
+  tasks_reviewed: number | null
+  rework_submissions: number | null
+}
+const grouped = (value: string | null | undefined) => value == null ? '—' : value.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
-export function FleetBoard({ agents }: { agents: readonly AgentRow[] }) {
+export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenTask }: { agents: readonly AgentRow[]; tokens: readonly AgentTokens[]; tasks: readonly TaskRow[]; scope: { project_path: string; activity: string } | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }) {
   const [agent, setAgent] = useState<AgentRow | null>(null)
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set())
+  const [command, setCommand] = useState<string | null>(null)
+  const [commandText, setCommandText] = useState('')
+  const [commandNote, setCommandNote] = useState('')
   function toggle(agent_id: string) {
     setSelected(previous => {
       const next = new Set(previous)
@@ -28,29 +55,57 @@ export function FleetBoard({ agents }: { agents: readonly AgentRow[] }) {
     <button className="cortex-overview__back" type="button" onClick={() => setAgent(null)}>← All agents</button>
     <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{agent.project_path ?? 'Project not reported'}</span><span className="cortex-fleet-detail__indicator">{agent.role ?? 'Role not reported'}</span><span className="cortex-badge cortex-tone--quiet">{agent.model_provider ?? 'Provider not reported'}</span></div>
     <h2>{agent.display_name ?? agent.agent_id}</h2>
-    <span className="cortex-fleet-detail__indicator">{agent.activity ?? 'Activity not reported'}</span>
+    <span className="cortex-fleet-detail__indicator">{statusIcon(agent)} {agent.activity ?? 'Activity not reported'}</span>
     <div className="synapse-detail-facts">
       <div className="cortex-fact"><span className="cortex-fact__label">Last seen</span><span>{agent.last_seen_display ?? 'Not reported'}</span></div>
       <div className="cortex-fact"><span className="cortex-fact__label">Last activity tool</span><span>{agent.last_activity_tool ?? 'Not reported'}</span></div>
-      <div className="cortex-fact"><span className="cortex-fact__label">Activity reason</span><span>{agent.activity_reason ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Activity reason</span><span>{agent.activity_reason?.summary ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Activity task</span><span>{agent.activity_reason?.task_id ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Status</span><span>{agent.status ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Lifecycle</span><span>{agent.lifecycle ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Runtime presence</span><span>{agent.runtime_presence ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Running version</span><span>{agent.running_version ?? 'Not reported'}</span></div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Surface</span><span>{agent.surface ?? 'Not reported'}</span></div>
     </div>
-    <section><span className="cortex-fleet-detail__indicator">Claimed task</span><p className="cortex-overview__empty">Task details are not available in this capture.</p></section>
+    {tokens.find(row => row.agent_id === agent.agent_id) && <section className="cortex-task-board__panel"><h3>Observed work and tokens</h3><div className="synapse-detail-facts">{(() => { const record = tokens.find(row => row.agent_id === agent.agent_id)!; return <>
+      <div className="cortex-fact"><span className="cortex-fact__label">Assigned total tokens</span>{grouped(record.assigned_total_tokens_observed_sum)}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Assigned output tokens</span>{grouped(record.assigned_output_tokens_observed_sum)}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Tasks worked</span>{record.tasks_worked ?? '—'}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Tasks resolved</span>{record.tasks_resolved ?? '—'}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Tasks reviewed</span>{record.tasks_reviewed ?? '—'}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Rework submissions</span>{record.rework_submissions ?? '—'}</div>
+    </> })()}</div></section>}
+    <section><span className="cortex-fleet-detail__indicator">Tasks in this capture</span>
+      {tasks.filter(task => task.owner_id === agent.agent_id || task.stage_executor_id === agent.agent_id).map(task => <button key={task.task_id} type="button" className="cortex-row cortex-row--button" data-plain="" onClick={() => onOpenTask(task)}>#{task.task_id} · {task.title} · {task.status}</button>)}
+      {!tasks.some(task => task.owner_id === agent.agent_id || task.stage_executor_id === agent.agent_id) && <p className="cortex-overview__empty">No matching tasks in the captured page.</p>}
+    </section>
     <section><span className="cortex-fleet-detail__indicator">Recent thread activity</span><p className="cortex-overview__empty">Agent-specific thread activity is not available in this capture.</p></section>
   </>
   return <>
-    <div className="synapse-fleet-toolbar"><span className="cortex-overview__subtitle">Select an agent to see details</span></div>
+    <div className="synapse-fleet-toolbar"><span className="cortex-overview__subtitle">Select an agent to see details</span>{scope && <Button variant="quiet" size="small" onClick={onClearScope}>Clear {scope.activity} project filter</Button>}</div>
     <div className="cortex-overview__grid">
-      {agents.map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': 'var(--cortex-steel-bright)' } as CSSProperties}>
+      {agents.filter(item => !scope || (item.project_path === scope.project_path && (item.activity === scope.activity || (scope.activity === 'working' && item.activity === 'reviewing')))).map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': item.activity === 'working' ? 'var(--cortex-status-ok)' : item.activity === 'reviewing' ? 'var(--cortex-data-frost)' : item.activity === 'stalled' ? 'var(--cortex-status-critical-bright)' : 'var(--cortex-steel-bright)' } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
-          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{item.activity ?? 'Not reported'}</span></span>
-          <span className="cortex-fleet-card__identity-icons"><span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? 'Not reported'}</span></span>
-          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">Task not reported</span></span>
+          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? 'Not reported'}</span></span>
+          <span className="cortex-fleet-card__identity-icons">{item.model_provider && <ProviderIcon provider={item.model_provider.split('/')[0]} />}<span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? 'Not reported'}</span></span>
+          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? 'Not reported'}</span></span>
+          {tokens.find(row => row.agent_id === item.agent_id) && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{grouped(tokens.find(row => row.agent_id === item.agent_id)?.assigned_total_tokens_observed_sum)}</span></span>}
           <span className="cortex-fleet-card__context" aria-label="Context reading unavailable"><span className="cortex-meter" aria-hidden="true" /><span>—</span></span>
         </button>
       </article>)}
     </div>
-    <div className="cortex-agent-actions"><span>Agent commands</span><button type="button" className="cortex-button" data-variant="quiet" data-size="small" disabled><span className="cortex-button__face">Skill</span></button><button type="button" className="cortex-button" data-variant="quiet" data-size="small" disabled><span className="cortex-button__face">Whisper</span></button></div>
+    {scope && !agents.some(item => item.project_path === scope.project_path && item.activity === scope.activity) && <p className="cortex-overview__empty">No matching agents in the captured roster page.</p>}
+    <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
+      {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
+    </div>
+    {command && <section className="cortex-task-board__panel synapse-row-editor" aria-label={command}>
+      <h3>{command}</h3><p>Selected: {[...selected].join(', ')}</p>
+      <label className="cortex-field-label" htmlFor="agent-command">{command === 'Relieve' ? 'Reason' : command}</label>
+      <input id="agent-command" className="cortex-input" value={commandText} onChange={event => setCommandText(event.target.value)} />
+      <div><Button variant="primary" size="small" disabled={!commandText.trim()} onClick={() => { setCommandNote(`Showcase: ${command} prepared for the selected agents; no command was sent.`); setCommand(null) }}>Confirm</Button> <Button variant="quiet" size="small" onClick={() => setCommand(null)}>Cancel</Button></div>
+    </section>}
+    {commandNote && <p role="status">{commandNote}</p>}
   </>
 }
