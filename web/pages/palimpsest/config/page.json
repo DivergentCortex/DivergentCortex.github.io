@@ -901,6 +901,7 @@
       "usage-daily-state",
       "projects",
       "adapter-status",
+      "engine-runs",
       "provider-usage-latest",
       "claude-rate-limits-live",
       "health",
