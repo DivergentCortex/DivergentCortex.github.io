@@ -1,0 +1,615 @@
+{
+  "pre_api": {
+    "api": "http://127.0.0.1:7771",
+    "from": "2026-10-23",
+    "run": "20261121T165139Z",
+    "service_version": "2026.11.21.387",
+    "stage": "pre_api",
+    "to": "2026-11-21"
+  },
+  "post_api": {
+    "api": "http://127.0.0.1:7771",
+    "from": "2026-10-23",
+    "run": "20261121T172303Z",
+    "service_version": "2026.11.21.406",
+    "stage": "post_api",
+    "to": "2026-11-21"
+  },
+  "files_only_in_pre_api": [],
+  "files_only_in_post_api": [],
+  "slices_compared": 63,
+  "slices_with_removed_keys": 1,
+  "removed_keys_empty_everywhere": false,
+  "slices_with_added_keys": [
+    {
+      "file": "forensics.json",
+      "view": "block-composition",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "total_blocks"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "block-composition-daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "total_blocks"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "token-check-alerts",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "minimum_recent_text_only_messages",
+        "text_only_shift_threshold_tokens",
+        "tool_call_shift_threshold_tokens"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "token-check-models",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "minimum_recent_text_only_messages",
+        "text_only_shift_threshold_tokens",
+        "tool_call_shift_threshold_tokens"
+      ]
+    },
+    {
+      "file": "usage.json",
+      "view": "burn",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "windows[].minimum_baseline_samples",
+        "windows[].stale_threshold_ms"
+      ]
+    },
+    {
+      "file": "usage.json",
+      "view": "daily-state",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "stale_threshold_seconds"
+      ]
+    }
+  ],
+  "slices": [
+    {
+      "file": "agent.json",
+      "view": "activity-windows",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "agent.json",
+      "view": "context-latest",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "agent.json",
+      "view": "sessions",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "agent.json",
+      "view": "usage-daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "alerts",
+      "source": "claude",
+      "present": "pre_api only",
+      "removed_keys": [
+        "(the whole slice)"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "burn-by-agent",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "compactions",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "context-samples",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "context-samples",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "context-sessions",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "context-sessions",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "rate-limits-live",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "rate-limits-live",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "session-daily",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "session-daily",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "session-interval",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "session-interval",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "session-windows",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "sessions",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "cli.json",
+      "view": "usage-latest",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "corpus.json",
+      "view": "cortex-sessions",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "corpus.json",
+      "view": "coverage",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "block-composition",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "total_blocks"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "block-composition-daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "total_blocks"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "cap-forensics-daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "cap-forensics-intervals",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "cap-forensics-weekly",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "quota-capture-gaps",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "token-check-alerts",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "minimum_recent_text_only_messages",
+        "text_only_shift_threshold_tokens",
+        "tool_call_shift_threshold_tokens"
+      ]
+    },
+    {
+      "file": "forensics.json",
+      "view": "token-check-daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "forensics.json",
+      "view": "token-check-models",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "minimum_recent_text_only_messages",
+        "text_only_shift_threshold_tokens",
+        "tool_call_shift_threshold_tokens"
+      ]
+    },
+    {
+      "file": "health.json",
+      "view": "health",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "adapter-status",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "collector-runs",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "collector-status",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "component-health",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "engine-commands",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "engine-runs",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "ingest-failures",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "ingest-file-state",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "source-file-changes",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "source-keys",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "sweeps",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "v6-migrated-files",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "operations.json",
+      "view": "v6-migration-runs",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "provider-usage.json",
+      "view": "latest",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "routes.json",
+      "view": "routes",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "synapse.json",
+      "view": "conversation-bounds",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "synapse.json",
+      "view": "conversation-bounds",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "synapse.json",
+      "view": "tool-calls",
+      "source": "claude",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "synapse.json",
+      "view": "tool-calls",
+      "source": "codex",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "burn",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "windows[].minimum_baseline_samples",
+        "windows[].stale_threshold_ms"
+      ]
+    },
+    {
+      "file": "usage.json",
+      "view": "calendar",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "cost-by-provider",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "daily",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "daily-by-lane",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "daily-state",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "stale_threshold_seconds"
+      ]
+    },
+    {
+      "file": "usage.json",
+      "view": "flow",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "model-prices",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "model-streams",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "models",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "projects",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "usage.json",
+      "view": "summary",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    }
+  ]
+}

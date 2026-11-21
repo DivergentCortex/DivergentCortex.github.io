@@ -1,0 +1,37 @@
+{
+  "capture": {
+    "stage": "pre_api",
+    "service_version": "2026.11.21.387",
+    "run": "20261121T165139Z",
+    "api": "http://127.0.0.1:7771",
+    "from": "2026-10-23",
+    "to": "2026-11-21"
+  },
+  "requests": {
+    "health": "/api/health"
+  },
+  "health": {
+    "ok": true,
+    "database": "palimpsest_v7",
+    "now": "2026-11-21T16:54:30.981Z",
+    "open_generations": 42224,
+    "migrations_applied": 37,
+    "latest_migration": "0037_retire_api_model_prices.sql",
+    "last_tick_at": "2026-11-21T16:54:30.534Z",
+    "last_quota_capture_at": "2026-11-21T16:53:52.120Z",
+    "last_anthropic_capture_at": "2026-11-21T16:23:35.308Z",
+    "engine_run_id": 303,
+    "engine_mode": "watch",
+    "engine_state": "running",
+    "engine_heartbeat_age_seconds": 2,
+    "engine_started_at": "2026-11-21T16:39:36.294Z",
+    "adapters_processing": 0,
+    "adapters_failing": 0,
+    "adapters_unavailable": 0,
+    "collectors_failing": 0,
+    "source_changes_24h": 70,
+    "commands_pending": 0,
+    "commands_orphaned": 0,
+    "degraded": false
+  }
+}

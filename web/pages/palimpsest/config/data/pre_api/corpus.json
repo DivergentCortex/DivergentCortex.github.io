@@ -1,9 +1,17 @@
 {
-  "requests": {
-    "corpus_cortex_sessions": "/api/corpus/cortex-sessions",
-    "corpus_coverage": "/api/corpus/coverage"
+  "capture": {
+    "stage": "pre_api",
+    "service_version": "2026.11.21.387",
+    "run": "20261121T165139Z",
+    "api": "http://127.0.0.1:7771",
+    "from": "2026-10-23",
+    "to": "2026-11-21"
   },
-  "corpus_cortex_sessions": {
+  "requests": {
+    "cortex-sessions": "/api/corpus?view=cortex-sessions",
+    "coverage": "/api/corpus?view=coverage"
+  },
+  "cortex-sessions": {
     "ok": true,
     "rows": [
       {
@@ -2513,7 +2521,7 @@
     "complete": false,
     "next_offset": 100
   },
-  "corpus_coverage": {
+  "coverage": {
     "ok": true,
     "rows": [
       {
