@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "source": "claude",
+      "conversation_id": "58395911-a1cd-4ae2-aa44-604097e12f9f",
+      "first_line_at": "2026-09-02T15:45:07.046Z",
+      "last_line_at": "2026-09-06T06:19:13.842Z"
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

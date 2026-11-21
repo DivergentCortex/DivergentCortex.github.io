@@ -1,0 +1,647 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "local_date": "2026-08-23",
+      "tracked_tokens": 6697770,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-24",
+      "tracked_tokens": 36083402,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-25",
+      "tracked_tokens": 9971805,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-26",
+      "tracked_tokens": 29483685,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-27",
+      "tracked_tokens": 5485733,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-28",
+      "tracked_tokens": 9986600,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-29",
+      "tracked_tokens": 19932345,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-30",
+      "tracked_tokens": 9309912,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-08-31",
+      "tracked_tokens": 6830662,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-01",
+      "tracked_tokens": 15997454,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-02",
+      "tracked_tokens": 16645586,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-03",
+      "tracked_tokens": 15945818,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-04",
+      "tracked_tokens": 8383623,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-05",
+      "tracked_tokens": 43917704,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-06",
+      "tracked_tokens": 30326636,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-07",
+      "tracked_tokens": 23675304,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-08",
+      "tracked_tokens": 7709921,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-09",
+      "tracked_tokens": 2595334,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-10",
+      "tracked_tokens": 3744308,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-11",
+      "tracked_tokens": 21724616,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-12",
+      "tracked_tokens": 53349815,
+      "intensity_band": 4,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-13",
+      "tracked_tokens": 34644602,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-14",
+      "tracked_tokens": 6652029,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-15",
+      "tracked_tokens": 3292864,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-16",
+      "tracked_tokens": 35926314,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-17",
+      "tracked_tokens": 19909320,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-18",
+      "tracked_tokens": 26670666,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-19",
+      "tracked_tokens": 34610059,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-20",
+      "tracked_tokens": 48985097,
+      "intensity_band": 4,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-21",
+      "tracked_tokens": 4456436,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-22",
+      "tracked_tokens": 4203408,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-23",
+      "tracked_tokens": 8094615,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-24",
+      "tracked_tokens": 19898981,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-25",
+      "tracked_tokens": 16409052,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-26",
+      "tracked_tokens": 11859566,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-27",
+      "tracked_tokens": 17211780,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-28",
+      "tracked_tokens": 42006705,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-29",
+      "tracked_tokens": 10303914,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-09-30",
+      "tracked_tokens": 4174265,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-01",
+      "tracked_tokens": 6785311,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-02",
+      "tracked_tokens": 1362226,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-03",
+      "tracked_tokens": 3522548,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-04",
+      "tracked_tokens": 13041599,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-05",
+      "tracked_tokens": 21338687,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-06",
+      "tracked_tokens": 25328150,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-07",
+      "tracked_tokens": 27185992,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-08",
+      "tracked_tokens": 10152030,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-09",
+      "tracked_tokens": 9742780,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-10",
+      "tracked_tokens": 31236593,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-11",
+      "tracked_tokens": 47934410,
+      "intensity_band": 4,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-12",
+      "tracked_tokens": 6490079,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-13",
+      "tracked_tokens": 8160529,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-14",
+      "tracked_tokens": 32208410,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-15",
+      "tracked_tokens": 12227612,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-16",
+      "tracked_tokens": 19464511,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-17",
+      "tracked_tokens": 34002623,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-18",
+      "tracked_tokens": 13577653,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-19",
+      "tracked_tokens": 26780697,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-20",
+      "tracked_tokens": 30477247,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-21",
+      "tracked_tokens": 43964596,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-22",
+      "tracked_tokens": 24454219,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-23",
+      "tracked_tokens": 33372509,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-24",
+      "tracked_tokens": 18025475,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-25",
+      "tracked_tokens": 29198565,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-26",
+      "tracked_tokens": 34696808,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-27",
+      "tracked_tokens": 22417330,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-28",
+      "tracked_tokens": 12523185,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-29",
+      "tracked_tokens": 29293125,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-30",
+      "tracked_tokens": 7739398,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-10-31",
+      "tracked_tokens": 33895700,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-01",
+      "tracked_tokens": 24601517,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-02",
+      "tracked_tokens": 20530928,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-03",
+      "tracked_tokens": 30991483,
+      "intensity_band": 2,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-04",
+      "tracked_tokens": 19558458,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-05",
+      "tracked_tokens": 23305560,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-06",
+      "tracked_tokens": 23714150,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-07",
+      "tracked_tokens": 36395001,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-08",
+      "tracked_tokens": 44241138,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-09",
+      "tracked_tokens": 59285864,
+      "intensity_band": 4,
+      "is_busiest_day": true,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-10",
+      "tracked_tokens": 18976892,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-11",
+      "tracked_tokens": 9794252,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-12",
+      "tracked_tokens": 5127638,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-13",
+      "tracked_tokens": 2879564,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-14",
+      "tracked_tokens": 8528161,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-15",
+      "tracked_tokens": 6653095,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-16",
+      "tracked_tokens": 15188977,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-17",
+      "tracked_tokens": 19402440,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-18",
+      "tracked_tokens": 36901282,
+      "intensity_band": 3,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-19",
+      "tracked_tokens": 13481394,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-20",
+      "tracked_tokens": 18561606,
+      "intensity_band": 1,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    },
+    {
+      "local_date": "2026-11-21",
+      "tracked_tokens": 781146,
+      "intensity_band": 0,
+      "is_busiest_day": false,
+      "busiest_day_tracked_tokens": 59285864
+    }
+  ],
+  "returned": 91,
+  "available": 91,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "source": "chatgpt_export",
+      "kind": "documents",
+      "files": 495,
+      "records": 14331,
+      "first_local_date": "2024-02-10",
+      "last_local_date": "2026-08-13",
+      "inventory_files": 495
+    },
+    {
+      "source": "claude_code_archive",
+      "kind": "tail",
+      "files": 78,
+      "records": 51739,
+      "first_local_date": null,
+      "last_local_date": null,
+      "inventory_files": 78
+    },
+    {
+      "source": "claude_desktop",
+      "kind": "documents",
+      "files": 876,
+      "records": 26674,
+      "first_local_date": "2024-06-06",
+      "last_local_date": "2026-08-12",
+      "inventory_files": 876
+    },
+    {
+      "source": "cortex_session",
+      "kind": "tail",
+      "files": 1384,
+      "records": 68740,
+      "first_local_date": null,
+      "last_local_date": null,
+      "inventory_files": 1384
+    },
+    {
+      "source": "cortex_text",
+      "kind": "tail",
+      "files": 3629,
+      "records": 71293,
+      "first_local_date": null,
+      "last_local_date": null,
+      "inventory_files": 3628
+    },
+    {
+      "source": "perplexity_export",
+      "kind": "documents",
+      "files": 1,
+      "records": 1966,
+      "first_local_date": "2024-03-14",
+      "last_local_date": "2026-03-19",
+      "inventory_files": 1
+    }
+  ],
+  "returned": 6,
+  "available": 6,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}
