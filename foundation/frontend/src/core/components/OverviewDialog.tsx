@@ -17,17 +17,20 @@ export function OverviewDialog({ title, children, onClose }: { title: string; ch
       if (target.closest('.app-shell__sidebar, .app-shell__header')) return
       close.current()
     }
+    const opener = document.activeElement
+    panel.current?.focus({ preventScroll: true })
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer, true)
     return () => {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer, true)
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
     }
   }, [])
 
   return <>
     <div className="cortex-overview-backdrop" data-pass-through="" aria-hidden="true" />
-    <div ref={panel} className="cortex-overview" role="dialog" aria-labelledby="overview-title">
+    <div ref={panel} className="cortex-overview" role="dialog" aria-labelledby="overview-title" tabIndex={-1}>
       <div className="cortex-overview__head">
         <h2 className="cortex-overview__title" id="overview-title">{title}</h2>
         <div className="cortex-overview__tools">

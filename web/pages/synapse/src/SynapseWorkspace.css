@@ -20,6 +20,7 @@
 .synapse-composer__entry .cortex-composer { flex: 1; }
 .synapse-composer__controls .cortex-select { width: auto; max-width: 14rem; }
 .synapse-composer__controls .cortex-input { width: auto; flex: 0 1 14rem; }
+.synapse-fleet[data-motion='paused'] .cv-status * { animation-play-state: paused !important; }
 .synapse-task-toolbar { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
 .synapse-task-toolbar .cortex-input { flex: 1; min-width: 12rem; }
 .synapse-task-context { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); }
