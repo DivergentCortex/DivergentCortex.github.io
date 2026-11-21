@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.094] - Watch mockup and React chips read project objects and their own fleet counts directly
+Watch mockup and React chips read project objects and their own fleet counts directly
+
+Synapse Watch.dc.html keeps the projects.json project objects and every consumer reads display_name and project_color (no tuple, no name or hue rename, no color map). The fleet counts that demo-status.json held now sit on each project's own record in projects.json as demo_status, copied verbatim, and the mockup and SynapseWorkspace.tsx chips read them from the project object. demo-status.json is archived because nothing reads it.
+
 ## [2026.11.20.093] - Watch mockup Threads, messages and Efficiency read the config keys directly
 Watch mockup Threads, messages and Efficiency read the config keys directly
 
