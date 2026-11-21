@@ -1,0 +1,1473 @@
+{
+  "pre_api": null,
+  "post_api": "2026.11.21.1597",
+  "pairs": [
+    {
+      "file": "tasks.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    },
+    {
+      "file": "agents.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    },
+    {
+      "file": "projects.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    },
+    {
+      "file": "sessions.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    },
+    {
+      "file": "fleet.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    },
+    {
+      "file": "messages.json",
+      "pre_api_service_version": null,
+      "post_api_service_version": "2026.11.21.1597"
+    }
+  ],
+  "not_compared": [
+    {
+      "file": "tasks.json",
+      "section": "ok",
+      "reason": "lifted from the list response by the old consolidator"
+    },
+    {
+      "file": "tasks.json",
+      "section": "project_path",
+      "reason": "lifted from the attention response by the old consolidator"
+    },
+    {
+      "file": "fleet.json",
+      "section": "terminal_frames",
+      "reason": "the old consolidator's second name for fleet_operations"
+    }
+  ],
+  "not_captured": {
+    "tasks.json": {
+      "matrix": {
+        "request": "/api/synapse/tasks?view=matrix&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 422,
+        "error": "{\"error\": {\"code\": \"upstream_refused\", \"message\": \"Synapse refused the request: 422 Unprocessable Entity.\"}}"
+      },
+      "ok": {
+        "request": null,
+        "status": null,
+        "error": "lifted from the list response by the old consolidator"
+      },
+      "project_path": {
+        "request": null,
+        "status": null,
+        "error": "lifted from the attention response by the old consolidator"
+      }
+    },
+    "agents.json": {
+      "roster_views.activity=all": {
+        "request": "/api/synapse/agents?view=roster&activity=all",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      },
+      "roster_views.activity=all&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/agents?view=roster&activity=all&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      },
+      "roster_views.activity=working": {
+        "request": "/api/synapse/agents?view=roster&activity=working",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      },
+      "roster_views.activity=working&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/agents?view=roster&activity=working&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      },
+      "roster_views.activity=attention": {
+        "request": "/api/synapse/agents?view=roster&activity=attention",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      },
+      "roster_views.activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/agents?view=roster&activity=attention&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"activity not accepted here; accepted: id, lifecycle, only_online, page, page_size, project_path, q, status, view.\"}}"
+      }
+    },
+    "projects.json": {},
+    "sessions.json": {},
+    "fleet.json": {
+      "terminal_frames": {
+        "request": null,
+        "status": null,
+        "error": "the old consolidator's second name for fleet_operations"
+      }
+    },
+    "messages.json": {
+      "message_views.filter=all&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=[SYNAPSE] Excessive Token Consumption Detected": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=%5BSYNAPSE%5D+Excessive+Token+Consumption+Detected",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-backend-architect-i8-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-synapse-advisor-i12-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-synapse-advisor-i23-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-myelind-maestro-i26-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Token warning #77122: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Token+warning+%2377122%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-myelind-maestro-i48-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Current configuration and sequencing": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Current+configuration+and+sequencing",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=[OPERATOR] Operator Guidance": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=%5BOPERATOR%5D+Operator+Guidance",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Token warning #77105: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Token+warning+%2377105%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Token warning #77078: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Token+warning+%2377078%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-mimir-i113-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-mimir-i113-claude+has+joined+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Launched+via+Proving+Grounds%3B+launch+initiator+unknown.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Token warning #77070: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Token+warning+%2377070%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Visage API execution": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Visage+API+execution",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Visage endpoints expedited": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Visage+endpoints+expedited",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Visage API direction and standards boundary": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Visage+API+direction+and+standards+boundary",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=API standards gap": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=API+standards+gap",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=API consolidation audit": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=API+consolidation+audit",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-api-designer-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Relieved+by+%40myelindrite-synapse-advisor-i23-claude+via+Conduxon.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Reconciliation: task/3582": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Reconciliation%3A+task%2F3582",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=PowerShell execution concern": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=PowerShell+execution+concern",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=#3582 route audit status": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=%233582+route+audit+status",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Sampler status": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Sampler+status",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-mimir-i112-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Agent+%40myelindrite-mimir-i112-claude+has+joined+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Launched+via+Proving+Grounds%3B+launch+initiator+unknown.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&topic=Routes without a production caller: task 3582": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&topic=Routes+without+a+production+caller%3A+task+3582",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[SYNAPSE] Excessive Token Consumption Detected": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=%5BSYNAPSE%5D+Excessive+Token+Consumption+Detected",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-backend-architect-i8-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-synapse-advisor-i12-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-synapse-advisor-i23-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-myelind-maestro-i26-codex+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77122: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Token+warning+%2377122%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-myelind-maestro-i48-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Current configuration and sequencing": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Current+configuration+and+sequencing",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[OPERATOR] Operator Guidance": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=%5BOPERATOR%5D+Operator+Guidance",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77105: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Token+warning+%2377105%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77078: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Token+warning+%2377078%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-mimir-i113-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-mimir-i113-claude+has+joined+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Launched+via+Proving+Grounds%3B+launch+initiator+unknown.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77070: investigation and disposition": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Token+warning+%2377070%3A+investigation+and+disposition",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API execution": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Visage+API+execution",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage endpoints expedited": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Visage+endpoints+expedited",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API direction and standards boundary": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Visage+API+direction+and+standards+boundary",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API standards gap": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=API+standards+gap",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API consolidation audit": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=API+consolidation+audit",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-api-designer-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Relieved+by+%40myelindrite-synapse-advisor-i23-claude+via+Conduxon.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Reconciliation: task/3582": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Reconciliation%3A+task%2F3582",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=PowerShell execution concern": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=PowerShell+execution+concern",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=#3582 route audit status": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=%233582+route+audit+status",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Sampler status": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Sampler+status",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-mimir-i112-claude+has+left+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Disconnected+from+Synapse+without+a+recorded+relieving+actor.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Agent+%40myelindrite-mimir-i112-claude+has+joined+the+project.+Project%3A+%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite.+Launched+via+Proving+Grounds%3B+launch+initiator+unknown.",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Routes without a production caller: task 3582": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&topic=Routes+without+a+production+caller%3A+task+3582",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order, topic not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=mine&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=mine&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=mine&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/thread?view=messages&filter=mine&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=response&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=response&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=response&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/thread?view=messages&filter=response&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=decisions&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=decisions&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "message_views.filter=decisions&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "request": "/api/synapse/thread?view=messages&filter=decisions&order=newest&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "advisor_message_views.filter=all&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=all&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "advisor_message_views.filter=mine&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=mine&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "advisor_message_views.filter=response&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=response&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      },
+      "advisor_message_views.filter=decisions&order=newest": {
+        "request": "/api/synapse/thread?view=messages&filter=decisions&order=newest",
+        "status": 400,
+        "error": "{\"error\": {\"code\": \"parameter_not_accepted\", \"message\": \"filter, order not accepted here; accepted: kind, page, page_size, project_path, q, response_requested, selected_message_ids, sender_id, session_id, show_hidden, view.\"}}"
+      }
+    }
+  },
+  "slices_compared": 34,
+  "slices_with_removed_keys": 16,
+  "removed_keys_empty_everywhere": false,
+  "slices_with_added_keys": [
+    {
+      "file": "messages.json",
+      "section": "messages",
+      "present": "both",
+      "removed_keys": [
+        "messages.items[].project_color"
+      ],
+      "added_keys": [
+        "messages.items[].attachments[].bytes",
+        "messages.items[].attachments[].caption",
+        "messages.items[].attachments[].mime",
+        "messages.items[].attachments[].name",
+        "messages.items[].attachments[].sha256",
+        "messages.items[].pending_recipients[].agent_id",
+        "messages.items[].pending_recipients[].read_at",
+        "messages.items[].pending_recipients[].recipient_project_path"
+      ]
+    }
+  ],
+  "slices": [
+    {
+      "file": "tasks.json",
+      "section": "attention",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "detail",
+      "present": "both",
+      "removed_keys": [
+        "detail.*.ledger_bundle.ledger_views",
+        "detail.*.ledger_bundle.ledger_views.B",
+        "detail.*.ledger_bundle.ledger_views.H",
+        "detail.*.ledger_bundle.ledger_views.R",
+        "detail.*.ledger_bundle.ledger_views.R[].author_id",
+        "detail.*.ledger_bundle.ledger_views.R[].caused_by_rework_id",
+        "detail.*.ledger_bundle.ledger_views.R[].change_kind",
+        "detail.*.ledger_bundle.ledger_views.R[].created_at",
+        "detail.*.ledger_bundle.ledger_views.R[].label",
+        "detail.*.ledger_bundle.ledger_views.R[].parent_revision_id",
+        "detail.*.ledger_bundle.ledger_views.R[].revision_id",
+        "detail.*.ledger_bundle.ledger_views.R[].revision_seq",
+        "detail.*.ledger_bundle.ledger_views.R[].title",
+        "detail.*.ledger_bundle.ledger_views.R[].type",
+        "detail.*.ledger_bundle.ledger_views.V",
+        "detail.*.ledger_bundle.ledger_views.V[].against_revision",
+        "detail.*.ledger_bundle.ledger_views.V[].created_at",
+        "detail.*.ledger_bundle.ledger_views.V[].execution_id",
+        "detail.*.ledger_bundle.ledger_views.V[].finding_details",
+        "detail.*.ledger_bundle.ledger_views.V[].findings",
+        "detail.*.ledger_bundle.ledger_views.V[].label",
+        "detail.*.ledger_bundle.ledger_views.V[].reviewer_id",
+        "detail.*.ledger_bundle.ledger_views.V[].revision_id",
+        "detail.*.ledger_bundle.ledger_views.V[].summary",
+        "detail.*.ledger_bundle.ledger_views.V[].type",
+        "detail.*.ledger_bundle.ledger_views.V[].verdict",
+        "detail.*.ledger_bundle.ledger_views.V[].verdict_id",
+        "detail.*.ledger_bundle.ledger_views.W",
+        "detail.*.ledger_bundle.ledger_views.W[].against_revision",
+        "detail.*.ledger_bundle.ledger_views.W[].artifact_path",
+        "detail.*.ledger_bundle.ledger_views.W[].author_id",
+        "detail.*.ledger_bundle.ledger_views.W[].candidate_sha",
+        "detail.*.ledger_bundle.ledger_views.W[].created_at",
+        "detail.*.ledger_bundle.ledger_views.W[].label",
+        "detail.*.ledger_bundle.ledger_views.W[].revision_id",
+        "detail.*.ledger_bundle.ledger_views.W[].summary",
+        "detail.*.ledger_bundle.ledger_views.W[].test_evidence",
+        "detail.*.ledger_bundle.ledger_views.W[].type",
+        "detail.*.ledger_bundle.ledger_views.W[].work_id",
+        "detail.*.ledger_bundle.ledger_views.W[].work_seq",
+        "detail.*.ledger_bundle.ledger_views.X",
+        "detail.*.reviews",
+        "detail.*.reviews.ok",
+        "detail.*.reviews.reviews",
+        "detail.*.reviews.reviews[].artifact_path",
+        "detail.*.reviews.reviews[].created_at",
+        "detail.*.reviews.reviews[].cycle_boundary_at",
+        "detail.*.reviews.reviews[].cycle_boundary_source",
+        "detail.*.reviews.reviews[].in_current_cycle",
+        "detail.*.reviews.reviews[].model_used",
+        "detail.*.reviews.reviews[].review_id",
+        "detail.*.reviews.reviews[].review_prompt",
+        "detail.*.reviews.reviews[].review_text",
+        "detail.*.reviews.reviews[].reviewer_id",
+        "detail.*.reviews.reviews[].reviewer_persona",
+        "detail.*.reviews.reviews[].reviewer_project",
+        "detail.*.reviews.reviews[].reviewer_provider",
+        "detail.*.reviews.reviews[].runner_pid",
+        "detail.*.reviews.reviews[].task_id",
+        "detail.*.reviews.reviews[].verdict",
+        "detail.*.reviews.task_id",
+        "detail.*.revision",
+        "detail.*.revision.ok",
+        "detail.*.revision.revision",
+        "detail.*.revision.revision.artifact_path",
+        "detail.*.revision.revision.author_id",
+        "detail.*.revision.revision.caused_by_rework_id",
+        "detail.*.revision.revision.change_kind",
+        "detail.*.revision.revision.created_at",
+        "detail.*.revision.revision.description",
+        "detail.*.revision.revision.label",
+        "detail.*.revision.revision.parent_revision_id",
+        "detail.*.revision.revision.resolved_by",
+        "detail.*.revision.revision.revision_id",
+        "detail.*.revision.revision.revision_seq",
+        "detail.*.revision.revision.task_id",
+        "detail.*.revision.revision.test_evidence",
+        "detail.*.revision.revision.title",
+        "detail.*.status_history",
+        "detail.*.status_history.current_status",
+        "detail.*.status_history.lacks_recorded_authority",
+        "detail.*.status_history.ok",
+        "detail.*.status_history.status_history",
+        "detail.*.status_history.status_history[].actor_id",
+        "detail.*.status_history.status_history[].changed_at",
+        "detail.*.status_history.status_history[].history_id",
+        "detail.*.status_history.status_history[].new_status",
+        "detail.*.status_history.status_history[].previous_status",
+        "detail.*.status_history.status_history[].rationale",
+        "detail.*.status_history.status_history[].revisit_trigger",
+        "detail.*.status_history.status_history[].successor_task_id",
+        "detail.*.status_history.task_id",
+        "detail.*.task.project_color",
+        "detail.*.task.project_name"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "filter_options",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "lanes",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "list",
+      "present": "both",
+      "removed_keys": [
+        "list.items[].project_color",
+        "list.items[].project_name"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "list_views",
+      "present": "both",
+      "removed_keys": [
+        "list_views.*.items[].axon_evidence",
+        "list_views.*.items[].axon_evidence_error",
+        "list_views.*.items[].axon_evidence_status",
+        "list_views.*.items[].axon_operations",
+        "list_views.*.items[].axon_operations.available",
+        "list_views.*.items[].axon_operations.complete",
+        "list_views.*.items[].axon_operations.continuation",
+        "list_views.*.items[].axon_operations.coverage_scope",
+        "list_views.*.items[].axon_operations.items",
+        "list_views.*.items[].axon_operations.returned",
+        "list_views.*.items[].axon_operations.revision_id",
+        "list_views.*.items[].axon_operations.snapshot_id",
+        "list_views.*.items[].axon_operations.task_id",
+        "list_views.*.items[].axon_operations_error",
+        "list_views.*.items[].axon_operations_status",
+        "list_views.*.items[].project_color",
+        "list_views.*.items[].project_name",
+        "list_views.*.items[].relations"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "tasks.json",
+      "section": "matrix",
+      "present": "pre_api only",
+      "removed_keys": [
+        "matrix",
+        "matrix.board_lane_totals",
+        "matrix.board_lane_totals[].board_lane",
+        "matrix.board_lane_totals[].task_count",
+        "matrix.ok",
+        "matrix.project_path",
+        "matrix.quarters",
+        "matrix.quarters[].is_complete",
+        "matrix.quarters[].is_unlocked",
+        "matrix.quarters[].matrix_session_id",
+        "matrix.quarters[].progress_pct",
+        "matrix.quarters[].progression_status",
+        "matrix.quarters[].project_path",
+        "matrix.quarters[].quarter_label",
+        "matrix.quarters[].quarter_ordinal",
+        "matrix.quarters[].resolved_tasks",
+        "matrix.quarters[].tasks",
+        "matrix.quarters[].tasks[].artifact_path",
+        "matrix.quarters[].tasks[].board_lane",
+        "matrix.quarters[].tasks[].claimed_at",
+        "matrix.quarters[].tasks[].completed_at",
+        "matrix.quarters[].tasks[].created_at",
+        "matrix.quarters[].tasks[].depends_on",
+        "matrix.quarters[].tasks[].description",
+        "matrix.quarters[].tasks[].is_unlocked",
+        "matrix.quarters[].tasks[].lane",
+        "matrix.quarters[].tasks[].milestone",
+        "matrix.quarters[].tasks[].owner_id",
+        "matrix.quarters[].tasks[].owner_presentation",
+        "matrix.quarters[].tasks[].owner_presentation.canonical_agent_id",
+        "matrix.quarters[].tasks[].owner_presentation.display_name",
+        "matrix.quarters[].tasks[].owner_presentation.model",
+        "matrix.quarters[].tasks[].owner_presentation.provider",
+        "matrix.quarters[].tasks[].owner_presentation.role",
+        "matrix.quarters[].tasks[].owner_presentation.runtime_client",
+        "matrix.quarters[].tasks[].owner_presentation.specialty",
+        "matrix.quarters[].tasks[].priority",
+        "matrix.quarters[].tasks[].review_attempts",
+        "matrix.quarters[].tasks[].stage_executor_id",
+        "matrix.quarters[].tasks[].stage_executor_ids",
+        "matrix.quarters[].tasks[].stage_executor_presentation",
+        "matrix.quarters[].tasks[].status",
+        "matrix.quarters[].tasks[].target_phase",
+        "matrix.quarters[].tasks[].task_id",
+        "matrix.quarters[].tasks[].title",
+        "matrix.quarters[].total_tasks",
+        "matrix.session_id"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "agent_details",
+      "present": "pre_api only",
+      "removed_keys": [
+        "agent_details",
+        "agent_details.*",
+        "agent_details.*.agent_id",
+        "agent_details.*.ok",
+        "agent_details.*.tasks",
+        "agent_details.*.tasks.complete",
+        "agent_details.*.tasks.items",
+        "agent_details.*.tasks.items[].activity_at",
+        "agent_details.*.tasks.items[].age_severity",
+        "agent_details.*.tasks.items[].age_severity_label",
+        "agent_details.*.tasks.items[].artifact_path",
+        "agent_details.*.tasks.items[].assignment_time",
+        "agent_details.*.tasks.items[].axon_evidence",
+        "agent_details.*.tasks.items[].axon_evidence_error",
+        "agent_details.*.tasks.items[].axon_evidence_status",
+        "agent_details.*.tasks.items[].axon_operations",
+        "agent_details.*.tasks.items[].axon_operations.available",
+        "agent_details.*.tasks.items[].axon_operations.complete",
+        "agent_details.*.tasks.items[].axon_operations.continuation",
+        "agent_details.*.tasks.items[].axon_operations.coverage_scope",
+        "agent_details.*.tasks.items[].axon_operations.items",
+        "agent_details.*.tasks.items[].axon_operations.returned",
+        "agent_details.*.tasks.items[].axon_operations.revision_id",
+        "agent_details.*.tasks.items[].axon_operations.snapshot_id",
+        "agent_details.*.tasks.items[].axon_operations.task_id",
+        "agent_details.*.tasks.items[].axon_operations_error",
+        "agent_details.*.tasks.items[].axon_operations_status",
+        "agent_details.*.tasks.items[].claimed_at",
+        "agent_details.*.tasks.items[].completed_at",
+        "agent_details.*.tasks.items[].created_age",
+        "agent_details.*.tasks.items[].created_age_severity",
+        "agent_details.*.tasks.items[].created_at",
+        "agent_details.*.tasks.items[].creator_id",
+        "agent_details.*.tasks.items[].description",
+        "agent_details.*.tasks.items[].lane",
+        "agent_details.*.tasks.items[].last_activity_age",
+        "agent_details.*.tasks.items[].last_activity_age_severity",
+        "agent_details.*.tasks.items[].last_activity_at",
+        "agent_details.*.tasks.items[].milestone",
+        "agent_details.*.tasks.items[].needs_operator",
+        "agent_details.*.tasks.items[].owner_id",
+        "agent_details.*.tasks.items[].owner_presentation",
+        "agent_details.*.tasks.items[].owner_presentation.canonical_agent_id",
+        "agent_details.*.tasks.items[].owner_presentation.display_name",
+        "agent_details.*.tasks.items[].owner_presentation.model",
+        "agent_details.*.tasks.items[].owner_presentation.provider",
+        "agent_details.*.tasks.items[].owner_presentation.role",
+        "agent_details.*.tasks.items[].owner_presentation.runtime_client",
+        "agent_details.*.tasks.items[].owner_presentation.specialty",
+        "agent_details.*.tasks.items[].priority",
+        "agent_details.*.tasks.items[].project_path",
+        "agent_details.*.tasks.items[].queue_position",
+        "agent_details.*.tasks.items[].relations",
+        "agent_details.*.tasks.items[].resolved_recently",
+        "agent_details.*.tasks.items[].review_attempts",
+        "agent_details.*.tasks.items[].revision_id",
+        "agent_details.*.tasks.items[].revision_seq",
+        "agent_details.*.tasks.items[].roadmap_milestone",
+        "agent_details.*.tasks.items[].stage_executor_id",
+        "agent_details.*.tasks.items[].stage_executor_ids",
+        "agent_details.*.tasks.items[].stage_executor_presentation",
+        "agent_details.*.tasks.items[].status",
+        "agent_details.*.tasks.items[].target_phase",
+        "agent_details.*.tasks.items[].task_id",
+        "agent_details.*.tasks.items[].title",
+        "agent_details.*.tasks.items[].updated_age",
+        "agent_details.*.tasks.items[].updated_age_severity",
+        "agent_details.*.tasks.items[].updated_at",
+        "agent_details.*.tasks.items[].updated_status_recorded",
+        "agent_details.*.tasks.returned",
+        "agent_details.*.tokens",
+        "agent_details.*.tokens.active_work_seconds",
+        "agent_details.*.tokens.agent_id",
+        "agent_details.*.tokens.assigned_cache_create_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_cache_read_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_input_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_output_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_reasoning_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_total_tokens_observed_sum",
+        "agent_details.*.tokens.assigned_usage_event_count",
+        "agent_details.*.tokens.blocked_transitions",
+        "agent_details.*.tokens.cache_create_tokens_unknown_event_count",
+        "agent_details.*.tokens.cache_read_tokens_unknown_event_count",
+        "agent_details.*.tokens.display_name",
+        "agent_details.*.tokens.input_tokens_unknown_event_count",
+        "agent_details.*.tokens.measured_seconds",
+        "agent_details.*.tokens.measured_segments",
+        "agent_details.*.tokens.measured_sessions",
+        "agent_details.*.tokens.model_provider",
+        "agent_details.*.tokens.output_tokens_unknown_event_count",
+        "agent_details.*.tokens.reasoning_tokens_unknown_event_count",
+        "agent_details.*.tokens.review_incomplete_verdicts",
+        "agent_details.*.tokens.review_pass_verdicts",
+        "agent_details.*.tokens.review_rework_verdicts",
+        "agent_details.*.tokens.rework_submissions",
+        "agent_details.*.tokens.segments_parse_incomplete",
+        "agent_details.*.tokens.tasks_first_verdict_pass",
+        "agent_details.*.tokens.tasks_resolved",
+        "agent_details.*.tokens.tasks_reviewed",
+        "agent_details.*.tokens.tasks_worked",
+        "agent_details.*.tokens.tool_event_count",
+        "agent_details.*.tokens.total_tokens_unknown_event_count",
+        "agent_details.*.tokens.unassigned_cache_create_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_cache_read_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_input_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_output_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_reasoning_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_seconds",
+        "agent_details.*.tokens.unassigned_total_tokens_observed_sum",
+        "agent_details.*.tokens.unassigned_usage_event_count",
+        "agent_details.*.tokens.usage_event_count",
+        "agent_details.*.tokens.work_submissions"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "performance",
+      "present": "both",
+      "removed_keys": [
+        "performance.items[].project_color",
+        "performance.items[].project_name"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "readiness",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "roster",
+      "present": "both",
+      "removed_keys": [
+        "roster.items[].activity",
+        "roster.items[].activity_group",
+        "roster.items[].activity_reason",
+        "roster.items[].activity_reason.code",
+        "roster.items[].activity_reason.summary",
+        "roster.items[].activity_reason.task_id",
+        "roster.items[].advisor_reachable",
+        "roster.items[].agent_id",
+        "roster.items[].awaiting_operator_context",
+        "roster.items[].awaiting_operator_since",
+        "roster.items[].codex_controls",
+        "roster.items[].codex_controls.eligible",
+        "roster.items[].codex_controls.reason",
+        "roster.items[].codex_controls.reload_eligible",
+        "roster.items[].codex_controls.reload_reason",
+        "roster.items[].codex_execution",
+        "roster.items[].codex_execution.state",
+        "roster.items[].coordinator_epoch",
+        "roster.items[].coordinator_expires_at",
+        "roster.items[].display_name",
+        "roster.items[].diverged_count",
+        "roster.items[].first_tool_at",
+        "roster.items[].has_live_process_binding",
+        "roster.items[].instance_no",
+        "roster.items[].last_activity_at",
+        "roster.items[].last_activity_tool",
+        "roster.items[].last_meaningful_activity_at",
+        "roster.items[].last_seen_age_minutes",
+        "roster.items[].last_seen_at",
+        "roster.items[].last_seen_display",
+        "roster.items[].last_turn_ended_at",
+        "roster.items[].last_turn_started_at",
+        "roster.items[].last_woken_at",
+        "roster.items[].last_woken_for_message_id",
+        "roster.items[].lifecycle",
+        "roster.items[].managed_by",
+        "roster.items[].model",
+        "roster.items[].model_provider",
+        "roster.items[].persona",
+        "roster.items[].presentation",
+        "roster.items[].presentation.canonical_agent_id",
+        "roster.items[].presentation.display_name",
+        "roster.items[].presentation.model",
+        "roster.items[].presentation.provider",
+        "roster.items[].presentation.role",
+        "roster.items[].presentation.runtime_client",
+        "roster.items[].presentation.specialty",
+        "roster.items[].presentation.surface",
+        "roster.items[].project_color",
+        "roster.items[].project_name",
+        "roster.items[].project_path",
+        "roster.items[].provider",
+        "roster.items[].relief",
+        "roster.items[].relief.eligible",
+        "roster.items[].relief.holds_work",
+        "roster.items[].relief.refused_reason",
+        "roster.items[].relief.task_ids",
+        "roster.items[].role",
+        "roster.items[].routing_suppressed",
+        "roster.items[].running_version",
+        "roster.items[].runtime_presence",
+        "roster.items[].seat_key",
+        "roster.items[].session_pgid",
+        "roster.items[].session_pid",
+        "roster.items[].spawned_by",
+        "roster.items[].status",
+        "roster.items[].surface",
+        "roster.items[].tmux_session",
+        "roster.items[].transport",
+        "roster.items[].wake_command"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "roster_views",
+      "present": "pre_api only",
+      "removed_keys": [
+        "roster_views",
+        "roster_views.*",
+        "roster_views.*.available",
+        "roster_views.*.complete",
+        "roster_views.*.continuation",
+        "roster_views.*.groups",
+        "roster_views.*.groups[].display_name",
+        "roster_views.*.groups[].items",
+        "roster_views.*.groups[].items[].activity",
+        "roster_views.*.groups[].items[].activity_group",
+        "roster_views.*.groups[].items[].activity_reason",
+        "roster_views.*.groups[].items[].activity_reason.code",
+        "roster_views.*.groups[].items[].activity_reason.summary",
+        "roster_views.*.groups[].items[].activity_reason.task_id",
+        "roster_views.*.groups[].items[].advisor_reachable",
+        "roster_views.*.groups[].items[].agent_id",
+        "roster_views.*.groups[].items[].awaiting_operator_context",
+        "roster_views.*.groups[].items[].awaiting_operator_since",
+        "roster_views.*.groups[].items[].codex_controls",
+        "roster_views.*.groups[].items[].codex_controls.eligible",
+        "roster_views.*.groups[].items[].codex_controls.reason",
+        "roster_views.*.groups[].items[].codex_controls.reload_eligible",
+        "roster_views.*.groups[].items[].codex_controls.reload_reason",
+        "roster_views.*.groups[].items[].codex_execution",
+        "roster_views.*.groups[].items[].codex_execution.state",
+        "roster_views.*.groups[].items[].coordinator_epoch",
+        "roster_views.*.groups[].items[].coordinator_expires_at",
+        "roster_views.*.groups[].items[].display_name",
+        "roster_views.*.groups[].items[].diverged_count",
+        "roster_views.*.groups[].items[].first_tool_at",
+        "roster_views.*.groups[].items[].has_live_process_binding",
+        "roster_views.*.groups[].items[].instance_no",
+        "roster_views.*.groups[].items[].last_activity_at",
+        "roster_views.*.groups[].items[].last_activity_tool",
+        "roster_views.*.groups[].items[].last_meaningful_activity_at",
+        "roster_views.*.groups[].items[].last_seen_age_minutes",
+        "roster_views.*.groups[].items[].last_seen_at",
+        "roster_views.*.groups[].items[].last_seen_display",
+        "roster_views.*.groups[].items[].last_turn_ended_at",
+        "roster_views.*.groups[].items[].last_turn_started_at",
+        "roster_views.*.groups[].items[].last_woken_at",
+        "roster_views.*.groups[].items[].last_woken_for_message_id",
+        "roster_views.*.groups[].items[].lifecycle",
+        "roster_views.*.groups[].items[].managed_by",
+        "roster_views.*.groups[].items[].model",
+        "roster_views.*.groups[].items[].model_provider",
+        "roster_views.*.groups[].items[].persona",
+        "roster_views.*.groups[].items[].presentation",
+        "roster_views.*.groups[].items[].presentation.canonical_agent_id",
+        "roster_views.*.groups[].items[].presentation.display_name",
+        "roster_views.*.groups[].items[].presentation.model",
+        "roster_views.*.groups[].items[].presentation.provider",
+        "roster_views.*.groups[].items[].presentation.role",
+        "roster_views.*.groups[].items[].presentation.runtime_client",
+        "roster_views.*.groups[].items[].presentation.specialty",
+        "roster_views.*.groups[].items[].presentation.surface",
+        "roster_views.*.groups[].items[].project_color",
+        "roster_views.*.groups[].items[].project_name",
+        "roster_views.*.groups[].items[].project_path",
+        "roster_views.*.groups[].items[].provider",
+        "roster_views.*.groups[].items[].relief",
+        "roster_views.*.groups[].items[].relief.eligible",
+        "roster_views.*.groups[].items[].relief.holds_work",
+        "roster_views.*.groups[].items[].relief.refused_reason",
+        "roster_views.*.groups[].items[].relief.task_ids",
+        "roster_views.*.groups[].items[].role",
+        "roster_views.*.groups[].items[].routing_suppressed",
+        "roster_views.*.groups[].items[].running_version",
+        "roster_views.*.groups[].items[].runtime_presence",
+        "roster_views.*.groups[].items[].seat_key",
+        "roster_views.*.groups[].items[].session_pgid",
+        "roster_views.*.groups[].items[].session_pid",
+        "roster_views.*.groups[].items[].spawned_by",
+        "roster_views.*.groups[].items[].status",
+        "roster_views.*.groups[].items[].surface",
+        "roster_views.*.groups[].items[].tmux_session",
+        "roster_views.*.groups[].items[].transport",
+        "roster_views.*.groups[].items[].wake_command",
+        "roster_views.*.groups[].project_path",
+        "roster_views.*.ok",
+        "roster_views.*.returned"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "scoreboard",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "agents.json",
+      "section": "tokens",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "projects.json",
+      "section": "list",
+      "present": "both",
+      "removed_keys": [
+        "list.projects[].demo_status",
+        "list.projects[].demo_status.idle",
+        "list.projects[].demo_status.stalled",
+        "list.projects[].demo_status.working",
+        "list.projects[].project_color"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "projects.json",
+      "section": "settings",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "sessions.json",
+      "section": "active",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "sessions.json",
+      "section": "detail",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "sessions.json",
+      "section": "list",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "sessions.json",
+      "section": "summary",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "decisions",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "events",
+      "present": "both",
+      "removed_keys": [
+        "events.work_status.active_now[].session_id",
+        "events.work_status.active_now[].tool",
+        "events.work_status.active_now[].uptime_s"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "fleet_operations",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "health",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "locks",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "services",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "telemetry",
+      "present": "both",
+      "removed_keys": [
+        "telemetry.modules.module_health.modules.conduxon",
+        "telemetry.modules.module_health.modules.conduxon.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.file_path",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.claude_launch.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.errors",
+        "telemetry.modules.module_health.modules.conduxon.errors.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.errors.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.errors.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.errors.file_path",
+        "telemetry.modules.module_health.modules.conduxon.errors.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.errors.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.errors.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.file_path",
+        "telemetry.modules.module_health.modules.conduxon.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.file_path",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.launch_eligibility.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.launch_options",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.file_path",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.launch_options.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.file_path",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.lifecycle.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.paths",
+        "telemetry.modules.module_health.modules.conduxon.paths.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.paths.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.paths.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.paths.file_path",
+        "telemetry.modules.module_health.modules.conduxon.paths.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.paths.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.paths.is_diverged",
+        "telemetry.modules.module_health.modules.conduxon.windows",
+        "telemetry.modules.module_health.modules.conduxon.windows.affected_runtimes",
+        "telemetry.modules.module_health.modules.conduxon.windows.current_hash",
+        "telemetry.modules.module_health.modules.conduxon.windows.current_mtime",
+        "telemetry.modules.module_health.modules.conduxon.windows.file_path",
+        "telemetry.modules.module_health.modules.conduxon.windows.imported_hash",
+        "telemetry.modules.module_health.modules.conduxon.windows.imported_mtime",
+        "telemetry.modules.module_health.modules.conduxon.windows.is_diverged",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.affected_runtimes",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.current_hash",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.current_mtime",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.file_path",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.imported_hash",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.imported_mtime",
+        "telemetry.modules.module_health.modules.data.task_matrix_projection.is_diverged",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.affected_runtimes",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.current_hash",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.current_mtime",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.file_path",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.imported_hash",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.imported_mtime",
+        "telemetry.modules.module_health.modules.data.task_matrix_queries.is_diverged"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "fleet.json",
+      "section": "token_burn",
+      "present": "both",
+      "removed_keys": [
+        "token_burn.dashboard_alerts[].accountability_state",
+        "token_burn.dashboard_alerts[].advisor_id",
+        "token_burn.dashboard_alerts[].attribution",
+        "token_burn.dashboard_alerts[].condition_state",
+        "token_burn.dashboard_alerts[].corrective_actions",
+        "token_burn.dashboard_alerts[].dashboard_state",
+        "token_burn.dashboard_alerts[].dashboard_status_label",
+        "token_burn.dashboard_alerts[].dashboard_until",
+        "token_burn.dashboard_alerts[].dashboard_visible",
+        "token_burn.dashboard_alerts[].disposed_at",
+        "token_burn.dashboard_alerts[].disposed_by",
+        "token_burn.dashboard_alerts[].event_at",
+        "token_burn.dashboard_alerts[].investigation_trigger",
+        "token_burn.dashboard_alerts[].measurement_evidence",
+        "token_burn.dashboard_alerts[].measurement_outcome",
+        "token_burn.dashboard_alerts[].measurement_text",
+        "token_burn.dashboard_alerts[].measurements",
+        "token_burn.dashboard_alerts[].measurements[].baseline_mean_tokens",
+        "token_burn.dashboard_alerts[].measurements[].baseline_p95_tokens",
+        "token_burn.dashboard_alerts[].measurements[].baseline_sample_count",
+        "token_burn.dashboard_alerts[].measurements[].burn_ratio",
+        "token_burn.dashboard_alerts[].measurements[].cache_read_tokens",
+        "token_burn.dashboard_alerts[].measurements[].comparison_state",
+        "token_burn.dashboard_alerts[].measurements[].evidence_class",
+        "token_burn.dashboard_alerts[].measurements[].input_tokens",
+        "token_burn.dashboard_alerts[].measurements[].measured_at",
+        "token_burn.dashboard_alerts[].measurements[].measured_at_label",
+        "token_burn.dashboard_alerts[].measurements[].output_tokens",
+        "token_burn.dashboard_alerts[].measurements[].provider",
+        "token_burn.dashboard_alerts[].measurements[].total_tokens",
+        "token_burn.dashboard_alerts[].measurements[].window_minutes",
+        "token_burn.dashboard_alerts[].message_presentations",
+        "token_burn.dashboard_alerts[].message_presentations[].alert_state",
+        "token_burn.dashboard_alerts[].message_presentations[].channel",
+        "token_burn.dashboard_alerts[].message_presentations[].message_id",
+        "token_burn.dashboard_alerts[].message_presentations[].severity",
+        "token_burn.dashboard_alerts[].next_response_at",
+        "token_burn.dashboard_alerts[].normalization_message_id",
+        "token_burn.dashboard_alerts[].normalized_at",
+        "token_burn.dashboard_alerts[].normalized_at_label",
+        "token_burn.dashboard_alerts[].project_name",
+        "token_burn.dashboard_alerts[].project_path",
+        "token_burn.dashboard_alerts[].requires_response",
+        "token_burn.dashboard_alerts[].severity",
+        "token_burn.dashboard_alerts[].submitter_kind",
+        "token_burn.dashboard_alerts[].successor_warning_id",
+        "token_burn.dashboard_alerts[].triggered_at",
+        "token_burn.dashboard_alerts[].triggered_at_label",
+        "token_burn.dashboard_alerts[].unanswered_warning_ids",
+        "token_burn.dashboard_alerts[].warning_id",
+        "token_burn.dashboard_episodes[].cells",
+        "token_burn.dashboard_episodes[].cells[].burn_ratio",
+        "token_burn.dashboard_episodes[].cells[].comparison_state",
+        "token_burn.dashboard_episodes[].cells[].evidence_class",
+        "token_burn.dashboard_episodes[].cells[].provider",
+        "token_burn.dashboard_episodes[].cells[].severity",
+        "token_burn.dashboard_episodes[].cells[].window_minutes",
+        "token_burn.dashboard_episodes[].dashboard_until",
+        "token_burn.dashboard_episodes[].dashboard_visible",
+        "token_burn.dashboard_episodes[].episode_id",
+        "token_burn.dashboard_episodes[].latest_disposition",
+        "token_burn.dashboard_episodes[].latest_disposition.action",
+        "token_burn.dashboard_episodes[].latest_disposition.disposed_at_label",
+        "token_burn.dashboard_episodes[].latest_disposition.message_id",
+        "token_burn.dashboard_episodes[].latest_disposition.outcome",
+        "token_burn.dashboard_episodes[].latest_warning_id",
+        "token_burn.dashboard_episodes[].normalized_at_label",
+        "token_burn.dashboard_episodes[].opened_at_label",
+        "token_burn.dashboard_episodes[].project_name",
+        "token_burn.dashboard_episodes[].project_path",
+        "token_burn.dashboard_episodes[].renewal_count",
+        "token_burn.dashboard_episodes[].shares",
+        "token_burn.dashboard_episodes[].shares[].cache_read_share",
+        "token_burn.dashboard_episodes[].shares[].evidence_class",
+        "token_burn.dashboard_episodes[].shares[].output_share",
+        "token_burn.dashboard_episodes[].shares[].provider",
+        "token_burn.dashboard_episodes[].state",
+        "token_burn.dashboard_episodes[].status_label",
+        "token_burn.dashboard_episodes[].trend",
+        "token_burn.dashboard_episodes[].trend[].evidence_class",
+        "token_burn.dashboard_episodes[].trend[].points",
+        "token_burn.dashboard_episodes[].trend[].points[].burn_ratio",
+        "token_burn.dashboard_episodes[].trend[].points[].measured_at",
+        "token_burn.dashboard_episodes[].trend[].points[].measured_at_label",
+        "token_burn.dashboard_episodes[].trend[].provider"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "messages.json",
+      "section": "advisor_message_views",
+      "present": "pre_api only",
+      "removed_keys": [
+        "advisor_message_views",
+        "advisor_message_views.*",
+        "advisor_message_views.*.complete",
+        "advisor_message_views.*.items",
+        "advisor_message_views.*.items[].advisor_sent_at",
+        "advisor_message_views.*.items[].attachment_count",
+        "advisor_message_views.*.items[].attachments",
+        "advisor_message_views.*.items[].audience_scope",
+        "advisor_message_views.*.items[].body",
+        "advisor_message_views.*.items[].caused_by_agent_id",
+        "advisor_message_views.*.items[].caused_by_display_name",
+        "advisor_message_views.*.items[].caused_by_model_provider",
+        "advisor_message_views.*.items[].caused_by_persona",
+        "advisor_message_views.*.items[].caused_by_presentation",
+        "advisor_message_views.*.items[].caused_by_role",
+        "advisor_message_views.*.items[].claim_status",
+        "advisor_message_views.*.items[].claimed_by",
+        "advisor_message_views.*.items[].copy_eligible",
+        "advisor_message_views.*.items[].created_at",
+        "advisor_message_views.*.items[].deliberation_id",
+        "advisor_message_views.*.items[].edited_at",
+        "advisor_message_views.*.items[].hidden",
+        "advisor_message_views.*.items[].is_sent",
+        "advisor_message_views.*.items[].kind",
+        "advisor_message_views.*.items[].message_id",
+        "advisor_message_views.*.items[].operator_unread",
+        "advisor_message_views.*.items[].pending_recipient_count",
+        "advisor_message_views.*.items[].pending_recipients",
+        "advisor_message_views.*.items[].priority",
+        "advisor_message_views.*.items[].project_color",
+        "advisor_message_views.*.items[].project_name",
+        "advisor_message_views.*.items[].project_name_state",
+        "advisor_message_views.*.items[].project_names",
+        "advisor_message_views.*.items[].project_path",
+        "advisor_message_views.*.items[].read_recipient_count",
+        "advisor_message_views.*.items[].read_recipients",
+        "advisor_message_views.*.items[].receipt_origin_message_id",
+        "advisor_message_views.*.items[].receipts_known",
+        "advisor_message_views.*.items[].ref_message_id",
+        "advisor_message_views.*.items[].ref_task_id",
+        "advisor_message_views.*.items[].response_requested",
+        "advisor_message_views.*.items[].sender_display_name",
+        "advisor_message_views.*.items[].sender_id",
+        "advisor_message_views.*.items[].sender_model_provider",
+        "advisor_message_views.*.items[].sender_persona",
+        "advisor_message_views.*.items[].sender_presentation",
+        "advisor_message_views.*.items[].sender_presentation.canonical_agent_id",
+        "advisor_message_views.*.items[].sender_presentation.display_name",
+        "advisor_message_views.*.items[].sender_presentation.model",
+        "advisor_message_views.*.items[].sender_presentation.provider",
+        "advisor_message_views.*.items[].sender_presentation.role",
+        "advisor_message_views.*.items[].sender_presentation.runtime_client",
+        "advisor_message_views.*.items[].sender_presentation.specialty",
+        "advisor_message_views.*.items[].sender_role",
+        "advisor_message_views.*.items[].session_id",
+        "advisor_message_views.*.items[].snapshotted_at",
+        "advisor_message_views.*.items[].status",
+        "advisor_message_views.*.items[].targeted_recipient_count",
+        "advisor_message_views.*.items[].topic",
+        "advisor_message_views.*.items[].unread_agent_count",
+        "advisor_message_views.*.items[].unread_agents",
+        "advisor_message_views.*.ok",
+        "advisor_message_views.*.returned"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "messages.json",
+      "section": "message_views",
+      "present": "pre_api only",
+      "removed_keys": [
+        "message_views",
+        "message_views.*",
+        "message_views.*.available",
+        "message_views.*.complete",
+        "message_views.*.items",
+        "message_views.*.items[].advisor_sent_at",
+        "message_views.*.items[].attachment_count",
+        "message_views.*.items[].attachments",
+        "message_views.*.items[].audience_scope",
+        "message_views.*.items[].body",
+        "message_views.*.items[].caused_by_agent_id",
+        "message_views.*.items[].caused_by_display_name",
+        "message_views.*.items[].caused_by_model_provider",
+        "message_views.*.items[].caused_by_persona",
+        "message_views.*.items[].caused_by_presentation",
+        "message_views.*.items[].caused_by_presentation.canonical_agent_id",
+        "message_views.*.items[].caused_by_presentation.display_name",
+        "message_views.*.items[].caused_by_presentation.model",
+        "message_views.*.items[].caused_by_presentation.provider",
+        "message_views.*.items[].caused_by_presentation.role",
+        "message_views.*.items[].caused_by_presentation.runtime_client",
+        "message_views.*.items[].caused_by_presentation.specialty",
+        "message_views.*.items[].caused_by_role",
+        "message_views.*.items[].claim_status",
+        "message_views.*.items[].claimed_by",
+        "message_views.*.items[].copy_eligible",
+        "message_views.*.items[].created_at",
+        "message_views.*.items[].deliberation_id",
+        "message_views.*.items[].edited_at",
+        "message_views.*.items[].hidden",
+        "message_views.*.items[].is_sent",
+        "message_views.*.items[].kind",
+        "message_views.*.items[].message_id",
+        "message_views.*.items[].operator_unread",
+        "message_views.*.items[].pending_recipient_count",
+        "message_views.*.items[].pending_recipients",
+        "message_views.*.items[].priority",
+        "message_views.*.items[].project_color",
+        "message_views.*.items[].project_name",
+        "message_views.*.items[].project_name_state",
+        "message_views.*.items[].project_names",
+        "message_views.*.items[].project_path",
+        "message_views.*.items[].read_recipient_count",
+        "message_views.*.items[].read_recipients",
+        "message_views.*.items[].read_recipients[].agent_id",
+        "message_views.*.items[].read_recipients[].read_at",
+        "message_views.*.items[].read_recipients[].recipient_project_path",
+        "message_views.*.items[].receipt_origin_message_id",
+        "message_views.*.items[].receipts_known",
+        "message_views.*.items[].ref_message_id",
+        "message_views.*.items[].ref_task_id",
+        "message_views.*.items[].response_requested",
+        "message_views.*.items[].sender_display_name",
+        "message_views.*.items[].sender_id",
+        "message_views.*.items[].sender_model_provider",
+        "message_views.*.items[].sender_persona",
+        "message_views.*.items[].sender_presentation",
+        "message_views.*.items[].sender_presentation.canonical_agent_id",
+        "message_views.*.items[].sender_presentation.display_name",
+        "message_views.*.items[].sender_presentation.model",
+        "message_views.*.items[].sender_presentation.provider",
+        "message_views.*.items[].sender_presentation.role",
+        "message_views.*.items[].sender_presentation.runtime_client",
+        "message_views.*.items[].sender_presentation.specialty",
+        "message_views.*.items[].sender_role",
+        "message_views.*.items[].session_id",
+        "message_views.*.items[].snapshotted_at",
+        "message_views.*.items[].status",
+        "message_views.*.items[].targeted_recipient_count",
+        "message_views.*.items[].topic",
+        "message_views.*.items[].unread_agent_count",
+        "message_views.*.items[].unread_agents",
+        "message_views.*.next_page",
+        "message_views.*.ok",
+        "message_views.*.returned"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "messages.json",
+      "section": "messages",
+      "present": "both",
+      "removed_keys": [
+        "messages.items[].project_color"
+      ],
+      "added_keys": [
+        "messages.items[].attachments[].bytes",
+        "messages.items[].attachments[].caption",
+        "messages.items[].attachments[].mime",
+        "messages.items[].attachments[].name",
+        "messages.items[].attachments[].sha256",
+        "messages.items[].pending_recipients[].agent_id",
+        "messages.items[].pending_recipients[].read_at",
+        "messages.items[].pending_recipients[].recipient_project_path"
+      ]
+    },
+    {
+      "file": "messages.json",
+      "section": "read_state",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    },
+    {
+      "file": "messages.json",
+      "section": "topics",
+      "present": "both",
+      "removed_keys": [
+        "topics.topics[].project_color",
+        "topics.topics[].project_name"
+      ],
+      "added_keys": []
+    },
+    {
+      "file": "messages.json",
+      "section": "transcript",
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": []
+    }
+  ]
+}
