@@ -1,4 +1,4 @@
-import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
+import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { showcasePageConfig } from '../data/showcaseData'
 
 /** Page copy for the Tasks surface, from the page configuration rather than an API response. */

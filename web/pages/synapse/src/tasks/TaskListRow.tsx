@@ -1,5 +1,5 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
-import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
+import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import '../styles/tasks.css'
 import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './types'
