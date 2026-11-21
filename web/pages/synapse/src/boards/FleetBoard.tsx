@@ -56,6 +56,7 @@ export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenT
     <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{agent.project_path ?? 'Project not reported'}</span><span className="cortex-fleet-detail__indicator">{agent.role ?? 'Role not reported'}</span><span className="cortex-badge cortex-tone--quiet">{agent.model_provider ?? 'Provider not reported'}</span></div>
     <h2>{agent.display_name ?? agent.agent_id}</h2>
     <span className="cortex-fleet-detail__indicator">{statusIcon(agent)} {agent.activity ?? 'Activity not reported'}</span>
+    {agent.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{agent.activity_reason.summary}</span>}
     <div className="synapse-detail-facts">
       <div className="cortex-fact"><span className="cortex-fact__label">Last seen</span><span>{agent.last_seen_display ?? 'Not reported'}</span></div>
       <div className="cortex-fact"><span className="cortex-fact__label">Last activity tool</span><span>{agent.last_activity_tool ?? 'Not reported'}</span></div>
@@ -83,11 +84,13 @@ export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenT
   </>
   return <>
     <div className="synapse-fleet-toolbar"><span className="cortex-overview__subtitle">Select an agent to see details</span>{scope && <Button variant="quiet" size="small" onClick={onClearScope}>Clear {scope.activity} project filter</Button>}</div>
+    {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span><span className="cortex-fleet-detail__indicator">{scope.activity}</span></div>}
     <div className="cortex-overview__grid">
       {agents.filter(item => !scope || (item.project_path === scope.project_path && (item.activity === scope.activity || (scope.activity === 'working' && item.activity === 'reviewing')))).map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': item.activity === 'working' ? 'var(--cortex-status-ok)' : item.activity === 'reviewing' ? 'var(--cortex-data-frost)' : item.activity === 'stalled' ? 'var(--cortex-status-critical-bright)' : 'var(--cortex-steel-bright)' } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? 'Not reported'}</span></span>
+          {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
           <span className="cortex-fleet-card__identity-icons">{item.model_provider && <ProviderIcon provider={item.model_provider.split('/')[0]} />}<span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? 'Not reported'}</span></span>
           <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? 'Not reported'}</span></span>
