@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "component": "adapter:anthropic_usage",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:21.088Z"
+    },
+    {
+      "component": "adapter:antigravity",
+      "kind": "adapter",
+      "state": "processing",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:09.729Z"
+    },
+    {
+      "component": "adapter:antigravity_database",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:20.943Z"
+    },
+    {
+      "component": "adapter:chatgpt_export",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:25.056Z"
+    },
+    {
+      "component": "adapter:claude_code",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": "ENOENT: no such file or directory, stat '/home/savage-henry/.claude/projects/-home-savage-henry-projects-b-r--claude-worktrees-janus-3496-check/975b5aee-d36c-47d9-81a8-8513c565be43.jsonl'",
+      "last_activity_at": "2026-11-21T15:06:08.702Z"
+    },
+    {
+      "component": "adapter:claude_code_archive",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:21.100Z"
+    },
+    {
+      "component": "adapter:claude_context",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:08.908Z"
+    },
+    {
+      "component": "adapter:claude_cowork",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": "unsupported Unicode escape sequence",
+      "last_activity_at": "2026-11-21T15:05:21.019Z"
+    },
+    {
+      "component": "adapter:claude_cowork_manifest",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:24.074Z"
+    },
+    {
+      "component": "adapter:claude_desktop",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:24.258Z"
+    },
+    {
+      "component": "adapter:codex",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": "ENOENT: no such file or directory, stat '/home/savage-henry/.codex/sessions/2026/11/11/rollout-2026-11-11T03-09-19-01a1ca4c-4a6e-7022-906a-72f861f33f75.jsonl'",
+      "last_activity_at": "2026-11-21T15:06:07.509Z"
+    },
+    {
+      "component": "adapter:cortex_session",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:21.158Z"
+    },
+    {
+      "component": "adapter:cortex_text",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:21.919Z"
+    },
+    {
+      "component": "adapter:gemini",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": "invalid input syntax for type json",
+      "last_activity_at": "2026-11-21T15:06:09.617Z"
+    },
+    {
+      "component": "adapter:grok_chat",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:09.565Z"
+    },
+    {
+      "component": "adapter:grok_session_docs",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:24.034Z"
+    },
+    {
+      "component": "adapter:grok_updates",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:09.590Z"
+    },
+    {
+      "component": "adapter:perplexity_export",
+      "kind": "adapter",
+      "state": "idle",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:25.406Z"
+    },
+    {
+      "component": "api",
+      "kind": "api",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:11.093Z"
+    },
+    {
+      "component": "collector:anthropic_usage_cli",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T14:53:39.952Z"
+    },
+    {
+      "component": "collector:anthropic_usage_cli",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T14:53:39.952Z"
+    },
+    {
+      "component": "collector:antigravity_quota",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:36.522Z"
+    },
+    {
+      "component": "collector:codex_quota",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:36.519Z"
+    },
+    {
+      "component": "collector:grok_unified_log",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:36.517Z"
+    },
+    {
+      "component": "collector:synapse_agent_sessions",
+      "kind": "collector",
+      "state": "ok",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:05:46.813Z"
+    },
+    {
+      "component": "engine",
+      "kind": "engine",
+      "state": "running",
+      "detail": null,
+      "last_activity_at": "2026-11-21T15:06:02.311Z"
+    }
+  ],
+  "returned": 26,
+  "available": 26,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

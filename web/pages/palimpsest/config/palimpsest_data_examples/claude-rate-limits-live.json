@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "session_id": "0e79a71d-fadc-400f-80ca-8609ba8528f9",
+      "sampled_at": "2026-11-21T15:05:40.319Z",
+      "sampled_at_local": "2026-11-21 07:05:40",
+      "sampled_age_seconds": 2,
+      "five_hour_used_percentage": 17,
+      "five_hour_resets_at": "2026-11-21T19:20:00.000Z",
+      "five_hour_resets_at_local": "2026-11-21 11:20:00",
+      "seven_day_used_percentage": 58,
+      "seven_day_resets_at": "2026-11-22T07:00:00.000Z",
+      "seven_day_resets_at_local": "2026-11-21 23:00:00"
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

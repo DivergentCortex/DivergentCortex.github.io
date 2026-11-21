@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "exact_model": "claude-sonnet-5",
+      "tokenizer_version": "1.3.0",
+      "tokenizer_family": "v4.8",
+      "text_only_messages": 8641,
+      "text_only_messages_7d": 53,
+      "text_only_median_delta_tokens": 4,
+      "text_only_median_delta_tokens_7d": 4,
+      "text_only_median_shift_tokens": 0,
+      "tool_call_median_overhead_tokens": 47,
+      "tool_call_median_overhead_tokens_7d": 29,
+      "tool_call_overhead_shift_tokens": -18,
+      "alert_kind": "token_count_shift",
+      "observed_on": "2026-11-19"
+    }
+  ],
+  "returned": 1,
+  "available": 1,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}
