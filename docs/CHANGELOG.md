@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.055] - Synapse Fleet filters, showcase agents and dialog focus return
+### Synapse Fleet filters, showcase agents and dialog focus return
+
+Fleet now has an all, working, stalled, idle and needs-a-look selector, Select all, a motion pause toggle, project group headings and an All projects control; each selects roster rows by the activity fields the capture supplies, and no counts or status summaries are derived. Showcase sample in config/agents.json: myelindrite-mcp-developer-claude and myelindrite-the-doctor-claude are added as working seats (both have captured token and performance records), roster totals, group_counts and idle_agent_ids are consistent, and config/demo-status.json shows 4 working for myelindrite. OverviewDialog moves focus into the dialog on open and returns it to the opener on close.
+
 ## [2026.11.20.054] - Clarify Synapse migration state
 Clarify Synapse migration state
 

@@ -15,6 +15,7 @@ import { projectColor } from './threads/threadAppearance'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { TaskDetail } from './boards/TaskDetail'
 import { FleetBoard, type AgentRow, type AgentTokens } from './boards/FleetBoard'
+import type { FleetScope } from './boards/fleetFilter'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
@@ -45,7 +46,7 @@ export function SynapseWorkspace() {
   const [topic, setTopic] = useState<string | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [reply, setReply] = useState<ThreadMessage | null>(null)
-  const [fleetScope, setFleetScope] = useState<{ project_path: string; activity: string } | null>(null)
+  const [fleetScope, setFleetScope] = useState<FleetScope | null>(null)
   const [staged, setStaged] = useState<ReadonlySet<number>>(() => new Set())
   const [sent, setSent] = useState<ReadonlySet<number>>(() => new Set(messageResponse.items.filter(m => m.advisor_sent_at != null).map(m => m.message_id)))
   const [read, setRead] = useState<ReadonlySet<number>>(() => new Set())
@@ -111,7 +112,7 @@ export function SynapseWorkspace() {
       </div>
       {modal !== null && <OverviewDialog title={pages.find(page => page.id === modal)?.title ?? modal} onClose={() => { setModal(null); setTask(null) }}>
         {modal === 'tasks' && (task ? <TaskDetail task={task} detail={(showcaseCaptures.tasks.detail as Record<string, Parameters<typeof TaskDetail>[0]['detail']>)[String(task.task_id)]} onBack={() => setTask(null)} /> : <TaskBoard tasks={tasks} performance={(showcaseCaptures.agents.performance as { items: Parameters<typeof TaskBoard>[0]['performance'] }).items} onOpen={setTask} />)}
-        {modal === 'fleet' && <FleetBoard agents={agents} tokens={agentTokens} tasks={tasks} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
+        {modal === 'fleet' && <FleetBoard agents={agents} tokens={agentTokens} tasks={tasks} projects={projects} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {!['tasks', 'fleet', 'performance', 'system'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}

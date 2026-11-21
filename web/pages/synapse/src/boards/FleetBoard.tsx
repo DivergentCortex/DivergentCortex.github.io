@@ -2,6 +2,8 @@ import { useState, type CSSProperties } from 'react'
 import { providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { FleetToolbar } from './FleetToolbar'
+import { matchesFleetFilter, type FleetFilter, type FleetScope } from './fleetFilter'
 import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
 
 const statusKeys: readonly string[] = ['working', 'reviewing', 'idle', 'stalled', 'attention', 'queued', 'starting', 'offline', 'paused', 'completed', 'rework', 'blocked']
@@ -15,6 +17,7 @@ export interface AgentRow {
   display_name: string | null
   role: string | null
   activity: string | null
+  activity_group: string | null
   last_seen_display: string | null
   model_provider: string | null
   project_path: string | null
@@ -37,12 +40,24 @@ export interface AgentTokens {
 }
 const grouped = (value: string | null | undefined) => value == null ? '—' : value.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
-export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenTask }: { agents: readonly AgentRow[]; tokens: readonly AgentTokens[]; tasks: readonly TaskRow[]; scope: { project_path: string; activity: string } | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }) {
+export interface FleetProject { project_path: string; display_name: string | null }
+interface FleetBoardProps { agents: readonly AgentRow[]; tokens: readonly AgentTokens[]; tasks: readonly TaskRow[]; projects: readonly FleetProject[]; scope: FleetScope | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+
+export function FleetBoard({ agents, tokens, tasks, projects, scope, onClearScope, onOpenTask }: FleetBoardProps) {
   const [agent, setAgent] = useState<AgentRow | null>(null)
+  const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
+  const [motionPaused, setMotionPaused] = useState(false)
+  const visible = agents.filter(item => (!scope || item.project_path === scope.project_path) && matchesFleetFilter(item, filter))
+  const groups = [...projects.map(project => ({ key: project.project_path, name: project.display_name ?? project.project_path.split('/').filter(Boolean).at(-1) ?? project.project_path, items: visible.filter(item => item.project_path === project.project_path) })),
+    { key: 'unlisted', name: 'Project not reported', items: visible.filter(item => !projects.some(project => project.project_path === item.project_path)) }].filter(group => group.items.length > 0)
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set())
   const [command, setCommand] = useState<string | null>(null)
   const [commandText, setCommandText] = useState('')
   const [commandNote, setCommandNote] = useState('')
+  const allSelected = visible.length > 0 && visible.every(item => selected.has(item.agent_id))
+  function toggleAll() {
+    setSelected(allSelected ? new Set() : new Set(visible.map(item => item.agent_id)))
+  }
   function toggle(agent_id: string) {
     setSelected(previous => {
       const next = new Set(previous)
@@ -83,10 +98,14 @@ export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenT
     <section><span className="cortex-fleet-detail__indicator">Recent thread activity</span><p className="cortex-overview__empty">Agent-specific thread activity is not available in this capture.</p></section>
   </>
   return <>
-    <div className="synapse-fleet-toolbar"><span className="cortex-overview__subtitle">Select an agent to see details</span>{scope && <Button variant="quiet" size="small" onClick={onClearScope}>Clear {scope.activity} project filter</Button>}</div>
-    {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span><span className="cortex-fleet-detail__indicator">{scope.activity}</span></div>}
+    <FleetToolbar filter={filter} onFilter={setFilter} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(previous => !previous)}
+      allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
+    {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
+    <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
+    {groups.map(group => <section className="synapse-fleet-group" key={group.key} aria-label={group.name}>
+      <h3 className="synapse-fleet-group__header">{group.name}</h3>
     <div className="cortex-overview__grid">
-      {agents.filter(item => !scope || (item.project_path === scope.project_path && (item.activity === scope.activity || (scope.activity === 'working' && item.activity === 'reviewing')))).map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': item.activity === 'working' ? 'var(--cortex-status-ok)' : item.activity === 'reviewing' ? 'var(--cortex-data-frost)' : item.activity === 'stalled' ? 'var(--cortex-status-critical-bright)' : 'var(--cortex-steel-bright)' } as CSSProperties}>
+      {group.items.map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': item.activity === 'working' ? 'var(--cortex-status-ok)' : item.activity === 'reviewing' ? 'var(--cortex-data-frost)' : item.activity === 'stalled' ? 'var(--cortex-status-critical-bright)' : 'var(--cortex-steel-bright)' } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? 'Not reported'}</span></span>
@@ -99,7 +118,9 @@ export function FleetBoard({ agents, tokens, tasks, scope, onClearScope, onOpenT
         </button>
       </article>)}
     </div>
-    {scope && !agents.some(item => item.project_path === scope.project_path && item.activity === scope.activity) && <p className="cortex-overview__empty">No matching agents in the captured roster page.</p>}
+    </section>)}
+    </div>
+    {visible.length === 0 && <p className="cortex-overview__empty">No agents in the captured roster page match this filter.</p>}
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
       {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
     </div>
