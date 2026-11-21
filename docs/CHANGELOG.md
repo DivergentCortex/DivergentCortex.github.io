@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026.11.20.040] - Move Synapse implementation into feature directories
+Move Synapse implementation into feature directories
+
+Relocate React page composition, board and thread features, and capture readers under src; update entry points, imports, tests, and the architecture map.
+
+## [2026.11.20.039] - Organize the Synapse React source tree
+Organize the Synapse React source tree
+
+Create dedicated locations for the page, boards, threads and captured data readers.
+
+## [2026.11.20.038] - Use shared Foundation buttons in the Watch page
+Use shared Foundation buttons in the Watch page
+
+Restore the missing Loader dependency in the local Foundation snapshot and use its Button component for Watch controls.
+
+## [2026.11.20.037] - Restore structured task and agent detail panels
+Restore structured task and agent detail panels
+
+Show task specifications and captured accountability details alongside task metadata; show agent context and captured activity in the fleet drilldown.
+
+## [2026.11.20.036] - Keep navigation available while an overview is open
+Keep navigation available while an overview is open
+
+Allow switching directly between overview panels, dismissing with Escape or by clicking the workspace, and mark the selected navigation item.
+
 ## [2026.11.20.035] - Connect performance and service captures to overview dialogs
 Connect performance and service captures to overview dialogs
 
