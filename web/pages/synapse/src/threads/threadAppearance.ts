@@ -14,7 +14,7 @@ const providerTokens: Record<string, string> = {
   'xai/grok': 'var(--cortex-seat-grok)',
 }
 export function projectColor(project_name: string | null): string {
-  return (project_name && projectTokens[project_name]) || 'var(--cortex-project-fallback)'
+  return (project_name && projectTokens[project_name.toLowerCase().replace(/\s+/g, '-')]) || 'var(--cortex-project-fallback)'
 }
 export function providerColor(sender_model_provider: string | null): string {
   return (sender_model_provider && providerTokens[sender_model_provider]) || 'var(--cortex-steel-bright)'
