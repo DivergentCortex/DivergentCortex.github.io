@@ -42,10 +42,7 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
     </div>
     <div className="synapse-tasks__totals" aria-label="Board lane totals and attention counts as served">
       {lanes.map(lane => <BoardLane key={lane.board_lane} lane={lane} />)}
-      <details className="synapse-tasks__attention">
-        <summary className="cortex-task-history__heading">Attention counts</summary>
-        <div className="synapse-tasks__totals">{attention.map(([name, value]) => <ServedTotal key={name} name={name.replaceAll('_', ' ')} value={value} warn={attentionCounts.has(name)} />)}</div>
-      </details>
+      {attention.map(([name, value]) => <ServedTotal key={name} name={name.replaceAll('_', ' ')} value={value} warn={attentionCounts.has(name)} />)}
       {page !== null && <span className="synapse-tasks__served">Captured page {page.page} · {page.page_size} per page · {page.total} matching</span>}
     </div>
   </>

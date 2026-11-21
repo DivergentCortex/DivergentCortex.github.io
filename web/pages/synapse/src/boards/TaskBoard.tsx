@@ -104,7 +104,6 @@ export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
     {selected === null && view === 'efficiency' && <div className="synapse-tasks__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
     {selected === null && view === 'tasks' && <>
       <TaskFilters request={request} page={response} allShownTicked={allShownTicked} onRequest={setRequest} onTickShown={tickShown} />
-      {request.project_path !== null && <button type="button" className="cortex-chip-bar__chip synapse-tasks__result" onClick={() => setRequest({ ...request, project_path: null })}>project · {projectNameOf(request.project_path) ?? request.project_path} ×</button>}
       <div className="synapse-tasks__scroll">
         <div className="cortex-task-board" aria-label="Tasks">
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
