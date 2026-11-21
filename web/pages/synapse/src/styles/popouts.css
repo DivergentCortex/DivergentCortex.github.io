@@ -32,7 +32,6 @@
 .synapse-popouts__roadmap-column { flex: 1 1 380px; }
 .synapse-popouts__roadmap-card { flex: 1 1 380px; }
 .synapse-popouts__card-body { padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
-.synapse-popouts__advisor-actions { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
 
 /* Roadmap milestones and feeds. */
 .synapse-popouts__milestone-progress { width: 40%; }

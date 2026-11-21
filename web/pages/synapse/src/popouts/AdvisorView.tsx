@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import '../styles/popouts.css'
 import { messageViewKey, readAdvisorMessageViews } from '../data/messageViews'
 import { showcaseCaptures } from '../data/showcaseData'
@@ -53,10 +52,6 @@ export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
           </label>)}
         </div>
       </section>
-      <div className="synapse-popouts__advisor-actions">
-        <Button variant="quiet" size="small">Recent actions</Button>
-        <Button variant="quiet" size="small">Handoffs</Button>
-      </div>
     </aside>
   </div>
 }

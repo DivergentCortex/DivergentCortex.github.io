@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.095] - Advisor view drops the two buttons the Watch modal lacks and shows the 'to you' filter as unavailable
+Advisor view drops the two buttons the Watch modal lacks and shows the 'to you' filter as unavailable
+
+AdvisorView.tsx no longer renders the Recent actions and Handoffs buttons or their container (and popouts.css drops the unused rule). ThreadControls.tsx shows the 'to you' filter in its Watch.dc.html position as a disabled radio with no count, because the messages response serves no recipient field; the Watch threads panel uses the same controls.
+
 ## [2026.11.20.094] - Watch mockup and React chips read project objects and their own fleet counts directly
 Watch mockup and React chips read project objects and their own fleet counts directly
 
