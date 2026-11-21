@@ -1,6 +1,6 @@
 {
   "api": "http://127.0.0.1:7771",
-  "run": "20261121T150342Z",
+  "run": "20261121T155739Z",
   "from": "2026-10-23",
   "to": "2026-11-21",
   "seeds": {
@@ -23,7 +23,7 @@
       "key": null,
       "request": "/api/claude/sessions",
       "file": "claude-sessions.json",
-      "note": "returned=6819, available=6819, complete=True, next_offset=None; 6659370 bytes"
+      "note": "returned=6822, available=6822, complete=True, next_offset=None; 6662487 bytes"
     },
     {
       "method": "GET",
@@ -31,7 +31,7 @@
       "key": null,
       "request": "/api/codex/context-sessions",
       "file": "codex-context-sessions.json",
-      "note": "returned=3505, available=3505, complete=True, next_offset=None; 5053533 bytes"
+      "note": "returned=3505, available=3505, complete=True, next_offset=None; 5053532 bytes"
     },
     {
       "method": "GET",
@@ -39,7 +39,7 @@
       "key": null,
       "request": "/api/adapter/status",
       "file": "adapter-status.json",
-      "note": "returned=18, available=18, complete=True, next_offset=None; 20038 bytes"
+      "note": "returned=18, available=18, complete=True, next_offset=None; 19931 bytes"
     },
     {
       "method": "GET",
@@ -47,7 +47,7 @@
       "key": null,
       "request": "/api/agent/activity-windows",
       "file": "agent-activity-windows.json",
-      "note": "returned=9, available=9, complete=True, next_offset=None; 4381 bytes"
+      "note": "returned=21, available=21, complete=True, next_offset=None; 9984 bytes"
     },
     {
       "method": "GET",
@@ -55,7 +55,7 @@
       "key": null,
       "request": "/api/agent/context-latest",
       "file": "agent-context-latest.json",
-      "note": "returned=242, available=242, complete=True, next_offset=None; 390563 bytes"
+      "note": "returned=245, available=245, complete=True, next_offset=None; 395549 bytes"
     },
     {
       "method": "GET",
@@ -63,7 +63,7 @@
       "key": null,
       "request": "/api/agent/sessions",
       "file": "agent-sessions.json",
-      "note": "returned=100, available=31425, complete=False, next_offset=100; 75957 bytes"
+      "note": "returned=100, available=31443, complete=False, next_offset=100; 75957 bytes"
     },
     {
       "method": "GET",
@@ -71,7 +71,7 @@
       "key": null,
       "request": "/api/agent/usage-daily",
       "file": "agent-usage-daily.json",
-      "note": "returned=100, available=2667, complete=False, next_offset=100; 58029 bytes"
+      "note": "returned=100, available=2671, complete=False, next_offset=100; 58020 bytes"
     },
     {
       "method": "GET",
@@ -95,7 +95,7 @@
       "key": null,
       "request": "/api/claude/block-composition-daily?from=2026-10-23",
       "file": "claude-block-composition-daily.json",
-      "note": "returned=100, available=130, complete=False, next_offset=100; 18630 bytes"
+      "note": "returned=100, available=130, complete=False, next_offset=100; 18634 bytes"
     },
     {
       "method": "GET",
@@ -103,7 +103,7 @@
       "key": null,
       "request": "/api/claude/burn-by-agent",
       "file": "claude-burn-by-agent.json",
-      "note": "returned=100, available=15427, complete=False, next_offset=100; 34007 bytes"
+      "note": "returned=100, available=15430, complete=False, next_offset=100; 33971 bytes"
     },
     {
       "method": "GET",
@@ -111,7 +111,7 @@
       "key": null,
       "request": "/api/claude/cap-forensics-daily",
       "file": "claude-cap-forensics-daily.json",
-      "note": "returned=100, available=230, complete=False, next_offset=100; 119844 bytes"
+      "note": "returned=100, available=230, complete=False, next_offset=100; 119849 bytes"
     },
     {
       "method": "GET",
@@ -119,7 +119,7 @@
       "key": null,
       "request": "/api/claude/cap-forensics-intervals",
       "file": "claude-cap-forensics-intervals.json",
-      "note": "returned=100, available=9135, complete=False, next_offset=100; 101309 bytes"
+      "note": "returned=100, available=9139, complete=False, next_offset=100; 101331 bytes"
     },
     {
       "method": "GET",
@@ -143,7 +143,7 @@
       "key": null,
       "request": "/api/claude/context-samples",
       "file": "claude-context-samples.json",
-      "note": "returned=100, available=181146, complete=False, next_offset=100; 126706 bytes"
+      "note": "returned=100, available=181958, complete=False, next_offset=100; 126953 bytes"
     },
     {
       "method": "GET",
@@ -151,7 +151,7 @@
       "key": null,
       "request": "/api/claude/context-sessions",
       "file": "claude-context-sessions.json",
-      "note": "returned=285, available=285, complete=True, next_offset=None; 453363 bytes"
+      "note": "returned=288, available=288, complete=True, next_offset=None; 458274 bytes"
     },
     {
       "method": "GET",
@@ -159,7 +159,7 @@
       "key": null,
       "request": "/api/claude/rate-limits-live",
       "file": "claude-rate-limits-live.json",
-      "note": "returned=1, available=1, complete=True, next_offset=None; 512 bytes"
+      "note": "returned=1, available=1, complete=True, next_offset=None; 513 bytes"
     },
     {
       "method": "GET",
@@ -167,7 +167,7 @@
       "key": null,
       "request": "/api/claude/session-daily",
       "file": "claude-session-daily.json",
-      "note": "returned=100, available=7356, complete=False, next_offset=100; 63875 bytes"
+      "note": "returned=100, available=7359, complete=False, next_offset=100; 63818 bytes"
     },
     {
       "method": "GET",
@@ -183,7 +183,7 @@
       "key": null,
       "request": "/api/claude/session-windows",
       "file": "claude-session-windows.json",
-      "note": "returned=6, available=6, complete=True, next_offset=None; 2121 bytes"
+      "note": "returned=15, available=15, complete=True, next_offset=None; 4948 bytes"
     },
     {
       "method": "GET",
@@ -199,7 +199,7 @@
       "key": null,
       "request": "/api/claude/token-check-daily",
       "file": "claude-token-check-daily.json",
-      "note": "returned=100, available=459, complete=False, next_offset=100; 53957 bytes"
+      "note": "returned=100, available=460, complete=False, next_offset=100; 53955 bytes"
     },
     {
       "method": "GET",
@@ -215,7 +215,7 @@
       "key": null,
       "request": "/api/claude/usage-latest",
       "file": "claude-usage-latest.json",
-      "note": "13657 bytes"
+      "note": "13660 bytes"
     },
     {
       "method": "GET",
@@ -223,7 +223,7 @@
       "key": null,
       "request": "/api/codex/context-samples",
       "file": "codex-context-samples.json",
-      "note": "returned=100, available=211504, complete=False, next_offset=100; 135472 bytes"
+      "note": "returned=100, available=211559, complete=False, next_offset=100; 135764 bytes"
     },
     {
       "method": "GET",
@@ -239,7 +239,7 @@
       "key": null,
       "request": "/api/codex/session-daily",
       "file": "codex-session-daily.json",
-      "note": "returned=100, available=2812, complete=False, next_offset=100; 58298 bytes"
+      "note": "returned=100, available=2813, complete=False, next_offset=100; 58255 bytes"
     },
     {
       "method": "GET",
@@ -255,7 +255,7 @@
       "key": null,
       "request": "/api/collector/runs",
       "file": "collector-runs.json",
-      "note": "returned=100, available=115889, complete=False, next_offset=100; 28305 bytes"
+      "note": "returned=100, available=116197, complete=False, next_offset=100; 28309 bytes"
     },
     {
       "method": "GET",
@@ -271,39 +271,39 @@
       "key": null,
       "request": "/api/component/health",
       "file": "component-health.json",
-      "note": "returned=26, available=26, complete=True, next_offset=None; 3898 bytes"
+      "note": "returned=26, available=26, complete=True, next_offset=None; 3892 bytes"
     },
     {
       "method": "GET",
       "path": "/api/corpus/chatgpt-conversations",
       "key": null,
-      "request": "/api/corpus/chatgpt-conversations",
-      "file": "corpus-chatgpt-conversations.json",
-      "note": "returned=100, available=495, complete=False, next_offset=100; 64414 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
       "path": "/api/corpus/chatgpt-messages",
       "key": null,
-      "request": "/api/corpus/chatgpt-messages",
-      "file": "corpus-chatgpt-messages.json",
-      "note": "returned=100, available=14331, complete=False, next_offset=100; 47146 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
       "path": "/api/corpus/claude-desktop-conversations",
       "key": null,
-      "request": "/api/corpus/claude-desktop-conversations",
-      "file": "corpus-claude-desktop-conversations.json",
-      "note": "returned=100, available=876, complete=False, next_offset=100; 63525 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
       "path": "/api/corpus/claude-desktop-messages",
       "key": null,
-      "request": "/api/corpus/claude-desktop-messages",
-      "file": "corpus-claude-desktop-messages.json",
-      "note": "returned=100, available=26674, complete=False, next_offset=100; 44965 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
@@ -325,17 +325,17 @@
       "method": "GET",
       "path": "/api/corpus/perplexity-conversations",
       "key": null,
-      "request": "/api/corpus/perplexity-conversations",
-      "file": "corpus-perplexity-conversations.json",
-      "note": "returned=100, available=1966, complete=False, next_offset=100; 158146 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
       "path": "/api/corpus/perplexity-entries",
       "key": null,
-      "request": "/api/corpus/perplexity-entries",
-      "file": "corpus-perplexity-entries.json",
-      "note": "returned=100, available=12523, complete=False, next_offset=100; 35243 bytes"
+      "request": "",
+      "file": null,
+      "note": "withheld: it carries conversation text; rerun with --include-content"
     },
     {
       "method": "GET",
@@ -375,7 +375,7 @@
       "key": null,
       "request": "/api/ingest/file-state",
       "file": "ingest-file-state.json",
-      "note": "returned=42201, available=42201, complete=True, next_offset=None; 28987690 bytes"
+      "note": "returned=42212, available=42212, complete=True, next_offset=None; 28995232 bytes"
     },
     {
       "method": "GET",
@@ -383,7 +383,7 @@
       "key": null,
       "request": "/api/provider-usage/latest",
       "file": "provider-usage-latest.json",
-      "note": "11098 bytes"
+      "note": "11096 bytes"
     },
     {
       "method": "POST",
@@ -415,7 +415,7 @@
       "key": null,
       "request": "/api/source/file-changes",
       "file": "source-file-changes.json",
-      "note": "returned=100, available=2491, complete=False, next_offset=100; 25186 bytes"
+      "note": "returned=100, available=2494, complete=False, next_offset=100; 25204 bytes"
     },
     {
       "method": "GET",
@@ -423,7 +423,7 @@
       "key": null,
       "request": "/api/source/keys",
       "file": "source-keys.json",
-      "note": "returned=100, available=3637, complete=False, next_offset=100; 35293 bytes"
+      "note": "returned=100, available=3639, complete=False, next_offset=100; 35407 bytes"
     },
     {
       "method": "GET",
@@ -431,7 +431,7 @@
       "key": null,
       "request": "/api/sweeps",
       "file": "sweeps.json",
-      "note": "returned=100, available=3059639, complete=False, next_offset=100; 73346 bytes"
+      "note": "returned=100, available=3061625, complete=False, next_offset=100; 73322 bytes"
     },
     {
       "method": "GET",
@@ -471,7 +471,7 @@
       "key": null,
       "request": "/api/usage/burn?project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
       "file": "usage-burn.json",
-      "note": "2564 bytes"
+      "note": "2552 bytes"
     },
     {
       "method": "GET",
@@ -487,7 +487,7 @@
       "key": null,
       "request": "/api/usage/cost-by-provider?from=2026-10-23&to=2026-11-21",
       "file": "usage-cost-by-provider.json",
-      "note": "returned=150, available=150, complete=True, next_offset=None; 18167 bytes"
+      "note": "returned=150, available=150, complete=True, next_offset=None; 18169 bytes"
     },
     {
       "method": "GET",
@@ -495,7 +495,7 @@
       "key": null,
       "request": "/api/usage/daily",
       "file": "usage-daily.json",
-      "note": "returned=2723, available=2723, complete=True, next_offset=None; 1169297 bytes"
+      "note": "returned=2726, available=2726, complete=True, next_offset=None; 1170625 bytes"
     },
     {
       "method": "GET",
@@ -503,7 +503,7 @@
       "key": null,
       "request": "/api/usage/daily-by-lane?from=2026-10-23&to=2026-11-21",
       "file": "usage-daily-by-lane.json",
-      "note": "returned=150, available=150, complete=True, next_offset=None; 34135 bytes"
+      "note": "returned=150, available=150, complete=True, next_offset=None; 34137 bytes"
     },
     {
       "method": "GET",
@@ -526,8 +526,8 @@
       "path": "/api/usage/model-prices",
       "key": null,
       "request": "/api/usage/model-prices",
-      "file": "claude-compactions.json",
-      "note": "identical to claude-compactions.json; stored once; returned=0, available=0, complete=True, next_offset=None; 94 bytes"
+      "file": "usage-model-prices.json",
+      "note": "returned=0, available=0, complete=True, next_offset=None; 94 bytes"
     },
     {
       "method": "GET",
@@ -535,7 +535,7 @@
       "key": null,
       "request": "/api/usage/model-streams?from=2026-10-23&to=2026-11-21",
       "file": "usage-model-streams.json",
-      "note": "returned=240, available=240, complete=True, next_offset=None; 35643 bytes"
+      "note": "returned=240, available=240, complete=True, next_offset=None; 35648 bytes"
     },
     {
       "method": "GET",
