@@ -22,8 +22,6 @@ export interface ThreadMessage {
   response_requested: number | boolean | null
   edited_at: string | null
   unread_agent_count: number | null
-  ref_task_id: number | null
-  ref_message_id: number | null
 }
 
 export interface ThreadMessageResponse {
@@ -80,8 +78,6 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
                 <div className="cortex-row__head">
                   <div className="cortex-row__chips">
                     <span className="cortex-chip-bar__chip">#{message.message_id}</span>
-                    {message.ref_task_id != null && <span className="cortex-chip-bar__chip">task #{message.ref_task_id}</span>}
-                    {message.ref_message_id != null && <span className="cortex-chip-bar__chip">re #{message.ref_message_id}</span>}
                     {message.project_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': projectColor(message.project_name) } as CSSProperties} /><span style={{ color: projectColor(message.project_name) }}>{message.project_name}</span></span>}
                     {message.sender_display_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': providerColor(message.sender_model_provider) } as CSSProperties} /><span style={{ color: providerColor(message.sender_model_provider) }}>{message.sender_display_name}</span></span>}
                     {message.kind != null && <span className="cortex-tag" data-kind={message.kind}>{message.kind}</span>}
