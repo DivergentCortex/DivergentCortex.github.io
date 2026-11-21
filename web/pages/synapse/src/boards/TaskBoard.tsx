@@ -7,7 +7,6 @@ import { TaskDetailView } from '../tasks/TaskDetailView'
 import { TaskEfficiencyView } from '../tasks/TaskEfficiencyView'
 import { TaskFilters } from '../tasks/TaskFilters'
 import { TaskListRow } from '../tasks/TaskListRow'
-import { projectNameOf } from '../tasks/projectName'
 import { readProjectAgents } from '../tasks/readers/agentRosterReader'
 import { readTaskDetail } from '../tasks/readers/taskDetailReader'
 import { readFullTaskList, readTaskList } from '../tasks/readers/taskListReader'
@@ -98,7 +97,7 @@ export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
     {selected === null && <div className="synapse-tasks__bar">
       <RadioGroup label="Tasks view" options={views} value={view} onChange={id => { setView(id); setResult('') }} />
     </div>}
-    {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase} project_name={projectNameOf(selected.project_path)}
+    {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase}
       onBack={() => { setSelectedId(null); setResult('') }} onStep={step}
       onRevise={edit => setResult(showcase.reviseSpecification(selected.task_id, edit))} onSaveMeta={(lane, milestone) => setResult(showcase.saveMeta(selected.task_id, lane, milestone))} />}
     {selected === null && view === 'efficiency' && <div className="synapse-tasks__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
@@ -109,7 +108,7 @@ export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
           {response === null && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_response}</span>}
           {response !== null && shown.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_matches}</span>}
-          {shown.map(task => <TaskListRow key={task.task_id} task={task} project_name={projectNameOf(task.project_path)} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
+          {shown.map(task => <TaskListRow key={task.task_id} task={task} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
         </div>
       </div>
     </>}

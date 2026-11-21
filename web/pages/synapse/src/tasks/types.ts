@@ -13,6 +13,7 @@ export interface TaskOwnerPresentation {
 export interface TaskRow {
   task_id: number
   project_path: string
+  project_name: string | null
   title: string
   description: string | null
   owner_id: string | null
@@ -153,13 +154,14 @@ export interface TaskDetailResponse {
   task: TaskRow
   accountability: TaskAccountability | null
   status_history: { status_history: StatusHistoryRow[] } | null
-  ledger_bundle: { current_revision: string | null; effective_specification: EffectiveSpecification | null; ledger: LedgerEntry[] } | null
+  ledger_bundle: { current_revision: string | null; effective_specification: EffectiveSpecification | null; ledger: LedgerEntry[]; ledger_views: Record<string, LedgerEntry[]> } | null
   reviews: { reviews: TaskReview[] } | null
 }
 
 export interface AgentPerformanceRow {
   agent_persona: string | null
   project_path: string | null
+  project_name: string | null
   model_provider: string | null
   tasks_completed: number | null
   reviewed_completed_tasks: number | null
@@ -184,5 +186,3 @@ export interface RosterAgent {
   role: string | null
   status: string | null
 }
-
-export interface ProjectListEntry { project_path: string; display_name: string | null }
