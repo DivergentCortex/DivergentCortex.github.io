@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.078] - Performance pop-out shows its status cards from the page configuration
+### Performance pop-out shows its status cards from the page configuration
+
+PerformanceBoard renders the status-card grid the Pop-outs mockup shows above the leaderboard, from the perf_cards the page configuration (legacy.popouts.json) already carries, using Foundation's status-card classes. Rendered at 1440 it shows the mockup's five cards with the same values and states.
+
 ## [2026.11.20.077] - Thread stream reads a supplied messages response per request
 ### Thread stream reads a supplied messages response per request
 

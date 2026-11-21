@@ -20,8 +20,18 @@ const NOT_REPORTED = String.fromCodePoint(0x2014)
 const value = (v: string | number | null) => v ?? NOT_REPORTED
 const tone = (band: string | null) => 'cortex-badge cortex-tone--' + (band ?? 'quiet')
 
-export function PerformanceBoard({ items }: { items: Score[] }) {
-  return <div className="cortex-table-scroll synapse-popouts__fixed" role="region" aria-label="Scoreboard" tabIndex={0}>
+interface PerformanceCard { label: string; value: string; state: string; detail: string }
+
+export function PerformanceBoard({ items, cards }: { items: Score[]; cards: readonly PerformanceCard[] }) {
+  return <>
+    <section className="status-card-grid synapse-popouts__fixed">
+      {cards.map(card => <article className={`status-card status-card--${card.state}`} key={card.label}>
+        <div className="status-card__head"><span className="status-card__label">{card.label}</span><span className="status-card__state">{card.state}</span></div>
+        <span className="status-card__value">{card.value}</span>
+        <p className="status-card__detail">{card.detail}</p>
+      </article>)}
+    </section>
+    <div className="cortex-table-scroll synapse-popouts__fixed" role="region" aria-label="Scoreboard" tabIndex={0}>
     <table className="cortex-table">
       <caption>Coding leaderboard</caption>
       <thead><tr><th>#</th><th>agent</th><th className="synapse-popouts__score-bar">output tokens per resolved task</th><th>resolved</th><th>first-review pass</th><th>median time held</th><th>no-task output</th><th>rework</th></tr></thead>
@@ -41,4 +51,5 @@ export function PerformanceBoard({ items }: { items: Score[] }) {
     </table>
     {items.length === 0 && <p className="cortex-overview__empty">No performance records available.</p>}
   </div>
+  </>
 }
