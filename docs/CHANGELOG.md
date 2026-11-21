@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026.11.20.045] - Identify the preserved handoff as historical
+Identify the preserved handoff as historical
+
+Separate the instruction collection from the current design contract.
+
+## [2026.11.20.044] - Clarify button contrast evidence
+Clarify button contrast evidence
+
+Retain the measurement gap without listing unused motion tokens.
+
+## [2026.11.20.043] - Clarify display tracking requirement
+Clarify display tracking requirement
+
+Distinguish the design value from an unused implementation token.
+
+## [2026.11.20.042] - Clarify chart and contained surfaces
+Clarify chart and contained surfaces
+
+State the approved surface distinction directly rather than retaining the conversation excerpt.
+
+## [2026.11.20.041] - Consolidate shared visual mechanics
+Consolidate shared visual mechanics
+
+Keep the applicable lighting and motion rules without stale source line references.
+
 ## [2026.11.20.040] - Move Synapse implementation into feature directories
 Move Synapse implementation into feature directories
 
