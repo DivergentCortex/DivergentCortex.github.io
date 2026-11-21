@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.068] - Tasks attention counts shown inline and the project clear chip removed
+Tasks attention counts shown inline and the project clear chip removed
+
+The Attention counts disclosure and the project clear chip are not in Synapse Watch.dc.html. The served attention counts sit in the totals row beside the lane totals, and the unused disclosure and chip rules leave tasks.css.
+
 ## [2026.11.20.067] - Tasks surface fixes from the peer check: supplied responses, arrow-key radio groups, no position count
 Tasks surface fixes from the peer check: supplied responses, arrow-key radio groups, no position count
 
