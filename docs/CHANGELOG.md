@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.086] - Mockup data loading reads project names, provider names and project colours from the config records
+Mockup data loading reads project names, provider names and project colours from the config records
+
+The config adds project_color to each project, project_name and provider to each roster agent, and project_name to each message topic. synapse-config-adapter.mjs now carries these fields over as written instead of deriving provider names from a prefix list, joining project paths to display names, or reading colours from computed style.
+
 ## [2026.11.20.085] - Advisor view is the Watch Advisor modal built from the shared thread components
 Advisor view is the Watch Advisor modal built from the shared thread components
 

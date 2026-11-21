@@ -8,7 +8,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 4,
-        "thread_messages": 27375
+        "thread_messages": 27375,
+        "project_color": "var(--cortex-project-myelindrite)"
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
@@ -16,7 +17,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 7234
+        "thread_messages": 7234,
+        "project_color": "var(--cortex-project-cortex-axon)"
       },
       {
         "project_path": "/home/savage-henry/projects/palimpsest",
@@ -24,7 +26,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 6064
+        "thread_messages": 6064,
+        "project_color": "var(--cortex-project-palimpsest)"
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
@@ -32,7 +35,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5644
+        "thread_messages": 5644,
+        "project_color": "var(--cortex-project-cortex-toolbox)"
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
@@ -40,7 +44,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5155
+        "thread_messages": 5155,
+        "project_color": "var(--cortex-project-career-vulture)"
       },
       {
         "project_path": "/home/savage-henry/projects/modules",
@@ -48,7 +53,8 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 2436
+        "thread_messages": 2436,
+        "project_color": "var(--cortex-project-cortex-modules)"
       }
     ],
     "active_project": "/home/savage-henry/projects/cortex-plugins/myelindrite"
