@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.11.20.067] - Tasks surface fixes from the peer check: supplied responses, arrow-key radio groups, no position count
+Tasks surface fixes from the peer check: supplied responses, arrow-key radio groups, no position count
+
+- TaskBoard takes the opened task record, resolves assignees from the supplied roster response, and shows a no-response line when the list request has no supplied response.
+- TaskFilters and the Tasks view switch use the shared RadioGroup; the detail header drops the position count and the dead position rule leaves tasks.css.
+
+## [2026.11.20.066] - Tasks surface serves supplied responses instead of filtering in the browser
+Tasks surface serves supplied responses instead of filtering in the browser
+
+- `config/tasks.json` gains `list_views` (status, project_path and query result sets), documented in `config/README.md`; `taskListReader` selects the supplied response by request key and returns none when no response is supplied; the detail-only merge is removed.
+- `readProjectAgents` reads the supplied roster response for the task's project in place of a client roster filter; `legacy.strings.json` gains `tasks.no_response`.
+- New `src/controls/RadioGroup.tsx` (roving tab stop and arrow-key radio group) replaces the two inline Tasks radio groups.
+- The detail header no longer shows an index-over-length position count.
+
 ## [2026.11.20.065] - Fleet agent detail served as a response, system tone and unused Pop-outs classes removed
 ### Fleet agent detail served as a response, system tone and unused Pop-outs classes removed
 

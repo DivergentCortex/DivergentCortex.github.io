@@ -44,7 +44,6 @@
 .synapse-tasks__meta-id { color: var(--cortex-steel); }
 .synapse-tasks__title { margin: 0; color: var(--cortex-panel-ink); font-size: clamp(1.0625rem, 0.75rem + 1.6vw, 1.375rem); font-weight: var(--cortex-weight-medium); line-height: 1.3; text-wrap: pretty; overflow-wrap: anywhere; }
 .synapse-tasks__nav { display: flex; flex: none; align-items: center; gap: 6px; }
-.synapse-tasks__position { color: var(--cortex-steel); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); white-space: nowrap; }
 .synapse-tasks__columns { display: flex; flex: 1; flex-wrap: wrap; align-items: flex-start; min-height: 0; gap: 16px; overflow-y: auto; padding-block-start: 14px; scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; }
 .synapse-tasks__column { display: flex; flex: 1.3 1 460px; flex-direction: column; min-width: 0; gap: 14px; }
 .synapse-tasks__ledger { flex: 1 1 22.5rem; }

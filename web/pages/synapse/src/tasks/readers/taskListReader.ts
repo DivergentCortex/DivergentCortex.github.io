@@ -1,23 +1,30 @@
 import { showcaseCaptures } from '../../data/showcaseData'
 import { capturedSlice } from '../../data/slices'
-import type { TaskListRequest, TaskListResponse, TaskRow } from '../types'
-import { readCapturedDetailTasks } from './taskDetailReader'
+import type { TaskListRequest, TaskListResponse } from '../types'
 
-function matchesRequest(task: TaskRow, request: TaskListRequest): boolean {
-  const query = request.query.trim().toLowerCase()
-  return (request.status === null || task.status === request.status)
-    && (request.project_path === null || task.project_path === request.project_path)
-    && (query === '' || `#${task.task_id} ${task.title} ${task.owner_id ?? ''}`.toLowerCase().includes(query))
+/** The capture key for a tasks list call: the request parameters that are present, in a fixed order. */
+export function taskListViewKey(request: TaskListRequest): string | null {
+  const query = request.query.trim()
+  const parts: string[] = []
+  if (request.status !== null) parts.push(`status=${request.status}`)
+  if (request.project_path !== null) parts.push(`project_path=${request.project_path}`)
+  if (query !== '') parts.push(`query=${query}`)
+  return parts.length === 0 ? null : parts.join('&')
+}
+
+/** The tasks list response with no parameters, as captured. */
+export function readFullTaskList(): TaskListResponse {
+  return capturedSlice(showcaseCaptures, 'tasks', 'list') as TaskListResponse
 }
 
 /**
- * The tasks list response. The captured JSON stands in for the request: the status, project_path and
- * query parameters select from the captured page by exact match on the supplied fields. Tasks that only
- * the detail capture carries follow the captured page. The Visage build issues the list request here.
+ * The tasks list response for one request: the supplied response for those parameters, returned as
+ * supplied, or null when none is supplied. The page selects and filters nothing. The Visage build
+ * issues the list request here.
  */
-export function readTaskList(request: TaskListRequest): TaskListResponse {
-  const response = capturedSlice(showcaseCaptures, 'tasks', 'list') as TaskListResponse
-  const listed = new Set(response.items.map(task => task.task_id))
-  const detailOnly = readCapturedDetailTasks().filter(task => !listed.has(task.task_id))
-  return { ...response, items: [...response.items, ...detailOnly].filter(task => matchesRequest(task, request)) }
+export function readTaskList(request: TaskListRequest): TaskListResponse | null {
+  const key = taskListViewKey(request)
+  if (key === null) return readFullTaskList()
+  const views = capturedSlice(showcaseCaptures, 'tasks', 'list_views') as Record<string, TaskListResponse>
+  return views[key] ?? null
 }

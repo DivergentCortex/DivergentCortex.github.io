@@ -14,7 +14,6 @@ interface TaskDetailViewProps {
   detail: TaskDetailResponse | null
   showcase: ReturnType<typeof useShowcaseTasks>
   project_name: string | null
-  position: string
   onBack: () => void
   onStep: (direction: 'previous' | 'next') => void
   onRevise: (edit: SpecificationEdit) => void
@@ -39,11 +38,11 @@ function ledgerOf(detail: TaskDetailResponse | null, recorded: readonly LedgerEn
 }
 
 /** One task: its accountability, specification, served fields and ledger. */
-export function TaskDetailView({ task, detail, showcase, project_name, position, onBack, onStep, onRevise, onSaveMeta }: TaskDetailViewProps) {
+export function TaskDetailView({ task, detail, showcase, project_name, onBack, onStep, onRevise, onSaveMeta }: TaskDetailViewProps) {
   const revision = detail?.ledger_bundle?.current_revision ?? `revision ${task.revision_seq}`
   const history = detail?.status_history?.status_history
   return <>
-    <TaskDetailHeader task={task} project_name={project_name} project_tone={projectColor(project_name)} revision={revision} position={position} onBack={onBack} onStep={onStep} />
+    <TaskDetailHeader task={task} project_name={project_name} project_tone={projectColor(project_name)} revision={revision} onBack={onBack} onStep={onStep} />
     <div className="synapse-tasks__columns">
       <div className="synapse-tasks__column">
         <TaskAccountability task={task} accountability={detail?.accountability ?? null} />

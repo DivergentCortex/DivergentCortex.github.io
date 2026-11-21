@@ -9,7 +9,6 @@ interface TaskDetailHeaderProps {
   project_name: string | null
   project_tone: string
   revision: string
-  position: string
   onBack: () => void
   onStep: (direction: 'previous' | 'next') => void
 }
@@ -17,7 +16,7 @@ interface TaskDetailHeaderProps {
 const chevron = (path: string) => <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: 'none' }}><path d={path} /></svg>
 
 /** The mockup's task header: back, identity flags, title and previous or next task. */
-export function TaskDetailHeader({ task, project_name, project_tone, revision, position, onBack, onStep }: TaskDetailHeaderProps) {
+export function TaskDetailHeader({ task, project_name, project_tone, revision, onBack, onStep }: TaskDetailHeaderProps) {
   return <div className="synapse-tasks__detail-head">
     <div className="synapse-tasks__detail-main">
       <Button variant="quiet" size="small" onClick={onBack} title="Back to all tasks (Esc)">All tasks</Button>
@@ -35,7 +34,6 @@ export function TaskDetailHeader({ task, project_name, project_tone, revision, p
     </div>
     <div className="synapse-tasks__nav">
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('previous')} title="Previous task (left arrow)" aria-label="Previous task">{chevron('M15 6l-6 6 6 6')}</Button>
-      <span className="synapse-tasks__position">{position}</span>
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('next')} title="Next task (right arrow)" aria-label="Next task">{chevron('M9 6l6 6-6 6')}</Button>
     </div>
   </div>
