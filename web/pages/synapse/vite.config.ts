@@ -12,6 +12,6 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    lib: { entry: 'main.tsx', formats: ['es'], fileName: () => 'synapse.js', cssFileName: 'synapse' },
+    lib: { entry: 'src/main.tsx', formats: ['es'], fileName: () => 'synapse.js', cssFileName: 'synapse' },
   },
 })
