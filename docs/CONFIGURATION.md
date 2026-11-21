@@ -16,7 +16,7 @@ The consolidated files contain the following top-level response keys. Presence o
 
 | File | Response keys |
 | --- | --- |
-| `tasks.json` | `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` |
+| `tasks.json` | `ok`, `project_path`, `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` |
 | `projects.json` | `list`, `settings` |
 | `agents.json` | `roster`, `roster_views`, `agent_details`, `readiness`, `performance`, `scoreboard`, `tokens` |
 | `messages.json` | `messages`, `message_views`, `transcript`, `topics`, `read_state`, `advisor_message_views` |
