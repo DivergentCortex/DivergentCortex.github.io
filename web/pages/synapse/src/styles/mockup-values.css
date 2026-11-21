@@ -1,0 +1,7 @@
+/* Mockup values from Synapse Watch.dc.html that Foundation's tokens.css does not define. Surface stylesheets read these properties; no other file under src/ holds a raw colour. */
+:root {
+  --synapse-ink-prose: #c9c6dc;
+  --synapse-stripe-slate: #4a5470;
+  --synapse-ink-quiet: #e8e6f5;
+  --synapse-surface-floor: #09090e;
+}

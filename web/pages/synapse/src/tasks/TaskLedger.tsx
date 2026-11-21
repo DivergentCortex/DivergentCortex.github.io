@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import '../styles/tasks.css'
+import type { LedgerEntry, TaskReview } from './types'
+import { ledgerTypes } from './taskPresentation'
+
+const typeNames = new Map(ledgerTypes)
+
+function entryTitle(entry: LedgerEntry): string {
+  return entry.title ?? [typeNames.get(entry.type) ?? entry.type, entry.verdict, entry.against_revision].filter(Boolean).join(' · ')
+}
+
+function LedgerRecord({ entry, expanded, onToggle }: { entry: LedgerEntry; expanded: boolean; onToggle: () => void }) {
+  const references = [entry.change_kind && `change kind: ${entry.change_kind}`, entry.artifact_path, entry.test_evidence, entry.candidate_sha && `candidate ${entry.candidate_sha}`].filter(Boolean)
+  return <div className="synapse-tasks__ledger-entry" data-type={entry.type}>
+    <div className="synapse-tasks__ledger-gutter"><span className="synapse-tasks__ledger-code">{entry.label}</span><span className="synapse-tasks__ledger-rail" /></div>
+    <button type="button" className="synapse-tasks__ledger-body" aria-expanded={expanded} title={expanded ? 'Click to collapse' : 'Click to read all'} onClick={onToggle}>
+      <span className="synapse-tasks__ledger-head"><span className="synapse-tasks__ledger-title">{entryTitle(entry)}</span><span className="synapse-tasks__ledger-time">{entry.created_at}</span></span>
+      <span className="synapse-tasks__ledger-by">by <b>{entry.author_id ?? entry.reviewer_id ?? 'not reported'}</b></span>
+      {entry.summary && <span className="synapse-tasks__ledger-text">{entry.summary}</span>}
+      {references.map(reference => <span className="synapse-tasks__ledger-ref" key={String(reference)}>{reference}</span>)}
+    </button>
+  </div>
+}
+
+function ReviewRecord({ review }: { review: TaskReview }) {
+  return <details className="cortex-task-board__fact">
+    <summary className="synapse-tasks__review-head">
+      <span className="cortex-tag" data-tone="frost">{review.verdict ?? 'no verdict'}</span>
+      <span>{review.reviewer_id ?? 'not reported'}</span>
+      <time>{review.created_at}</time>
+      {review.in_current_cycle && <span className="cortex-tag">current cycle</span>}
+    </summary>
+    <p className="synapse-tasks__prose">{review.review_text ?? 'Not reported'}</p>
+  </details>
+}
+
+function LedgerFilter({ type, onType }: { type: string; onType: (type: string) => void }) {
+  return <div role="radiogroup" aria-label="Ledger filter" data-segmented="true" className="cortex-radio-group" style={{ flexWrap: 'wrap' }}>
+    {[['all', 'all'], ...ledgerTypes].map(([id, name]) => <label className="cortex-choice" key={id}>
+      <button type="button" role="radio" className="cortex-radio" data-state={type === id ? 'checked' : 'unchecked'} aria-checked={type === id} onClick={() => onType(id)}><span className="cortex-radio__indicator" /></button><span>{name}</span>
+    </label>)}
+  </div>
+}
+
+interface TaskLedgerProps {
+  ledger: readonly LedgerEntry[] | null
+  reviews: readonly TaskReview[] | null
+}
+
+/** The append-only ledger with its type filter, and the reviews the review response records. */
+export function TaskLedger({ ledger, reviews }: TaskLedgerProps) {
+  const [type, setType] = useState('all')
+  const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
+  const toggle = (index: number) => setExpanded(previous => { const next = new Set(previous); if (next.has(index)) next.delete(index); else next.add(index); return next })
+  return <section aria-label="Ledger" className="cortex-task-board__panel cortex-task-board__ledger synapse-tasks__ledger">
+    <div className="synapse-tasks__section-bar"><span className="synapse-tasks__section-label">Ledger</span><span className="synapse-tasks__section-note">append-only</span></div>
+    {ledger === null ? <p className="synapse-tasks__section-note">The ledger is not in this capture.</p> : <>
+      <LedgerFilter type={type} onType={setType} />
+      <div className="synapse-tasks__ledger-list">
+        {ledger.map((entry, index) => (type === 'all' || entry.type === type) && <LedgerRecord key={`${entry.type}-${entry.label}-${index}`} entry={entry} expanded={expanded.has(index)} onToggle={() => toggle(index)} />)}
+      </div>
+    </>}
+    {reviews && <details><summary className="cortex-task-history__heading">Reviews</summary>
+      <div className="synapse-tasks__reviews">{reviews.map(review => <ReviewRecord key={review.review_id} review={review} />)}</div></details>}
+  </section>
+}

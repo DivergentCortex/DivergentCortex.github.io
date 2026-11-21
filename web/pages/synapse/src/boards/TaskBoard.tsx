@@ -1,74 +1,122 @@
-import { useState, type CSSProperties } from 'react'
-import { StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
-import { TaskEfficiency } from './TaskEfficiency'
-import { projectColor } from '../threads/threadAppearance'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import '../styles/tasks.css'
+import { TaskActionBar } from '../tasks/TaskActionBar'
+import { TaskActionDialog } from '../tasks/TaskActionDialog'
+import { TaskDetailView } from '../tasks/TaskDetailView'
+import { TaskEfficiencyView } from '../tasks/TaskEfficiencyView'
+import { TaskFilters } from '../tasks/TaskFilters'
+import { TaskListRow } from '../tasks/TaskListRow'
+import { projectNameOf } from '../tasks/projectName'
+import { readAgentRoster } from '../tasks/readers/agentRosterReader'
+import { readTaskDetail } from '../tasks/readers/taskDetailReader'
+import { readTaskList } from '../tasks/readers/taskListReader'
+import { taskLabels } from '../tasks/taskPresentation'
+import type { TaskListRequest } from '../tasks/types'
+import { useEscapeLayer } from '../tasks/useEscapeLayer'
+import { useShowcaseTasks, type TaskActionInput, type TaskActionMode } from '../tasks/useShowcaseTasks'
 
-export interface TaskRow {
-  task_id: number
-  title: string
-  status: string
-  owner_id: string | null
-  project_path: string
-  updated_age: string | null
-  description: string | null
-  lane: string | null
-  milestone: string | null
-  priority: string | number | null
-  target_phase: string | null
-  artifact_path: string | null
-  needs_operator: boolean | null
-  last_activity_age: string | null
-  revision_seq: number | null
-  stage_executor_id: string | null
+export type { TaskRow } from '../tasks/types'
+
+type View = 'tasks' | 'efficiency'
+const views: readonly (readonly [View, string])[] = [['tasks', 'Tasks'], ['efficiency', 'Efficiency']]
+const everyTask: TaskListRequest = { status: null, project_path: null, query: '' }
+const listedSelection = 6
+
+function isTextEntry(target: EventTarget): boolean {
+  return target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
 }
 
-const statusTokens: Record<string, string> = {
-  open: 'var(--cortex-steel-bright)',
-  claimed: 'var(--cortex-threshold-bloom)',
-  in_progress: 'var(--cortex-threshold-luminous)',
-  review: 'var(--cortex-data-frost)',
-  reviewing: 'var(--cortex-data-frost)',
-  documentation: 'var(--cortex-steel-bright)',
-  resolved: 'var(--cortex-status-ok)',
-  rework: 'var(--cortex-status-warning)',
-  invalid: 'var(--cortex-status-critical)',
-}
-const statusIcons: Record<string, StatusKey> = { open: 'queued', claimed: 'starting', in_progress: 'working', review: 'reviewing', reviewing: 'reviewing', resolved: 'completed', rework: 'rework', deferred: 'paused', invalid: 'blocked' }
+/** The Tasks overlay: list, filters, selection, efficiency, task detail and the showcase task actions. */
+export function TaskBoard({ initialTaskId }: { initialTaskId: number | null }) {
+  const [view, setView] = useState<View>('tasks')
+  const [selectedId, setSelectedId] = useState<number | null>(initialTaskId)
+  const [request, setRequest] = useState<TaskListRequest>(everyTask)
+  const [ticked, setTicked] = useState<ReadonlySet<number>>(() => new Set())
+  const [action, setAction] = useState<TaskActionMode | null>(null)
+  const [result, setResult] = useState('')
+  const showcase = useShowcaseTasks()
+  const root = useRef<HTMLDivElement>(null)
 
-export function TaskBoard({ tasks, performance, onOpen }: { tasks: readonly TaskRow[]; performance: Parameters<typeof TaskEfficiency>[0]['items']; onOpen: (task: TaskRow) => void }) {
-  const [query, setQuery] = useState('')
-  const [view, setView] = useState<'tasks' | 'efficiency'>('tasks')
-  const [status, setStatus] = useState('all')
-  const [selected, setSelected] = useState<ReadonlySet<number>>(() => new Set())
-  const visible = tasks.filter(task => (status === 'all' || task.status === status) && (String(task.task_id).includes(query) || task.title.toLowerCase().includes(query.toLowerCase()) || (task.owner_id ?? '').toLowerCase().includes(query.toLowerCase())))
-  return <>
-    <div className="synapse-task-toolbar">
-      <div className="cortex-radio-group" data-segmented="true" aria-label="Tasks view">
-        {(['tasks', 'efficiency'] as const).map(item => <label className="cortex-choice" key={item}><button className="cortex-radio" type="button" role="radio" aria-checked={view === item} data-state={view === item ? 'checked' : 'unchecked'} onClick={() => setView(item)} /><span>{item === 'tasks' ? 'Tasks' : 'Efficiency'}</span></label>)}
+  const response = readTaskList(request)
+  const shown = response.items.flatMap(task => showcase.apply(task) ?? [])
+  const known = new Map(readTaskList(everyTask).items.flatMap(task => showcase.apply(task) ?? []).map(task => [task.task_id, task]))
+  const selected = selectedId === null ? null : known.get(selectedId) ?? null
+  const order = shown.map(task => task.task_id)
+  const selection: readonly number[] = selected ? [selected.task_id] : [...ticked].filter(id => known.has(id))
+  const allShownTicked = shown.length > 0 && shown.every(task => ticked.has(task.task_id))
+
+  useEffect(() => { if (selectedId !== null) root.current?.focus({ preventScroll: true }) }, [selectedId])
+  useEscapeLayer(selected !== null && action === null, () => { setSelectedId(null); setResult('') })
+
+  function open(task_id: number) { setSelectedId(task_id); setResult('') }
+  function step(direction: 'previous' | 'next') {
+    const index = selectedId === null ? -1 : order.indexOf(selectedId)
+    if (index < 0) return
+    const offset = direction === 'next' ? 1 : order.length - 1
+    setSelectedId(order[(index + offset) % order.length])
+    setResult('')
+  }
+  function toggle(task_id: number) {
+    setTicked(previous => { const next = new Set(previous); if (next.has(task_id)) next.delete(task_id); else next.add(task_id); return next })
+    setResult('')
+  }
+  function tickShown() {
+    setTicked(previous => {
+      const next = new Set(previous)
+      for (const task of shown) { if (allShownTicked) next.delete(task.task_id); else next.add(task.task_id) }
+      return next
+    })
+    setResult('')
+  }
+  function perform(input: TaskActionInput) {
+    setResult(showcase.perform(input, known))
+    setTicked(new Set())
+    setAction(null)
+    if (input.mode === 'remove') setSelectedId(null)
+  }
+  function showProject(project_path: string) {
+    setRequest({ ...everyTask, project_path })
+    setView('tasks')
+    setResult('')
+  }
+  function onDetailKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (isTextEntry(event.target) || action !== null) return
+    if (event.key === 'ArrowLeft') { event.preventDefault(); step('previous') }
+    if (event.key === 'ArrowRight') { event.preventDefault(); step('next') }
+  }
+
+  const selectionLine = selected
+    ? `#${selected.task_id} · ${selected.owner_id ?? 'unassigned'}`
+    : `${selection.length} selected: ${selection.slice(0, listedSelection).map(id => `#${id}`).join(' ')}${selection.length > listedSelection ? ' and more' : ''}`
+  const assignees = readAgentRoster().items.filter(agent => selected !== null && agent.project_path === selected.project_path)
+  const detail = selected ? readTaskDetail(selected.task_id) : null
+  const position = selectedId !== null && order.includes(selectedId) ? `${order.indexOf(selectedId) + 1} / ${order.length}` : ''
+  const showingTasks = selected !== null || view === 'tasks'
+
+  return <div ref={root} className="synapse-tasks" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
+    {selected === null && <div className="synapse-tasks__bar">
+      <div role="radiogroup" aria-label="Tasks view" data-segmented="true" className="cortex-radio-group">
+        {views.map(([id, label]) => <label className="cortex-choice" key={id}>
+          <button type="button" role="radio" className="cortex-radio" data-state={view === id ? 'checked' : 'unchecked'} aria-checked={view === id} onClick={() => { setView(id); setResult('') }}><span className="cortex-radio__indicator" /></button><span>{label}</span>
+        </label>)}
       </div>
-      {view === 'tasks' && <>
-      <input className="cortex-input" data-compact="true" placeholder="#id, title or owner" aria-label="Search tasks" value={query} onChange={event => setQuery(event.target.value)} />
-      <select className="cortex-select" data-compact="true" aria-label="Task status" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All statuses</option>{[...new Set(tasks.map(task => task.status))].map(value => <option key={value} value={value}>{value}</option>)}</select>
-      {selected.size > 0 && <button type="button" className="cortex-chip-bar__chip" onClick={() => setSelected(new Set())}>Clear selected · {selected.size}</button>}
-      </>}
-    </div>
-    {view === 'efficiency' ? <TaskEfficiency items={performance} /> : <div className="cortex-task-board" aria-label="Tasks">
-      <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>Task</span><span>Status</span><span>Project</span><span>Owner</span><span>Activity</span></div>
-      {visible.length === 0 && <p>No matching tasks in this capture.</p>}
-      {visible.map(task => <article className="cortex-row cortex-metric-list__row cortex-task-board__row" data-plain="" key={task.task_id}
-        data-selected={selected.has(task.task_id)} style={{ '--task-status': statusTokens[task.status] ?? 'var(--cortex-steel-bright)', '--row-hue': projectColor(task.project_path.split('/').filter(Boolean).at(-1) ?? null) } as CSSProperties}>
-        <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-task-board__face">
-          <button type="button" className="cortex-select-box" aria-label={'Select task ' + task.task_id} data-state={selected.has(task.task_id) ? 'staged' : 'empty'} aria-pressed={selected.has(task.task_id)} onClick={() => setSelected(previous => { const next = new Set(previous); if (next.has(task.task_id)) next.delete(task.task_id); else next.add(task.task_id); return next })} />
-          <div role="button" tabIndex={0} className="cortex-task-board__open" onClick={() => onOpen(task)}
-            onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(task) } }}>
-            <span className="cortex-task-board__identity"><span className="cortex-task-board__id">#{task.task_id}</span><span className="cortex-task-board__title">{task.title}</span><span className="synapse-task-context">{task.priority != null && <span className="cortex-tag" data-tone="violet">Priority {task.priority}</span>}{task.lane && <span className="cortex-tag" data-tone="frost">{task.lane}</span>}{task.milestone && <span className="cortex-tag">{task.milestone}</span>}{task.needs_operator && <span className="cortex-tag" data-tone="warning">Needs operator</span>}</span></span>
-            <span className="cortex-task-board__cell" data-label="Status" style={{ '--cell-tone': statusTokens[task.status] ?? 'var(--cortex-steel-bright)' } as CSSProperties}>{statusIcons[task.status] && <StatusIcon status={statusIcons[task.status]} />} {task.status}</span>
-            <span className="cortex-task-board__cell" data-label="Project" title={task.project_path} style={{ '--cell-tone': projectColor(task.project_path.split('/').filter(Boolean).at(-1) ?? null) } as CSSProperties}>{task.project_path.split('/').filter(Boolean).at(-1)}</span>
-            <span className="cortex-task-board__cell" data-label="Owner">{task.owner_id ?? 'Not reported'}</span>
-            <span className="cortex-task-board__cell cortex-task-board__activity" data-label="Activity">{task.last_activity_age ?? task.updated_age ?? 'Not reported'}<span className="cortex-task-board__chevron">›</span></span>
-          </div>
-        </div></div>
-      </article>)}
     </div>}
-  </>
+    {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase} project_name={projectNameOf(selected.project_path)} position={position}
+      onBack={() => { setSelectedId(null); setResult('') }} onStep={step}
+      onRevise={edit => setResult(showcase.reviseSpecification(selected.task_id, edit))} onSaveMeta={(lane, milestone) => setResult(showcase.saveMeta(selected.task_id, lane, milestone))} />}
+    {selected === null && view === 'efficiency' && <div className="synapse-tasks__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
+    {selected === null && view === 'tasks' && <>
+      <TaskFilters request={request} page={response} allShownTicked={allShownTicked} onRequest={setRequest} onTickShown={tickShown} />
+      {request.project_path !== null && <button type="button" className="cortex-chip-bar__chip synapse-tasks__result" onClick={() => setRequest({ ...request, project_path: null })}>project · {projectNameOf(request.project_path) ?? request.project_path} ×</button>}
+      <div className="synapse-tasks__scroll">
+        <div className="cortex-task-board" aria-label="Tasks">
+          <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
+          {shown.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_matches}</span>}
+          {shown.map(task => <TaskListRow key={task.task_id} task={task} project_name={projectNameOf(task.project_path)} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
+        </div>
+      </div>
+    </>}
+    {showingTasks && <TaskActionBar selectionLine={selectionLine} selectionCount={selection.length} detail={selected !== null} result={action === null ? result : ''} onAction={setAction} onClear={() => { setTicked(new Set()); setResult('') }} />}
+    {action !== null && <TaskActionDialog mode={action} ids={selection} selectionLine={selectionLine} assignees={assignees} onApply={perform} onClose={() => setAction(null)} />}
+  </div>
 }

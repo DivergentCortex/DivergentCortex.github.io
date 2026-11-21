@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.064] - Tasks surface: Foundation-class list, detail and efficiency views, tasks.css and mockup-values.css
+### Tasks surface: Foundation-class list, detail and efficiency views, tasks.css and mockup-values.css
+
+Tasks list, filters, selection, status and action dialogs, task detail with accountability, specification, ledger and reviews, and the efficiency view now live in src/tasks/ with per-response readers over the captured JSON. src/styles/tasks.css holds the mockup declarations Foundation has no class for; src/styles/mockup-values.css holds the three mockup colours with no Foundation token plus the panel gradient floor the Threads styles read. SynapseWorkspace.tsx takes its task list from the served reader and drops the browser-side merge. The superseded task, efficiency, detail and ledger rules are removed from SynapseWorkspace.css. The Tasks detail focuses its root on open so arrow keys step between tasks, and the list stacks its cells under 30rem.
+
 ## [2026.11.20.063] - Threads and lanes stylesheet adjustments after the rendered check
 ### Threads and lanes stylesheet adjustments after the rendered check
 
