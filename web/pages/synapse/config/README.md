@@ -11,7 +11,7 @@ The six consolidated files contain operational captures and must not be publishe
 | `sessions.json` | `list`, `active`, `summary`, `detail` keyed by session ID |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
 
-Agent slices can be null or populated as captures are refreshed. Missing or null values must remain distinguishable from zero and empty results. Records retain provider field names; the client does not calculate or convert dates.
+`help.config.json` is customizable page help and currently carries explanatory detail while the provider views and captures are being completed. As the provider makes supporting data available, bind the help to the returned fields and operands; retain page-authored wording in help configuration. View compliance has not been verified. `legacy.popouts.json` and `legacy.strings.json` contain existing page configuration and labels to consult while preserving the design. These three are page configuration, not API response bodies. Agent slices can be null or populated as captures are refreshed. Missing or null values must remain distinguishable from zero and empty results. Records retain provider field names; the client does not calculate or convert dates.
 
 ## Historical configuration guide
 
