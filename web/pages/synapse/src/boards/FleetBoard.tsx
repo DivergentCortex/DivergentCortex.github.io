@@ -125,7 +125,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
     </section>)}
     </div>
     {view === undefined && <p className="cortex-overview__empty">No roster response is supplied for this selection.</p>}
-    {view !== undefined && groups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents.</p>}
+    {view !== undefined && groups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents{view.complete ? '' : ', and does not verify that there are none'}.</p>}
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
       {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
     </div>
