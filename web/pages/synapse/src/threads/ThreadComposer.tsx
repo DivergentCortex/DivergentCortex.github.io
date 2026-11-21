@@ -4,7 +4,11 @@ import type { ThreadMessage } from './ThreadMessages'
 
 interface ComposerProject { project_path: string; display_name: string | null }
 interface Topic { project_path: string; topic: string; last_used_at: string | null }
-export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply }: { projects: readonly ComposerProject[]; topics: readonly Topic[]; openFleet: () => void; onShowTopic: (project_path: string, topic: string) => void; reply: ThreadMessage | null }) {
+/** The wording of the entry row: the thread composer posts to a thread, the advisor composer sends to the advisor and can attach. */
+export interface ComposerLabels { placeholder: string; ariaLabel: string; submit: string; attach?: string }
+const threadLabels: ComposerLabels = { placeholder: 'Post to the thread', ariaLabel: 'Message', submit: 'Post' }
+
+export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply, labels = threadLabels }: { projects: readonly ComposerProject[]; topics: readonly Topic[]; openFleet: () => void; onShowTopic: (project_path: string, topic: string) => void; reply: ThreadMessage | null; labels?: ComposerLabels }) {
   const [project, setProject] = useState(projects[0]?.project_path ?? '')
   const [kind, setKind] = useState('steering')
   const [topicIndex, setTopicIndex] = useState('')
@@ -50,8 +54,10 @@ export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply
       <Button variant="quiet" size="small" onClick={openFleet}>Agent commands</Button>
     </div>
     <div className="synapse-composer__entry">
-      <span className="cortex-composer" data-compact="true"><textarea className="cortex-textarea" rows={2} aria-label="Message" placeholder="Post to the thread" value={draft} onChange={e => setDraft(e.target.value)} /></span>
-      <Button variant="primary" onClick={post}>Post</Button>
+      <span className="cortex-composer" data-compact="true"><textarea className="cortex-textarea" rows={2} aria-label={labels.ariaLabel} placeholder={labels.placeholder} value={draft} onChange={e => setDraft(e.target.value)} /></span>
+      {labels.attach === undefined
+        ? <Button variant="primary" onClick={post}>{labels.submit}</Button>
+        : <div className="synapse-composer__actions"><Button variant="quiet" size="small">{labels.attach}</Button><Button variant="primary" size="small" onClick={post}>{labels.submit}</Button></div>}
     </div>
     {topic && <div className="synapse-composer__link"><span className="synapse-composer__link-label">links to</span><span className="synapse-composer__link-topic">{topic.topic}</span><span>{topic.last_used_at}</span><Button variant="quiet" size="small" onClick={() => onShowTopic(topic.project_path, topic.topic)}>Show threads</Button></div>}
     {note && <span className="synapse-composer__note" role="status">{note}</span>}

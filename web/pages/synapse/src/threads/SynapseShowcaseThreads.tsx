@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { readMessageViews } from '../data/messageViews'
 import { showcaseCaptures } from '../data/showcaseData'
 import { SynapseThreads } from './SynapseThreads'
 
@@ -13,5 +14,5 @@ export function SynapseShowcaseThreads() {
       return next
     })
   }
-  return <SynapseThreads captures={showcaseCaptures} filter="all" order="newest" staged={staged} onStage={stage} />
+  return <SynapseThreads views={readMessageViews(showcaseCaptures)} filter="all" order="newest" staged={staged} onStage={stage} />
 }

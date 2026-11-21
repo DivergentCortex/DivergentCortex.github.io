@@ -1,22 +1,13 @@
 /** The Advisor view's configuration, with the keys written in config/legacy.popouts.json. */
 
-export interface AdvisorMessage {
-  sender: string
-  color: string
-  kind: string
-  tone: string
-  forYou?: boolean
-  hasShot?: boolean
-  time: string
-  body: string
-}
+export interface AdvisorSeat { status: string; provider: string; reach: string; last_seen: string }
 
 export interface AdvisorAttention { tone: string; meta: string; text: string }
 
 export interface AdvisorAuthority { key: string; label: string }
 
 export interface AdvisorConfig {
-  messages: readonly AdvisorMessage[]
+  seat: AdvisorSeat
   attention: readonly AdvisorAttention[]
   authority: readonly AdvisorAuthority[]
 }
