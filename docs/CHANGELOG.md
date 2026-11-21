@@ -1,5 +1,45 @@
 # Changelog
 
+## [2026.11.20.053] - Use captured sample card wording
+Use captured sample card wording
+
+Render the captured activity reason for the sample indicator on Fleet cards.
+
+## [2026.11.20.052] - Use captured sample detail wording
+Use captured sample detail wording
+
+Render the captured activity reason for the sample indicator in agent detail.
+
+## [2026.11.20.051] - Preserve sample context in Fleet detail
+Preserve sample context in Fleet detail
+
+Keep the captured showcase sample indicator visible in agent detail.
+
+## [2026.11.20.050] - Identify Fleet showcase samples
+Identify Fleet showcase samples
+
+Label agent cards explicitly marked as showcase samples in the captured activity reason.
+
+## [2026.11.20.049] - Show Fleet filter scope
+Show Fleet filter scope
+
+Display the selected project and activity as formatted Fleet context.
+
+## [2026.11.20.048] - Clarify current sample review boundary
+Clarify current sample review boundary
+
+Replace obsolete capture availability caveats with the current data preservation and publication boundary.
+
+## [2026.11.20.047] - Clarify sample provenance reference
+Clarify sample provenance reference
+
+Point to the preserved inventory without treating an earlier collection procedure as current.
+
+## [2026.11.20.046] - Restore Watch project status tones
+Restore Watch project status tones
+
+Apply the shared project-card status tones to working, stalled, and idle controls.
+
 ## [2026.11.20.045] - Identify the preserved handoff as historical
 Identify the preserved handoff as historical
 
