@@ -32,14 +32,21 @@ const copyProjection = readCopyProjection(showcaseCaptures)
 const threadViews = readMessageViews(showcaseCaptures)
 const topics = (showcaseCaptures.messages.topics as { topics: { project_path: string; topic: string; last_used_at: string | null }[] }).topics
 const pages = site.pages.filter(page => page.door === 'synapse')
-const doors = site.portal.doors.map(door => ({ ...door, href: door.id === 'synapse' ? '/web/pages/synapse/' : door.href }))
+const doors = site.portal.doors
+
+function initialModal(): string | null {
+  const params = new URLSearchParams(window.location.search)
+  const target = params.get('open') ?? params.get('p')
+  if (!target || target === 'watch') return null
+  return pages.some(page => page.id === target) ? target : null
+}
 
 function Action({ children, onClick, disabled = false }: { children: React.ReactNode; onClick?: () => void; disabled?: boolean }) {
   return <Button variant="secondary" size="small" onClick={onClick} disabled={disabled}>{children}</Button>
 }
 
 export function SynapseWorkspace() {
-  const [modal, setModal] = useState<string | null>(null)
+  const [modal, setModal] = useState<string | null>(initialModal)
   const [project_path, setProjectPath] = useState<string | null>(null)
   const [task, setTask] = useState<TaskRow | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
@@ -60,7 +67,7 @@ export function SynapseWorkspace() {
     <Action disabled>Pause</Action>
   </div>
   return (
-    <SiteShell siteName={site.site.name} doors={doors} pages={pages} currentDoor="synapse" currentPage={modal ?? "watch"} tray={tray} onPage={openPage}>
+    <SiteShell siteName={site.site.name} doors={doors} pages={pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} tray={tray} onPage={openPage}>
       <div className="synapse-workspace">
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">

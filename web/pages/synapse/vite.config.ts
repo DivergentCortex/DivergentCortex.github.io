@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/web/pages/synapse/',
+  base: './',
   plugins: [{
     name: 'synapse-asset-versions',
     enforce: 'post',
