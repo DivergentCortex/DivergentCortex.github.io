@@ -365,7 +365,7 @@ class Component extends DCLogic {
   state = { open: new URLSearchParams(location.search).get('p') || this.props.popout || 'performance', tab: {}, vals: {}, saved: {}, sel: [], armed: null, expanded: null, reqArm: null, reason: '', draft: '', note: '' };
   toAdvisor(v) { if (v === 'advisor') location.replace('Synapse Watch.dc.html?open=advisor'); }
   componentDidMount() {
-    fetch(new URL('../config/popouts.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error('config/popouts.json: http ' + r.status))).then(c => { applyPopoutsConfig(c); this.setState({ configLoaded: true }); }).catch(e => this.setState({ configError: String(e && e.message || e) })); this.toAdvisor(this.state.open); this.onKey = (e) => { if (e.key === 'Escape') location.href = 'Synapse Watch.dc.html'; }; window.addEventListener('keydown', this.onKey); }
+    fetch(new URL('../config/legacy.popouts.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error('config/legacy.popouts.json: http ' + r.status))).then(c => { applyPopoutsConfig(c); this.setState({ configLoaded: true }); }).catch(e => this.setState({ configError: String(e && e.message || e) })); this.toAdvisor(this.state.open); this.onKey = (e) => { if (e.key === 'Escape') location.href = 'Synapse Watch.dc.html'; }; window.addEventListener('keydown', this.onKey); }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
   componentDidUpdate(prev) { if (prev.popout !== this.props.popout) { this.toAdvisor(this.props.popout); this.setState({ open: this.props.popout ?? 'performance' }); } }
   base(id) { return id in this.state.saved ? this.state.saved[id] : DEFAULTS[id]; }

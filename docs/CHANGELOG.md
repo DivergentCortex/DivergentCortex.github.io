@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.20.075] - Synapse mockup loads the config JSON as it is now
+Synapse mockup loads the config JSON as it is now
+
+Synapse Watch.dc.html reads legacy.strings, legacy.popouts and demo-status beside the projects, agents, tasks, messages and help files, and passes the captured responses through the new mockup/synapse-config-adapter.mjs, which renames the captured fields to the structures the page reads. Synapse Pop-outs.dc.html reads legacy.popouts.json. Only the data loading changed; markup, classes and styles are untouched, and the previous files are in .archive.
+
+## [2026.11.20.074] - Keep configuration guidance current
+Keep configuration guidance current
+
+Remove the obsolete draft-file warning from the maintained guide.
+
 ## [2026.11.20.073] - Fleet tiles take the mockup tile values and the Pop-outs stylesheet carries every declaration
 ### Fleet tiles take the mockup tile values and the Pop-outs stylesheet carries every declaration
 
