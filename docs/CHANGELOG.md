@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.20.085] - Advisor view is the Watch Advisor modal built from the shared thread components
+Advisor view is the Watch Advisor modal built from the shared thread components
+
+AdvisorView renders the conversation through ThreadsPanel (filters, order, copy bar, thread rows, post-to composer with attach and send) fed by the supplied advisor_message_views in messages.json, beside the advisor seat, Attention and Authority cards. OverviewDialog takes a badge beside its title (the online badge) and drops the footer prop the old Advisor composer used; AdvisorComposer and the old view are archived.
+
+## [2026.11.20.084] - Watch Threads section is a shared ThreadsPanel and Advisor seat values come from the page configuration
+Watch Threads section is a shared ThreadsPanel and Advisor seat values come from the page configuration
+
+The Threads section of the Watch board is now the ThreadsPanel component fed by its supplied message views, with its selection state in useThreadSelection; the composer takes its entry wording as a prop and the sent ids start from the copy projection the messages response supplies. The Advisor seat values (status, provider, reach, last seen) are read from legacy.popouts.json instead of being written in the view.
+
+## [2026.11.20.083] - Thread state, list controls and views move to shared pieces the Advisor reuses
+Thread state, list controls and views move to shared pieces the Advisor reuses
+
+New useThreadSelection hook holds the filter, order, topic, reply, staged, sent and read state of one thread list; ThreadControls takes its heading as a prop and SynapseThreads takes the supplied message views directly, so the Watch Threads section and the Advisor conversation render from the same components with different supplied responses.
+
 ## [2026.11.20.082] - Pop-outs stylesheet reads Foundation type tokens
 ### Pop-outs stylesheet reads Foundation type tokens
 

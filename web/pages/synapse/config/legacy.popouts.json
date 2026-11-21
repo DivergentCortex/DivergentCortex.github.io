@@ -32,6 +32,12 @@
     }
   },
   "advisor": {
+    "seat": {
+      "status": "online",
+      "provider": "anthropic/claude · active",
+      "reach": "reachable · post_to_thread",
+      "last_seen": "2026-11-16 17:54:09"
+    },
     "messages": [
       {
         "sender": "myelindrite-synapse-advisor-i21-claude",

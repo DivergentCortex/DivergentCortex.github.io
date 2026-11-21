@@ -6,11 +6,10 @@ import { StatusIcon } from '../../../../foundation/frontend/src/core/components/
 import site from '../../../config/site.json'
 import demoStatus from '../config/demo-status.json'
 import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
-import { SynapseThreads } from './threads/SynapseThreads'
-import type { ThreadMessage, ThreadMessageResponse } from './threads/ThreadMessages'
-import { ThreadControls, type ThreadFilter, type ThreadOrder } from './threads/ThreadControls'
-import { ThreadHandoffBar } from './threads/ThreadHandoffBar'
-import { ThreadComposer } from './threads/ThreadComposer'
+import type { ThreadMessageResponse } from './threads/ThreadMessages'
+import { ThreadsPanel } from './threads/ThreadsPanel'
+import { useThreadSelection } from './threads/useThreadSelection'
+import { readMessageViews, readSentMessageIds } from './data/messageViews'
 import { projectColor } from './threads/threadAppearance'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
@@ -19,9 +18,8 @@ import { readAgentDetails, readRosterViews } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
-import { AdvisorComposer } from './popouts/AdvisorComposer'
 import { AdvisorView } from './popouts/AdvisorView'
-import { readAdvisorMeta } from './popouts/readers/advisorReader'
+import { readAdvisor, readAdvisorMeta } from './popouts/readers/advisorReader'
 import './SynapseWorkspace.css'
 
 interface ProjectRow { project_path: string; display_name: string | null; active_agents: number | null }
@@ -30,6 +28,9 @@ const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
 const projects = (showcaseCaptures.projects.list as { projects: ProjectRow[] }).projects
 const messageResponse = showcaseCaptures.messages.messages as ThreadMessageResponse
+const sentMessageIds = readSentMessageIds(showcaseCaptures)
+const threadViews = readMessageViews(showcaseCaptures)
+const topics = (showcaseCaptures.messages.topics as { topics: { project_path: string; topic: string; last_used_at: string | null }[] }).topics
 const pages = site.pages.filter(page => page.door === 'synapse')
 const doors = site.portal.doors.map(door => ({ ...door, href: door.id === 'synapse' ? '/web/pages/synapse/' : door.href }))
 const demoCounts = demoStatus as Record<string, Partial<Record<'working' | 'stalled' | 'idle', number>>>
@@ -42,31 +43,10 @@ export function SynapseWorkspace() {
   const [modal, setModal] = useState<string | null>(null)
   const [project_path, setProjectPath] = useState<string | null>(null)
   const [task, setTask] = useState<TaskRow | null>(null)
-  const [filter, setFilter] = useState<ThreadFilter>('all')
-  const [order, setOrder] = useState<ThreadOrder>('newest')
-  const [topic, setTopic] = useState<string | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
-  const [reply, setReply] = useState<ThreadMessage | null>(null)
   const [fleetScope, setFleetScope] = useState<FleetScope | null>(null)
-  const [staged, setStaged] = useState<ReadonlySet<number>>(() => new Set())
-  const [sent, setSent] = useState<ReadonlySet<number>>(() => new Set(messageResponse.items.filter(m => m.advisor_sent_at != null).map(m => m.message_id)))
-  const [read, setRead] = useState<ReadonlySet<number>>(() => new Set())
+  const threads = useThreadSelection(sentMessageIds)
   const scopedMessages = messageResponse.items.filter(m => project_path === null || m.project_path === project_path)
-  function addIds(setter: React.Dispatch<React.SetStateAction<ReadonlySet<number>>>, ids: number[]) {
-    setter(previous => new Set([...previous, ...ids]))
-  }
-  function stage(message_id: number) {
-    if (sent.has(message_id)) {
-      setSent(previous => { const next = new Set(previous); next.delete(message_id); return next })
-      return
-    }
-    setStaged(previous => {
-      const next = new Set(previous)
-      if (next.has(message_id)) next.delete(message_id)
-      else next.add(message_id)
-      return next
-    })
-  }
   function openPage(id: string) {
     if (id === 'watch') { setModal(null); return }
     if (id === 'fleet') setFleetScope(null)
@@ -100,23 +80,15 @@ export function SynapseWorkspace() {
           </nav>
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
-        {view === 'stream' ? <section className="synapse-threads" aria-label="Threads">
-          <ThreadControls filter={filter} order={order} onFilter={setFilter} onOrder={setOrder} />
-          {topic && <button type="button" className="cortex-chip-bar__chip" onClick={() => setTopic(null)}>topic · {topic} ×</button>}
-          <ThreadHandoffBar messages={scopedMessages} staged={staged} sent={sent} read={read} clearStaged={() => setStaged(new Set())}
-            onCopied={ids => { addIds(setSent, ids); setStaged(previous => new Set([...previous].filter(id => !ids.includes(id)))) }}
-            onRead={ids => addIds(setRead, ids)} onResetSent={ids => setSent(previous => new Set([...previous].filter(id => !ids.includes(id))))} />
-          <SynapseThreads captures={showcaseCaptures} project_path={project_path} topic={topic} filter={filter} order={order} staged={staged} sent={sent} read={read} onStage={stage} onReply={setReply} />
-          <ThreadComposer projects={projects} topics={(showcaseCaptures.messages.topics as { topics: { project_path: string; topic: string; last_used_at: string | null }[] }).topics} openFleet={() => openPage('fleet')}
-            reply={reply} onShowTopic={(path, value) => { setProjectPath(path); setFilter('all'); setTopic(value) }} />
-        </section> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} agents={agents} messages={messageResponse.items} onOpen={path => { setProjectPath(path); setView('stream') }} />}
+        {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={scopedMessages}
+          projects={projects} topics={topics} openFleet={() => openPage('fleet')} onShowProject={setProjectPath} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} agents={agents} messages={messageResponse.items} onOpen={path => { setProjectPath(path); setView('stream') }} />}
       </div>
-      {modal !== null && <OverviewDialog title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal} subtitle={modal === 'advisor' ? readAdvisorMeta().subtitle : undefined} footer={modal === 'advisor' ? <AdvisorComposer /> : undefined} onClose={() => { setModal(null); setTask(null) }}>
+      {modal !== null && <OverviewDialog title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal} badge={modal === 'advisor' ? <span className="cortex-badge cortex-tone--ok">● {readAdvisor().seat.status}</span> : undefined} subtitle={modal === 'advisor' ? readAdvisorMeta().subtitle : undefined} onClose={() => { setModal(null); setTask(null) }}>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
         {modal === 'fleet' && <FleetBoard rosterViews={rosterViews} details={agentDetails} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
-        {modal === 'advisor' && <AdvisorView />}
+        {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {!['tasks', 'fleet', 'performance', 'system', 'advisor'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
       </OverviewDialog>}
     </SiteShell>
