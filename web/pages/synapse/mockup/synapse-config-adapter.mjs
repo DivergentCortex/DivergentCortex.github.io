@@ -1,8 +1,7 @@
 
-// Data loading for Synapse Watch.dc.html: reads the config/*.json files as they are now (captured API responses) and
-// hands the page the structures its own logic reads. Every value is a field of the JSON carried over as written (project
-// names, provider names and project colours are fields of the config records); a field the JSON does not carry is left
-// empty and listed in the task receipt, never invented.
+// Data loading for Synapse Watch.dc.html while its Tasks, Threads and Efficiency views are being moved to read the config
+// keys directly: the config files are handed to the page as they are, and only the structures those views still read in
+// the old demo shape are built here. Each view that reads the config keys removes its part of this file.
 
 function ledgerRow(entry) {
   return [entry.type, entry.revision_seq, entry.title || entry.label, entry.author_id || entry.reviewer_id, entry.created_at, entry.summary || ''];
@@ -14,21 +13,6 @@ function efficiencyRow(row) {
 }
 
 export function adaptConfig(files) {
-  const counts = files['demo-status'];
-  const details = files.agents.agent_details || {};
-
-  function projectOf(project) {
-    return { name: project.display_name, color: project.project_color, fleet_counts: counts[project.project_path] };
-  }
-
-  function agentOf(agent) {
-    const detail = details[agent.agent_id];
-    return { id: agent.agent_id, p: agent.project_name, prov: agent.provider, role: agent.role, st: agent.activity, age: agent.last_seen_display,
-      term: null, task: '', tpm: 0, total: 0,
-      task_refs: detail ? detail.tasks.items.map(function (task) { return { id: task.task_id, status: task.status }; }) : [],
-      usage: detail && detail.tokens ? { total_tokens: Number(detail.tokens.assigned_total_tokens_observed_sum) } : {} };
-  }
-
   function taskOf(task, detail) {
     const row = { id: task.task_id, p: task.project_name, title: task.title, st: task.status, owner: task.owner_id, age: task.last_activity_age, prio: task.priority, desc: task.description,
       lane: task.lane, needsOp: task.needs_operator, attempts: task.review_attempts, creator: task.creator_id, milestone: task.milestone, rev: task.revision_seq, queue: task.queue_position,
@@ -56,13 +40,10 @@ export function adaptConfig(files) {
     if (!listedIds.has(detail.task.task_id)) taskRows.push(taskOf(detail.task, detail));
   });
 
-  const advisor = files['legacy.popouts'].advisor;
-  return {
-    projects: { projects: files.projects.list.projects.map(projectOf), fleet_totals: {} },
-    agents: { agents: files.agents.roster.items.map(agentOf), advisor: '', advisor_seat: {}, attention: advisor.attention, authority: advisor.authority, commands: { skills: [], mcps: [], history: [] } },
-    tasks: { tasks: taskRows, efficiency: files.agents.performance.items.map(efficiencyRow) },
-    messages: { messages: files.messages.messages.items.map(messageOf), thread_topics: files.messages.topics.topics.map(topicOf) },
-    strings: files['legacy.strings'],
-    'help.config': files['help.config'],
-  };
+  return Object.assign({}, files, {
+    shaped: {
+      tasks: { tasks: taskRows, efficiency: files.agents.performance.items.map(efficiencyRow) },
+      messages: { messages: files.messages.messages.items.map(messageOf), thread_topics: files.messages.topics.topics.map(topicOf) },
+    },
+  });
 }
