@@ -1,7 +1,21 @@
+import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
   base: '/web/pages/synapse/',
+  plugins: [{
+    name: 'synapse-asset-versions',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const script = bundle['synapse.js']
+      const style = bundle['synapse.css']
+      if (!script || script.type !== 'chunk' || !style || style.type !== 'asset') {
+        this.error('Synapse build assets are missing')
+      }
+      const hash = (content: string | Uint8Array) => createHash('sha256').update(content).digest('hex')
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ js: hash(script.code), css: hash(style.source) }) })
+    },
+  }],
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   resolve: {
     alias: {
