@@ -20,13 +20,14 @@ export interface SiteShellProps {
   pages: readonly SiteShellPage[]
   currentDoor: string
   currentPage: string
+  homeHref?: string
   tray?: ReactNode
   children: ReactNode
   onPage: (id: string) => void
 }
 
 /** Shared project navigation, using the same Foundation structure as the design reference. */
-export function SiteShell({ siteName, doors, pages, currentDoor, currentPage, tray, children, onPage }: SiteShellProps) {
+export function SiteShell({ siteName, doors, pages, currentDoor, currentPage, homeHref = '../portal/', tray, children, onPage }: SiteShellProps) {
   const [open, setOpen] = useState(true)
   const current = doors.find(door => door.id === currentDoor)
   return (
@@ -59,7 +60,7 @@ export function SiteShell({ siteName, doors, pages, currentDoor, currentPage, tr
               </button>
             ))}
           </div>
-          <div className="app-shell__site"><a className="app-shell__link" href="/">Portal</a></div>
+          <div className="app-shell__site"><a className="app-shell__link" href={homeHref}>Portal</a></div>
         </nav>
         <main id="workspace" tabIndex={-1} className="app-shell__main">{children}</main>
       </div>

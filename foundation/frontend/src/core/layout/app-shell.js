@@ -24,14 +24,15 @@ class CortexAppShell extends HTMLElement {
     const root = new URL(this.getAttribute('root') || './', document.baseURI).href;
     const CORE = new URL((this.site.foundation && this.site.foundation.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root)).href;
     const HERE = CORE + 'layout/';
-    const at = (p) => new URL(p, root).href;
+    const pageBase = /\/mockup\//.test(new URL(document.baseURI).pathname) ? new URL('../', document.baseURI).href : new URL('./', document.baseURI).href;
+    const at = (p) => new URL(p, pageBase).href;
     const cur = this.getAttribute('current') || '';
     const page = this.getAttribute('page') || '';
     const doors = (this.site.portal && this.site.portal.doors) || [];
     const pages = (this.site.pages || []).filter((p) => p.door === cur);
     const door = doors.find((d) => d.id === cur);
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const link = (p, current) => `<a class="app-shell__link" href="${at(p.mockup)}"${current ? ' aria-current="page"' : ''}>${esc(p.title)}</a>`;
+    const link = (p, current) => `<a class="app-shell__link" href="${at(p.href || '#')}"${current ? ' aria-current="page"' : ''}>${esc(p.title)}</a>`;
     const others = doors.filter((d) => d.id !== cur).map((d) => {
       const ps = (this.site.pages || []).filter((p) => p.door === d.id);
       return `<div class="app-shell__group" data-light="${esc(d.light)}"><span class="app-shell__group-heading">${esc(d.display_name)}</span>${ps.map((p) => link(p, false)).join('')}</div>`;
@@ -48,14 +49,14 @@ class CortexAppShell extends HTMLElement {
         <header class="app-shell__header">
           <button type="button" class="app-shell__brand" aria-expanded="true" aria-controls="site-nav" data-site-toggle="" title="Show or hide the site navigation"><span class="app-shell__mark"><img class="cortex-brand-mark" src="${CORE}components/brand-mark.png" alt="" aria-hidden="true" draggable="false"></span>${esc(this.site.site.name)}<span class="app-shell__brand-caret" aria-hidden="true"></span></button>
           <nav class="app-shell__doors" aria-label="Projects">
-            ${doors.map((d) => `<a class="app-shell__door" data-light="${esc(d.light)}" href="${at(d.mockup || '#')}"${d.id === cur ? ' aria-current="location"' : ''}><span class="app-shell__door-name">${esc(d.display_name)}</span></a>`).join('')}
+            ${doors.map((d) => `<a class="app-shell__door" data-light="${esc(d.light)}" href="${at(d.href || '#')}"${d.id === cur ? ' aria-current="location"' : ''}><span class="app-shell__door-name">${esc(d.display_name)}</span></a>`).join('')}
           </nav>
           <div class="app-shell__tray"><slot name="tray"></slot></div>
         </header>
         <div class="app-shell__body">
           <nav class="app-shell__sidebar" id="site-nav" aria-label="Site navigation">
-            <div class="app-shell__group" data-light="${door ? esc(door.light) : ''}">${door ? `<span class="app-shell__group-heading">${esc(door.display_name)}</span>` : ''}${pages.map((p) => link(p, p.id === page)).join('')}${door && !pages.length ? link({ mockup: door.mockup || '#', title: door.display_name }, true) : ''}</div>
-            <div class="app-shell__site"><a class="app-shell__link" href="${at(this.site.home || 'index.html')}">Portal</a>${others}</div>
+            <div class="app-shell__group" data-light="${door ? esc(door.light) : ''}">${door ? `<span class="app-shell__group-heading">${esc(door.display_name)}</span>` : ''}${pages.map((p) => link(p, p.id === page)).join('')}${door && !pages.length ? link({ href: door.href || '#', title: door.display_name }, true) : ''}</div>
+            <div class="app-shell__site"><a class="app-shell__link" href="${at(this.site.home || '../portal/')}">Portal</a>${others}</div>
           </nav>
           <main id="workspace" tabindex="-1" class="app-shell__main"><slot></slot></main>
         </div>
