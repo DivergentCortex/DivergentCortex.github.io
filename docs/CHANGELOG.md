@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.20.060] - Fleet roster served as supplied result sets, arrow-key radio filter
+### Fleet roster served as supplied result sets, arrow-key radio filter
+
+The Fleet board no longer filters or groups roster rows in the browser and no longer maps reviewing to working. agents.json gains roster_views, one full roster response per request parameters (activity and optional project_path), each carrying its project groups, returned, available and complete; src/data/rosterViews.ts reads them and FleetBoard looks the response up by key and renders it as returned, with the returned-of-available line and an honest message when a selection has no supplied response. fleetFilter.ts keeps only the filter list. The Agent filter radios now follow the ARIA radio group pattern: one tab stop and arrow keys move the checked filter.
+
+## [2026.11.20.059] - Tasks surface views: filters, rows, action bar, detail panels and ledger
+### Tasks surface views: filters, rows, action bar, detail panels and ledger
+
+Added to web/pages/synapse/src/tasks/: the status filter with served board lane and attention totals, the list row, the action bar, and the task detail view with its header, accountability trail, status history, specification (with showcase revision), served details (with lane and milestone edit), ledger and reviews. Added the task lanes reader. tasks.css carries the status stripe tones, ledger type tones, accountability trail and detail layout declarations from Synapse Watch.dc.html.
+
+## [2026.11.20.058] - Tasks surface data readers, local task actions and Tasks overlay stylesheet
+### Tasks surface data readers, local task actions and Tasks overlay stylesheet
+
+Added web/pages/synapse/src/tasks/: response types with the captured keys, one reader per captured tasks and agents response (list, detail, attention, matrix, filter options, performance, roster, project list), the local showcase task actions (status, reassign, release, remove, specification revision, lane and milestone), the Escape layer hook, the task action dialog and the status and ledger presentation tables. Added web/pages/synapse/src/styles/tasks.css and mockup-values.css carrying the Synapse Watch mockup's Tasks overlay inline styles that Foundation does not define.
+
 ## [2026.11.20.057] - Pop-outs stylesheet and scoreboard, system layouts from the mockup
 ### Pop-outs stylesheet and scoreboard, system layouts from the mockup
 
