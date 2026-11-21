@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026.11.21.133] - chore(palimpsest config): archive the six corpus conversation-text golden samples
+chore(palimpsest config): archive the six corpus conversation-text golden samples
+
+palimpsest_data_examples/corpus-chatgpt-conversations.json, corpus-chatgpt-messages.json, corpus-claude-desktop-conversations.json, corpus-claude-desktop-messages.json, corpus-perplexity-conversations.json and corpus-perplexity-entries.json were archived to .archive (one ZIP each, 2026-11-21 07:39). Palimpsest v7's Get-PalimpsestSamples.py now withholds those routes by default (palimpsest-v7 changelog 2026.11.21.380), so the golden and consolidated Palimpsest sample folders hold no conversation text.
+
+## [2026.11.21.132] - Restore the existing sample tracking rules.
+Restore the existing sample tracking rules.
+
+## [2026.11.21.131] - Exclude Palimpsest sample capture folders from new Git tracking.
+Exclude Palimpsest sample capture folders from new Git tracking.
+
 ## [2026.11.21.130] - Icons consolidated into one Foundation folder and recoloured to Divergent Cortex tokens
 Icons consolidated into one Foundation folder and recoloured to Divergent Cortex tokens
 
