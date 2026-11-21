@@ -1,1 +1,0 @@
-Cortex Visage status glyphs ONLY. 12 SVG assets, transparent, self-contained embedded CSS animations. index.html is a static gallery with all icons directly in the HTML, no JS needed for rendering. The time strings are sample elapsed durations. Existing app owns the true clock and should render it adjacent to the SVG. No cards, layouts, or UI changes included.
