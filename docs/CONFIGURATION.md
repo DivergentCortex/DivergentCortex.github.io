@@ -37,11 +37,9 @@ The handoff recorded an adapter-status response taking 19.5 seconds on November 
 
 ### Sample provenance and privacy
 
-The earlier handoff recorded API captures from Palimpsest v7 at commit `78c8035`, collected with `scripts/cap-data.ps1` on November 18 at 07:26. Its route configuration says four usage and status files were refreshed from capture `2411365`. Each sample represents a route response; some example files also exist for cards without a served value. The [historical sample inventory](VISAGE_INSTRUCTIONS.md) records a later capture and field inventory; it is a historical snapshot, not a list of everything currently in this checkout.
+Palimpsest's [historical sample inventory](VISAGE_INSTRUCTIONS.md) records capture provenance and field inventory. It is not a current availability list. Check the sample directory and route configuration together; a captured response is not proof of a live provider response.
 
-The earlier cleanup record said home paths were replaced with `~`, the login with `operator`, and the hostname with `workstation`. It recorded 279 session, agent, and record UUIDs replaced by consistent stand-ins in the form `00000000-0000-4000-8000-NNNNNNNNNNNN`. These are historical claims, not proof that the current files contain no identifying information. Review project names and conversation identifiers while preserving captured values and timestamps.
-
-At that handoff, `claude-sessions`, `codex-context-sessions`, and `ingest-file-state` were omitted because the responses were 4.9 to 27 MB. `claude-alerts` had timed out, and eight corpus routes containing conversation text were withheld. The set has since changed; `claude-alerts.json`, for example, is now present. Check the directory and route configuration for current availability. Sample field names and shapes may inform implementation, but captured numbers are demo data, not a substitute for live values in the private site.
+Earlier cleanup and capture notes do not establish that the current files are safe to publish or that any particular response is present. Preserve the captured data unchanged during documentation work. Review the current files separately before any public deployment.
 
 The files under `web/config/` whose names begin with `gemini_demo_idea_` are drafts and are not the Synapse configuration loaded by the pages. Check the relevant area README and the actual page before changing a configuration contract.
 
