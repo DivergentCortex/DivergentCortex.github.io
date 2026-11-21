@@ -2,11 +2,11 @@
   "ok": true,
   "rows": [
     {
-      "refreshed_at": "2026-11-21T15:04:06.649Z",
-      "refreshed_age_seconds": 149,
-      "refresh_duration_ms": 21427,
-      "refreshes": 840,
-      "usage_rows": 2723,
+      "refreshed_at": "2026-11-21T15:59:07.008Z",
+      "refreshed_age_seconds": 105,
+      "refresh_duration_ms": 21775,
+      "refreshes": 851,
+      "usage_rows": 2726,
       "usage_rows_changed": 4,
       "usage_rows_changed_before_yesterday": 0,
       "token_days": 221,

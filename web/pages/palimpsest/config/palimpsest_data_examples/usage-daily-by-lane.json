@@ -8,9 +8,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 9,
       "tracked_tokens": 0,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-23",
@@ -41,9 +41,9 @@
       "usage_lane": "openai / codex",
       "events": 7016,
       "tracked_tokens": 33090274,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-23",
@@ -63,9 +63,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 7,
       "tracked_tokens": 0,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-24",
@@ -96,9 +96,9 @@
       "usage_lane": "openai / codex",
       "events": 2977,
       "tracked_tokens": 13561084,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-24",
@@ -118,9 +118,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 4041,
       "tracked_tokens": 3117848,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-25",
@@ -151,9 +151,9 @@
       "usage_lane": "openai / codex",
       "events": 5604,
       "tracked_tokens": 26080717,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-25",
@@ -173,9 +173,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 3478,
       "tracked_tokens": 2032709,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-26",
@@ -206,9 +206,9 @@
       "usage_lane": "openai / codex",
       "events": 6020,
       "tracked_tokens": 32664099,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-26",
@@ -228,9 +228,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 12898,
       "tracked_tokens": 12500223,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-27",
@@ -261,9 +261,9 @@
       "usage_lane": "openai / codex",
       "events": 1461,
       "tracked_tokens": 9749623,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-27",
@@ -283,9 +283,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 2744,
       "tracked_tokens": 2259061,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-28",
@@ -316,9 +316,9 @@
       "usage_lane": "openai / codex",
       "events": 1995,
       "tracked_tokens": 10264124,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-28",
@@ -338,9 +338,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 7748,
       "tracked_tokens": 7159535,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-29",
@@ -371,9 +371,9 @@
       "usage_lane": "openai / codex",
       "events": 4628,
       "tracked_tokens": 22133590,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-29",
@@ -393,9 +393,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 953,
       "tracked_tokens": 828204,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-30",
@@ -426,9 +426,9 @@
       "usage_lane": "openai / codex",
       "events": 1390,
       "tracked_tokens": 4725146,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-30",
@@ -448,9 +448,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 3026,
       "tracked_tokens": 2746834,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-10-31",
@@ -481,9 +481,9 @@
       "usage_lane": "openai / codex",
       "events": 1937,
       "tracked_tokens": 8843102,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-10-31",
@@ -503,9 +503,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 13963,
       "tracked_tokens": 14782022,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-01",
@@ -536,9 +536,9 @@
       "usage_lane": "openai / codex",
       "events": 1025,
       "tracked_tokens": 4135348,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-01",
@@ -558,9 +558,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 4848,
       "tracked_tokens": 3426826,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-02",
@@ -591,9 +591,9 @@
       "usage_lane": "openai / codex",
       "events": 2983,
       "tracked_tokens": 17104102,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-02",
@@ -613,9 +613,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 3159,
       "tracked_tokens": 2516655,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-03",
@@ -646,9 +646,9 @@
       "usage_lane": "openai / codex",
       "events": 6028,
       "tracked_tokens": 28474828,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-03",
@@ -668,9 +668,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 1754,
       "tracked_tokens": 1269194,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-04",
@@ -701,9 +701,9 @@
       "usage_lane": "openai / codex",
       "events": 3482,
       "tracked_tokens": 15552440,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-04",
@@ -723,9 +723,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 1296,
       "tracked_tokens": 1119002,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-05",
@@ -756,9 +756,9 @@
       "usage_lane": "openai / codex",
       "events": 4109,
       "tracked_tokens": 19589077,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-05",
@@ -778,9 +778,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 79,
       "tracked_tokens": 35725,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-06",
@@ -811,9 +811,9 @@
       "usage_lane": "openai / codex",
       "events": 5033,
       "tracked_tokens": 22250529,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-06",
@@ -833,9 +833,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 38,
       "tracked_tokens": 0,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-07",
@@ -866,9 +866,9 @@
       "usage_lane": "openai / codex",
       "events": 4572,
       "tracked_tokens": 20473979,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-07",
@@ -888,9 +888,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 6228,
       "tracked_tokens": 4299419,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-08",
@@ -921,9 +921,9 @@
       "usage_lane": "openai / codex",
       "events": 3563,
       "tracked_tokens": 14932478,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-08",
@@ -943,9 +943,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 5171,
       "tracked_tokens": 4175222,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-09",
@@ -976,9 +976,9 @@
       "usage_lane": "openai / codex",
       "events": 5397,
       "tracked_tokens": 27498367,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-09",
@@ -998,9 +998,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 8012,
       "tracked_tokens": 7414267,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-10",
@@ -1031,9 +1031,9 @@
       "usage_lane": "openai / codex",
       "events": 923,
       "tracked_tokens": 3971012,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-10",
@@ -1053,9 +1053,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 11940,
       "tracked_tokens": 7022094,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-11",
@@ -1086,9 +1086,9 @@
       "usage_lane": "openai / codex",
       "events": 700,
       "tracked_tokens": 2772158,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-11",
@@ -1108,9 +1108,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 6075,
       "tracked_tokens": 3883932,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-12",
@@ -1141,9 +1141,9 @@
       "usage_lane": "openai / codex",
       "events": 381,
       "tracked_tokens": 1243706,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-12",
@@ -1163,9 +1163,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 4648,
       "tracked_tokens": 2879564,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-13",
@@ -1196,9 +1196,9 @@
       "usage_lane": "openai / codex",
       "events": null,
       "tracked_tokens": null,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-13",
@@ -1218,9 +1218,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 5858,
       "tracked_tokens": 3944485,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-14",
@@ -1251,9 +1251,9 @@
       "usage_lane": "openai / codex",
       "events": null,
       "tracked_tokens": null,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-14",
@@ -1273,9 +1273,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 9232,
       "tracked_tokens": 6653095,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-15",
@@ -1306,9 +1306,9 @@
       "usage_lane": "openai / codex",
       "events": null,
       "tracked_tokens": null,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-15",
@@ -1328,9 +1328,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 15674,
       "tracked_tokens": 10303335,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-16",
@@ -1361,9 +1361,9 @@
       "usage_lane": "openai / codex",
       "events": null,
       "tracked_tokens": null,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-16",
@@ -1383,9 +1383,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 13745,
       "tracked_tokens": 2747854,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-17",
@@ -1416,9 +1416,9 @@
       "usage_lane": "openai / codex",
       "events": null,
       "tracked_tokens": null,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-17",
@@ -1438,9 +1438,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 2694,
       "tracked_tokens": 1987860,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-18",
@@ -1471,9 +1471,9 @@
       "usage_lane": "openai / codex",
       "events": 4665,
       "tracked_tokens": 11664328,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-18",
@@ -1493,9 +1493,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 3267,
       "tracked_tokens": 1854562,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-19",
@@ -1526,9 +1526,9 @@
       "usage_lane": "openai / codex",
       "events": 2522,
       "tracked_tokens": 9386229,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-19",
@@ -1548,9 +1548,9 @@
       "usage_lane": "anthropic / claude_code",
       "events": 8976,
       "tracked_tokens": 3771859,
-      "lane_tracked_tokens": 114790669,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-20",
@@ -1581,9 +1581,9 @@
       "usage_lane": "openai / codex",
       "events": 4428,
       "tracked_tokens": 14789747,
-      "lane_tracked_tokens": 375280119,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-20",
@@ -1601,11 +1601,11 @@
       "provider": "anthropic",
       "source": "claude_code",
       "usage_lane": "anthropic / claude_code",
-      "events": 123,
-      "tracked_tokens": 59283,
-      "lane_tracked_tokens": 114790669,
+      "events": 619,
+      "tracked_tokens": 249817,
+      "lane_tracked_tokens": 114981203,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "3826356"
+      "tracked_tokens_avg_per_day": "3832707"
     },
     {
       "local_date": "2026-11-21",
@@ -1634,11 +1634,11 @@
       "provider": "openai",
       "source": "codex",
       "usage_lane": "openai / codex",
-      "events": 5,
-      "tracked_tokens": 330032,
-      "lane_tracked_tokens": 375280119,
+      "events": 60,
+      "tracked_tokens": 531329,
+      "lane_tracked_tokens": 375481416,
       "calendar_days": 30,
-      "tracked_tokens_avg_per_day": "12509337"
+      "tracked_tokens_avg_per_day": "12516047"
     },
     {
       "local_date": "2026-11-21",

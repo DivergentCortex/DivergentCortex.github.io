@@ -3,12 +3,12 @@
   "rows": [
     {
       "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-      "events": 101902,
-      "tracked_tokens": 197344876,
+      "events": 101936,
+      "tracked_tokens": 197464355,
       "cost_usd": null,
-      "unpriced_tracked_tokens": 197344876,
+      "unpriced_tracked_tokens": 197464355,
       "project_rank": 1,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "29.9"
     },
     {
@@ -18,7 +18,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 122357540,
       "project_rank": 2,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "18.5"
     },
     {
@@ -28,7 +28,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 82912039,
       "project_rank": 3,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "12.6"
     },
     {
@@ -38,7 +38,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 72164197,
       "project_rank": 4,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "10.9"
     },
     {
@@ -48,7 +48,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 35267556,
       "project_rank": 5,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "5.3"
     },
     {
@@ -58,7 +58,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 34253138,
       "project_rank": 6,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "5.2"
     },
     {
@@ -68,17 +68,17 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 32085675,
       "project_rank": 7,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "4.9"
     },
     {
       "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-      "events": 4558,
-      "tracked_tokens": 11603270,
+      "events": 4785,
+      "tracked_tokens": 11725250,
       "cost_usd": null,
-      "unpriced_tracked_tokens": 11603270,
+      "unpriced_tracked_tokens": 11725250,
       "project_rank": 8,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "1.8"
     },
     {
@@ -88,7 +88,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 11444972,
       "project_rank": 9,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "1.7"
     },
     {
@@ -98,7 +98,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 8429097,
       "project_rank": 10,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "1.3"
     },
     {
@@ -108,7 +108,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 6803220,
       "project_rank": 11,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "1.0"
     },
     {
@@ -118,7 +118,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 6504584,
       "project_rank": 12,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "1.0"
     },
     {
@@ -128,17 +128,17 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 6084205,
       "project_rank": 13,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.9"
     },
     {
       "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-      "events": 4202,
-      "tracked_tokens": 5103861,
+      "events": 4503,
+      "tracked_tokens": 5261937,
       "cost_usd": null,
-      "unpriced_tracked_tokens": 5103861,
+      "unpriced_tracked_tokens": 5261937,
       "project_rank": 14,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.8"
     },
     {
@@ -148,7 +148,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 4693272,
       "project_rank": 15,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.7"
     },
     {
@@ -158,7 +158,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 4456436,
       "project_rank": 16,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.7"
     },
     {
@@ -168,7 +168,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 3532440,
       "project_rank": 17,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.5"
     },
     {
@@ -178,7 +178,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 3453074,
       "project_rank": 18,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.5"
     },
     {
@@ -188,7 +188,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 2429738,
       "project_rank": 19,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.4"
     },
     {
@@ -198,7 +198,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 2087554,
       "project_rank": 20,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.3"
     },
     {
@@ -208,7 +208,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 1101771,
       "project_rank": 21,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.2"
     },
     {
@@ -218,7 +218,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 1014261,
       "project_rank": 22,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.2"
     },
     {
@@ -228,7 +228,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 883082,
       "project_rank": 23,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.1"
     },
     {
@@ -238,7 +238,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 574936,
       "project_rank": 24,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.1"
     },
     {
@@ -248,7 +248,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 472069,
       "project_rank": 25,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.1"
     },
     {
@@ -258,7 +258,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 370200,
       "project_rank": 26,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.1"
     },
     {
@@ -268,7 +268,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 289579,
       "project_rank": 27,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -278,7 +278,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 288825,
       "project_rank": 28,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -288,7 +288,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 282192,
       "project_rank": 29,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -298,7 +298,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 239795,
       "project_rank": 30,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -308,7 +308,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 167410,
       "project_rank": 31,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -318,7 +318,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 159228,
       "project_rank": 32,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -328,7 +328,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 115997,
       "project_rank": 33,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -338,7 +338,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 109928,
       "project_rank": 34,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -348,7 +348,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 97679,
       "project_rank": 35,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -358,7 +358,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 86313,
       "project_rank": 36,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -368,7 +368,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 69805,
       "project_rank": 37,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -378,7 +378,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 55363,
       "project_rank": 38,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -388,7 +388,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 50543,
       "project_rank": 39,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -398,7 +398,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 38843,
       "project_rank": 40,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -408,7 +408,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 33815,
       "project_rank": 41,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -418,7 +418,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 28524,
       "project_rank": 42,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -428,7 +428,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 27820,
       "project_rank": 43,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -438,7 +438,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 23303,
       "project_rank": 44,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -448,7 +448,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 20659,
       "project_rank": 45,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -458,7 +458,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 17826,
       "project_rank": 46,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -468,7 +468,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 12268,
       "project_rank": 47,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -478,7 +478,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 7207,
       "project_rank": 48,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -488,7 +488,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 3980,
       "project_rank": 49,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -498,7 +498,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 715,
       "project_rank": 50,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     },
     {
@@ -508,7 +508,7 @@
       "cost_usd": null,
       "unpriced_tracked_tokens": 0,
       "project_rank": 51,
-      "range_tracked_tokens": 659654680,
+      "range_tracked_tokens": 660054215,
       "share_pct": "0.0"
     }
   ],

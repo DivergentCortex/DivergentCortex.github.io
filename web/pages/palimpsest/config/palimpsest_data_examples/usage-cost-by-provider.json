@@ -1020,8 +1020,8 @@
       "local_date": "2026-11-21",
       "provider": "anthropic",
       "cost_usd": null,
-      "tracked_tokens": 59283,
-      "unpriced_tracked_tokens": 59283
+      "tracked_tokens": 249817,
+      "unpriced_tracked_tokens": 249817
     },
     {
       "local_date": "2026-11-21",
@@ -1041,8 +1041,8 @@
       "local_date": "2026-11-21",
       "provider": "openai",
       "cost_usd": null,
-      "tracked_tokens": 330032,
-      "unpriced_tracked_tokens": 330032
+      "tracked_tokens": 531329,
+      "unpriced_tracked_tokens": 531329
     },
     {
       "local_date": "2026-11-21",

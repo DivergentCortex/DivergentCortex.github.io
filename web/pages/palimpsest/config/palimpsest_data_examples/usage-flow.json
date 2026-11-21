@@ -33,15 +33,15 @@
       "source": "claude_code",
       "provider": "anthropic",
       "exact_model": "claude-sonnet-5-5",
-      "events": 71194,
-      "tracked_tokens": 45913693
+      "events": 71241,
+      "tracked_tokens": 45939267
     },
     {
       "source": "codex",
       "provider": "openai",
       "exact_model": "gpt-6.1-terra",
-      "events": 11515,
-      "tracked_tokens": 34052344
+      "events": 11570,
+      "tracked_tokens": 34253641
     },
     {
       "source": "claude_code",
@@ -54,8 +54,8 @@
       "source": "claude_code",
       "provider": "anthropic",
       "exact_model": "claude-opus-5-5",
-      "events": 55087,
-      "tracked_tokens": 28752455
+      "events": 55536,
+      "tracked_tokens": 28917415
     },
     {
       "source": "gemini",
