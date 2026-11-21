@@ -3,6 +3,7 @@ import { Button } from '../../../../../foundation/frontend/src/core/components/B
 import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { ThreadMessage } from '../threads/ThreadMessages'
 import type { AgentRow } from './FleetBoard'
+import '../styles/threads.css'
 
 interface Project { project_path: string; display_name: string | null; active_agents: number | null }
 export function ProjectLanes({ projects, agents, messages, onOpen }: { projects: readonly Project[]; agents: readonly AgentRow[]; messages: readonly ThreadMessage[]; onOpen: (path: string) => void }) {

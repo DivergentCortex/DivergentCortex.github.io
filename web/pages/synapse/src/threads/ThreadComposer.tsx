@@ -53,7 +53,7 @@ export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply
       <span className="cortex-composer" data-compact="true"><textarea className="cortex-textarea" rows={2} aria-label="Message" placeholder="Post to the thread" value={draft} onChange={e => setDraft(e.target.value)} /></span>
       <Button variant="primary" onClick={post}>Post</Button>
     </div>
-    {topic && <div className="synapse-handoff__legend"><span>links to</span><span>{topic.topic}</span><span>{topic.last_used_at}</span><Button variant="quiet" size="small" onClick={() => onShowTopic(topic.project_path, topic.topic)}>Show threads</Button></div>}
-    {note && <span className="synapse-handoff__legend" role="status">{note}</span>}
+    {topic && <div className="synapse-composer__link"><span className="synapse-composer__link-label">links to</span><span className="synapse-composer__link-topic">{topic.topic}</span><span>{topic.last_used_at}</span><Button variant="quiet" size="small" onClick={() => onShowTopic(topic.project_path, topic.topic)}>Show threads</Button></div>}
+    {note && <span className="synapse-composer__note" role="status">{note}</span>}
   </div>
 }

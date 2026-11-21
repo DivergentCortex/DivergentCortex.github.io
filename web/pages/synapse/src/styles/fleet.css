@@ -1,0 +1,6 @@
+/* Declarations of Synapse Watch.dc.html's Fleet header row that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. */
+
+.synapse-fleet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.synapse-fleet-toolbar .cortex-radio-group { flex-wrap: wrap; }
+.synapse-fleet-toolbar__spacer { flex: 1; }
+.synapse-fleet[data-motion='paused'] .cv-status * { animation-play-state: paused !important; }

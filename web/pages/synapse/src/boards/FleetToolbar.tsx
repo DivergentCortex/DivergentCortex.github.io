@@ -33,6 +33,7 @@ export function FleetToolbar({ filter, onFilter, motionPaused, onToggleMotion, a
     <span className="cortex-overview__subtitle">Select an agent to see details</span>
     <Button variant={allSelected ? 'primary' : 'secondary'} size="small" aria-pressed={allSelected} onClick={onToggleSelectAll}>{allSelected ? 'Clear all' : 'Select all'}</Button>
     {scopeLabel && <Button variant="secondary" size="small" title={scopeLabel} onClick={onClearScope}>All projects</Button>}
+    <span className="synapse-fleet-toolbar__spacer" />
     <Button variant="quiet" size="small" aria-pressed={motionPaused} onClick={onToggleMotion}>{motionPaused ? 'Resume motion' : 'Pause motion'}</Button>
     <div role="radiogroup" aria-label="Agent filter" data-segmented="true" className="cortex-radio-group" onKeyDown={event => moveFilter(event, filter, onFilter)}>
       {fleetFilters.map(([id, label]) => <label className="cortex-choice" key={id}>

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.20.063] - Threads and lanes stylesheet adjustments after the rendered check
+### Threads and lanes stylesheet adjustments after the rendered check
+
+Restored the composer select width limit (long other-project topic names stretched the topic select across the row), set min-width zero on the project lane so it holds the mockup's 340px, and added the missing projectColor import in FleetBoard.
+
+## [2026.11.20.062] - Threads and Fleet stylesheets from the Watch mockup
+### Threads and Fleet stylesheets from the Watch mockup
+
+Added src/styles/threads.css (the Threads section, hand-off bar and its legend swatches, export, message editors and delete confirmation, composer, project lanes) and src/styles/fleet.css (the Fleet header row and the motion pause), carrying the declarations of Synapse Watch.dc.html that Foundation has no class for; mockup rgba values are colour-mix of their Foundation token, and the panel gradient's second stop reads --synapse-surface-floor. The Fleet project groups now use Foundation's cortex-overview__group, group-head, swatch, rule and grid classes. The earlier threads, hand-off, composer, lane and fleet rules were removed from SynapseWorkspace.css. Small className changes in ThreadHandoffBar, ThreadMessages, ThreadComposer, ProjectLanes, FleetBoard and FleetToolbar.
+
+## [2026.11.20.061] - Tasks overlay: one TaskBoard orchestrator over the new tasks modules, efficiency view and Workspace wiring
+### Tasks overlay: one TaskBoard orchestrator over the new tasks modules, efficiency view and Workspace wiring
+
+boards/TaskBoard.tsx now orchestrates the Tasks overlay (view switch, status filter request, selection, detail with previous and next, Escape and arrow keys, showcase action dialog) and exports type TaskRow from src/tasks/types.ts. Added tasks/TaskEfficiencyView.tsx on Foundation's cortex-metric-list classes and tasks/projectName.ts. SynapseWorkspace.tsx renders TaskBoard with the task opened from Fleet and drops the TaskDetail import. boards/TaskDetail.tsx and boards/TaskEfficiency.tsx are archived; their replacements are in src/tasks/.
+
 ## [2026.11.20.060] - Fleet roster served as supplied result sets, arrow-key radio filter
 ### Fleet roster served as supplied result sets, arrow-key radio filter
 

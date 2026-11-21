@@ -1,8 +1,9 @@
 import { useState, type CSSProperties } from 'react'
-import { providerColor } from '../threads/threadAppearance'
+import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { FleetToolbar } from './FleetToolbar'
+import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type RosterViews } from '../data/rosterViews'
 import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/VisageIcons'
@@ -104,8 +105,8 @@ export function FleetBoard({ rosterViews, tokens, tasks, scope, onClearScope, on
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
     <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
     {view && <span className="cortex-overview__subtitle" role="status">{view.returned} of {view.available} agents returned{view.complete ? '' : ', more available'}</span>}
-    {groups.map(group => <section className="synapse-fleet-group" key={group.project_path} aria-label={group.display_name ?? group.project_path}>
-      <h3 className="synapse-fleet-group__header">{group.display_name ?? group.project_path}</h3>
+    {groups.map(group => <section className="cortex-overview__group" key={group.project_path} aria-label={group.display_name ?? group.project_path}>
+      <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <div className="cortex-overview__grid">
       {group.items.map(item => <article className="cortex-fleet-card" key={item.agent_id} style={{ '--fleet-card-bg': 'var(--cortex-control-recess)', '--fleet-card-shadow': 'var(--cortex-panel-well)', '--fleet-seat-color': providerColor(item.model_provider), '--fleet-status-color': item.activity === 'working' ? 'var(--cortex-status-ok)' : item.activity === 'reviewing' ? 'var(--cortex-data-frost)' : item.activity === 'stalled' ? 'var(--cortex-status-critical-bright)' : 'var(--cortex-steel-bright)' } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
