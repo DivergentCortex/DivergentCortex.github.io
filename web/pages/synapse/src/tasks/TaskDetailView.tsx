@@ -4,6 +4,7 @@ import { TaskAccountability } from './TaskAccountability'
 import { TaskDetailHeader } from './TaskDetailHeader'
 import { TaskDetails } from './TaskDetails'
 import { TaskLedger } from './TaskLedger'
+import { readLedgerView } from './readers/taskLedgerReader'
 import { TaskSpecification } from './TaskSpecification'
 import { TaskStatusHistory } from './TaskStatusHistory'
 import type { LedgerEntry, TaskDetailResponse, TaskRow } from './types'
@@ -13,7 +14,6 @@ interface TaskDetailViewProps {
   task: TaskRow
   detail: TaskDetailResponse | null
   showcase: ReturnType<typeof useShowcaseTasks>
-  project_name: string | null
   onBack: () => void
   onStep: (direction: 'previous' | 'next') => void
   onRevise: (edit: SpecificationEdit) => void
@@ -31,18 +31,22 @@ function specificationOf(task: TaskRow, detail: TaskDetailResponse | null, edit:
   }
 }
 
-function ledgerOf(detail: TaskDetailResponse | null, recorded: readonly LedgerEntry[]): readonly LedgerEntry[] | null {
-  const captured = detail?.ledger_bundle?.ledger
-  if (captured) return [...captured, ...recorded]
-  return recorded.length > 0 ? recorded : null
+/** The ledger response for one selection, followed by what the page recorded under that selection. */
+function ledgerFor(detail: TaskDetailResponse | null, recorded: (selection: string) => readonly LedgerEntry[]) {
+  return (selection: string): readonly LedgerEntry[] | null => {
+    const captured = readLedgerView(detail, selection)
+    const session = recorded(selection)
+    if (captured) return [...captured, ...session]
+    return session.length > 0 ? session : null
+  }
 }
 
 /** One task: its accountability, specification, served fields and ledger. */
-export function TaskDetailView({ task, detail, showcase, project_name, onBack, onStep, onRevise, onSaveMeta }: TaskDetailViewProps) {
+export function TaskDetailView({ task, detail, showcase, onBack, onStep, onRevise, onSaveMeta }: TaskDetailViewProps) {
   const revision = detail?.ledger_bundle?.current_revision ?? `revision ${task.revision_seq}`
   const history = detail?.status_history?.status_history
   return <>
-    <TaskDetailHeader task={task} project_name={project_name} project_tone={projectColor(project_name)} revision={revision} onBack={onBack} onStep={onStep} />
+    <TaskDetailHeader task={task} project_tone={projectColor(task.project_name)} revision={revision} onBack={onBack} onStep={onStep} />
     <div className="synapse-tasks__columns">
       <div className="synapse-tasks__column">
         <TaskAccountability task={task} accountability={detail?.accountability ?? null} />
@@ -50,7 +54,7 @@ export function TaskDetailView({ task, detail, showcase, project_name, onBack, o
         <TaskSpecification revision={revision} specification={specificationOf(task, detail, showcase.specFor(task.task_id))} onRevise={onRevise} />
         <TaskDetails task={task} onSaveMeta={onSaveMeta} />
       </div>
-      <TaskLedger ledger={ledgerOf(detail, showcase.entriesFor(task.task_id))} reviews={detail?.reviews?.reviews ?? null} />
+      <TaskLedger ledgerFor={ledgerFor(detail, selection => showcase.entriesFor(task.task_id, selection))} reviews={detail?.reviews?.reviews ?? null} />
     </div>
   </>
 }

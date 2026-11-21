@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { projectColor } from '../threads/threadAppearance'
-import { projectNameOf } from './projectName'
 import { readAgentPerformance } from './readers/agentPerformanceReader'
 import type { AgentPerformanceRow } from './types'
 
@@ -13,11 +12,10 @@ function Pill({ label, tone, value }: { label: string; tone: string; value: stri
 }
 
 function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onShowProject: (project_path: string) => void }) {
-  const project_name = projectNameOf(row.project_path)
-  const tone = projectColor(project_name)
+  const tone = projectColor(row.project_name)
   return <article className="cortex-row cortex-metric-list__row" data-plain="" style={{ '--row-hue': tone } as CSSProperties}>
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-metric-list__values" style={gridColumns}>
-      <button type="button" className="cortex-chip-bar__chip" disabled={row.project_path === null} title={`Show this project's tasks: ${project_name ?? row.project_path ?? 'not reported'}`} onClick={() => row.project_path && onShowProject(row.project_path)}>
+      <button type="button" className="cortex-chip-bar__chip" disabled={row.project_path === null} title={`Show this project's tasks: ${row.project_name ?? row.project_path ?? 'not reported'}`} onClick={() => row.project_path && onShowProject(row.project_path)}>
         <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': tone } as CSSProperties} />{row.agent_persona ?? 'not reported'} · {row.model_provider ?? 'unknown'}
       </button>
       <Pill label={columns[1]} tone="violet" value={row.first_pass_rate_pct === null ? null : `${row.first_pass_rate_pct}%`} />

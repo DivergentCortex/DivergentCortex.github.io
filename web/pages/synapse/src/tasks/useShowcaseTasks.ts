@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import type { LedgerEntry, TaskRow } from './types'
 import { statusText } from './taskPresentation'
+import { allLedgerEntries } from './readers/taskLedgerReader'
+
+/** Entries the page records for one task, held under each ledger selection they belong to. */
+type RecordedLedgerViews = Readonly<Record<string, readonly LedgerEntry[]>>
 
 export type TaskActionMode = 'reconcile' | 'reassign' | 'release' | 'remove'
 
@@ -22,6 +26,8 @@ export interface SpecificationEdit { title: string; description: string; artifac
 /** Where the page shows the outcome of an action it cannot send to a live Synapse. */
 export const showcaseActionTime = 'showcase action'
 const showcaseNote = 'Showcase action: kept for this session only.'
+/** The status the release dialog states it returns a task to (taskLabels.release_note); reassigning states an owner change only. */
+const releasedStatus = 'open'
 
 function operatorEntry(title: string, summary: string): LedgerEntry {
   return { type: 'B', label: 'B', created_at: showcaseActionTime, author_id: 'you', title: `Operator · ${title}`, summary }
@@ -30,14 +36,18 @@ function operatorEntry(title: string, summary: string): LedgerEntry {
 /** The local result of the mockup's task actions: overrides laid over the captured records. */
 export function useShowcaseTasks() {
   const [overrides, setOverrides] = useState<ReadonlyMap<number, TaskOverride>>(() => new Map())
-  const [entries, setEntries] = useState<ReadonlyMap<number, readonly LedgerEntry[]>>(() => new Map())
+  const [entries, setEntries] = useState<ReadonlyMap<number, RecordedLedgerViews>>(() => new Map())
   const [specs, setSpecs] = useState<ReadonlyMap<number, SpecificationEdit>>(() => new Map())
 
   function patch(task_id: number, change: TaskOverride) {
     setOverrides(previous => new Map(previous).set(task_id, { ...previous.get(task_id), ...change }))
   }
   function record(task_id: number, entry: LedgerEntry) {
-    setEntries(previous => new Map(previous).set(task_id, [...(previous.get(task_id) ?? []), entry]))
+    setEntries(previous => {
+      const views = previous.get(task_id) ?? {}
+      const grown = (selection: string) => [...(views[selection] ?? []), entry]
+      return new Map(previous).set(task_id, { ...views, [allLedgerEntries]: grown(allLedgerEntries), [entry.type]: grown(entry.type) })
+    })
   }
 
   function apply(task: TaskRow): TaskRow | null {
@@ -55,13 +65,13 @@ export function useShowcaseTasks() {
       const task = current.get(id)
       if (!task) continue
       if (input.mode === 'remove') patch(id, { removed: true })
-      else if (input.mode === 'reassign') {
-        patch(id, { owner_id: input.owner_id, status: task.status === 'open' ? 'claimed' : task.status })
-        record(id, operatorEntry(`owner ${task.owner_id ?? 'unassigned'} → ${input.owner_id}`, input.reason))
+      else if (input.mode === 'reassign' || input.mode === 'release') {
+        const next = input.mode === 'release' ? null : input.owner_id
+        patch(id, input.mode === 'release' ? { owner_id: next, status: releasedStatus } : { owner_id: next })
+        record(id, operatorEntry(`owner ${task.owner_id ?? 'unassigned'} → ${next ?? 'unassigned'}`, input.reason))
       } else {
-        const next = input.mode === 'release' ? 'open' : input.status
-        patch(id, input.mode === 'release' ? { status: next, owner_id: null } : { status: next })
-        record(id, operatorEntry(`${statusText(task.status)} → ${statusText(next)}`, input.reason))
+        patch(id, { status: input.status })
+        record(id, operatorEntry(`${statusText(task.status)} → ${statusText(input.status)}`, input.reason))
       }
     }
     const done = { remove: `Removed ${label}.`, reassign: `Reassigned ${label} to ${input.owner_id}.`, release: `Released ${label} back to the queue.`, reconcile: `Set ${label} to ${statusText(input.status)}.` }[input.mode]
@@ -82,7 +92,7 @@ export function useShowcaseTasks() {
 
   return {
     apply, perform, reviseSpecification, saveMeta,
-    entriesFor: (task_id: number): readonly LedgerEntry[] => entries.get(task_id) ?? [],
+    entriesFor: (task_id: number, selection: string): readonly LedgerEntry[] => entries.get(task_id)?.[selection] ?? [],
     specFor: (task_id: number): SpecificationEdit | undefined => specs.get(task_id),
   }
 }

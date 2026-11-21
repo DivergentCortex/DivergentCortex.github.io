@@ -7,7 +7,6 @@ import { statusGlyph, statusText, taskLabels } from './taskPresentation'
 
 interface TaskListRowProps {
   task: TaskRow
-  project_name: string | null
   selected: boolean
   onToggle: () => void
   onOpen: () => void
@@ -20,10 +19,10 @@ function openOnKey(open: () => void) {
 }
 
 /** One task of the list, with the mockup's select box, status, project, owner and activity cells. */
-export function TaskListRow({ task, project_name, selected, onToggle, onOpen }: TaskListRowProps) {
+export function TaskListRow({ task, selected, onToggle, onOpen }: TaskListRowProps) {
   const glyph = statusGlyph(task.status)
   const idLabel = `#${task.task_id}`
-  const projectTone = projectColor(project_name)
+  const projectTone = projectColor(task.project_name)
   const owner = task.owner_presentation?.display_name ?? task.owner_id
   const onKey = openOnKey(onOpen)
   return <article className="cortex-row cortex-metric-list__row cortex-task-board__row synapse-tasks__row" data-plain="" data-selected={selected} data-status={task.status}
@@ -33,7 +32,7 @@ export function TaskListRow({ task, project_name, selected, onToggle, onOpen }: 
       <div role="button" tabIndex={0} className="cortex-task-board__open" title={`Open task ${idLabel}`} onClick={onOpen} onKeyDown={onKey}>
         <span className="cortex-task-board__identity"><span className="cortex-task-board__id">{idLabel}</span><span className="cortex-task-board__title">{task.title}</span></span>
         <span className="cortex-task-board__cell synapse-tasks__status" data-label={taskLabels.status} aria-label={statusText(task.status)} title={statusText(task.status)}>{glyph ? <StatusIcon status={glyph} /> : statusText(task.status)}</span>
-        <span className="cortex-task-board__cell" data-label={taskLabels.project} title={task.project_path} style={{ '--cell-tone': projectTone } as CSSProperties}>{project_name ?? task.project_path}</span>
+        <span className="cortex-task-board__cell" data-label={taskLabels.project} title={task.project_path} style={{ '--cell-tone': projectTone } as CSSProperties}>{task.project_name ?? task.project_path}</span>
         <span className="cortex-task-board__cell synapse-tasks__owner" data-label={taskLabels.owner} data-unassigned={owner ? undefined : ''}
           style={task.owner_presentation ? { '--cell-tone': providerColor(task.owner_presentation.provider) } as CSSProperties : undefined}>{owner ?? 'unassigned'}</span>
         <span className="cortex-task-board__cell cortex-task-board__activity" data-label={taskLabels.activity}>{task.last_activity_age}<span className="cortex-task-board__chevron" aria-hidden="true">›</span></span>

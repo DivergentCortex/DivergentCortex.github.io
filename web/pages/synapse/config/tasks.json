@@ -51,7 +51,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "transformation"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -100,7 +101,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "transformation"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "governance",
@@ -141,7 +143,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -190,7 +193,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "feature",
@@ -231,7 +235,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -283,7 +288,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -332,7 +338,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "aggregation"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -373,7 +380,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -414,7 +422,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -455,7 +464,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "feature",
@@ -496,7 +506,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -545,7 +556,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -594,7 +606,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -643,7 +656,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -692,7 +706,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "identity"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -741,7 +756,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -790,7 +806,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "control-plane",
@@ -839,7 +856,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "infrastructure",
@@ -888,7 +906,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -937,7 +956,8 @@
           "provider": "google/gemini-3.8-flash-medium",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -986,7 +1006,8 @@
           "provider": "anthropic/claude-sonnet-5",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "feature",
@@ -1035,7 +1056,8 @@
           "provider": "anthropic/claude-sonnet-5",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1076,7 +1098,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "feature",
@@ -1117,7 +1140,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "feature",
@@ -1158,7 +1182,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1199,7 +1224,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1248,7 +1274,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1297,7 +1324,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1338,7 +1366,8 @@
         "stage_executor_id": null,
         "stage_executor_ids": [],
         "stage_executor_presentation": null,
-        "owner_presentation": null
+        "owner_presentation": null,
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1387,7 +1416,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1436,7 +1466,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1485,7 +1516,8 @@
           "provider": "openai/codex",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1534,7 +1566,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1583,7 +1616,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -1632,7 +1666,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1681,7 +1716,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1730,7 +1766,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1779,7 +1816,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1828,7 +1866,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1877,7 +1916,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1926,7 +1966,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -1975,7 +2016,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "builder"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -2024,7 +2066,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -2073,7 +2116,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -2122,7 +2166,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -2171,7 +2216,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -2220,7 +2266,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "backend",
@@ -2269,7 +2316,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -2318,7 +2366,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       },
       {
         "lane": "repair",
@@ -2367,7 +2416,8 @@
           "provider": "anthropic/claude",
           "model": "unavailable",
           "role": "platform"
-        }
+        },
+        "project_name": "myelindrite"
       }
     ],
     "page": 1,
@@ -2425,7 +2475,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2474,7 +2525,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "governance",
@@ -2515,7 +2567,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2564,7 +2617,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -2605,7 +2659,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -2657,7 +2712,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2706,7 +2762,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "aggregation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2747,7 +2804,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2788,7 +2846,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -2829,7 +2888,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -2870,7 +2930,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -2919,7 +2980,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -2968,7 +3030,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3017,7 +3080,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3066,7 +3130,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "identity"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3115,7 +3180,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3164,7 +3230,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "control-plane",
@@ -3213,7 +3280,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "infrastructure",
@@ -3262,7 +3330,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3311,7 +3380,8 @@
             "provider": "google/gemini-3.8-flash-medium",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3360,7 +3430,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -3409,7 +3480,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3450,7 +3522,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -3491,7 +3564,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -3532,7 +3606,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3573,7 +3648,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3622,7 +3698,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3671,7 +3748,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3712,7 +3790,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -3761,7 +3840,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3810,7 +3890,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3859,7 +3940,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3908,7 +3990,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -3957,7 +4040,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -4006,7 +4090,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4055,7 +4140,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4104,7 +4190,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4153,7 +4240,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4202,7 +4290,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4251,7 +4340,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4300,7 +4390,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4349,7 +4440,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "builder"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4398,7 +4490,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4447,7 +4540,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4496,7 +4590,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4545,7 +4640,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -4594,7 +4690,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -4643,7 +4740,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -4692,7 +4790,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -4741,7 +4840,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -4798,7 +4898,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -4855,7 +4956,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -4912,7 +5014,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "governance",
@@ -4953,7 +5056,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5002,7 +5106,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -5043,7 +5148,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5092,7 +5198,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "aggregation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5133,7 +5240,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5174,7 +5282,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5215,7 +5324,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -5256,7 +5366,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -5313,7 +5424,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "governance",
@@ -5354,7 +5466,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5403,7 +5516,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -5444,7 +5558,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5493,7 +5608,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "aggregation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5534,7 +5650,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5575,7 +5692,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5616,7 +5734,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -5657,7 +5776,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -5714,7 +5834,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5763,7 +5884,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5812,7 +5934,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -5861,7 +5984,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "control-plane",
@@ -5910,7 +6034,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "infrastructure",
@@ -5959,7 +6084,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6008,7 +6134,8 @@
             "provider": "google/gemini-3.8-flash-medium",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6057,7 +6184,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -6106,7 +6234,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -6147,7 +6276,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6196,7 +6326,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6245,7 +6376,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6294,7 +6426,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6343,7 +6476,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6392,7 +6526,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6441,7 +6576,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6490,7 +6626,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -6539,7 +6676,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6588,7 +6726,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6637,7 +6776,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6686,7 +6826,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6735,7 +6876,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6784,7 +6926,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "builder"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6833,7 +6976,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6882,7 +7026,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6931,7 +7076,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -6980,7 +7126,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7029,7 +7176,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7078,7 +7226,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7127,7 +7276,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7176,7 +7326,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -7233,7 +7384,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7282,7 +7434,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7331,7 +7484,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7380,7 +7534,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "control-plane",
@@ -7429,7 +7584,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "infrastructure",
@@ -7478,7 +7634,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7527,7 +7684,8 @@
             "provider": "google/gemini-3.8-flash-medium",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7576,7 +7734,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -7625,7 +7784,8 @@
             "provider": "anthropic/claude-sonnet-5",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -7666,7 +7826,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7715,7 +7876,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7764,7 +7926,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -7813,7 +7976,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7862,7 +8026,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7911,7 +8076,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -7960,7 +8126,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8009,7 +8176,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8058,7 +8226,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8107,7 +8276,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8156,7 +8326,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8205,7 +8376,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8254,7 +8426,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8303,7 +8476,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "builder"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8352,7 +8526,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8401,7 +8576,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8450,7 +8626,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8499,7 +8676,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8548,7 +8726,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8597,7 +8776,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8646,7 +8826,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8695,7 +8876,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -8752,7 +8934,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8793,7 +8976,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -8834,7 +9018,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -8875,7 +9060,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -8916,7 +9102,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -8973,7 +9160,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "transformation"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -9014,7 +9202,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "feature",
@@ -9055,7 +9244,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "repair",
@@ -9096,7 +9286,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -9137,7 +9328,8 @@
           "stage_executor_id": null,
           "stage_executor_ids": [],
           "stage_executor_presentation": null,
-          "owner_presentation": null
+          "owner_presentation": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9197,7 +9389,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9257,7 +9450,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9314,7 +9508,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "identity"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -9363,7 +9558,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -9412,7 +9608,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9469,7 +9666,8 @@
             "provider": "openai/codex",
             "model": "unavailable",
             "role": "identity"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -9518,7 +9716,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         },
         {
           "lane": "backend",
@@ -9567,7 +9766,8 @@
             "provider": "anthropic/claude",
             "model": "unavailable",
             "role": "platform"
-          }
+          },
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9641,7 +9841,8 @@
             "coverage_scope": "received_reports_only"
           },
           "axon_operations_status": "available",
-          "axon_operations_error": null
+          "axon_operations_error": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -9715,7 +9916,8 @@
             "coverage_scope": "received_reports_only"
           },
           "axon_operations_status": "available",
-          "axon_operations_error": null
+          "axon_operations_error": null,
+          "project_name": "myelindrite"
         }
       ],
       "page": 1,
@@ -47935,7 +48137,8 @@
           "coverage_scope": "received_reports_only"
         },
         "axon_operations_status": "available",
-        "axon_operations_error": null
+        "axon_operations_error": null,
+        "project_name": "myelindrite"
       },
       "accountability": {
         "ok": true,
@@ -49201,7 +49404,890 @@
             "author_id": "myelindrite-backend-architect-claude",
             "created_at": "2026-10-06 13:58:58"
           }
-        ]
+        ],
+        "ledger_views": {
+          "B": [],
+          "R": [
+            {
+              "type": "R",
+              "label": "B0",
+              "revision_id": 1845,
+              "revision_seq": 1,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-29 10:15:11",
+              "parent_revision_id": null,
+              "caused_by_rework_id": null,
+              "title": "#2050 slice: Synapse itself launches the raven pair when a task enters REVIEW, with the launch mechanism ported from Valhalla's proven code (operator #23487)"
+            },
+            {
+              "type": "R",
+              "label": "R1",
+              "revision_id": 1847,
+              "revision_seq": 2,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-29 10:21:01",
+              "parent_revision_id": 1845,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R2",
+              "revision_id": 1851,
+              "revision_seq": 3,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-29 10:25:15",
+              "parent_revision_id": 1847,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R3",
+              "revision_id": 1858,
+              "revision_seq": 4,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-29 11:06:38",
+              "parent_revision_id": 1851,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R4",
+              "revision_id": 1869,
+              "revision_seq": 5,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-29 11:24:24",
+              "parent_revision_id": 1858,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R5",
+              "revision_id": 1968,
+              "revision_seq": 6,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 08:32:30",
+              "parent_revision_id": 1869,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R6",
+              "revision_id": 1988,
+              "revision_seq": 7,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 08:53:33",
+              "parent_revision_id": 1968,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R7",
+              "revision_id": 1992,
+              "revision_seq": 8,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 09:11:02",
+              "parent_revision_id": 1988,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, provider capacity and fallback) + automatic raven launch on REVIEW (operator #23490 §1-§3, §6-§8)"
+            },
+            {
+              "type": "R",
+              "label": "R8",
+              "revision_id": 2002,
+              "revision_seq": 9,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 10:55:24",
+              "parent_revision_id": 1992,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, capacity and fallback) + automatic raven dispatch on REVIEW, implemented against FINAL doctrine docs/Task-LifeCycle-Final.md (operator #24334)"
+            },
+            {
+              "type": "R",
+              "label": "R9",
+              "revision_id": 2039,
+              "revision_seq": 10,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 12:20:00",
+              "parent_revision_id": 2002,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, capacity and fallback) + automatic raven dispatch on REVIEW, implemented against FINAL doctrine docs/Task-LifeCycle-Final.md (operator #24334)"
+            },
+            {
+              "type": "R",
+              "label": "R10",
+              "revision_id": 2040,
+              "revision_seq": 11,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-synapse-advisor-i3-claude",
+              "created_at": "2026-09-30 12:20:19",
+              "parent_revision_id": 2039,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, capacity and fallback) + automatic raven dispatch on REVIEW, implemented against FINAL doctrine docs/Task-LifeCycle-Final.md (operator #24334)"
+            },
+            {
+              "type": "R",
+              "label": "R11",
+              "revision_id": 2175,
+              "revision_seq": 12,
+              "change_kind": "artifact",
+              "author_id": "myelindrite-backend-architect-gemini",
+              "created_at": "2026-10-04 06:19:44",
+              "parent_revision_id": 2040,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, capacity and fallback) + automatic raven dispatch on REVIEW, implemented against FINAL doctrine docs/Task-LifeCycle-Final.md (operator #24334)"
+            },
+            {
+              "type": "R",
+              "label": "R12",
+              "revision_id": 2187,
+              "revision_seq": 13,
+              "change_kind": "rework_remedy",
+              "author_id": "myelindrite-backend-architect-gemini",
+              "created_at": "2026-10-04 07:18:35",
+              "parent_revision_id": 2175,
+              "caused_by_rework_id": null,
+              "title": "Synapse Agent Launcher (ported from Valhalla, Claude + Codex, capacity and fallback) + automatic raven dispatch on REVIEW, implemented against FINAL doctrine docs/Task-LifeCycle-Final.md (operator #24334)"
+            },
+            {
+              "type": "R",
+              "label": "R13",
+              "revision_id": 2204,
+              "revision_seq": 14,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i4-claude",
+              "created_at": "2026-10-04 09:59:38",
+              "parent_revision_id": 2187,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically launches the raven pair on REVIEW by running the copied Valhalla launch implementation (operator #24799)"
+            },
+            {
+              "type": "R",
+              "label": "R14",
+              "revision_id": 2222,
+              "revision_seq": 15,
+              "change_kind": "scope",
+              "author_id": "myelindrite-devops-architect-codex",
+              "created_at": "2026-10-04 13:00:12",
+              "parent_revision_id": 2204,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically launches the raven pair on REVIEW by running the copied Valhalla launch implementation (operator #24799)"
+            },
+            {
+              "type": "R",
+              "label": "R15",
+              "revision_id": 2223,
+              "revision_seq": 16,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i4-claude",
+              "created_at": "2026-10-04 14:22:16",
+              "parent_revision_id": 2222,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically launches the raven pair on REVIEW by running the copied Valhalla launch implementation (operator #24799)"
+            },
+            {
+              "type": "R",
+              "label": "R16",
+              "revision_id": 2226,
+              "revision_seq": 17,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i4-claude",
+              "created_at": "2026-10-04 16:48:02",
+              "parent_revision_id": 2223,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically launches the raven pair on REVIEW by running the copied Valhalla launch implementation (operator #24799)"
+            },
+            {
+              "type": "R",
+              "label": "R17",
+              "revision_id": 2228,
+              "revision_seq": 18,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i4-claude",
+              "created_at": "2026-10-04 16:49:42",
+              "parent_revision_id": 2226,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically launches the raven pair on REVIEW by running the copied Valhalla launch implementation (operator #24799)"
+            },
+            {
+              "type": "R",
+              "label": "R18",
+              "revision_id": 2244,
+              "revision_seq": 19,
+              "change_kind": "scope",
+              "author_id": "myelindrite-devops-architect-codex",
+              "created_at": "2026-10-05 08:02:09",
+              "parent_revision_id": 2228,
+              "caused_by_rework_id": null,
+              "title": "G3 remediation: restore literal Valhalla app-server copy, submit failed-launch INCOMPLETE verdicts, and freeze against the frozen candidate"
+            },
+            {
+              "type": "R",
+              "label": "R19",
+              "revision_id": 2300,
+              "revision_seq": 20,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-05 10:51:32",
+              "parent_revision_id": 2244,
+              "caused_by_rework_id": null,
+              "title": "Automatic REVIEW: Synapse invokes the copied Valhalla workflow when a task enters REVIEW, with a bounded review scope"
+            },
+            {
+              "type": "R",
+              "label": "R20",
+              "revision_id": 2301,
+              "revision_seq": 21,
+              "change_kind": "scope",
+              "author_id": "myelindrite-synapse-advisor-i4-claude",
+              "created_at": "2026-10-05 10:51:38",
+              "parent_revision_id": 2300,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            },
+            {
+              "type": "R",
+              "label": "R21",
+              "revision_id": 2306,
+              "revision_seq": 22,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-05 11:33:49",
+              "parent_revision_id": 2301,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            },
+            {
+              "type": "R",
+              "label": "R22",
+              "revision_id": 2316,
+              "revision_seq": 23,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-06 08:15:26",
+              "parent_revision_id": 2306,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            },
+            {
+              "type": "R",
+              "label": "R23",
+              "revision_id": 2317,
+              "revision_seq": 24,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-06 08:25:14",
+              "parent_revision_id": 2316,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            },
+            {
+              "type": "R",
+              "label": "R24",
+              "revision_id": 2319,
+              "revision_seq": 25,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-06 08:29:46",
+              "parent_revision_id": 2317,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            },
+            {
+              "type": "R",
+              "label": "R25",
+              "revision_id": 2342,
+              "revision_seq": 26,
+              "change_kind": "scope",
+              "author_id": "myelindrite-backend-architect-claude",
+              "created_at": "2026-10-06 13:58:58",
+              "parent_revision_id": 2319,
+              "caused_by_rework_id": null,
+              "title": "Synapse automatically reviews a task on REVIEW by invoking the copied, unmodified Valhalla raven workflow (operator #24799, #25184, #25250)"
+            }
+          ],
+          "W": [
+            {
+              "type": "W",
+              "label": "W1",
+              "work_id": 8,
+              "work_seq": 1,
+              "against_revision": "R10",
+              "revision_id": 2040,
+              "author_id": "myelindrite-backend-architect-gemini",
+              "summary": "Ported Valhalla headless launcher for Claude + Codex with 95% capacity preflight and provider fallback. Implemented automatic Raven dispatch on REVIEW entry with immutable revision/SHA binding, pair aggregation (REWORK dominance and dual-PASS -> DOCUMENTATION), and stale review race guards (#2093). Full test suite (7/7) and regressions (48/48) pass. Changelog slot 2026.10.04.1476 committed.",
+              "artifact_path": "synapse/src/data/review_dispatch.py",
+              "test_evidence": null,
+              "candidate_sha": null,
+              "created_at": "2026-10-04 06:18:41"
+            },
+            {
+              "type": "W",
+              "label": "W2",
+              "work_id": 13,
+              "work_seq": 2,
+              "against_revision": "R11",
+              "revision_id": 2175,
+              "author_id": "myelindrite-backend-architect-gemini",
+              "summary": "Ported complete Valhalla raven launch chain into Synapse daemon; implemented target freeze, codex app-server JSON-RPC adapter, report validator, work_id propagation, and SHA prefix matching; 64/64 tests pass across 4 suites.",
+              "artifact_path": "synapse/docs/CHANGELOG.md#2026.10.04.1479",
+              "test_evidence": "64 passed across test_task2056_review_dispatch.py (13), test_task_family_ledger.py (10), test_ledger_referential_integrity.py (8), and test_submit_review_verdict.py (33)",
+              "candidate_sha": "0cac09bb6af3c8a38f7f491b9fe7ea5dfe940674",
+              "created_at": "2026-10-04 07:14:56"
+            },
+            {
+              "type": "W",
+              "label": "W3",
+              "work_id": 16,
+              "work_seq": 3,
+              "against_revision": "R12",
+              "revision_id": 2187,
+              "author_id": "myelindrite-backend-architect-gemini",
+              "summary": "Ported complete Valhalla raven launch chain into Synapse daemon; implemented target freeze, codex app-server JSON-RPC adapter, report validator, work_id propagation, and SHA prefix matching; 64/64 tests pass across 4 suites.",
+              "artifact_path": "synapse/docs/CHANGELOG.md#2026.10.04.1479",
+              "test_evidence": "64 passed across test_task2056_review_dispatch.py (13), test_task_family_ledger.py (10), test_ledger_referential_integrity.py (8), and test_submit_review_verdict.py (33)",
+              "candidate_sha": "0cac09bb6af3c8a38f7f491b9fe7ea5dfe940674",
+              "created_at": "2026-10-04 07:29:49"
+            },
+            {
+              "type": "W",
+              "label": "W4",
+              "work_id": 32,
+              "work_seq": 4,
+              "against_revision": "R13",
+              "revision_id": 2204,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "G1 copied the 20-file Valhalla TypeScript raven-launch closure, canonical personas, review config, jslogger, and Codex app-server runtime into daemon/. Each listed launch file is byte-identical to cortex-valhalla/server; Valhalla MCP index, agent-sync, and tools files are intentionally outside the copied closure.",
+              "artifact_path": "daemon/src/valhalla",
+              "test_evidence": "candidate_sha=382e1ad832fdc55fbfe8b273596baf7e74762bd5; byte comparisons: adapters directory and each of config.ts, freeze.ts, job-manager.ts, job-store.ts, logger.ts, personas.ts, preflight.ts, provider-quota.ts, reviewer-identity.ts, security.ts, selection.ts, synapse.ts, types.ts, util.ts, validation.ts clean; npm run build passed; npm test passed 10/10.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 10:08:58"
+            },
+            {
+              "type": "W",
+              "label": "W5",
+              "work_id": 40,
+              "work_seq": 5,
+              "against_revision": "R13",
+              "revision_id": 2204,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "G2 source: synapse-daemon REVIEW event invokes daemon/dist/valhalla/review-daemon.js, which calls copied JobManager.start with task, revision, work, candidate, deterministic execution IDs, and lifecycle result.",
+              "artifact_path": "d1aa610",
+              "test_evidence": "npm run build PASS; npm test PASS (10/10). axon_run_script correctly refused both launch modules because their dependency closure contains DB access (operator #23599). Runtime restart/PID proof remains open.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 12:18:15"
+            },
+            {
+              "type": "W",
+              "label": "W6",
+              "work_id": 42,
+              "work_seq": 6,
+              "against_revision": "R13",
+              "revision_id": 2204,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "G2/G3 supporting lifecycle correction: active review jobs prevent the stale-reviewing reclaim, and an execution-backed verdict can move review to reviewing.",
+              "artifact_path": "81cd3dd",
+              "test_evidence": "Source read-back and git diff reviewed. Targeted Python execution remains blocked by Axon DB-execution policy (operator #23599); runtime acceptance remains open.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 12:23:09"
+            },
+            {
+              "type": "W",
+              "label": "W7",
+              "work_id": 54,
+              "work_seq": 7,
+              "against_revision": "R13",
+              "revision_id": 2204,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "G3 first-hop remedy: repaired copied jslogger package.json so Node can load it, and removed the retired Python review dispatcher from handlers.tasks. REVIEW now has one automatic dispatcher, the wake bridge Node path.",
+              "artifact_path": "d61ff32",
+              "test_evidence": "npm test PASS, including TypeScript build and 10 daemon tests. Source read-back and scoped git diff check passed. MCP restart is required before the retired handler removal is live.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 12:53:54"
+            },
+            {
+              "type": "W",
+              "label": "W8",
+              "work_id": 55,
+              "work_seq": 8,
+              "against_revision": "R14",
+              "revision_id": 2222,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "P1: copied Valhalla path now submits an INCOMPLETE verdict with its report or failure rationale against the supplied execution_id; Synapse persists it and keeps lifecycle reviewing.",
+              "artifact_path": "fe4d496",
+              "test_evidence": "npm test: build plus 10 daemon tests passed. synapse/.venv/bin/pytest synapse/tests/test_submit_review_verdict.py::TestVerdictGate::test_incomplete_execution_stays_reviewing -q: 1 passed.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 14:21:22"
+            },
+            {
+              "type": "W",
+              "label": "W9",
+              "work_id": 56,
+              "work_seq": 9,
+              "against_revision": "R15",
+              "revision_id": 2223,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "P2: replaced daemon raven persona copies with symlinks to canonical cortex-valhalla agents after archive-first preservation.",
+              "artifact_path": "7409a8c943cb7b802246c5a423c359bdf71bdbd8",
+              "test_evidence": "npm run build: passed. Archive entries recorded in .archive/.archive_2026-10-04.zip.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 16:46:19"
+            },
+            {
+              "type": "W",
+              "label": "W10",
+              "work_id": 61,
+              "work_seq": 10,
+              "against_revision": "R17",
+              "revision_id": 2228,
+              "author_id": "myelindrite-devops-architect-codex",
+              "summary": "P4: copied Valhalla launcher now links Fleet Commons tslogger and every launcher call site imports it directly; retired daemon logger copies were archived.",
+              "artifact_path": "a85c9d6bf7d6b3193148c2dd163cc9b94ea0ff18",
+              "test_evidence": "Valhalla npm test: 132 passed. daemon npm test: 10 passed. Runtime proof is reserved for automatic G3 per advisor 61285.",
+              "candidate_sha": null,
+              "created_at": "2026-10-04 17:00:05"
+            },
+            {
+              "type": "W",
+              "label": "W11",
+              "work_id": 97,
+              "work_seq": 11,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Advisor DM 61426 fixes 2 and 3 landed in source; fix 1 is blocked at a real control. Fix 3: wake/review_base.py resolve_review_base gives valhalla_launcher an explicit target.base that is an ancestor of the candidate (parent of the oldest receipted task candidate that is an ancestor, else the candidate's parent). Fix 2: data/review_dispatch.record_review_launch_failure writes a failed review_jobs row, a failed review_executions row per raven under the deterministic execution ids, and a blocker task_progress entry, and leaves the task in review. It is called from event_router on a launch exception, and from a new launcher exit watcher in valhalla_launcher for a launcher that dies after its acknowledgment (the case in G3 run 2); the watcher also drains the child's stdout and stderr. Fix 1 (daemon/_modules/codex-app-server replaced file for file from cortex-valhalla): axon_copy_path overwrite was denied by the auto-mode classifier as irreversible local destruction. I did not retry it by another route; it needs the operator to allow it or someone with the permission to run it. Python code is loaded by the wake_bridge process: SOURCE CORRECT, RUNTIME STALE until wake_bridge restarts.",
+              "artifact_path": null,
+              "test_evidence": "axon_run_script parse_check.py: OK for wake/review_base.py, wake/valhalla_launcher.py, wake/event_router.py, data/review_dispatch.py (exit 0). No behavioral test run: DB-backed tests are blocked here. The base derivation and the failure recorder have not been exercised against a live launch.",
+              "candidate_sha": "5e49be22cf9e0c6067eff1820e4b8cc28efd6a86",
+              "created_at": "2026-10-05 09:08:31"
+            },
+            {
+              "type": "W",
+              "label": "W12",
+              "work_id": 114,
+              "work_seq": 12,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Fix 1 closed: daemon/_modules/codex-app-server is Valhalla's file for file. The operator ran the copy himself (#25091, cp -a) after the classifier refused mine twice. Compared by byte with axon_run_script: 22 source files, 22 destination files, none only in one tree, none differing. Committed the 21 tracked paths including OWNERSHIP.md (258f1d2). Together with 5e49be2 (fixes 2 and 3) all three of the advisor's DM 61426 fixes are committed. The wake bridge's review daemon imports the module from disk at run time, so no dist rebuild is involved; the Python side (review base, failure recorder) loaded when Synapse restarted at 09:27 (#25100).",
+              "artifact_path": null,
+              "test_evidence": "cmp_codex_app_server.py exit 0: source files: 22 destination files: 22, only in source: [], only in destination: [], differing: []. No review run yet: G3 run 3 is the-doctor's to start on the advisor's word.",
+              "candidate_sha": "258f1d220d0ff4f9e2733a43de3df970535cfb83",
+              "created_at": "2026-10-05 09:28:01"
+            },
+            {
+              "type": "W",
+              "label": "W13",
+              "work_id": 135,
+              "work_seq": 13,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Per operator #25184 and #25186 (advisor DM 61566): the 14 files under cortex-valhalla/server/tools and server/agent-sync.ts copied into daemon/src/valhalla as plain new files, committed by path (469b7b9). Byte comparison with axon_run_script over all 36 Valhalla server .ts files: 32 identical, including all 15 copied now. Still different: job-manager.ts, synapse.ts, types.ts (restore to Valhalla's bytes is a tracked-file overwrite; axon_copy_path overwrite+force refused by the classifier as Irreversible Local Destruction, one command is with the operator). Still missing: index.ts (copy refused: Modify Shared Resources). Only in the copy: review-daemon.ts, which stays until the boundary calls Valhalla's review_start. My two hand edits to job-manager.ts and synapse.ts (INCOMPLETE reverted) are uncommitted and are replaced by the restore. The diff Axon printed for job-manager.ts against Valhalla: line 192 request.synapse?.execution_ids[persona] ??, line 220 synapse: request.synapse in the manifest, line 822 executionId: record.execution_id. Boundary (item 3) is not built yet: the venv has the Python MCP client (mcp/client/stdio present), Valhalla's index.ts is a stdio MCP server whose packageRoot resolves to daemon/ from daemon/dist/valhalla, and review_status takes {job_id}.",
+              "artifact_path": null,
+              "test_evidence": "cmp_valhalla_server.py exit 0: valhalla server .ts files 36; identical 32; differing [job-manager.ts, synapse.ts, types.ts]; missing in copy [index.ts]; only in copy [review-daemon.ts]; of the 15 copied this session, identical 15. Nothing built or run: no TypeScript was compiled, so daemon/dist is unchanged.",
+              "candidate_sha": "469b7b9ee24b85e3a8977b6953187702b1cd5b59",
+              "created_at": "2026-10-05 10:14:17"
+            },
+            {
+              "type": "W",
+              "label": "W14",
+              "work_id": 137,
+              "work_seq": 14,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #25184, #25215, advisor DM 61566, mentor #25186 and #25211. Copied tree: after the operator's cp (#25200) the 36 Valhalla server files are identical to cortex-valhalla/server (8e374b6 commits job-manager, synapse, types, index; 469b7b9 the 14 tools and agent-sync); no edit inside the tree. Boundary (3972e4c): wake/valhalla_launcher.py now invokes Valhalla's own entry as an MCP client session and calls review_start with exactly its arguments (repository, target, request, mode, task_id), registers the job and the two executions under the ids and providers Valhalla returned (claim_review_dispatch gains execution_ids), polls review_status, and fails the registered job and records a blocker if the task is still in review or reviewing when the job ends. Mentor item 1: review-daemon.ts still exists and is the single tsc error (request.synapse); my archive attempt is refused for tracked files, the operator's git rm is the remaining step. Item 2: zod declared in daemon/package.json and lock. Item 3: the synapse block and auto execution ids are gone from the request. Item 4: the trigger calls Valhalla's entry. Not built, not restarted, not run.",
+              "artifact_path": null,
+              "test_evidence": "typecheck_daemon.sh (npx tsc --noEmit in daemon): only error src/valhalla/review-daemon.ts(28,30) TS2339 Property 'synapse' does not exist on type 'ReviewRequest'; tsc exit 2; every other file, including tools/ and index.ts, compiles. parse_check6.py exit 0 for wake/valhalla_launcher.py and data/review_dispatch.py, no unused imports. cmp_valhalla_server.py: 36 of 36 identical, only review-daemon.ts exists only in the copy. daemon/dist/valhalla is still the 2026-10-04 build; the Python boundary calls dist/valhalla/index.js, which does not exist until the build runs, so a REVIEW before then records a launch failure.",
+              "candidate_sha": "3972e4c3a1a32eac48d045f7852e985f03ec6a3a",
+              "created_at": "2026-10-05 10:21:31"
+            },
+            {
+              "type": "W",
+              "label": "W15",
+              "work_id": 142,
+              "work_seq": 15,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #25215 and DM 61597, as ordered. (1) review-daemon.ts removed through the sanctioned git route: caledon git_rm_cached on the tracked file, axon_archive_path on the untracked remainder (content in .archive/.archive_2026-10-05.zip), committed by path (a38fe73). (2) Trigger: wake/valhalla_launcher.py calls Valhalla's own review_start through dist/valhalla/index.js (3972e4c), with timeout_seconds 2400 in the request (55107d4): the Claude-raven timeouts are not launch context. Evidence from the job manifests and /proc: under Valhalla's own server (pid 1439499) 4 Claude ravens today, 1 completed (11.1 min), 3 timed_out at 900 s exit 143; under the Synapse boundary 2 of 2 timed out; a live Claude raven has the identical shape under both launchers (environment keys HOME, LANG, PATH only, stdin /dev/null, same arguments and MCP children). Codex ravens finish in 3 to 7 min. (3) daemon/dist rebuilt: npm run build, exit 0; the stale compiled dist/valhalla/review-daemon.js (untracked, gitignored, left by the compiler) archived. Verified on disk: dist/valhalla/index.js, tools/review-start.js, tools/review-status.js, job-manager.js and synapse.js exist with a build time minutes old; review-daemon.js does not exist; job-manager.js, synapse.js and types.js contain no execution_ids, no INCOMPLETE and no request.synapse; synapse.js has no executionId. job-manager.js has 9 executionId hits: Valhalla's own variable names (execution_id plumbing inside runPair/launch), source identical to Valhalla by byte comparison. Also found: daemon/config/review-team.yaml differs from cortex-valhalla/config/review-team.yaml by one line, the copy lacks the leading \"version: 1\" (same first-line damage as the earlier copies); overwrite needs the operator. Not done: the restart (operator's), the real REVIEW run.",
+              "artifact_path": null,
+              "test_evidence": "build_daemon.sh: npm run build, tsc exit 0. verify_dist.py: index.js, tools/review-start.js, tools/review-status.js, job-manager.js, synapse.js exist, age 0.2 min; review-daemon.js exists: False; execution_ids 0, INCOMPLETE 0, request.synapse 0 in job-manager.js, synapse.js, types.js; synapse.js executionId 0; job-manager.js executionId 9 (Valhalla's own variables). cmp_valhalla_server.py earlier: 36 of 36 identical. job_outcomes.py over the .reviews manifests: provider, status and exit per execution for 2026-10-05 (launcher pid 1439499 is Valhalla's own server). inspect_claude_ravens.py: three live Claude ravens, environment key set [HOME, LANG, PATH], fd 0 /dev/null, identical argv shape. The Python boundary has not run: the wake bridge predates it.",
+              "candidate_sha": "a38fe73e7fe65c9cd0b883b7e4546a93021e49c9",
+              "created_at": "2026-10-05 10:29:46"
+            },
+            {
+              "type": "W",
+              "label": "W16",
+              "work_id": 143,
+              "work_seq": 16,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "daemon/config/review-team.yaml is Valhalla's bytes: the operator copied cortex-valhalla/config/review-team.yaml over the copy (DM 61609), which had lost its leading \"version: 1\" line. My own comparison: identical, 3704 bytes on both sides. Committed by path (f17bbab). The loader reads it at run time, so no rebuild is needed. This is now the latest candidate on revision 2244; the tree is clean for the run: copied server tree 36 of 36 identical, config identical, review-daemon.ts and its dist files gone, dist rebuilt 10:29.",
+              "artifact_path": null,
+              "test_evidence": "cmp_config.py: identical True, source 3704 bytes, copy 3704 bytes.",
+              "candidate_sha": "f17bbab3b499ec5fe3061d38a5bd062ca39812e5",
+              "created_at": "2026-10-05 10:31:37"
+            },
+            {
+              "type": "W",
+              "label": "W17",
+              "work_id": 144,
+              "work_seq": 17,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Run 5 started automatically at 10:33:45 on the new boundary after the 10:31:56 restart (bridge pid 3124903): task moved blocked to review with artifact_path f17bbab; Valhalla's own review_start started job rvw_20261005173345_f61e73cec513; Synapse registered review job auto-2056-r2244-w143 and both executions under the ids Valhalla returned (huginn_73661c01f1 on codex, muninn_6a66d64d59 on claude), task reviewing, progress notes written. Result pending: raven verdicts not yet recorded. Claude-raven A/B finished: two career-vulture Claude huginns (one started by Valhalla's own server pid 1439499, one by the old review-daemon pid 3071745, same task, started 17:16:13) both ended at the 900 s limit with 0 bytes, so the two launchers behave the same; the boundary now passes 2400 s. Item recorded for the failure-record seam (advisor DM 61614): a task left in reviewing after its job ends has no way back (two tasks hit it today, #2056 and #2157): the task's owner cannot move it (task 1628) and Valhalla's launch accepts only review, so the advisor had to move it to blocked by hand. The boundary now fails the registered job and records a blocker when the job ends with the task in reviewing, but it does not move the task out of reviewing; that transition still needs a rule (an INCOMPLETE-style return to review by Synapse itself, not by the owner). Not designed or built.",
+              "artifact_path": null,
+              "test_evidence": "pg_query after the resubmit: review_jobs auto-2056-r2244-w143 active (10:33:45); review_executions huginn_73661c01f1 and muninn_6a66d64d59 dispatched; tasks.status reviewing. list_review_jobs.py: new job folder rvw_20261005173345_f61e73cec513 age 0.3 min; the two career-vulture jobs from 17:16 have huginn stdout/stderr 0 bytes at 2.8 min after finishing.",
+              "candidate_sha": null,
+              "created_at": "2026-10-05 10:34:14"
+            },
+            {
+              "type": "W",
+              "label": "W18",
+              "work_id": 149,
+              "work_seq": 18,
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #25250, items 1 and 2, committed (e810a54), not loaded by the running bridge (it predates the commit) and not run. (1) Stranded reviewing: data/review_dispatch.release_review_claim returns the task from reviewing to review as the system actor, only from reviewing, with a blocker note; the boundary calls it after it fails the registered job when the Valhalla job ended without the pair's verdicts recorded. It emits no status event, so nothing relaunches by itself, and the progress view shows the failed job and offers the relaunch. Acceptance as the operator stated it: a job that ends without quorum leaves the task where a relaunch can pick it up, no advisor reset. (2) Range: wake/review_base.resolve_review_base now bounds a revision after the first to a delta from the newest candidate of an earlier revision that is an ancestor of the current one (the first revision starts at the parent of its own oldest candidate); the launcher splits the task's receipts into current-revision and earlier-revision candidates. This reverses the whole-task base that run 5 uses. The 2400 s limit stays as the stated temporary setting. Not touched: anything under daemon/src/valhalla. Still to do in the operator's order: finish run 5, then the cross-project reviewed-repository mapping at the boundary, then the lifecycle proof (#2050, #2161). The advisor asked for the operator's #25250 text as one revision on this task, not mid-run: a revision during run 5 would make the job read as stale to apply_review_verdict, so I add it after run 5 ends.",
+              "artifact_path": null,
+              "test_evidence": "parse_check7.py exit 0: OK for wake/review_base.py, wake/valhalla_launcher.py, data/review_dispatch.py. Nothing executed against git or the database yet; no test was run.",
+              "candidate_sha": "e810a54ecb7dd3c332848b1659cbf42174652d32",
+              "created_at": "2026-10-05 10:47:04"
+            },
+            {
+              "type": "W",
+              "label": "W19",
+              "work_id": 153,
+              "work_seq": 19,
+              "against_revision": "R19",
+              "revision_id": 2300,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "R19 filed with every run 5 raven finding and its disposition. bfc3e2d: REVIEW_SCOPE_TOO_LARGE refusal (over 60 files or 4000 lines, before any raven starts), raven limit back to 900 s, cross-project repository located by candidate SHA and named on the task (item 3 of operator #25250). Canonical Valhalla untouched.",
+              "artifact_path": null,
+              "test_evidence": "axon_run_script parse check of the three changed files: exit 0. Source-correct only (PROVEN CORRECT by parse); not loaded by the running bridge, which predates e810a54 (RUNTIME STALE until the restart).",
+              "candidate_sha": "bfc3e2deb7642f465eba6aabd740d9cc785cf624",
+              "created_at": "2026-10-05 10:51:37"
+            },
+            {
+              "type": "W",
+              "label": "W20",
+              "work_id": 158,
+              "work_seq": 20,
+              "against_revision": "R20",
+              "revision_id": 2301,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "O7, O8, O9 at the Synapse boundary (Valhalla untouched). The verdict gate refuses a report whose header names another task or candidate than its job (O7) and a REWORK whose overall verdict is UNABLE TO REVIEW with no defect asserted (O8); the task is not moved, the job end returns it to review, the pair is re-run. launch_review refuses a second launch while a pair is starting or a job is active for the same task, revision and candidate (O9: review_start has no such check and the job is registered only after it answers); orphan active jobs older than the raven limit plus margin do not block.",
+              "artifact_path": null,
+              "test_evidence": "tests/test_review_report_integrity.py via axon_run_script: 7 passed in 0.07s. Parse check of valhalla_launcher.py, data/tasks.py, review_report_integrity.py, review_dispatch.py: exit 0. PROVEN CORRECT for the pure checks; RUNTIME STALE for the gate and launcher until the Synapse restart loads b13c316.",
+              "candidate_sha": "b13c316e2f419a0d6108b534635f20fefda0ab3b",
+              "created_at": "2026-10-05 10:57:17"
+            },
+            {
+              "type": "W",
+              "label": "W21",
+              "work_id": 167,
+              "work_seq": 21,
+              "against_revision": "R20",
+              "revision_id": 2301,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "O1 and O10. c64c9ee: recover_orphaned_reviews runs once at bridge start (jobs still active belonged to the previous process: job and executions failed, task in reviewing returned to review, no manual reset); review_start is called with no timeout_seconds, the 900 s constant, the minimum wording and the time window are removed. cortex-valhalla 1c523af (operator #25290): resolveReviewTimeoutMs is Math.min (hard maximum), review.timeout_seconds 600 in config and examples, the 2026-09-18 test and two docs describe a maximum with no minimum, changelog slot 2026.10.05.251. The Synapse copy of job-manager.ts and review-team.yaml waits for the operator's cp.",
+              "artifact_path": null,
+              "test_evidence": "cortex-valhalla: tsc --noEmit exit 0 (npm run check). The Valhalla test suite was not run: npm test (builds dist in cortex-valhalla) was denied by the classifier as a shared-resource change, so the rewritten timeout test is unrun. Synapse: parse check of valhalla_launcher.py, wake_bridge.py, review_dispatch.py exit 0. RUNTIME STALE: neither the recovery nor the Valhalla change is loaded until the copy is refreshed, dist rebuilt and the bridge restarted.",
+              "candidate_sha": "c64c9eea973ab257d50a3162eddf1b8be84f0291",
+              "created_at": "2026-10-05 11:05:26"
+            },
+            {
+              "type": "W",
+              "label": "W22",
+              "work_id": 172,
+              "work_seq": 22,
+              "against_revision": "R20",
+              "revision_id": 2301,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "O11 and the refusal announcement (advisor DM 61722). Base rule: newest candidate whose review completed, else newest earlier receipt, else the head's parent; a task with many receipts is no longer dragged back to its first commit (#2177 was 85 files from its oldest candidate), the scope guard still refuses an oversized range. A refused or failed launch posts one thread line (task, reason, what clears it) and messages the owner only, from the trigger and from an ended job. Also the Start Review route result and the task-row review state (#2161 L6, operator #25304).",
+              "artifact_path": null,
+              "test_evidence": "test_review_base.py (6), test_review_launch_state.py (3), test_review_report_integrity.py (7): 16 passed via axon_run_script; the five changed modules parse. The task-row label SQL was run read-only through pg_query on task 2192 (REVIEW: complete | PASS/PASS) and task 2177 (failed, reason line). DB-backed route behaviour not exercised. RUNTIME STALE until the next bridge and dashboard restart.",
+              "candidate_sha": "d21dc0bc9029a0af430138f070473df642226dfa",
+              "created_at": "2026-10-05 11:14:46"
+            },
+            {
+              "type": "W",
+              "label": "W23",
+              "work_id": 174,
+              "work_seq": 23,
+              "against_revision": "R20",
+              "revision_id": 2301,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Mentor #25310 and the pre-flight of c64c9ee. (1) recover_orphaned_reviews now posts a thread line per task and publishes the task's REVIEW event again, so the one dispatcher relaunches each recovered task at bridge start (the bridge is already listening). (2) Execution state: the first REWORK completes the job, so the other raven's verdict found no active job and wrote no review_verdicts row; its execution stayed dispatched (muninn_6a66d64d59 after verdict 1894, also seen on #2177). The verdict gate now finds that execution, records the verdict and completes it without moving the task again.",
+              "artifact_path": null,
+              "test_evidence": "Parse check of data/tasks.py, wake/valhalla_launcher.py, data/review_launch_state.py exit 0. The execution-state fix is in apply_review_verdict, whose DB-backed tests cannot be run by my seat (axon refuses database tests); not exercised against rows. RUNTIME STALE until the restart.",
+              "candidate_sha": "5858fd672509a9679c39652a5b7bf8848ed66c45",
+              "created_at": "2026-10-05 11:17:05"
+            },
+            {
+              "type": "W",
+              "label": "W24",
+              "work_id": 175,
+              "work_seq": 24,
+              "against_revision": "R20",
+              "revision_id": 2301,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #25311 and mentor #25310 (two gaps). Restart recovery at bridge start now: (1) ends any Valhalla review server that is not a child of this process; (2) scans every task in reviewing plus every task with an active job (no job row, a failed job row and an orphaned active job are the same dead case), fails the dead jobs, returns the task to review; (3) relaunches the current revision and candidate through launch_review (awaited, failure recorded and announced like any refusal); (4) posts one [REVIEW RECOVERY] thread line per task: dead job, returned to REVIEW, relaunched as rvw_.... Runs in the background after LISTEN so notifications do not queue behind it. Replaces the event republish of 5858fd6. At 11:17 no valhalla/index.js process existed on the machine (ps), so the old servers did exit with their bridge; the termination is defensive.",
+              "artifact_path": null,
+              "test_evidence": "Parse check of wake/valhalla_launcher.py, wake/orphan_servers.py, wake_bridge.py, data/review_launch_state.py exit 0. Not run against rows (no database execution for my seat). Acceptance runs at the next bridge start: #2157 and #2187 return to review with one [REVIEW RECOVERY] line each and one new job each. RUNTIME STALE until then.",
+              "candidate_sha": "a27d179eb6d1632bf2a41c4a410ab5c1a53fde06",
+              "created_at": "2026-10-05 11:19:11"
+            },
+            {
+              "type": "W",
+              "label": "W25",
+              "work_id": 179,
+              "work_seq": 25,
+              "against_revision": "R21",
+              "revision_id": 2306,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "O5 (operator #24845): the Python raven launcher is retired. Removed: synapse/src/review_launch/ (4 files, with the gemini seat's uncommitted edits), review_dispatch.py run_raven_pair, dispatch_review and _post_thread_dispatch_notice with the db.py re-export, agent_launch/selection.py select_raven_pair and derive_selection_seed, and the four tests that validated the runner. agent_launch/claude_adapter.py restored to HEAD (the uncommitted rewrite assigned request.pid on a frozen request after the child had started). Kept with their live caller (wake/lifecycle_launch.py, DOCUMENTATION and SYNC seats): agent_launch config, capacity, environment, execution, selection.select_implementation_provider, claude and codex adapters; review_dispatch.py keeps what valhalla_launcher.py and the verdict gate use. Left, stated: the reviewer-lease branch of codex_adapter.py plus identity.py, bounded_process.py, probe.py (reachable only in reviewer mode, which nothing calls); not removed because no stage-seat launch test can be run by my seat. Renamed review_launch_state.py to review_surface.py (and its test) so a search for review_launch finds only the guard. tests/test_one_review_dispatcher.py fails on the package, a retired function, an import of either, or a second launch_review call.",
+              "artifact_path": null,
+              "test_evidence": "axon_run_script: 28 passed (test_one_review_dispatcher 4, test_review_surface 3, test_seat_stall 8, test_review_report_integrity 7, test_review_base 6); ten changed modules and test_task2056_review_dispatch.py parse. Search for review_launch, run_raven_pair, dispatch_review in synapse/: only the guard test and the retirement docstring. Not run: database-backed tests (the remaining tests in test_task2056_review_dispatch.py still build their job by entering REVIEW, which nothing turns into a review_jobs row any more; they need re-basing on claim_review_dispatch, backlog). git diff --shortstat f17bbab..72936f8: 46 files, 2090 insertions, 1383 deletions, inside the 60 file / 4000 line scope guard. RUNTIME STALE until the restart.",
+              "candidate_sha": "72936f8f96c8decc14ab33e414c2825dcd710148",
+              "created_at": "2026-10-05 11:35:14"
+            },
+            {
+              "type": "W",
+              "label": "W26",
+              "work_id": 200,
+              "work_seq": 26,
+              "against_revision": "R21",
+              "revision_id": 2306,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "52db0b2 (mentor #25323 O5 leftovers, all four): agent_launch/probe.py removed (no importer anywhere in the repo, archived), review_dispatch.mark_review_dispatch_started and its db re-export removed (no caller), lifecycle_launch docstring no longer names run_raven_pair, test_one_review_dispatcher now counts launch_review call sites across src and dashboard (event_router 1, valhalla_launcher recovery 1). 61 pure tests pass. Also on this task since W25: #2157 base = e0944709 and #2187 recovery coverage answered to the advisor (61768); restart recovery still RUNTIME STALE (bridge started 11:02:31). Runtime proofs pending the restart: recovery of #2157/#2187/#2154, Start Review route, report gates, one-pair guard.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": "52db0b2cfe4a365cba1a151c001cc475c5c20796",
+              "created_at": "2026-10-05 13:09:32"
+            },
+            {
+              "type": "W",
+              "label": "W27",
+              "work_id": 209,
+              "work_seq": 27,
+              "against_revision": "R21",
+              "revision_id": 2306,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "c41305b (operator #25587 defect 2, #2173): auto-review measured 127 files / 9167 lines for a 3-file task because, in the shared career-vulture tree, the span from the previous receipt (933e7ec, 13:49) to the candidate (919e59c, 14:14) held other tasks' commits (2181, 2191). resolve_review_base now takes task_id and narrows the floor to the run of first-parent commits at the head of the span whose message names the task (\"task N\", \"#N\"); a candidate that does not name the task is its single commit; if every commit in the span is the task's own, or history is unreadable, the floor stands. 6 new tests (test_review_own_run.py, the 2173 situation), 67 pure tests pass with the existing suites. RUNTIME STALE until the bridge restart. Defect 3 (Codex raven cannot read jobs.db/external repos): Valhalla's codex adapter runs read-only inside the repository and its provider pair is derived from task_id by design (selection.ts, operator thread 22308: no caller seed, no pin); neither is changeable from Synapse without editing canonical Valhalla, which needs the operator's explicit order. Options posted to the operator.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": "c41305be2e6e1da5e03478d6b26143c1b333763a",
+              "created_at": "2026-10-05 17:34:10"
+            },
+            {
+              "type": "W",
+              "label": "W28",
+              "work_id": 246,
+              "work_seq": 28,
+              "against_revision": "R21",
+              "revision_id": 2306,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "78fe099: bridge-start crashes fixed (orphan_servers run_command env; review_dispatch missing import json that dropped every agent_launches row), real-code tests, 77 wake/review tests pass. PROVEN CORRECT, restart pending. Note on rework notice 61873: its Muninn review is of candidate f17bbab (R18, 2026-10-05 17:49), superseded by HEAD; its findings 1 and 2 are architecture (MCP stdio bridge vs in-process, INCOMPLETE re-dispatch) that operator #25184 and the later byte-copy decisions settled, and its finding 3 (mark_review_dispatch_failed filter) is open as a backlog check.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": null,
+              "created_at": "2026-10-06 06:51:26"
+            },
+            {
+              "type": "W",
+              "label": "W29",
+              "work_id": 272,
+              "work_seq": 29,
+              "against_revision": "R21",
+              "revision_id": 2306,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "41aa1da: recovery relaunches a receipt whose review job failed (-retry-N job id), failure record no longer aborts recovery (immutable job_id trigger), per-task guard; 79 tests pass. Found in the 06:53 log (#2157). PROVEN CORRECT under scripted-connection tests; DB-backed run and restart pending.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": null,
+              "created_at": "2026-10-06 06:56:03"
+            },
+            {
+              "type": "W",
+              "label": "W30",
+              "work_id": 315,
+              "work_seq": 30,
+              "against_revision": "R24",
+              "revision_id": 2319,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "ad9f0e9d: O8b (review_report_integrity.refuse_unable_to_review also refuses a REWORK with an UNABLE TO REVIEW finding, every audited claim NOT ASSESSABLE and no CONFIRMED DEFECT; replay of review 1943 refused) and the O2 request text (review_base.review_request_text names the range and says earlier receipts were reviewed in earlier jobs; valhalla_launcher uses it). PROVEN CORRECT: advisor run 08:35, 33 passed (test_review_report_integrity 9/9, test_review_base 7/7). NOT RUNNING until the operator's bridge restart. R25 (revision 2319) records O8b, O8c and the O2 note.",
+              "artifact_path": null,
+              "test_evidence": "pytest test_review_report_integrity.py + test_review_base.py: 16 passed (part of 33 passed in 2.27s, advisor 08:35)",
+              "candidate_sha": "ad9f0e9d11cfef678c107f262641184de68e0518",
+              "created_at": "2026-10-06 08:35:22"
+            },
+            {
+              "type": "W",
+              "label": "W31",
+              "work_id": 330,
+              "work_seq": 31,
+              "against_revision": "R24",
+              "revision_id": 2319,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "c8239bfa: O12 (wake/review_retry.py: a task in review with a job in the last 3 days and none live is relaunched on the sweep after 300 s, at most 3 failed jobs since its newest receipt, one give-up line, refusals the launcher would repeat cost no attempt); recovery and the sweep hold at 6 review sessions (operator #26668); the innermost error text replaces the TaskGroup label; refuse_unregisterable_dispatch runs before review_start (#2191's orphan pair). PROVEN CORRECT: advisor run 08:48, 27 passed (test_review_retry, test_one_review_dispatcher, test_review_base, test_review_report_integrity). PROVEN RUNNING in part: the sweep and the pre-check were loaded by the 08:43:30 restart (thread lines 'on the recovery sweep' for #2148 and #2170 at 08:45:31); the capacity cap and _innermost are NOT loaded until the next restart. Not done: the same cap on event-driven launches.",
+              "artifact_path": null,
+              "test_evidence": "pytest tests/test_review_retry.py tests/test_one_review_dispatcher.py tests/test_review_base.py tests/test_review_report_integrity.py: 27 passed in 1.33s (advisor, 08:48)",
+              "candidate_sha": "c8239bfa89be84480eb23dd3bfa213afd59f1c40",
+              "created_at": "2026-10-06 08:49:09"
+            },
+            {
+              "type": "W",
+              "label": "W32",
+              "work_id": 410,
+              "work_seq": 32,
+              "against_revision": "R24",
+              "revision_id": 2319,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #27081 (career-vulture #2100): a valid PASS on the current candidate was filed stale because apply_review_verdict's candidate-mutation check compared the job's candidate with tasks.artifact_path text, which receipts do not refresh. Root cause read from rows: job auto-2100-r2330-w401 (receipt w401, b5b00242) superseded at 13:34:12.450783, the same instant as huginn's execution completed, reason \"Candidate mutated after dispatch (was b5b00242, now 88c80569)\"; tasks.artifact_path for 2100 = 88c80569. Fix: a job bound to a receipt is mutated only by a newer receipt with another candidate (data/review_candidate.py, tasks.py). tests/test_review_candidate.py: 4 tests, fake connection, not yet run by anyone. Not loaded until restart. Same shape on 2181, 1888, 2192, 2109, 2173 (the advisor's list); not checked row by row.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": "2c8a8b87f01c42c0e5660ab7e28984971ec2ec4d",
+              "created_at": "2026-10-06 13:37:26"
+            },
+            {
+              "type": "W",
+              "label": "W33",
+              "work_id": 413,
+              "work_seq": 33,
+              "against_revision": "R24",
+              "revision_id": 2319,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Operator #27086 (career-vulture 2183, 2121, 2115, 2098 in review with no ravens). Cause read from rows: each has zero review_jobs; the recovery sweep (wake/review_retry._REVIEW_STATE_SQL) selected only tasks with a review job from the last three days, so a dropped first launch was invisible to it. Fix: the sweep also selects a task in review with no job at all, a 40-hex candidate receipt from the last RECENT_JOB_DAYS, and nothing newer than the cooldown; the relaunch is the existing _relaunch_recovered path. Verified against the live database with parameters substituted: the new condition returns exactly 2098, 2115, 2121, 2183. Not run through the bridge; needs the restart. No test added for it: the SQL needs Postgres and Axon refuses the scratch-schema fixture to every seat; test_review_retry.py's logic tests are unchanged.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": "4512f040ae18b7e8bff4db623464eec5144cfc6d",
+              "created_at": "2026-10-06 13:40:20"
+            },
+            {
+              "type": "W",
+              "label": "W34",
+              "work_id": 440,
+              "work_seq": 34,
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "O16 named blocker for career-vulture #2098: the repeat-PASS gate (b4a4cf90, REPEAT_PASS_GATE_LIVE False) cannot be turned on until its database test has run; the test (tests/test_repeat_pass.py) cannot run from any seat because Axon rewrites the DSN for the scratch-schema fixture; owner of that refusal: axon-maestro, offline. Evidence: #2098 job auto-2098-r2014-w342 failed 2026-10-06 13:52:09 with \"reviewer 'huginn' has already submitted a PASS verdict on task 2098 in this cycle\"; the current candidate is receipt W1 35f0db250f8a6b3f950629813d084c304e837813 and only Muninn's PASS (verdict 262) applies to it; Huginn's verdict 158 (10-05) says \"candidate not supplied\" and reviewed the live jobs.db state. A general promotion step (count a pair whose two PASS rows both apply to the current candidate) has no live case and is not built (advisor 62800).",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": null,
+              "created_at": "2026-10-06 14:37:08"
+            },
+            {
+              "type": "W",
+              "label": "W35",
+              "work_id": 443,
+              "work_seq": 35,
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "author_id": "myelindrite-backend-architect-claude",
+              "summary": "Candidate for review (advisor 62818): 4512f040, #2056's newest receipted commit (W33). Since the last review (R18 candidate f17bbab3, Muninn REJECTED 2026-10-05) the receipts W19 to W33 add: REVIEW_SCOPE_TOO_LARGE refusal, verdict report integrity gates, O12 review recovery for jobless tasks (c8239bfa, 4512f040), restart recovery (a27d179e, 5858fd67), refusal announcements (d21dc0bc), the retired Python launcher (72936f8f), receipt-based approved-candidate (2c8a8b87 and 0a917da2 in #2161). Not built: O14, O15 and O16 (O16's blocker is named on W34: the repeat-PASS gate cannot be enabled until its database test has run, and no seat can run it). The two CRITICAL findings of the 10-05 Muninn review are NOT addressed here and are not claimed fixed: (1) the review launcher reaches the copied Valhalla MCP server over stdio (operator #24661 and #24708 forbid the bridge; the later operator rulings on the copy are the ravens' to weigh); (2) the INCOMPLETE lifecycle result was reverted under #25184. 5b11cd51 (TaskList.tsx) is a single 37-file commit by git-pulse that carries the whole Python launcher port, so it is NOT separable: the waiting board tasks sit on that commit as a whole. A REWORK here names exactly what stands between this task and landing.",
+              "artifact_path": null,
+              "test_evidence": "Source-correct under the advisor's runs on the tree at 4512f040: tests/test_review_retry.py and the review suites she ran passed. Database tests (tests/test_repeat_pass.py) unrun: Axon refuses the scratch-schema fixture.",
+              "candidate_sha": "4512f040ae18b7e8bff4db623464eec5144cfc6d",
+              "created_at": "2026-10-06 14:43:03"
+            },
+            {
+              "type": "W",
+              "label": "W36",
+              "work_id": 499,
+              "work_seq": 36,
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "author_id": "myelindrite-documentation-engineer-builder-codex",
+              "summary": "Documentation check complete: R25's approved O13 candidate is Python-only, and the current behavior documentation requires no correction. No documentation files changed.",
+              "artifact_path": null,
+              "test_evidence": "Read B0 through R25, the R18 REWORK and R25 PASS Raven reviews, source_task_candidate, git_status, and both working-tree and staged diffs. Approved candidate confirmed as 4512f040ae18b7e8bff4db623464eec5144cfc6d; shared checkout contains unrelated task changes.",
+              "candidate_sha": "4512f040ae18b7e8bff4db623464eec5144cfc6d",
+              "created_at": "2026-10-06 15:36:50"
+            },
+            {
+              "type": "W",
+              "label": "W37",
+              "work_id": 783,
+              "work_seq": 37,
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "author_id": "myelindrite-saga-builder-codex",
+              "summary": "SYNC stopped before publication. Missing values: the publication remote, branch and refspec. get_task for 2056 (R25, revision_id 2342, status sync) names none of them. Its artifact_path is 72936f8f96c8decc14ab33e414c2825dcd710148, which is not the commit set supplied for this run. get_project for /home/savage-henry/projects/cortex-plugins/myelindrite returns only phase and session counts, with no remote or branch. get_task_revision with ref \"latest\" is not a valid ref, and I did not guess a label. Nothing was pushed or verified. I did not call complete_sync, and I inferred nothing from repository state. Supplied candidate set, unchanged: [4512f040ae18b7e8bff4db623464eec5144cfc6d]. Both ravens (huginn, muninn) passed that commit in task 2056's review notes. Needed to resume: the task or project must record the remote name, branch and refspec.",
+              "artifact_path": null,
+              "test_evidence": null,
+              "candidate_sha": "4512f040ae18b7e8bff4db623464eec5144cfc6d",
+              "created_at": "2026-10-11 12:27:03"
+            }
+          ],
+          "H": [],
+          "V": [
+            {
+              "type": "V",
+              "label": "V1",
+              "verdict_id": 133,
+              "execution_id": "huginn_73661c01f1",
+              "verdict": "REWORK",
+              "reviewer_id": "huginn",
+              "against_revision": "R18",
+              "revision_id": 2244,
+              "summary": "### HUGINN OPENING QUESTION\n\nReviewed: task #2056, revision 2244 (revision_id 2244), candidate f17bbab3b499ec5fe3061d38a5bd062ca39812e5, execution 143.\n\nWhy retain a Python MCP bridge and a second lifecycle contract when the governing directive requires the daemon to start the copied TypeScript implementation directly?\n\n### CHANGE SHAPE\n\n- Requirement: daemon-triggered, literal Valhalla launch with exact lifecycle identifiers and INCOMPLETE handling.\n- Current shape: Python creates an MCP session, calls the copied server's `review_start`, then polls it.\n- Stronger shape: one direct Node entrypoint invoking the copied TypeScript launcher, with Synapse only passing and recording lifecycle identifiers.\n\n### FINDINGS\n\n1. CRITICAL - CONFIRMED DEFECT - The dispatcher uses the prohibited Valhalla MCP bridge.\n\n   Evidence: `synapse/src/wake/valhalla_launcher.py:17` imports MCP client transport; `synapse/src/wake/valhalla_launcher.py:162` creates a `node` stdio MCP server session; `synapse/src/wake/valhalla_launcher.py:165` invokes `review_start`.\n\n   The audited claim forbids a bridge through the Valhalla MCP server. The implementation does exactly that. The direct Node process is only an MCP server behind a Python session, not the required direct copied-TypeScript launch.\n\n   Consequence: G2/G3 do not meet the mandated architecture, and lifecycle behavior remains split across Python and TypeScript.\n\n2. CRITICAL - CONFIRMED DEFECT - Failed raven executions still do not submit INCOMPLETE.\n\n   Evidence: `daemon/src/valhalla/job-manager.ts:746` restricts verdicts to PASS or REWORK; `daemon/src/valhalla/job-manager.ts:789` withholds submission when no verdict exists; `daemon/src/valhalla/types.ts:136` excludes INCOMPLETE from persisted execution verdicts; `daemon/src/valhalla/synapse.ts:19` excludes it from the Synapse submission contract.\n\n   The audited P1 claim requires a failed raven to record INCOMPLETE with its reason. A failed or invalid report obtains no verdict, produces a NO_VERDICT artifact, and is explicitly withheld from Synapse.\n\n   Consequence: a normal provider timeout, crash, or invalid report leaves the lifecycle without the required INCOMPLETE verdict and prevents the required redispatch semantics.\n\n3. CRITICAL - CONFIRMED DEFECT - Revision, work, and execution identity are not carried through the copied launcher submission boundary.\n\n   Evidence: `synapse/src/wake/valhalla_launcher.py:95` builds the Valhalla request with only `task_id` and candidate SHA in the target; `synapse/src/wake/valhalla_launcher.py:125` records work and revision only in the Python-side registration call; `daemon/src/valhalla/synapse.ts:8` defines submission without revision_id, work_id, candidate_sha, or execution_id.\n\n   The audited claim requires passing and recording TASK_ID, REVISION_ID, WORK_ID, CANDIDATE_SHA, EXECUTION_ID, and lifecycle result. The copied launcher's verdict path receives only task identity and derives association from active state.\n\n   Consequence: verdicts cannot be proven as bound to the exact lifecycle execution required by G3.\n\n### DELETION OR COLLAPSE CANDIDATES\n\nRemove the Python MCP-session, polling, and base-resolution layer in `synapse/src/wake/valhalla_launcher.py`. Replace it with the direct Node TypeScript launcher boundary required by the directive.\n\n### WHAT I TRACED\n\nRead in full: `daemon/config/review-team.yaml`, `daemon/src/valhalla/job-manager.ts`, `types.ts`, `synapse.ts`, `freeze.ts`, `personas.ts`, `validation.ts`, `adapters/codex.ts`, `index.ts`, `config.ts`, `synapse/src/wake/valhalla_launcher.py`, `review_base.py`, `event_router.py`, and `wake_bridge.py`.\n\nTraced REVIEW notification from `wake.event_router.py` into `launch_review`, through Python MCP stdio transport, `review_start`, `JobManager.start`, `recordAndSubmitVerdicts`, and the Synapse submission type. `daemon/build_check.sh` passed with exit 0. The launcher source tree compared cleanly against the Valhalla server tree, but parity does not cure the incompatible Synapse bridge or missing INCOMPLETE contract.\n\n### VERDICT ON AUDITED CLAIMS\n\n- Literal copied launcher path: PARTIALLY VERIFIED. The copied TypeScript tree is present and compiles, but Synapse reaches it through the prohibited Python MCP bridge.\n- Failed raven lifecycle result: FALSE. INCOMPLETE cannot be represented or submitted.\n- Exact lifecycle identity binding: FALSE. The submission boundary lacks revision, work, candidate, and execution identifiers.\n- G3 acceptance: FALSE.\n\n### OVERALL VERDICT\n\nREJECTED\n\nReview artifact: /home/savage-henry/projects/cortex-plugins/myelindrite/.reviews/myelindrite_huginn_2056_2026-10-05T17-39-00-119Z.md",
+              "findings": [],
+              "finding_details": [],
+              "created_at": "2026-10-05 10:49:06"
+            },
+            {
+              "type": "V",
+              "label": "V2",
+              "verdict_id": 273,
+              "execution_id": "huginn_1632be72cd",
+              "verdict": "PASS",
+              "reviewer_id": "huginn",
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "summary": "### HUGINN OPENING QUESTION\n\nCan O13 stay a small recovery-selector change that routes through the existing launcher? Yes: it adds one bounded eligibility branch and reuses the established relaunch path.\n\n### CHANGE SHAPE\n\n- Requirement: recover recent REVIEW tasks that have no review_jobs row but do have a settled candidate receipt.\n- Current shape: `_REVIEW_STATE_SQL` selects those tasks; `_relaunch` applies capacity, quorum, refusal, and attempt gates before delegating to Valhalla's existing relauncher.\n- Stronger alternative: keep this single selector branch and tighten its candidate predicate to the stated hexadecimal invariant.\n\n### FINDINGS\n\n1. BACKLOG IMPROVEMENT OPPORTUNITY: The no-job selector calls a receipt a \"40-hex candidate\" but tests only `length(w.candidate_sha) = 40`; any non-hex 40-character value enters the sweep and is later refused by the launcher. `synapse/src/wake/review_retry.py:81` and `synapse/src/wake/valhalla_launcher.py:88`. Use a PostgreSQL hexadecimal predicate in the selector. The current shape is safe because `_review_launch_payload` rejects it before launch, but it creates needless recurring selection and refusal work.\n\n2. BACKLOG UNVERIFIED CONCERN: Runtime verification of the targeted test suite was blocked by the environment before pytest started: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted` for `pytest -q synapse/tests/test_review_retry.py`. `synapse/tests/test_review_retry.py:28`. Source review confirms the SQL shape and attempt-bound unit coverage, but this execution could not independently reproduce the stated live selection result.\n\n### DELETION OR COLLAPSE CANDIDATES\n\nNone. `synapse/src/wake/review_retry.py:153` delegates launch execution to `_relaunch_recovered`; collapsing that boundary would duplicate the established Valhalla recovery path.\n\n### WHAT I TRACED\n\nReviewed frozen candidate task #2056, revision R25 (revision_id 2342), candidate `4512f040ae18b7e8bff4db623464eec5144cfc6d`, execution not supplied. Read `synapse/src/wake/review_retry.py` in full and confirmed it matches the frozen candidate. Traced its relaunch path through `synapse/src/wake/valhalla_launcher.py:263`, `synapse/src/wake/valhalla_launcher.py:298`, and `synapse/src/wake/valhalla_launcher.py:331`. Read `synapse/tests/test_review_retry.py` as test context. No files changed. Test execution was blocked as recorded above.\n\n### VERDICT ON AUDITED CLAIMS\n\n- O13 recovery selection: PARTIALLY VERIFIED. The no-job branch requires REVIEW status, no review job, a recent 40-character candidate receipt, and settlement beyond the cooldown at `synapse/src/wake/review_retry.py:74`. It then enters the existing bounded relaunch path at `synapse/src/wake/review_retry.py:153`. The exact live-database result and test execution are NOT ASSESSABLE in this environment.\n- O12 and O14 through O17: NOT ASSESSABLE in this execution because their claimed implementation is outside the supplied review range.\n- R24 O1 through O11: NOT ASSESSABLE in this execution because they are inherited work explicitly outside the supplied review range.\n\n### OVERALL VERDICT\n\nPASS WITH NON-BLOCKING NOTES\n\nThe O13 source change is correctly narrow, reuses the existing dispatcher, and preserves capacity, cooldown, refusal, and attempt controls. No CRITICAL defect was confirmed.\n\nReview artifact: /home/savage-henry/projects/cortex-plugins/myelindrite/.reviews/myelindrite_huginn_2056_2026-10-06T22-04-24-394Z.md",
+              "findings": [],
+              "finding_details": [],
+              "created_at": "2026-10-06 15:14:04"
+            },
+            {
+              "type": "V",
+              "label": "V3",
+              "verdict_id": 274,
+              "execution_id": "muninn_3fbdeb2d16",
+              "verdict": "PASS",
+              "reviewer_id": "muninn",
+              "against_revision": "R25",
+              "revision_id": 2342,
+              "summary": "### MUNINN OPENING RISK\n\nThe frozen candidate (4512f040) patches `_REVIEW_STATE_SQL` so the review-recovery sweep finally sees a task in `review` that has zero `review_jobs` rows — the exact blind spot that let career-vulture 2098, 2115, 2121 and 2183 rot invisibly through a 09:37-12:11 pause. The new predicate itself traces correctly: every row it adds is re-validated by `_review_launch_payload`'s strict `_SHA_RE.fullmatch` + revision-scoped query before any launch happens, so a loose 40-char check in the sweep's SQL cannot itself cause a bad launch. The sharper risk is institutional, not logical: this fix ships on a review surface that has already burned the fleet twice this revision cycle (O12's stale-PASS-via-text-comparison bug, O16's double-PASS-miscount), the pattern each time being \"the state comparison looked right until production data didn't match the assumption\" — and here, the only thing that ever validated this exact query against production data was a one-time, non-reproducible manual check quoted in the commit message. No committed test, in this range or the very next commit after it, executes this SQL against a live schema. If the predicate is subtly wrong for a shape of data the four observed tasks didn't happen to exercise, nothing in the suite will ever catch it before the next incident does.\n\n### MEMORY EVIDENCE\n\n- `CHANGELOG.md` (synapse/docs/CHANGELOG.md) searched for `27086|review_retry|never had a job|2056`: surfaced task 2056's prior rework entry (`[2026.10.04.1479]`, \"Port complete Valhalla raven launch chain into Synapse daemon\") but no entry yet documenting commit 4512f040 itself in the slice read.\n- Palimpsest `search_conversations(\"review_retry never had a job 27086\")`: nine hits, all either other instances of this same dispatched review or routine operator-directive relay messages quoting the same O13 text already supplied in this dispatch. No distinct, previously-undisclosed incident surfaced.\n- Directly relevant prior burn found in the code itself: `valhalla_launcher.py:53-54` — \"A restart relaunched 15 pairs in 13 seconds and the database ran out of connections (operator #26668).\" This is exactly the failure class Finding 4 below reasons about: the sweep relaunching a larger-than-usual backlog of tasks in one tick.\n- Prior burns named in the task record itself (O12 stale PASS via `artifact_path` text comparison; O16 two uncounted PASS verdicts) establish a pattern on this exact review-pipeline surface: logic that looks correct against the cases the author checked by hand, and breaks against a production shape nobody wrote a reproducible test for. That pattern is the lens Finding 2 applies to this candidate.\n\n### FINDINGS\n\n**1. BACKLOG — NEW FINDING — Sweep's candidate-receipt check is looser than the launcher's own validation**\nEvidence: `synapse/src/wake/review_retry.py:75-77` admits a task into the \"never had a job\" branch on `length(w.candidate_sha) = 40` alone, with no scoping to the task's current `revision_id`. The actual launch gate, `synapse/src/wake/valhalla_launcher.py:42` (`_SHA_RE = re.compile(r\"^[0-9a-f]{40}$\")`) and `:79-90` (query scoped to `revision_id = inputs.get(\"revision_id\")`, then `_SHA_RE.fullmatch`), is strictly hex and revision-scoped.\nFailure path: a task whose only 40-character `task_work.candidate_sha` is non-hex garbage, or belongs to a stale revision while the current revision has no receipt, is pulled into the sweep's result set by the looser check, then correctly refused by `_launch_would_be_refused` → `_review_launch_payload` (review_retry.py:124-133) before any raven starts. Today this is masked, not exploited — every row from `_review_state()` passes through that strict re-check before `_relaunch_recovered` is ever called (review_retry.py:174-182).\nBlast radius: none today (no path to an actual bad launch). The hazard is that this is a second, independently-maintained copy of \"what counts as a valid candidate,\" and the two have already diverged once. A future change to either copy without updating the other reopens the gap with no second gate behind it.\n\n**2. BACKLOG — UNVERIFIED CONCERN — No committed test executes this SQL against real data, in range or out**\nEvidence: `git diff 7a7db446..4512f040 -- synapse/tests/test_review_retry.py` is empty — the candidate ships the new predicate (`review_retry.py:66-85`) with zero test changes. The two tests the task record credits to this fix (\"tests/test_review_retry.py, two tests pinning the SQL shape and the attempt bound\") live in commit `d716dd8b`, confirmed by `git merge-base --is-ancestor 4512f040 d716dd8b` (true) and `--is-ancestor d716dd8b 7a7db446` / `4512f040` (both false) to be the *next* commit after the frozen candidate, outside the review range 7a7db446..4512f040 — reported here as outside the range, not as missing from the candidate, per the dispatch instruction.\nSeparately, even that out-of-range test (`tests/test_review_retry.py:27-60` at current HEAD) only asserts the SQL *text* contains certain substrings against a mocked connection (`_Conn.execute` returns `[]` unconditionally) — it never runs the query against Postgres. The commit message's claim (\"Checked against the live database with the parameters substituted... returned exactly 2098, 2115, 2121 and 2183\") is the only evidence this predicate was ever executed, and it is a one-time manual check this review cannot reproduce.\nFailure path: a future edit to this query (column rename, join change, an `OR`/`AND` slip) changes behavior silently; neither the in-range suite nor the out-of-range string-match test would notice, because neither exercises the query's actual semantics.\nBlast radius: regression risk on exactly the subsystem (review-recovery sweep) that has already produced three named incidents this revision (O12, O14, O16).\n\n**3. BACKLOG — NEW FINDING — Relaunch log cannot distinguish the new failure mode from an old one**\nEvidence: `synapse/src/wake/review_retry.py:179` — `log.info(\"review recovery task_id=%s relaunching (failed jobs since its last receipt: %s)\", task_id, state[\"attempts\"])`. For a task selected via the new \"never had a job\" branch, `attempts` is always 0 (the attempts subquery counts `review_jobs` rows, and there are none). This produces the identical log line as the pre-existing \"superseded job, none failed\" case (`tests/test_review_retry.py` docstring, base version: `test_a_dead_job_is_relaunched_after_the_cooldown_only` — `attempts=0, idle=COOLDOWN → relaunch  # superseded job, none failed`).\nFailure path: the next time a batch of tasks is dropped during a pause (the exact scenario operator #27086 had to investigate by hand against raw DB rows), the sweep's own logs give the on-call no way to tell \"first launch never happened\" from \"a prior job was superseded with zero failures\" without re-running the same manual DB query #27086 required.\nBlast radius: diagnosis time on the next recurrence of the incident this fix exists to catch.\n\n**4. BACKLOG — NEW FINDING — Sequential, per-task blocking relaunch amplifies a known capacity incident**\nEvidence: `review_retry.py:184-192` (`recover_dead_reviews`) iterates `_review_state()` rows in a plain `for` loop and `await`s `_relaunch(state)` for each one in turn; `_relaunch` → `_relaunch_recovered` → `launch_review` → `_launch_bound_review` (`valhalla_launcher.py:345-363`) blocks on `asyncio.wait_for(started, timeout=_START_TIMEOUT_SECONDS)`, i.e. up to 180 seconds (`valhalla_launcher.py:45`) per task before the loop advances to the next row.\nFailure path: this fix exists precisely because tasks can now accumulate during an outage with zero jobs (the observed case was 4 at once). A longer or repeated outage enlarges that backlog; one sweep tick then serializes N × up to 180s of blocking launches before the next tick's `_review_state()` read even runs, and `review_capacity_free()` (`valhalla_launcher.py:55`, `_MAX_LIVE_REVIEWS=6`) throttles *concurrent* sessions but does nothing to shorten this per-tick serial wall-clock time.\nBlast radius: this is the same failure family operator #26668 already named (\"a restart relaunched 15 pairs in 13 seconds and the database ran out of connections\") — not reproduced today since this fix's blast radius is observed at 4 tasks, but the mechanism that let #26668 happen (an event that enlarges the sweep's work-per-tick) is the same mechanism this fix just made wider.\n\n**5. BACKLOG — IMPROVEMENT OPPORTUNITY — \"never had a job\" is still blind beyond the 3-day window**\nEvidence: `review_retry.py:76-77` requires the qualifying `task_work` receipt to be `w.created_at > now() - make_interval(days => %(days)s)` (`RECENT_JOB_DAYS = 3`, line 38). A task that has sat continuously in `review` with zero jobs and a candidate receipt older than 3 days remains invisible to the sweep — the same blind spot O13's title names (\"A task in review that never had a job is invisible to the recovery sweep\") as an absolute, not a 3-day-bounded one.\nFailure path: a task dropped during a longer outage, or one nobody notices for several days, ages past the window and becomes silently unreachable by this fix, same as before it shipped.\nBlast radius: low — this mirrors the pre-existing, explicitly-documented scope limit on the original branch (\"the 100-odd older tasks in review that never had one are not swept into reviews nobody asked for\"), so it is a deliberate, consistent design choice rather than an oversight, and the revision's own acceptance line (\"met for the four\") does not claim otherwise.\n\n### ASSUMPTIONS UNDER TEST\n\n- *\"The weaker `length()=40` check can never cause a bad launch because the launcher re-validates.\"* — Closed, confirmed by direct read: every row from `_review_state()` passes through `_launch_would_be_refused`/`_review_launch_payload`'s strict hex+revision check before `_relaunch_recovered` runs (review_retry.py:174-182; valhalla_launcher.py:79-93).\n- *\"This fix's capacity impact stays inside the existing connection-exhaustion guard.\"* — Closed for concurrency (the `_MAX_LIVE_REVIEWS` gate applies regardless of which branch selected the task), **not closed** for serial wall-clock time per tick (Finding 4).\n- *\"The SQL predicate, as written, actually selects the intended rows and nothing else.\"* — Traced by hand against Postgres NULL/aggregate semantics (COALESCE/GREATEST behavior for a zero-row correlated subquery) and found internally consistent with `next_action`'s routing; **not closed by execution** — no live-schema run was performed by this review or by any committed test (Finding 2). This is reported as UNVERIFIED CONCERN rather than CONFIRMED DEFECT because no contradicting evidence was found, only an absence of proof.\n- *\"Operators can tell this failure mode apart from similar ones in the logs.\"* — Not closed (Finding 3).\n\n### WHAT I TRACED\n\nFull files read: `synapse/src/wake/review_retry.py` (199 lines, complete), `synapse/src/wake/valhalla_launcher.py` (lines 1-120, 120-250, 250-363 — complete), `synapse/tests/test_review_retry.py` (both the base-commit version via `git show 7a7db446:...` and the current HEAD version with d716dd8b's additions, via `git diff 7a7db446..d716dd8b`), `synapse/tests/test_task_status_history.py` (lines 1-80, to confirm `task_status_history.new_status`/`changed_at` are real schema, not a typo'd table name).\n\nSchema verification: confirmed `task_status_history` and its `changed_at`/`new_status` columns are real and used elsewhere (`schema.py:429-430`'s `updated_age_severity` view), not invented by this diff.\n\nCommit-range verification: `git log --oneline 7a7db446..4512f040` → exactly one commit (4512f040), diff-stat confirms only `synapse/src/wake/review_retry.py` changed. `git merge-base --is-ancestor` run in both directions established d716dd8b is the immediate child of 4512f040 and outside the range in both directions.\n\nFailure paths traced end-to-end: (a) zero-job task → new SQL branch → `_relaunch` → capacity gate → quorum gate → `_launch_would_be_refused`/`_review_launch_payload` → `_relaunch_recovered` → `launch_review`'s `_LAUNCHING`/`active_review_job` double-launch guard; (b) a malformed 40-char `candidate_sha` → admitted by the sweep SQL → refused by the strict launcher gate, no launch.\n\nMemory sources checked: one `CHANGELOG.md` content search, one Palimpsest `search_conversations` call (within the Gate 2 ceiling).\n\nNot reached (budget): no live-Postgres execution of `_REVIEW_STATE_SQL` was attempted — building a scratch schema with populated `tasks`/`review_jobs`/`task_work`/`task_status_history`/`task_progress` rows to reproduce the four-task production result was judged to exceed the remaining gathering budget before the wall; this is why Finding 2 is UNVERIFIED CONCERN rather than a closed verification.\n\n### VERDICT ON AUDITED CLAIMS\n\n1. \"`wake/review_retry._REVIEW_STATE_SQL` also selects a task in review with no review job, a 40-hex candidate receipt from the last three days, and nothing newer than the 300 s cooldown; the relaunch is the existing path\" — **VERIFIED** (`synapse/src/wake/review_retry.py:66-85` implements exactly this; `:174-182` confirms the relaunch path is the pre-existing `_relaunch`/`_relaunch_recovered`, unmodified by this diff).\n2. \"tests/test_review_retry.py, two tests pinning the SQL shape and the attempt bound\" (attributed to d716dd8b) — **NOT ASSESSABLE — OUTSIDE RANGE**: rests on commit d716dd8b, which is not in 7a7db446..4512f040 (confirmed by `git merge-base --is-ancestor`); `tests/test_review_retry.py` at the candidate SHA is byte-identical to the base commit.\n3. \"the selection was run against the live database and returned exactly those four tasks; loaded 13:41\" — **NOT ASSESSABLE** (historical production-database state, not reproducible from static review materials).\n4. \"Live result: jobs launched for 2098, 2121 and 2183 at 13:43; 2115's first launch failed at Valhalla's quota preflight... retried by the sweep after the cooldown\" — **NOT ASSESSABLE** (production runtime log claim, no access).\n5. \"Acceptance: met for the four.\" — **PARTIALLY VERIFIED**: the code mechanism, traced in isolation, produces the described \"relaunch\" routing for a zero-job task matching the new predicate (review_retry.py:66-104); the asserted live production outcome for the four named tasks is NOT ASSESSABLE from this review.\n\n### OVERALL VERDICT\n\nPASS WITH NON-BLOCKING NOTES\n\nNo CONFIRMED DEFECT was found in the candidate at 4512f040. The core claim — the SQL now selects a zero-job task with a settled 40-hex receipt, routed through the existing, unmodified relaunch path — is verified by direct read and is protected from its own looser candidate-validity check by the launcher's strict downstream gate. The production-outcome and test-coverage claims rest on evidence outside what this static, single-commit review can assess (named above as NOT ASSESSABLE / OUTSIDE RANGE, not as failures). Five BACKLOG-severity items are recorded for the author: a validation-strictness mismatch with no exploit path today (1), a durable gap in executable test coverage for the one piece of new logic in this candidate (2), a logging ambiguity that reproduces the exact diagnostic blind spot this fix was built to close (3), a serialization characteristic that widens a previously-incident-causing capacity pattern (4), and a scope note on the fix's stated problem versus its actual (narrower, acceptably so) guarantee (5). None of these rises to CRITICAL; none blocks the task.\n\n\nReview artifact: /home/savage-henry/projects/cortex-plugins/myelindrite/.reviews/myelindrite_muninn_2056_2026-10-06T22-14-04-544Z.md",
+              "findings": [],
+              "finding_details": [],
+              "created_at": "2026-10-06 15:14:04"
+            }
+          ],
+          "X": []
+        }
       },
       "axon_operations": {
         "items": [],

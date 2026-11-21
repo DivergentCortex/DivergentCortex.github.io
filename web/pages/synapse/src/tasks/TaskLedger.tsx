@@ -2,6 +2,7 @@ import { useState } from 'react'
 import '../styles/tasks.css'
 import type { LedgerEntry, TaskReview } from './types'
 import { ledgerTypes } from './taskPresentation'
+import { allLedgerEntries } from './readers/taskLedgerReader'
 
 const typeNames = new Map(ledgerTypes)
 
@@ -36,28 +37,32 @@ function ReviewRecord({ review }: { review: TaskReview }) {
 
 function LedgerFilter({ type, onType }: { type: string; onType: (type: string) => void }) {
   return <div role="radiogroup" aria-label="Ledger filter" data-segmented="true" className="cortex-radio-group" style={{ flexWrap: 'wrap' }}>
-    {[['all', 'all'], ...ledgerTypes].map(([id, name]) => <label className="cortex-choice" key={id}>
+    {[[allLedgerEntries, 'all'], ...ledgerTypes].map(([id, name]) => <label className="cortex-choice" key={id}>
       <button type="button" role="radio" className="cortex-radio" data-state={type === id ? 'checked' : 'unchecked'} aria-checked={type === id} onClick={() => onType(id)}><span className="cortex-radio__indicator" /></button><span>{name}</span>
     </label>)}
   </div>
 }
 
 interface TaskLedgerProps {
-  ledger: readonly LedgerEntry[] | null
+  ledgerFor: (selection: string) => readonly LedgerEntry[] | null
   reviews: readonly TaskReview[] | null
 }
 
-/** The append-only ledger with its type filter, and the reviews the review response records. */
-export function TaskLedger({ ledger, reviews }: TaskLedgerProps) {
-  const [type, setType] = useState('all')
+/** The append-only ledger and the reviews the review response records; each filter selection shows the ledger response supplied for it. */
+export function TaskLedger({ ledgerFor, reviews }: TaskLedgerProps) {
+  const [type, setType] = useState(allLedgerEntries)
+  const ledger = ledgerFor(allLedgerEntries)
+  const selected = ledgerFor(type)
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const toggle = (index: number) => setExpanded(previous => { const next = new Set(previous); if (next.has(index)) next.delete(index); else next.add(index); return next })
   return <section aria-label="Ledger" className="cortex-task-board__panel cortex-task-board__ledger synapse-tasks__ledger">
     <div className="synapse-tasks__section-bar"><span className="synapse-tasks__section-label">Ledger</span><span className="synapse-tasks__section-note">append-only</span></div>
     {ledger === null ? <p className="synapse-tasks__section-note">The ledger is not in this capture.</p> : <>
-      <LedgerFilter type={type} onType={setType} />
+      <LedgerFilter type={type} onType={selection => { setType(selection); setExpanded(new Set()) }} />
       <div className="synapse-tasks__ledger-list">
-        {ledger.map((entry, index) => (type === 'all' || entry.type === type) && <LedgerRecord key={`${entry.type}-${entry.label}-${index}`} entry={entry} expanded={expanded.has(index)} onToggle={() => toggle(index)} />)}
+        {selected === null && <p className="synapse-tasks__section-note">No ledger response is supplied for this selection.</p>}
+        {selected !== null && selected.length === 0 && <p className="synapse-tasks__section-note">The ledger response for this selection returned no entries.</p>}
+        {selected?.map((entry, index) => <LedgerRecord key={`${entry.type}-${entry.label}-${index}`} entry={entry} expanded={expanded.has(index)} onToggle={() => toggle(index)} />)}
       </div>
     </>}
     {reviews && <details><summary className="cortex-task-history__heading">Reviews</summary>

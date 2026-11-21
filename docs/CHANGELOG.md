@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.20.080] - Synapse Tasks styles read Foundation tokens and the ledger filter selects a supplied response
+Synapse Tasks styles read Foundation tokens and the ledger filter selects a supplied response
+
+tasks.css writes its gaps and padding with Foundation's space and stripe tokens (role-named aliases for the mockup's 6, 10, 12 and 14 pixel steps) and its small type with two mockup-only sizes added to mockup-values.css. The ledger filter in TaskLedger reads the response for the selected type through taskLedgerReader, and operator actions recorded in the page are held under the selections they belong to. Release claim still returns a task to open as its dialog states; reassign changes the owner only.
+
+## [2026.11.20.079] - Synapse Tasks takes supplied project names and ledger responses
+Synapse Tasks takes supplied project names and ledger responses
+
+The task rows, task detail and agent performance rows carry project_name in tasks.json and agents.json, so the page no longer joins a project path to the project list (projectName.ts and projectListReader.ts leave the page). Each task detail carries ledger_views, one supplied response per ledger type, and the ledger filter reads the response for the selected type instead of filtering the list in the browser. Reassign and release actions change the owner only: the page no longer sets a status the operator did not choose.
+
 ## [2026.11.20.078] - Performance pop-out shows its status cards from the page configuration
 ### Performance pop-out shows its status cards from the page configuration
 

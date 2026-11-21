@@ -10450,7 +10450,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "unmapped",
@@ -10470,7 +10471,8 @@
         "rework_rounds": 7,
         "avg_review_iterations": "2.23",
         "avg_completion_seconds": 84516,
-        "avg_completion_time": "23h 28m"
+        "avg_completion_time": "23h 28m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "huginn",
@@ -10490,7 +10492,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "muninn",
@@ -10510,7 +10513,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "muninn",
@@ -10530,7 +10534,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "unmapped",
@@ -10550,7 +10555,8 @@
         "rework_rounds": 22,
         "avg_review_iterations": "2.22",
         "avg_completion_seconds": 237746,
-        "avg_completion_time": "2d 18h"
+        "avg_completion_time": "2d 18h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mimir",
@@ -10570,7 +10576,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mimir",
@@ -10590,7 +10597,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 463,
-        "avg_completion_time": "7m 43s"
+        "avg_completion_time": "7m 43s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "saga",
@@ -10610,7 +10618,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "unmapped",
@@ -10630,7 +10639,8 @@
         "rework_rounds": 19,
         "avg_review_iterations": "1.96",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -10650,7 +10660,8 @@
         "rework_rounds": 65,
         "avg_review_iterations": "1.64",
         "avg_completion_seconds": 85927,
-        "avg_completion_time": "23h 52m"
+        "avg_completion_time": "23h 52m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -10670,7 +10681,8 @@
         "rework_rounds": 6,
         "avg_review_iterations": "1.19",
         "avg_completion_seconds": 151590,
-        "avg_completion_time": "1d 18h"
+        "avg_completion_time": "1d 18h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -10690,7 +10702,8 @@
         "rework_rounds": 8,
         "avg_review_iterations": "1.07",
         "avg_completion_seconds": 159590,
-        "avg_completion_time": "1d 20h"
+        "avg_completion_time": "1d 20h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "unmapped",
@@ -10710,7 +10723,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -10730,7 +10744,8 @@
         "rework_rounds": 7,
         "avg_review_iterations": "1.40",
         "avg_completion_seconds": 30900,
-        "avg_completion_time": "8h 35m"
+        "avg_completion_time": "8h 35m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "syn",
@@ -10750,7 +10765,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -10770,7 +10786,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "1.09",
         "avg_completion_seconds": 251757,
-        "avg_completion_time": "2d 21h"
+        "avg_completion_time": "2d 21h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "syn",
@@ -10790,7 +10807,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 2287,
-        "avg_completion_time": "38m 7s"
+        "avg_completion_time": "38m 7s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-scenographer",
@@ -10810,7 +10828,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "backend-architect",
@@ -10830,7 +10849,8 @@
         "rework_rounds": 5,
         "avg_review_iterations": "1.38",
         "avg_completion_seconds": 151346,
-        "avg_completion_time": "1d 18h"
+        "avg_completion_time": "1d 18h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "backend-architect",
@@ -10850,7 +10870,8 @@
         "rework_rounds": 80,
         "avg_review_iterations": "2.15",
         "avg_completion_seconds": 118089,
-        "avg_completion_time": "1d 8h"
+        "avg_completion_time": "1d 8h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "python-expert",
@@ -10870,7 +10891,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 783,
-        "avg_completion_time": "13m 3s"
+        "avg_completion_time": "13m 3s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "syn",
@@ -10890,7 +10912,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 1942,
-        "avg_completion_time": "32m 22s"
+        "avg_completion_time": "32m 22s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "syn",
@@ -10910,7 +10933,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 14459,
-        "avg_completion_time": "4h 0m"
+        "avg_completion_time": "4h 0m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mcp-developer",
@@ -10930,7 +10954,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "1.11",
         "avg_completion_seconds": 73376,
-        "avg_completion_time": "20h 22m"
+        "avg_completion_time": "20h 22m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-doctor",
@@ -10950,7 +10975,8 @@
         "rework_rounds": 9,
         "avg_review_iterations": "1.68",
         "avg_completion_seconds": 76169,
-        "avg_completion_time": "21h 9m"
+        "avg_completion_time": "21h 9m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "typescript-expert",
@@ -10970,7 +10996,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "backend-architect",
@@ -10990,7 +11017,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "1.25",
         "avg_completion_seconds": 230046,
-        "avg_completion_time": "2d 15h"
+        "avg_completion_time": "2d 15h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -11010,7 +11038,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "obs-director",
@@ -11030,7 +11059,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "observability-engineer",
@@ -11050,7 +11080,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -11070,7 +11101,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 2826,
-        "avg_completion_time": "47m 6s"
+        "avg_completion_time": "47m 6s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "python-expert",
@@ -11090,7 +11122,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "1.20",
         "avg_completion_seconds": 4384,
-        "avg_completion_time": "1h 13m"
+        "avg_completion_time": "1h 13m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -11110,7 +11143,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 50555,
-        "avg_completion_time": "14h 2m"
+        "avg_completion_time": "14h 2m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-horologist",
@@ -11130,7 +11164,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 927,
-        "avg_completion_time": "15m 27s"
+        "avg_completion_time": "15m 27s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "turing",
@@ -11150,7 +11185,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "api-designer",
@@ -11170,7 +11206,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "api-engineer",
@@ -11190,7 +11227,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "api-engineer",
@@ -11210,7 +11248,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "auris-vulture",
@@ -11230,7 +11269,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "davinci",
@@ -11250,7 +11290,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "feynman",
@@ -11270,7 +11311,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mcp-developer",
@@ -11290,7 +11332,8 @@
         "rework_rounds": 9,
         "avg_review_iterations": "2.43",
         "avg_completion_seconds": 7120,
-        "avg_completion_time": "1h 58m"
+        "avg_completion_time": "1h 58m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "montaigne",
@@ -11310,7 +11353,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -11330,7 +11374,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "powershell-module-architect",
@@ -11350,7 +11395,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 302808,
-        "avg_completion_time": "3d 12h"
+        "avg_completion_time": "3d 12h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "project-conservator",
@@ -11370,7 +11416,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "react-expert",
@@ -11390,7 +11437,8 @@
         "rework_rounds": 12,
         "avg_review_iterations": "2.20",
         "avg_completion_seconds": 91159,
-        "avg_completion_time": "1d 1h"
+        "avg_completion_time": "1d 1h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-doctor",
@@ -11410,7 +11458,8 @@
         "rework_rounds": 6,
         "avg_review_iterations": "1.36",
         "avg_completion_seconds": 81353,
-        "avg_completion_time": "22h 35m"
+        "avg_completion_time": "22h 35m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-horologist",
@@ -11430,7 +11479,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 11416,
-        "avg_completion_time": "3h 10m"
+        "avg_completion_time": "3h 10m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-mentor",
@@ -11450,7 +11500,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 951343,
-        "avg_completion_time": "11d 0h"
+        "avg_completion_time": "11d 0h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "typescript-expert",
@@ -11470,7 +11521,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "anvil-vitalis",
@@ -11490,7 +11542,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "api-designer",
@@ -11510,7 +11563,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "api-engineer",
@@ -11530,7 +11584,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "axon-maestro",
@@ -11550,7 +11605,8 @@
         "rework_rounds": 6,
         "avg_review_iterations": "2.40",
         "avg_completion_seconds": 36609,
-        "avg_completion_time": "10h 10m"
+        "avg_completion_time": "10h 10m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "axon-maestro",
@@ -11570,7 +11626,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "backend-architect",
@@ -11590,7 +11647,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "codex-rescue",
@@ -11610,7 +11668,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "davinci",
@@ -11630,7 +11689,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "devops-architect",
@@ -11650,7 +11710,8 @@
         "rework_rounds": 6,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 4863,
-        "avg_completion_time": "1h 21m"
+        "avg_completion_time": "1h 21m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "devops-architect",
@@ -11670,7 +11731,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": 704974,
-        "avg_completion_time": "8d 3h"
+        "avg_completion_time": "8d 3h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "devops-architect",
@@ -11690,7 +11752,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 669552,
-        "avg_completion_time": "7d 17h"
+        "avg_completion_time": "7d 17h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "feynman",
@@ -11710,7 +11773,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "heimdall",
@@ -11730,7 +11794,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "heimdall",
@@ -11750,7 +11815,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "heimdall",
@@ -11770,7 +11836,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "janus-caledon",
@@ -11790,7 +11857,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 8598,
-        "avg_completion_time": "2h 23m"
+        "avg_completion_time": "2h 23m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "livery-pursuivant",
@@ -11810,7 +11878,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mcp-developer",
@@ -11830,7 +11899,8 @@
         "rework_rounds": 6,
         "avg_review_iterations": "1.33",
         "avg_completion_seconds": 5708,
-        "avg_completion_time": "1h 35m"
+        "avg_completion_time": "1h 35m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mimir",
@@ -11850,7 +11920,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "mimir",
@@ -11870,7 +11941,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "montaigne",
@@ -11890,7 +11962,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "montaigne",
@@ -11910,7 +11983,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "myelind-maestro",
@@ -11930,7 +12004,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "observability-engineer",
@@ -11950,7 +12025,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "powershell-7-expert",
@@ -11970,7 +12046,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "powershell-module-architect",
@@ -11990,7 +12067,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "react-expert",
@@ -12010,7 +12088,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "1.80",
         "avg_completion_seconds": 6720,
-        "avg_completion_time": "1h 52m"
+        "avg_completion_time": "1h 52m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "repo-weaver",
@@ -12030,7 +12109,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "repo-weaver",
@@ -12050,7 +12130,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "runtime-pursuivant",
@@ -12070,7 +12151,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "saga",
@@ -12090,7 +12172,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "saga",
@@ -12110,7 +12193,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "security-engineer",
@@ -12130,7 +12214,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "2.29",
         "avg_completion_seconds": 131419,
-        "avg_completion_time": "1d 12h"
+        "avg_completion_time": "1d 12h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "showcase-architect",
@@ -12150,7 +12235,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 7131,
-        "avg_completion_time": "1h 58m"
+        "avg_completion_time": "1h 58m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "sidero-vulture",
@@ -12170,7 +12256,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -12190,7 +12277,8 @@
         "rework_rounds": 1,
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "synapse-advisor",
@@ -12210,7 +12298,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "testwright-maestro",
@@ -12230,7 +12319,8 @@
         "rework_rounds": 2,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 255661,
-        "avg_completion_time": "2d 23h"
+        "avg_completion_time": "2d 23h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-doctor",
@@ -12250,7 +12340,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-doctor",
@@ -12270,7 +12361,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-horologist",
@@ -12290,7 +12382,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-mentor",
@@ -12310,7 +12403,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 696,
-        "avg_completion_time": "11m 36s"
+        "avg_completion_time": "11m 36s",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-mentor",
@@ -12330,7 +12424,8 @@
         "rework_rounds": 5,
         "avg_review_iterations": "4.00",
         "avg_completion_seconds": 245584,
-        "avg_completion_time": "2d 20h"
+        "avg_completion_time": "2d 20h",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "the-scenographer",
@@ -12350,7 +12445,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": "1.00",
         "avg_completion_seconds": 79367,
-        "avg_completion_time": "22h 2m"
+        "avg_completion_time": "22h 2m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "turing",
@@ -12370,7 +12466,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "typescript-expert",
@@ -12390,7 +12487,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "unmapped",
@@ -12410,7 +12508,8 @@
         "rework_rounds": 3,
         "avg_review_iterations": "2.00",
         "avg_completion_seconds": 70008,
-        "avg_completion_time": "19h 26m"
+        "avg_completion_time": "19h 26m",
+        "project_name": "myelindrite"
       },
       {
         "agent_persona": "verity-vulture",
@@ -12430,7 +12529,8 @@
         "rework_rounds": 0,
         "avg_review_iterations": null,
         "avg_completion_seconds": null,
-        "avg_completion_time": null
+        "avg_completion_time": null,
+        "project_name": "myelindrite"
       }
     ],
     "returned": 100,
