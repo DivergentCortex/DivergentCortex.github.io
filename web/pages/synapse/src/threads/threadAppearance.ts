@@ -12,6 +12,10 @@ const providerTokens: Record<string, string> = {
   'openai/codex': 'var(--cortex-seat-codex)',
   'google/gemini': 'var(--cortex-seat-gemini)',
   'xai/grok': 'var(--cortex-seat-grok)',
+  claude: 'var(--cortex-seat-claude)',
+  codex: 'var(--cortex-seat-codex)',
+  gemini: 'var(--cortex-seat-gemini)',
+  grok: 'var(--cortex-seat-grok)',
 }
 export function projectColor(project_name: string | null): string {
   return (project_name && projectTokens[project_name.toLowerCase().replace(/\s+/g, '-')]) || 'var(--cortex-project-fallback)'

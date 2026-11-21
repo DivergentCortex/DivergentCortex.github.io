@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.057] - Pop-outs stylesheet and scoreboard, system layouts from the mockup
+### Pop-outs stylesheet and scoreboard, system layouts from the mockup
+
+Added src/styles/popouts.css with every layout declaration of Synapse Pop-outs.dc.html that Foundation has no class for (synapse-popouts__*; no colour literals, all other classes in that mockup are Foundation classes and are used by name). The Agent performance board now uses the mockup column labels, output meter, provider colour and the supplied first_pass_band and no_task_band tones; the System board uses the mockup section heading, row title and tag layout. Shared provider colours also accept the short provider names the scoreboard carries.
+
 ## [2026.11.20.056] - Synapse project list narrowed to the best-supported projects
 ### Synapse project list narrowed to the best-supported projects
 

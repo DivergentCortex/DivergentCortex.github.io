@@ -1,0 +1,42 @@
+/* Layout declarations from Synapse Pop-outs.dc.html that Foundation has no class for. Every other class in that mockup is a Foundation class and is used by its Foundation name. */
+
+.synapse-popouts__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cortex-space-sm); flex: none; }
+.synapse-popouts__split { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
+.synapse-popouts__conversation { flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
+.synapse-popouts__aside { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.synapse-popouts__column { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.synapse-popouts__card--wide { flex: 1 1 380px; }
+.synapse-popouts__card-body { padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
+.synapse-popouts__actions { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
+.synapse-popouts__feed-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-popouts__feed-text { flex: 1 1 240px; }
+
+.synapse-popouts__milestone-progress { width: 40%; }
+.synapse-popouts__milestone-meter { margin-block-start: var(--cortex-space-sm); }
+.synapse-popouts__nowrap { white-space: nowrap; }
+
+.synapse-popouts__fixed { flex: none; }
+.synapse-popouts__score-bar { width: 22%; }
+.synapse-popouts__score-meter { display: flex; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-popouts__score-meter .cortex-meter { flex: 1 0 120px; }
+.synapse-popouts__score-value { flex: none; min-inline-size: 9ch; text-align: end; white-space: nowrap; }
+
+.synapse-popouts__section-head { display: flex; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-popouts__section-title { margin: 0; font-family: var(--cortex-font-display); font-weight: 400; font-size: 1.25rem; color: var(--cortex-panel-ink); }
+.synapse-popouts__row-head { align-items: center; }
+.synapse-popouts__row-title { font-family: var(--cortex-font-sans); font-size: 0.9375rem; }
+.synapse-popouts__row-title--wrap { white-space: normal; }
+.synapse-popouts__row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.synapse-popouts__row-tags-spacer { flex: 1; }
+
+.synapse-popouts__cells { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }
+.synapse-popouts__set-by { overflow-wrap: anywhere; }
+.synapse-popouts__setting-help { -webkit-line-clamp: unset; line-clamp: unset; color: var(--cortex-steel); }
+.synapse-popouts__setting-text { max-width: 640px; }
+.synapse-popouts__setting-number { max-width: 160px; }
+.synapse-popouts__setting-toggle { align-self: flex-start; }
+.synapse-popouts__research-row { --row-hue: var(--cortex-data-frost); }
+
+.synapse-popouts__foot-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm) var(--cortex-space-md); }
+.synapse-popouts__foot-note { flex: 1 1 260px; }
+.synapse-popouts__toolbar-spacer { flex: 1; }
