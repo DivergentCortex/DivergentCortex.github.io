@@ -6,7 +6,7 @@ This collection does not replace the showcase's own architecture, configuration,
 
 ## Current operator direction
 
-- Each page has its own help configuration. It defines the card's help text, request or route reference, parameters, field bindings and presentation options. A shared Foundation modal renders it.
+- Each page has its own customizable help configuration. It defines the card's help text, request or route reference, parameters, field bindings and presentation options. The Synapse help config currently carries explanatory detail while views and captures are being completed. As supporting data and operands become available through the API, bind to the returned fields; keep user-facing wording in page configuration. View compliance is not yet established. A shared Foundation modal renders the help.
 - The card and its help use the same returned row. Providers return computed results with the operands needed to explain them. Aggregate rows include their count and covered range; state rows include the measured value and threshold. A series can show a selected row or a clearly labeled example row.
 - Help leads with a plain-language answer containing returned values, then the source and freshness; technical details are closed by default. Formula text can be shown with column names and with returned values substituted. The page substitutes text and does not calculate the result.
 - The five card kinds in the current card record are value, derived, aggregate, state and series. A missing value is not reported, not invented or replaced with zero.
@@ -15,7 +15,7 @@ This collection does not replace the showcase's own architecture, configuration,
 
 ## Current Synapse showcase changes to transfer
 
-The design and interaction notes below describe intended Synapse behavior. Design and build the React and TypeScript application in this showcase first, using Vite, shared Foundation and the six consolidated local captures. Once verified, copy the same page code to Visage and use the matching live endpoints there. The local React Synapse implementation has not yet been verified. Historical mockups are references only.
+The design and interaction notes below describe intended Synapse behavior. Design and build the React and TypeScript application in this showcase first, using Vite, shared Foundation and the six consolidated local captures. Once verified, copy the same page code to Visage and use the matching live endpoints there. The local React Synapse implementation has not yet been verified. The existing mockups are the design and interaction baseline; preserve their established appearance while replacing their runtime.
 
 ### Source map and implementation boundary
 
