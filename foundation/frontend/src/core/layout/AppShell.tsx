@@ -3,6 +3,14 @@ import { Layers } from 'lucide-react'
 import { ArrivalVeil } from './ArrivalVeil'
 import './AppShell.css'
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elementName: string]: any
+    }
+  }
+}
+
 export interface AppShellPage { path: string; title: string }
 
 interface AppShellProps {
