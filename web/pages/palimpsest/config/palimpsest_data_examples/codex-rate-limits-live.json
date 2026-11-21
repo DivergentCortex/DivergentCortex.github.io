@@ -3,11 +3,11 @@
   "rows": [
     {
       "session_id": "01a1fcdc-bace-7be0-8871-ab0b974985db",
-      "sampled_at": "2026-11-21T14:52:18.388Z",
-      "sampled_at_local": "2026-11-21 06:52:18",
-      "sampled_age_seconds": 822,
+      "sampled_at": "2026-11-21T15:44:31.363Z",
+      "sampled_at_local": "2026-11-21 07:44:31",
+      "sampled_age_seconds": 945,
       "rate_limit_plan_type": "prolite",
-      "rate_limit_primary_used_percent": 57,
+      "rate_limit_primary_used_percent": 58,
       "rate_limit_primary_window_minutes": 10080,
       "rate_limit_primary_resets_at": "2026-11-25T14:27:37.000Z",
       "rate_limit_primary_resets_at_local": "2026-11-25 06:27:37",
