@@ -1,0 +1,40 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import './OverviewModal.css'
+
+/** An overview leaves the surrounding site navigation available. */
+export function OverviewDialog({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const close = useRef(onClose)
+  close.current = onClose
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') { event.preventDefault(); close.current() }
+    }
+    function onPointer(event: PointerEvent) {
+      const target = event.target
+      if (!(target instanceof Element) || panel.current?.contains(target)) return
+      if (target.closest('.app-shell__sidebar, .app-shell__header')) return
+      close.current()
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer, true)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer, true)
+    }
+  }, [])
+
+  return <>
+    <div className="cortex-overview-backdrop" data-pass-through="" aria-hidden="true" />
+    <div ref={panel} className="cortex-overview" role="dialog" aria-labelledby="overview-title">
+      <div className="cortex-overview__head">
+        <h2 className="cortex-overview__title" id="overview-title">{title}</h2>
+        <div className="cortex-overview__tools">
+          <button className="cortex-overview__close" type="button" onClick={onClose} aria-label="Close">×</button>
+        </div>
+      </div>
+      <div className="cortex-overview__body">{children}</div>
+    </div>
+  </>
+}
