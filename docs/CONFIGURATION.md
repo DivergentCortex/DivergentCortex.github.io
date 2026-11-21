@@ -41,6 +41,6 @@ Palimpsest's [historical sample inventory](VISAGE_INSTRUCTIONS.md) records captu
 
 Earlier cleanup and capture notes do not establish that the current files are safe to publish or that any particular response is present. Preserve the captured data unchanged during documentation work. Review the current files separately before any public deployment.
 
-The files under `web/config/` whose names begin with `gemini_demo_idea_` are drafts and are not the Synapse configuration loaded by the pages. Check the relevant area README and the actual page before changing a configuration contract.
+Check the relevant area configuration and the consuming page before changing a data contract.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the page and data boundaries and [INDEX.md](INDEX.md) for the design specifications.

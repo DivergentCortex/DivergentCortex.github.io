@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.076] - Correct current card help file inventory
+Correct current card help file inventory
+
+Distinguish the Synapse legacy labels file from the Palimpsest strings file.
+
 ## [2026.11.20.075] - Synapse mockup loads the config JSON as it is now
 Synapse mockup loads the config JSON as it is now
 
