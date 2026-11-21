@@ -71,7 +71,7 @@ export function SynapseWorkspace() {
               <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path} title={project.project_path}
                 onClick={() => setProjectPath(project.project_path)}>
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
-                <span className="cortex-watch-project__name">{project.display_name ?? project.project_path.split('/').filter(Boolean).at(-1) ?? project.project_path}</span>
+                <span className="cortex-watch-project__name">{project.display_name ?? project.project_path}</span>
               </button>
               <span className="cortex-watch-project__states">{(['working', 'stalled', 'idle'] as const).map(status => { const label = watchBarLabels[status]; return <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? project.project_path}`} title={`${label} agents: ${project.demo_status?.[status] ?? 'not supplied'}`} onClick={() => { setFleetScope({ project_path: project.project_path, activity: status }); setModal('fleet') }}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{project.demo_status?.[status] ?? NOT_REPORTED}</span><span className="cortex-watch-project__state-label">{label}</span></button> })}</span>
             </div>)}
