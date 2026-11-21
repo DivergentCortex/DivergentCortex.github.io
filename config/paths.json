@@ -20,106 +20,106 @@
       "message_module": "web/pages/synapse/mockup/synapse-messages.mjs",
       "status_glyphs": {
         "working": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/working.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/working.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/working.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/working.still.svg"
         },
         "reviewing": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/reviewing.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/reviewing.still.svg"
         },
         "idle": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/idle.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/idle.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/idle.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/idle.still.svg"
         },
         "stuck": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/stalled.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/stalled.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/stalled.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/stalled.still.svg"
         },
         "stalling": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/attention.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/attention.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/attention.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/attention.still.svg"
         },
         "unknown": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/offline.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/offline.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/status/offline.svg",
+          "still": "foundation/frontend/src/core/components/icons/status/offline.still.svg"
         }
       },
       "task_glyphs": {
         "states": {
           "open": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/queued.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/queued.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/queued.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/queued.still.svg"
           },
           "in_progress": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/working.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/working.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/working.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/working.still.svg"
           },
           "review": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/reviewing.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/reviewing.still.svg"
           },
           "reviewing": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/reviewing.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/reviewing.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/reviewing.still.svg"
           },
           "rework": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/rework.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/rework.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/rework.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/rework.svg"
           },
           "resolved": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/completed.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/completed.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/completed.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/completed.svg"
           }
         },
         "flags": {
           "attention": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/attention.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/attention.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/attention.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/attention.still.svg"
           },
           "rework": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/rework.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/rework.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/rework.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/rework.svg"
           },
           "offline": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/offline.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/offline.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/offline.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/offline.still.svg"
           },
           "stuck": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/stalled.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/stalled.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/stalled.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/stalled.still.svg"
           },
           "blocked": {
-            "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/blocked.svg",
-            "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-0/blocked.still.svg"
+            "animated": "foundation/frontend/src/core/components/icons/status/blocked.svg",
+            "still": "foundation/frontend/src/core/components/icons/status/blocked.still.svg"
           }
         }
       },
       "fleet_icons": {
         "moving": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/moving.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/moving.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/utility/moving.svg",
+          "still": "foundation/frontend/src/core/components/icons/utility/moving.still.svg"
         },
         "static": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/static.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/static.svg"
+          "animated": "foundation/frontend/src/core/components/icons/utility/static.svg",
+          "still": "foundation/frontend/src/core/components/icons/utility/static.svg"
         },
         "no_capture": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/noCapture.svg"
+          "animated": "foundation/frontend/src/core/components/icons/utility/noCapture.svg",
+          "still": "foundation/frontend/src/core/components/icons/utility/noCapture.svg"
         },
         "heartbeat": {
-          "animated": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/heartbeat.svg",
-          "still": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/heartbeat.still.svg"
+          "animated": "foundation/frontend/src/core/components/icons/utility/heartbeat.svg",
+          "still": "foundation/frontend/src/core/components/icons/utility/heartbeat.still.svg"
         }
       },
       "provider_icons": {
-        "claude": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/claude.svg",
-        "codex": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/codex.svg",
-        "gemini": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/gemini.svg",
-        "grok": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/grok.svg",
-        "deepseek": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/providers/deepseek.svg"
+        "claude": "foundation/frontend/src/core/components/icons/providers/claude.svg",
+        "codex": "foundation/frontend/src/core/components/icons/providers/codex.svg",
+        "gemini": "foundation/frontend/src/core/components/icons/providers/gemini.svg",
+        "grok": "foundation/frontend/src/core/components/icons/providers/grok.svg",
+        "deepseek": "foundation/frontend/src/core/components/icons/providers/deepseek.svg"
       },
-      "task_empty_icon": "foundation/frontend/src/core/components/animated-icons/visage-icon-set-attempt-4/utility/task.svg"
+      "task_empty_icon": "foundation/frontend/src/core/components/icons/utility/task.svg"
     },
     "myelindrite": {
       "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",
