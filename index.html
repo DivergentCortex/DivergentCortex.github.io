@@ -73,10 +73,11 @@ class Component extends DCLogic {
       })
       .then(config => {
         if (!Array.isArray(config.portal?.doors) || !config.portal.doors.length) throw new Error('No doors configured');
+        const portalBase = new URL('web/pages/portal/', window.location.href);
         const doors = config.portal.doors.map(door => {
           const style = DOOR_STYLES[door.light];
-          if (!door.id || !door.display_name || !door.action || !door.mockup || !style) throw new Error('Invalid door configuration');
-          return { key: door.id, name: door.display_name, action: door.action, url: door.mockup, ...style };
+          if (!door.id || !door.display_name || !door.action || !door.href || !style) throw new Error('Invalid door configuration');
+          return { key: door.id, name: door.display_name, action: door.action, url: new URL(door.href, portalBase).href, ...style };
         });
         if (this.mounted) this.setState({ doors, siteName: config.site?.name || '', tagline: config.portal.tagline || '' });
       })
