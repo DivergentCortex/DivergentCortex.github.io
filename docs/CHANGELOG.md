@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.092] - Watch mockup Tasks read the config keys directly
+Watch mockup Tasks read the config keys directly
+
+Synapse Watch.dc.html reads the task list and task details by the config keys (task_id, project_name, status, owner_id, priority, description, needs_operator, review_attempts, last_activity_age, creator_id, revision_seq, queue_position, created_at, completed_at, artifact_path) and the ledger and status history from tasks.json detail by their own keys. The adapter no longer builds task rows.
+
 ## [2026.11.20.091] - Watch mockup Fleet and agents read the config keys directly
 Watch mockup Fleet and agents read the config keys directly
 

@@ -861,6 +861,7 @@ let ADVISOR_ATTENTION = []; // from ../config (see config/README.md)
 let ADVISOR_AUTHORITY = []; // from ../config (see config/README.md)
 const isAdv = m => m.from === ADVISOR || m.to === ADVISOR;
 let TASKS = []; // from ../config (see config/README.md)
+let TASK_DETAILS = {}; // from ../config/tasks.json detail
 const TST = {
   open: ['open', '#ADA9C4', 'transparent', '#3B3B50'], claimed: ['claimed', '#C4A8FF', '#1B0F2E', 'rgba(123,63,224,0.6)'], in_progress: ['in progress', '#C4A8FF', 'rgba(123,63,224,0.3)', 'rgba(155,107,255,0.6)'],
   review: ['in review', '#5EE7FF', 'rgba(94,231,255,0.1)', 'rgba(94,231,255,0.5)'], reviewing: ['reviewing', '#5EE7FF', 'rgba(94,231,255,0.2)', 'rgba(94,231,255,0.6)'], documentation: ['documentation', '#ADA9C4', '#1F1F2B', '#4A5470'],
@@ -902,7 +903,7 @@ function applySynapseConfig(c, messages) {
   AGENTS = c.agents.roster.items; AGENT_DETAILS = c.agents.agent_details || {}; PROV = Object.fromEntries(AGENTS.map(a => [a.agent_id, a.provider]));
   ADVISOR = ''; ADVISOR_SEAT = {}; ADVISOR_ATTENTION = c['legacy.popouts'].advisor.attention; ADVISOR_AUTHORITY = c['legacy.popouts'].advisor.authority.map(x => [x.key, x.label]);
   SKILLS = []; MCPS = []; HISTORY = [];
-  TASKS = c.shaped.tasks.tasks; EFFICIENCY = c.shaped.tasks.efficiency; TASK_LABELS = c['legacy.strings'].tasks; FLEET_LABELS = { pause_motion: c['legacy.strings'].fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c['legacy.strings'].fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c['legacy.strings'].fleet?.providers || {}, actions: c['legacy.strings'].fleet?.actions || [], task_stages: c['legacy.strings'].fleet?.task_stages || {}, skill_delivery: c['legacy.strings'].fleet?.skill_delivery || {}, watch_bar: c['legacy.strings'].fleet?.watch_bar || {} }; EFFICIENCY_LABELS = c['legacy.strings'].efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
+  TASKS = c.tasks.list.items.concat(Object.values(c.tasks.detail).map(detail => detail.task).filter(task => !c.tasks.list.items.some(item => item.task_id === task.task_id))); TASK_DETAILS = c.tasks.detail; EFFICIENCY = c.shaped.tasks.efficiency; TASK_LABELS = c['legacy.strings'].tasks; FLEET_LABELS = { pause_motion: c['legacy.strings'].fleet?.pause_motion || DEFAULT_FLEET_LABELS.pause_motion, resume_motion: c['legacy.strings'].fleet?.resume_motion || DEFAULT_FLEET_LABELS.resume_motion, providers: c['legacy.strings'].fleet?.providers || {}, actions: c['legacy.strings'].fleet?.actions || [], task_stages: c['legacy.strings'].fleet?.task_stages || {}, skill_delivery: c['legacy.strings'].fleet?.skill_delivery || {}, watch_bar: c['legacy.strings'].fleet?.watch_bar || {} }; EFFICIENCY_LABELS = c['legacy.strings'].efficiency; EFFICIENCY_HELP = c['help.config'].efficiency;
   MSGS = messages.shapeMsgs(c.shaped.messages.messages.map(m => [m.id, m.p, m.from, m.to, m.kind, m.topic, m.body, m.time, m.flags || {}]));
   THREAD_TOPICS = messages.shapeTopics(c.shaped.messages.thread_topics.map(x => [x.project, x.topic, x.thread_message_count, x.last_posted_at]));
 }
@@ -1081,8 +1082,8 @@ class Component extends DCLogic {
     const statusGlyph = glyph ? glyph[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
     const provider = FLEET_LABELS.providers?.[a.provider] || { glyph: '?', label: a.provider || 'not reported' };
     const taskRefs = (AGENT_DETAILS[a.agent_id]?.tasks?.items || []).map(ref => {
-      const current = this.state.tasks.find(t => String(t.id) === String(ref.task_id));
-      const taskStatus = current ? current.st : ref.status;
+      const current = this.state.tasks.find(t => String(t.task_id) === String(ref.task_id));
+      const taskStatus = current ? current.status : ref.status;
       const pair = TASK_STATE_GLYPH_URLS[taskStatus];
       const status = TST[taskStatus]?.[0] || 'not reported';
       const glyph = pair ? pair[this.state.fleetMotionPaused ? 'still' : 'animated'] : '';
@@ -1116,15 +1117,15 @@ class Component extends DCLogic {
       tileTitle: `${a.agent_id} · ${a.activity === 'unknown' ? 'no signal' : a.activity + ' ' + a.last_seen_display} · ${a.task || 'no task claimed'}`
     };
   }
-  attnTasks() { const st = this.state; return st.tasks.filter(t => st.projects.includes(t.p) && this.taskIssues(t).length); }
+  attnTasks() { const st = this.state; return st.tasks.filter(t => st.projects.includes(t.project_name) && this.taskIssues(t).length); }
   taskIssues(t) {
     const out = [], live = ['claimed', 'in_progress', 'review', 'reviewing', 'documentation', 'sync'];
-    if (t.needsOp) out.push(['operator action', '#FF8FA3', '#380F18', 'attention']);
-    if (t.st === 'rework') out.push([t.attempts ? `rework · ${t.attempts} attempt${t.attempts > 1 ? 's' : ''}` : 'rework', '#FFC93D', '#31250B', 'rework']);
-    if (t.st === 'invalid') out.push(['invalid, still open', '#FF8FA3', '#380F18', 'attention']);
-    if (t.offline && live.includes(t.st)) out.push(['owner offline ' + t.age, '#FFC93D', '#31250B', 'offline']);
-    if (t.stuckOwner && live.includes(t.st)) out.push(['owner stuck', '#FF8FA3', '#380F18', 'stuck']);
-    if (t.dup && this.state.tasks.some(x => x.id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.st)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
+    if (t.needs_operator) out.push(['operator action', '#FF8FA3', '#380F18', 'attention']);
+    if (t.status === 'rework') out.push([t.review_attempts ? `rework · ${t.review_attempts} attempt${t.review_attempts > 1 ? 's' : ''}` : 'rework', '#FFC93D', '#31250B', 'rework']);
+    if (t.status === 'invalid') out.push(['invalid, still open', '#FF8FA3', '#380F18', 'attention']);
+    if (t.offline && live.includes(t.status)) out.push(['owner offline ' + t.last_activity_age, '#FFC93D', '#31250B', 'offline']);
+    if (t.stuckOwner && live.includes(t.status)) out.push(['owner stuck', '#FF8FA3', '#380F18', 'stuck']);
+    if (t.dup && this.state.tasks.some(x => x.task_id === t.dup) && !['superseded', 'retired', 'resolved'].includes(t.status)) out.push(['possible duplicate of #' + t.dup, '#5EE7FF', 'rgba(94,231,255,0.1)']);
     return out;
   }
   closeAgentAction() { clearTimeout(this.skillDeliveryTimer); this.setState({ cmdDialogOpen: false, cmdPhase: 'compose', cmdResults: [], relieveArmed: false, cmdNote: '' }); if (this.agentActionReturnFocus?.isConnected) this.agentActionReturnFocus.focus(); }
@@ -1134,49 +1135,49 @@ class Component extends DCLogic {
   taskActionKey(e) { if (e.key !== 'Tab') return; const items = [...e.currentTarget.querySelectorAll('button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]')]; if (!items.length) { e.preventDefault(); return; } const first = items[0], last = items[items.length - 1]; if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
   stepTask(d) { const o = this.taskOrder || [], i = o.indexOf(this.state.taskDrill); if (o.length && i >= 0) this.setState({ taskDrill: o[(i + d + o.length) % o.length], specEdit: null, metaEdit: null, taskArmed: false, taskNote: '', ledgerExp: [] }); }
   taskDrillVals(t, shown) {
-    const st = this.state, S = TST[t.st], hue = HUE[t.p] || '#9B6BFF';
+    const st = this.state, S = TST[t.status], hue = HUE[t.project_name] || '#9B6BFF';
     const rgba = (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; };
-    const rev = t.rev || 0, i = shown.findIndex(x => x.id === t.id);
-    const creator = t.creator || 'synapse-advisor-i21';
+    const rev = t.revision_seq || 0, i = shown.findIndex(x => x.task_id === t.task_id);
+    const creator = t.creator_id || 'synapse-advisor-i21';
     const who = id => id ? { value: id, color: SEAT[PROV[id]] || '#D6D6E6', dot: SEAT[PROV[id]] || '#C4A8FF', set: true } : { value: 'none recorded', color: '#5C5C78', dot: 'transparent', set: false };
-    const STEPS = [['built by', creator], ['owner', t.owner], ['review', t.reviewer], ['documentation', t.st === 'documentation' ? t.owner : null], ['sync', t.st === 'sync' ? t.owner : null], ['resolved', t.st === 'resolved' ? (t.resolved_at || t.age + ' ago') : null]];
+    const STEPS = [['built by', creator], ['owner', t.owner_id], ['review', t.reviewer], ['documentation', t.status === 'documentation' ? t.owner_id : null], ['sync', t.status === 'sync' ? t.owner_id : null], ['resolved', t.status === 'resolved' ? (t.completed_at || t.last_activity_age + ' ago') : null]];
     const steps = STEPS.map(([l, v], k) => { const w = k === 5 ? (v ? { value: v, color: '#3DFFB0', dot: '#3DFFB0', set: true } : { value: 'not resolved', color: '#5C5C78', dot: 'transparent', set: false }) : who(v);
       return { label: l, value: w.value, color: w.color, dot: w.set ? w.dot : 'transparent', glow: w.set ? '0 0 8px ' + w.dot : 'inset 0 0 0 1.5px #3B3B50', rail: k === 5 ? 'transparent' : 'rgba(214,214,230,0.08)' }; });
-    const L = (t.ledger || [['R', 0, 'Specification (initial)', creator, t.created || '2026-11-14 09:10:00', '']]).concat((st.taskHist[t.id] || []).map((x, k) => ['B', k + 1, 'Operator · ' + x.split(' · ')[1], 'you', 'just now', x]));
-    const types = [...new Set(L.map(l => l[0]))];
+    const L = (t.ledger || TASK_DETAILS[t.task_id]?.ledger_bundle?.ledger || [{ type: 'R', revision_seq: 0, title: 'Specification (initial)', author_id: creator, created_at: t.created_at || '2026-11-14 09:10:00', summary: '' }]).concat((st.taskHist[t.task_id] || []).map((x, k) => ({ type: 'B', revision_seq: k + 1, title: 'Operator · ' + x.split(' · ')[1], author_id: 'you', created_at: 'just now', summary: x })));
+    const types = [...new Set(L.map(l => l.type))];
     const lf = types.includes(st.ledgerF) ? st.ledgerF : 'all';
-    const shownL = L.map((l, k) => ({ l, k })).filter(({ l }) => lf === 'all' || l[0] === lf);
+    const shownL = L.map((l, k) => ({ l, k })).filter(({ l }) => lf === 'all' || l.type === lf);
     const e = st.specEdit, m = st.metaEdit;
     const setE = (k, v) => this.setState(s => ({ specEdit: { ...s.specEdit, [k]: v } }));
-    const upd = fn => this.setState(s => ({ tasks: s.tasks.map(x => x.id === t.id ? fn(x) : x) }));
+    const upd = fn => this.setState(s => ({ tasks: s.tasks.map(x => x.task_id === t.task_id ? fn(x) : x) }));
     const tog = (open, k) => this.setState(s => ({ ledgerExp: open ? s.ledgerExp.filter(x => x !== k) : [...s.ledgerExp, k] }));
     return {
-      idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, hueBg: rgba(hue, 0.14),
+      idLabel: '#' + t.task_id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.project_name, hue, hueBg: rgba(hue, 0.14),
       lane: t.lane || 'none', milestone: t.milestone || 'unassigned', rev: 'R' + rev, nextRev: 'R' + (rev + 1),
       flags: this.taskIssues(t).map(([l, c, b]) => ({ label: l, color: c, bg: b })),
       pos: i >= 0 ? `${i + 1} / ${shown.length}` : '', prev: () => this.stepTask(-1), next: () => this.stepTask(1),
       back: () => this.setState({ taskDrill: null, specEdit: null, metaEdit: null, taskArmed: false, taskNote: '' }),
-      steps, transfers: t.transfers ? t.transfers + ' recorded' : 'none recorded', hasStatusHistory: !!t.status_history?.length, statusHistory: (t.status_history || []).map(h => ({ previous: TST[h.previous_status]?.[0] || h.previous_status, next: TST[h.new_status]?.[0] || h.new_status, at: h.changed_at })),
+      steps, transfers: t.transfers ? t.transfers + ' recorded' : 'none recorded', hasStatusHistory: !!TASK_DETAILS[t.task_id]?.status_history?.status_history?.length, statusHistory: (TASK_DETAILS[t.task_id]?.status_history?.status_history || []).map(h => ({ previous: TST[h.previous_status]?.[0] || h.previous_status, next: TST[h.new_status]?.[0] || h.new_status, at: h.changed_at })),
       hasContext: !!(t.blocker || t.next), hasBlocker: !!t.blocker, blocker: t.blocker || '', hasNext: !!t.next, nextStep: t.next || '',
-      desc: t.desc,
-      specFacts: [['artifact', t.artifact || 'not recorded'], ['change kind', t.kind || 'not recorded'], ['test evidence', t.evidence || 'not recorded']].map(([l, v]) => ({ label: l, value: v, color: /not recorded/.test(v) ? '#5C5C78' : '#D6D6E6' })),
+      desc: t.description,
+      specFacts: [['artifact', t.artifact_path || 'not recorded'], ['change kind', t.kind || 'not recorded'], ['test evidence', t.evidence || 'not recorded']].map(([l, v]) => ({ label: l, value: v, color: /not recorded/.test(v) ? '#5C5C78' : '#D6D6E6' })),
       notEditingSpec: !e, isEditingSpec: !!e,
-      editSpec: () => this.setState({ specEdit: { title: t.title, desc: t.desc, artifact: t.artifact || '', kind: t.kind || KINDS[0], evidence: t.evidence || '' } }),
+      editSpec: () => this.setState({ specEdit: { title: t.title, desc: t.description, artifact: t.artifact_path || '', kind: t.kind || KINDS[0], evidence: t.evidence || '' } }),
       cancelSpec: () => this.setState({ specEdit: null }),
       eTitle: e ? e.title : '', eDesc: e ? e.desc : '', eArtifact: e ? e.artifact : '', eKind: e ? e.kind : '', eEvidence: e ? e.evidence : '', kinds: KINDS,
       onETitle: ev => setE('title', ev.target.value), onEDesc: ev => setE('desc', ev.target.value), onEArtifact: ev => setE('artifact', ev.target.value), onEKind: ev => setE('kind', ev.target.value), onEEvidence: ev => setE('evidence', ev.target.value),
       saveSpecLabel: 'Create revision R' + (rev + 1),
-      saveSpec: () => { if (!e || !e.title.trim()) return; upd(x => ({ ...x, title: e.title.trim(), desc: e.desc, artifact: e.artifact.trim(), kind: e.kind, evidence: e.evidence.trim(), rev: rev + 1, ledger: (x.ledger || [['R', 0, 'Specification (initial)', creator, x.created || '2026-11-14 09:10:00', '']]).concat([['R', rev + 1, 'Specification (operator revision)', 'you', 'just now', '']]) })); this.setState({ specEdit: null, taskNote: `Created R${rev + 1} for #${t.id}. R${rev} is unchanged in the ledger.` }); },
+      saveSpec: () => { if (!e || !e.title.trim()) return; upd(x => ({ ...x, title: e.title.trim(), description: e.desc, artifact_path: e.artifact.trim(), kind: e.kind, evidence: e.evidence.trim(), revision_seq: rev + 1, ledger: (x.ledger || TASK_DETAILS[x.task_id]?.ledger_bundle?.ledger || [{ type: 'R', revision_seq: 0, title: 'Specification (initial)', author_id: creator, created_at: x.created_at || '2026-11-14 09:10:00', summary: '' }]).concat([{ type: 'R', revision_seq: rev + 1, title: 'Specification (operator revision)', author_id: 'you', created_at: 'just now', summary: '' }]) })); this.setState({ specEdit: null, taskNote: `Created R${rev + 1} for #${t.task_id}. R${rev} is unchanged in the ledger.` }); },
       notEditingMeta: !m, isEditingMeta: !!m, lanes: LANES,
       editMeta: () => this.setState({ metaEdit: { lane: t.lane || 'none', milestone: t.milestone || '' } }), cancelMeta: () => this.setState({ metaEdit: null }),
       mLane: m ? m.lane : '', mMilestone: m ? m.milestone : '',
       onMLane: ev => this.setState(s => ({ metaEdit: { ...s.metaEdit, lane: ev.target.value } })), onMMilestone: ev => this.setState(s => ({ metaEdit: { ...s.metaEdit, milestone: ev.target.value } })),
-      saveMeta: () => { upd(x => ({ ...x, lane: m.lane, milestone: m.milestone.trim() })); this.setState({ metaEdit: null, taskNote: `Saved lane and milestone for #${t.id}. No revision created.` }); },
-      facts: [['priority', 'P' + t.prio], ['queue', t.queue != null ? String(t.queue) : 'not queued'], ['review attempts', String(t.attempts || 0)], ['created', t.created || 'not recorded'], ['last activity', t.age === 'now' ? 'now' : t.age + ' ago'], ['creator', creator]].map(([l, v]) => ({ label: l, value: v, color: /not /.test(v) ? '#5C5C78' : '#D6D6E6' })),
+      saveMeta: () => { upd(x => ({ ...x, lane: m.lane, milestone: m.milestone.trim() })); this.setState({ metaEdit: null, taskNote: `Saved lane and milestone for #${t.task_id}. No revision created.` }); },
+      facts: [['priority', 'P' + t.priority], ['queue', t.queue_position != null ? String(t.queue_position) : 'not queued'], ['review attempts', String(t.review_attempts || 0)], ['created', t.created_at || 'not recorded'], ['last activity', t.last_activity_age === 'now' ? 'now' : t.last_activity_age + ' ago'], ['creator', creator]].map(([l, v]) => ({ label: l, value: v, color: /not /.test(v) ? '#5C5C78' : '#D6D6E6' })),
       ledgerLine: `${L.length} record${L.length === 1 ? '' : 's'} · append-only`,
       ledgerFilters: ['all'].concat(types).map(k => ({ label: k === 'all' ? 'all' : LTYPE[k][0], dot: k === 'all' ? '#8A8AA8' : LTYPE[k][1], on: lf === k ? 'true' : 'false', ...seg(lf === k), select: () => this.setState({ ledgerF: k }) })),
-      ledger: shownL.map(({ l, k }, j) => { const T = LTYPE[l[0]], open = st.ledgerExp.includes(k), long = (l[5] || '').length > 180;
-        return { code: l[0] + l[1], title: l[2], by: l[3], byColor: l[3] === 'you' ? '#FFB84F' : SEAT[PROV[l[3]]] || '#ADA9C4', at: l[4], body: l[5], hasBody: !!l[5], color: T[1], bg: T[2], ring: T[3],
+      ledger: shownL.map(({ l, k }, j) => { const T = LTYPE[l.type], open = st.ledgerExp.includes(k), long = (l.summary || '').length > 180;
+        return { code: l.type + l.revision_seq, title: l.title || l.label, by: l.author_id || l.reviewer_id, byColor: (l.author_id || l.reviewer_id) === 'you' ? '#FFB84F' : SEAT[PROV[l.author_id || l.reviewer_id]] || '#ADA9C4', at: l.created_at, body: l.summary, hasBody: !!l.summary, color: T[1], bg: T[2], ring: T[3],
           rail: j === shownL.length - 1 ? 'transparent' : 'rgba(214,214,230,0.08)', clamp: open || !long ? 'unset' : 3, expanded: long ? (open ? 'true' : 'false') : undefined,
           cursor: long ? 'pointer' : 'default', hint: long ? (open ? 'Click to collapse' : 'Click to read all') : '',
           toggle: () => long && tog(open, k), key: ev => long && (ev.key === 'Enter' || ev.key === ' ') && ev.target === ev.currentTarget && (ev.preventDefault(), tog(open, k)) }; })
@@ -1184,19 +1185,19 @@ class Component extends DCLogic {
   }
   taskVals() {
     const st = this.state, q = st.taskQuery.trim().toLowerCase();
-    const inP = st.tasks.filter(t => st.projects.includes(t.p));
-    const FIL = [['attention', 'needs attention', t => this.taskIssues(t).length > 0], ['in-flight', 'in flight', t => LANE['in-flight'].includes(t.st)], ['backlog', 'backlog', t => LANE.backlog.includes(t.st)], ['resolved', TASK_LABELS.filter_resolved || 'resolved', t => LANE.resolved.includes(t.st)], ['all', 'all', () => true]];
+    const inP = st.tasks.filter(t => st.projects.includes(t.project_name));
+    const FIL = [['attention', 'needs attention', t => this.taskIssues(t).length > 0], ['in-flight', 'in flight', t => LANE['in-flight'].includes(t.status)], ['backlog', 'backlog', t => LANE.backlog.includes(t.status)], ['resolved', TASK_LABELS.filter_resolved || 'resolved', t => LANE.resolved.includes(t.status)], ['all', 'all', () => true]];
     const fil = FIL.find(f => f[0] === st.taskFilter) || FIL[0];
-    const shown = inP.filter(fil[2]).filter(t => !q || ('#' + t.id + ' ' + t.title + ' ' + (t.owner || '')).toLowerCase().includes(q)).sort((a, b) => this.taskIssues(b).length - this.taskIssues(a).length || a.prio - b.prio || b.id - a.id);
-    const dT = st.taskDrill != null ? st.tasks.find(t => t.id === st.taskDrill) : null;
-    this.taskOrder = shown.map(t => t.id);
-    const sel = dT ? [dT.id] : st.taskSel.filter(id => st.tasks.some(t => t.id === id)), n = sel.length;
+    const shown = inP.filter(fil[2]).filter(t => !q || ('#' + t.task_id + ' ' + t.title + ' ' + (t.owner_id || '')).toLowerCase().includes(q)).sort((a, b) => this.taskIssues(b).length - this.taskIssues(a).length || a.priority - b.priority || b.task_id - a.task_id);
+    const dT = st.taskDrill != null ? st.tasks.find(t => t.task_id === st.taskDrill) : null;
+    this.taskOrder = shown.map(t => t.task_id);
+    const sel = dT ? [dT.task_id] : st.taskSel.filter(id => st.tasks.some(t => t.task_id === id)), n = sel.length;
     const mode = st.taskMode, reason = st.taskReason.trim();
-    const allShownOn = shown.length > 0 && shown.every(t => sel.includes(t.id));
+    const allShownOn = shown.length > 0 && shown.every(t => sel.includes(t.task_id));
     const TO = TASK_LABELS.status_options || [];
     const toLabel = (TO.find(x => x.id === st.taskTo) || TO[0])?.id || st.taskTo;
     const ids = sel.map(id => '#' + id).join(', ');
-    const nm = dT ? '#' + dT.id : String(n);
+    const nm = dT ? '#' + dT.task_id : String(n);
     const label = mode === 'reconcile' ? `Set ${nm} to ${toLabel}` : mode === 'reassign' ? `Reassign ${nm}` : mode === 'release' ? `Release ${nm}` : st.taskArmed ? `Confirm remove ${nm}` : `Remove ${nm}`;
     const hist = (id, line) => ({ ...st.taskHist, [id]: [...(st.taskHist[id] || []), line] });
     const apply = () => {
@@ -1205,12 +1206,12 @@ class Component extends DCLogic {
       if (mode === 'remove' && !st.taskArmed) return this.setState({ taskArmed: true, taskNote: `Removes ${ids} permanently, with their history. Click again to remove.` });
       let H = { ...st.taskHist };
       if (mode === 'reassign' && !st.assignTo) return this.setState({ taskNote: TASK_LABELS.choose_owner });
-      const tasks = mode === 'remove' ? st.tasks.filter(t => !sel.includes(t.id)) : st.tasks.map(t => {
-        if (!sel.includes(t.id)) return t;
-        if (mode === 'reassign') { H[t.id] = [...(H[t.id] || []), `you · owner ${t.owner || 'unassigned'} → ${st.assignTo} · "${reason}"`]; return { ...t, owner: st.assignTo, st: t.st === 'open' ? 'claimed' : t.st, offline: false, stuckOwner: false, needsOp: false, age: 'now', transfers: (t.transfers || 0) + 1 }; }
+      const tasks = mode === 'remove' ? st.tasks.filter(t => !sel.includes(t.task_id)) : st.tasks.map(t => {
+        if (!sel.includes(t.task_id)) return t;
+        if (mode === 'reassign') { H[t.task_id] = [...(H[t.task_id] || []), `you · owner ${t.owner_id || 'unassigned'} → ${st.assignTo} · "${reason}"`]; return { ...t, owner_id: st.assignTo, status: t.status === 'open' ? 'claimed' : t.status, offline: false, stuckOwner: false, needs_operator: false, last_activity_age: 'now', transfers: (t.transfers || 0) + 1 }; }
         const to = mode === 'release' ? 'open' : st.taskTo;
-        H[t.id] = [...(H[t.id] || []), `you · ${TST[t.st][0]} → ${TST[to][0]} · "${reason}"`];
-        return { ...t, st: to, owner: to === 'open' || mode === 'release' ? null : t.owner, offline: false, stuckOwner: false, needsOp: false, age: 'now' };
+        H[t.task_id] = [...(H[t.task_id] || []), `you · ${TST[t.status][0]} → ${TST[to][0]} · "${reason}"`];
+        return { ...t, status: to, owner_id: to === 'open' || mode === 'release' ? null : t.owner_id, offline: false, stuckOwner: false, needs_operator: false, last_activity_age: 'now' };
       });
       this.setState({ tasks, taskHist: H, taskSel: [], taskReason: '', taskArmed: false, assignTo: '', taskDrill: mode === 'remove' ? null : st.taskDrill, taskActionOpen: false, taskNote: (mode === 'remove' ? `Removed ${ids}.` : mode === 'reassign' ? `Reassigned ${ids} to ${st.assignTo}.` : mode === 'release' ? `Released ${ids} back to the queue.` : `Set ${ids} to ${toLabel}.`) + ' Saved for this session.' }, () => { if (this.taskActionReturnFocus && this.taskActionReturnFocus.isConnected) this.taskActionReturnFocus.focus(); });
     };
@@ -1218,38 +1219,38 @@ class Component extends DCLogic {
       tasksOpen: st.tasksOpen, closeTasks: () => this.setState({ tasksOpen: false, taskActionOpen: false, taskArmed: false, taskDrill: null, specEdit: null, metaEdit: null }),
       isTaskList: !dT, isTaskDrill: !!dT, td: dT ? this.taskDrillVals(dT, shown) : {},
       isReassign: mode === 'reassign', assignTo: st.assignTo, onAssignTo: e => this.setState({ assignTo: e.target.value, taskNote: '' }),
-      assignees: [{ id: '', label: 'reassign to…' }].concat(AGENTS.filter(x => !dT || x.project_name === dT.p).map(x => ({ id: x.agent_id, label: `${x.agent_id} · ${x.role} · ${x.activity}` }))),
+      assignees: [{ id: '', label: 'reassign to…' }].concat(AGENTS.filter(x => !dT || x.project_name === dT.project_name).map(x => ({ id: x.agent_id, label: `${x.agent_id} · ${x.role} · ${x.activity}` }))),
       taskLine: `${inP.length} tasks in ${st.projects.length} project${st.projects.length > 1 ? 's' : ''} · ${this.attnTasks().length} need you · agents manage the rest`,
       taskFilters: FIL.map(([id, l, f]) => { const c = inP.filter(f).length; return { label: l, count: String(c), countColor: id === 'attention' && c ? '#FF9E1B' : '#8A8AA8', on: st.taskFilter === id ? 'true' : 'false', ...seg(st.taskFilter === id), select: () => this.setState({ taskFilter: id }) }; }),
       taskQuery: st.taskQuery, onTaskQuery: e => this.setState({ taskQuery: e.target.value }),
       selectShownLabel: allShownOn ? 'untick shown' : `tick ${shown.length} shown`,
-      selectShown: () => this.setState({ taskSel: allShownOn ? sel.filter(id => !shown.some(t => t.id === id)) : [...new Set([...sel, ...shown.map(t => t.id)])], taskArmed: false, taskNote: '' }),
+      selectShown: () => this.setState({ taskSel: allShownOn ? sel.filter(id => !shown.some(t => t.task_id === id)) : [...new Set([...sel, ...shown.map(t => t.task_id)])], taskArmed: false, taskNote: '' }),
       taskLabels: TASK_LABELS, noTasks: !shown.length, noTasksText: fil[0] === 'attention' ? TASK_LABELS.no_attention : TASK_LABELS.no_matches,
-      taskRows: shown.map(t => { const S = TST[t.st], on = sel.includes(t.id), exp = st.taskExp.includes(t.id), iss = this.taskIssues(t), hue = HUE[t.p] || '#9B6BFF';
+      taskRows: shown.map(t => { const S = TST[t.status], on = sel.includes(t.task_id), exp = st.taskExp.includes(t.task_id), iss = this.taskIssues(t), hue = HUE[t.project_name] || '#9B6BFF';
         const rgba = (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; };
         const line = t.blocker ? 'blocker: ' + t.blocker : t.next ? 'next: ' + t.next : '';
-        const H = st.taskHist[t.id] || [];
+        const H = st.taskHist[t.task_id] || [];
         const chooseGlyph = pair => pair ? pair[st.fleetMotionPaused ? 'still' : 'animated'] : '';
-        const statusGlyph = chooseGlyph(TASK_STATE_GLYPH_URLS[t.st]);
+        const statusGlyph = chooseGlyph(TASK_STATE_GLYPH_URLS[t.status]);
         const contextGlyph = t.blocker ? chooseGlyph(TASK_FLAG_GLYPH_URLS.blocked) : '';
-        return { statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, contextGlyph, hasContextGlyph: !!contextGlyph, missingContextGlyph: !contextGlyph, idLabel: '#' + t.id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.p, hue, stripe: stripeOf(t.st), hueBg: rgba(hue, 0.14),
-          flags: iss.map(([l, c, b, kind]) => { const glyph = chooseGlyph(TASK_FLAG_GLYPH_URLS[kind]); return { label: l, color: c, bg: b, icon: l.startsWith('rework') ? '↻' : '!', glyph, hasGlyph: !!glyph, missingGlyph: !glyph }; }), owner: t.owner || 'unassigned', ownerColor: t.owner ? (SEAT[PROV[t.owner]] || '#ADA9C4') : '#5C5C78', age: t.age,
+        return { statusGlyph, hasStatusGlyph: !!statusGlyph, missingStatusGlyph: !statusGlyph, contextGlyph, hasContextGlyph: !!contextGlyph, missingContextGlyph: !contextGlyph, idLabel: '#' + t.task_id, title: t.title, status: S[0], statusColor: S[1], statusBg: S[2], statusRing: S[3], project: t.project_name, hue, stripe: stripeOf(t.status), hueBg: rgba(hue, 0.14),
+          flags: iss.map(([l, c, b, kind]) => { const glyph = chooseGlyph(TASK_FLAG_GLYPH_URLS[kind]); return { label: l, color: c, bg: b, icon: l.startsWith('rework') ? '↻' : '!', glyph, hasGlyph: !!glyph, missingGlyph: !glyph }; }), owner: t.owner_id || 'unassigned', ownerColor: t.owner_id ? (SEAT[PROV[t.owner_id]] || '#ADA9C4') : '#5C5C78', age: t.last_activity_age,
           hasLine: !!line, line, lineColor: t.blocker ? '#FFC93D' : '#8A8AA8', contextLabel: t.blocker ? TASK_LABELS.blocker : TASK_LABELS.next_step, contextIcon: t.blocker ? '!' : '→',
-          bg: on ? 'linear-gradient(90deg, rgba(155,107,255,0.2) 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)' : `linear-gradient(90deg, ${rgba(stripeOf(t.st), 0.1)} 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)`,
-          shadow: `inset 3px 0 0 ${stripeOf(t.st)}, 0 8px 18px -8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.05)${on ? ', inset 0 0 0 1px rgba(155,107,255,0.5)' : ''}`,
-          on: on ? 'true' : 'false', ...box(on), toggle: () => this.setState({ taskSel: on ? sel.filter(x => x !== t.id) : [...sel, t.id], taskArmed: false, taskNote: '' }),
+          bg: on ? 'linear-gradient(90deg, rgba(155,107,255,0.2) 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)' : `linear-gradient(90deg, ${rgba(stripeOf(t.status), 0.1)} 0%, rgba(24,24,34,0.92) 32%, rgba(14,14,22,0.94) 100%)`,
+          shadow: `inset 3px 0 0 ${stripeOf(t.status)}, 0 8px 18px -8px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.05)${on ? ', inset 0 0 0 1px rgba(155,107,255,0.5)' : ''}`,
+          on: on ? 'true' : 'false', ...box(on), toggle: () => this.setState({ taskSel: on ? sel.filter(x => x !== t.task_id) : [...sel, t.task_id], taskArmed: false, taskNote: '' }),
           isOpen: exp, expanded: exp ? 'true' : 'false', chev: exp ? '▴' : '▾', chevColor: exp ? '#C4A8FF' : '#5C5C78', expandTitle: exp ? 'Click to collapse' : 'Click for detail',
-          open: () => this.setState({ taskDrill: t.id, taskArmed: false, taskNote: '', specEdit: null, metaEdit: null, ledgerF: 'all', ledgerExp: [] }),
-          openKey: e => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && (e.preventDefault(), this.setState({ taskDrill: t.id, taskArmed: false, taskNote: '' })),
-          expandKey: e => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && (e.preventDefault(), this.setState({ taskExp: exp ? st.taskExp.filter(x => x !== t.id) : [...st.taskExp, t.id] })),
-          desc: t.desc,
-          facts: [['priority', 'P' + t.prio, '#D6D6E6'], ['owner', t.owner || 'unassigned', t.owner ? '#D6D6E6' : '#8A8AA8'], ['reviewer', t.reviewer || 'none', t.reviewer ? '#D6D6E6' : '#8A8AA8'], ['review attempts', String(t.attempts || 0), '#D6D6E6'], ['lane', t.lane || 'none', '#D6D6E6'], ['last activity', t.age, '#D6D6E6']].map(([l, v, c]) => ({ label: l, value: v, color: c })),
+          open: () => this.setState({ taskDrill: t.task_id, taskArmed: false, taskNote: '', specEdit: null, metaEdit: null, ledgerF: 'all', ledgerExp: [] }),
+          openKey: e => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && (e.preventDefault(), this.setState({ taskDrill: t.task_id, taskArmed: false, taskNote: '' })),
+          expandKey: e => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && (e.preventDefault(), this.setState({ taskExp: exp ? st.taskExp.filter(x => x !== t.task_id) : [...st.taskExp, t.task_id] })),
+          desc: t.description,
+          facts: [['priority', 'P' + t.priority, '#D6D6E6'], ['owner', t.owner_id || 'unassigned', t.owner_id ? '#D6D6E6' : '#8A8AA8'], ['reviewer', t.reviewer || 'none', t.reviewer ? '#D6D6E6' : '#8A8AA8'], ['review attempts', String(t.review_attempts || 0), '#D6D6E6'], ['lane', t.lane || 'none', '#D6D6E6'], ['last activity', t.last_activity_age, '#D6D6E6']].map(([l, v, c]) => ({ label: l, value: v, color: c })),
           hasHistory: H.length > 0, history: H,
-          only: () => this.setState({ taskSel: [t.id], taskArmed: false, taskNote: '' }),
-          thread: () => this.setState({ tasksOpen: false, msgFilter: 'all', projects: [t.p] }) }; }),
+          only: () => this.setState({ taskSel: [t.task_id], taskArmed: false, taskNote: '' }),
+          thread: () => this.setState({ tasksOpen: false, msgFilter: 'all', projects: [t.project_name] }) }; }),
       taskIdle: !n, taskReady: n > 0, taskActionOpen: st.taskActionOpen, closeTaskAction: e => { if (e) e.stopPropagation(); this.closeTaskAction(); }, taskActionKey: e => this.taskActionKey(e), taskActionTitle: ({ reconcile: 'Status', reassign: 'Reassign', release: 'Release claim', remove: 'Remove' })[mode], hasTaskResult: !st.taskActionOpen && !!st.taskNote,
       taskModes: (dT ? [['reconcile', 'Status'], ['reassign', 'Reassign'], ['release', 'Release claim'], ['remove', 'Remove']] : [['reconcile', 'Reconcile'], ['release', 'Release claim'], ['remove', 'Remove']]).map(([k, l]) => ({ label: l, variant: k === 'remove' ? 'consequential' : 'secondary', select: () => this.openTaskAction(k) })),
-      taskSelLine: dT ? `#${dT.id} · ${dT.owner || 'unassigned'}` : `${n} selected: ${sel.slice(0, 6).map(id => '#' + id).join(' ')}${n > 6 ? ' +' + (n - 6) : ''}`, taskShowClear: !dT,
+      taskSelLine: dT ? `#${dT.task_id} · ${dT.owner_id || 'unassigned'}` : `${n} selected: ${sel.slice(0, 6).map(id => '#' + id).join(' ')}${n > 6 ? ' +' + (n - 6) : ''}`, taskShowClear: !dT,
       clearTasks: () => this.setState({ taskSel: [], taskArmed: false, taskNote: '' }),
       isReconcile: mode === 'reconcile', taskTargets: TO.map(option => ({ ...option, color: TST[option.id][1], pressed: option.id === st.taskTo ? 'true' : 'false', select: () => this.setState({ taskTo: option.id, taskNote: '' }) })), taskTo: st.taskTo, onTaskTo: e => this.setState({ taskTo: e.target.value, taskNote: '' }),
       taskReason: st.taskReason, taskReasonRef: this.taskReasonInput, onTaskReason: e => this.setState({ taskReason: e.target.value, taskArmed: false, taskNote: '' }), onTaskReasonKey: e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); apply(); } },
