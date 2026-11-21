@@ -1,4 +1,4 @@
-import site from '../../config/site.json'
+import site from '../../../config/site.json'
 
 /** One doorway on the front-page portal. `light` selects a token in Portal.css: threshold, frost, verdant or sodium. `action` is the door's verb on the button. */
 export interface PortalDoor {

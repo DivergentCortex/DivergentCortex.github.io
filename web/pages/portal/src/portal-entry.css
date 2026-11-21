@@ -1,0 +1,19 @@
+html,
+body,
+#root {
+  margin: 0;
+  height: 100dvh;
+  background: var(--cortex-void);
+  overflow: hidden;
+}
+
+#root {
+  box-sizing: border-box;
+  padding: var(--cortex-space-md);
+}
+
+@media (min-width: 768px) {
+  #root {
+    padding: var(--cortex-space-lg);
+  }
+}
