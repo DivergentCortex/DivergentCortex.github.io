@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "block_type": "tool_use",
+      "blocks": 248045,
+      "subagent_blocks": 27083,
+      "block_share_percent": "36.77",
+      "text_characters": 0,
+      "input_characters": 117063997,
+      "unmeasured_blocks": 0,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    },
+    {
+      "block_type": "tool_result",
+      "blocks": 247942,
+      "subagent_blocks": 27060,
+      "block_share_percent": "36.76",
+      "text_characters": 248967311,
+      "input_characters": 0,
+      "unmeasured_blocks": 170413,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    },
+    {
+      "block_type": "thinking",
+      "blocks": 110712,
+      "subagent_blocks": 10650,
+      "block_share_percent": "16.41",
+      "text_characters": 89407838,
+      "input_characters": 0,
+      "unmeasured_blocks": 0,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    },
+    {
+      "block_type": "text",
+      "blocks": 67798,
+      "subagent_blocks": 6143,
+      "block_share_percent": "10.05",
+      "text_characters": 106337973,
+      "input_characters": 0,
+      "unmeasured_blocks": 0,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    },
+    {
+      "block_type": "image",
+      "blocks": 71,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.01",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 71,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    },
+    {
+      "block_type": "document",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1,
+      "first_local_date": "2026-10-23",
+      "last_local_date": "2026-11-21"
+    }
+  ],
+  "returned": 6,
+  "available": 6,
+  "offset": 0,
+  "complete": true,
+  "next_offset": null
+}

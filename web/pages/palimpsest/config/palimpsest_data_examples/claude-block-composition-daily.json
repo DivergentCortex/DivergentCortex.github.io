@@ -1,0 +1,1010 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "local_date": "2026-11-21",
+      "block_type": "text",
+      "blocks": 128,
+      "subagent_blocks": 0,
+      "block_share_percent": "33.51",
+      "text_characters": 76942,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-21",
+      "block_type": "tool_use",
+      "blocks": 104,
+      "subagent_blocks": 0,
+      "block_share_percent": "27.23",
+      "text_characters": 0,
+      "input_characters": 54165,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-21",
+      "block_type": "tool_result",
+      "blocks": 103,
+      "subagent_blocks": 0,
+      "block_share_percent": "26.96",
+      "text_characters": 113191,
+      "input_characters": 0,
+      "unmeasured_blocks": 81
+    },
+    {
+      "local_date": "2026-11-21",
+      "block_type": "thinking",
+      "blocks": 47,
+      "subagent_blocks": 0,
+      "block_share_percent": "12.30",
+      "text_characters": 25412,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-20",
+      "block_type": "tool_use",
+      "blocks": 10738,
+      "subagent_blocks": 299,
+      "block_share_percent": "38.21",
+      "text_characters": 0,
+      "input_characters": 4164783,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-20",
+      "block_type": "tool_result",
+      "blocks": 10737,
+      "subagent_blocks": 299,
+      "block_share_percent": "38.20",
+      "text_characters": 4896859,
+      "input_characters": 0,
+      "unmeasured_blocks": 8914
+    },
+    {
+      "local_date": "2026-11-20",
+      "block_type": "thinking",
+      "blocks": 3640,
+      "subagent_blocks": 124,
+      "block_share_percent": "12.95",
+      "text_characters": 1751860,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-20",
+      "block_type": "text",
+      "blocks": 2990,
+      "subagent_blocks": 76,
+      "block_share_percent": "10.64",
+      "text_characters": 3347000,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-19",
+      "block_type": "tool_use",
+      "blocks": 4123,
+      "subagent_blocks": 36,
+      "block_share_percent": "33.86",
+      "text_characters": 0,
+      "input_characters": 1772093,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-19",
+      "block_type": "tool_result",
+      "blocks": 4123,
+      "subagent_blocks": 36,
+      "block_share_percent": "33.86",
+      "text_characters": 3779157,
+      "input_characters": 0,
+      "unmeasured_blocks": 3038
+    },
+    {
+      "local_date": "2026-11-19",
+      "block_type": "text",
+      "blocks": 2128,
+      "subagent_blocks": 28,
+      "block_share_percent": "17.48",
+      "text_characters": 1821828,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-19",
+      "block_type": "thinking",
+      "blocks": 1801,
+      "subagent_blocks": 11,
+      "block_share_percent": "14.79",
+      "text_characters": 900298,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-19",
+      "block_type": "image",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.01",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-11-18",
+      "block_type": "tool_use",
+      "blocks": 3577,
+      "subagent_blocks": 196,
+      "block_share_percent": "33.77",
+      "text_characters": 0,
+      "input_characters": 2186194,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-18",
+      "block_type": "tool_result",
+      "blocks": 3577,
+      "subagent_blocks": 196,
+      "block_share_percent": "33.77",
+      "text_characters": 3509694,
+      "input_characters": 0,
+      "unmeasured_blocks": 2409
+    },
+    {
+      "local_date": "2026-11-18",
+      "block_type": "text",
+      "blocks": 1914,
+      "subagent_blocks": 57,
+      "block_share_percent": "18.07",
+      "text_characters": 2070353,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-18",
+      "block_type": "thinking",
+      "blocks": 1520,
+      "subagent_blocks": 56,
+      "block_share_percent": "14.35",
+      "text_characters": 999052,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-18",
+      "block_type": "image",
+      "blocks": 4,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.04",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 4
+    },
+    {
+      "local_date": "2026-11-17",
+      "block_type": "tool_result",
+      "blocks": 14795,
+      "subagent_blocks": 569,
+      "block_share_percent": "44.55",
+      "text_characters": 3636276,
+      "input_characters": 0,
+      "unmeasured_blocks": 13278
+    },
+    {
+      "local_date": "2026-11-17",
+      "block_type": "tool_use",
+      "blocks": 14794,
+      "subagent_blocks": 569,
+      "block_share_percent": "44.55",
+      "text_characters": 0,
+      "input_characters": 2295350,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-17",
+      "block_type": "thinking",
+      "blocks": 1900,
+      "subagent_blocks": 148,
+      "block_share_percent": "5.72",
+      "text_characters": 992178,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-17",
+      "block_type": "text",
+      "blocks": 1713,
+      "subagent_blocks": 62,
+      "block_share_percent": "5.16",
+      "text_characters": 1728784,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-17",
+      "block_type": "image",
+      "blocks": 7,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.02",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 7
+    },
+    {
+      "local_date": "2026-11-16",
+      "block_type": "tool_use",
+      "blocks": 22551,
+      "subagent_blocks": 1241,
+      "block_share_percent": "39.61",
+      "text_characters": 0,
+      "input_characters": 11700222,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-16",
+      "block_type": "tool_result",
+      "blocks": 22549,
+      "subagent_blocks": 1241,
+      "block_share_percent": "39.61",
+      "text_characters": 13310577,
+      "input_characters": 0,
+      "unmeasured_blocks": 17098
+    },
+    {
+      "local_date": "2026-11-16",
+      "block_type": "thinking",
+      "blocks": 8200,
+      "subagent_blocks": 486,
+      "block_share_percent": "14.40",
+      "text_characters": 5220857,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-16",
+      "block_type": "text",
+      "blocks": 3618,
+      "subagent_blocks": 304,
+      "block_share_percent": "6.36",
+      "text_characters": 6936173,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-16",
+      "block_type": "image",
+      "blocks": 13,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.02",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 13
+    },
+    {
+      "local_date": "2026-11-15",
+      "block_type": "tool_use",
+      "blocks": 13671,
+      "subagent_blocks": 579,
+      "block_share_percent": "38.12",
+      "text_characters": 0,
+      "input_characters": 7880329,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-15",
+      "block_type": "tool_result",
+      "blocks": 13671,
+      "subagent_blocks": 579,
+      "block_share_percent": "38.12",
+      "text_characters": 8429272,
+      "input_characters": 0,
+      "unmeasured_blocks": 10289
+    },
+    {
+      "local_date": "2026-11-15",
+      "block_type": "thinking",
+      "blocks": 5670,
+      "subagent_blocks": 221,
+      "block_share_percent": "15.81",
+      "text_characters": 3189848,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-15",
+      "block_type": "text",
+      "blocks": 2833,
+      "subagent_blocks": 103,
+      "block_share_percent": "7.90",
+      "text_characters": 5357537,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-15",
+      "block_type": "image",
+      "blocks": 17,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.05",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 17
+    },
+    {
+      "local_date": "2026-11-14",
+      "block_type": "tool_use",
+      "blocks": 13126,
+      "subagent_blocks": 1098,
+      "block_share_percent": "36.42",
+      "text_characters": 0,
+      "input_characters": 6274702,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-14",
+      "block_type": "tool_result",
+      "blocks": 13114,
+      "subagent_blocks": 1085,
+      "block_share_percent": "36.39",
+      "text_characters": 8431792,
+      "input_characters": 0,
+      "unmeasured_blocks": 9856
+    },
+    {
+      "local_date": "2026-11-14",
+      "block_type": "thinking",
+      "blocks": 7661,
+      "subagent_blocks": 346,
+      "block_share_percent": "21.26",
+      "text_characters": 4332765,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-14",
+      "block_type": "text",
+      "blocks": 2137,
+      "subagent_blocks": 175,
+      "block_share_percent": "5.93",
+      "text_characters": 3934098,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-14",
+      "block_type": "image",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-11-13",
+      "block_type": "tool_use",
+      "blocks": 6593,
+      "subagent_blocks": 623,
+      "block_share_percent": "37.10",
+      "text_characters": 0,
+      "input_characters": 3130996,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-13",
+      "block_type": "tool_result",
+      "blocks": 6593,
+      "subagent_blocks": 623,
+      "block_share_percent": "37.10",
+      "text_characters": 6079718,
+      "input_characters": 0,
+      "unmeasured_blocks": 4528
+    },
+    {
+      "local_date": "2026-11-13",
+      "block_type": "thinking",
+      "blocks": 2950,
+      "subagent_blocks": 264,
+      "block_share_percent": "16.60",
+      "text_characters": 1535227,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-13",
+      "block_type": "text",
+      "blocks": 1634,
+      "subagent_blocks": 100,
+      "block_share_percent": "9.19",
+      "text_characters": 2583229,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-13",
+      "block_type": "image",
+      "blocks": 3,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.02",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 3
+    },
+    {
+      "local_date": "2026-11-12",
+      "block_type": "tool_use",
+      "blocks": 9556,
+      "subagent_blocks": 3341,
+      "block_share_percent": "36.82",
+      "text_characters": 0,
+      "input_characters": 4748426,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-12",
+      "block_type": "tool_result",
+      "blocks": 9497,
+      "subagent_blocks": 3331,
+      "block_share_percent": "36.59",
+      "text_characters": 8343747,
+      "input_characters": 0,
+      "unmeasured_blocks": 7139
+    },
+    {
+      "local_date": "2026-11-12",
+      "block_type": "thinking",
+      "blocks": 4164,
+      "subagent_blocks": 1229,
+      "block_share_percent": "16.04",
+      "text_characters": 2207421,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-12",
+      "block_type": "text",
+      "blocks": 2733,
+      "subagent_blocks": 557,
+      "block_share_percent": "10.53",
+      "text_characters": 5009331,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-12",
+      "block_type": "image",
+      "blocks": 5,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.02",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 5
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "tool_use",
+      "blocks": 12194,
+      "subagent_blocks": 1157,
+      "block_share_percent": "31.54",
+      "text_characters": 0,
+      "input_characters": 6853199,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "tool_result",
+      "blocks": 12194,
+      "subagent_blocks": 1157,
+      "block_share_percent": "31.54",
+      "text_characters": 14318631,
+      "input_characters": 0,
+      "unmeasured_blocks": 8849
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "text",
+      "blocks": 7455,
+      "subagent_blocks": 314,
+      "block_share_percent": "19.28",
+      "text_characters": 6204917,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "thinking",
+      "blocks": 6822,
+      "subagent_blocks": 658,
+      "block_share_percent": "17.64",
+      "text_characters": 4253440,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "image",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-11-11",
+      "block_type": "document",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-11-10",
+      "block_type": "tool_use",
+      "blocks": 13226,
+      "subagent_blocks": 2260,
+      "block_share_percent": "34.61",
+      "text_characters": 0,
+      "input_characters": 6906803,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-10",
+      "block_type": "tool_result",
+      "blocks": 13224,
+      "subagent_blocks": 2260,
+      "block_share_percent": "34.61",
+      "text_characters": 17489844,
+      "input_characters": 0,
+      "unmeasured_blocks": 8063
+    },
+    {
+      "local_date": "2026-11-10",
+      "block_type": "thinking",
+      "blocks": 7170,
+      "subagent_blocks": 863,
+      "block_share_percent": "18.76",
+      "text_characters": 11095797,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-10",
+      "block_type": "text",
+      "blocks": 4592,
+      "subagent_blocks": 713,
+      "block_share_percent": "12.02",
+      "text_characters": 8565785,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-10",
+      "block_type": "image",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-11-09",
+      "block_type": "tool_result",
+      "blocks": 11591,
+      "subagent_blocks": 1004,
+      "block_share_percent": "35.10",
+      "text_characters": 10726838,
+      "input_characters": 0,
+      "unmeasured_blocks": 8899
+    },
+    {
+      "local_date": "2026-11-09",
+      "block_type": "tool_use",
+      "blocks": 11589,
+      "subagent_blocks": 1004,
+      "block_share_percent": "35.10",
+      "text_characters": 0,
+      "input_characters": 5313172,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-09",
+      "block_type": "thinking",
+      "blocks": 6451,
+      "subagent_blocks": 362,
+      "block_share_percent": "19.54",
+      "text_characters": 8338295,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-09",
+      "block_type": "text",
+      "blocks": 3385,
+      "subagent_blocks": 378,
+      "block_share_percent": "10.25",
+      "text_characters": 6222406,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-09",
+      "block_type": "image",
+      "blocks": 5,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.02",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 5
+    },
+    {
+      "local_date": "2026-11-08",
+      "block_type": "tool_use",
+      "blocks": 13624,
+      "subagent_blocks": 1358,
+      "block_share_percent": "36.50",
+      "text_characters": 0,
+      "input_characters": 6700358,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-08",
+      "block_type": "tool_result",
+      "blocks": 13622,
+      "subagent_blocks": 1358,
+      "block_share_percent": "36.50",
+      "text_characters": 9817283,
+      "input_characters": 0,
+      "unmeasured_blocks": 9948
+    },
+    {
+      "local_date": "2026-11-08",
+      "block_type": "thinking",
+      "blocks": 6793,
+      "subagent_blocks": 348,
+      "block_share_percent": "18.20",
+      "text_characters": 10723259,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-08",
+      "block_type": "text",
+      "blocks": 3282,
+      "subagent_blocks": 336,
+      "block_share_percent": "8.79",
+      "text_characters": 6093120,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-07",
+      "block_type": "tool_use",
+      "blocks": 6787,
+      "subagent_blocks": 1619,
+      "block_share_percent": "34.55",
+      "text_characters": 0,
+      "input_characters": 3765820,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-07",
+      "block_type": "tool_result",
+      "blocks": 6787,
+      "subagent_blocks": 1619,
+      "block_share_percent": "34.55",
+      "text_characters": 8558109,
+      "input_characters": 0,
+      "unmeasured_blocks": 4632
+    },
+    {
+      "local_date": "2026-11-07",
+      "block_type": "thinking",
+      "blocks": 4336,
+      "subagent_blocks": 1044,
+      "block_share_percent": "22.07",
+      "text_characters": 12521392,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-07",
+      "block_type": "text",
+      "blocks": 1736,
+      "subagent_blocks": 461,
+      "block_share_percent": "8.84",
+      "text_characters": 1995036,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-06",
+      "block_type": "text",
+      "blocks": 489,
+      "subagent_blocks": 0,
+      "block_share_percent": "27.00",
+      "text_characters": 201607,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-06",
+      "block_type": "tool_use",
+      "blocks": 484,
+      "subagent_blocks": 0,
+      "block_share_percent": "26.73",
+      "text_characters": 0,
+      "input_characters": 345101,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-06",
+      "block_type": "tool_result",
+      "blocks": 484,
+      "subagent_blocks": 0,
+      "block_share_percent": "26.73",
+      "text_characters": 536612,
+      "input_characters": 0,
+      "unmeasured_blocks": 304
+    },
+    {
+      "local_date": "2026-11-06",
+      "block_type": "thinking",
+      "blocks": 354,
+      "subagent_blocks": 0,
+      "block_share_percent": "19.55",
+      "text_characters": 1248325,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-05",
+      "block_type": "tool_use",
+      "blocks": 2173,
+      "subagent_blocks": 804,
+      "block_share_percent": "35.56",
+      "text_characters": 0,
+      "input_characters": 1076450,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-05",
+      "block_type": "tool_result",
+      "blocks": 2173,
+      "subagent_blocks": 804,
+      "block_share_percent": "35.56",
+      "text_characters": 2619156,
+      "input_characters": 0,
+      "unmeasured_blocks": 1317
+    },
+    {
+      "local_date": "2026-11-05",
+      "block_type": "text",
+      "blocks": 931,
+      "subagent_blocks": 107,
+      "block_share_percent": "15.23",
+      "text_characters": 1259543,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-05",
+      "block_type": "thinking",
+      "blocks": 834,
+      "subagent_blocks": 229,
+      "block_share_percent": "13.65",
+      "text_characters": 565593,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-04",
+      "block_type": "tool_use",
+      "blocks": 3063,
+      "subagent_blocks": 192,
+      "block_share_percent": "36.85",
+      "text_characters": 0,
+      "input_characters": 1255935,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-04",
+      "block_type": "tool_result",
+      "blocks": 3063,
+      "subagent_blocks": 192,
+      "block_share_percent": "36.85",
+      "text_characters": 2864828,
+      "input_characters": 0,
+      "unmeasured_blocks": 1980
+    },
+    {
+      "local_date": "2026-11-04",
+      "block_type": "text",
+      "blocks": 1120,
+      "subagent_blocks": 97,
+      "block_share_percent": "13.47",
+      "text_characters": 1433480,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-04",
+      "block_type": "thinking",
+      "blocks": 1066,
+      "subagent_blocks": 82,
+      "block_share_percent": "12.82",
+      "text_characters": 611623,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-03",
+      "block_type": "tool_use",
+      "blocks": 3945,
+      "subagent_blocks": 713,
+      "block_share_percent": "34.72",
+      "text_characters": 0,
+      "input_characters": 2281172,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-03",
+      "block_type": "tool_result",
+      "blocks": 3945,
+      "subagent_blocks": 713,
+      "block_share_percent": "34.72",
+      "text_characters": 6792526,
+      "input_characters": 0,
+      "unmeasured_blocks": 1643
+    },
+    {
+      "local_date": "2026-11-03",
+      "block_type": "thinking",
+      "blocks": 2064,
+      "subagent_blocks": 386,
+      "block_share_percent": "18.16",
+      "text_characters": 1582428,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-03",
+      "block_type": "text",
+      "blocks": 1409,
+      "subagent_blocks": 183,
+      "block_share_percent": "12.40",
+      "text_characters": 2004528,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-02",
+      "block_type": "tool_use",
+      "blocks": 6108,
+      "subagent_blocks": 639,
+      "block_share_percent": "35.11",
+      "text_characters": 0,
+      "input_characters": 2906316,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-02",
+      "block_type": "tool_result",
+      "blocks": 6108,
+      "subagent_blocks": 639,
+      "block_share_percent": "35.11",
+      "text_characters": 9756002,
+      "input_characters": 0,
+      "unmeasured_blocks": 2832
+    },
+    {
+      "local_date": "2026-11-02",
+      "block_type": "thinking",
+      "blocks": 3059,
+      "subagent_blocks": 302,
+      "block_share_percent": "17.58",
+      "text_characters": 2043770,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-02",
+      "block_type": "text",
+      "blocks": 2119,
+      "subagent_blocks": 186,
+      "block_share_percent": "12.18",
+      "text_characters": 2790633,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-02",
+      "block_type": "image",
+      "blocks": 2,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.01",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 2
+    },
+    {
+      "local_date": "2026-11-01",
+      "block_type": "tool_use",
+      "blocks": 22340,
+      "subagent_blocks": 900,
+      "block_share_percent": "37.94",
+      "text_characters": 0,
+      "input_characters": 8015847,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-01",
+      "block_type": "tool_result",
+      "blocks": 22338,
+      "subagent_blocks": 900,
+      "block_share_percent": "37.94",
+      "text_characters": 32719558,
+      "input_characters": 0,
+      "unmeasured_blocks": 13323
+    },
+    {
+      "local_date": "2026-11-01",
+      "block_type": "thinking",
+      "blocks": 9982,
+      "subagent_blocks": 364,
+      "block_share_percent": "16.95",
+      "text_characters": 3729137,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-01",
+      "block_type": "text",
+      "blocks": 4220,
+      "subagent_blocks": 216,
+      "block_share_percent": "7.17",
+      "text_characters": 9565142,
+      "input_characters": 0,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-11-01",
+      "block_type": "image",
+      "blocks": 1,
+      "subagent_blocks": 0,
+      "block_share_percent": "0.00",
+      "text_characters": 0,
+      "input_characters": 0,
+      "unmeasured_blocks": 1
+    },
+    {
+      "local_date": "2026-10-31",
+      "block_type": "tool_use",
+      "blocks": 4538,
+      "subagent_blocks": 144,
+      "block_share_percent": "36.68",
+      "text_characters": 0,
+      "input_characters": 3402491,
+      "unmeasured_blocks": 0
+    },
+    {
+      "local_date": "2026-10-31",
+      "block_type": "tool_result",
+      "blocks": 4538,
+      "subagent_blocks": 144,
+      "block_share_percent": "36.68",
+      "text_characters": 5461468,
+      "input_characters": 0,
+      "unmeasured_blocks": 2634
+    }
+  ],
+  "returned": 100,
+  "available": 130,
+  "offset": 0,
+  "complete": false,
+  "next_offset": 100
+}
