@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.065] - Fleet agent detail served as a response, system tone and unused Pop-outs classes removed
+### Fleet agent detail served as a response, system tone and unused Pop-outs classes removed
+
+agents.json gains agent_details, one response per agent_id carrying that agent's token record and the tasks it owns or executes, authored from the captured tokens and tasks records and spliced in without touching any captured byte; src/data/rosterViews.ts reads it and FleetBoard looks the response up by key, so the browser no longer filters tasks per agent or joins token rows. The status-to-colour mapping in FleetBoard and the status-to-tone mapping in SystemBoard are gone: a status tag renders its served text untoned until the service and roster views supply a tone. popouts.css keeps only the classes the Performance and System views use. config/README.md documents roster_views and agent_details as authored showcase responses and what each stands in for.
+
 ## [2026.11.20.064] - Tasks surface: Foundation-class list, detail and efficiency views, tasks.css and mockup-values.css
 ### Tasks surface: Foundation-class list, detail and efficiency views, tasks.css and mockup-values.css
 
