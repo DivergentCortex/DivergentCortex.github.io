@@ -96,7 +96,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
     <section><span className="cortex-fleet-detail__indicator">Tasks in this capture</span>
       {details[agent.agent_id]?.tasks.items.map(task => <button key={task.task_id} type="button" className="cortex-row cortex-row--button" data-plain="" onClick={() => onOpenTask(task)}>#{task.task_id} · {task.title} · {task.status}</button>)}
       {details[agent.agent_id] === undefined && <p className="cortex-overview__empty">No detail response is supplied for this agent.</p>}
-      {details[agent.agent_id]?.tasks.returned === 0 && <p className="cortex-overview__empty">The detail response for this agent returned no tasks.</p>}
+      {details[agent.agent_id]?.tasks.returned === 0 && <p className="cortex-overview__empty">The detail response for this agent returned no tasks{details[agent.agent_id].tasks.complete ? '' : ', and does not verify that there are none'}.</p>}
     </section>
     <section><span className="cortex-fleet-detail__indicator">Recent thread activity</span><p className="cortex-overview__empty">Agent-specific thread activity is not available in this capture.</p></section>
   </>
@@ -105,7 +105,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
       allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
     <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
-    {view && <span className="cortex-overview__subtitle" role="status">{view.returned} of {view.available} agents returned{view.complete ? '' : ', more available'}</span>}
+    {view && <span className="cortex-overview__subtitle" role="status">{view.available === undefined ? `${view.returned} agents returned` : `${view.returned} of ${view.available} agents returned`}{view.complete ? '' : view.available === undefined ? ', the total is not verified' : ', more available'}</span>}
     {groups.map(group => <section className="cortex-overview__group" key={group.project_path} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <div className="cortex-overview__grid">

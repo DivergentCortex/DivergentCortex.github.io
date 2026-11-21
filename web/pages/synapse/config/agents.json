@@ -3962,9 +3962,9 @@
         }
       ],
       "returned": 27,
-      "available": 27,
-      "complete": true,
-      "continuation": null
+      "available": 29,
+      "complete": false,
+      "continuation": 2
     },
     "activity=all&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
       "ok": true,
@@ -5924,49 +5924,9 @@
         }
       ],
       "returned": 27,
-      "available": 27,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=all&project_path=/home/savage-henry/projects/cortex-mcp/cortex-axon": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=all&project_path=/home/savage-henry/projects/palimpsest": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=all&project_path=/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=all&project_path=/home/savage-henry/projects/cortex-plugins/career-vulture": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=all&project_path=/home/savage-henry/projects/modules": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
+      "available": 29,
+      "complete": false,
+      "continuation": 2
     },
     "activity=working": {
       "ok": true,
@@ -6263,9 +6223,7 @@
         }
       ],
       "returned": 4,
-      "available": 4,
-      "complete": true,
-      "continuation": null
+      "complete": false
     },
     "activity=working&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
       "ok": true,
@@ -6562,161 +6520,7 @@
         }
       ],
       "returned": 4,
-      "available": 4,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=working&project_path=/home/savage-henry/projects/cortex-mcp/cortex-axon": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=working&project_path=/home/savage-henry/projects/palimpsest": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=working&project_path=/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=working&project_path=/home/savage-henry/projects/cortex-plugins/career-vulture": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=working&project_path=/home/savage-henry/projects/modules": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/cortex-mcp/cortex-axon": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/palimpsest": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/cortex-plugins/career-vulture": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=stalled&project_path=/home/savage-henry/projects/modules": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/cortex-mcp/cortex-axon": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/palimpsest": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/cortex-plugins/career-vulture": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=idle&project_path=/home/savage-henry/projects/modules": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
+      "complete": false
     },
     "activity=attention": {
       "ok": true,
@@ -8392,9 +8196,7 @@
         }
       ],
       "returned": 23,
-      "available": 23,
-      "complete": true,
-      "continuation": null
+      "complete": false
     },
     "activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
       "ok": true,
@@ -10070,49 +9872,7 @@
         }
       ],
       "returned": 23,
-      "available": 23,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=attention&project_path=/home/savage-henry/projects/cortex-mcp/cortex-axon": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=attention&project_path=/home/savage-henry/projects/palimpsest": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/career-vulture": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
-    },
-    "activity=attention&project_path=/home/savage-henry/projects/modules": {
-      "ok": true,
-      "groups": [],
-      "returned": 0,
-      "available": 0,
-      "complete": true,
-      "continuation": null
+      "complete": false
     }
   },
   "agent_details": {
@@ -10123,9 +9883,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-synapse-advisor-i10-claude": {
@@ -10135,9 +9893,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i7-claude": {
@@ -10147,9 +9903,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i51-codex": {
@@ -10159,9 +9913,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i50-codex": {
@@ -10171,9 +9923,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i46-codex": {
@@ -10183,9 +9933,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i45-codex": {
@@ -10195,9 +9943,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i5-claude": {
@@ -10207,9 +9953,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i43-codex": {
@@ -10219,9 +9963,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-i15-claude": {
@@ -10231,9 +9973,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-i13-claude": {
@@ -10243,9 +9983,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i35-codex": {
@@ -10255,9 +9993,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-i12-claude": {
@@ -10267,9 +10003,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-i11-claude": {
@@ -10279,9 +10013,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-syn-i2-gemini": {
@@ -10291,9 +10023,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-typescript-expert-gemini": {
@@ -10303,9 +10033,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-gemini": {
@@ -10357,9 +10085,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-huginn-i28-codex": {
@@ -10369,9 +10095,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-typescript-expert-claude": {
@@ -10381,9 +10105,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-myelind-maestro-claude": {
@@ -10435,9 +10157,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-backend-architect-claude": {
@@ -10556,9 +10276,7 @@
           }
         ],
         "returned": 1,
-        "available": 1,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-mcp-developer-claude": {
@@ -10610,9 +10328,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-the-doctor-claude": {
@@ -10664,9 +10380,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-syn-gemini": {
@@ -10676,9 +10390,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i27-codex": {
@@ -10688,9 +10400,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-huginn-i24-codex": {
@@ -10700,9 +10410,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     },
     "myelindrite-muninn-i28-codex": {
@@ -10712,9 +10420,7 @@
       "tasks": {
         "items": [],
         "returned": 0,
-        "available": 0,
-        "complete": true,
-        "continuation": null
+        "complete": false
       }
     }
   },
