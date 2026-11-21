@@ -31,6 +31,75 @@
       "note": "parked requests, research records"
     }
   },
+  "advisor": {
+    "messages": [
+      {
+        "sender": "myelindrite-synapse-advisor-i21-claude",
+        "color": "var(--cortex-seat-claude)",
+        "kind": "message",
+        "tone": "attention",
+        "forYou": true,
+        "time": "time not in screenshot",
+        "body": "c) Archive search. Agreed as you scoped it: migrations, adapter changes and a backfill first (KEY_COVERAGE steps 5 and 6), not a view. Nothing is started.\n\nSection 5: one thing is yours. DESIGN.md's gate says no page design is complete until the v6 modal screenshots are supplied. Does the five-area map remove that gate, or does the gate stay and only the page list changes?"
+      },
+      {
+        "sender": "operator",
+        "color": "var(--cortex-far-sodium)",
+        "kind": "message",
+        "tone": "plain",
+        "hasShot": true,
+        "time": "2026-11-15 16:36:32",
+        "body": "How is this agent eating 1.6 million tokens for what?"
+      },
+      {
+        "sender": "operator",
+        "color": "var(--cortex-far-sodium)",
+        "kind": "message",
+        "tone": "plain",
+        "time": "2026-11-15 16:39:05",
+        "body": "Are you getting your notifications to get these agents compacted properly? Is this all working? I see nobody's over 60% right now, but I do see that Maestro Was right on the edge. Looks like you might have just now taken care of that."
+      }
+    ],
+    "attention": [
+      {
+        "tone": "critical",
+        "meta": "sample-tracker · agent",
+        "text": "livery-scrivener-i5-claude: terminal stalled 37m, no task claimed"
+      },
+      {
+        "tone": "critical",
+        "meta": "cortex-pg · agent",
+        "text": "devops-architect-claude: terminal stalled 1h, tools stalled 3h"
+      },
+      {
+        "tone": "warning",
+        "meta": "myelindrite · task #2630",
+        "text": "Add Codex reload and baseline controls to Agents and Comms: rework, attempt 3"
+      }
+    ],
+    "authority": [
+      {
+        "key": "auth:read",
+        "label": "Read and analyze"
+      },
+      {
+        "key": "auth:post",
+        "label": "Post as advisor"
+      },
+      {
+        "key": "auth:tasks",
+        "label": "Create, edit and assign tasks"
+      },
+      {
+        "key": "auth:lifecycle",
+        "label": "Ordinary lifecycle transitions"
+      },
+      {
+        "key": "auth:backlog",
+        "label": "Reconcile ordinary backlog"
+      }
+    ]
+  },
   "tabs": {
     "settings": [
       [
