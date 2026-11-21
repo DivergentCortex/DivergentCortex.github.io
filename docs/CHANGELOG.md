@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.056] - Synapse project list narrowed to the best-supported projects
+### Synapse project list narrowed to the best-supported projects
+
+config/projects.json keeps myelindrite (27,375 thread messages; the only project with captured tasks, agents, messages and sessions: 50, 27, 50 and 5), Cortex Axon (7,234), Palimpsest (6,064), Cortex Toolbox (5,644), Career Vulture (5,155) and Cortex Modules (2,436), and drops the 37 other listed projects, none of which has a captured task, agent, message or session record. active_project is myelindrite and its active_agents is 4 to match the showcase sample. The Fleet motion pause rule stays; the Fleet group and toolbar styling is withheld for the mockup style map.
+
 ## [2026.11.20.055] - Synapse Fleet filters, showcase agents and dialog focus return
 ### Synapse Fleet filters, showcase agents and dialog focus return
 
