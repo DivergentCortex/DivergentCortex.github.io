@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.072] - Fleet responses keep the capture's completeness
+### Fleet responses keep the capture's completeness
+
+agents.json roster_views holds only the six responses the capture supports: all, working and attention, globally and for the captured project. The two all responses keep the capture's 27 returned of 29, incomplete, continuation 2; the working and attention responses are incomplete with no available count. The stalled, idle and other-project responses that asserted zero available and complete are removed, so the page shows its existing unavailable state for them. agent_details task lists are marked incomplete with no available count. FleetBoard reads a missing available count as an unverified total, and README.md records what each response means.
+
 ## [2026.11.20.071] - Advisor view reads its starting switch states by key and the Pop-outs config documents the advisor key
 Advisor view reads its starting switch states by key and the Pop-outs config documents the advisor key
 
