@@ -25,6 +25,8 @@
 /* Advisor and Roadmap two-column splits. */
 .synapse-popouts__advisor, .synapse-popouts__roadmap { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
 .synapse-popouts__advisor { align-items: stretch; }
+.cortex-overview[data-view='advisor'] { --overview-width: var(--synapse-advisor-width); }
+.cortex-overview[data-view='advisor'] .cortex-overview__title { font-size: var(--synapse-text-advisor-title); line-height: 1.2; }
 .synapse-popouts__advisor-side, .synapse-popouts__roadmap-column { min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
 .synapse-popouts__advisor-side { flex: 1 1 280px; }
 .synapse-popouts__roadmap-column { flex: 1 1 380px; }

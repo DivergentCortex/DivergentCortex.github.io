@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.20.089] - Advisor dialog takes the mockup width and title size through a view name on OverviewDialog
+Advisor dialog takes the mockup width and title size through a view name on OverviewDialog
+
+OverviewDialog accepts a view name and writes it to data-view; the Advisor passes advisor, and popouts.css sizes that dialog to the mockup's 1320px width and 1.5rem title through two mockup values in mockup-values.css. Other overview dialogs are unchanged at 1180px and the heading token.
+
 ## [2026.11.20.088] - Project lanes read supplied roster and messages responses, and thread rows drop the unsourced reference chips
 ### Project lanes read supplied roster and messages responses, and thread rows drop the unsourced reference chips
 

@@ -2,6 +2,8 @@
 :root {
   --synapse-text-caption: 0.6875rem;
   --synapse-text-subhead: 0.875rem;
+  --synapse-text-advisor-title: 1.5rem;
+  --synapse-advisor-width: 1320px;
   --synapse-ink-prose: #c9c6dc;
   --synapse-stripe-slate: #4a5470;
   --synapse-ink-quiet: #e8e6f5;
