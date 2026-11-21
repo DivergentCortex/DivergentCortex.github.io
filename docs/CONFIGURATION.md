@@ -23,7 +23,7 @@ The consolidated files contain the following top-level response keys. Presence o
 | `sessions.json` | `list`, `active`, `summary`, `detail` |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `terminal_frames`, `token_burn`, `decisions`, `telemetry`, `fleet_operations` |
 
-The captured `work_status` response is nested at `fleet.events.work_status`, while the intended API also exposes it as a view. Agent slices can be null or populated as captures are refreshed; the frontend must not fabricate values. Page help and labels belong in `help.config.json` and `strings.json` respectively.
+The captured `work_status` response is nested at `fleet.events.work_status`, while the intended API also exposes it as a view. Agent slices can be null or populated as captures are refreshed; the frontend must not fabricate values. Customizable help currently lives in `help.config.json`, with existing labels in `legacy.strings.json`. As the views and captures are completed, bind available supporting data and operands from their responses while keeping page wording in help configuration. View compliance has not yet been established.
 
 Palimpsest's `api.json` currently selects `mock` mode. The endpoint constructs sample paths from the route name and `samples_dir`; a route without a sample reports a missing sample. The file also describes a live mode used by the original handoff. This showcase is intended to use mock data and does not require a private API.
 

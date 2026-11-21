@@ -1,5 +1,45 @@
 # Changelog
 
+## [2026.11.20.035] - Connect performance and service captures to overview dialogs
+Connect performance and service captures to overview dialogs
+
+Render the captured agent scoreboard and service status through Foundation tables and rows, and leave unavailable service actions disabled.
+
+## [2026.11.20.034] - Restore the Watch controls and designed task and fleet treatments
+Restore the Watch controls and designed task and fleet treatments
+
+Use the existing Foundation task-board and fleet-card styles with captured fields, and restore the thread filter, staging, handoff layout and composer structure. Posting, handoff operations, efficiency and other dialogs remain unfinished; the original mockups remain intact.
+
+## [2026.11.20.033] - Restore thread row identity and staging
+Restore thread row identity and staging
+
+Use Foundation identity tokens for project and provider presentation, add row selection and filter controls, and retain the provider's captured fields. Handoff actions and remaining page controls are still being connected.
+
+## [2026.11.20.032] - Show the captured project identity when its label is missing
+Show the captured project identity when its label is missing
+
+Keep project selection usable when a captured display name is null by showing the returned project path.
+
+## [2026.11.20.031] - Restore the shared Synapse navigation and initial dialogs
+Restore the shared Synapse navigation and initial dialogs
+
+Add Foundation React shell and overview-dialog components using the existing visual treatments. Begin the Synapse workspace with project scope, captured threads, task list and fleet list. The remaining dialog behavior and mockup parity still require implementation and verification.
+
+## [2026.11.20.030] - Serve an initial React Synapse entry locally
+Serve an initial React Synapse entry locally
+
+Add the base-directory React build and static-server entry, connect the thread rows to captured messages, and correct a shared stylesheet parse error. The remaining Watch layout, controls and mockup parity are not yet complete. The generated bundle is local and must not be published with operational captures.
+
+## [2026.11.20.029] - Clarify Synapse help and evolving view data
+Clarify Synapse help and evolving view data
+
+Document customizable help configuration, its current explanatory detail, and the planned use of provider-supplied fields and operands as views and captures are completed. Do not claim the views have passed the standards review.
+
+## [2026.11.20.028] - Connect the identified Synapse showcase inputs
+Connect the identified Synapse showcase inputs
+
+Declare the six API-shaped captures and three page-configuration inputs in the showcase data module, and connect the React thread component to the captured message slice. Record the existing mockups as the design and interaction baseline to preserve.
+
 ## [2026.11.20.027] - Begin React thread binding to captured messages
 Begin React thread binding to captured messages
 
