@@ -12,8 +12,6 @@ export interface AdvisorConfig {
   authority: readonly AdvisorAuthority[]
 }
 
-export interface PopoutMeta { title: string; subtitle: string; note: string }
-
 /** One recorded decision, with the keys of the fleet decisions response. */
 export interface FleetDecision {
   decision_id: number
