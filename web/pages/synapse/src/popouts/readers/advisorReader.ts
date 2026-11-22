@@ -1,5 +1,5 @@
 import { showcasePageConfig } from '../../data/showcaseData'
-import type { AdvisorConfig, PopoutMeta } from '../types'
+import type { AdvisorConfig } from '../types'
 
 /** The Advisor view's conversation, attention list and authority labels, as written in the Pop-outs configuration. */
 export function readAdvisor(): AdvisorConfig {
@@ -7,8 +7,8 @@ export function readAdvisor(): AdvisorConfig {
 }
 
 /** The Advisor pop-out's title and subtitle. */
-export function readAdvisorMeta(): PopoutMeta {
-  return showcasePageConfig.popouts.meta.advisor as PopoutMeta
+export function readAdvisorMeta() {
+  return showcasePageConfig.popouts.meta.advisor
 }
 
 /** The starting state of every authority switch, read from the configured defaults by the switch's key. */
