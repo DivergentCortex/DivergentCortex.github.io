@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
+import { StatusIcon } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import strings from '../config/strings.json'
-import { ArchiveArea } from './areas/ArchiveArea'
-import { PipelineArea } from './areas/PipelineArea'
-import { QuotasArea } from './areas/QuotasArea'
-import { SystemArea } from './areas/SystemArea'
-import { UsageArea } from './areas/UsageArea'
-import { AREA_ROUTES, loadCaptureRoute } from './captureLoader'
-import { DetailModal } from './DetailModal'
-import { formatCount, NOT_REPORTED } from './format'
+import { ArchiveArea } from './boards/ArchiveBoard'
+import { PipelineArea } from './boards/PipelineBoard'
+import { QuotasArea } from './boards/QuotasBoard'
+import { SystemArea } from './boards/SystemBoard'
+import { UsageArea } from './boards/UsageBoard'
+import { AREA_ROUTES, loadCaptureRoute } from './data/captureLoader'
+import { DetailModal } from './popouts/DetailModal'
+import { formatCount, NOT_REPORTED } from './format/format'
 import { PalimpsestShell } from './PalimpsestShell'
-import { SourceDialog } from './SourceDialog'
-import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './types'
+import { SourceDialog } from './popouts/SourceDialog'
+import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
 
 const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
 
@@ -114,7 +115,7 @@ export function PalimpsestWorkspace() {
   const dailyState = dailyStateEnvelope?.rows?.[0] ?? null
   const tokenAlertEnvelope = apiData['claude-token-check-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
 
-  const headerEngine = health?.engine_state ? `● engine ${health.engine_state}` : NOT_REPORTED
+  const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : NOT_REPORTED
   const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
   const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
   const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
@@ -156,7 +157,7 @@ export function PalimpsestWorkspace() {
               color: '#8A8AA8',
             }}
           >
-            <span className="cortex-tag" data-tone="ok">{headerEngine}</span>
+            <span className="cortex-tag" data-tone="ok">{health?.engine_state === 'running' && <span aria-hidden="true"><StatusIcon status="working" /></span>}{headerEngine}</span>
             <span className="cortex-tag">{headerLastIndexed}</span>
             <span className="cortex-tag" data-tone="frost">{headerGenerations}</span>
             <span className="cortex-tag" data-tone="frost">{headerRows}</span>
