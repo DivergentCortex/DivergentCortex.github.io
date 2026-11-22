@@ -1,5 +1,652 @@
 # Changelog
 
+## [2026.11.21.329] - Synapse hand-off bar labels the leading-rows copy as Copy newest N
+Synapse hand-off bar labels the leading-rows copy as Copy newest N
+The control that copies the first N rows of the served page reads Copy newest N and its group label says served order, matching the newest-first order the capture serves.
+
+## [2026.11.21.328] - Document the MyelinDrite page and add contract tests
+Document the MyelinDrite page and add contract tests
+
+Added the page README, config/data/NOT_SHOWN.md listing every panel and key the config cannot fill, and tests/pageContract.test.mjs covering help entries, example data marking, advisor exclusion and colour literals.
+
+## [2026.11.21.327] - Build the MyelinDrite launch page components
+Build the MyelinDrite launch page components
+
+Added the fleet, launch, readiness, instructions, progress, log and session history panels, the choice, launch and card help dialogs, layout CSS from Foundation tokens, and help.config.json with one entry per card.
+
+## [2026.11.21.326] - Synapse hand-off bar joins copy rows to the supplied id lists by id lookup
+Synapse hand-off bar joins copy rows to the supplied id lists by id lookup
+The hand-off bar builds an id-to-row lookup over the served page and reads each copy batch from the supplied bucket id lists, instead of filtering message data by bucket membership.
+
+## [2026.11.21.325] - Synapse Watch hand-off bar reads supplied counts and lists chosen messages in served order
+Synapse Watch hand-off bar reads supplied counts and lists chosen messages in served order
+The hand-off bar no longer groups messages by project, sorts, slices by a sort, or counts message data. Bucket counts show the supplied copy_projection sent_count, unsent_count and unread_count_label until a showcase action moves a bucket, then read not reported; each action says it is a showcase action. Copy text lists the chosen messages in served order with their own project fields. Copy last N takes the leading rows of the served page. threads.css readable metadata and the hand-off legend use the Steel token instead of Mist. NOT_SHOWN.md records the hand-off fields the capture does not supply.
+
+## [2026.11.21.324] - Start the MyelinDrite React page
+Start the MyelinDrite React page
+
+Scaffolded web/pages/myelindrite as a Vite React app modelled on the Synapse page: package, tsconfig, vite config, index loader, launcher state hook, fleet, launch and card-help panels, and an example launcher response generated from config/projects.json and config/agents.json by build_launcher_example.py.
+
+## [2026.11.21.323] - Connect requests and research view
+Connect requests and research view
+
+Show the existing requests or research body in its dialog.
+
+## [2026.11.21.322] - Connect requests dialog header and footer
+Connect requests dialog header and footer
+
+Rendered the section tabs and matching explanatory footer in the overview dialog.
+
+## [2026.11.21.321] - Track requests section selection
+Track requests section selection
+
+Added local selection state for the requests and research tabs.
+
+## [2026.11.21.320] - Import requests popout components
+Import requests popout components
+
+Prepared the workspace to use the existing requests view and footer.
+
+## [2026.11.21.319] - Render overview header tools
+Render overview header tools
+
+Placed optional tools before the dialog close control.
+
+## [2026.11.21.318] - Accept overview header tools
+Accept overview header tools
+
+Connected the header tools property to the dialog component.
+
+## [2026.11.21.317] - Allow overview dialog header tools
+Allow overview dialog header tools
+
+Added an optional header tools property to the overview dialog contract.
+
+## [2026.11.21.316] - Document the Synapse post_api bindings
+Document the Synapse post_api bindings
+
+Record the four captured slices the Synapse page reads unchanged (agents scoreboard, fleet health, services, decisions), the component that renders each, the display-only duration formatting of median_held_time_resolved, and the NOT_SHOWN.md inventory. Remove the config README statement that the checkout lacks the Synapse React page.
+
+## [2026.11.21.315] - Record the served ledger preview dependency
+Record the served ledger preview dependency
+
+Name the preview response and completeness fields required by the ledger card.
+
+## [2026.11.21.314] - Resolve React types for shared status icons
+Resolve React types for shared status icons
+
+Use page-local React declarations when checking Foundation components.
+
+## [2026.11.21.313] - Identify owners for missing usage drill fields
+Identify owners for missing usage drill fields
+
+Record hourly data and matching range identity as upstream dependencies.
+
+## [2026.11.21.312] - Show quota state icons
+Show quota state icons
+
+Pair each quota state word with the shared animated status indicator.
+
+## [2026.11.21.311] - Keep quota state words beside icons
+Keep quota state words beside icons
+
+Preserve the displayed status without a duplicate text glyph.
+
+## [2026.11.21.310] - Load shared quota status icons
+Load shared quota status icons
+
+Use Foundation status indicators for provider quota seals.
+
+## [2026.11.21.309] - Show the running engine status icon
+Show the running engine status icon
+
+Pair the captured running state with the Foundation activity indicator.
+
+## [2026.11.21.308] - Prepare engine status label for shared icon
+Prepare engine status label for shared icon
+
+Keep the engine state text beside its status indicator.
+
+## [2026.11.21.307] - Load shared engine status icon
+Load shared engine status icon
+
+Use the Foundation status component for engine presentation.
+
+## [2026.11.21.306] - Preserve served ledger preview rows
+Preserve served ledger preview rows
+
+Render the captured rows in order without slicing the preview.
+
+## [2026.11.21.305] - Render all served ledger rows
+Render all served ledger rows
+
+Preserve the captured ledger order without client-side truncation.
+
+## [2026.11.21.304] - Record pending ranked bars and drill data
+Record pending ranked bars and drill data
+
+Name the missing projects top-N response and unavailable drill selections.
+
+## [2026.11.21.303] - Keep quota card actions on the header row
+Keep quota card actions on the header row
+
+Allow provider names to wrap while keeping status and actions together.
+
+## [2026.11.21.302] - Remove temporary diagnostic sink
+Remove temporary diagnostic sink
+
+Restore the static page startup after the interaction probe.
+
+## [2026.11.21.301] - Remove diagnostic logger import
+Remove diagnostic logger import
+
+Remove the temporary console sink import from the static page.
+
+## [2026.11.21.300] - Remove day drill probe
+Remove day drill probe
+
+Remove the temporary diagnostic after the chart interaction check.
+
+## [2026.11.21.299] - Remove drill diagnostic import
+Remove drill diagnostic import
+
+Remove the temporary browser logger dependency from drill definitions.
+
+## [2026.11.21.298] - Remove unused modal diagnostic import
+Remove unused modal diagnostic import
+
+Keep the modal dependent only on its active behavior.
+
+## [2026.11.21.297] - Remove modal click probe
+Remove modal click probe
+
+Remove the temporary mark-selection diagnostic.
+
+## [2026.11.21.296] - Reserve chart clicks for drill actions
+Reserve chart clicks for drill actions
+
+Show axis tooltips on pointer movement instead of using click as a tooltip trigger.
+
+## [2026.11.21.295] - Record day drill construction
+Record day drill construction
+
+Log creation of the selected day model drill.
+
+## [2026.11.21.294] - Load usage drill diagnostics
+Load usage drill diagnostics
+
+Use the canonical browser logger for usage drill state.
+
+## [2026.11.21.293] - Record modal chart mark selection
+Record modal chart mark selection
+
+Log entry to the modal drill callback.
+
+## [2026.11.21.292] - Load modal interaction logging
+Load modal interaction logging
+
+Use the canonical browser logger for modal diagnostics.
+
+## [2026.11.21.291] - Enable browser diagnostic output
+Enable browser diagnostic output
+
+Configure the canonical console sink for chart interaction diagnostics.
+
+## [2026.11.21.290] - Load canonical browser logging
+Load canonical browser logging
+
+Make the fleet browser logger available to the Palimpsest page.
+
+## [2026.11.21.289] - Refresh chart click bindings when callbacks change
+Refresh chart click bindings when callbacks change
+
+Keep ECharts click handlers aligned with the active drill callback.
+
+## [2026.11.21.288] - Bind chart marks to the current drill callback
+Bind chart marks to the current drill callback
+
+Forward chart clicks to the callback supplied at mount.
+
+## [2026.11.21.287] - Prepare explicit chart click bindings
+Prepare explicit chart click bindings
+
+Remove the render-time callback reference from ChartCanvas.
+
+## [2026.11.21.286] - Match the selected usage range to captured data
+Match the selected usage range to captured data
+
+Mark the supplied calendar-day range and disable unavailable ranges.
+
+## [2026.11.21.285] - Align ledger detail controls with columns
+Align ledger detail controls with columns
+
+Reserve a labeled column for each row's detail action.
+
+## [2026.11.21.284] - Open ledger row details
+Open ledger row details
+
+Provide a keyboard-operable action for rows with a detail view.
+
+## [2026.11.21.283] - Supply ledger row details
+Supply ledger row details
+
+Attach each captured row's source, provider, model, project, tokens and events to its detail view.
+
+## [2026.11.21.282] - Allow ledger rows to carry detail views
+Allow ledger rows to carry detail views
+
+Add an optional detail specification to modal rows.
+
+## [2026.11.21.281] - Wrap long card metric labels
+Wrap long card metric labels
+
+Keep ledger row identities within their grid cells.
+
+## [2026.11.21.280] - Identify usage ledger preview rows
+Identify usage ledger preview rows
+
+Show the served date, source, provider, model and project beside each recorded token value.
+
+## [2026.11.21.279] - Record missing usage drill responses
+Record missing usage drill responses
+
+Name the fields needed by the day, model, project and range selections.
+
+## [2026.11.21.278] - Open day drill from the usage trend
+Open day drill from the usage trend
+
+Connect the trend chart click to the selected day response.
+
+## [2026.11.21.277] - Connect project drill state
+Connect project drill state
+
+Open the missing daily-project response for a selected project.
+
+## [2026.11.21.276] - Connect model drill state
+Connect model drill state
+
+Open the missing daily-model response for a selected model.
+
+## [2026.11.21.275] - Enable token trend drill state
+Enable token trend drill state
+
+Connect selected days to the missing-data drill response.
+
+## [2026.11.21.274] - Connect usage drill definitions
+Connect usage drill definitions
+
+Import the captured-data drill states for usage charts.
+
+## [2026.11.21.273] - Add missing-data states for usage drills
+Add missing-data states for usage drills
+
+Provide explicit unavailable responses for selected days, models and projects.
+
+## [2026.11.21.272] - Keep quota status pills intact
+Keep quota status pills intact
+
+Allow the card header to wrap without splitting the status marker and label.
+
+## [2026.11.21.271] - Keep card metric grids from overlapping footers
+Keep card metric grids from overlapping footers
+
+Let metric rows grow with their content.
+
+## [2026.11.21.270] - Keep card values within their panels
+Keep card values within their panels
+
+Allow long values to wrap within the available card width.
+
+## [2026.11.21.269] - Resolve Foundation types in Synapse typecheck
+Resolve Foundation types in Synapse typecheck
+
+Use the page React types and Vite asset declarations when checking shared Foundation sources.
+
+## [2026.11.21.268] - Correct Advisor metadata type inference
+Correct Advisor metadata type inference
+
+Use the configured Advisor metadata shape without importing an absent type.
+
+## [2026.11.21.267] - Enable Synapse page typechecking
+Enable Synapse page typechecking
+
+Add a TypeScript project configuration matching the neighboring Palimpsest page.
+
+## [2026.11.21.266] - Align task detail heading with Foundation typography
+Align task detail heading with Foundation typography
+
+Use the shared heading size and line height.
+
+## [2026.11.21.265] - Align task captions with Foundation type scale
+Align task captions with Foundation type scale
+
+Use shared type tokens for task captions and ledger headings.
+
+## [2026.11.21.264] - Align task spacing with Foundation tokens
+Align task spacing with Foundation tokens
+
+Use the Foundation spacing scale for task surface gaps.
+
+## [2026.11.21.263] - Record grouped adapter capture dependency
+Record grouped adapter capture dependency
+
+## [2026.11.21.262] - Render adapters in capture order with kind tags
+Render adapters in capture order with kind tags
+
+## [2026.11.21.261] - Remove client-side adapter kind partition
+Remove client-side adapter kind partition
+
+## [2026.11.21.260] - Keep quota meter color consistent with categorical severity.
+Keep quota meter color consistent with categorical severity.
+
+## [2026.11.21.259] - Keep quota detail stripe consistent with categorical severity.
+Keep quota detail stripe consistent with categorical severity.
+
+## [2026.11.21.258] - Configure TypeScript checking for Palimpsest sources.
+Configure TypeScript checking for Palimpsest sources.
+
+## [2026.11.21.257] - Contain quota meter overflow within its track.
+Contain quota meter overflow within its track.
+
+## [2026.11.21.256] - Render captured quota percentages without arithmetic.
+Render captured quota percentages without arithmetic.
+
+## [2026.11.21.255] - Use captured quota categories on provider cards.
+Use captured quota categories on provider cards.
+
+## [2026.11.21.254] - Use captured quota categories in the detail table.
+Use captured quota categories in the detail table.
+
+## [2026.11.21.253] - Map quota tones from captured categories.
+Map quota tones from captured categories.
+
+## [2026.11.21.252] - Use captured adapter states for pipeline tones.
+Use captured adapter states for pipeline tones.
+
+## [2026.11.21.251] - Fix the Palimpsest shell type import.
+Fix the Palimpsest shell type import.
+
+## [2026.11.21.250] - Move the Synapse legacy API capture directory under data.
+Move the Synapse legacy API capture directory under data.
+
+## [2026.11.21.249] - Create the Synapse legacy capture directory.
+Create the Synapse legacy capture directory.
+
+## [2026.11.21.248] - Document capture field inventory command
+Document capture field inventory command
+
+## [2026.11.21.247] - Clarify capture inventory precedence
+Clarify capture inventory precedence
+
+## [2026.11.21.246] - Record unshown burn coverage fields
+Record unshown burn coverage fields
+
+## [2026.11.21.245] - Enumerate usage capture field disposition
+Enumerate usage capture field disposition
+
+## [2026.11.21.244] - Record quota bucket field disposition
+Record quota bucket field disposition
+
+## [2026.11.21.243] - Record rendered operation field disposition
+Record rendered operation field disposition
+
+## [2026.11.21.242] - Enumerate unbound operation fields
+Enumerate unbound operation fields
+
+## [2026.11.21.241] - Enumerate corpus and health field disposition
+Enumerate corpus and health field disposition
+
+## [2026.11.21.240] - Enumerate CLI interval and usage fields
+Enumerate CLI interval and usage fields
+
+## [2026.11.21.239] - Include object-shaped capture fields
+Include object-shaped capture fields
+
+## [2026.11.21.238] - Enumerate CLI capture field disposition
+Enumerate CLI capture field disposition
+
+## [2026.11.21.237] - Record token alert field rendering
+Record token alert field rendering
+
+## [2026.11.21.236] - Enumerate unbound forensics fields
+Enumerate unbound forensics fields
+
+## [2026.11.21.235] - Enumerate unrendered route and Synapse fields
+Enumerate unrendered route and Synapse fields
+
+## [2026.11.21.234] - Include non-envelope capture arrays
+Include non-envelope capture arrays
+
+## [2026.11.21.233] - Archive superseded CommonJS field command
+Archive superseded CommonJS field command
+
+## [2026.11.21.232] - Add ES module capture field inventory
+Add ES module capture field inventory
+
+## [2026.11.21.231] - Enumerate agent capture field disposition
+Enumerate agent capture field disposition
+
+## [2026.11.21.230] - Add capture field inventory command
+Add capture field inventory command
+
+## [2026.11.21.229] - Link canonical modules for capture tooling
+Link canonical modules for capture tooling
+
+## [2026.11.21.228] - Record grouped quota dependency
+Record grouped quota dependency
+
+## [2026.11.21.227] - Align range chip with chart capture
+Align range chip with chart capture
+
+## [2026.11.21.226] - Constrain usage project selector
+Constrain usage project selector
+
+## [2026.11.21.225] - Remove inventory diagnostic import
+Remove inventory diagnostic import
+
+## [2026.11.21.224] - Keep capture test focused on selection
+Keep capture test focused on selection
+
+## [2026.11.21.223] - Inspect all captured key paths
+Inspect all captured key paths
+
+## [2026.11.21.222] - Inspect capture inventory in test
+Inspect capture inventory in test
+
+## [2026.11.21.221] - Enumerate undisplayed project fields
+Enumerate undisplayed project fields
+
+## [2026.11.21.220] - Record usage range capture gap
+Record usage range capture gap
+
+## [2026.11.21.219] - Show captured range in chart title
+Show captured range in chart title
+
+## [2026.11.21.218] - Keep capture test focused
+Keep capture test focused
+
+## [2026.11.21.217] - Prepare capture test diagnostics
+Prepare capture test diagnostics
+
+## [2026.11.21.216] - Keep usage date chip inline
+Keep usage date chip inline
+
+## [2026.11.21.215] - Correct captured panel badges
+Correct captured panel badges
+
+## [2026.11.21.214] - Show selected range in chart title
+Show selected range in chart title
+
+## [2026.11.21.213] - Test Palimpsest capture selection
+Test Palimpsest capture selection
+
+Check configured captures select unchanged responses.
+
+## [2026.11.21.212] - Prepare Palimpsest tests directory
+Prepare Palimpsest tests directory
+
+## [2026.11.21.211] - Update stylesheet import
+Update stylesheet import
+
+## [2026.11.21.210] - Update workspace imports
+Update workspace imports
+
+## [2026.11.21.209] - Update source dialog imports
+Update source dialog imports
+
+## [2026.11.21.208] - Update detail modal imports
+Update detail modal imports
+
+## [2026.11.21.207] - Update deck type import
+Update deck type import
+
+## [2026.11.21.206] - Update chart option imports
+Update chart option imports
+
+## [2026.11.21.205] - Update chart canvas type import
+Update chart canvas type import
+
+## [2026.11.21.204] - Update usage data imports
+Update usage data imports
+
+## [2026.11.21.203] - Update capture loader import
+Update capture loader import
+
+## [2026.11.21.202] - Update usage board imports
+Update usage board imports
+
+## [2026.11.21.201] - Update system board imports
+Update system board imports
+
+## [2026.11.21.200] - Update quotas board imports
+Update quotas board imports
+
+## [2026.11.21.199] - Update pipeline board imports
+Update pipeline board imports
+
+## [2026.11.21.198] - Update archive board imports
+Update archive board imports
+
+## [2026.11.21.197] - Move deck control
+Move deck control
+
+Place the deck section in the controls directory.
+
+## [2026.11.21.196] - Move chart options
+Move chart options
+
+Place chart options with the chart control.
+
+## [2026.11.21.195] - Move chart canvas
+Move chart canvas
+
+Place the chart control in the controls directory.
+
+## [2026.11.21.194] - Move source popout
+Move source popout
+
+Place the source dialog in the popouts directory.
+
+## [2026.11.21.193] - Move detail popout
+Move detail popout
+
+Place the detail modal in the popouts directory.
+
+## [2026.11.21.192] - Move Palimpsest stylesheet
+Move Palimpsest stylesheet
+
+Place the stylesheet in the styles directory.
+
+## [2026.11.21.191] - Move Palimpsest formatting
+Move Palimpsest formatting
+
+Place formatting in its directory.
+
+## [2026.11.21.190] - Move Palimpsest data types
+Move Palimpsest data types
+
+Place page data types in the data directory.
+
+## [2026.11.21.189] - Move usage data module
+Move usage data module
+
+Place usage data handling in the data directory.
+
+## [2026.11.21.188] - Move capture loader
+Move capture loader
+
+Place capture loading in the data directory.
+
+## [2026.11.21.187] - Move capture data module
+Move capture data module
+
+Place capture handling in the data directory.
+
+## [2026.11.21.186] - Prepare Palimpsest popouts directory
+Prepare Palimpsest popouts directory
+
+Create the popouts directory.
+
+## [2026.11.21.185] - Prepare Palimpsest styles directory
+Prepare Palimpsest styles directory
+
+Create the styles directory.
+
+## [2026.11.21.184] - Prepare Palimpsest format directory
+Prepare Palimpsest format directory
+
+Create the formatting directory.
+
+## [2026.11.21.183] - Prepare Palimpsest data directory
+Prepare Palimpsest data directory
+
+Create the data directory for page captures.
+
+## [2026.11.21.182] - Prepare Palimpsest controls directory
+Prepare Palimpsest controls directory
+
+Move the empty area directory to the controls location.
+
+## [2026.11.21.181] - Update Palimpsest board imports
+Update Palimpsest board imports
+
+Link the workspace to the relocated board components.
+
+## [2026.11.21.180] - Move Palimpsest usage board
+Move Palimpsest usage board
+
+Place the usage component in the board directory.
+
+## [2026.11.21.179] - Move Palimpsest system board
+Move Palimpsest system board
+
+Place the system component in the board directory.
+
+## [2026.11.21.178] - Move Palimpsest quotas board
+Move Palimpsest quotas board
+
+Place the quotas component in the board directory.
+
+## [2026.11.21.177] - Move Palimpsest pipeline board
+Move Palimpsest pipeline board
+
+Place the pipeline component in the board directory.
+
+## [2026.11.21.176] - Update archive board import
+Update archive board import
+
+Keep the workspace linked to the relocated archive board.
+
+## [2026.11.21.175] - Move Palimpsest archive board
+Move Palimpsest archive board
+
+Place the archive component in the board directory.
+
+## [2026.11.21.174] - Prepare Palimpsest board directory
+Prepare Palimpsest board directory
+
+Create the board directory for the page layout.
+
 ## [2026.11.21.173] - Align Portal page folder layout with Synapse
 ### Align Portal page folder layout with Synapse
 
