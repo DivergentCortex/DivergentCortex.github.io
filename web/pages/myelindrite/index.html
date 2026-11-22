@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>MyelinDrite | Divergent Cortex</title>
+    <script type="module">
+      try {
+        const response = await fetch('./dist/version.json', { cache: 'no-store' })
+        if (!response.ok) throw new Error('MyelinDrite asset versions are unavailable')
+        const version = await response.json()
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = './dist/myelindrite.css?v=' + encodeURIComponent(version.css)
+        document.head.append(style)
+        await import('./dist/myelindrite.js?v=' + encodeURIComponent(version.js))
+      } catch (error) {
+        document.getElementById('root').textContent = 'MyelinDrite could not load. Reload the page to try again.'
+        throw error
+      }
+    </script>
+  </head>
+  <body class="cortex-links-plain"><div id="root"></div></body>
+</html>
