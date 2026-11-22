@@ -1,5 +1,207 @@
 # Changelog
 
+## [2026.11.21.370] - Remove token division in formatTokens and replace Mist readable text with Steel across Palimpsest
+Remove token division in formatTokens and replace Mist readable text with Steel across Palimpsest
+
+Removed 1e9/1e6/1e3 division and toFixed rounding from formatTokens in web/pages/palimpsest/src/format/format.ts so served token counts render directly with separators via formatCount. Replaced Mist (#5C5C78) readable text with var(--cortex-steel) across QuotasBoard.tsx (used label, reset/age line), DetailModal.tsx (footer hint), ArchiveBoard.tsx (first_ts and last_ts), and UsageBoard.tsx (chart footer hint), leaving Mist only on inactive legend items in chartOptions.ts. Updated NOT_SHOWN.md with the formatTokens note.
+
+## [2026.11.21.369] - Keep Palimpsest quota window values, provider pop-out sources, and deck card titles untruncated
+Keep Palimpsest quota window values, provider pop-out sources, and deck card titles untruncated
+
+In web/pages/palimpsest/src/boards/QuotasBoard.tsx, gave the quota window label flex wrap room while keeping the percentage or not reported value with 'used' on a single non-wrapping line, and widened the provider pop-out source column (minmax(190px, 1.15fr)) so source identifiers such as codex_app_server do not break mid-word. In web/pages/palimpsest/src/controls/DeckSection.tsx, removed nowrap and ellipsis truncation from card titles so Cap Forensics and other deck card titles wrap and display in full beside the header controls.
+
+## [2026.11.21.368] - Correct launch progress inventory
+Correct launch progress inventory
+
+Record the unavailable launcher state and static example stages.
+
+## [2026.11.21.367] - Correct fleet inventory summary
+Correct fleet inventory summary
+
+Separate captured fleet fields from the example advisor card.
+
+## [2026.11.21.366] - Correct progress source dialog
+Correct progress source dialog
+
+Identify example stages as static inputs.
+
+## [2026.11.21.365] - Correct launcher log source dialog
+Correct launcher log source dialog
+
+Describe the static unavailable launch state.
+
+## [2026.11.21.364] - Correct fleet source dialog
+Correct fleet source dialog
+
+Describe the captured agent fields and example advisor card.
+
+## [2026.11.21.363] - Correct launcher behavior documentation
+Correct launcher behavior documentation
+
+Describe the static launch dialog and independent example Resume rows.
+
+## [2026.11.21.362] - Document static launcher state
+Document static launcher state
+
+Describe the launcher hook without a replay timer.
+
+## [2026.11.21.361] - Correct launcher data documentation
+Correct launcher data documentation
+
+Distinguish captured fleet rows from example inputs.
+
+## [2026.11.21.360] - Remove Palimpsest client age division and quota detail grouping, and document 504 capture gaps
+Remove Palimpsest client age division and quota detail grouping, and document 504 capture gaps
+
+Removed division and Math.floor unit conversion from formatAge in web/pages/palimpsest/src/format/format.ts so served *_age_seconds values render directly in seconds without client arithmetic. Removed client-side provider filtering and .length counting from QuotasBoard.tsx openProviderTable so clicking a bucket card renders that captured row directly until grouped provider-usage lands from palimpsest #3614 R1. Updated web/pages/palimpsest/config/data/NOT_SHOWN.md for re-staged post_api run 20261122T014326Z, recording agent.json activity-windows and cli.json alerts as absent (504 timeout, fix on palimpsest-v7 #3609), along with the seconds-only age display and single-row quota detail modal notes.
+
+## [2026.11.21.359] - Correct resume data freshness
+Correct resume data freshness
+
+Describe the example Resume inputs and their static behavior.
+
+## [2026.11.21.358] - Correct session history source dialog
+Correct session history source dialog
+
+Identify Resume rows as example inputs rather than captured sessions.
+
+## [2026.11.21.357] - Clarify launcher data sources
+Clarify launcher data sources
+
+Describe captured fleet rows and example launcher inputs separately.
+
+## [2026.11.21.356] - Correct fleet capture inventory
+Correct fleet capture inventory
+
+Document the fields rendered directly from captured agent rows.
+
+## [2026.11.21.355] - Label example provider choices
+Label example provider choices
+
+Mark advisor provider choices as example inputs.
+
+## [2026.11.21.354] - Label example launcher choices
+Label example launcher choices
+
+Mark each choice tile as example input.
+
+## [2026.11.21.353] - Record missing resume source
+Record missing resume source
+
+Distinguish example Resume rows from the independent agent capture.
+
+## [2026.11.21.352] - Record unavailable instruction measurements
+Record unavailable instruction measurements
+
+Name the missing source for example prompt parts and sizes.
+
+## [2026.11.21.351] - Label example instruction parts
+Label example instruction parts
+
+Mark each displayed instruction segment as example data.
+
+## [2026.11.21.350] - Allow closing unavailable launch dialog
+Allow closing unavailable launch dialog
+
+Keep the close control available when no launch state is supplied.
+
+## [2026.11.21.349] - Remove unused replay interval
+Remove unused replay interval
+
+Remove the interval constant after stopping the simulated timer.
+
+## [2026.11.21.348] - Keep unavailable launch state static
+Keep unavailable launch state static
+
+Open the launch dialog without simulating a running process.
+
+## [2026.11.21.347] - Stop simulated launcher progress
+Stop simulated launcher progress
+
+Remove the timer that advanced example lifecycle stages.
+
+## [2026.11.21.346] - Label example resume rows
+Label example resume rows
+
+Mark the independent example session inputs used by Resume.
+
+## [2026.11.21.345] - Label example advisor state
+Label example advisor state
+
+Distinguish the example advisor card from captured agent rows.
+
+## [2026.11.21.344] - Show captured fleet count
+Show captured fleet count
+
+Use the response's returned field for the captured fleet count.
+
+## [2026.11.21.343] - Render captured agent fields
+Render captured agent fields
+
+Show captured fleet rows directly using the served keys.
+
+## [2026.11.21.342] - Connect fleet capture
+Connect fleet capture
+
+Make the unchanged captured agent response available to Fleet now.
+
+## [2026.11.21.341] - Read captured fleet response
+Read captured fleet response
+
+Expose the captured agent records without remapping fields.
+
+## [2026.11.21.340] - Show the seat model provider and list the capture keys for the MyelinDrite page
+Show the seat model provider and list the capture keys for the MyelinDrite page
+
+Fleet now tile tooltips carry the served model_provider; NOT_SHOWN.md gains a key-to-panel list for config/data/post_api/agents.json.
+
+## [2026.11.21.339] - SiteShell lists the other areas' pages when given sitePages
+SiteShell lists the other areas' pages when given sitePages
+
+Added the optional sitePages prop to Foundation SiteShell so the sidebar can list every area's pages under Portal as the design reference does; without the prop the render is unchanged. The MyelinDrite page passes site.pages.
+
+## [2026.11.21.338] - Match MyelinDrite help text to captured data and fix the header and model control
+Match MyelinDrite help text to captured data and fix the header and model control
+
+Fleet now and Session history dialogs now state the capture time and that the data is not live; launch log text says example; the page title stacks above its subtitle as in the mockup; the model control stays enabled with a readable placeholder.
+
+## [2026.11.21.337] - Show requests dialog subtitle
+Show requests dialog subtitle
+
+Used the configured mockup subtitle for the requests and research dialog.
+
+## [2026.11.21.336] - Enable keyboard navigation for requests tabs
+Enable keyboard navigation for requests tabs
+
+Used the shared segmented radio group for arrow-key navigation and focus.
+
+## [2026.11.21.335] - Reuse segmented radio controls
+Reuse segmented radio controls
+
+Imported the keyboard-accessible radio group for the requests tabs.
+
+## [2026.11.21.334] - Leaderboard caption states only what the data supports; NOT_SHOWN inventory matches the rendered fields
+Leaderboard caption states only what the data supports; NOT_SHOWN inventory matches the rendered fields
+The performance leaderboard caption reads Leaderboard because no served field marks a row as a coding specialist. NOT_SHOWN.md lists the scoreboard fields the page renders (board_rank is not rendered) and states the order of the hand-off copy text by id list.
+
+## [2026.11.21.333] - Agent performance leaderboard shows served totals and drops the unsupported ranked claim
+Agent performance leaderboard shows served totals and drops the unsupported ranked claim
+The leaderboard renders resolved as tasks_resolved of tasks_measured and first-review pass as first_pass_pct of tasks_reviewed from the served scoreboard fields, and no longer shows the rank column or the claim that advisor, doctor, mentor and documentation agents are not ranked, because the scoreboard serves no ranked flag. NOT_SHOWN.md records the missing ranked set and its route.
+
+## [2026.11.21.332] - Record unavailable requests and research captures
+Record unavailable requests and research captures
+
+Documented missing relay routes and capture entries for both tabs.
+
+## [2026.11.21.331] - Bind the MyelinDrite fleet to the served seats and fix the model dropdown
+Bind the MyelinDrite fleet to the served seats and fix the model dropdown
+
+Fleet now and Session history read a real Synapse list_project_agents capture (config/data/post_api/agents.json) instead of invented seats; the launch section opens on a specialist when the advisor is online; the model dropdown shows a placeholder and is disabled until a provider is chosen.
+
+## [2026.11.21.330] - Agent performance pop-out follows the mockup table, subtitle and number format
+Agent performance pop-out follows the mockup table, subtitle and number format
+The performance pop-out renders the leaderboard as the mockup's flat cortex-table with a caption and hairline row dividers, with plain status-card notes, the served subtitle in the dialog title row, and thousands separators from a new count formatter. Row keys are the agent and provider. NOT_SHOWN.md lists the mockup texts the scoreboard response does not supply.
+
 ## [2026.11.21.329] - Synapse hand-off bar labels the leading-rows copy as Copy newest N
 Synapse hand-off bar labels the leading-rows copy as Copy newest N
 The control that copies the first N rows of the served page reads Copy newest N and its group label says served order, matching the newest-first order the capture serves.
