@@ -1,0 +1,139 @@
+/** Field names are the endpoint column names, unchanged. */
+export interface SeatRow {
+  seat_id: string
+  agent_key: string
+  agent_persona: string
+  provider_name: string
+  project_slug: string
+  session_started_at: string
+  session_state: string
+  seat_status: string
+}
+
+export interface ProjectRow {
+  project_slug: string
+  project_icon_file: string | null
+  project_icon_present: boolean
+  roster_count: number
+}
+
+export interface ProviderRow {
+  provider_name: string
+  provider_vendor: string
+  effort_supported: boolean
+  models: string[]
+  advisor_default_model: string
+  agent_default_model: string
+}
+
+export interface StageRow { stage_name: string; stage_value: string; stage_state: string }
+export interface PromptPart { part_name: string; part_bytes: number; part_slot: number; part_size: string }
+export interface LogLine { log_time: string; log_severity: string; log_message: string }
+
+export interface AgentChoice {
+  agent_choice: string
+  agent_choice_kind: 'roster' | 'agent'
+  agent_choice_meta_count?: number
+  launch_agent_count: number
+  launch_stages: StageRow[]
+}
+
+export interface LaunchPlan {
+  agent_choices: AgentChoice[]
+  agent_choices_count: number
+  project_roster_count: number
+  prompt_parts: PromptPart[]
+  prompt_total_bytes: number
+  prompt_total_size: string
+  prompt_warning_bytes: number
+  prompt_warning_label: string
+  prompt_share_label: string
+  prompt_over_warning: boolean
+  launch_terminal_mode: string
+}
+
+export interface AdvisorPlan {
+  agent_choice_resolved: string
+  launch_agent_count: number
+  prompt_parts: PromptPart[]
+  prompt_total_bytes: number
+  prompt_total_size: string
+  prompt_warning_bytes: number
+  prompt_warning_label: string
+  prompt_share_label: string
+  prompt_over_warning: boolean
+  launch_terminal_mode: string
+  launch_stages: StageRow[]
+}
+
+export interface LaunchRun {
+  launch_kind: 'advisor' | 'specialist'
+  launch_project_slug: string
+  launch_provider_name: string
+  launch_state: 'running' | 'complete' | 'failed'
+  launch_has_error: boolean
+  stages: StageRow[]
+  log_file: string
+  log_lines: LogLine[]
+}
+
+export interface LauncherResponse {
+  fleet_advisor_key: string
+  fleet_advisor: SeatRow | null
+  agents_online_count: number
+  agents_online: SeatRow[]
+  projects_count: number
+  projects: ProjectRow[]
+  providers_count: number
+  providers: ProviderRow[]
+  effort_levels: string[]
+  execution_modes: string[]
+  sessions: SeatRow[]
+  log_file_today: string
+}
+
+export interface LauncherExample {
+  status: string
+  launcher: LauncherResponse
+  plans: Record<string, LaunchPlan>
+  advisor_plan: AdvisorPlan
+  launch_runs: Record<'advisor' | 'specialist', LaunchRun[]>
+}
+
+export interface AgentConfig { persona?: string; name?: string; plugin?: string }
+
+export interface CardHelp {
+  title: string
+  status: string
+  shows: string
+  read: string
+  route: string | null
+  sql_view: string | null
+  fields: { name: string; meaning: string }[]
+  filters: string
+  formula: string
+  freshness: string
+  caveats: string[]
+}
+
+export type CardId = 'fleet' | 'launch' | 'log' | 'ready' | 'instructions' | 'progress' | 'history'
+
+/** What the operator has chosen; the page's own interaction state. */
+export interface Selection {
+  launchMode: 'advisor' | 'direct'
+  project: string | null
+  agent: string | null
+  provider: string | null
+  model: string
+  effort: string
+  mode: string
+  cont: boolean
+  runtime: boolean
+  monitor: boolean
+  kitty: boolean
+  collab: boolean
+  debug: boolean
+  resume: string
+}
+
+export type DialogStep = 'project' | 'agent' | 'provider' | 'model' | null
