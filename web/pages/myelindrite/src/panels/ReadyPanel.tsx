@@ -1,0 +1,47 @@
+import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { agentPersona } from '../data/launcherData'
+import type { CardId } from '../data/types'
+import type { Launcher } from '../launcher/useLauncher'
+import { CardHelpButton } from './CardHelpButton'
+
+interface ReadyPanelProps { launcherState: Launcher; onHelp: (card: CardId) => void }
+
+function launchLabel(l: Launcher): string {
+  if (l.running) return 'Launching...'
+  if (!l.ready) return 'Launch'
+  if (l.advisor) return 'Launch the fleet advisor'
+  if (l.sel.resume) return 'Resume session'
+  return l.launchCount > 1 ? 'Launch ' + l.launchCount + ' agents' : 'Launch agent'
+}
+
+/** Ready to launch: the four readiness steps and the one launch control. */
+export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
+  const { sel, provider, plan, refusal, ready, running, run } = l
+  const checks = [
+    { label: 'Project', value: sel.project || 'not chosen', state: sel.project ? 'done' : 'pending' },
+    { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? 'all project agents · ' + l.launchCount : agentPersona(sel.agent), state: sel.agent ? 'done' : 'pending' },
+    { label: 'Provider', value: !sel.provider ? 'not chosen' : sel.provider + ' · ' + sel.model + (provider && provider.effort_supported ? ' · ' + sel.effort : ''), state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
+    { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
+  ]
+  return (
+    <section aria-label="Ready to launch" className="md-section">
+      <div className="md-section__head">
+        <h2 className="cortex-section-label">Ready to launch</h2>
+        <div className="md-section__tags"><CardHelpButton card="ready" onOpen={onHelp} /></div>
+      </div>
+      <ol className="cortex-readiness">
+        {checks.map(check => (
+          <li key={check.label} className="cortex-readiness__step" data-state={check.state}>
+            <span className="cortex-readiness__mark" />
+            <span className="cortex-readiness__name">{check.label}</span>
+            <span className="cortex-readiness__value">{check.value}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="md-actions">
+        <Button variant="primary" size="large" pulse={ready && !refusal && !running && !run} disabled={!ready || running || !!refusal} onClick={l.launch}>{launchLabel(l)}</Button>
+        {sel.resume && <Button variant="quiet" size="small" onClick={() => l.update({ resume: '' })}>Start new instead</Button>}
+      </div>
+    </section>
+  )
+}
