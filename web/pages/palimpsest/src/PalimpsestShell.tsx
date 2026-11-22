@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import brandMark from '../../../../foundation/frontend/src/core/components/brand-mark.png'
 import site from '../../../config/site.json'
-import type { AreaId } from './types'
+import type { AreaId } from './data/types'
 
 const SIDEBAR_STORAGE_KEY = 'cortex-shell.sidebar'
 

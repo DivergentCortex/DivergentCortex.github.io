@@ -1,9 +1,0 @@
-/* Palimpsest.dc.html carries no <style> blocks; it links foundation.css and uses inline styles plus two style-hover rules. */
-
-.palimpsest-provider-card:hover {
-  background: linear-gradient(160deg, #1F1F2B, #0E0E16) !important;
-}
-
-.palimpsest-conv-row:hover {
-  background: #1F1F2B !important;
-}
