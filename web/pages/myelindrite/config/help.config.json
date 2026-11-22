@@ -1,0 +1,139 @@
+{
+  "$comment": "One entry per card on the MyelinDrite page. Schema: Visage docs/CARD_INFO.md. Every card is example data until the MyelinDrite area endpoint serves its view; sql_view and route stay null until the provider names them.",
+  "dialog": {
+    "example_status": "example data",
+    "example_footer": "Shown from the example launcher response (config/data/example/launcher.json). The MyelinDrite area endpoint has no route or SQL view for this card yet.",
+    "not_reported": "not reported"
+  },
+  "cards": {
+    "fleet": {
+      "title": "Fleet now",
+      "status": "Example data: no live seat list is served to the showcase.",
+      "shows": "The fleet advisor and every agent seat that is online, one tile per seat with its status light, provider colour and project.",
+      "read": "The advisor card is green when the fleet advisor is online. With no advisor it pulses amber and carries the Launch the advisor button. Each tile's light and word are the seat's status as the endpoint reports it.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "fleet_advisor", "meaning": "The advisor's seat row, or null when no advisor is online." },
+        { "name": "agents_online", "meaning": "Seat rows for every online agent except the advisor." },
+        { "name": "agents_online_count", "meaning": "How many seats are online, advisor included." },
+        { "name": "seat_status", "meaning": "working, reviewing, idle, stalling, stuck or offline." },
+        { "name": "provider_name", "meaning": "The provider the seat runs on; picks its seat colour." }
+      ],
+      "filters": "None. The advisor is removed from the agent tiles and shown only on its card.",
+      "formula": "None in the page. The endpoint returns the seat rows and the online count; the page shows them as sent.",
+      "freshness": "Example: fixed at the time the example response was generated.",
+      "caveats": ["Live seats come from Synapse. The showcase reads an example list, so launching does not add a seat."]
+    },
+    "launch": {
+      "title": "Launch",
+      "status": "Example data: providers, models and execution modes are the example launcher response.",
+      "shows": "The launch settings: the advisor provider or the project, agent and provider steps, then model, effort, execution mode and the option switches.",
+      "read": "Numbered steps show the current choice and open a dialog of tiles. Model, effort and execution mode are dropdowns. Effort is dimmed for providers that do not use it. Custom Runtime and Claude debug are for claude only.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "project_slug", "meaning": "A key of config/projects.json." },
+        { "name": "agent_choice", "meaning": "roster, or an agent key of config/agents.json." },
+        { "name": "provider_name", "meaning": "Provider the agent starts on." },
+        { "name": "models", "meaning": "The accepted models of the chosen provider." },
+        { "name": "effort_levels", "meaning": "Effort values the launcher accepts." },
+        { "name": "execution_modes", "meaning": "Terminal modes the launcher accepts." }
+      ],
+      "filters": "The agent list is the project's roster first, then every other enabled agent. The advisor is never offered.",
+      "formula": "None in the page. Roster membership and counts are computed by the endpoint.",
+      "freshness": "Projects and agents are read from the served config files; providers and models are the example response.",
+      "caveats": ["Model lists are the table recorded Nov 17 2026 in the MyelinDrite README; the live page reads each provider's accepted-model list."]
+    },
+    "log": {
+      "title": "Launch log",
+      "status": "Example data: the log is a captured example launch.",
+      "shows": "The launcher's log for the current launch, one line per entry with its time, severity and message.",
+      "read": "INFO is frost, SUCCESS green, WARNING amber, ERROR red, VERBOSE grey, and the severity is always written out. The log is read only and follows the launch while it runs.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "log_file", "meaning": "The launcher log file for the day." },
+        { "name": "log_time", "meaning": "Time of the line, as written by the launcher." },
+        { "name": "log_severity", "meaning": "Info, Success, Warning, Error or Verbose." },
+        { "name": "log_message", "meaning": "The launcher's message text." }
+      ],
+      "filters": "Lines of the current launch only.",
+      "formula": "None in the page. Lines are shown in the order the launcher wrote them.",
+      "freshness": "Example: a captured launch replayed at fixed intervals.",
+      "caveats": ["The showcase replays one captured advisor launch and one captured specialist launch whatever is chosen."]
+    },
+    "ready": {
+      "title": "Ready to launch",
+      "status": "Example data: sizes come from the example launch plan.",
+      "shows": "Whether the project, agent, provider and instructions are chosen, and the one Launch control.",
+      "read": "A filled green circle is done, an open circle is pending, an amber triangle is a warning and a red diamond is blocked. Launch is enabled once project, agent and provider are chosen and nothing is blocked.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "launch_agent_count", "meaning": "How many agents the chosen option launches." },
+        { "name": "prompt_total_size", "meaning": "Size of the composed instructions as the endpoint formats it." },
+        { "name": "prompt_over_warning", "meaning": "True when the instructions are over the warning line." }
+      ],
+      "filters": "None.",
+      "formula": "None in the page. The size, the count and the over-warning flag come from the launch plan.",
+      "freshness": "Example: the launch plan of the chosen project.",
+      "caveats": []
+    },
+    "instructions": {
+      "title": "Instructions",
+      "status": "Example data: part sizes are example values, not the real append files.",
+      "shows": "The composed instructions for the launch as a bar of its four parts: baseline, project append, agent identity and launch context.",
+      "read": "Each part's width is its share of the whole. The badge is the total and turns amber when the total is over the warning line.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "prompt_parts", "meaning": "Name, bytes, slot and size of each part." },
+        { "name": "prompt_total_size", "meaning": "Total size as the endpoint formats it." },
+        { "name": "prompt_warning_label", "meaning": "The warning line, as text." }
+      ],
+      "filters": "The chosen project's append.",
+      "formula": "None in the page. The endpoint sums the parts and sets the over-warning flag.",
+      "freshness": "Example: sizes were set when the example response was generated.",
+      "caveats": ["Project append sizes are example values until the endpoint reads the real append file."]
+    },
+    "progress": {
+      "title": "Launch progress",
+      "status": "Example data: stage values come from the example launch plan and captured run.",
+      "shows": "The five launch stages: identity enrolled, instructions composed, terminal opened, provider started, on the Synapse fleet.",
+      "read": "The mark shows each stage's state: open circle pending, lit violet active, filled green done. The badge says not started, launching or on the fleet.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "stage_name", "meaning": "Name of the stage." },
+        { "name": "stage_value", "meaning": "What the stage reports, for example the agent count." },
+        { "name": "stage_state", "meaning": "pending, active or done." },
+        { "name": "launch_state", "meaning": "running, complete or failed." }
+      ],
+      "filters": "The current launch.",
+      "formula": "None in the page. Each stage's state is set by the launcher.",
+      "freshness": "Example: replayed from a captured launch.",
+      "caveats": []
+    },
+    "history": {
+      "title": "Session history",
+      "status": "Example data: the seat list is an example.",
+      "shows": "Recent seats with their agent, provider, project, start time and state, each with a Resume button.",
+      "read": "State is green when running and grey when ended. Resume loads that seat into the launch settings.",
+      "route": null,
+      "sql_view": null,
+      "fields": [
+        { "name": "seat_id", "meaning": "Identifier of the seat; sent as the resume target." },
+        { "name": "agent_persona", "meaning": "The agent's persona from config/agents.json." },
+        { "name": "provider_name", "meaning": "Provider of the seat." },
+        { "name": "project_slug", "meaning": "Project the seat ran in." },
+        { "name": "session_started_at", "meaning": "Start time, shown as sent." },
+        { "name": "session_state", "meaning": "running or ended." }
+      ],
+      "filters": "None.",
+      "formula": "None in the page. Rows are shown in the order the endpoint sends them.",
+      "freshness": "Example: fixed at the time the example response was generated.",
+      "caveats": ["The live Synapse seat list is not served to the showcase."]
+    }
+  }
+}
