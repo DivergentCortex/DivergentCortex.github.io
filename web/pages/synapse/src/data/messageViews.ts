@@ -22,6 +22,8 @@ export function readAdvisorMessageViews(captures: SynapseCaptures): MessageViews
 
 /** The hand-off buckets the messages response supplies for the loaded page: counts and the message ids in each bucket. */
 export interface CopyProjection {
+  sent_count: number
+  unsent_count: number
   sent_message_ids: readonly number[]
   unsent_message_ids: readonly number[]
   unread_message_ids: readonly number[]

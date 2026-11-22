@@ -19,6 +19,8 @@ import { ProjectLanes } from './boards/ProjectLanes'
 import { AdvisorView } from './popouts/AdvisorView'
 import { readAdvisor, readAdvisorMeta } from './popouts/readers/advisorReader'
 import { RoadmapFoot, RoadmapView } from './popouts/RoadmapView'
+import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
+import { PopoutFoot } from './popouts/PopoutFoot'
 import './SynapseWorkspace.css'
 
 interface ProjectRow { project_path: string; display_name: string | null; project_color?: string; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> }
@@ -47,6 +49,7 @@ function Action({ children, onClick, disabled = false }: { children: React.React
 
 export function SynapseWorkspace() {
   const [modal, setModal] = useState<string | null>(initialModal)
+  const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
   const [project_path, setProjectPath] = useState<string | null>(null)
   const [task, setTask] = useState<TaskRow | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
@@ -88,14 +91,15 @@ export function SynapseWorkspace() {
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={messageResponse.items}
           projects={projects} topics={topics} openFleet={() => openPage('fleet')} onShowProject={setProjectPath} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews} onOpen={path => { setProjectPath(path); setView('stream') }} />}
       </div>
-      {modal !== null && <OverviewDialog view={modal === 'advisor' ? 'advisor' : undefined} title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal} badge={modal === 'advisor' ? <span className="cortex-badge cortex-tone--ok">● {readAdvisor().seat.status}</span> : undefined} subtitle={modal === 'advisor' ? readAdvisorMeta().subtitle : modal === 'roadmap' ? NOT_REPORTED : undefined} foot={modal === 'roadmap' ? <RoadmapFoot /> : undefined} onClose={() => { setModal(null); setTask(null) }}>
+      {modal !== null && <OverviewDialog view={modal === 'advisor' ? 'advisor' : undefined} title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal} badge={modal === 'advisor' ? <span className="cortex-badge cortex-tone--ok">● {readAdvisor().seat.status}</span> : undefined} subtitle={modal === 'advisor' ? readAdvisorMeta().subtitle : modal === 'roadmap' ? NOT_REPORTED : modal === 'requests' ? showcasePageConfig.popouts.meta.requests.subtitle : modal === 'performance' ? showcasePageConfig.popouts.meta.performance.subtitle : undefined} tools={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined} foot={modal === 'roadmap' ? <RoadmapFoot /> : modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : undefined} onClose={() => { setModal(null); setTask(null) }}>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
         {modal === 'fleet' && <FleetBoard rosterViews={rosterViews} details={agentDetails} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {modal === 'roadmap' && <RoadmapView />}
-        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
+        {modal === 'requests' && <RequestsView tab={requestsTab} />}
+        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
       </OverviewDialog>}
     </SiteShell>
   )

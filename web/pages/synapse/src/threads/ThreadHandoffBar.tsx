@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import type { ThreadMessage } from './ThreadMessages'
+import type { HandoffCounts } from './useThreadSelection'
 
 interface Props {
   messages: readonly ThreadMessage[]
@@ -8,8 +9,7 @@ interface Props {
   sent: ReadonlySet<number>
   unsent: ReadonlySet<number>
   unread: ReadonlySet<number>
-  hasProjection: boolean
-  unreadLabel: string | null
+  counts: HandoffCounts
   clearStaged: () => void
   onCopied: (ids: number[]) => void
   onRead: (ids: number[]) => void
@@ -18,26 +18,24 @@ interface Props {
 
 const NOT_REPORTED = String.fromCodePoint(0x2014)
 
-/** The hand-off bar. Its buckets and counts are the supplied copy projection's lists; the rows in `messages` are only the text of the ids a copy action names. */
-export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, hasProjection, unreadLabel, clearStaged, onCopied, onRead, onResetSent }: Props) {
+const SHOWCASE_NOTE = 'Showcase action: nothing is sent to the server, so the supplied counts are not recounted.'
+
+/** The hand-off bar. Its bucket counts are the supplied copy projection's own, shown as supplied until a showcase action moves a bucket, and the bucket lists are the projection's ids. The rows in `messages` are the loaded page in the order it was served; they supply only the text of the ids a copy action names. */
+export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, counts, clearStaged, onCopied, onRead, onResetSent }: Props) {
   const [lastN, setLastN] = useState(10)
   const [resetArmed, setResetArmed] = useState(false)
   const [exportText, setExportText] = useState('')
   const [note, setNote] = useState('')
-  const rowsOf = (ids: ReadonlySet<number>) => messages.filter(m => ids.has(m.message_id))
-  const bucketCount = (ids: ReadonlySet<number>) => (hasProjection ? ids.size : NOT_REPORTED)
+  const rowById = useMemo(() => new Map(messages.map(m => [m.message_id, m] as const)), [messages])
+  const rowsOf = (ids: ReadonlySet<number>) => [...ids].flatMap(id => rowById.get(id) ?? [])
   async function copy(batch: readonly ThreadMessage[], label: string) {
     if (!batch.length) return
-    const paths = [...new Set(batch.map(m => m.project_path))]
-    const text = paths.map(path => {
-      const group = batch.filter(m => m.project_path === path).slice().sort((a, b) => a.message_id - b.message_id)
-      return `Source: Synapse shared thread\nProject: ${group[0].project_name ?? path} (${path})\nMessages: ${group.length}, #${group[0].message_id} to #${group[group.length - 1].message_id}\n\n` + group.map(m => `#${m.message_id} [${m.created_at ?? ''}] ${m.sender_id ?? ''} ${m.kind ?? ''}${m.topic ? ` [${m.topic}]` : ''}\n${m.body ?? ''}`).join('\n\n')
-    }).join('\n\n')
+    const text = 'Source: Synapse shared thread\n\n' + batch.map(m => `#${m.message_id} [${m.created_at ?? ''}] ${m.sender_id ?? ''} ${m.kind ?? ''}${m.topic ? ` [${m.topic}]` : ''}\nProject: ${m.project_name ?? ''} (${m.project_path})\n${m.body ?? ''}`).join('\n\n')
     setExportText(text)
     try {
       await navigator.clipboard.writeText(text)
       onCopied(batch.map(m => m.message_id))
-      setNote(`${label}: ${batch.length} messages copied and marked sent. Read state unchanged.`)
+      setNote(`${label}: copied and marked sent. Read state unchanged. ${SHOWCASE_NOTE}`)
     } catch {
       setNote('Clipboard unavailable. Select and copy the text below; sent state has not changed.')
     }
@@ -45,17 +43,17 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, hasPr
   return <>
     <div className="synapse-handoff" aria-label="Hand-off to advisor">
       <div className="synapse-handoff__actions">
-        <Button variant="quiet" size="small" disabled={!unsent.size} onClick={() => void copy(rowsOf(unsent), 'Copy unsent')}>Copy unsent · {bucketCount(unsent)}</Button>
+        <Button variant="quiet" size="small" disabled={!unsent.size} onClick={() => void copy(rowsOf(unsent), 'Copy unsent')}>Copy unsent · {counts.unsent ?? NOT_REPORTED}</Button>
         <Button variant="quiet" size="small" disabled={!staged.size} onClick={() => void copy(rowsOf(staged), 'Copy selected')}>Copy selected · {staged.size}</Button>
-        <span role="group" aria-label="Copy the latest messages" className="synapse-handoff__actions">
+        <span role="group" aria-label="Copy the newest messages in served order" className="synapse-handoff__actions">
           <Button variant="quiet" size="small" disabled={lastN <= 5} aria-label="Five fewer" onClick={() => setLastN(n => n - 5)}>−</Button>
-          <Button variant="secondary" size="small" disabled={!messages.length} onClick={() => void copy([...messages].sort((a, b) => b.message_id - a.message_id).slice(0, lastN), `Last ${lastN}`)}>Copy last {lastN}</Button>
+          <Button variant="secondary" size="small" disabled={!messages.length} onClick={() => void copy(messages.slice(0, lastN), `Copy newest ${lastN}`)}>Copy newest {lastN}</Button>
           <Button variant="quiet" size="small" disabled={lastN >= 50} aria-label="Five more" onClick={() => setLastN(n => n + 5)}>+</Button>
         </span>
         <span className="synapse-handoff__spacer" />
-        <Button variant="quiet" size="small" disabled={!unread.size} onClick={() => onRead([...unread])}>mark read · {unreadLabel ?? bucketCount(unread)}</Button>
+        <Button variant="quiet" size="small" disabled={!unread.size} onClick={() => { onRead([...unread]); setNote(`Marked read. ${SHOWCASE_NOTE}`) }}>mark read · {counts.unread ?? NOT_REPORTED}</Button>
         <Button variant="quiet" size="small" disabled={!staged.size} onClick={clearStaged}>clear staged · {staged.size}</Button>
-        <Button variant="quiet" size="small" disabled={!sent.size} onClick={() => { if (resetArmed) { onResetSent([...sent]); setResetArmed(false) } else setResetArmed(true) }}>{resetArmed ? 'confirm reset?' : `reset sent · ${bucketCount(sent)}`}</Button>
+        <Button variant="quiet" size="small" disabled={!sent.size} onClick={() => { if (resetArmed) { onResetSent([...sent]); setResetArmed(false); setNote(`Sent state reset. ${SHOWCASE_NOTE}`) } else setResetArmed(true) }}>{resetArmed ? 'confirm reset?' : `reset sent · ${counts.sent ?? NOT_REPORTED}`}</Button>
       </div>
       <div className="synapse-handoff__legend"><span><span className="synapse-handoff__swatch" data-state="unsent" />unsent</span><span><span className="synapse-handoff__swatch" data-state="staged" />staged</span><span><span className="synapse-handoff__swatch" data-state="sent" />sent to advisor</span><span className="synapse-thread-new">● new to you</span><span className="synapse-handoff__spacer" /><span className="synapse-handoff__note" role="status">{note}</span></div>
     </div>

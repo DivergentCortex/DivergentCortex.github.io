@@ -11,7 +11,7 @@
 .synapse-threads__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cortex-space-sm); min-height: 0; overflow-y: auto; padding: 6px 8px 10px; }
 .synapse-threads__messages .cortex-row-list { gap: var(--cortex-space-sm); }
 .synapse-thread-new { color: var(--cortex-far-sodium); }
-.synapse-threads__meta { font-family: var(--cortex-font-mono); font-size: var(--synapse-text-caption); color: var(--cortex-mist); }
+.synapse-threads__meta { font-family: var(--cortex-font-mono); font-size: var(--synapse-text-caption); color: var(--cortex-steel); }
 .synapse-threads .cortex-row__body { white-space: pre-wrap; }
 .synapse-threads .cortex-tag[data-kind] { background: var(--cortex-surface-elevated); color: var(--cortex-steel-bright); }
 .synapse-threads .cortex-tag[data-kind='proposal'] { background: color-mix(in srgb, var(--cortex-data-frost) 10%, transparent); color: var(--cortex-data-frost); }
@@ -24,7 +24,7 @@
 .synapse-handoff { display: flex; flex-direction: column; gap: 6px; margin: 0 16px 10px; padding: var(--cortex-space-sm) 10px; border-radius: var(--cortex-radius-md); background: linear-gradient(155deg, var(--cortex-void), var(--cortex-background)); box-shadow: inset 0 2px 8px color-mix(in srgb, var(--cortex-void) 90%, transparent), 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
 .synapse-handoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .synapse-handoff__spacer { flex: 1; }
-.synapse-handoff__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 14px; color: var(--cortex-mist); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.synapse-handoff__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 14px; color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
 .synapse-handoff__legend > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .synapse-handoff__note { color: var(--cortex-steel-bright); white-space: normal; }
 .synapse-handoff__swatch { width: 10px; height: 10px; border-radius: var(--cortex-radius-sm); }
