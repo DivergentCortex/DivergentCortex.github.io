@@ -14,10 +14,17 @@ export interface SiteShellPage {
   title: string
 }
 
+export interface SiteShellSitePage extends SiteShellPage {
+  door: string
+  href: string
+}
+
 export interface SiteShellProps {
   siteName: string
   doors: readonly SiteShellDoor[]
   pages: readonly SiteShellPage[]
+  /** Every area's pages. When given, the sidebar lists the other areas' pages under Portal, each as a link to its own page. */
+  sitePages?: readonly SiteShellSitePage[]
   currentDoor: string
   currentPage: string
   homeHref?: string
@@ -27,7 +34,7 @@ export interface SiteShellProps {
 }
 
 /** Shared project navigation, using the same Foundation structure as the design reference. */
-export function SiteShell({ siteName, doors, pages, currentDoor, currentPage, homeHref = '../portal/', tray, children, onPage }: SiteShellProps) {
+export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '../portal/', tray, children, onPage }: SiteShellProps) {
   const [open, setOpen] = useState(true)
   const current = doors.find(door => door.id === currentDoor)
   return (
@@ -60,7 +67,17 @@ export function SiteShell({ siteName, doors, pages, currentDoor, currentPage, ho
               </button>
             ))}
           </div>
-          <div className="app-shell__site"><a className="app-shell__link" href={homeHref}>Portal</a></div>
+          <div className="app-shell__site">
+            <a className="app-shell__link" href={homeHref}>Portal</a>
+            {sitePages && doors.filter(door => door.id !== currentDoor).map(door => (
+              <div className="app-shell__group" data-light={door.light} key={door.id}>
+                <span className="app-shell__group-heading">{door.display_name}</span>
+                {sitePages.filter(page => page.door === door.id).map(page => (
+                  <a className="app-shell__link" href={page.href} key={page.id}>{page.title}</a>
+                ))}
+              </div>
+            ))}
+          </div>
         </nav>
         <main id="workspace" tabIndex={-1} className="app-shell__main">{children}</main>
       </div>
