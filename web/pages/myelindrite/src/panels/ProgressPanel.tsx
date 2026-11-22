@@ -1,0 +1,24 @@
+import type { CardId } from '../data/types'
+import { termState, termTone } from '../launcher/runView'
+import type { Launcher } from '../launcher/useLauncher'
+import { CardHelpButton } from './CardHelpButton'
+import { StageList } from './StageList'
+
+interface ProgressPanelProps { launcherState: Launcher; onHelp: (card: CardId) => void }
+
+/** Launch progress: the run's stages while a launch follows, otherwise the plan's pending stages. */
+export function ProgressPanel({ launcherState: l, onHelp }: ProgressPanelProps) {
+  const planned = l.advisor ? l.plan && 'launch_stages' in l.plan ? l.plan.launch_stages : [] : l.choice?.launch_stages ?? []
+  return (
+    <section aria-label="Launch progress" className="md-section">
+      <div className="md-section__head">
+        <h2 className="cortex-section-label">Launch progress</h2>
+        <div className="md-section__tags">
+          <span className={'cortex-badge cortex-tone--' + termTone(l.run)}>{termState(l.run)}</span>
+          <CardHelpButton card="progress" onOpen={onHelp} />
+        </div>
+      </div>
+      <StageList stages={l.run ? l.run.stages : planned} provider={l.sel.provider} />
+    </section>
+  )
+}
