@@ -229,7 +229,7 @@ export function DetailModal({ chain, showHarness, onClose, onBack, onDrill }: De
           }}
         >
           {showHarness && <span style={{ color: harnessColor }}>{harnessText}</span>}
-          <span style={{ color: '#5C5C78' }}>{hint}</span>
+          <span style={{ color: 'var(--cortex-steel)' }}>{hint}</span>
           <span style={{ flex: 1 }} />
           {hasNote && <span style={{ color: noteColor }}>{noteText}</span>}
           {action && (

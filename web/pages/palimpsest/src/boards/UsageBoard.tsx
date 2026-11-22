@@ -755,8 +755,8 @@ export function UsageArea({
             </button>
           </div>
           <ChartCanvas spec={heroSpec} style={{ height: '300px', minWidth: 0 }} onPointClick={point => onOpenModal(dayModels(point))} />
-          <div style={{ display: 'flex', gap: '8px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: '#5C5C78' }}>
-            {showHarness && <span style={{ color: '#8A8AA8' }}>● area-trend-drill</span>}
+          <div style={{ display: 'flex', gap: '8px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: 'var(--cortex-steel)' }}>
+            {showHarness && <span style={{ color: 'var(--cortex-steel)' }}>● area-trend-drill</span>}
             <span>click a day to see its models</span>
           </div>
         </section>

@@ -27,10 +27,7 @@ export const PAL = [T.s1, T.s2, T.s3, T.s4] as const
 
 export function formatTokens(v: number | null | undefined): string {
   if (v == null || Number.isNaN(v)) return NOT_REPORTED
-  if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B'
-  if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M'
-  if (v >= 1e3) return (v / 1e3).toFixed(1) + 'k'
-  return String(v)
+  return formatCount(v)
 }
 
 export function formatCount(v: number | null | undefined): string {
@@ -45,9 +42,7 @@ export function formatUsd(v: number | null | undefined): string {
 
 export function formatAge(s: number | null | undefined): string {
   if (s == null || Number.isNaN(s)) return NOT_REPORTED
-  if (s < 60) return s + 's ago'
-  if (s < 3600) return Math.floor(s / 60) + 'm ago'
-  return Math.floor(s / 3600) + 'h ago'
+  return formatCount(s) + 's ago'
 }
 
 export function formatPercent(v: number | null | undefined): string {
