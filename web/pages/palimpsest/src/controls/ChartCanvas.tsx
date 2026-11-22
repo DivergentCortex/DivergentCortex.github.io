@@ -1,0 +1,102 @@
+import { useEffect, useRef, type CSSProperties } from 'react'
+import { buildChartOption, CHART_KINDS, CORTEX_CHART_THEME } from './chartOptions'
+import type { ChartOrModalSpec } from '../data/types'
+
+interface EChartsInstance {
+  setOption: (option: Record<string, unknown>, notMerge?: boolean) => void
+  resize: () => void
+  dispose: () => void
+  isDisposed: () => boolean
+  off: (event: string) => void
+  on: (event: string, handler: (params: { name?: string; seriesName?: string; data?: unknown }) => void) => void
+}
+
+interface EChartsGlobal {
+  registerTheme: (name: string, theme: Record<string, unknown>) => void
+  init: (el: HTMLElement, theme?: string) => EChartsInstance
+}
+
+declare global {
+  interface Window {
+    echarts?: EChartsGlobal
+    __palTheme?: boolean
+  }
+}
+
+interface ChartCanvasProps {
+  spec: ChartOrModalSpec | null
+  mini?: boolean
+  style?: CSSProperties
+  onPointClick?: (point: { name?: string; series?: string; data?: unknown }) => void
+}
+
+export function ChartCanvas({ spec, mini = false, style, onPointClick }: ChartCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const chartRef = useRef<EChartsInstance | null>(null)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || !spec || !CHART_KINDS.has(spec.kind)) return
+    if (spec.kind === 'calendar' && !(spec.points && spec.points.length > 0)) return
+    if (spec.kind === 'river' && !(spec.points && spec.points.length > 0)) return
+    if (spec.kind === 'sankey' && !(spec.links && spec.links.length > 0)) return
+    if ((spec.kind === 'area' || spec.kind === 'hstack') && !(spec.series && spec.series.length > 0)) return
+    if (spec.kind === 'hbars' && !(spec.cats && spec.cats.length > 0)) return
+    if (spec.kind === 'rose' && !(spec.items && spec.items.length > 0)) return
+
+    let disposed = false
+    let waitTimer: number | null = null
+    let observer: ResizeObserver | null = null
+
+    const mountChart = () => {
+      if (disposed) return
+      const echarts = window.echarts
+      if (!echarts) {
+        waitTimer = window.setTimeout(mountChart, 80)
+        return
+      }
+      if (!window.__palTheme) {
+        echarts.registerTheme('cortex', CORTEX_CHART_THEME)
+        window.__palTheme = true
+      }
+      let chart = chartRef.current
+      if (!chart || chart.isDisposed()) {
+        chart = echarts.init(el, 'cortex')
+        chartRef.current = chart
+      }
+      chart.setOption(buildChartOption(spec, mini), true)
+      chart.off('click')
+      chart.on('click', params => {
+        onPointClick?.({ name: params.name, series: params.seriesName, data: params.data })
+      })
+      if (typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(() => {
+          if (chart && !chart.isDisposed()) chart.resize()
+        })
+        observer.observe(el)
+      }
+    }
+
+    mountChart()
+
+    const handleResize = () => {
+      if (chartRef.current && !chartRef.current.isDisposed()) {
+        chartRef.current.resize()
+      }
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      disposed = true
+      if (waitTimer !== null) window.clearTimeout(waitTimer)
+      window.removeEventListener('resize', handleResize)
+      if (observer) observer.disconnect()
+      if (chartRef.current && !chartRef.current.isDisposed()) {
+        chartRef.current.dispose()
+      }
+      chartRef.current = null
+    }
+  }, [spec, mini, onPointClick])
+
+  return <div ref={containerRef} style={style} />
+}

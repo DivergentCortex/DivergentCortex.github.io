@@ -1,0 +1,81 @@
+export const NOT_REPORTED = 'not reported'
+
+export const MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+export const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+
+export const T = {
+  s1: '#5EE7FF',
+  s2: '#9B6BFF',
+  s3: '#7FD9A8',
+  s4: '#A8A5C4',
+  steelBright: '#ADA9C4',
+  steel: '#8A8AA8',
+  slate: '#2A2A3A',
+  edge: '#6E6B85',
+  elevated: '#1F1F2B',
+  bloom: '#C4A8FF',
+  luminous: '#9B6BFF',
+  glowRest: 'rgba(155,107,255,0.25)',
+  text: '#D6D6E6',
+  ok: '#3DFFB0',
+  warn: '#FFC93D',
+  crit: '#FF4D6A',
+  critBright: '#FF8FA3',
+} as const
+
+export const PAL = [T.s1, T.s2, T.s3, T.s4] as const
+
+export function formatTokens(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return NOT_REPORTED
+  if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B'
+  if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M'
+  if (v >= 1e3) return (v / 1e3).toFixed(1) + 'k'
+  return String(v)
+}
+
+export function formatCount(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return NOT_REPORTED
+  return v.toLocaleString('en-US')
+}
+
+export function formatUsd(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return NOT_REPORTED
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+}
+
+export function formatAge(s: number | null | undefined): string {
+  if (s == null || Number.isNaN(s)) return NOT_REPORTED
+  if (s < 60) return s + 's ago'
+  if (s < 3600) return Math.floor(s / 60) + 'm ago'
+  return Math.floor(s / 3600) + 'h ago'
+}
+
+export function formatPercent(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return NOT_REPORTED
+  return Number(v).toFixed(1) + '%'
+}
+
+export function copyPlainText(text: string): void {
+  const fallback = () => {
+    const area = document.createElement('textarea')
+    area.value = text
+    area.style.cssText = 'position:fixed;opacity:0;'
+    document.body.appendChild(area)
+    area.select()
+    try {
+      document.execCommand('copy')
+    } catch {
+      // Clipboard fallback unavailable
+    }
+    area.remove()
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(fallback)
+    } else {
+      fallback()
+    }
+  } catch {
+    fallback()
+  }
+}
