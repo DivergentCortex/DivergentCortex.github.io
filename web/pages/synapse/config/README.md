@@ -1,6 +1,6 @@
 # Synapse configuration
 
-The six consolidated files contain operational captures and must not be published before a separate sanitization pass. Build and verify the React and TypeScript Synapse pages in this checkout first, reading these parameter-keyed slices unchanged. The verified page code is then copied to Visage for use with its matching live endpoints. This checkout does not yet have that Synapse React page.
+The six consolidated files contain operational captures and must not be published before a separate sanitization pass. The React and TypeScript Synapse page in `../src` reads these parameter-keyed slices unchanged, except for four slices it takes from `data/post_api/` (see "Captured post_api responses" below). The verified page code is then copied to Visage for use with its matching live endpoints.
 
 | File | Captured slices |
 |---|---|
@@ -12,6 +12,21 @@ The six consolidated files contain operational captures and must not be publishe
 | `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
 
 `help.config.json` is customizable page help and currently carries explanatory detail while the provider views and captures are being completed. As the provider makes supporting data available, bind the help to the returned fields and operands; retain page-authored wording in help configuration. View compliance has not been verified. `legacy.popouts.json` and `legacy.strings.json` contain existing page configuration and labels to consult while preserving the design. These three are page configuration, not API response bodies. Agent slices can be null or populated as captures are refreshed. Missing or null values must remain distinguishable from zero and empty results. Records retain provider field names; the client does not calculate or convert dates.
+
+### Captured post_api responses
+
+`data/` holds private captures of the Visage grouped Synapse routes: `pre_api/` is a copy of the six consolidated files, `post_api/` is the same sections read from `/api/synapse/*`, and `captures.json`, `pre_post_diff.json` and `legacy/` record the capture. `data/INDEX.md` lists the request behind each section and is written by `scripts/Get-SynapseSamples.py`; do not edit it or the captures by hand.
+
+`src/data/showcaseData.ts` replaces four slices of the consolidated files with their `post_api` sections, unchanged and under the served keys:
+
+| Slice | `post_api` section | Rendered by |
+|---|---|---|
+| `agents.scoreboard` | `agents.json` `scoreboard` | `src/boards/PerformanceBoard.tsx`, the Performance pop-out leaderboard. `median_held_time_resolved` passes through `src/format/duration.ts`, which rewrites ISO 8601 duration units (`PT7M3S` as `7m 3s`) and returns any other value unchanged |
+| `fleet.health` | `fleet.json` `health` | `src/SynapseWorkspace.tsx`, the `health_status.overall` badge in the Watch tray |
+| `fleet.services` | `fleet.json` `services` | `src/boards/SystemBoard.tsx`, the System pop-out service rows |
+| `fleet.decisions` | `fleet.json` `decisions` | `src/popouts/readers/fleetDecisionsReader.ts`, the Roadmap pop-out recent decisions |
+
+`data/NOT_SHOWN.md` has one row for every captured section, naming where it is bound or marking it NOT SHOWN, and one row for each panel that keeps example input with the fields it needs. A section is NOT SHOWN when no existing panel matches its shape, controls and identities. The page does not read any other `post_api` section.
 
 ### Authored showcase responses in agents.json and tasks.json
 
