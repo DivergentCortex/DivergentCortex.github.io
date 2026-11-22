@@ -2,7 +2,7 @@
   "capture": {
     "stage": "post_api",
     "service_version": "2026.11.21.406",
-    "run": "20261121T172303Z",
+    "run": "20261122T014326Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-23",
     "to": "2026-11-21"
@@ -27,43 +27,53 @@
     "rows": [
       {
         "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "events": 101936,
-        "tracked_tokens": 197464355,
+        "events": 104130,
+        "tracked_tokens": 202056742,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 197464355,
+        "unpriced_tracked_tokens": 202056742,
         "project_rank": 1,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "29.8"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "29.4"
       },
       {
         "project": null,
-        "events": 21255,
-        "tracked_tokens": 122357540,
+        "events": 21809,
+        "tracked_tokens": 129059224,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 122357540,
+        "unpriced_tracked_tokens": 129059224,
         "project_rank": 2,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "18.5"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "18.8"
       },
       {
         "project": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
-        "events": 35789,
-        "tracked_tokens": 83650408,
+        "events": 36264,
+        "tracked_tokens": 85289302,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 83650408,
+        "unpriced_tracked_tokens": 85289302,
         "project_rank": 3,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "12.6"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "12.4"
       },
       {
         "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
-        "events": 34718,
-        "tracked_tokens": 72164197,
+        "events": 35469,
+        "tracked_tokens": 73469816,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 72164197,
+        "unpriced_tracked_tokens": 73469816,
         "project_rank": 4,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "10.9"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "10.7"
+      },
+      {
+        "project": "/home/savage-henry/projects/modules",
+        "events": 14875,
+        "tracked_tokens": 35394131,
+        "cost_usd": null,
+        "unpriced_tracked_tokens": 35394131,
+        "project_rank": 5,
+        "range_tracked_tokens": 686168078,
+        "share_pct": "5.2"
       },
       {
         "project": "/home/savage-henry/projects/cortex-plugins/career-vulture",
@@ -71,39 +81,29 @@
         "tracked_tokens": 35267556,
         "cost_usd": null,
         "unpriced_tracked_tokens": 35267556,
-        "project_rank": 5,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "5.3"
-      },
-      {
-        "project": "/home/savage-henry/projects/modules",
-        "events": 14606,
-        "tracked_tokens": 34253138,
-        "cost_usd": null,
-        "unpriced_tracked_tokens": 34253138,
         "project_rank": 6,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "5.2"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "5.1"
       },
       {
         "project": "/home/savage-henry/projects/visage",
-        "events": 12423,
-        "tracked_tokens": 32718703,
+        "events": 13204,
+        "tracked_tokens": 33402391,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 32718703,
+        "unpriced_tracked_tokens": 33402391,
         "project_rank": 7,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "4.9"
       },
       {
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "events": 5211,
-        "tracked_tokens": 12151209,
+        "events": 7280,
+        "tracked_tokens": 14670598,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 12151209,
+        "unpriced_tracked_tokens": 14670598,
         "project_rank": 8,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "1.8"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "2.1"
       },
       {
         "project": "/home/savage-henry/projects/local-commit",
@@ -112,17 +112,27 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 11444972,
         "project_rank": 9,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "1.7"
       },
       {
-        "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
-        "events": 4587,
-        "tracked_tokens": 8429097,
+        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "events": 9708,
+        "tracked_tokens": 9907679,
         "cost_usd": null,
-        "unpriced_tracked_tokens": 8429097,
+        "unpriced_tracked_tokens": 9907679,
         "project_rank": 10,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
+        "share_pct": "1.4"
+      },
+      {
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "events": 4992,
+        "tracked_tokens": 8872359,
+        "cost_usd": null,
+        "unpriced_tracked_tokens": 8872359,
+        "project_rank": 11,
+        "range_tracked_tokens": 686168078,
         "share_pct": "1.3"
       },
       {
@@ -131,8 +141,8 @@
         "tracked_tokens": 6803220,
         "cost_usd": null,
         "unpriced_tracked_tokens": 6803220,
-        "project_rank": 11,
-        "range_tracked_tokens": 662119303,
+        "project_rank": 12,
+        "range_tracked_tokens": 686168078,
         "share_pct": "1.0"
       },
       {
@@ -141,9 +151,9 @@
         "tracked_tokens": 6504584,
         "cost_usd": null,
         "unpriced_tracked_tokens": 6504584,
-        "project_rank": 12,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "1.0"
+        "project_rank": 13,
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.9"
       },
       {
         "project": "/home/savage-henry/projects/Script_Mgmt",
@@ -151,19 +161,9 @@
         "tracked_tokens": 6084205,
         "cost_usd": null,
         "unpriced_tracked_tokens": 6084205,
-        "project_rank": 13,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.9"
-      },
-      {
-        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "events": 4998,
-        "tracked_tokens": 5529669,
-        "cost_usd": null,
-        "unpriced_tracked_tokens": 5529669,
         "project_rank": 14,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.8"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.9"
       },
       {
         "project": "/home/savage-henry/.hermes",
@@ -172,7 +172,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 4693272,
         "project_rank": 15,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.7"
       },
       {
@@ -182,8 +182,8 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 4456436,
         "project_rank": 16,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.7"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.6"
       },
       {
         "project": "/home/savage-henry/projects/palimpsest",
@@ -192,7 +192,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3532440,
         "project_rank": 17,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.5"
       },
       {
@@ -202,8 +202,18 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3453074,
         "project_rank": 18,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.5"
+      },
+      {
+        "project": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "events": 1206,
+        "tracked_tokens": 2729143,
+        "cost_usd": null,
+        "unpriced_tracked_tokens": 2729143,
+        "project_rank": 19,
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.4"
       },
       {
         "project": "/home/savage-henry/projects/cortex-plugins/caledon",
@@ -211,19 +221,9 @@
         "tracked_tokens": 2429738,
         "cost_usd": null,
         "unpriced_tracked_tokens": 2429738,
-        "project_rank": 19,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.4"
-      },
-      {
-        "project": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
-        "events": 1073,
-        "tracked_tokens": 2087554,
-        "cost_usd": null,
-        "unpriced_tracked_tokens": 2087554,
         "project_rank": 20,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.3"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.4"
       },
       {
         "project": "/home/savage-henry/projects/Dowser",
@@ -232,7 +232,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 1101771,
         "project_rank": 21,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.2"
       },
       {
@@ -242,8 +242,8 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 1014261,
         "project_rank": 22,
-        "range_tracked_tokens": 662119303,
-        "share_pct": "0.2"
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.1"
       },
       {
         "project": "/home/savage-henry/projects",
@@ -252,7 +252,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 883082,
         "project_rank": 23,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.1"
       },
       {
@@ -262,7 +262,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 574936,
         "project_rank": 24,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.1"
       },
       {
@@ -272,7 +272,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 472069,
         "project_rank": 25,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.1"
       },
       {
@@ -282,7 +282,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 370200,
         "project_rank": 26,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.1"
       },
       {
@@ -292,7 +292,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 289579,
         "project_rank": 27,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -302,7 +302,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 288825,
         "project_rank": 28,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -312,7 +312,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 282192,
         "project_rank": 29,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -322,7 +322,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 239795,
         "project_rank": 30,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -332,7 +332,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 167410,
         "project_rank": 31,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -342,7 +342,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 159228,
         "project_rank": 32,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -352,7 +352,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 115997,
         "project_rank": 33,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -362,7 +362,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 109928,
         "project_rank": 34,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -372,7 +372,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 97679,
         "project_rank": 35,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -382,7 +382,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 86313,
         "project_rank": 36,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -392,7 +392,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 69805,
         "project_rank": 37,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -402,7 +402,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 55363,
         "project_rank": 38,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -412,7 +412,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 50543,
         "project_rank": 39,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -422,7 +422,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 38843,
         "project_rank": 40,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -432,7 +432,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 33815,
         "project_rank": 41,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -442,7 +442,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 28524,
         "project_rank": 42,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -452,7 +452,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 27820,
         "project_rank": 43,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -462,7 +462,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 23303,
         "project_rank": 44,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -472,7 +472,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 20659,
         "project_rank": 45,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -482,7 +482,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 17826,
         "project_rank": 46,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -492,7 +492,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 12268,
         "project_rank": 47,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -502,7 +502,7 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 7207,
         "project_rank": 48,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -512,7 +512,17 @@
         "cost_usd": null,
         "unpriced_tracked_tokens": 3980,
         "project_rank": 49,
-        "range_tracked_tokens": 662119303,
+        "range_tracked_tokens": 686168078,
+        "share_pct": "0.0"
+      },
+      {
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/agent-afb8ddd566cf10c54",
+        "events": 5,
+        "tracked_tokens": 3260,
+        "cost_usd": null,
+        "unpriced_tracked_tokens": 3260,
+        "project_rank": 50,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -521,8 +531,8 @@
         "tracked_tokens": 715,
         "cost_usd": null,
         "unpriced_tracked_tokens": 715,
-        "project_rank": 50,
-        "range_tracked_tokens": 662119303,
+        "project_rank": 51,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       },
       {
@@ -531,13 +541,13 @@
         "tracked_tokens": 0,
         "cost_usd": null,
         "unpriced_tracked_tokens": 0,
-        "project_rank": 51,
-        "range_tracked_tokens": 662119303,
+        "project_rank": 52,
+        "range_tracked_tokens": 686168078,
         "share_pct": "0.0"
       }
     ],
-    "returned": 51,
-    "available": 51,
+    "returned": 52,
+    "available": 52,
     "offset": 0,
     "complete": true,
     "next_offset": null
@@ -551,116 +561,116 @@
     "windows": [
       {
         "provider": "anthropic",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7565164,
+        "burn_ratio": 0.02685641598144483,
+        "event_count": 2,
+        "input_tokens": 4,
+        "total_tokens": 713292,
+        "output_tokens": 109,
+        "source_age_ms": 221537,
         "evidence_class": "provider_reported",
         "window_minutes": 5,
         "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "cache_read_tokens": 712908,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 26731099.999999996,
-        "baseline_mean_tokens": 9598038.096654275,
-        "baseline_sample_count": 807,
-        "source_latest_ts_epoch": 1795274420474,
+        "baseline_p95_tokens": 26559463.499999978,
+        "baseline_mean_tokens": 9743083.65375,
+        "baseline_sample_count": 800,
+        "source_latest_ts_epoch": 1795311802289,
         "minimum_baseline_samples": 12
       },
       {
         "provider": "anthropic",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7565164,
+        "burn_ratio": 0.20011177168327354,
+        "event_count": 31,
+        "input_tokens": 68,
+        "total_tokens": 10300221,
+        "output_tokens": 12155,
+        "source_age_ms": 221537,
         "evidence_class": "provider_reported",
         "window_minutes": 10,
         "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "cache_read_tokens": 10225355,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 51202319.39999992,
-        "baseline_mean_tokens": 17405880.323595505,
-        "baseline_sample_count": 445,
-        "source_latest_ts_epoch": 1795274420474,
+        "baseline_p95_tokens": 51472339.25,
+        "baseline_mean_tokens": 17855229.3440367,
+        "baseline_sample_count": 436,
+        "source_latest_ts_epoch": 1795311802289,
         "minimum_baseline_samples": 12
       },
       {
         "provider": "anthropic",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7565164,
+        "burn_ratio": 0.23423671418919273,
+        "event_count": 118,
+        "input_tokens": 250,
+        "total_tokens": 31464430,
+        "output_tokens": 53321,
+        "source_age_ms": 221537,
         "evidence_class": "provider_reported",
         "window_minutes": 30,
         "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "cache_read_tokens": 31072800,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 139888607.8499999,
-        "baseline_mean_tokens": 43031204.13333333,
-        "baseline_sample_count": 180,
-        "source_latest_ts_epoch": 1795274420474,
+        "baseline_p95_tokens": 134327490.5,
+        "baseline_mean_tokens": 45401846.69590643,
+        "baseline_sample_count": 171,
+        "source_latest_ts_epoch": 1795311802289,
         "minimum_baseline_samples": 12
       },
       {
         "provider": "openai",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7706622,
+        "burn_ratio": 0.016541678512087515,
+        "event_count": 2,
+        "input_tokens": 783,
+        "total_tokens": 299832,
+        "output_tokens": 41,
+        "source_age_ms": 76196,
         "evidence_class": "provider_reported",
         "window_minutes": 5,
-        "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "comparison_state": "normal",
+        "cache_read_tokens": 299008,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 18882952,
-        "baseline_mean_tokens": 5195010.483870967,
-        "baseline_sample_count": 217,
-        "source_latest_ts_epoch": 1795274279016,
+        "baseline_p95_tokens": 18125851,
+        "baseline_mean_tokens": 5515074.474103586,
+        "baseline_sample_count": 251,
+        "source_latest_ts_epoch": 1795311947630,
         "minimum_baseline_samples": 12
       },
       {
         "provider": "openai",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7706622,
+        "burn_ratio": 0.07845189459769193,
+        "event_count": 23,
+        "input_tokens": 96390,
+        "total_tokens": 2349634,
+        "output_tokens": 2492,
+        "source_age_ms": 76196,
         "evidence_class": "provider_reported",
         "window_minutes": 10,
-        "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "comparison_state": "normal",
+        "cache_read_tokens": 2250752,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 29714436.099999987,
-        "baseline_mean_tokens": 8540282.386363637,
-        "baseline_sample_count": 132,
-        "source_latest_ts_epoch": 1795274279016,
+        "baseline_p95_tokens": 29949996.9,
+        "baseline_mean_tokens": 9093644.019736841,
+        "baseline_sample_count": 152,
+        "source_latest_ts_epoch": 1795311947630,
         "minimum_baseline_samples": 12
       },
       {
         "provider": "openai",
-        "burn_ratio": 0,
-        "event_count": 0,
-        "input_tokens": 0,
-        "total_tokens": 0,
-        "output_tokens": 0,
-        "source_age_ms": 7706622,
+        "burn_ratio": 0.20667500065665853,
+        "event_count": 99,
+        "input_tokens": 237574,
+        "total_tokens": 13490433,
+        "output_tokens": 11131,
+        "source_age_ms": 76196,
         "evidence_class": "provider_reported",
         "window_minutes": 30,
-        "comparison_state": "stale",
-        "cache_read_tokens": 0,
+        "comparison_state": "normal",
+        "cache_read_tokens": 13241728,
         "stale_threshold_ms": 180000,
-        "baseline_p95_tokens": 59268117.65,
-        "baseline_mean_tokens": 18182536.69354839,
-        "baseline_sample_count": 62,
-        "source_latest_ts_epoch": 1795274279016,
+        "baseline_p95_tokens": 65273656.499999985,
+        "baseline_mean_tokens": 18281241.226666667,
+        "baseline_sample_count": 75,
+        "source_latest_ts_epoch": 1795311947630,
         "minimum_baseline_samples": 12
       }
     ],
@@ -672,7 +682,7 @@
       "event_source": "api.usage_events",
       "baseline_days": 7
     },
-    "as_of_epoch": 1795281985638,
+    "as_of_epoch": 1795312023826,
     "schema_version": 1
   },
   "calendar": {
@@ -1311,8 +1321,8 @@
       },
       {
         "local_date": "2026-11-21",
-        "tracked_tokens": 2911467,
-        "intensity_band": 0,
+        "tracked_tokens": 26886583,
+        "intensity_band": 2,
         "is_busiest_day": false,
         "busiest_day_tracked_tokens": 59285864
       }
@@ -2346,8 +2356,8 @@
         "local_date": "2026-11-21",
         "provider": "anthropic",
         "cost_usd": null,
-        "tracked_tokens": 693076,
-        "unpriced_tracked_tokens": 693076
+        "tracked_tokens": 3415165,
+        "unpriced_tracked_tokens": 3415165
       },
       {
         "local_date": "2026-11-21",
@@ -2360,15 +2370,15 @@
         "local_date": "2026-11-21",
         "provider": "google",
         "cost_usd": null,
-        "tracked_tokens": null,
-        "unpriced_tracked_tokens": null
+        "tracked_tokens": 6701684,
+        "unpriced_tracked_tokens": 6701684
       },
       {
         "local_date": "2026-11-21",
         "provider": "openai",
         "cost_usd": null,
-        "tracked_tokens": 2218391,
-        "unpriced_tracked_tokens": 2218391
+        "tracked_tokens": 16769734,
+        "unpriced_tracked_tokens": 16769734
       },
       {
         "local_date": "2026-11-21",
@@ -2393,6 +2403,25 @@
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "events": 25,
+        "input_tokens": 56,
+        "output_tokens": 76881,
+        "cache_read_tokens": 3452196,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 340895,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 3870028,
+        "tracked_tokens": 76937,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-opus-5-5",
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
         "events": 287,
         "input_tokens": 648,
@@ -2412,18 +2441,94 @@
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
-        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "events": 792,
-        "input_tokens": 1864,
-        "output_tokens": 221539,
-        "cache_read_tokens": 199955408,
+        "project": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "events": 116,
+        "input_tokens": 256,
+        "output_tokens": 41116,
+        "cache_read_tokens": 26747810,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 1503832,
+        "cache_create_1h_tokens": 288003,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 201682643,
-        "tracked_tokens": 223403,
+        "total_tokens": 27077185,
+        "tracked_tokens": 41372,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-opus-5-5",
+        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "events": 4012,
+        "input_tokens": 9456,
+        "output_tokens": 1122917,
+        "cache_read_tokens": 1097559361,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 5882710,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 1104574444,
+        "tracked_tokens": 1132373,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "events": 322,
+        "input_tokens": 706,
+        "output_tokens": 203819,
+        "cache_read_tokens": 99820639,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 932024,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 100957188,
+        "tracked_tokens": 204525,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon/.claude/worktrees/agent-afb8ddd566cf10c54",
+        "events": 5,
+        "input_tokens": 10,
+        "output_tokens": 3250,
+        "cache_read_tokens": 391592,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 103308,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 498160,
+        "tracked_tokens": 3260,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "events": 363,
+        "input_tokens": 774,
+        "output_tokens": 181663,
+        "cache_read_tokens": 130808043,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 953418,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 131943898,
+        "tracked_tokens": 182437,
         "events_without_total": 0
       },
       {
@@ -2432,17 +2537,17 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "events": 296,
-        "input_tokens": 648,
-        "output_tokens": 197320,
-        "cache_read_tokens": 93886035,
+        "events": 1299,
+        "input_tokens": 2777,
+        "output_tokens": 533370,
+        "cache_read_tokens": 408430589,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 1079556,
+        "cache_create_1h_tokens": 3007633,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 95163559,
-        "tracked_tokens": 197968,
+        "total_tokens": 411974369,
+        "tracked_tokens": 536147,
         "events_without_total": 0
       },
       {
@@ -2451,17 +2556,36 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "events": 26,
-        "input_tokens": 56,
-        "output_tokens": 13153,
-        "cache_read_tokens": 3829438,
+        "events": 1069,
+        "input_tokens": 2316,
+        "output_tokens": 570515,
+        "cache_read_tokens": 359199796,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 176587,
+        "cache_create_1h_tokens": 3076665,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 4019234,
-        "tracked_tokens": 13209,
+        "total_tokens": 362849292,
+        "tracked_tokens": 572831,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "events": 335,
+        "input_tokens": 748,
+        "output_tokens": 255044,
+        "cache_read_tokens": 98463738,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 1704280,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 100423810,
+        "tracked_tokens": 255792,
         "events_without_total": 0
       },
       {
@@ -2470,17 +2594,150 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "project": "/home/savage-henry/projects/visage",
-        "events": 126,
-        "input_tokens": 300,
-        "output_tokens": 108547,
-        "cache_read_tokens": 43931358,
+        "events": 669,
+        "input_tokens": 1422,
+        "output_tokens": 258420,
+        "cache_read_tokens": 232577743,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 854871,
+        "cache_create_1h_tokens": 1592578,
         "reasoning_tokens": 0,
         "tool_tokens": 0,
-        "total_tokens": 44895076,
-        "tracked_tokens": 108847,
+        "total_tokens": 234430163,
+        "tracked_tokens": 259842,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "<synthetic>",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "events": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 0,
+        "tracked_tokens": 0,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "<synthetic>",
+        "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "events": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 0,
+        "tracked_tokens": 0,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "<synthetic>",
+        "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "events": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 0,
+        "tracked_tokens": 0,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "<synthetic>",
+        "project": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "events": 31,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 0,
+        "tool_tokens": 0,
+        "total_tokens": 0,
+        "tracked_tokens": 0,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "codex",
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "events": 403,
+        "input_tokens": 973954,
+        "output_tokens": 50203,
+        "cache_read_tokens": 53260672,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 9818,
+        "tool_tokens": 0,
+        "total_tokens": 54284829,
+        "tracked_tokens": 1024157,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "codex",
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "project": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "events": 42,
+        "input_tokens": 256047,
+        "output_tokens": 4778,
+        "cache_read_tokens": 3133696,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 734,
+        "tool_tokens": 0,
+        "total_tokens": 3394521,
+        "tracked_tokens": 260825,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "codex",
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "project": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "events": 133,
+        "input_tokens": 619049,
+        "output_tokens": 22540,
+        "cache_read_tokens": 19340160,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 3425,
+        "tool_tokens": 0,
+        "total_tokens": 19981749,
+        "tracked_tokens": 641589,
         "events_without_total": 0
       },
       {
@@ -2489,17 +2746,17 @@
         "provider": "openai",
         "exact_model": "gpt-6.1-terra",
         "project": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
-        "events": 114,
-        "input_tokens": 213947,
-        "output_tokens": 16872,
-        "cache_read_tokens": 17834624,
+        "events": 1174,
+        "input_tokens": 2226100,
+        "output_tokens": 185374,
+        "cache_read_tokens": 285428864,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "reasoning_tokens": 3251,
+        "reasoning_tokens": 49375,
         "tool_tokens": 0,
-        "total_tokens": 18065443,
-        "tracked_tokens": 230819,
+        "total_tokens": 287981265,
+        "tracked_tokens": 2411474,
         "events_without_total": 0
       },
       {
@@ -2508,17 +2765,17 @@
         "provider": "openai",
         "exact_model": "gpt-6.1-terra",
         "project": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
-        "events": 305,
-        "input_tokens": 741191,
-        "output_tokens": 65372,
-        "cache_read_tokens": 73013760,
+        "events": 637,
+        "input_tokens": 2227196,
+        "output_tokens": 108695,
+        "cache_read_tokens": 142878208,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "reasoning_tokens": 12312,
+        "reasoning_tokens": 21553,
         "tool_tokens": 0,
-        "total_tokens": 73884854,
-        "tracked_tokens": 806563,
+        "total_tokens": 145348462,
+        "tracked_tokens": 2335891,
         "events_without_total": 0
       },
       {
@@ -2527,17 +2784,17 @@
         "provider": "openai",
         "exact_model": "gpt-6.1-terra",
         "project": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "events": 8,
-        "input_tokens": 105445,
-        "output_tokens": 825,
-        "cache_read_tokens": 702208,
+        "events": 1158,
+        "input_tokens": 3933417,
+        "output_tokens": 205618,
+        "cache_read_tokens": 253662208,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "reasoning_tokens": 53,
+        "reasoning_tokens": 57919,
         "tool_tokens": 0,
-        "total_tokens": 808478,
-        "tracked_tokens": 106270,
+        "total_tokens": 257924745,
+        "tracked_tokens": 4139035,
         "events_without_total": 0
       },
       {
@@ -2546,17 +2803,36 @@
         "provider": "openai",
         "exact_model": "gpt-6.1-terra",
         "project": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "events": 84,
-        "input_tokens": 540523,
-        "output_tokens": 10035,
-        "cache_read_tokens": 21895552,
+        "events": 1175,
+        "input_tokens": 3541216,
+        "output_tokens": 217680,
+        "cache_read_tokens": 271303040,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "reasoning_tokens": 2508,
+        "reasoning_tokens": 61540,
         "tool_tokens": 0,
-        "total_tokens": 22446110,
-        "tracked_tokens": 550558,
+        "total_tokens": 275119481,
+        "tracked_tokens": 3758896,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "codex",
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "project": "/home/savage-henry/projects/modules",
+        "events": 269,
+        "input_tokens": 1106423,
+        "output_tokens": 34570,
+        "cache_read_tokens": 50502400,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": 5857,
+        "tool_tokens": 0,
+        "total_tokens": 51643393,
+        "tracked_tokens": 1140993,
         "events_without_total": 0
       },
       {
@@ -2565,17 +2841,55 @@
         "provider": "openai",
         "exact_model": "gpt-6.1-terra",
         "project": "/home/savage-henry/projects/visage",
-        "events": 219,
-        "input_tokens": 490617,
-        "output_tokens": 33564,
-        "cache_read_tokens": 31693440,
+        "events": 457,
+        "input_tokens": 987973,
+        "output_tokens": 68901,
+        "cache_read_tokens": 80664192,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "reasoning_tokens": 6590,
+        "reasoning_tokens": 14683,
         "tool_tokens": 0,
-        "total_tokens": 32217621,
-        "tracked_tokens": 524181,
+        "total_tokens": 81721066,
+        "tracked_tokens": 1056874,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "gemini",
+        "provider": "google",
+        "exact_model": "gemini-3.8-flash-medium",
+        "project": null,
+        "events": 317,
+        "input_tokens": 1210019,
+        "output_tokens": 125268,
+        "cache_read_tokens": 42054790,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": null,
+        "tool_tokens": null,
+        "total_tokens": 43390077,
+        "tracked_tokens": 1335287,
+        "events_without_total": 0
+      },
+      {
+        "local_date": "2026-11-21",
+        "source": "gemini",
+        "provider": "google",
+        "exact_model": "gemini-4-neon-high",
+        "project": null,
+        "events": 237,
+        "input_tokens": 5053615,
+        "output_tokens": 312782,
+        "cache_read_tokens": 61375893,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "reasoning_tokens": null,
+        "tool_tokens": null,
+        "total_tokens": 66742290,
+        "tracked_tokens": 5366397,
         "events_without_total": 0
       },
       {
@@ -54259,8 +54573,8 @@
         "events_without_total": 0
       }
     ],
-    "returned": 2730,
-    "available": 2730,
+    "returned": 2746,
+    "available": 2746,
     "offset": 0,
     "complete": true,
     "next_offset": null
@@ -54276,9 +54590,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 9,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-23",
@@ -54298,9 +54612,9 @@
         "usage_lane": "google / gemini",
         "events": 17,
         "tracked_tokens": 123007,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-23",
@@ -54309,9 +54623,9 @@
         "usage_lane": "openai / codex",
         "events": 7016,
         "tracked_tokens": 33090274,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-23",
@@ -54331,9 +54645,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 7,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-24",
@@ -54353,9 +54667,9 @@
         "usage_lane": "google / gemini",
         "events": 368,
         "tracked_tokens": 4464391,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-24",
@@ -54364,9 +54678,9 @@
         "usage_lane": "openai / codex",
         "events": 2977,
         "tracked_tokens": 13561084,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-24",
@@ -54386,9 +54700,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4041,
         "tracked_tokens": 3117848,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-25",
@@ -54408,9 +54722,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-25",
@@ -54419,9 +54733,9 @@
         "usage_lane": "openai / codex",
         "events": 5604,
         "tracked_tokens": 26080717,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-25",
@@ -54441,9 +54755,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3478,
         "tracked_tokens": 2032709,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-26",
@@ -54463,9 +54777,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-26",
@@ -54474,9 +54788,9 @@
         "usage_lane": "openai / codex",
         "events": 6020,
         "tracked_tokens": 32664099,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-26",
@@ -54496,9 +54810,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 12898,
         "tracked_tokens": 12500223,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-27",
@@ -54518,9 +54832,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-27",
@@ -54529,9 +54843,9 @@
         "usage_lane": "openai / codex",
         "events": 1461,
         "tracked_tokens": 9749623,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-27",
@@ -54551,9 +54865,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 2744,
         "tracked_tokens": 2259061,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-28",
@@ -54573,9 +54887,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-28",
@@ -54584,9 +54898,9 @@
         "usage_lane": "openai / codex",
         "events": 1995,
         "tracked_tokens": 10264124,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-28",
@@ -54606,9 +54920,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 7748,
         "tracked_tokens": 7159535,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-29",
@@ -54628,9 +54942,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-29",
@@ -54639,9 +54953,9 @@
         "usage_lane": "openai / codex",
         "events": 4628,
         "tracked_tokens": 22133590,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-29",
@@ -54661,9 +54975,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 953,
         "tracked_tokens": 828204,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-30",
@@ -54683,9 +54997,9 @@
         "usage_lane": "google / gemini",
         "events": 405,
         "tracked_tokens": 2186048,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-30",
@@ -54694,9 +55008,9 @@
         "usage_lane": "openai / codex",
         "events": 1390,
         "tracked_tokens": 4725146,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-30",
@@ -54716,9 +55030,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3026,
         "tracked_tokens": 2746834,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-10-31",
@@ -54738,9 +55052,9 @@
         "usage_lane": "google / gemini",
         "events": 5013,
         "tracked_tokens": 22305764,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-10-31",
@@ -54749,9 +55063,9 @@
         "usage_lane": "openai / codex",
         "events": 1937,
         "tracked_tokens": 8843102,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-10-31",
@@ -54771,9 +55085,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 13963,
         "tracked_tokens": 14782022,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-01",
@@ -54793,9 +55107,9 @@
         "usage_lane": "google / gemini",
         "events": 1766,
         "tracked_tokens": 5684147,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-01",
@@ -54804,9 +55118,9 @@
         "usage_lane": "openai / codex",
         "events": 1025,
         "tracked_tokens": 4135348,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-01",
@@ -54826,9 +55140,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4848,
         "tracked_tokens": 3426826,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-02",
@@ -54848,9 +55162,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-02",
@@ -54859,9 +55173,9 @@
         "usage_lane": "openai / codex",
         "events": 2983,
         "tracked_tokens": 17104102,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-02",
@@ -54881,9 +55195,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3159,
         "tracked_tokens": 2516655,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-03",
@@ -54903,9 +55217,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-03",
@@ -54914,9 +55228,9 @@
         "usage_lane": "openai / codex",
         "events": 6028,
         "tracked_tokens": 28474828,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-03",
@@ -54936,9 +55250,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 1754,
         "tracked_tokens": 1269194,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-04",
@@ -54958,9 +55272,9 @@
         "usage_lane": "google / gemini",
         "events": 125,
         "tracked_tokens": 2736824,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-04",
@@ -54969,9 +55283,9 @@
         "usage_lane": "openai / codex",
         "events": 3482,
         "tracked_tokens": 15552440,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-04",
@@ -54991,9 +55305,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 1296,
         "tracked_tokens": 1119002,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-05",
@@ -55013,9 +55327,9 @@
         "usage_lane": "google / gemini",
         "events": 199,
         "tracked_tokens": 2597481,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-05",
@@ -55024,9 +55338,9 @@
         "usage_lane": "openai / codex",
         "events": 4109,
         "tracked_tokens": 19589077,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-05",
@@ -55046,9 +55360,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 79,
         "tracked_tokens": 35725,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-06",
@@ -55068,9 +55382,9 @@
         "usage_lane": "google / gemini",
         "events": 15,
         "tracked_tokens": 243570,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-06",
@@ -55079,9 +55393,9 @@
         "usage_lane": "openai / codex",
         "events": 5033,
         "tracked_tokens": 22250529,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-06",
@@ -55101,9 +55415,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 38,
         "tracked_tokens": 0,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-07",
@@ -55123,9 +55437,9 @@
         "usage_lane": "google / gemini",
         "events": 33,
         "tracked_tokens": 860944,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-07",
@@ -55134,9 +55448,9 @@
         "usage_lane": "openai / codex",
         "events": 4572,
         "tracked_tokens": 20473979,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-07",
@@ -55156,9 +55470,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 6228,
         "tracked_tokens": 4299419,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-08",
@@ -55178,9 +55492,9 @@
         "usage_lane": "google / gemini",
         "events": 3445,
         "tracked_tokens": 15860403,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-08",
@@ -55189,9 +55503,9 @@
         "usage_lane": "openai / codex",
         "events": 3563,
         "tracked_tokens": 14932478,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-08",
@@ -55211,9 +55525,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 5171,
         "tracked_tokens": 4175222,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-09",
@@ -55233,9 +55547,9 @@
         "usage_lane": "google / gemini",
         "events": 4152,
         "tracked_tokens": 18265036,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-09",
@@ -55244,9 +55558,9 @@
         "usage_lane": "openai / codex",
         "events": 5397,
         "tracked_tokens": 27498367,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-09",
@@ -55266,9 +55580,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 8012,
         "tracked_tokens": 7414267,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-10",
@@ -55288,9 +55602,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-10",
@@ -55299,9 +55613,9 @@
         "usage_lane": "openai / codex",
         "events": 923,
         "tracked_tokens": 3971012,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-10",
@@ -55321,9 +55635,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 11940,
         "tracked_tokens": 7022094,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-11",
@@ -55343,9 +55657,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-11",
@@ -55354,9 +55668,9 @@
         "usage_lane": "openai / codex",
         "events": 700,
         "tracked_tokens": 2772158,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-11",
@@ -55376,9 +55690,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 6075,
         "tracked_tokens": 3883932,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-12",
@@ -55398,9 +55712,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-12",
@@ -55409,9 +55723,9 @@
         "usage_lane": "openai / codex",
         "events": 381,
         "tracked_tokens": 1243706,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-12",
@@ -55431,9 +55745,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 4648,
         "tracked_tokens": 2879564,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-13",
@@ -55453,9 +55767,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-13",
@@ -55464,9 +55778,9 @@
         "usage_lane": "openai / codex",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-13",
@@ -55486,9 +55800,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 5858,
         "tracked_tokens": 3944485,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-14",
@@ -55508,9 +55822,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-14",
@@ -55519,9 +55833,9 @@
         "usage_lane": "openai / codex",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-14",
@@ -55541,9 +55855,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 9232,
         "tracked_tokens": 6653095,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-15",
@@ -55563,9 +55877,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-15",
@@ -55574,9 +55888,9 @@
         "usage_lane": "openai / codex",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-15",
@@ -55596,9 +55910,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 15674,
         "tracked_tokens": 10303335,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-16",
@@ -55618,9 +55932,9 @@
         "usage_lane": "google / gemini",
         "events": 259,
         "tracked_tokens": 4885642,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-16",
@@ -55629,9 +55943,9 @@
         "usage_lane": "openai / codex",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-16",
@@ -55651,9 +55965,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 13745,
         "tracked_tokens": 2747854,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-17",
@@ -55673,9 +55987,9 @@
         "usage_lane": "google / gemini",
         "events": 2792,
         "tracked_tokens": 16654586,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-17",
@@ -55684,9 +55998,9 @@
         "usage_lane": "openai / codex",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-17",
@@ -55706,9 +56020,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 2694,
         "tracked_tokens": 1987860,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-18",
@@ -55728,9 +56042,9 @@
         "usage_lane": "google / gemini",
         "events": 2493,
         "tracked_tokens": 23249094,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-18",
@@ -55739,9 +56053,9 @@
         "usage_lane": "openai / codex",
         "events": 4665,
         "tracked_tokens": 11664328,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-18",
@@ -55761,9 +56075,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 3267,
         "tracked_tokens": 1854562,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-19",
@@ -55783,9 +56097,9 @@
         "usage_lane": "google / gemini",
         "events": 173,
         "tracked_tokens": 2240603,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-19",
@@ -55794,9 +56108,9 @@
         "usage_lane": "openai / codex",
         "events": 2522,
         "tracked_tokens": 9386229,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-19",
@@ -55816,9 +56130,9 @@
         "usage_lane": "anthropic / claude_code",
         "events": 8976,
         "tracked_tokens": 3771859,
-        "lane_tracked_tokens": 115424462,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-20",
@@ -55838,9 +56152,9 @@
         "usage_lane": "google / gemini",
         "events": null,
         "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-20",
@@ -55849,9 +56163,9 @@
         "usage_lane": "openai / codex",
         "events": 4428,
         "tracked_tokens": 14789747,
-        "lane_tracked_tokens": 377168478,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-20",
@@ -55869,11 +56183,11 @@
         "provider": "anthropic",
         "source": "claude_code",
         "usage_lane": "anthropic / claude_code",
-        "events": 1527,
-        "tracked_tokens": 693076,
-        "lane_tracked_tokens": 115424462,
+        "events": 8537,
+        "tracked_tokens": 3415165,
+        "lane_tracked_tokens": 118146551,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "3847482"
+        "tracked_tokens_avg_per_day": "3938218"
       },
       {
         "local_date": "2026-11-21",
@@ -55891,22 +56205,22 @@
         "provider": "google",
         "source": "gemini",
         "usage_lane": "google / gemini",
-        "events": null,
-        "tracked_tokens": null,
-        "lane_tracked_tokens": 122357540,
+        "events": 554,
+        "tracked_tokens": 6701684,
+        "lane_tracked_tokens": 129059224,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "4078585"
+        "tracked_tokens_avg_per_day": "4301974"
       },
       {
         "local_date": "2026-11-21",
         "provider": "openai",
         "source": "codex",
         "usage_lane": "openai / codex",
-        "events": 730,
-        "tracked_tokens": 2218391,
-        "lane_tracked_tokens": 377168478,
+        "events": 5448,
+        "tracked_tokens": 16769734,
+        "lane_tracked_tokens": 391719821,
         "calendar_days": 30,
-        "tracked_tokens_avg_per_day": "12572283"
+        "tracked_tokens_avg_per_day": "13057327"
       },
       {
         "local_date": "2026-11-21",
@@ -55931,12 +56245,12 @@
     "ok": true,
     "rows": [
       {
-        "refreshed_at": "2026-11-21T17:23:14.792Z",
-        "refreshed_age_seconds": 191,
-        "refresh_duration_ms": 24412,
-        "refreshes": 870,
-        "usage_rows": 2730,
-        "usage_rows_changed": 6,
+        "refreshed_at": "2026-11-22T01:43:11.326Z",
+        "refreshed_age_seconds": 233,
+        "refresh_duration_ms": 20738,
+        "refreshes": 970,
+        "usage_rows": 2746,
+        "usage_rows_changed": 16,
         "usage_rows_changed_before_yesterday": 0,
         "token_days": 221,
         "token_days_changed": 2,
@@ -55973,9 +56287,23 @@
       {
         "source": "codex",
         "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "events": 16958,
+        "tracked_tokens": 50492046
+      },
+      {
+        "source": "codex",
+        "provider": "openai",
         "exact_model": "gpt-5.6-terra",
         "events": 15458,
         "tracked_tokens": 49321243
+      },
+      {
+        "source": "claude_code",
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "events": 75256,
+        "tracked_tokens": 47928527
       },
       {
         "source": "claude_code",
@@ -55983,20 +56311,6 @@
         "exact_model": "deepseek-flash",
         "events": 16552,
         "tracked_tokens": 46915770
-      },
-      {
-        "source": "claude_code",
-        "provider": "anthropic",
-        "exact_model": "claude-sonnet-5-5",
-        "events": 71642,
-        "tracked_tokens": 46233717
-      },
-      {
-        "source": "codex",
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
-        "events": 12240,
-        "tracked_tokens": 35940703
       },
       {
         "source": "claude_code",
@@ -56009,15 +56323,15 @@
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
-        "events": 56043,
-        "tracked_tokens": 29066224
+        "events": 59404,
+        "tracked_tokens": 30093503
       },
       {
         "source": "gemini",
         "provider": "google",
         "exact_model": "gemini-3.8-flash-medium",
-        "events": 4225,
-        "tracked_tokens": 17236266
+        "events": 4542,
+        "tracked_tokens": 18571553
       },
       {
         "source": "gemini",
@@ -56034,6 +56348,13 @@
         "tracked_tokens": 13001397
       },
       {
+        "source": "gemini",
+        "provider": "google",
+        "exact_model": "gemini-4-neon-high",
+        "events": 410,
+        "tracked_tokens": 7607000
+      },
+      {
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "claude-fable-5-2",
@@ -56046,13 +56367,6 @@
         "exact_model": "codex-auto-review",
         "events": 147,
         "tracked_tokens": 2784718
-      },
-      {
-        "source": "gemini",
-        "provider": "google",
-        "exact_model": "gemini-4-neon-high",
-        "events": 173,
-        "tracked_tokens": 2240603
       },
       {
         "source": "claude_code",
@@ -56072,7 +56386,7 @@
         "source": "claude_code",
         "provider": "anthropic",
         "exact_model": "<synthetic>",
-        "events": 631,
+        "events": 666,
         "tracked_tokens": 0
       }
     ],
@@ -56578,8 +56892,248 @@
       },
       {
         "provider": "openai",
-        "exact_model": "gpt-5.6-terra",
+        "exact_model": "gpt-6.1-terra",
         "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-23",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-24",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-25",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-26",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-27",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-28",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-29",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-30",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-10-31",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-01",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-02",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-03",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-04",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-05",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-06",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-07",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-08",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-09",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-10",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-11",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-12",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-13",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-14",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-15",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-16",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-17",
+        "tracked_tokens": 0
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-18",
+        "tracked_tokens": 11645460
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-19",
+        "tracked_tokens": 8955682
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-20",
+        "tracked_tokens": 13121170
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "model_rank": 3,
+        "range_tracked_tokens": 50492046,
+        "local_date": "2026-11-21",
+        "tracked_tokens": 16769734
+      },
+      {
+        "provider": "openai",
+        "exact_model": "gpt-5.6-terra",
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-23",
         "tracked_tokens": 6039783
@@ -56587,7 +57141,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-24",
         "tracked_tokens": 2052205
@@ -56595,7 +57149,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-25",
         "tracked_tokens": 5273345
@@ -56603,7 +57157,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-26",
         "tracked_tokens": 2402533
@@ -56611,7 +57165,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-27",
         "tracked_tokens": 0
@@ -56619,7 +57173,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-28",
         "tracked_tokens": 0
@@ -56627,7 +57181,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-29",
         "tracked_tokens": 1347012
@@ -56635,7 +57189,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-30",
         "tracked_tokens": 1299790
@@ -56643,7 +57197,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-10-31",
         "tracked_tokens": 2115287
@@ -56651,7 +57205,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-01",
         "tracked_tokens": 1649166
@@ -56659,7 +57213,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-02",
         "tracked_tokens": 1819157
@@ -56667,7 +57221,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-03",
         "tracked_tokens": 3933390
@@ -56675,7 +57229,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-04",
         "tracked_tokens": 4192717
@@ -56683,7 +57237,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-05",
         "tracked_tokens": 5295321
@@ -56691,7 +57245,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-06",
         "tracked_tokens": 5960321
@@ -56699,7 +57253,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-07",
         "tracked_tokens": 4191393
@@ -56707,7 +57261,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-08",
         "tracked_tokens": 978206
@@ -56715,7 +57269,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-09",
         "tracked_tokens": 0
@@ -56723,7 +57277,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-10",
         "tracked_tokens": 752749
@@ -56731,7 +57285,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-11",
         "tracked_tokens": 0
@@ -56739,7 +57293,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-12",
         "tracked_tokens": 0
@@ -56747,7 +57301,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-13",
         "tracked_tokens": 0
@@ -56755,7 +57309,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-14",
         "tracked_tokens": 0
@@ -56763,7 +57317,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-15",
         "tracked_tokens": 0
@@ -56771,7 +57325,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-16",
         "tracked_tokens": 0
@@ -56779,7 +57333,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-17",
         "tracked_tokens": 0
@@ -56787,7 +57341,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-18",
         "tracked_tokens": 18868
@@ -56795,7 +57349,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-19",
         "tracked_tokens": 0
@@ -56803,7 +57357,7 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-20",
         "tracked_tokens": 0
@@ -56811,256 +57365,16 @@
       {
         "provider": "openai",
         "exact_model": "gpt-5.6-terra",
-        "model_rank": 3,
+        "model_rank": 4,
         "range_tracked_tokens": 49321243,
         "local_date": "2026-11-21",
         "tracked_tokens": 0
       },
       {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-23",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-24",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-25",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-26",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-27",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-28",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-29",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-30",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-10-31",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-01",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-02",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-03",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-04",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-05",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-06",
-        "tracked_tokens": 1184326
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-07",
-        "tracked_tokens": 15060078
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-08",
-        "tracked_tokens": 9148838
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-09",
-        "tracked_tokens": 9347239
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-10",
-        "tracked_tokens": 7591613
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-11",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-12",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-13",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-14",
-        "tracked_tokens": 4583676
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-15",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-16",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-17",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-18",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-19",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-20",
-        "tracked_tokens": 0
-      },
-      {
-        "provider": "deepseek",
-        "exact_model": "deepseek-flash",
-        "model_rank": 4,
-        "range_tracked_tokens": 46915770,
-        "local_date": "2026-11-21",
-        "tracked_tokens": 0
-      },
-      {
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-23",
         "tracked_tokens": 0
       },
@@ -57068,7 +57382,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-24",
         "tracked_tokens": 0
       },
@@ -57076,7 +57390,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-25",
         "tracked_tokens": 1414450
       },
@@ -57084,7 +57398,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-26",
         "tracked_tokens": 735291
       },
@@ -57092,7 +57406,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-27",
         "tracked_tokens": 3039032
       },
@@ -57100,7 +57414,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-28",
         "tracked_tokens": 618103
       },
@@ -57108,7 +57422,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-29",
         "tracked_tokens": 2152484
       },
@@ -57116,7 +57430,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-30",
         "tracked_tokens": 30426
       },
@@ -57124,7 +57438,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-10-31",
         "tracked_tokens": 1045780
       },
@@ -57132,7 +57446,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-01",
         "tracked_tokens": 3241861
       },
@@ -57140,7 +57454,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-02",
         "tracked_tokens": 685311
       },
@@ -57148,7 +57462,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-03",
         "tracked_tokens": 497165
       },
@@ -57156,7 +57470,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-04",
         "tracked_tokens": 632676
       },
@@ -57164,7 +57478,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-05",
         "tracked_tokens": 459816
       },
@@ -57172,7 +57486,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-06",
         "tracked_tokens": 35725
       },
@@ -57180,7 +57494,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-07",
         "tracked_tokens": 0
       },
@@ -57188,7 +57502,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-08",
         "tracked_tokens": 2106349
       },
@@ -57196,7 +57510,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-09",
         "tracked_tokens": 1625973
       },
@@ -57204,7 +57518,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-10",
         "tracked_tokens": 2648011
       },
@@ -57212,7 +57526,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-11",
         "tracked_tokens": 552459
       },
@@ -57220,7 +57534,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-12",
         "tracked_tokens": 1506519
       },
@@ -57228,7 +57542,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-13",
         "tracked_tokens": 1921962
       },
@@ -57236,7 +57550,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-14",
         "tracked_tokens": 2675125
       },
@@ -57244,7 +57558,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-15",
         "tracked_tokens": 3536495
       },
@@ -57252,7 +57566,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-16",
         "tracked_tokens": 8217227
       },
@@ -57260,7 +57574,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-17",
         "tracked_tokens": 1724527
       },
@@ -57268,7 +57582,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-18",
         "tracked_tokens": 1338623
       },
@@ -57276,7 +57590,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-19",
         "tracked_tokens": 673398
       },
@@ -57284,7 +57598,7 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-20",
         "tracked_tokens": 2798905
       },
@@ -57292,249 +57606,249 @@
         "provider": "anthropic",
         "exact_model": "claude-sonnet-5-5",
         "model_rank": 5,
-        "range_tracked_tokens": 46233717,
+        "range_tracked_tokens": 47928527,
         "local_date": "2026-11-21",
-        "tracked_tokens": 320024
+        "tracked_tokens": 2014834
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-23",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-24",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-25",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-26",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-27",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-28",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-29",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-30",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-10-31",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-01",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-02",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-03",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-04",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-05",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-06",
-        "tracked_tokens": 0
+        "tracked_tokens": 1184326
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-07",
-        "tracked_tokens": 0
+        "tracked_tokens": 15060078
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-08",
-        "tracked_tokens": 0
+        "tracked_tokens": 9148838
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-09",
-        "tracked_tokens": 0
+        "tracked_tokens": 9347239
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-10",
-        "tracked_tokens": 0
+        "tracked_tokens": 7591613
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-11",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-12",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-13",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-14",
-        "tracked_tokens": 0
+        "tracked_tokens": 4583676
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-15",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-16",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-17",
         "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-18",
-        "tracked_tokens": 11645460
+        "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-19",
-        "tracked_tokens": 8955682
+        "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-20",
-        "tracked_tokens": 13121170
+        "tracked_tokens": 0
       },
       {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
+        "provider": "deepseek",
+        "exact_model": "deepseek-flash",
         "model_rank": 6,
-        "range_tracked_tokens": 35940703,
+        "range_tracked_tokens": 46915770,
         "local_date": "2026-11-21",
-        "tracked_tokens": 2218391
+        "tracked_tokens": 0
       },
       {
         "provider": "anthropic",
@@ -57780,7 +58094,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-23",
         "tracked_tokens": 0
       },
@@ -57788,7 +58102,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-24",
         "tracked_tokens": 0
       },
@@ -57796,7 +58110,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-25",
         "tracked_tokens": 1703398
       },
@@ -57804,7 +58118,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-26",
         "tracked_tokens": 1241892
       },
@@ -57812,7 +58126,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-27",
         "tracked_tokens": 3198460
       },
@@ -57820,7 +58134,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-28",
         "tracked_tokens": 1153846
       },
@@ -57828,7 +58142,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-29",
         "tracked_tokens": 1657572
       },
@@ -57836,7 +58150,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-30",
         "tracked_tokens": 574214
       },
@@ -57844,7 +58158,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-10-31",
         "tracked_tokens": 1124321
       },
@@ -57852,7 +58166,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-01",
         "tracked_tokens": 1905257
       },
@@ -57860,7 +58174,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-02",
         "tracked_tokens": 987401
       },
@@ -57868,7 +58182,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-03",
         "tracked_tokens": 605300
       },
@@ -57876,7 +58190,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-04",
         "tracked_tokens": 369416
       },
@@ -57884,7 +58198,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-05",
         "tracked_tokens": 404836
       },
@@ -57892,7 +58206,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-06",
         "tracked_tokens": 0
       },
@@ -57900,7 +58214,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-07",
         "tracked_tokens": 0
       },
@@ -57908,7 +58222,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-08",
         "tracked_tokens": 1618237
       },
@@ -57916,7 +58230,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-09",
         "tracked_tokens": 1553548
       },
@@ -57924,7 +58238,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-10",
         "tracked_tokens": 1282005
       },
@@ -57932,7 +58246,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-11",
         "tracked_tokens": 3171131
       },
@@ -57940,7 +58254,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-12",
         "tracked_tokens": 2029467
       },
@@ -57948,7 +58262,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-13",
         "tracked_tokens": 485373
       },
@@ -57956,7 +58270,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-14",
         "tracked_tokens": 178187
       },
@@ -57964,7 +58278,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-15",
         "tracked_tokens": 998495
       },
@@ -57972,7 +58286,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-16",
         "tracked_tokens": 552719
       },
@@ -57980,7 +58294,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-17",
         "tracked_tokens": 172360
       },
@@ -57988,7 +58302,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-18",
         "tracked_tokens": 12074
       },
@@ -57996,7 +58310,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-19",
         "tracked_tokens": 765173
       },
@@ -58004,7 +58318,7 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-20",
         "tracked_tokens": 948490
       },
@@ -58012,9 +58326,9 @@
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
         "model_rank": 8,
-        "range_tracked_tokens": 29066224,
+        "range_tracked_tokens": 30093503,
         "local_date": "2026-11-21",
-        "tracked_tokens": 373052
+        "tracked_tokens": 1400331
       }
     ],
     "returned": 240,
@@ -58061,6 +58375,22 @@
       },
       {
         "provider": "openai",
+        "exact_model": "gpt-6.1-terra",
+        "events": 16958,
+        "input_tokens": 47473216,
+        "output_tokens": 3018830,
+        "cache_read_tokens": 3861062016,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "tracked_tokens": 50492046,
+        "cost_usd": null,
+        "is_priced": false,
+        "cost_rank": 1,
+        "token_rank": 3
+      },
+      {
+        "provider": "openai",
         "exact_model": "gpt-5.6-terra",
         "events": 15458,
         "input_tokens": 46539597,
@@ -58073,7 +58403,23 @@
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
-        "token_rank": 3
+        "token_rank": 4
+      },
+      {
+        "provider": "anthropic",
+        "exact_model": "claude-sonnet-5-5",
+        "events": 75256,
+        "input_tokens": 163640,
+        "output_tokens": 47764887,
+        "cache_read_tokens": 25402072541,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 289904764,
+        "tracked_tokens": 47928527,
+        "cost_usd": null,
+        "is_priced": false,
+        "cost_rank": 1,
+        "token_rank": 5
       },
       {
         "provider": "deepseek",
@@ -58086,38 +58432,6 @@
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
         "tracked_tokens": 46915770,
-        "cost_usd": null,
-        "is_priced": false,
-        "cost_rank": 1,
-        "token_rank": 4
-      },
-      {
-        "provider": "anthropic",
-        "exact_model": "claude-sonnet-5-5",
-        "events": 71642,
-        "input_tokens": 155891,
-        "output_tokens": 46077826,
-        "cache_read_tokens": 24214027232,
-        "cache_create_tokens": 0,
-        "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 280645872,
-        "tracked_tokens": 46233717,
-        "cost_usd": null,
-        "is_priced": false,
-        "cost_rank": 1,
-        "token_rank": 5
-      },
-      {
-        "provider": "openai",
-        "exact_model": "gpt-6.1-terra",
-        "events": 12240,
-        "input_tokens": 33693564,
-        "output_tokens": 2247139,
-        "cache_read_tokens": 2846028160,
-        "cache_create_tokens": 0,
-        "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 0,
-        "tracked_tokens": 35940703,
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
@@ -58142,14 +58456,14 @@
       {
         "provider": "anthropic",
         "exact_model": "claude-opus-5-5",
-        "events": 56043,
-        "input_tokens": 136388,
-        "output_tokens": 28929836,
-        "cache_read_tokens": 19985333579,
+        "events": 59404,
+        "input_tokens": 144292,
+        "output_tokens": 29949211,
+        "cache_read_tokens": 20913137538,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 209958924,
-        "tracked_tokens": 29066224,
+        "cache_create_1h_tokens": 214966700,
+        "tracked_tokens": 30093503,
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
@@ -58158,14 +58472,14 @@
       {
         "provider": "google",
         "exact_model": "gemini-3.8-flash-medium",
-        "events": 4225,
-        "input_tokens": 16023476,
-        "output_tokens": 1212790,
-        "cache_read_tokens": 540188467,
+        "events": 4542,
+        "input_tokens": 17233495,
+        "output_tokens": 1338058,
+        "cache_read_tokens": 582243257,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
-        "tracked_tokens": 17236266,
+        "tracked_tokens": 18571553,
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
@@ -58204,6 +58518,22 @@
         "token_rank": 11
       },
       {
+        "provider": "google",
+        "exact_model": "gemini-4-neon-high",
+        "events": 410,
+        "input_tokens": 7012708,
+        "output_tokens": 594292,
+        "cache_read_tokens": 112817380,
+        "cache_create_tokens": 0,
+        "cache_create_5m_tokens": 0,
+        "cache_create_1h_tokens": 0,
+        "tracked_tokens": 7607000,
+        "cost_usd": null,
+        "is_priced": false,
+        "cost_rank": 1,
+        "token_rank": 12
+      },
+      {
         "provider": "anthropic",
         "exact_model": "claude-fable-5-2",
         "events": 9333,
@@ -58217,7 +58547,7 @@
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
-        "token_rank": 12
+        "token_rank": 13
       },
       {
         "provider": "openai",
@@ -58230,22 +58560,6 @@
         "cache_create_5m_tokens": 0,
         "cache_create_1h_tokens": 0,
         "tracked_tokens": 2784718,
-        "cost_usd": null,
-        "is_priced": false,
-        "cost_rank": 1,
-        "token_rank": 13
-      },
-      {
-        "provider": "google",
-        "exact_model": "gemini-4-neon-high",
-        "events": 173,
-        "input_tokens": 1959093,
-        "output_tokens": 281510,
-        "cache_read_tokens": 51441487,
-        "cache_create_tokens": 0,
-        "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 0,
-        "tracked_tokens": 2240603,
         "cost_usd": null,
         "is_priced": false,
         "cost_rank": 1,
@@ -58286,7 +58600,7 @@
       {
         "provider": "anthropic",
         "exact_model": "<synthetic>",
-        "events": 631,
+        "events": 666,
         "input_tokens": 0,
         "output_tokens": 0,
         "cache_read_tokens": 0,
@@ -58315,22 +58629,22 @@
         "to_date": "2026-11-21",
         "calendar_days": 30,
         "days_with_usage": 30,
-        "events": 284469,
+        "events": 296751,
         "events_without_total": 0,
-        "input_tokens": 500163195,
-        "output_tokens": 162029767,
-        "tracked_tokens": 662192962,
-        "cache_read_tokens": 80248808267,
+        "input_tokens": 520222134,
+        "output_tokens": 165945944,
+        "tracked_tokens": 686168078,
+        "cache_read_tokens": 83483122074,
         "cache_create_tokens": 0,
         "cache_create_5m_tokens": 0,
-        "cache_create_1h_tokens": 659699519,
-        "total_tokens": 81596886824,
+        "cache_create_1h_tokens": 673966187,
+        "total_tokens": 84869834221,
         "sources": 4,
-        "projects": 50,
+        "projects": 51,
         "models": 17,
         "cost_usd": null,
         "priced_tracked_tokens": 0,
-        "unpriced_tracked_tokens": 662192962,
+        "unpriced_tracked_tokens": 686168078,
         "priced_models": 0,
         "unpriced_models": 17,
         "cache_savings_usd": null,
