@@ -79,11 +79,10 @@ service_version `2026.11.21.387`, run `20261121T165139Z`, API `http://127.0.0.1:
 
 ## post_api
 
-service_version `2026.11.21.406`, run `20261121T172303Z`, API `http://127.0.0.1:7771`, window 2026-10-23 to 2026-11-21.
+service_version `2026.11.21.406`, run `20261122T014326Z`, API `http://127.0.0.1:7771`, window 2026-10-23 to 2026-11-21.
 
 | File | Route | View | Source or id | Request |
 |---|---|---|---|---|
-| `agent.json` | `/api/agent` | activity-windows |  | `/api/agent?view=activity-windows` |
 | `agent.json` | `/api/agent` | context-latest |  | `/api/agent?view=context-latest` |
 | `agent.json` | `/api/agent` | sessions |  | `/api/agent?view=sessions` |
 | `agent.json` | `/api/agent` | usage-daily |  | `/api/agent?view=usage-daily` |

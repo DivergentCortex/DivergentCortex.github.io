@@ -1,15 +1,16 @@
 # Palimpsest capture coverage
 
-This is a source-level inventory, not browser verification. Each row identifies a post_api slice and its current page binding, if any. A configured fetch alone is not a displayed panel. The capture inventory is in INDEX.md; pre_post_diff.json records the compared slices. The cli alerts slice exists only in pre_api.
+This is a source-level inventory, not browser verification. Each row identifies a post_api slice and its current page binding, if any. A configured fetch alone is not a displayed panel. The capture inventory is in INDEX.md; pre_post_diff.json records the compared slices. In post_api run `20261122T014326Z`, `agent.json: activity-windows` and `cli.json: alerts` are absent (`504 timeout, fix on palimpsest-v7 #3609`).
 
 The per-field sections below supersede the older slice table and historical panel notes where they differ. `tests/listCaptureFields.mjs` lists captured row fields without values; it accepts the capture directory and a scratch log path. Empty captures have no observed row fields.
 
 | File | View | Source | Page binding or disposition |
 |---|---|---|---|
-| agent.json | activity-windows | | NOT SHOWN |
+| agent.json | activity-windows | | NOT SHOWN (absent in run 20261122T014326Z: 504 timeout, fix on palimpsest-v7 #3609) |
 | agent.json | context-latest | | NOT SHOWN |
 | agent.json | sessions | | NOT SHOWN |
 | agent.json | usage-daily | | NOT SHOWN |
+| cli.json | alerts | claude | NOT SHOWN (absent in run 20261122T014326Z: 504 timeout, fix on palimpsest-v7 #3609) |
 | cli.json | sessions | claude | NOT SHOWN |
 | cli.json | context-sessions | claude | NOT SHOWN |
 | cli.json | context-sessions | codex | NOT SHOWN |
@@ -71,24 +72,11 @@ The per-field sections below supersede the older slice table and historical pane
 
 ## agent.json: activity-windows, NOT SHOWN
 
-- `agent_id`
-- `agent_label`
-- `attribution_states`
-- `cache_read_tokens`
-- `input_tokens`
-- `last_activity_at`
-- `last_activity_local`
-- `output_tokens`
-- `project`
-- `sessions`
-- `source`
-- `surface`
-- `tokens_per_minute`
-- `tool_calls`
-- `tool_kinds`
-- `total_tokens`
-- `usage_events`
-- `window_minutes`
+Absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading this slice shows `not reported`, never zero, never old data.
+
+## cli.json: alerts, NOT SHOWN
+
+Absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading this slice shows `not reported`, never zero, never old data. System alerts read `forensics.json: token-check-alerts`, not `cli.json: alerts`.
 
 ## agent.json: context-latest, NOT SHOWN
 
@@ -380,9 +368,11 @@ The project ranking displays `project` and `tracked_tokens`.
 
 ## Panels without real capture bindings
 
+- `agent.json: activity-windows` and `cli.json: alerts`: absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading them shows `not reported`, never zero, never old data.
+- Human-scaled minute/hour age strings and compact B/M/k token abbreviations wait on pre-formatted display fields from Palimpsest; `formatAge` renders served `*_age_seconds` in seconds and `formatTokens` formats served token integers with separators without client division or rounding.
 - Pipeline Tails/Documents sections wait on adapter rows grouped by kind from palimpsest #3614 R1; rendered as one grid until then.
 
-- Quotas provider cards (vendor subtitle, group count, all N windows) wait on grouped provider-usage from palimpsest #3614 R1; rendered per bucket until then.
+- Quotas provider cards (vendor subtitle, group count, all N windows) and multi-window provider detail modal wait on grouped provider-usage from palimpsest #3614 R1; rendered per bucket until then without client-side provider filtering or row counting.
 
 - Range selection requires a usage capture for each 7D, 14D and 30D range; today only post_api/usage.json is available.
 
