@@ -43,52 +43,53 @@ export function DeckSection({ title, note, tiles, showHarness }: DeckSectionProp
               boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)', minWidth: 0 }}>
               <h3
                 style={{
                   margin: 0,
-                  flex: 1,
+                  flex: '1 1 130px',
                   minWidth: 0,
                   fontFamily: 'var(--cortex-font-mono)',
                   fontSize: '0.75rem',
                   fontWeight: 500,
+                  lineHeight: 1.35,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                   color: '#ADA9C4',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
+                  overflowWrap: 'break-word',
                 }}
               >
                 {t.title}
               </h3>
-              {t.example && (
-                <span className="cortex-tag" data-tone="warning" title={t.exampleWhy}>
-                  example
-                </span>
-              )}
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={t.onInfo}
-                aria-label="What this card shows and how it is calculated"
-              >
-                <span className="cortex-button__face">?</span>
-              </button>
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={t.onOpen}
-                title={t.help}
-              >
-                <span className="cortex-button__face">open</span>
-              </button>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', flexShrink: 0, marginLeft: 'auto' }}>
+                {t.example && (
+                  <span className="cortex-tag" data-tone="warning" title={t.exampleWhy}>
+                    example
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="cortex-button"
+                  data-slot="button"
+                  data-variant="quiet"
+                  data-size="small"
+                  onClick={t.onInfo}
+                  aria-label="What this card shows and how it is calculated"
+                >
+                  <span className="cortex-button__face">?</span>
+                </button>
+                <button
+                  type="button"
+                  className="cortex-button"
+                  data-slot="button"
+                  data-variant="quiet"
+                  data-size="small"
+                  onClick={t.onOpen}
+                  title={t.help}
+                >
+                  <span className="cortex-button__face">open</span>
+                </button>
+              </div>
             </div>
             <span className="cortex-badge cortex-tone--quiet" style={{ alignSelf: 'flex-start' }}>
               {t.range}

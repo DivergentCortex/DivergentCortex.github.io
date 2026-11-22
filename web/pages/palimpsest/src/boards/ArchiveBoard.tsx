@@ -373,7 +373,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 <span style={{ textTransform: 'uppercase', letterSpacing: '0.06em', color: T.steel }}>blocks</span>
                 <span style={{ padding: '0 7px', borderRadius: '2px', background: '#1F1F2B', color: '#ADA9C4' }}>{NOT_REPORTED}</span>
                 <span style={{ flex: 1 }} />
-                <span style={{ color: '#5C5C78' }}>{selected?.last_ts ?? NOT_REPORTED}</span>
+                <span style={{ color: 'var(--cortex-steel)' }}>{selected?.last_ts ?? NOT_REPORTED}</span>
                 <button
                   type="button"
                   className="cortex-button"
@@ -405,7 +405,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   <span style={{ textTransform: 'uppercase', letterSpacing: '0.06em', color: T.s1 }}>session metadata</span>
                   <span style={{ padding: '0 7px', borderRadius: '2px', background: '#1F1F2B', color: '#ADA9C4' }}>{selected.last_model ?? NOT_REPORTED}</span>
                   <span style={{ flex: 1 }} />
-                  <span style={{ color: '#5C5C78' }}>{selected.first_ts ?? NOT_REPORTED}</span>
+                  <span style={{ color: 'var(--cortex-steel)' }}>{selected.first_ts ?? NOT_REPORTED}</span>
                 </div>
                 <div style={{ fontFamily: MONO, fontSize: '0.8125rem', lineHeight: 1.6, color: '#D6D6E6', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                   {`cwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}

@@ -9488,7 +9488,7 @@ var w = {
 	D.s4
 ];
 function k(e) {
-	return e == null || Number.isNaN(e) ? T : e >= 1e9 ? (e / 1e9).toFixed(2) + "B" : e >= 1e6 ? (e / 1e6).toFixed(1) + "M" : e >= 1e3 ? (e / 1e3).toFixed(1) + "k" : String(e);
+	return e == null || Number.isNaN(e) ? T : A(e);
 }
 function A(e) {
 	return e == null || Number.isNaN(e) ? T : e.toLocaleString("en-US");
@@ -9500,7 +9500,7 @@ function te(e) {
 	});
 }
 function j(e) {
-	return e == null || Number.isNaN(e) ? T : e < 60 ? e + "s ago" : e < 3600 ? Math.floor(e / 60) + "m ago" : Math.floor(e / 3600) + "h ago";
+	return e == null || Number.isNaN(e) ? T : A(e) + "s ago";
 }
 function ne(e) {
 	return e == null || Number.isNaN(e) ? T : Number(e).toFixed(1) + "%";
@@ -10124,7 +10124,7 @@ function ae({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 									}),
 									/* @__PURE__ */ (0, y.jsx)("span", { style: { flex: 1 } }),
 									/* @__PURE__ */ (0, y.jsx)("span", {
-										style: { color: "#5C5C78" },
+										style: { color: "var(--cortex-steel)" },
 										children: S?.last_ts ?? "not reported"
 									}),
 									/* @__PURE__ */ (0, y.jsx)("button", {
@@ -10196,7 +10196,7 @@ function ae({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 									}),
 									/* @__PURE__ */ (0, y.jsx)("span", { style: { flex: 1 } }),
 									/* @__PURE__ */ (0, y.jsx)("span", {
-										style: { color: "#5C5C78" },
+										style: { color: "var(--cortex-steel)" },
 										children: S.first_ts ?? "not reported"
 									})
 								]
@@ -12398,61 +12398,69 @@ function P({ title: e, note: t, tiles: n, showHarness: r }) {
 					/* @__PURE__ */ (0, y.jsxs)("div", {
 						style: {
 							display: "flex",
-							alignItems: "center",
+							alignItems: "flex-start",
+							flexWrap: "wrap",
 							gap: "var(--cortex-space-xs)",
 							minWidth: 0
 						},
-						children: [
-							/* @__PURE__ */ (0, y.jsx)("h3", {
-								style: {
-									margin: 0,
-									flex: 1,
-									minWidth: 0,
-									fontFamily: "var(--cortex-font-mono)",
-									fontSize: "0.75rem",
-									fontWeight: 500,
-									letterSpacing: "0.06em",
-									textTransform: "uppercase",
-									color: "#ADA9C4",
-									whiteSpace: "nowrap",
-									overflow: "hidden",
-									textOverflow: "ellipsis"
-								},
-								children: e.title
-							}),
-							e.example && /* @__PURE__ */ (0, y.jsx)("span", {
-								className: "cortex-tag",
-								"data-tone": "warning",
-								title: e.exampleWhy,
-								children: "example"
-							}),
-							/* @__PURE__ */ (0, y.jsx)("button", {
-								type: "button",
-								className: "cortex-button",
-								"data-slot": "button",
-								"data-variant": "quiet",
-								"data-size": "small",
-								onClick: e.onInfo,
-								"aria-label": "What this card shows and how it is calculated",
-								children: /* @__PURE__ */ (0, y.jsx)("span", {
-									className: "cortex-button__face",
-									children: "?"
+						children: [/* @__PURE__ */ (0, y.jsx)("h3", {
+							style: {
+								margin: 0,
+								flex: "1 1 130px",
+								minWidth: 0,
+								fontFamily: "var(--cortex-font-mono)",
+								fontSize: "0.75rem",
+								fontWeight: 500,
+								lineHeight: 1.35,
+								letterSpacing: "0.06em",
+								textTransform: "uppercase",
+								color: "#ADA9C4",
+								overflowWrap: "break-word"
+							},
+							children: e.title
+						}), /* @__PURE__ */ (0, y.jsxs)("div", {
+							style: {
+								display: "inline-flex",
+								alignItems: "center",
+								gap: "var(--cortex-space-xs)",
+								flexShrink: 0,
+								marginLeft: "auto"
+							},
+							children: [
+								e.example && /* @__PURE__ */ (0, y.jsx)("span", {
+									className: "cortex-tag",
+									"data-tone": "warning",
+									title: e.exampleWhy,
+									children: "example"
+								}),
+								/* @__PURE__ */ (0, y.jsx)("button", {
+									type: "button",
+									className: "cortex-button",
+									"data-slot": "button",
+									"data-variant": "quiet",
+									"data-size": "small",
+									onClick: e.onInfo,
+									"aria-label": "What this card shows and how it is calculated",
+									children: /* @__PURE__ */ (0, y.jsx)("span", {
+										className: "cortex-button__face",
+										children: "?"
+									})
+								}),
+								/* @__PURE__ */ (0, y.jsx)("button", {
+									type: "button",
+									className: "cortex-button",
+									"data-slot": "button",
+									"data-variant": "quiet",
+									"data-size": "small",
+									onClick: e.onOpen,
+									title: e.help,
+									children: /* @__PURE__ */ (0, y.jsx)("span", {
+										className: "cortex-button__face",
+										children: "open"
+									})
 								})
-							}),
-							/* @__PURE__ */ (0, y.jsx)("button", {
-								type: "button",
-								className: "cortex-button",
-								"data-slot": "button",
-								"data-variant": "quiet",
-								"data-size": "small",
-								onClick: e.onOpen,
-								title: e.help,
-								children: /* @__PURE__ */ (0, y.jsx)("span", {
-									className: "cortex-button__face",
-									children: "open"
-								})
-							})
-						]
+							]
+						})]
 					}),
 					/* @__PURE__ */ (0, y.jsx)("span", {
 						className: "cortex-badge cortex-tone--quiet",
@@ -12576,17 +12584,16 @@ function be({ apiData: e, showHarness: t, onOpenSource: n, onOpenModal: r }) {
 		sevenReset: s?.seven_day_resets_at_local ?? "not reported",
 		age: s?.sampled_age_seconds == null ? T : j(s.sampled_age_seconds)
 	}, l = (e) => {
-		let t = e.provider ?? "not reported", n = a.filter((t) => t.provider === e.provider);
+		let t = e.provider ?? "not reported";
 		r({
 			kind: "table",
 			sig: `pv:${t}:${e.bucket_key ?? ""}`,
-			title: `${t} quota windows`,
+			title: `${t} quota window`,
 			units: "as reported",
 			range: "latest capture",
-			help: `Every window this provider reports, with its used percentage, reset and capture age. Source: ${e.source ?? "not reported"}.`,
+			help: `Captured quota window reading with used percentage, reset and capture age. Source: ${e.source ?? "not reported"}.`,
 			harness: "ledger-table",
-			returned: n.length,
-			grid: "minmax(160px,1.4fr) 110px 80px minmax(130px,1fr) minmax(120px,1fr)",
+			grid: "minmax(160px,1.3fr) minmax(190px,1.15fr) 90px minmax(140px,1fr) minmax(110px,0.8fr)",
 			cols: [
 				{
 					label: "window",
@@ -12609,7 +12616,7 @@ function be({ apiData: e, showHarness: t, onOpenSource: n, onOpenModal: r }) {
 					align: "left"
 				}
 			],
-			rows: n.map((e) => {
+			rows: [e].map((e) => {
 				let t = ye(e), n = e.parse_status === "ok";
 				return {
 					bg: "rgba(31,31,43,0.35)",
@@ -12910,29 +12917,40 @@ function be({ apiData: e, showHarness: t, onOpenSource: n, onOpenModal: r }) {
 										style: {
 											display: "flex",
 											alignItems: "baseline",
-											gap: "8px",
+											flexWrap: "wrap",
+											gap: "4px 8px",
 											fontFamily: "var(--cortex-font-mono)",
 											fontSize: "0.75rem"
 										},
-										children: [
-											/* @__PURE__ */ (0, y.jsx)("span", {
-												style: { color: "#ADA9C4" },
-												children: e.bucket_name ?? e.bucket_key ?? "not reported"
-											}),
-											/* @__PURE__ */ (0, y.jsx)("span", { style: { flex: 1 } }),
-											/* @__PURE__ */ (0, y.jsx)("span", {
+										children: [/* @__PURE__ */ (0, y.jsx)("span", {
+											style: {
+												flex: "1 1 130px",
+												minWidth: 0,
+												overflowWrap: "anywhere",
+												color: "#ADA9C4"
+											},
+											children: e.bucket_name ?? e.bucket_key ?? "not reported"
+										}), /* @__PURE__ */ (0, y.jsxs)("span", {
+											style: {
+												display: "inline-flex",
+												alignItems: "baseline",
+												gap: "6px",
+												flexShrink: 0,
+												marginLeft: "auto",
+												whiteSpace: "nowrap"
+											},
+											children: [/* @__PURE__ */ (0, y.jsx)("span", {
 												style: {
 													fontSize: "1rem",
 													fontVariantNumeric: "tabular-nums",
 													color: r.c
 												},
 												children: ne(e.used_percent)
-											}),
-											/* @__PURE__ */ (0, y.jsx)("span", {
-												style: { color: "#5C5C78" },
+											}), /* @__PURE__ */ (0, y.jsx)("span", {
+												style: { color: "var(--cortex-steel)" },
 												children: "used"
-											})
-										]
+											})]
+										})]
 									}),
 									/* @__PURE__ */ (0, y.jsx)("span", {
 										style: {
@@ -12954,7 +12972,7 @@ function be({ apiData: e, showHarness: t, onOpenSource: n, onOpenModal: r }) {
 										style: {
 											fontFamily: "var(--cortex-font-mono)",
 											fontSize: "0.6875rem",
-											color: "#5C5C78"
+											color: "var(--cortex-steel)"
 										},
 										children: [
 											e.resets_at_local ?? "not reported",
@@ -15741,10 +15759,10 @@ function Le({ apiData: e, range: t, onRange: n, srcOff: r, onToggleSource: i, pr
 							gap: "8px",
 							fontFamily: "var(--cortex-font-mono)",
 							fontSize: "0.6875rem",
-							color: "#5C5C78"
+							color: "var(--cortex-steel)"
 						},
 						children: [s && /* @__PURE__ */ (0, y.jsx)("span", {
-							style: { color: "#8A8AA8" },
+							style: { color: "var(--cortex-steel)" },
 							children: "● area-trend-drill"
 						}), /* @__PURE__ */ (0, y.jsx)("span", { children: "click a day to see its models" })]
 					})
@@ -16266,7 +16284,7 @@ function qe({ chain: e, showHarness: t, onClose: n, onBack: r, onDrill: i }) {
 						children: p
 					}),
 					/* @__PURE__ */ (0, y.jsx)("span", {
-						style: { color: "#5C5C78" },
+						style: { color: "var(--cortex-steel)" },
 						children: v
 					}),
 					/* @__PURE__ */ (0, y.jsx)("span", { style: { flex: 1 } }),

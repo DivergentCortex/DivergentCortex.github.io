@@ -42,17 +42,15 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
 
   const openProviderTable = (row: ProviderUsageRow) => {
     const providerName = row.provider ?? NOT_REPORTED
-    const sameProvider = providerRows.filter(r => r.provider === row.provider)
     onOpenModal({
       kind: 'table',
       sig: `pv:${providerName}:${row.bucket_key ?? ''}`,
-      title: `${providerName} quota windows`,
+      title: `${providerName} quota window`,
       units: 'as reported',
       range: 'latest capture',
-      help: `Every window this provider reports, with its used percentage, reset and capture age. Source: ${row.source ?? NOT_REPORTED}.`,
+      help: `Captured quota window reading with used percentage, reset and capture age. Source: ${row.source ?? NOT_REPORTED}.`,
       harness: 'ledger-table',
-      returned: sameProvider.length,
-      grid: 'minmax(160px,1.4fr) 110px 80px minmax(130px,1fr) minmax(120px,1fr)',
+      grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 90px minmax(140px,1fr) minmax(110px,0.8fr)',
       cols: [
         { label: 'window', align: 'left' },
         { label: 'source', align: 'left' },
@@ -60,7 +58,7 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         { label: 'reset', align: 'left' },
         { label: 'captured', align: 'left' },
       ],
-      rows: sameProvider.map(r => {
+      rows: [row].map(r => {
         const sv = severityOf(r)
         const ok = r.parse_status === 'ok'
         return {
@@ -225,18 +223,21 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
                     {row.source ?? NOT_REPORTED}{row.plan_type ? ` · ${row.plan_type}` : ''}
                   </span>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <span style={{ display: 'flex', alignItems: 'baseline', gap: '8px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem' }}>
-                      <span style={{ color: '#ADA9C4' }}>{row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}</span>
-                      <span style={{ flex: 1 }} />
-                      <span style={{ fontSize: '1rem', fontVariantNumeric: 'tabular-nums', color: sv.c }}>
-                        {formatPercent(row.used_percent)}
+                    <span style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 8px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem' }}>
+                      <span style={{ flex: '1 1 130px', minWidth: 0, overflowWrap: 'anywhere', color: '#ADA9C4' }}>
+                        {row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}
                       </span>
-                      <span style={{ color: '#5C5C78' }}>used</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '6px', flexShrink: 0, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: '1rem', fontVariantNumeric: 'tabular-nums', color: sv.c }}>
+                          {formatPercent(row.used_percent)}
+                        </span>
+                        <span style={{ color: 'var(--cortex-steel)' }}>used</span>
+                      </span>
                     </span>
                     <span style={{ height: '4px', borderRadius: '999px', overflow: 'hidden', background: '#06060C', boxShadow: 'inset 0 1px 2px rgba(6,6,12,0.9)' }}>
                       <span style={{ display: 'block', height: '4px', borderRadius: '999px', width: barWidth, background: sv.f }} />
                     </span>
-                    <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: '#5C5C78' }}>
+                    <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: 'var(--cortex-steel)' }}>
                       {row.resets_at_local ?? NOT_REPORTED} · {row.captured_age_seconds != null ? formatAge(row.captured_age_seconds) : NOT_REPORTED}
                     </span>
                   </span>

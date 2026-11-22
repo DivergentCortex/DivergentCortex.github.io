@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RadioGroup } from '../controls/RadioGroup'
 import '../styles/popouts.css'
 
 export type RequestsTab = 'req' | 'res'
@@ -19,11 +20,7 @@ const footNotes: Readonly<Record<RequestsTab, string>> = {
 
 /** The section switch in the dialog header of Synapse Pop-outs.dc.html (lines 34 to 44). */
 export function RequestsTabs({ tab, onTab }: { tab: RequestsTab; onTab: (tab: RequestsTab) => void }) {
-  return <div role="radiogroup" aria-label="Section" data-segmented="true" className="cortex-radio-group">
-    {tabs.map(item => <label className="cortex-choice" key={item.id}>
-      <button type="button" role="radio" className="cortex-radio" data-state={tab === item.id ? 'checked' : 'unchecked'} aria-checked={tab === item.id} aria-label={item.label} onClick={() => onTab(item.id)} /><span>{item.label}</span>
-    </label>)}
-  </div>
+  return <RadioGroup label="Section" options={tabs} value={tab} onChange={onTab} />
 }
 
 export function requestsFootNote(tab: RequestsTab): string {
