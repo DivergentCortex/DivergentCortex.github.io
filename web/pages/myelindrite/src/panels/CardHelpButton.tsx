@@ -8,7 +8,7 @@ interface CardHelpButtonProps { card: CardId; onOpen: (card: CardId) => void }
 export function CardHelpButton({ card, onOpen }: CardHelpButtonProps) {
   const entry = cardHelp[card]
   return <>
-    <span className="cortex-tag" data-tone="warning" title={entry.status}>example</span>
+    <span className="cortex-tag" data-tone={entry.tag.tone} title={entry.status}>{entry.tag.label}</span>
     <Button variant="quiet" size="small" compact aria-haspopup="dialog" aria-label={'Where the numbers in ' + entry.title + ' come from'} onClick={() => onOpen(card)}>?</Button>
   </>
 }

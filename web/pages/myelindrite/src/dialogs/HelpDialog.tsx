@@ -15,7 +15,7 @@ export function HelpDialog({ card, onClose }: HelpDialogProps) {
       <div className="cortex-dialog-heading">
         <div className="md-dialog__title">
           <h2 id="help-title" className="md-display">{entry.title}</h2>
-          <span className="cortex-tag" data-tone="warning">{dialogText.example_status}</span>
+          <span className="cortex-tag" data-tone={entry.tag.tone}>{entry.tag.label + ' data'}</span>
         </div>
         <Button variant="quiet" size="small" onClick={onClose}>Close</Button>
       </div>
@@ -38,7 +38,7 @@ export function HelpDialog({ card, onClose }: HelpDialogProps) {
           <dd className="md-help__fields">{entry.caveats.map(caveat => <span key={caveat} className="cortex-tag md-wrap" data-tone="warning">{caveat}</span>)}</dd>
         </>}
       </dl>
-      <p className="md-help__foot">{dialogText.example_footer}</p>
+      <p className="md-help__foot">{entry.status}</p>
     </div>
   </>
 }

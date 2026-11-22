@@ -24,7 +24,7 @@ export function InstructionsPanel({ launcherState: { plan }, onHelp }: Instructi
         <div className="cortex-share__key">
           {parts.map(part => (
             <span key={part.part_slot} className="cortex-share__entry" data-slot={part.part_slot}>
-              <span className="cortex-share__dot" />{part.part_name} <span className="cortex-share__value">{part.part_size}</span>
+              <span className="cortex-share__dot" />{part.part_name} <span className="cortex-share__value">{part.part_size}</span> <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
             </span>
           ))}
         </div>

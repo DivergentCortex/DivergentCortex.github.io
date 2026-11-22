@@ -12,7 +12,7 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
     <section aria-label="Session history" className="md-section">
       <div className="md-section__head">
         <h2 className="cortex-section-label">Session history</h2>
-        <div className="md-section__tags"><CardHelpButton card="history" onOpen={onHelp} /></div>
+        <div className="md-section__tags"><span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span><CardHelpButton card="history" onOpen={onHelp} /></div>
       </div>
       <div className="cortex-table-scroll" role="region" aria-label="Session history" tabIndex={0}>
         <table className="cortex-table">

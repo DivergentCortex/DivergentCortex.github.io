@@ -24,7 +24,7 @@ export function MyelinDriteWorkspace() {
   const [help, setHelp] = useState<CardId | null>(null)
   const { dlg, setDlg, runOpen, setRunOpen } = launcherState
   return (
-    <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={pages} currentDoor="myelindrite" currentPage="launch" homeHref={site.home} onPage={() => undefined}>
+    <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={pages} sitePages={site.pages} currentDoor="myelindrite" currentPage="launch" homeHref={site.home} onPage={() => undefined}>
       <div className="md-workspace" data-screen-label="MyelinDrite">
         <header className="md-header">
           <h1 className="md-title">MyelinDrite</h1>

@@ -69,6 +69,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
                   <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': FORMAT.seat(p.provider_name) } as React.CSSProperties} />
                   <span className="cortex-choice-tile__name">{p.provider_name}</span>
                   <span className="cortex-choice-tile__meta">{p.provider_vendor}</span>
+                  <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
                 </button>
               ))}
             </div>
@@ -94,6 +95,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
               <span className="cortex-field-label">{select.label}</span>
               <select className="cortex-select md-select" data-compact="true" value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
                 onChange={event => update({ [select.key]: event.target.value } as Partial<Selection>)}>
+                {select.options.length === 0 && <option value="">choose a provider first</option>}
                 {select.options.map(option => <option key={option} value={option}>{option}</option>)}
               </select>
             </label>

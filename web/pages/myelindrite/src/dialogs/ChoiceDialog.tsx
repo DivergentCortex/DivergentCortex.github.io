@@ -58,6 +58,7 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
             {tile.swatch && <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': tile.swatch } as React.CSSProperties} />}
             <span className="cortex-choice-tile__name">{tile.label}</span>
             <span className="cortex-choice-tile__meta">{tile.meta}</span>
+            <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
           </button>
         ))}
       </div>
