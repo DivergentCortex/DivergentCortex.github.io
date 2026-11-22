@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent.parent.parent
 PROJECTS = json.loads((PAGE / "config" / "projects.json").read_text())
 AGENTS = json.loads((PAGE / "config" / "agents.json").read_text())
+CAPTURE = json.loads((PAGE / "config" / "data" / "post_api" / "agents.json").read_text())
 ICONS = {p.stem for p in (PAGE / "assets" / "icons").glob("*.png")}
 
 WARNING_BYTES = 40960
@@ -40,6 +41,31 @@ AGENT_KEYS = [k for k, a in AGENTS.items() if not k.startswith("$") and isinstan
 def persona(key):
     agent = AGENTS.get(key) or {}
     return agent.get("persona") or key.split(":")[1]
+
+
+def agent_key_for(persona_name):
+    """The config key of the agent whose persona the seat runs."""
+    if persona_name == "synapse-advisor":
+        return ADVISOR
+    return next((k for k in AGENT_KEYS if persona(k) == persona_name), persona_name)
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def started(stamp_text):
+    """Local start time as text, from the captured local timestamp."""
+    if not stamp_text:
+        return "not reported"
+    return f"{MONTHS[int(stamp_text[5:7]) - 1]} {int(stamp_text[8:10])} {stamp_text[11:16]}"
+
+
+def seat_row(agent):
+    """One served Synapse seat as the launcher's seat row; the project is the seat's project prefix."""
+    return {"seat_id": agent["agent_id"], "agent_key": agent_key_for(agent["persona"]), "agent_persona": agent["persona"],
+            "provider_name": agent["seat_key"].split("-")[-1], "seat_model_provider": agent["model_provider"], "project_slug": agent["agent_id"].split("-" + agent["persona"])[0],
+            "session_started_at": started(agent["first_tool_at"]), "session_state": "running" if agent["status"] == "online" else "ended",
+            "seat_status": agent["activity"] if agent["status"] == "online" else "offline"}
 
 
 def kb(n):
@@ -126,15 +152,7 @@ def replay(kind, project, provider, model, agent_key, total_bytes, total_size):
 def main():
     rows = [project_row(slug, cfg) for slug, cfg in PROJECTS.items()]
     plans = {r["project_slug"]: plan_for(r) for r in rows}
-    seats = [
-        ("4b1d07c3-sceno", "cortex-toolbox:the-scenographer", "claude", "cortex-visage", "Nov 17 08:14", "running", "working"),
-        ("019a6e2f-horo", "cortex-toolbox:the-horologist", "codex", "cortex-visage", "Nov 17 08:14", "running", "working"),
-        ("c7f2a91e-advisor", ADVISOR, "claude", "myelindrite", "Nov 17 08:12", "ended", "offline"),
-        ("01993f1b-maestro", "myelindrite:myelind-maestro", "codex", "myelindrite", "Nov 16 22:05", "ended", "offline"),
-        ("e51b8a40-doctor", "cortex-toolbox:the-doctor", "claude", "cortex-toolbox", "Nov 16 15:02", "ended", "offline"),
-    ]
-    seats = [{"seat_id": s, "agent_key": k, "agent_persona": persona(k), "provider_name": p, "project_slug": pr, "session_started_at": t, "session_state": st, "seat_status": ss}
-             for s, k, p, pr, t, st, ss in seats]
+    seats = [seat_row(a) for a in CAPTURE["agents"]]
     online = [s for s in seats if s["session_state"] == "running"]
     advisor_seat = next((s for s in online if s["agent_key"] == ADVISOR), None)
     home = next((r for r in rows if r["project_slug"] == "myelindrite"), rows[0])
