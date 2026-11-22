@@ -1,0 +1,44 @@
+/* Layout only. Every colour, size and depth comes from the Foundation tokens. */
+.md-workspace { display: flex; flex-direction: column; gap: var(--cortex-space-lg); max-inline-size: 1480px; margin-inline: auto; }
+.md-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cortex-space-md); }
+.md-title { margin: 0; font: var(--cortex-weight-regular) var(--cortex-text-display) / 1.15 var(--cortex-font-display); letter-spacing: 0.02em; }
+.md-display { margin: 0; font-family: var(--cortex-font-display); font-weight: var(--cortex-weight-regular); }
+.md-section { display: flex; flex-direction: column; gap: var(--cortex-space-md); min-width: 0; }
+.md-section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cortex-space-md); }
+.md-section__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.md-nowrap { white-space: nowrap; }
+.md-wrap { white-space: normal; }
+.md-end { text-align: end; }
+.md-primary { color: var(--cortex-text-primary); }
+.md-mono { font-family: var(--cortex-font-mono); overflow-wrap: anywhere; }
+.md-fleet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--cortex-space-sm); align-items: stretch; }
+.md-fleet__advisor { grid-column: 1 / -1; }
+.md-fleet__advisor-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm) var(--cortex-space-md); }
+.md-fleet__advisor-id { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: var(--cortex-space-md); }
+.md-fleet__light { inline-size: var(--cortex-space-md); block-size: var(--cortex-space-md); }
+.md-fleet__advisor-name { font-size: var(--cortex-text-heading); overflow: visible; }
+.md-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: var(--cortex-space-lg); align-items: start; }
+.md-column { display: flex; flex-direction: column; gap: var(--cortex-space-lg); min-width: 0; }
+.md-launch { display: flex; flex-direction: column; gap: var(--cortex-space-lg); padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
+.md-field { display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
+.md-selects { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cortex-space-md); }
+.md-select { inline-size: 100%; }
+.md-toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cortex-space-sm) var(--cortex-space-md); }
+.md-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-md); }
+.md-actions--end { justify-content: flex-end; }
+.md-share-bar { block-size: var(--cortex-space-md); }
+.md-dialog { inset: auto; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); max-block-size: calc(100dvh - 2 * var(--cortex-space-lg)); }
+.md-dialog--choice { inline-size: min(100% - 2 * var(--cortex-space-lg), 860px); }
+.md-dialog--help { inline-size: min(100% - 2 * var(--cortex-space-lg), 760px); }
+.md-dialog--run { inline-size: min(100% - 2 * var(--cortex-space-lg), 920px); gap: var(--cortex-space-lg); }
+.md-dialog__title { display: flex; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; gap: var(--cortex-space-sm); }
+.md-dialog__title--stack { flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); }
+.md-tiles { overflow-y: auto; padding: var(--cortex-stripe); }
+.md-help { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); gap: var(--cortex-space-sm) var(--cortex-space-md); align-items: start; margin: 0; }
+.md-help dd { margin: 0; color: var(--cortex-text-primary); }
+.md-help__fields { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); }
+.md-help__field { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cortex-space-sm); color: var(--cortex-steel-bright); }
+.md-help__code { padding: var(--cortex-space-sm) var(--cortex-space-md); background: var(--cortex-void); font-family: var(--cortex-font-mono); border-radius: var(--cortex-radius-sm); }
+.md-help__issues { color: var(--cortex-status-warning); }
+.md-help__foot { margin: 0; color: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
+@media (width < 48rem) { .md-help { grid-template-columns: minmax(0, 1fr); } }
