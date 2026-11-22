@@ -2,6 +2,9 @@ import agentsConfig from '../../config/agents.json'
 import projectsConfig from '../../config/projects.json'
 import helpConfig from '../../config/help.config.json'
 import example from '../../config/data/example/launcher.json'
+import capturedAgents from '../../config/data/post_api/agents.json'
+
+export { capturedAgents }
 import type { AgentConfig, CardHelp, CardId, LauncherExample } from './types'
 
 /** The three served config files and the example endpoint response, read once and unchanged. */

@@ -1,6 +1,6 @@
 /* Layout only. Every colour, size and depth comes from the Foundation tokens. */
 .md-workspace { display: flex; flex-direction: column; gap: var(--cortex-space-lg); max-inline-size: 1480px; margin-inline: auto; }
-.md-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cortex-space-md); }
+.md-header { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); }
 .md-title { margin: 0; font: var(--cortex-weight-regular) var(--cortex-text-display) / 1.15 var(--cortex-font-display); letter-spacing: 0.02em; }
 .md-display { margin: 0; font-family: var(--cortex-font-display); font-weight: var(--cortex-weight-regular); }
 .md-section { display: flex; flex-direction: column; gap: var(--cortex-space-md); min-width: 0; }

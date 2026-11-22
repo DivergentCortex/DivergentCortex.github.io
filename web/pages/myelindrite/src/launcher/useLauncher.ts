@@ -3,10 +3,11 @@ import { launcher, launcherExample } from '../data/launcherData'
 import type { AgentChoice, DialogStep, LaunchPlan, LaunchRun, ProviderRow, Selection } from '../data/types'
 
 const STEP_ORDER = ['project', 'agent', 'provider'] as const
-const REPLAY_MS = 560
 
+/** With the fleet advisor online the launch section opens on a specialist; without one it opens on the advisor. */
 const INITIAL: Selection = {
-  launchMode: 'advisor', project: 'myelindrite', agent: launcher.fleet_advisor_key, provider: null, model: '', effort: 'medium',
+  launchMode: launcher.fleet_advisor ? 'direct' : 'advisor', project: launcher.fleet_advisor ? null : 'myelindrite',
+  agent: launcher.fleet_advisor ? null : launcher.fleet_advisor_key, provider: null, model: '', effort: 'medium',
   mode: 'default', cont: false, runtime: false, monitor: false, kitty: false, collab: false, debug: false, resume: '',
 }
 
@@ -56,20 +57,7 @@ export function useLauncher() {
   const runs = launcherExample.launch_runs[runKind]
   const run: LaunchRun | null = runStep >= 0 ? runs[runStep] ?? null : null
 
-  useEffect(() => {
-    if (!running) return
-    const timer = window.setInterval(() => {
-      setRunStep(step => {
-        const next = step + 1
-        if (next >= runs.length - 1) {
-          window.clearInterval(timer)
-          setRunning(false)
-        }
-        return Math.min(next, runs.length - 1)
-      })
-    }, REPLAY_MS)
-    return () => window.clearInterval(timer)
-  }, [running, runs])
+
 
   useEffect(() => {
     if (running || !run || run.launch_kind !== 'advisor' || run.launch_state !== 'complete') return
@@ -79,8 +67,8 @@ export function useLauncher() {
 
   const startLaunch = useCallback((forKind: 'advisor' | 'specialist') => {
     setRunKind(forKind)
-    setRunStep(0)
-    setRunning(true)
+    setRunStep(-1)
+    setRunning(false)
     setRunOpen(true)
   }, [])
 

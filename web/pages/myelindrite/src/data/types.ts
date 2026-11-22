@@ -4,6 +4,7 @@ export interface SeatRow {
   agent_key: string
   agent_persona: string
   provider_name: string
+  seat_model_provider: string
   project_slug: string
   session_started_at: string
   session_state: string
@@ -105,6 +106,7 @@ export interface AgentConfig { persona?: string; name?: string; plugin?: string 
 export interface CardHelp {
   title: string
   status: string
+  tag: { label: string; tone: string }
   shows: string
   read: string
   route: string | null
