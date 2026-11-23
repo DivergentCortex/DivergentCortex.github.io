@@ -1,20 +1,30 @@
 import { useMemo, useState } from 'react'
+import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import helpConfig from '../../config/help.config.json'
 import strings from '../../config/strings.json'
 import { DeckSection } from '../controls/DeckSection'
-import { formatAge, formatCount, NOT_REPORTED, T } from '../format/format'
+import { formatAge, formatCount, formatLabel, NOT_REPORTED, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
-import type { CaptureEnvelope, ChartOrModalSpec, ComponentHealthRow, HealthCapture, TileItem, TokenCheckAlertRow } from '../data/types'
+import type { CaptureEnvelope, ChartOrModalSpec, ClaudeAlertRow, ComponentHealthRow, HealthCapture, TileItem, TokenCheckAlertRow } from '../data/types'
 
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}
 
-function toneForState(state: string | null | undefined): string {
+function toneForState(state: string | null | undefined): WellTone {
   if (!state) return 'quiet'
   if (state === 'ok' || state === 'running') return 'ok'
   if (state === 'processing') return 'violet'
   if (state === 'failing' || state === 'unavailable') return 'critical'
   if (state === 'stalled' || state === 'degraded') return 'warning'
   return 'quiet'
+}
+
+function statusIconForTone(tone: WellTone): StatusKey {
+  if (tone === 'ok') return 'working'
+  if (tone === 'warning' || tone === 'sodium') return 'attention'
+  if (tone === 'critical') return 'blocked'
+  if (tone === 'frost') return 'reviewing'
+  return 'idle'
 }
 
 interface SystemAreaProps {
@@ -31,6 +41,11 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
   const [svcArm, setSvcArm] = useState<{ name: string; act: 'restart' | 'stop' } | null>(null)
 
   const health = apiData.health as HealthCapture | undefined
+  const claudeAlertEnvelope = apiData['claude-alerts'] as CaptureEnvelope<ClaudeAlertRow> | undefined
+  const claudeAlertRows = useMemo(
+    () => (claudeAlertEnvelope && Array.isArray(claudeAlertEnvelope.rows) ? claudeAlertEnvelope.rows : []),
+    [claudeAlertEnvelope],
+  )
   const tokenAlertEnvelope = apiData['claude-token-check-alerts'] as CaptureEnvelope<TokenCheckAlertRow> | undefined
   const alertRows = useMemo(
     () => (tokenAlertEnvelope && Array.isArray(tokenAlertEnvelope.rows) ? tokenAlertEnvelope.rows : []),
@@ -55,15 +70,17 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
     {
       id: 'sys_open_alerts',
       label: 'open alerts',
-      value: tokenAlertEnvelope?.available != null ? `${tokenAlertEnvelope.available} alert` : NOT_REPORTED,
-      tone: tokenAlertEnvelope?.available ? 'warning' : 'ok',
-      note: 'claude-token-check-alerts',
+      value: claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : NOT_REPORTED,
+      tone: 'quiet',
+      note: tokenAlertEnvelope?.available != null
+        ? `${formatCount(tokenAlertEnvelope.available)} token-check · claude-alerts`
+        : 'claude-alerts',
     },
     {
       id: 'sys_database',
       label: 'database',
       value: health?.database ?? NOT_REPORTED,
-      tone: health?.ok ? 'ok' : 'warning',
+      tone: health ? (health.ok ? 'ok' : 'warning') : 'quiet',
       note: health
         ? `migrations ${health.migrations_applied ?? NOT_REPORTED} · open generations ${formatCount(health.open_generations)}`
         : NOT_REPORTED,
@@ -72,12 +89,18 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
       id: 'sys_node',
       label: 'adapters',
       value: health?.adapters_failing != null ? `${health.adapters_failing} failing` : NOT_REPORTED,
-      tone: health?.adapters_failing === 0 ? 'ok' : 'critical',
+      tone: 'quiet',
       note: health
         ? `processing ${health.adapters_processing ?? NOT_REPORTED} · unavailable ${health.adapters_unavailable ?? NOT_REPORTED}`
         : NOT_REPORTED,
     },
   ]
+
+  const visibleClaudeAlerts = claudeAlertRows.filter((row, idx) => {
+    const id = `claude-${row.session_id ?? 's'}-${row.alert_kind ?? 'a'}-${row.observed_at ?? idx}`
+    const st = alertState[id]
+    return alertTab === 'open' ? st !== 'resolved' : st === 'resolved'
+  })
 
   const visibleAlerts = alertRows.filter((row, idx) => {
     const id = `${row.exact_model ?? 'm'}-${row.alert_kind ?? 'a'}-${row.observed_on ?? idx}`
@@ -187,17 +210,128 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
               ))}
             </div>
             <span style={{ flex: 1 }} />
-            <span className="cortex-tag" data-tone="warning">
-              {tokenAlertEnvelope?.available != null ? tokenAlertEnvelope.available : NOT_REPORTED} token-check alerts
-            </span>
+            <RecessedWell tone="warning" statusIcon="attention">
+              <span>{claudeAlertEnvelope?.available != null ? formatCount(claudeAlertEnvelope.available) : NOT_REPORTED} claude alerts</span>
+            </RecessedWell>
+            <RecessedWell tone="frost" utilityIcon="tokens">
+              <span>{tokenAlertEnvelope?.available != null ? formatCount(tokenAlertEnvelope.available) : NOT_REPORTED} token-check alerts</span>
+            </RecessedWell>
           </div>
-          {visibleAlerts.length === 0 && (
+          {visibleClaudeAlerts.length === 0 && visibleAlerts.length === 0 && (
             <article className="cortex-row" data-plain="" data-tone="ok">
               <div className="cortex-row__main">
                 <span className="cortex-row__title">Nothing here.</span>
               </div>
             </article>
           )}
+          {visibleClaudeAlerts.map((a, idx) => {
+            const id = `claude-${a.session_id ?? 's'}-${a.alert_kind ?? 'a'}-${a.observed_at ?? idx}`
+            const st = alertState[id]
+            const isOpen = Boolean(openJournal[id])
+            const sevTone = a.severity === 'critical' ? 'critical' : a.severity === 'warning' ? 'warning' : 'frost'
+            const stateLabel = st === 'ack' ? 'acknowledged' : st === 'resolved' ? 'resolved' : 'new'
+            const stateTone = st === 'ack' ? 'violet' : st === 'resolved' ? 'ok' : 'sodium'
+            const toggle = () => setOpenJournal(prev => ({ ...prev, [id]: !prev[id] }))
+            return (
+              <article key={id} className="cortex-row" data-plain="" data-tone={sevTone} data-open={isOpen ? 'true' : 'false'}>
+                <div className="cortex-row__main">
+                  <div
+                    className="cortex-row__hit"
+                    role="button"
+                    tabIndex={0}
+                    onClick={toggle}
+                    onKeyDown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        toggle()
+                      }
+                    }}
+                    aria-expanded={isOpen}
+                    title={isOpen ? 'Hide details' : 'Show details'}
+                  >
+                    <div className="cortex-row__head">
+                      <div className="cortex-row__chips">
+                        <RecessedWell tone={sevTone} statusIcon={statusIconForTone(sevTone)}>
+                          <span>{a.severity ?? NOT_REPORTED}</span>
+                        </RecessedWell>
+                        <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem', whiteSpace: 'normal' }}>
+                          {formatLabel(a.alert_kind)} · {a.project ?? NOT_REPORTED}
+                        </span>
+                        <RecessedWell tone={stateTone} statusIcon={statusIconForTone(stateTone)}>
+                          <span>{stateLabel}</span>
+                        </RecessedWell>
+                      </div>
+                      <span className="cortex-row__end">
+                        <span>{a.observed_at ?? NOT_REPORTED}</span>
+                        <span className="cortex-row__chev" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
+                      <RecessedWell tone="violet" utilityIcon="evidence"><span>claude-alerts</span></RecessedWell>
+                      <RecessedWell tone="quiet" utilityIcon="session"><span>session {a.session_id ?? NOT_REPORTED}</span></RecessedWell>
+                    </div>
+                    <p className="cortex-row__body">{a.detail ?? NOT_REPORTED}</p>
+                  </div>
+                  {isOpen && (
+                    <div
+                      className="cortex-well"
+                      style={{
+                        padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
+                        fontFamily: 'var(--cortex-font-mono)',
+                        fontSize: 'var(--cortex-text-label)',
+                        lineHeight: 1.6,
+                        color: 'var(--cortex-steel-bright)',
+                        whiteSpace: 'pre-wrap',
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      {JSON.stringify(a, null, 2)}
+                    </div>
+                  )}
+                  <div className="cortex-row__actions">
+                    <button
+                      type="button"
+                      className="cortex-button"
+                      data-slot="button"
+                      data-variant="quiet"
+                      data-size="small"
+                      onClick={toggle}
+                      title="Show the alert record details"
+                    >
+                      <span className="cortex-button__face">{isOpen ? 'Hide journal' : 'Show journal'}</span>
+                    </button>
+                    <span style={{ flex: 1 }} />
+                    {st !== 'resolved' && (
+                      <>
+                        <button
+                          type="button"
+                          className="cortex-button"
+                          data-slot="button"
+                          data-variant="secondary"
+                          data-size="small"
+                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))}
+                          title="Mark as seen; it stays open"
+                        >
+                          <span className="cortex-button__face">Acknowledge</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="cortex-button"
+                          data-slot="button"
+                          data-variant="primary"
+                          data-size="small"
+                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'resolved' }))}
+                          title="Close this alert"
+                        >
+                          <span className="cortex-button__face">Resolve</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
           {visibleAlerts.map((a, idx) => {
             const id = `${a.exact_model ?? 'm'}-${a.alert_kind ?? 'a'}-${a.observed_on ?? idx}`
             const st = alertState[id]
@@ -224,36 +358,36 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
                   >
                     <div className="cortex-row__head">
                       <div className="cortex-row__chips">
-                        <span className="cortex-tag" data-tone="warning">▲ warning</span>
+                        <RecessedWell tone="warning" statusIcon="attention"><span>warning</span></RecessedWell>
                         <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem', whiteSpace: 'normal' }}>
-                          {a.exact_model ?? NOT_REPORTED} · {a.alert_kind ?? NOT_REPORTED}
+                          {a.exact_model ?? NOT_REPORTED} · {formatLabel(a.alert_kind)}
                         </span>
-                        <span className="cortex-tag" data-tone={stateTone}>{stateLabel}</span>
+                        <RecessedWell tone={stateTone as WellTone} statusIcon={statusIconForTone(stateTone as WellTone)}>
+                          <span>{stateLabel}</span>
+                        </RecessedWell>
                       </div>
                       <span className="cortex-row__end">
                         <span>observed {a.observed_on ?? NOT_REPORTED}</span>
                         <span className="cortex-row__chev" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                      <span className="cortex-tag" data-tone="frost">{a.alert_kind ?? NOT_REPORTED}</span>
-                      <span className="cortex-tag">tokenizer {a.tokenizer_version ?? NOT_REPORTED}</span>
-                      <span className="cortex-tag">text shift {a.text_only_median_shift_tokens ?? NOT_REPORTED}</span>
-                      <span className="cortex-tag">tool shift {a.tool_call_overhead_shift_tokens ?? NOT_REPORTED}</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
+                      <RecessedWell tone="frost" utilityIcon="tokens"><span>{formatLabel(a.alert_kind)}</span></RecessedWell>
+                      <RecessedWell tone="quiet" utilityIcon="evidence"><span>tokenizer {a.tokenizer_version ?? NOT_REPORTED}</span></RecessedWell>
+                      <RecessedWell tone="quiet" utilityIcon="tokens"><span>text shift {a.text_only_median_shift_tokens ?? NOT_REPORTED}</span></RecessedWell>
+                      <RecessedWell tone="quiet" utilityIcon="tokens"><span>tool shift {a.tool_call_overhead_shift_tokens ?? NOT_REPORTED}</span></RecessedWell>
                     </div>
                     <p className="cortex-row__body">
-                      {`text_only_messages: ${formatCount(a.text_only_messages)} (7d: ${formatCount(a.text_only_messages_7d)}) · tool_call_median_overhead_tokens: ${formatCount(a.tool_call_median_overhead_tokens)}`}
+                      {`text-only messages ${formatCount(a.text_only_messages)} (7 days ${formatCount(a.text_only_messages_7d)}) · median tool-call overhead ${formatCount(a.tool_call_median_overhead_tokens)} tokens`}
                     </p>
                   </div>
                   {isOpen && (
                     <div
+                      className="cortex-well"
                       style={{
-                        padding: '10px 12px',
-                        borderRadius: '3px',
-                        background: 'linear-gradient(155deg, var(--cortex-void), var(--cortex-background))',
-                        boxShadow: 'var(--cortex-panel-well)',
+                        padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
                         fontFamily: 'var(--cortex-font-mono)',
-                        fontSize: '0.75rem',
+                        fontSize: 'var(--cortex-text-label)',
                         lineHeight: 1.6,
                         color: 'var(--cortex-steel-bright)',
                         whiteSpace: 'pre-wrap',
@@ -333,8 +467,8 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
             const restartArmed = svcArm?.name === key && svcArm.act === 'restart'
             const stopArmed = svcArm?.name === key && svcArm.act === 'stop'
             const facts: Array<[string, string]> = [
-              ['kind', v.kind ?? NOT_REPORTED],
-              ['last_activity_at', v.last_activity_at ?? NOT_REPORTED],
+              ['kind', formatLabel(v.kind)],
+              ['last activity', v.last_activity_at ?? NOT_REPORTED],
               ...(v.detail ? [['detail', v.detail] as [string, string]] : []),
             ]
             return (
@@ -342,17 +476,19 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
                 <div className="cortex-row__main">
                   <div className="cortex-row__head" style={{ alignItems: 'center' }}>
                     <div className="cortex-row__chips">
-                      <span className="cortex-tag" data-tone={tone}>● {v.state ?? NOT_REPORTED}</span>
+                      <RecessedWell tone={tone} statusIcon={statusIconForTone(tone)}>
+                        <span>{v.state ?? NOT_REPORTED}</span>
+                      </RecessedWell>
                       <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem' }}>
                         {v.component}
                       </span>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
                     {facts.map(([k, val]) => (
-                      <span key={k} className="cortex-tag">
-                        <span style={{ color: 'var(--cortex-steel)' }}>{k}</span> {val}
-                      </span>
+                      <RecessedWell key={k} tone="quiet" utilityIcon={k === 'last activity' ? 'session' : 'evidence'}>
+                        <span><span style={{ color: 'var(--cortex-steel)' }}>{k}</span> {val}</span>
+                      </RecessedWell>
                     ))}
                     <span style={{ flex: 1 }} />
                     <button
@@ -413,7 +549,8 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
       </main>
       <DeckSection
         title={strings.showcase.deck.system.title}
-        note={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
+        meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
+        onDeckInfo={() => onOpenSource('deck_system')}
         tiles={dbTiles}
         showHarness={showHarness}
       />

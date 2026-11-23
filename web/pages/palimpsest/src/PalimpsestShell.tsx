@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import brandMark from '../../../../foundation/frontend/src/core/components/brand-mark.png'
+import { Backdrop } from '../../../../foundation/frontend/src/core/layout/Backdrop'
+import brandMark from '../../../../brand-media/site/brand-mark.png'
 import site from '../../../config/site.json'
 import type { AreaId } from './data/types'
 
@@ -54,6 +55,7 @@ export function PalimpsestShell({ currentPage, onSelectPage, children }: Palimps
 
   return (
     <div className="app-shell" data-light={currentDoor ? currentDoor.light : ''}>
+      <Backdrop light={currentDoor?.light} dim />
       <a className="app-shell__skip" href="#workspace">Skip to workspace</a>
       <header className="app-shell__header">
         <button

@@ -83,6 +83,33 @@ function areaFill(color: string) {
   }
 }
 
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+/** The hovered segment named above its day's served rows; the hovered row is marked, not only coloured. */
+function hstackTooltip(point: unknown, spec: ChartOrModalSpec, formatValue: (v: number | null | undefined) => string): string {
+  const mark = (point && typeof point === 'object' ? point : {}) as { dataIndex?: number; seriesName?: string }
+  const rowIndex = typeof mark.dataIndex === 'number' ? mark.dataIndex : -1
+  const day = rowIndex >= 0 ? ((spec.cats ?? [])[rowIndex] ?? NOT_REPORTED) : NOT_REPORTED
+  const hovered = mark.seriesName ?? NOT_REPORTED
+  const rows = (spec.series ?? []).map(entry => {
+    const value = rowIndex >= 0 ? entry.data[rowIndex] : null
+    const isHovered = entry.name === mark.seriesName
+    const color = isHovered ? T.text : T.steel
+    return `<div style="display:flex;align-items:baseline;gap:6px;color:${color}">` +
+      `<span style="flex:0 0 auto;width:8px;height:8px;border-radius:1px;background:${entry.color}"></span>` +
+      `<span style="flex:1 1 auto;min-width:0">${isHovered ? '▸ ' : ''}${escapeHtml(entry.name)}</span>` +
+      `<span style="flex:0 0 auto;font-variant-numeric:tabular-nums">${formatValue(value)}</span>` +
+      `</div>`
+  }).join('')
+  return `<div style="min-width:240px;font-family:${MONO};font-size:12px;line-height:1.5">` +
+    `<div style="color:${T.text}">${escapeHtml(String(day))}</div>` +
+    `<div style="color:${T.bloom};margin:1px 0 5px">segment · ${escapeHtml(hovered)}</div>` +
+    rows +
+    `</div>`
+}
+
 export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<string, unknown> {
   const formatter = spec.fmt ?? formatTokens
   const legend = mini ? { show: false } : { type: 'scroll', bottom: 0, left: 0 }
@@ -106,6 +133,7 @@ export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<
         stack: spec.stack ? 'a' : undefined,
         smooth: 0.35,
         showSymbol: !mini && cats.length <= 31,
+        showAllSymbol: true,
         symbolSize: 5,
         triggerLineEvent: true,
         connectNulls: false,
@@ -120,11 +148,22 @@ export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<
 
   if (spec.kind === 'hstack') {
     return {
-      grid,
+      grid: mini ? grid : { ...grid, right: 56 },
       legend,
-      tooltip: shadowTip,
-      yAxis: { type: 'category', inverse: true, data: spec.cats ?? [], show: !mini, axisLine: { show: false } },
-      xAxis: { type: 'value', show: !mini, axisLabel: { formatter } },
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        formatter: (point: unknown) => hstackTooltip(point, spec, formatter),
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: spec.cats ?? [],
+        show: !mini,
+        axisLine: { show: false },
+        axisLabel: { ...label, interval: 0 },
+      },
+      xAxis: { type: 'value', show: !mini, axisLabel: { formatter, hideOverlap: true } },
       series: (spec.series ?? []).map(s => ({
         type: 'bar',
         name: s.name,
@@ -203,6 +242,7 @@ export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<
       },
       visualMap: {
         show: !mini,
+        dimension: 1,
         min: 0,
         max: spec.max ?? 4,
         orient: 'horizontal',
@@ -227,34 +267,6 @@ export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<
         splitLine: { show: false },
       },
       series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: spec.points ?? [] }],
-    }
-  }
-
-  if (spec.kind === 'river') {
-    return {
-      color: [...PAL, '#C4A8FF', '#3B8FA0'],
-      legend,
-      tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'line', lineStyle: { color: T.edge } } },
-      singleAxis: {
-        type: 'time',
-        top: mini ? 2 : 16,
-        bottom: mini ? 2 : 60,
-        left: mini ? 0 : 30,
-        right: mini ? 0 : 30,
-        axisLabel: { ...label, show: !mini },
-        axisLine: { show: !mini, lineStyle: { color: T.slate } },
-        axisTick: { show: false },
-        splitLine: { show: false },
-      },
-      series: [
-        {
-          type: 'themeRiver',
-          data: spec.points ?? [],
-          label: { show: false },
-          itemStyle: { opacity: 0.55 },
-          emphasis: { focus: 'self', itemStyle: { opacity: 1 } },
-        },
-      ],
     }
   }
 
