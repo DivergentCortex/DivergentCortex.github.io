@@ -1036,7 +1036,7 @@
     "blocks": "What conversations in range are made of: message-level block types, by count. Click a type to see which sources produced it.",
     "agents": "Sub-agent dispatches in range, most frequent first. Click an agent for its success rate and runtime, with sample counts.",
     "projects": "Tokens per project over the range. Click a project for its daily tokens.",
-    "claudeUsage": "Anthropic's own /usage breakdown from the latest captured reading: session and week limits, request windows, approximate shares by MCP server, plugin and skill for the first served window, and Anthropic's contributing notes. Shares overlap and are not parts of one total. The capture is a snapshot; filters do not refetch it.",
+    "claudeUsage": "Anthropic's own /usage breakdown from the latest captured reading: session and week limits, request windows, approximate shares by MCP server, plugin and skill for every served window, and Anthropic's contributing notes. Shares overlap and are not parts of one total. The capture is a snapshot; filters do not refetch it.",
     "ledger": "Captured usage rows by date, source, provider, model and project, exactly as served. Open it from any mark in Daily breakdown.",
     "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
     "capTrend": "Anthropic-reported usage for the 4-hour session and the 7-day week, as captured every 15 minutes. Gaps are missed captures.",
@@ -1470,7 +1470,7 @@
       "route": "claude-usage-latest",
       "sql_view": "api.claude_usage_latest, api.claude_usage_latest_quota, api.claude_usage_latest_windows, api.claude_usage_latest_window_behaviors, api.claude_usage_latest_window_items",
       "shows": "Anthropic's own usage report: session and week limits, request windows, and approximate shares by MCP server, plugin and skill, with Anthropic's contributing notes.",
-      "read": "The latest captured /usage reading and its four served sub-lists, shown as sent. The fields table shows the served latest reading row. In quota, bucket_key names the limit, percent_used is its share and resets_at_local its reset time. In windows, requests and sessions are Anthropic's counts and requests_per_session is served as text. In window_items, dimension says mcp_server, plugin or skill, member_name is the item, percent is Anthropic's approximate share and overflow 1 marks an item Anthropic moved to its overflow list. window_behaviors carries Anthropic's notes. The card shows window_items and window_behaviors for the first served window (Last 24h).",
+      "read": "The latest captured /usage reading and its four served sub-lists, shown as sent. The fields table shows the served latest reading row. In quota, bucket_key names the limit, percent_used is its share and resets_at_local its reset time. In windows, requests and sessions are Anthropic's counts and requests_per_session is served as text. In window_items, dimension says mcp_server, plugin or skill, member_name is the item, percent is Anthropic's approximate share and overflow 1 marks an item Anthropic moved to its overflow list. window_behaviors carries Anthropic's notes. The card shows every window_items row and every window_behaviors row for both served windows (Last 24h and Last 7d), sectioned by the served dimension and window_label.",
       "fields": [
         {
           "name": "captured_ts_local",
@@ -1507,7 +1507,7 @@
       "caveats": [
         "Anthropic's approximate, overlapping shares: they are not parts of one total and must never be summed.",
         "The capture is a snapshot; changing the range or filters does not refetch it.",
-        "window_items served 36 rows at capture, split across two windows; the card shows the first served window."
+        "window_items served 36 rows at capture, split across two windows; the card shows both served windows."
       ],
       "sql_file": "views/usage/40_provider_usage_latest.sql"
     },
