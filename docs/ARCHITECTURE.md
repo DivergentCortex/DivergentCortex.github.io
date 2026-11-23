@@ -13,7 +13,7 @@ The checkout contains a root HTML portal and React and TypeScript page sources u
 
 Synapse's `src/` holds the React entry and page composition, with `boards/`, `threads/` and `data/` for their respective features and readers. Its `config/`, `tests/` and reference `mockup/` remain at the Synapse base.
 
-The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
+The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. That snapshot is a hand-refreshed copy of Visage Foundation (`~/projects/visage/sites/foundation/frontend/src/core`), not a link: this public repository builds on its own. Refresh it by copying files that are missing here from Visage. Where a file exists in both trees and the versions differ, this repository's version stays, so the current page style wins over the Visage copy. Pages reach the shared code through the `@/core` alias configured in each page build, or by relative import. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
 
 ## Publishing
 
