@@ -14,24 +14,38 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'health',
     'usage-summary',
     'usage-daily-state',
+    'usage-daily-by-lane',
+    'usage-cost-by-provider',
+    'usage-cost-by-provider-series',
+    'usage-day-models',
     'projects',
     'usage-calendar',
     'usage-flow',
-    'usage-model-streams',
     'usage-models',
     'usage-daily',
+    'block-composition',
+    'agent-activity-windows',
     'agent-sessions',
+    'claude-usage-latest',
     'claude-token-check-alerts',
   ],
   quotas: [
     'health',
+    'usage-daily-state',
     'provider-usage-latest',
     'claude-rate-limits-live',
+    'codex-rate-limits-live',
     'claude-session-windows',
+    'cap-forensics-daily',
+    'cap-forensics-weekly',
+    'cap-forensics-intervals',
+    'quota-capture-gaps',
+    'claude-usage-latest',
     'claude-token-check-alerts',
   ],
   archive: [
     'health',
+    'usage-daily-state',
     'corpus-cortex-sessions',
     'corpus-coverage',
     'claude-token-check-alerts',
@@ -40,13 +54,20 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'health',
     'usage-daily-state',
     'adapter-status',
+    'collector-status',
     'sweeps',
     'engine-runs',
+    'engine-commands',
+    'ingest-failures',
+    'source-file-changes',
+    'source-keys',
     'claude-token-check-alerts',
   ],
   system: [
     'health',
+    'usage-daily-state',
     'component-health',
+    'claude-alerts',
     'claude-token-check-alerts',
     'engine-runs',
   ],
@@ -56,7 +77,7 @@ function fetchCaptureDocument(relativeFile: string): Promise<unknown> {
   const existing = fileCache.get(relativeFile)
   if (existing) return existing
   const url = new URL('./config/' + relativeFile, window.location.href).href
-  const promise = fetch(url).then(response => {
+  const promise = fetch(url, { cache: 'no-store' }).then(response => {
     if (!response.ok) {
       throw new Error(`Capture ${relativeFile} returned HTTP ${response.status}`)
     }

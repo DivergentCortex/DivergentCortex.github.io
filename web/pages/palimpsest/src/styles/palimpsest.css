@@ -7,3 +7,40 @@
 .palimpsest-conv-row:hover {
   background: #1F1F2B !important;
 }
+
+/*
+ * Deck rows that end full. The grid is auto-fill with a 290px minimum and a 12px gap
+ * (18.125rem and 0.75rem), so n columns need n * 18.125rem + (n - 1) * 0.75rem of width.
+ * A balanced deck widens its data-wide card by one column above three columns and lets its
+ * last card take the remaining row, so the ten-card deck ends on a full row at five, four
+ * and three columns; two and one columns fill whole rows on their own.
+ */
+.palimpsest-deck-frame {
+  container-type: inline-size;
+}
+
+@container (min-width: 93.625rem) {
+  .palimpsest-deck-grid[data-balanced] > [data-wide] {
+    grid-column: span 2;
+  }
+
+  .palimpsest-deck-grid[data-balanced] > [data-last] {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 74.75rem) and (max-width: 93.6249rem) {
+  .palimpsest-deck-grid[data-balanced] > [data-wide] {
+    grid-column: span 2;
+  }
+
+  .palimpsest-deck-grid[data-balanced] > [data-last] {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 55.875rem) and (max-width: 74.749rem) {
+  .palimpsest-deck-grid[data-balanced] > [data-last] {
+    grid-column: 1 / -1;
+  }
+}
