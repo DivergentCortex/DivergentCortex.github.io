@@ -10,7 +10,7 @@
   "post_api": {
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-23",
-    "run": "20261121T172303Z",
+    "run": "20261122T072021Z",
     "service_version": "2026.11.21.406",
     "stage": "post_api",
     "to": "2026-11-21"
@@ -18,8 +18,8 @@
   "files_only_in_pre_api": [],
   "files_only_in_post_api": [],
   "slices_compared": 63,
-  "slices_with_removed_keys": 1,
-  "removed_keys_empty_everywhere": false,
+  "slices_with_removed_keys": 0,
+  "removed_keys_empty_everywhere": true,
   "slices_with_added_keys": [
     {
       "file": "forensics.json",
@@ -85,6 +85,26 @@
       "added_keys": [
         "stale_threshold_seconds"
       ]
+    },
+    {
+      "file": "usage.json",
+      "view": "model-prices",
+      "source": null,
+      "present": "both",
+      "removed_keys": [],
+      "added_keys": [
+        "cache_read_usd_per_mtok",
+        "cache_write_1h_usd_per_mtok",
+        "cache_write_5m_usd_per_mtok",
+        "effective_from",
+        "effective_to",
+        "exact_model",
+        "input_usd_per_mtok",
+        "output_usd_per_mtok",
+        "price_source",
+        "provider",
+        "recorded_at"
+      ]
     }
   ],
   "slices": [
@@ -124,10 +144,8 @@
       "file": "cli.json",
       "view": "alerts",
       "source": "claude",
-      "present": "pre_api only",
-      "removed_keys": [
-        "(the whole slice)"
-      ],
+      "present": "both",
+      "removed_keys": [],
       "added_keys": []
     },
     {
@@ -577,7 +595,19 @@
       "source": null,
       "present": "both",
       "removed_keys": [],
-      "added_keys": []
+      "added_keys": [
+        "cache_read_usd_per_mtok",
+        "cache_write_1h_usd_per_mtok",
+        "cache_write_5m_usd_per_mtok",
+        "effective_from",
+        "effective_to",
+        "exact_model",
+        "input_usd_per_mtok",
+        "output_usd_per_mtok",
+        "price_source",
+        "provider",
+        "recorded_at"
+      ]
     },
     {
       "file": "usage.json",

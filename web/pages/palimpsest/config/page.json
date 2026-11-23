@@ -171,55 +171,6 @@
           "note": "needs a price table"
         },
         {
-          "id": "ledger",
-          "kind": "table",
-          "width": "full",
-          "route": "usage-daily",
-          "title": "Daily ledger",
-          "columns": [
-            {
-              "field": "local_date",
-              "label": "date"
-            },
-            {
-              "field": "source",
-              "label": "source",
-              "chip": true
-            },
-            {
-              "field": "provider",
-              "label": "provider",
-              "chip": true
-            },
-            {
-              "field": "exact_model",
-              "label": "model"
-            },
-            {
-              "field": "project",
-              "label": "project"
-            },
-            {
-              "field": "events",
-              "label": "events",
-              "format": "count",
-              "tone": "violet"
-            },
-            {
-              "field": "tracked_tokens",
-              "label": "tracked",
-              "format": "tokens",
-              "tone": "frost"
-            },
-            {
-              "field": "total_tokens",
-              "label": "total",
-              "format": "tokens",
-              "tone": "frost"
-            }
-          ]
-        },
-        {
           "id": "blocks",
           "kind": "bar",
           "route": "block-composition",
@@ -912,7 +863,6 @@
       "claude-token-check-alerts",
       "usage-calendar",
       "usage-flow",
-      "usage-model-streams",
       "usage-models",
       "usage-model-prices",
       "usage-daily-by-lane",
@@ -920,10 +870,6 @@
     ],
     "capture_ranges": {
       "usage-flow": {
-        "from": "2026-10-20",
-        "to": "2026-11-19"
-      },
-      "usage-model-streams": {
         "from": "2026-10-20",
         "to": "2026-11-19"
       },

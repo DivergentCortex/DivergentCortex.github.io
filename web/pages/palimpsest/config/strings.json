@@ -3,7 +3,7 @@
   "screens": {
     "usage": {
       "title": "Usage",
-      "description": "Tokens, cost and activity across indexed sources. Captured data keeps its recorded range. Some panels show examples."
+      "description": "Tokens, cost and activity across indexed sources. Captured data keeps its recorded range."
     },
     "quotas": {
       "title": "Quotas",
@@ -36,9 +36,6 @@
     "cache": {
       "title": "Cache savings",
       "note": "needs a price table"
-    },
-    "ledger": {
-      "title": "Daily ledger"
     },
     "blocks": {
       "title": "Block composition"
@@ -282,10 +279,7 @@
       "models": "Top models by cost",
       "flow": "Token flow",
       "calendar": "Usage calendar",
-      "streams": "Model streams",
       "blocks": "Block composition",
-      "tools": "Tool outcomes",
-      "hooks": "Hook activity",
       "agents": "Agent dispatch",
       "projects": "Projects",
       "ledger": "Daily ledger",
@@ -304,7 +298,6 @@
       "services": "Services"
     },
     "flow_records": "source-to-model records",
-    "stream_records": "model-day records",
     "daily_records": "daily lane records",
     "cost_unavailable": "daily costs not reported"
   },

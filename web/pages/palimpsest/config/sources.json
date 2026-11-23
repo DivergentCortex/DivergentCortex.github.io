@@ -208,26 +208,6 @@
     "reads_today": "api.usage_daily",
     "needs": "local_date (day); tracked_tokens (tokens that day); intensity_band (0–4 shade band, set in the view); is_busiest_day (true on the max day)"
   },
-  "streams": {
-    "title": "Model streams",
-    "status": "proposed",
-    "wired": false,
-    "route": "usage-daily-by-model",
-    "sql_view": null,
-    "shows": "How the mix of models changes day to day, for the models with the most tokens.",
-    "read": "Each stream's thickness on a day = that model's tokens that day.",
-    "fields": [],
-    "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-    "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-    "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-    "caveats": [
-      "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Rows carry exact_model; a per-model series has no served total.",
-      "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
-    ],
-    "sql_file": null,
-    "reads_today": "api.usage_daily",
-    "needs": "exact_model (model); local_date[] (date axis); tracked_tokens[] (tokens per day); model_rank (rank by range total)"
-  },
   "blocks": {
     "title": "Block composition",
     "status": "live",
@@ -255,65 +235,6 @@
       "Mockup card not yet wired to the sample."
     ],
     "sql_file": "views/usage/66_claude_block_composition.sql"
-  },
-  "tools": {
-    "title": "Agent activity, last hour",
-    "status": "live",
-    "wired": true,
-    "route": "agent-activity-windows",
-    "sql_view": "api.agent_activity_windows",
-    "shows": "Share of tool calls that succeeded, failed or were never answered.",
-    "read": "Green ring = succeeded; red = failed; grey = unanswered.",
-    "fields": [
-      {
-        "name": "agent_label",
-        "meaning": ""
-      },
-      {
-        "name": "window_minutes",
-        "meaning": ""
-      },
-      {
-        "name": "tool_calls",
-        "meaning": ""
-      },
-      {
-        "name": "usage_events",
-        "meaning": ""
-      },
-      {
-        "name": "tokens_per_minute",
-        "meaning": ""
-      },
-      {
-        "name": "last_activity_local",
-        "meaning": ""
-      }
-    ],
-    "formula": "Per agent and window of 5, 30 and 60 minutes back from now: tool calls counted exactly from the transcripts, distinct tool names, tokens per minute of the window. Formulas in the file header.",
-    "filters": "As requested in config/api.json for agent-activity-windows.",
-    "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-    "caveats": [],
-    "sql_file": "views/usage/67_agent_activity_windows.sql"
-  },
-  "hooks": {
-    "title": "Hook activity",
-    "status": "proposed",
-    "wired": false,
-    "route": "hook-activity",
-    "sql_view": null,
-    "shows": "How often hooks ran, added context, blocked an action or errored.",
-    "read": "Amber edge = blocked (a hook stopped something); red edge = errors.",
-    "fields": [],
-    "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-    "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-    "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-    "caveats": [
-      "What v7 serves today: nothing in v7 serves hook activity. Open decision for the operator: Drop the card, or ask the v7 owner."
-    ],
-    "sql_file": null,
-    "reads_today": null,
-    "needs": "fires (hook runs); context (runs that added context); blocked (runs that blocked the tool call); errors (runs that failed)"
   },
   "agents": {
     "title": "Usage by agent",
@@ -377,59 +298,6 @@
     "sql_file": null,
     "reads_today": "api.usage_daily",
     "needs": "project (project path); tracked_tokens (tokens); project_rank (rank)"
-  },
-  "ledger": {
-    "title": "Daily ledger",
-    "status": "live",
-    "wired": true,
-    "route": "usage-daily",
-    "sql_view": "api.usage_daily",
-    "shows": "One line per day: tracked tokens, events and cost.",
-    "read": "Newest day first (the view's ORDER BY local_date DESC).",
-    "fields": [
-      {
-        "name": "local_date",
-        "meaning": ""
-      },
-      {
-        "name": "source",
-        "meaning": ""
-      },
-      {
-        "name": "provider",
-        "meaning": ""
-      },
-      {
-        "name": "exact_model",
-        "meaning": ""
-      },
-      {
-        "name": "project",
-        "meaning": ""
-      },
-      {
-        "name": "events",
-        "meaning": ""
-      },
-      {
-        "name": "tracked_tokens",
-        "meaning": ""
-      },
-      {
-        "name": "total_tokens",
-        "meaning": ""
-      }
-    ],
-    "formula": "No calculation in the page. Any computed column is defined in views/usage/30_usage_events.sql (see its header).",
-    "filters": "As requested in config/api.json for usage-daily.",
-    "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-    "caveats": [
-      "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish.",
-      "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
-    ],
-    "sql_file": "views/usage/30_usage_events.sql",
-    "reads_today": "api.usage_daily",
-    "needs": "local_date (day); tracked_tokens; events; cost_usd (null until a price table exists)"
   },
   "capTrend": {
     "title": "Claude weekly gauge by day",

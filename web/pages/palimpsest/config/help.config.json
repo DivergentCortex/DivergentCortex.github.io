@@ -1029,17 +1029,14 @@
   "$panel_descriptions": {
     "trend": "Total tokens per day for each selected source, stacked. Days with no indexed activity are gaps, never drawn as zero. Click a day to see which models used those tokens.",
     "daily": "Captured daily tracked tokens by provider and source. The sample covers the range shown; changing the filters does not refetch it.",
-    "cost": "Captured estimated daily cost by provider. Prices are not reported in this capture.",
-    "models": "Captured provider-reported cost by model. This capture does not report model prices, so costs are not reported.",
+    "cost": "Estimated daily cost by provider, as served. A provider has a line only if some of its usage is priced. A day with no priced usage is a gap, never zero. Click a point for that provider-day's served row, including its unpriced tokens.",
+    "models": "Estimated cost by model, as served. A model with no price has no cost shown. The range chip beside the title gives how many models are priced and how many are not.",
     "flow": "Captured tracked tokens by source and model. The sample covers the range shown; changing the filters does not refetch it.",
     "calendar": "Captured daily tokens for 13 weeks. The provider supplies each day's shade; days without a total are not reported.",
-    "streams": "Captured daily tracked tokens for the provider-ranked models. The sample covers the range shown; changing the filters does not refetch it.",
     "blocks": "What conversations in range are made of: message-level block types, by count. Click a type to see which sources produced it.",
-    "tools": "Share of tool calls in range that succeeded, returned an error, or were blocked by a hook. Click an outcome for the tools behind it.",
-    "hooks": "Hook activity in range: total fires, context injections, blocks and hook errors, then fires by hook event.",
     "agents": "Sub-agent dispatches in range, most frequent first. Click an agent for its success rate and runtime, with sample counts.",
     "projects": "Tokens per project over the range. Click a project for its daily tokens.",
-    "ledger": "One row per day: tokens, turns, estimated cost and the day’s share of the range total. This replaces the old Anthropic token week table and covers every source.",
+    "ledger": "Captured usage rows by date, source, provider, model and project, exactly as served. Open it from any mark in Daily breakdown.",
     "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
     "capTrend": "Anthropic-reported usage for the 4-hour session and the 7-day week, as captured every 15 minutes. Gaps are missed captures.",
     "weeks": "Each week from Sunday: Anthropic’s reported closing gauge against Palimpsest’s estimate from its own token evidence, with tokens per day underneath. Days that have not happened are empty, not zero.",
@@ -1328,48 +1325,10 @@
       ],
       "sql_file": "views/usage/85_usage_range.sql"
     },
-    "streams": {
-      "title": "Model streams",
-      "status": "live",
-      "wired": true,
-      "route": "usage-model-streams",
-      "sql_view": "api.usage_model_streams",
-      "shows": "Captured daily tracked tokens for the provider-ranked models.",
-      "read": "Each stream shows the tracked token count returned for a model on each day.",
-      "fields": [
-        {
-          "name": "provider",
-          "meaning": "Provider for this example row."
-        },
-        {
-          "name": "exact_model",
-          "meaning": "Model for this example row."
-        },
-        {
-          "name": "local_date",
-          "meaning": "Day for this example row."
-        },
-        {
-          "name": "tracked_tokens",
-          "meaning": "Tracked tokens for that model and day."
-        },
-        {
-          "name": "model_rank",
-          "meaning": "Provider-reported rank."
-        }
-      ],
-      "formula": "The provider reports tracked token totals for each model and day. The page does not calculate these totals.",
-      "filters": "The captured response has a fixed range; the demo controls do not refetch it.",
-      "freshness": "The sample is a captured response.",
-      "caveats": [
-        "Technical fields show one example row, not a total for the whole chart."
-      ],
-      "sql_file": "views/usage/85_usage_range.sql"
-    },
     "blocks": {
       "title": "Block composition",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "block-composition",
       "sql_view": "api.claude_block_composition(from, to)",
       "shows": "What Claude Code transcripts are made of: text, thinking, tool calls, tool results and so on.",
@@ -1382,76 +1341,63 @@
         {
           "name": "blocks",
           "meaning": "count in range"
+        },
+        {
+          "name": "block_share_percent",
+          "meaning": "server-computed share of total blocks"
+        },
+        {
+          "name": "total_blocks",
+          "meaning": "total blocks in range"
         }
       ],
       "formula": "One row per block type for the range: blocks, subagent_blocks, block_share_percent of every block in the range, text_characters, input_characters, unmeasured_blocks (no stored length: unknown, not zero), first_local_date, last_local_date. Counts and characters, never tokens. A line copied into another file is counted once by event_uuid. A reader that shows a period reads this and never adds daily rows together.",
       "filters": "Range only (Claude Code only).",
       "freshness": "first_local_date and last_local_date on each row.",
       "caveats": [
-        "Claude Code only; Codex blocks are not split by type.",
-        "Route is slow (17 s first call in the capture).",
-        "Mockup card not yet wired to the sample."
+        "Claude Code only; Codex blocks are not split by type."
       ],
       "sql_file": "views/usage/66_claude_block_composition.sql"
     },
-    "tools": {
-      "title": "Agent activity, last hour",
+    "activityWindows": {
+      "title": "Agent activity windows",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "agent-activity-windows",
       "sql_view": "api.agent_activity_windows",
-      "shows": "Share of tool calls that succeeded, failed or were never answered.",
-      "read": "Green ring = succeeded; red = failed; grey = unanswered.",
+      "shows": "Active agent tool calls, usage events, and token throughput over 5, 30, and 60 minute windows.",
+      "read": "Each row is one agent and window from api.agent_activity_windows.",
       "fields": [
         {
           "name": "agent_label",
-          "meaning": ""
+          "meaning": "agent name"
         },
         {
           "name": "window_minutes",
-          "meaning": ""
+          "meaning": "lookback window in minutes"
         },
         {
           "name": "tool_calls",
-          "meaning": ""
+          "meaning": "tool calls in window"
         },
         {
           "name": "usage_events",
-          "meaning": ""
+          "meaning": "usage events in window"
         },
         {
           "name": "tokens_per_minute",
-          "meaning": ""
+          "meaning": "tokens per minute"
         },
         {
           "name": "last_activity_local",
-          "meaning": ""
+          "meaning": "last activity in local time"
         }
       ],
       "formula": "Per agent and window of 5, 30 and 60 minutes back from now: tool calls counted exactly from the transcripts, distinct tool names, tokens per minute of the window. Formulas in the file header.",
       "filters": "As requested in config/api.json for agent-activity-windows.",
-      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "freshness": "last_activity_local on each row.",
       "caveats": [],
       "sql_file": "views/usage/67_agent_activity_windows.sql"
-    },
-    "hooks": {
-      "title": "Hook activity",
-      "status": "proposed",
-      "wired": false,
-      "route": "hook-activity",
-      "sql_view": null,
-      "shows": "How often hooks ran, added context, blocked an action or errored.",
-      "read": "Amber edge = blocked (a hook stopped something); red edge = errors.",
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-      "caveats": [
-        "What v7 serves today: nothing in v7 serves hook activity. Open decision for the operator: Drop the card, or ask the v7 owner."
-      ],
-      "sql_file": null,
-      "reads_today": null,
-      "needs": "fires (hook runs); context (runs that added context); blocked (runs that blocked the tool call); errors (runs that failed)"
     },
     "agents": {
       "title": "Usage by agent",
@@ -1516,63 +1462,10 @@
       "reads_today": "api.usage_daily",
       "needs": "project (project path); tracked_tokens (tokens); project_rank (rank)"
     },
-    "ledger": {
-      "title": "Daily ledger",
-      "status": "live",
-      "wired": false,
-      "route": "usage-daily",
-      "sql_view": "api.usage_daily",
-      "shows": "One line per day: tracked tokens, events and cost.",
-      "read": "Newest day first (the view's ORDER BY local_date DESC).",
-      "fields": [
-        {
-          "name": "local_date",
-          "meaning": ""
-        },
-        {
-          "name": "source",
-          "meaning": ""
-        },
-        {
-          "name": "provider",
-          "meaning": ""
-        },
-        {
-          "name": "exact_model",
-          "meaning": ""
-        },
-        {
-          "name": "project",
-          "meaning": ""
-        },
-        {
-          "name": "events",
-          "meaning": ""
-        },
-        {
-          "name": "tracked_tokens",
-          "meaning": ""
-        },
-        {
-          "name": "total_tokens",
-          "meaning": ""
-        }
-      ],
-      "formula": "No calculation in the page. Any computed column is defined in views/usage/30_usage_events.sql (see its header).",
-      "filters": "As requested in config/api.json for usage-daily.",
-      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-      "caveats": [
-        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish.",
-        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
-      ],
-      "sql_file": "views/usage/30_usage_events.sql",
-      "reads_today": "api.usage_daily",
-      "needs": "local_date (day); tracked_tokens; events; cost_usd (null until a price table exists)"
-    },
     "capTrend": {
       "title": "Claude weekly gauge by day",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "cap-forensics-daily",
       "sql_view": "api.claude_cap_forensics_daily(from, to)",
       "shows": "Claude's weekly cap meter at the end of each day, against Palimpsest's own token count for that day.",
@@ -1596,15 +1489,14 @@
       "freshness": "last_captured_at on each row.",
       "caveats": [
         "Overlapping weeks and the daily reset flag are wrong in v7 (API.md: CLI prints the same reset as 11:59pm and 12am).",
-        "Gauge missing Oct 24–26; mid-week gauge drops not explained.",
-        "Mockup card not yet wired."
+        "Gauge missing Oct 24–26; mid-week gauge drops not explained."
       ],
       "sql_file": "views/usage/70_cap_forensics.sql"
     },
     "weeks": {
       "title": "Same-weekday comparison",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "cap-forensics-daily",
       "sql_view": "api.claude_cap_forensics_daily",
       "shows": "Each weekday compared with the same weekday last week: cap gained and tokens used.",
@@ -1642,7 +1534,7 @@
     "capacity": {
       "title": "Implied week capacity",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "cap-forensics-weekly",
       "sql_view": "api.claude_cap_forensics_weekly(from, to)",
       "shows": "How many tokens a full Claude week would allow, judged from how fast the meter moved.",
@@ -1655,6 +1547,10 @@
         {
           "name": "implied_week_capacity_tokens",
           "meaning": "tokens_per_cap_point × 100"
+        },
+        {
+          "name": "week_state",
+          "meaning": ""
         }
       ],
       "formula": "implied_week_capacity_tokens and outage days per week, as defined in the file and docs/CAP_FORENSICS.md (it divides by the week's peak gauge, 70_cap_forensics.sql:301).",
@@ -1666,43 +1562,45 @@
       "sql_file": "views/usage/70_cap_forensics.sql"
     },
     "windows": {
-      "title": "Capture gaps",
+      "title": "Capture windows",
       "status": "live",
-      "wired": false,
-      "route": "provider-quota-capture-gaps",
-      "sql_view": "api.provider_quota_capture_gaps",
-      "shows": "Times the quota collector missed its 15-minute capture.",
-      "read": "Each row is one gap: when it started, ended and how long.",
+      "wired": true,
+      "route": "cap-forensics-intervals",
+      "sql_view": "api.claude_cap_forensics_intervals",
+      "shows": "Consecutive Claude quota capture intervals with gauge delta, token volume, and window state.",
+      "read": "Each row is one interval between consecutive captures.",
       "fields": [
         {
-          "name": "provider",
+          "name": "start_ts_local",
           "meaning": ""
         },
         {
-          "name": "gap_started_local",
+          "name": "end_ts_local",
           "meaning": ""
         },
         {
-          "name": "gap_ended_local",
-          "meaning": ""
+          "name": "span_minutes",
+          "meaning": "interval length in minutes"
         },
         {
-          "name": "gap_seconds",
-          "meaning": "length of the gap"
+          "name": "week_percent_delta",
+          "meaning": "weekly gauge change"
+        },
+        {
+          "name": "window_state",
+          "meaning": ""
         }
       ],
-      "formula": "Every stretch longer than 150 s with no stored quota reading, by the time each reading was taken.",
-      "filters": "14 days.",
-      "freshness": "gap_ended_local of the newest row.",
-      "caveats": [
-        "Gaps line up with engine restarts (API.md)."
-      ],
-      "sql_file": "views/usage/40_provider_usage_latest.sql"
+      "formula": "Consecutive quota capture intervals from api.claude_cap_forensics_intervals.",
+      "filters": "Newest first; paged capture (returned of available).",
+      "freshness": "end_ts_local of the newest row.",
+      "caveats": [],
+      "sql_file": "views/usage/70_cap_forensics.sql"
     },
     "cliUsage": {
       "title": "Claude /usage report",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "claude-usage-latest",
       "sql_view": "api.claude_usage_latest",
       "shows": "The last /usage report Claude Code printed: quota windows and what used them.",
@@ -2043,11 +1941,8 @@
       ],
       "formula": "Thresholds in the file header (context high 75 % and critical 90 %, compaction storm 3 in an hour, burn above the session's own p95). Token-check alerts come from api.claude_token_check_alerts (views/usage/80_token_checks.sql).",
       "filters": "status = open | resolved.",
-      "freshness": "last_seen_at.",
-      "caveats": [
-        "claude-alerts times out (EXPLAIN plan in scripts/palimpsest-explain/), so only token-check alerts have a sample.",
-        "Field list for claude-alerts is from INDEX.md, not a sample."
-      ],
+      "freshness": "observed_at.",
+      "caveats": [],
       "sql_file": "views/usage/60_claude_monitoring.sql"
     },
     "services": {
@@ -2917,7 +2812,83 @@
       "filters": "As requested in config/api.json for claude-token-check-alerts.",
       "freshness": "See the route's own timestamp fields.",
       "caveats": []
+    },
+    "deck_usage": {
+      "title": "Usage panels",
+      "status": "live",
+      "wired": true,
+      "route": "usage-summary",
+      "sql_view": "api.usage_summary",
+      "shows": "Each panel opens with its help, full chart and drill-downs.",
+      "read": "Every card shows its captured date span in a frost recessed well and pricing coverage in a separate amber well where pricing applies. Captured data keeps its recorded range.",
+      "formula": "No calculation in the page. Each card reads its own captured route.",
+      "filters": "Range, source and project filters apply to the hero chart; captured panel samples retain their recorded ranges.",
+      "freshness": "See usage-daily-state refreshed_at.",
+      "caveats": [
+        "Agent dispatch is currently not in the static capture and shows not reported until its route is wired."
+      ]
+    },
+    "deck_quotas": {
+      "title": "Cap forensics",
+      "status": "live",
+      "wired": true,
+      "route": "cap-forensics-daily",
+      "sql_view": "api.cap_forensics_daily",
+      "shows": "Anthropic weekly cap evidence and the CLI native /usage report. Each panel opens with its help, full chart and drill-downs.",
+      "read": "Each panel reads its own captured quota or forensics route; missing captures stay as gaps.",
+      "formula": "No calculation in the page. Served directly from the cap-forensics and quota views.",
+      "filters": "None.",
+      "freshness": "See each card's captured range well.",
+      "caveats": []
+    },
+    "deck_pipeline": {
+      "title": "Operations evidence",
+      "status": "live",
+      "wired": true,
+      "route": "collector-status",
+      "sql_view": "api.collector_status",
+      "shows": "Collectors, sweeps, engine commands and ingest failures from operations.json. Each panel opens with its help and detail table.",
+      "read": "Values and states are as served by the operations capture.",
+      "formula": "No calculation in the page.",
+      "filters": "None.",
+      "freshness": "See each card's captured timestamps.",
+      "caveats": []
+    },
+    "deck_system": {
+      "title": "Database",
+      "status": "live",
+      "wired": true,
+      "route": "health",
+      "sql_view": null,
+      "shows": "Database name, applied migrations and table row counts. Each panel opens with its help and detail view.",
+      "read": "Database metadata comes from /api/health.",
+      "formula": "No calculation in the page.",
+      "filters": "None.",
+      "freshness": "See health.last_tick_at.",
+      "caveats": []
     }
+  },
+  "$well_tooltips": {
+    "range": "Captured date range: first and last local dates of the rows this card draws. Click to open its source, SQL view and fields.",
+    "window_range": "Capture window span this card covers. Click to open its source, SQL view and fields.",
+    "coverage": "Pricing coverage in the captured range: priced models versus models without a price table entry.",
+    "note": "Served summary caption for this card's primary reading.",
+    "status": "Served status state for this card.",
+    "kpi_caption": "Served breakdown or coverage note for this headline metric.",
+    "header_engine": "Indexer engine state reported by /api/health.",
+    "header_tick": "Timestamp of the latest engine tick reported by /api/health.",
+    "header_generations": "Open ingest generations reported by /api/health.",
+    "header_rows": "Total rows held in the daily usage store from api.usage_daily_state.",
+    "header_capture": "Capture health state reported by /api/health.",
+    "usage_range": "Recorded local date range of the captured daily usage series.",
+    "hero_meta": "Series definition: tracked tokens stacked by indexed source.",
+    "quota_buckets": "Latest reading of each provider's quota buckets.",
+    "quota_live": "Latest provider-reported live rate-limit window reading.",
+    "corpus_coverage": "Indexed corpus lanes and counts from corpus-coverage.",
+    "system_db": "Active database name and applied migration count from /api/health.",
+    "kpi_example": "No route sends this yet. Value is example data.",
+    "hero_example": "No route sends this series yet. Chart shows example data.",
+    "modal_meta": "Served units, captured range, row counts and completeness for this detail view."
   },
   "$dialog": {
     "details": "Technical details",

@@ -1,17 +1,17 @@
 {
   "capture": {
     "stage": "post_api",
-    "service_version": "2026.11.21.406",
-    "run": "20261122T014326Z",
+    "service_version": "2026.11.22.588",
+    "run": "20261123T031250Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-23",
-    "to": "2026-11-21"
+    "from": "2026-10-24",
+    "to": "2026-11-22"
   },
   "requests": {
     "routes": "/api/routes"
   },
   "routes": {
-    "service_version": "2026.11.21.406",
+    "service_version": "2026.11.22.588",
     "ok": true,
     "rows": [
       {
@@ -718,6 +718,14 @@
             ]
           },
           {
+            "query": "view=daily-by-lane-series",
+            "serves": "/api/usage/daily-by-lane-series",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
             "query": "view=flow",
             "serves": "/api/usage/flow",
             "required": [
@@ -728,6 +736,14 @@
           {
             "query": "view=projects",
             "serves": "/api/usage/projects",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
+            "query": "view=day-models",
+            "serves": "/api/usage/day-models",
             "required": [
               "from",
               "to"
@@ -765,11 +781,53 @@
             ]
           },
           {
+            "query": "view=cost-by-provider-series",
+            "serves": "/api/usage/cost-by-provider-series",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
             "query": "view=model-prices",
             "serves": "/api/usage/model-prices",
             "required": []
+          },
+          {
+            "query": "view=agent-dispatch",
+            "serves": "/api/usage/agent-dispatch",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
+            "query": "view=agent-dispatch-daily",
+            "serves": "/api/usage/agent-dispatch-daily",
+            "required": [
+              "from",
+              "to"
+            ]
           }
         ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/usage/agent-dispatch",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/usage/agent-dispatch-daily",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
       },
       {
         "method": "GET",
@@ -798,6 +856,15 @@
       },
       {
         "method": "GET",
+        "path": "/api/usage/cost-by-provider-series",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/usage/daily",
         "required": [],
         "variants": []
@@ -813,8 +880,26 @@
       },
       {
         "method": "GET",
+        "path": "/api/usage/daily-by-lane-series",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/usage/daily-state",
         "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/usage/day-models",
+        "required": [
+          "from",
+          "to"
+        ],
         "variants": []
       },
       {
@@ -887,8 +972,8 @@
         "variants": []
       }
     ],
-    "returned": 75,
-    "available": 75,
+    "returned": 80,
+    "available": 80,
     "offset": 0,
     "complete": true,
     "next_offset": null
