@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img"><title>Divergent Cortex — Light architectural wireframe</title><desc>Source-traced outer doorway, asymmetrically recessed inner doorway, and diagonal projecting ramp. No environmental scene.</desc>
+<g id="canonical-mark" transform="translate(10.65 -37.875) scale(1.05)">
+<path id="outer-depth" d="M 797,131 L 831,229 L 831,1075 L 799,1084 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-left" d="M 290,214 L 382,315 L 381,1074 L 286,1075 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-lintel" d="M 290,214 L 797,131 L 695,270 L 382,315 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-right" d="M 695,270 L 797,131 L 799,1084 L 695,1080 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-reveal-left" d="M 382,315 L 420,345 L 419,1040 L 381,1074 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-reveal-top" d="M 382,315 L 695,270 L 684,312 L 420,345 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="outer-reveal-right" d="M 695,270 L 684,312 L 684,1050 L 695,1080 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="ramp-side" d="M 496,901 L 496,1009 L 673,1046 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-left" d="M 496,670 L 522,714 L 520,903 L 496,901 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-lintel" d="M 496,670 L 607,725 L 591,742 L 522,714 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-right" d="M 607,725 L 607,912 L 591,911 L 591,742 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-reveal-left" d="M 522,714 L 525,725 L 523,902 L 520,903 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-reveal-top" d="M 522,714 L 591,742 L 578,747 L 525,725 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="inner-reveal-right" d="M 591,742 L 591,911 L 578,907 L 578,747 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+<path id="ramp-top" d="M 496,901 L 588,912 L 684,958 L 673,1046 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+</g></svg>

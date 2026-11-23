@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img"><title>Divergent Cortex — Heavy black outline icon</title><desc>Source-traced outer doorway, asymmetrically recessed inner doorway, and diagonal projecting ramp. No environmental scene.</desc>
+<g id="canonical-mark" transform="translate(10.65 -37.875) scale(1.05)">
+<path id="outer-frame" d="M 290,214 L 797,131 L 831,229 L 831,1075 L 799,1084 L 695,1080 L 684,1050 L 684,312 L 420,345 L 419,1040 L 381,1074 L 286,1075 Z" fill="none" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
+<path id="inner-frame" d="M 496,670 L 607,725 L 607,912 L 578,907 L 578,747 L 525,725 L 523,902 L 496,901 Z" fill="none" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
+<path id="ramp" d="M 496,901 L 588,912 L 684,958 L 673,1046 Z" fill="none" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
+</g></svg>
