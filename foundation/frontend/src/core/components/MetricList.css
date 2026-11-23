@@ -45,14 +45,6 @@
 .cortex-metric-list__help-body { position: absolute; z-index: var(--cortex-layer-overlay); max-width: min(38rem, 90vw); max-height: 60vh; overflow: auto; padding: var(--cortex-space-md); background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover); color: var(--cortex-text-primary); font: var(--cortex-text-body) / var(--cortex-leading-body) var(--cortex-font-sans); }
 .cortex-metric-list__help-body p { margin-block: 0 var(--cortex-space-sm); }
 .cortex-metric-list__warning { color: var(--cortex-status-warning); }
-.cortex-metric-list .cortex-metric-pill {
-  background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate));
-  box-shadow: inset 0 var(--cortex-stripe) var(--cortex-space-xs) var(--cortex-void), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 14%, transparent), 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 15%, transparent);
-}
-.cortex-metric-list .cortex-metric-pill:not(.cortex-tone--quiet) {
-  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--tone) 16%, transparent), transparent), var(--cortex-void);
-  box-shadow: var(--cortex-panel-well), inset 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tone) 14%, transparent);
-}
 .cortex-metric-list .cortex-meter { background: var(--cortex-void); box-shadow: var(--cortex-panel-well); }
 .cortex-metric-list .cortex-meter__fill { background: linear-gradient(90deg, color-mix(in srgb, var(--row-hue) 40%, var(--cortex-void)), var(--row-hue)); }
 @media (prefers-reduced-motion: reduce) {
