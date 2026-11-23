@@ -40,12 +40,12 @@ button.cortex-metric-pill:is(:hover, :focus-visible) {
 .cortex-metric-pill:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: var(--cortex-stripe); }
 .cortex-metric-pill[data-has-tip] { cursor: help; }
 button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
-.cortex-metric-pill__tip {
+.cortex-metric-pill > .cortex-metric-pill__tip {
   position: absolute;
   inset-block-end: calc(100% + var(--cortex-space-xs));
   inset-inline-start: 0;
   width: max-content;
-  max-width: min(36ch, 80vw);
+  max-width: min(36ch, calc(100vw - 6rem));
   text-align: left;
   font-weight: var(--cortex-weight-regular);
   text-transform: none;
