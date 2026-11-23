@@ -1,4 +1,6 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Well } from '../../../../../foundation/frontend/src/core/components/Surface'
 import '../styles/tasks.css'
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { readTaskAttention } from './readers/taskAttentionReader'
@@ -19,7 +21,7 @@ interface TaskFiltersProps {
 const attentionCounts = new Set(['needs_attention', 'operator_action', 'blocked_rework'])
 
 function ServedTotal({ name, value, warn = false }: { name: string; value: number; warn?: boolean }) {
-  return <span className={'cortex-metric-pill cortex-tone--' + (warn && value !== 0 ? 'warning' : 'quiet')} title="Total as served">{name} · {value}</span>
+  return <RecessedWell tone={warn && value !== 0 ? 'warning' : 'quiet'} title="Total as served">{name} · {value}</RecessedWell>
 }
 
 function BoardLane({ lane }: { lane: TaskBoardLaneTotal }) {
@@ -34,10 +36,10 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
   return <>
     <div className="synapse-tasks__filters">
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
-      <div className="synapse-tasks__search">
+      <Well className="synapse-tasks__search" style={{ padding: '0 var(--tasks-gap-snug)' }}>
         <span aria-hidden="true" className="synapse-tasks__search-mark">⌕</span>
         <input className="cortex-input" data-slot="input" data-compact="true" value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
-      </div>
+      </Well>
       <Button variant="quiet" size="small" onClick={onTickShown} title="Tick every task in this view">{allShownTicked ? 'untick shown' : 'tick shown'}</Button>
     </div>
     <div className="synapse-tasks__totals" aria-label="Board lane totals and attention counts as served">

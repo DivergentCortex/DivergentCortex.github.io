@@ -14,7 +14,7 @@ export function SystemBoard({ services }: { services: Service[] }) {
     <div className="cortex-row-bar" role="toolbar" aria-label="Service actions">
       <span className="cortex-row-bar__line">Service controls are unavailable in this local view.</span>
     </div>
-    {services.map(service => <article className="cortex-row cortex-data-board-row" key={service.id}>
+    {services.map(service => <article className="cortex-row cortex-data-board-row" data-plain="" key={service.id}>
       <div className="cortex-row__main">
         <div className="cortex-row__head synapse-popouts__row-head"><div className="cortex-row__chips">
           <span className="cortex-tag">● {service.status ?? 'Not reported'}</span>

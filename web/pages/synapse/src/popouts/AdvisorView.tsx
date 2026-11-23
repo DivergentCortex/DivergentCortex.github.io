@@ -21,7 +21,7 @@ const advisorComposerLabels: ComposerLabels = {
   attach: 'Attach screenshot',
 }
 
-/** The Advisor pop-out body of Synapse Watch.dc.html: the conversation with the advisor, the advisor seat, the attention list and the authority switches. */
+/** The Advisor pop-out: the conversation with the advisor, the advisor seat, the attention list and the authority switches. */
 export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
   const advisor = readAdvisor()
   const selection = useThreadSelection(null)

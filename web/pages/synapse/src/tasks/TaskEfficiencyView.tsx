@@ -1,14 +1,18 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { showcasePageConfig } from '../data/showcaseData'
 import { projectColor } from '../threads/threadAppearance'
 import { readAgentPerformance } from './readers/agentPerformanceReader'
+import { EfficiencyHelp } from './EfficiencyHelp'
 import type { AgentPerformanceRow } from './types'
 
 const columns = ['Agent', 'First-pass rate', 'Completed', 'Reviewed', 'First pass', 'Rework rounds', 'Avg. reviews', 'Avg. completion']
 const missing = '-'
 const gridColumns = { '--cortex-metric-list-columns': 'minmax(11rem, 1.7fr) repeat(7, minmax(0, 1fr))' } as CSSProperties
+const helpButton = showcasePageConfig.help.efficiency.button
 
-function Pill({ label, tone, value }: { label: string; tone: string; value: string | number | null }) {
-  return <span className={`cortex-metric-pill cortex-tone--${tone}`} data-label={label} aria-label={`${label}: ${value ?? 'not reported'}`}>{value ?? missing}</span>
+function Pill({ label, tone, value }: { label: string; tone: WellTone; value: string | number | null }) {
+  return <RecessedWell tone={tone} dataLabel={label} ariaLabel={`${label}: ${value ?? 'not reported'}`}>{value ?? missing}</RecessedWell>
 }
 
 function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onShowProject: (project_path: string) => void }) {
@@ -32,20 +36,16 @@ function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onSho
 /** Task outcomes by agent and provider, from the agent performance response, presented as the efficiency mockup does. */
 export function TaskEfficiencyView({ onShowProject }: { onShowProject: (project_path: string) => void }) {
   const performance = readAgentPerformance()
+  const [helpOpen, setHelpOpen] = useState(false)
   return <section className="cortex-metric-list" aria-label="Task efficiency">
     <div className="cortex-metric-list__toolbar">
-      <span className="cortex-metric-pill cortex-tone--quiet">Task outcomes by agent and provider</span>
-      <span className="cortex-metric-pill cortex-tone--quiet">{performance.returned} of {performance.available} records{performance.complete ? '' : ' · more available'}</span>
-      <details className="cortex-metric-list__help">
-        <summary className="cortex-button" data-variant="secondary" data-size="small" aria-label="About task efficiency"><span className="cortex-button__face">?</span></summary>
-        <div className="cortex-metric-list__help-body" role="region" aria-label="About task efficiency">
-          <div className="cortex-metric-list__help-warning" role="status"><span aria-hidden="true">▲</span><span>Captured agent performance, not a live reading.</span></div>
-          <p>The agent performance response supplies every figure and the first-pass rate. A dash means the response did not report the figure. The page calculates nothing.</p>
-        </div>
-      </details>
+      <RecessedWell tone="quiet">Task outcomes by agent and provider</RecessedWell>
+      <RecessedWell tone="quiet">{performance.returned} of {performance.available} records{performance.complete ? '' : ' · more available'}</RecessedWell>
+      <button type="button" className="cortex-button" data-variant="secondary" data-size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}><span className="cortex-button__face">?</span></button>
     </div>
     <div className="cortex-metric-list__columns" style={gridColumns} aria-hidden="true">{columns.map(column => <span key={column}>{column}</span>)}</div>
     {performance.items.map((row, index) => <EfficiencyRow key={`${row.project_path}-${row.agent_persona}-${row.model_provider}-${index}`} row={row} onShowProject={onShowProject} />)}
-    {performance.items.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">No efficiency records in this capture.</span>}
+    {performance.items.length === 0 && <RecessedWell tone="quiet">No efficiency records in this capture.</RecessedWell>}
+    {helpOpen && <EfficiencyHelp performance={performance} onClose={() => setHelpOpen(false)} />}
   </section>
 }

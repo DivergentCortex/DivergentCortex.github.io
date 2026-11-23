@@ -18,7 +18,7 @@
 .synapse-tasks__spacer { flex: 1; }
 .synapse-tasks__filters { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm) var(--tasks-gap-cozy); }
 .synapse-tasks__filters .cortex-radio-group { flex-wrap: wrap; }
-.synapse-tasks__search { display: flex; flex: 1 1 220px; align-items: center; min-width: 0; gap: var(--cortex-space-sm); padding: 0 var(--tasks-gap-snug); border-radius: var(--cortex-radius-md); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well); }
+.synapse-tasks__search { display: flex; flex: 1 1 220px; align-items: center; min-width: 0; gap: var(--cortex-space-sm); }
 .synapse-tasks__search-mark { color: var(--cortex-steel); }
 .synapse-tasks__search .cortex-input { flex: 1; min-width: 0; width: auto; }
 .synapse-tasks__scroll { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: var(--cortex-space-sm); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; }

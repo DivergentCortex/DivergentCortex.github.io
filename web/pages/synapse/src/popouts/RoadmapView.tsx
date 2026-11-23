@@ -6,7 +6,7 @@ import { readFleetDecisions } from './readers/fleetDecisionsReader'
 
 const NOT_REPORTED = String.fromCodePoint(0x2014)
 
-/** The Roadmap pop-out foot of Synapse Pop-outs.dc.html (lines 320 to 347, note and action from 469). */
+/** The Roadmap pop-out foot: the note and the project-history action. */
 export function RoadmapFoot() {
   return <PopoutFoot note="Click a milestone for its tasks in the Tasks pop-out.">
     <Button variant="quiet" size="small">Project history</Button>
