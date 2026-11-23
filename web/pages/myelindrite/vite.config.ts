@@ -19,12 +19,19 @@ export default defineConfig({
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   resolve: {
     alias: {
+      '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
       react: new URL('./node_modules/react', import.meta.url).pathname,
       'react-dom': new URL('./node_modules/react-dom', import.meta.url).pathname,
+      '@modules': new URL('../../../_modules/ts', import.meta.url).pathname,
     },
   },
   build: {
     outDir: 'dist',
-    lib: { entry: 'src/main.tsx', formats: ['es'], fileName: () => 'myelindrite.js', cssFileName: 'myelindrite' },
+    lib: {
+      entry: { myelindrite: 'src/main.tsx', loadFailure: 'src/loadFailure.ts' },
+      formats: ['es'],
+      fileName: (_format, entryName) => entryName + '.js',
+      cssFileName: 'myelindrite',
+    },
   },
 })
