@@ -1,0 +1,146 @@
+[
+  {
+    "state": "mic_ready",
+    "candidate": "00001",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_ready_00001_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_ready_00001_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 190
+  },
+  {
+    "state": "mic_ready",
+    "candidate": "00002",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_ready_00002_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_ready_00002_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 190
+  },
+  {
+    "state": "mic_ready",
+    "candidate": "00003",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_ready_00003_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_ready_00003_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 173
+  },
+  {
+    "state": "mic_recording",
+    "candidate": "00001",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_recording_00001_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_recording_00001_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 192
+  },
+  {
+    "state": "mic_recording",
+    "candidate": "00002",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_recording_00002_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_recording_00002_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 192
+  },
+  {
+    "state": "mic_recording",
+    "candidate": "00003",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_recording_00003_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_recording_00003_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 191
+  },
+  {
+    "state": "mic_processing",
+    "candidate": "00001",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_processing_00001_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_processing_00001_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 191
+  },
+  {
+    "state": "mic_processing",
+    "candidate": "00002",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_processing_00002_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_processing_00002_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 190
+  },
+  {
+    "state": "mic_processing",
+    "candidate": "00003",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_processing_00003_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_processing_00003_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 190
+  },
+  {
+    "state": "mic_offline",
+    "candidate": "00001",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_offline_00001_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_offline_00001_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 192
+  },
+  {
+    "state": "mic_offline",
+    "candidate": "00002",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_offline_00002_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_offline_00002_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 191
+  },
+  {
+    "state": "mic_offline",
+    "candidate": "00003",
+    "src_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final/mic_offline_00003_.png",
+    "dst_path": "/home/savage-henry/myenv/ComfyUI/_output/mic_family_final_256/mic_offline_00003_256.png",
+    "true_alpha": true,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "distinct_alpha_values": 192
+  }
+]
