@@ -19,6 +19,7 @@ export default defineConfig({
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   resolve: {
     alias: {
+      '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
       react: new URL('./node_modules/react', import.meta.url).pathname,
       'react-dom': new URL('./node_modules/react-dom', import.meta.url).pathname,
       'lucide-react': new URL('./node_modules/lucide-react', import.meta.url).pathname,
