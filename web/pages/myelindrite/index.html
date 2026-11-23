@@ -6,17 +6,25 @@
     <link rel="icon" href="data:,">
     <title>MyelinDrite | Divergent Cortex</title>
     <script type="module">
+      let asset = './dist/version.json'
       try {
-        const response = await fetch('./dist/version.json', { cache: 'no-store' })
-        if (!response.ok) throw new Error('MyelinDrite asset versions are unavailable')
+        const response = await fetch(asset, { cache: 'no-store' })
+        if (!response.ok) throw new Error('MyelinDrite asset versions are unavailable (HTTP ' + response.status + ')')
         const version = await response.json()
         const style = document.createElement('link')
         style.rel = 'stylesheet'
         style.href = './dist/myelindrite.css?v=' + encodeURIComponent(version.css)
         document.head.append(style)
+        asset = './dist/myelindrite.js'
         await import('./dist/myelindrite.js?v=' + encodeURIComponent(version.js))
       } catch (error) {
         document.getElementById('root').textContent = 'MyelinDrite could not load. Reload the page to try again.'
+        try {
+          const failure = await import('./dist/loadFailure.js')
+          failure.reportLoadFailure(asset, error)
+        } catch (logError) {
+          console.error('MyelinDrite load failure could not be recorded', logError)
+        }
         throw error
       }
     </script>
