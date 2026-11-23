@@ -7,11 +7,12 @@
     "projects": { "file": "data/post_api/usage.json", "keys": ["projects"] },
     "usage-calendar": { "file": "data/post_api/usage.json", "keys": ["calendar"] },
     "usage-flow": { "file": "data/post_api/usage.json", "keys": ["flow"] },
-    "usage-model-streams": { "file": "data/post_api/usage.json", "keys": ["model-streams"] },
     "usage-models": { "file": "data/post_api/usage.json", "keys": ["models"] },
     "usage-model-prices": { "file": "data/post_api/usage.json", "keys": ["model-prices"] },
     "usage-daily-by-lane": { "file": "data/post_api/usage.json", "keys": ["daily-by-lane"] },
     "usage-cost-by-provider": { "file": "data/post_api/usage.json", "keys": ["cost-by-provider"] },
+    "usage-cost-by-provider-series": { "file": "data/post_api/usage.json", "keys": ["cost-by-provider-series"] },
+    "usage-day-models": { "file": "data/post_api/usage.json", "keys": ["day-models"] },
     "adapter-status": { "file": "data/post_api/operations.json", "keys": ["adapter-status"] },
     "component-health": { "file": "data/post_api/operations.json", "keys": ["component-health"] },
     "sweeps": { "file": "data/post_api/operations.json", "keys": ["sweeps"] },
@@ -30,7 +31,18 @@
     "corpus-cortex-sessions": { "file": "data/post_api/corpus.json", "keys": ["cortex-sessions"] },
     "corpus-coverage": { "file": "data/post_api/corpus.json", "keys": ["coverage"] },
     "usage-daily": { "file": "data/post_api/usage.json", "keys": ["daily"] },
-    "usage-burn": { "file": "data/post_api/usage.json", "keys": ["burn"] }
+    "usage-burn": { "file": "data/post_api/usage.json", "keys": ["burn"] },
+    "block-composition": { "file": "data/post_api/forensics.json", "keys": ["block-composition"] },
+    "agent-activity-windows": { "file": "data/post_api/agent.json", "keys": ["activity-windows"] },
+    "cap-forensics-daily": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-daily"] },
+    "cap-forensics-weekly": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-weekly"] },
+    "cap-forensics-intervals": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-intervals"] },
+    "quota-capture-gaps": { "file": "data/post_api/forensics.json", "keys": ["quota-capture-gaps"] },
+    "claude-usage-latest": { "file": "data/post_api/cli.json", "keys": ["usage-latest", "claude"] },
+    "claude-alerts": { "file": "data/post_api/cli.json", "keys": ["alerts", "claude"] },
+    "engine-commands": { "file": "data/post_api/operations.json", "keys": ["engine-commands"] },
+    "source-file-changes": { "file": "data/post_api/operations.json", "keys": ["source-file-changes"] },
+    "source-keys": { "file": "data/post_api/operations.json", "keys": ["source-keys"] }
   },
   "base_url": "http://127.0.0.1:7771",
   "samples_dir": "../mockup/samples/",
@@ -142,6 +154,18 @@
       },
       "sample": "samples/cap-forensics-weekly.json",
       "view": "api.claude_cap_forensics_weekly(from, to)",
+      "status": "live"
+    },
+    "claude-alerts": {
+      "group": "claude",
+      "method": "GET",
+      "path": "/api/cli",
+      "params": {
+        "source": "claude",
+        "view": "alerts"
+      },
+      "sample": "samples/claude-alerts.json",
+      "view": "api.claude_alerts",
       "status": "live"
     },
     "claude-block-composition-daily": {
@@ -655,26 +679,6 @@
       "view": null,
       "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
     },
-    "tool-outcomes": {
-      "group": "proposed",
-      "method": "GET",
-      "path": null,
-      "params": {},
-      "sample": null,
-      "status": "needed",
-      "view": null,
-      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
-    },
-    "hook-activity": {
-      "group": "proposed",
-      "method": "GET",
-      "path": null,
-      "params": {},
-      "sample": null,
-      "status": "needed",
-      "view": null,
-      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
-    },
     "usage-by-project": {
       "group": "proposed",
       "method": "GET",
@@ -826,6 +830,30 @@
       "view": "api.usage_cost_by_provider",
       "status": "live"
     },
+    "usage-cost-by-provider-series": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/cost-by-provider-series",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-cost-by-provider-series.json",
+      "view": "api.usage_cost_by_provider_series",
+      "status": "live"
+    },
+    "usage-day-models": {
+      "group": "usage",
+      "method": "GET",
+      "path": "/api/usage/day-models",
+      "params": {
+        "from": "{from}",
+        "to": "{to}"
+      },
+      "sample": "samples/usage-day-models.json",
+      "view": "api.usage_day_models",
+      "status": "live"
+    },
     "usage-daily-by-lane": {
       "group": "usage",
       "method": "GET",
@@ -836,18 +864,6 @@
       },
       "sample": "samples/usage-daily-by-lane.json",
       "view": "api.usage_daily_by_lane",
-      "status": "live"
-    },
-    "usage-model-streams": {
-      "group": "usage",
-      "method": "GET",
-      "path": "/api/usage/model-streams",
-      "params": {
-        "from": "{from}",
-        "to": "{to}"
-      },
-      "sample": "samples/usage-model-streams.json",
-      "view": "api.usage_model_streams",
       "status": "live"
     },
     "usage-models": {

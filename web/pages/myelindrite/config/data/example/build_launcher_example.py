@@ -77,9 +77,10 @@ def project_row(slug, cfg):
     for key in (cfg.get("team") or []) + (cfg.get("agents") or []):
         if key != ADVISOR and key not in roster:
             roster.append(key)
-    icon = Path(cfg["icon"]).stem if cfg.get("icon") else None
+    icon = cfg.get("icon")
     append_bytes = 4000 + (sum(ord(c) * 31 for c in slug) % 12000)
-    return {"project_slug": slug, "project_icon_file": icon, "project_icon_present": bool(icon) and icon in ICONS,
+    return {"project_slug": slug, "name": cfg.get("name"), "icon": icon, "team": cfg.get("team"), "agents": cfg.get("agents"),
+            "project_icon_present": bool(icon) and Path(icon).stem in ICONS,
             "roster_agent_keys": roster, "roster_count": len(roster), "project_append_bytes": append_bytes}
 
 
@@ -133,10 +134,16 @@ def replay(kind, project, provider, model, agent_key, total_bytes, total_size):
     ]
     log, tick, out = [], 0, []
 
+    display = {
+        "running": {"launch_log_label": "following", "launch_term_label": "launching", "launch_tone": "warning",
+                    "launch_title": "Launching the fleet advisor" if kind == "advisor" else "Launching"},
+        "complete": {"launch_log_label": "complete", "launch_term_label": "on the fleet", "launch_tone": "ok", "launch_title": "Launch complete"},
+    }
+
     def emit(stage, state):
         states = ["done" if state == "complete" or stage > i else "active" if stage == i else "pending" for i in range(5)]
         rows = [dict(r, stage_value=provider) if r["stage_name"] == "Provider started" else r for r in stages(1, total_size, states)]
-        out.append({"launch_kind": kind, "launch_project_slug": project, "launch_provider_name": provider, "launch_state": state,
+        out.append({"launch_kind": kind, "launch_project_slug": project, "launch_provider_name": provider, "launch_state": state, **display[state],
                     "launch_has_error": any(l["log_severity"] == "Error" for l in log), "stages": rows,
                     "log_file": LOG_FILE, "log_lines": [dict(l) for l in log]})
 

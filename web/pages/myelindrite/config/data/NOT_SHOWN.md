@@ -21,7 +21,7 @@ The page reads agent and project configuration and captured fleet rows from `con
 | agents[].activity | Fleet now tiles | Activity, unchanged. |
 | agents[].status | Fleet now tiles | Status, unchanged. |
 | agents[].agent_id | Fleet now tiles | Tile identity and tooltip, unchanged. |
-| agents[].first_tool_at | Fleet now tiles | Captured value or not reported, unchanged. |
+| agents[].first_tool_at | Fleet now tiles | The served value is shown as served (an ISO local timestamp with its offset) or not reported. A display-ready start-time field is requested from the Synapse agents route; until it is served the page does not reformat the value. |
 | agents[].model_provider | Fleet now tiles | Model provider, unchanged. |
 | agents[].seat_key, role, display_name, instance_no, project_path | Not shown | No matching field in this tile. |
 | returned | Fleet now | Captured response count. |
@@ -49,9 +49,16 @@ The page reads agent and project configuration and captured fleet rows from `con
 
 | Control | State | Reason |
 |---|---|---|
-| Launch, Launch the advisor, Resume | Replays the captured launch | No launch endpoint is served to the showcase. |
+| Launch, Launch the advisor | Clickable; opens the launch dialog in its "not started" state with an empty stage list and the log waiting. No launch runs and nothing is replayed. | No launch endpoint is served to the showcase, so there is no run to follow. The example launch runs in `launcher.json` are not played by the page. |
+| Resume | Clickable; fills the settings from the session row. It starts no launch. | The page has no launch endpoint to resume against. |
 | WSL mode switch | Disabled | Windows hosts only, as in the mockup. |
 | Go to the fleet in Synapse | Opens the Synapse page | Synapse takes no project parameter yet. |
+
+## Browser log records without a receiver
+
+| Record | State | Reason |
+|---|---|---|
+| Page load failures (version manifest or bundle) and uncaught page errors | Sent once with `navigator.sendBeacon` to `/api/client-log` (`config/client-log.json`); no retry, no queue. On a static host (the local `python3 -m http.server`, the public GitHub Pages site) nothing serves that route, so the record has no receiver and is dropped; the browser itself prints one failed-request line for it. The normal page load sends nothing and prints nothing. | The route belongs to the Visage web API (`client_log.py`), which a static showcase does not run. |
 
 ## Cards without an open button
 
