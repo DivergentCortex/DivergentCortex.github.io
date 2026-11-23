@@ -1,8 +1,8 @@
 /* Declarations of Synapse Watch.dc.html's Threads section, hand-off bar, message editors, composer and project lanes that Foundation has no class for. The mockup's rgba values are written as colour-mix of the Foundation token they are made from; the one value no token carries is --synapse-surface-floor (mockup-values.css). */
 
-.synapse-threads, .synapse-lane { background: linear-gradient(160deg, color-mix(in srgb, var(--cortex-surface) 92%, transparent), color-mix(in srgb, var(--synapse-surface-floor) 94%, transparent)); border-radius: var(--cortex-radius-md); }
+.synapse-threads, .synapse-lane { background: var(--cortex-panel-surface); backdrop-filter: var(--cortex-panel-backdrop); border-radius: var(--cortex-radius-md); }
 .synapse-threads { position: relative; display: flex; flex: 1 1 100%; flex-direction: column; min-width: 0; height: max(560px, calc(100dvh - 150px)); box-shadow: 0 12px 28px color-mix(in srgb, var(--cortex-void) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 5%, transparent); }
-.synapse-threads[data-scope='advisor'] { flex: 3 1 560px; height: max(520px, calc(100dvh - 200px)); min-height: 520px; }
+.synapse-threads[data-scope='advisor'] { flex: 3 1 420px; height: max(520px, calc(100dvh - 200px)); min-height: 520px; }
 
 .synapse-threads__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px 10px; }
 .synapse-threads__heading h2 { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) 1.375rem / 1.2 var(--cortex-font-display); }
@@ -21,7 +21,7 @@
 
 .synapse-threads .cortex-row__actions [role='group'] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-.synapse-handoff { display: flex; flex-direction: column; gap: 6px; margin: 0 16px 10px; padding: var(--cortex-space-sm) 10px; border-radius: var(--cortex-radius-md); background: linear-gradient(155deg, var(--cortex-void), var(--cortex-background)); box-shadow: inset 0 2px 8px color-mix(in srgb, var(--cortex-void) 90%, transparent), 0 1px 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
+.synapse-handoff { display: flex; flex-direction: column; gap: var(--cortex-space-xs); margin: 0 var(--cortex-space-md) var(--cortex-space-sm); }
 .synapse-handoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .synapse-handoff__spacer { flex: 1; }
 .synapse-handoff__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 14px; color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }

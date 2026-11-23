@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import '../styles/tasks.css'
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { TaskActionBar } from '../tasks/TaskActionBar'
@@ -106,8 +107,8 @@ export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
       <div className="synapse-tasks__scroll">
         <div className="cortex-task-board" aria-label="Tasks">
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
-          {response === null && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_response}</span>}
-          {response !== null && shown.length === 0 && <span className="cortex-metric-pill cortex-tone--quiet">{taskLabels.no_matches}</span>}
+          {response === null && <RecessedWell tone="quiet">{taskLabels.no_response}</RecessedWell>}
+          {response !== null && shown.length === 0 && <RecessedWell tone="quiet">{taskLabels.no_matches}</RecessedWell>}
           {shown.map(task => <TaskListRow key={task.task_id} task={task} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
         </div>
       </div>
