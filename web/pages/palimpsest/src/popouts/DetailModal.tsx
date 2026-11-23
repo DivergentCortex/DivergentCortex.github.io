@@ -1,14 +1,60 @@
 import { useCallback, useEffect, useState } from 'react'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { useModalLayer } from '../../../../../foundation/frontend/src/core/components/useModalLayer'
 import helpConfig from '../../config/help.config.json'
 import { CHART_KINDS } from '../controls/chartOptions'
 import { ChartCanvas } from '../controls/ChartCanvas'
 import { CostProviderChart } from '../controls/CostProviderChart'
-import { formatCount, NOT_REPORTED, T } from '../format/format'
-import type { ChartOrModalSpec } from '../data/types'
+import { formatCount, formatLabel, formatSharePercent, NOT_REPORTED, T } from '../format/format'
+import type { BreakdownRow, ChartOrModalSpec } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
+
+interface SectionRowView {
+  key: string
+  label: string
+  value: string
+  detail?: string
+  percent?: number | null
+}
+
+/** A served section row rendered by the keys it arrived with; no field is renamed. */
+function sectionRowView(row: BreakdownRow): SectionRowView {
+  if ('bucket_key' in row) {
+    return {
+      key: `quota:${row.bucket_key}`,
+      label: formatLabel(row.bucket_key),
+      value: formatSharePercent(row.percent_used),
+      detail: row.resets_at_local != null ? `resets ${row.resets_at_local}` : undefined,
+      percent: row.percent_used,
+    }
+  }
+  if ('window_key' in row) {
+    return {
+      key: `window:${row.window_key}`,
+      label: row.window_label,
+      value: row.requests_per_session != null ? `${row.requests_per_session} requests per session` : NOT_REPORTED,
+      detail: `${formatCount(row.requests)} requests · ${formatCount(row.sessions)} sessions`,
+    }
+  }
+  if ('behavior_code' in row) {
+    return {
+      key: `behavior:${row.window_index}:${row.behavior_index}`,
+      label: row.description,
+      value: formatSharePercent(row.percent),
+      detail: row.behavior_code,
+      percent: row.percent,
+    }
+  }
+  return {
+    key: `item:${row.window_index}:${row.dimension}:${row.item_index}`,
+    label: row.member_name,
+    value: formatSharePercent(row.percent),
+    detail: [row.member_namespace, row.member_origin].filter(part => part != null && part !== '').join(' · ') || undefined,
+    percent: row.percent,
+  }
+}
 
 interface DetailModalProps {
   chain: readonly ChartOrModalSpec[]
@@ -238,28 +284,35 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
             </div>
           )}
           {spec.sections && spec.sections.map(section => (
-            <section key={section.title} style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <section key={section.title} style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
               <h3 style={{ margin: 0, fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', letterSpacing: 'var(--cortex-tracking-label)', textTransform: 'uppercase', color: 'var(--cortex-steel-bright)' }}>
                 {section.title}
               </h3>
               {section.note && (
                 <p style={{ margin: 0, fontSize: 'var(--cortex-text-label)', lineHeight: 1.5, color: 'var(--cortex-steel)' }}>{section.note}</p>
               )}
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                {section.rows.map(row => (
-                  <li key={row.key} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '2px 12px', padding: '6px 10px', borderRadius: '2px', background: 'rgba(31,31,43,0.35)' }}>
-                    <span style={{ minWidth: 0, color: T.text, overflowWrap: 'anywhere' }}>{row.label}</span>
-                    <span style={{ fontVariantNumeric: 'tabular-nums', color: T.bloom, textAlign: 'right' }}>{row.value}</span>
-                    {row.share_percent != null && (
-                      <span aria-hidden="true" style={{ gridColumn: '1 / -1', height: '4px', borderRadius: '1px', background: 'rgba(214,214,230,0.08)', overflow: 'hidden' }}>
-                        <span style={{ display: 'block', width: `${row.share_percent}%`, height: '100%', borderRadius: '1px', background: T.s2 }} />
-                      </span>
-                    )}
-                    {row.detail && (
-                      <span style={{ gridColumn: '1 / -1', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: 'var(--cortex-steel)', overflowWrap: 'anywhere' }}>{row.detail}</span>
-                    )}
-                  </li>
-                ))}
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
+                {section.rows.map(row => {
+                  const view = sectionRowView(row)
+                  return (
+                    <li key={view.key}>
+                      <RecessedWell
+                        style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'baseline', gap: 'var(--cortex-space-xs) var(--cortex-space-sm)', width: '100%' }}
+                      >
+                        <span style={{ minWidth: 0, color: 'var(--cortex-text-primary)', overflowWrap: 'anywhere' }}>{view.label}</span>
+                        <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-threshold-bloom)', textAlign: 'right' }}>{view.value}</span>
+                        {view.detail && (
+                          <span style={{ gridColumn: '1 / -1', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)', overflowWrap: 'anywhere' }}>{view.detail}</span>
+                        )}
+                        {view.percent != null && (
+                          <span style={{ gridColumn: '1 / -1' }}>
+                            <Meter percent={view.percent} label={`${view.label} share`} />
+                          </span>
+                        )}
+                      </RecessedWell>
+                    </li>
+                  )
+                })}
               </ul>
             </section>
           ))}

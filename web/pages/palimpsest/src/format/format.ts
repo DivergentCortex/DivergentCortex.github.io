@@ -70,6 +70,12 @@ export function formatPercent(v: number | null | undefined): string {
   return Number(v).toFixed(1) + '%'
 }
 
+/** A served percentage shown exactly as served, with the percent sign. */
+export function formatSharePercent(v: number | null | undefined): string {
+  if (v == null || Number.isNaN(v)) return NOT_REPORTED
+  return `${v}%`
+}
+
 export function copyPlainText(text: string): void {
   const fallback = () => {
     const area = document.createElement('textarea')

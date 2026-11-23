@@ -597,13 +597,12 @@ export interface ModalAction {
   done: string
 }
 
-export interface BreakdownRow {
-  key: string
-  label: string
-  detail?: string
-  value: string
-  share_percent?: number | null
-}
+/** One section row is one served row, unchanged: quota, window, window item or window behavior. */
+export type BreakdownRow =
+  | ClaudeUsageQuotaRow
+  | ClaudeUsageWindowRow
+  | ClaudeUsageWindowItemRow
+  | ClaudeUsageWindowBehaviorRow
 
 export interface BreakdownSection {
   title: string

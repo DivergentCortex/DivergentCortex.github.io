@@ -1,5 +1,4 @@
 import type {
-  BreakdownRow,
   BreakdownSection,
   ClaudeUsageLatestCapture,
   ClaudeUsageQuotaRow,
@@ -7,14 +6,9 @@ import type {
   ClaudeUsageWindowItemRow,
   ClaudeUsageWindowRow,
 } from '../data/types'
-import { formatCount, formatLabel, NOT_REPORTED, PAL, T } from '../format/format'
+import { formatLabel, formatSharePercent, NOT_REPORTED, PAL, T } from '../format/format'
 
 const SHARE_NOTE = 'The share Anthropic reports for each item. Shares are approximate, overlap, and are not parts of one total.'
-
-function percentText(percent: number | null | undefined): string {
-  if (percent == null || Number.isNaN(percent)) return NOT_REPORTED
-  return `${percent}%`
-}
 
 /** The served sub-lists arrive in a completeness envelope; accept a bare array for older captures. */
 function subList<T>(value: unknown): T[] {
@@ -39,111 +33,98 @@ export function claudeUsageBehaviorRows(capture: ClaudeUsageLatestCapture | unde
   return subList<ClaudeUsageWindowBehaviorRow>(capture?.window_behaviors)
 }
 
-/** The first served window (Last 24h in the capture) is the window the shares and notes are shown for. */
-function activeWindow(capture: ClaudeUsageLatestCapture | undefined): ClaudeUsageWindowRow | null {
-  return claudeUsageWindowRows(capture)[0] ?? null
+/** The served dimension as a section name; the served value stays on the row. */
+function dimensionName(dimension: string): string {
+  if (dimension === 'mcp_server') return 'MCP servers'
+  if (dimension === 'plugin') return 'Plugins'
+  if (dimension === 'skill') return 'Skills'
+  return formatLabel(dimension)
 }
 
-function detailParts(namespace: string | null, origin: string): string | undefined {
-  const parts = [namespace, origin].filter(part => part != null && part !== '')
-  return parts.length > 0 ? parts.join(' · ') : undefined
+/** The served dimension as a note name, singular. */
+function dimensionNoteName(dimension: string): string {
+  if (dimension === 'mcp_server') return 'MCP server'
+  if (dimension === 'plugin') return 'plugin'
+  if (dimension === 'skill') return 'skill'
+  return formatLabel(dimension)
 }
 
-function shareRow(row: ClaudeUsageWindowItemRow): BreakdownRow {
-  return {
-    key: `item:${row.window_index}:${row.dimension}:${row.item_index}`,
-    label: row.member_name,
-    detail: detailParts(row.member_namespace, row.member_origin),
-    value: percentText(row.percent),
-    share_percent: row.percent,
+function windowLabelFor(windows: ClaudeUsageWindowRow[], windowIndex: number): string {
+  const window = windows.find(row => row.window_index === windowIndex)
+  return window?.window_label ?? 'served window'
+}
+
+/** Consecutive served rows that share a key stay in one section; no row is selected out. */
+function contiguousGroups<T>(rows: T[], key: (row: T) => string): T[][] {
+  const groups: T[][] = []
+  let currentKey: string | null = null
+  for (const row of rows) {
+    const rowKey = key(row)
+    if (rowKey !== currentKey) {
+      groups.push([])
+      currentKey = rowKey
+    }
+    groups[groups.length - 1].push(row)
   }
+  return groups
 }
 
 export function claudeUsageSections(capture: ClaudeUsageLatestCapture | undefined): BreakdownSection[] {
   if (!capture) return []
-  const windows = claudeUsageWindowRows(capture)
-  const active = activeWindow(capture)
-  const windowIndex = active?.window_index ?? 0
-  const windowLabel = active?.window_label ?? 'latest window'
   const sections: BreakdownSection[] = []
-
   const quota = claudeUsageQuotaRows(capture)
   if (quota.length > 0) {
     sections.push({
       title: 'Session and week limits',
       note: 'Percent of each limit Anthropic reported in the latest usage reading.',
-      rows: quota.map(row => ({
-        key: `quota:${row.bucket_key}`,
-        label: formatLabel(row.bucket_key),
-        detail: row.resets_at_local != null ? `resets ${row.resets_at_local}` : undefined,
-        value: percentText(row.percent_used),
-        share_percent: row.percent_used,
-      })),
+      rows: quota,
     })
   }
-
+  const windows = claudeUsageWindowRows(capture)
   if (windows.length > 0) {
     sections.push({
       title: 'Request windows',
       note: 'Requests and sessions Anthropic reported for each window.',
-      rows: windows.map(row => ({
-        key: `window:${row.window_key}`,
-        label: row.window_label,
-        detail: `${formatCount(row.requests)} requests · ${formatCount(row.sessions)} sessions`,
-        value: row.requests_per_session != null ? `${row.requests_per_session} requests per session` : NOT_REPORTED,
-      })),
+      rows: windows,
     })
   }
-
-  const items = claudeUsageItemRows(capture).filter(row => row.window_index === windowIndex)
-  const dimensions = [
-    { dimension: 'mcp_server', title: `MCP servers · ${windowLabel}` },
-    { dimension: 'plugin', title: `Plugins · ${windowLabel}` },
-    { dimension: 'skill', title: `Skills · ${windowLabel}` },
-  ]
-  for (const entry of dimensions) {
-    const rows = items.filter(row => row.dimension === entry.dimension)
-    if (rows.length === 0) continue
-    sections.push({ title: entry.title, note: SHARE_NOTE, rows: rows.map(shareRow) })
-  }
-
-  const behaviors = claudeUsageBehaviorRows(capture).filter(row => row.window_index === windowIndex)
-  if (behaviors.length > 0) {
+  const itemGroups = contiguousGroups(claudeUsageItemRows(capture), row => `${row.window_index}:${row.dimension}`)
+  for (const rows of itemGroups) {
+    const first = rows[0]
     sections.push({
-      title: `What is contributing · ${windowLabel}`,
-      note: 'Anthropic writes these notes from the same reading. Shares are approximate and overlap.',
-      rows: behaviors.map(row => ({
-        key: `behavior:${row.window_index}:${row.behavior_index}`,
-        label: row.description,
-        detail: row.behavior_code,
-        value: percentText(row.percent),
-        share_percent: row.percent,
-      })),
+      title: `${dimensionName(first.dimension)} · ${windowLabelFor(windows, first.window_index)}`,
+      note: SHARE_NOTE,
+      rows,
     })
   }
-
+  const behaviorGroups = contiguousGroups(claudeUsageBehaviorRows(capture), row => String(row.window_index))
+  for (const rows of behaviorGroups) {
+    const first = rows[0]
+    sections.push({
+      title: `What is contributing · ${windowLabelFor(windows, first.window_index)}`,
+      note: 'Anthropic writes these notes from the same reading. Shares are approximate and overlap.',
+      rows,
+    })
+  }
   return sections
 }
 
 export function claudeUsageTop(capture: ClaudeUsageLatestCapture | undefined): { value: string; note: string } {
-  const active = activeWindow(capture)
-  const windowIndex = active?.window_index ?? 0
-  const top = claudeUsageItemRows(capture).find(row => row.window_index === windowIndex && row.dimension === 'mcp_server') ?? null
+  const top = claudeUsageItemRows(capture)[0] ?? null
+  if (!top) return { value: NOT_REPORTED, note: 'Claude usage breakdown' }
+  const label = windowLabelFor(claudeUsageWindowRows(capture), top.window_index)
   return {
-    value: top ? `${top.member_name} · ${percentText(top.percent)}` : NOT_REPORTED,
-    note: top ? `top MCP server · ${active?.window_label ?? 'latest window'}` : 'Claude usage breakdown',
+    value: `${top.member_name} · ${formatSharePercent(top.percent)}`,
+    note: `top ${dimensionNoteName(top.dimension)} · ${label}`,
   }
 }
 
 export function claudeUsageNums(capture: ClaudeUsageLatestCapture | undefined): Array<{ label: string; value: string; color: string; stripe: string }> {
-  const active = activeWindow(capture)
-  const windowIndex = active?.window_index ?? 0
   return claudeUsageItemRows(capture)
-    .filter(row => row.window_index === windowIndex && row.dimension === 'mcp_server')
     .slice(0, 3)
     .map((row, index) => ({
       label: row.member_name,
-      value: percentText(row.percent),
+      value: formatSharePercent(row.percent),
       color: T.text,
       stripe: PAL[index % PAL.length],
     }))
