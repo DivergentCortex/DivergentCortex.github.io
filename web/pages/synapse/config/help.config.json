@@ -18,6 +18,43 @@
     "example_result": "Displayed rate",
     "rate_details": "How the rate works",
     "metric_details": "Other measurements",
-    "source_details": "Source and limitations"
+    "source_details": "Source and limitations",
+    "title": "Task efficiency",
+    "status": "captured sample",
+    "route": "GET /api/synapse/agents?view=performance&project_path=~/projects/cortex-plugins/myelindrite",
+    "sql_view": "public.v_agent_performance",
+    "shows": "The agent performance response supplies every figure and the first-pass rate. A dash means the response did not report the figure. The page calculates nothing.",
+    "read": "Captured agent performance, not a live reading.",
+    "filters": "One row per agent_persona, project_path and model_provider. This capture is narrowed to project_path ~/projects/cortex-plugins/myelindrite.",
+    "formula": "first_pass_rate_pct = round(100.0 * first_pass_tasks / NULLIF(reviewed_completed_tasks, 0), 1)\navg_review_iterations = round(review_rounds_total / NULLIF(reviewed_completed_tasks, 0), 2)\navg_completion_seconds = round(completion_seconds_total / NULLIF(completion_timed_tasks, 0))::bigint\navg_completion_time = fn_humanize_seconds(avg_completion_seconds)\nobserved_runtime = fn_humanize_seconds(observed_seconds)",
+    "freshness": "Captured 2026-11-21.",
+    "caveats": [
+      "first_pass_rate_pct is not reported when no reviewed task exists.",
+      "review_rounds_total, completion_seconds_total and completion_timed_tasks are the operands behind avg_review_iterations and avg_completion_seconds; the view does not return them, so their values cannot be shown. Provider gap.",
+      "project_name and project_color are values carried with this capture, not columns the performance view computes.",
+      "The served values are the first row of this capture, shown as an example."
+    ],
+    "fields": [
+      { "name": "agent_persona", "meaning": "The agent persona this row counts. A row with no matched identity reads unmapped." },
+      { "name": "project_path", "meaning": "The project path this row counts." },
+      { "name": "project_name", "meaning": "The project display name carried with this capture." },
+      { "name": "project_color", "meaning": "The project color token carried with this capture." },
+      { "name": "model_provider", "meaning": "The provider of the agent's model, as fn_agent_provider reports it." },
+      { "name": "launches", "meaning": "Recorded launches for this persona, project and provider." },
+      { "name": "launches_that_ran", "meaning": "Launches recorded as having run." },
+      { "name": "failed_launches", "meaning": "Launches recorded with a failed status." },
+      { "name": "observed_seconds", "meaning": "Observed run seconds summed over the launches." },
+      { "name": "observed_runtime", "meaning": "observed_seconds formatted by fn_humanize_seconds." },
+      { "name": "first_launched_at", "meaning": "Earliest recorded launch time." },
+      { "name": "last_launched_at", "meaning": "Latest recorded launch time." },
+      { "name": "tasks_completed", "meaning": "Resolved tasks attributed to this persona, project and provider." },
+      { "name": "reviewed_completed_tasks", "meaning": "Resolved tasks that went through at least one review round." },
+      { "name": "first_pass_tasks", "meaning": "Resolved tasks whose first review round ended PASS." },
+      { "name": "first_pass_rate_pct", "meaning": "first_pass_tasks as a percentage of reviewed_completed_tasks, rounded to one decimal." },
+      { "name": "rework_rounds", "meaning": "Rework rounds recorded on this persona's tasks." },
+      { "name": "avg_review_iterations", "meaning": "review_rounds_total divided by reviewed_completed_tasks, rounded to two decimals." },
+      { "name": "avg_completion_seconds", "meaning": "Average claimed-to-resolved seconds over tasks with a recorded completion, rounded to a whole second." },
+      { "name": "avg_completion_time", "meaning": "avg_completion_seconds formatted by fn_humanize_seconds." }
+    ]
   }
 }

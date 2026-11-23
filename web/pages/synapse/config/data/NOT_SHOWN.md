@@ -60,8 +60,43 @@ Source-level inventory of the post_api sections listed in INDEX.md. Bound means 
 | Performance summary cards | Card label, value, state and detail for each existing summary card. |
 | Advisor | Advisor seat, attention, authority and conversation fields matching the existing controls. |
 | Roadmap summaries | Project milestones, resolved_pct, blocker_count, in_review_count, blocking_items and current_work. |
-| Requests | Deferred task records and count: no Visage relay route and no capture entry. The tab shows not reported. |
-| Research | Research records and count: no Visage relay route and no capture entry. The tab shows not reported. |
+| Requests | Deferred task records and count: the Visage relay `GET /api/synapse/requests?view=deferral&project_path=` relays Synapse `/api/task-deferral-requests`; it is built in Visage source, the running API (`2026.11.21.1597`) answers 404, and no capture entry exists. The tab shows not reported. |
+| Research | Research records and count: the Visage relay `GET /api/synapse/research?view=search&project_path=` relays Synapse `/api/research`; it is built in Visage source, the running API (`2026.11.21.1597`) answers 404, and no capture entry exists. The tab shows not reported. |
+
+## Requests and research mockup fields
+
+The title is `web/config/site.json` pages entry for requests; the subtitle is `legacy.popouts.json` `meta.requests.subtitle`. The footer notes are explanatory copy. Two relay routes name the served source for these rows. `GET /api/synapse/requests?view=deferral&project_path=` returns `{rows, returned, available, complete, continuation}` from Synapse `/api/task-deferral-requests`; each row is a `task_deferral_requests` record with its `decisions` array. `GET /api/synapse/research?view=search&project_path=` returns `{items, returned, available, complete, continuation}` from Synapse `/api/research`; each item carries the `v_research_current` columns. Both routes relay the operator session and Synapse refuses them without one; the deferral route answers 503 while the governed deferral schema is not deployed, and the research route answers 503 while `db.migrate_research()` has not run. Neither Visage route is served by the running API, so no response or capture is supplied; the rows below name the field each mockup value reads once the capture exists.
+
+| Mockup field | Source |
+|---|---|
+| Requests title | `web/config/site.json` pages entry for requests. |
+| Requests subtitle | `legacy.popouts.json` `meta.requests.subtitle`. |
+| Footer note, requests tab | Explanatory copy in the mockup. |
+| Footer note, research tab | Explanatory copy in the mockup. |
+| Request id | `task_deferral_requests.task_id` from `GET /api/synapse/requests?view=deferral`; no capture. |
+| Request owner | `requested_by` from the same row; no capture. |
+| Request parked age | No served age. The row carries `submitted_at`, `created_at` and `updated_at` timestamps only; a relative age needs a served field. No capture. |
+| Request title | `task_title`; no capture. |
+| Request body | `reason`; no capture. |
+| Request deferred tag | Mockup copy; every request row carries it. |
+| Research id | `research_id` from `GET /api/synapse/research?view=search`; no capture. |
+| Research source kind tag | `source_kind` (`authored` or `imported`); the tag text is mockup copy. No capture. |
+| Research revision (current and total) | `current_revision_seq` and `revision_count`; no capture. |
+| Research citations (verified and total) | `verified_citation_count` and `citation_count`; no capture. |
+| Research link state and linked task count | No served task-link field. `association_count` counts active associations of every kind, not tasks only, so no task count is derived from it. The tag renders the missing mark (the dash) until a served field carries the linked task count. |
+| Research timestamp | `revision_created_at`; no capture. |
+| Research title | `title`; no capture. |
+| Research file | `source_path` with `source_repository`; imported records carry them and authored records do not. No capture. |
+| Requests tab count | `available` in the requests envelope; no capture. |
+| Research tab count | `available` in the research envelope; no capture. |
+| Select-all count | No source. |
+| Selected-row count and action counts | Local interaction state. |
+| Selection, expanded state, chevron, action enabled state | Local interaction state. |
+| Revision, citation and link tag tones | No source; the tags render the quiet tone. |
+
+## Requests pop-out layout comparison
+
+The same-width comparison against the mockup is PARTIAL. It covers the frame, header, tabs, toolbar and footer. The layout of populated rows cannot be compared until served rows exist: the relay routes answer 404 on the running API until the Synapse restart named in #3629 W22.
 
 ## Agent performance pop-out fields the capture does not supply
 
