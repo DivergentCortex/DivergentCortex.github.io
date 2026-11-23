@@ -1,0 +1,80 @@
+{
+  "package": "axon-control-plane-icon-media-package",
+  "format": "PNG",
+  "icon_size": "512x512",
+  "background": "transparent",
+  "icons": [
+    "03-boundaries.png",
+    "04-trust.png",
+    "05-hooks.png",
+    "06-process.png",
+    "07-logging.png",
+    "08-linting.png",
+    "09-file-access.png",
+    "10-backups.png",
+    "11-rewrite.png",
+    "12-settings-config.png"
+  ],
+  "verification": {
+    "03-boundaries.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 179914,
+      "opaque_or_glow_pixel_count": 82230
+    },
+    "04-trust.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 194215,
+      "opaque_or_glow_pixel_count": 67929
+    },
+    "05-hooks.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 195037,
+      "opaque_or_glow_pixel_count": 67107
+    },
+    "06-process.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 190319,
+      "opaque_or_glow_pixel_count": 71825
+    },
+    "07-logging.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 181620,
+      "opaque_or_glow_pixel_count": 80524
+    },
+    "08-linting.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 207695,
+      "opaque_or_glow_pixel_count": 54449
+    },
+    "09-file-access.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 191894,
+      "opaque_or_glow_pixel_count": 70250
+    },
+    "10-backups.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 176201,
+      "opaque_or_glow_pixel_count": 85943
+    },
+    "11-rewrite.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 225471,
+      "opaque_or_glow_pixel_count": 36673
+    },
+    "12-settings-config.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 203274,
+      "opaque_or_glow_pixel_count": 58870
+    }
+  }
+}
