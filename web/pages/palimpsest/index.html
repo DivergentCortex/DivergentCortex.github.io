@@ -5,11 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:,">
     <title>Palimpsest | Divergent Cortex</title>
-    <link rel="stylesheet" href="./dist/palimpsest.css">
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script type="module">
+      try {
+        const response = await fetch('./dist/version.json', { cache: 'no-store' })
+        if (!response.ok) throw new Error('Palimpsest asset versions are unavailable')
+        const version = await response.json()
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = './dist/palimpsest.css?v=' + encodeURIComponent(version.css)
+        document.head.append(style)
+        await import('./dist/palimpsest.js?v=' + encodeURIComponent(version.js))
+      } catch (error) {
+        const root = document.getElementById('root')
+        if (root) root.textContent = 'Palimpsest could not load. Reload the page to try again.'
+        throw error
+      }
+    </script>
   </head>
   <body class="cortex-links-plain">
     <div id="root"></div>
-    <script type="module" src="./dist/palimpsest.js"></script>
   </body>
 </html>
