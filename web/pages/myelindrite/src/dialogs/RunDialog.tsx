@@ -15,7 +15,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const done = !!run && run.launch_state !== 'running'
   const ok = !!run && run.launch_state === 'complete' && !run.launch_has_error
   const failed = !!run && run.launch_state === 'failed'
-  const title = !run ? 'Launch' : run.launch_state === 'running' ? (kind === 'advisor' ? 'Launching the fleet advisor' : 'Launching') : failed ? 'Launch failed' : 'Launch complete'
+  const title = run ? run.launch_title : 'Launch'
   const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
   const goLabel = kind === 'advisor' ? 'Go to the fleet in Synapse' : 'Go to ' + (run?.launch_project_slug ?? 'the project') + ' in Synapse'
   return <>

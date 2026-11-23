@@ -1,3 +1,4 @@
+import { launcherExample } from '../data/launcherData'
 import type { CardId } from '../data/types'
 import { termState, termTone } from '../launcher/runView'
 import type { Launcher } from '../launcher/useLauncher'
@@ -8,7 +9,10 @@ interface ProgressPanelProps { launcherState: Launcher; onHelp: (card: CardId) =
 
 /** Launch progress: the run's stages while a launch follows, otherwise the plan's pending stages. */
 export function ProgressPanel({ launcherState: l, onHelp }: ProgressPanelProps) {
-  const planned = l.advisor ? l.plan && 'launch_stages' in l.plan ? l.plan.launch_stages : [] : l.choice?.launch_stages ?? []
+  const fallbackStages = launcherExample.advisor_plan.launch_stages
+  const planned = l.advisor
+    ? (l.plan && 'launch_stages' in l.plan ? l.plan.launch_stages : fallbackStages)
+    : (l.choice?.launch_stages ?? fallbackStages)
   return (
     <section aria-label="Launch progress" className="md-section">
       <div className="md-section__head">

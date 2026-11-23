@@ -13,5 +13,5 @@ export const FORMAT = {
   initial: (provider: string): string => provider.slice(0, 1).toUpperCase(),
   logTone: (severity: string): string => LOG_TONE[severity] ?? 'info',
   severity: (severity: string): string => severity.toUpperCase(),
-  iconUrl: (file: string): string => `url(./assets/icons/${file}.png)`,
+  iconUrl: (icon: string): string => `url(./assets/icons/${icon.split('/').pop()})`,
 }

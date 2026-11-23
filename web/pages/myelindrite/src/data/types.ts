@@ -13,7 +13,11 @@ export interface SeatRow {
 
 export interface ProjectRow {
   project_slug: string
-  project_icon_file: string | null
+  /** The configuration's own keys, served unchanged. */
+  name: string | null
+  icon: string | null
+  team: string[] | null
+  agents: string[] | null
   project_icon_present: boolean
   roster_count: number
 }
@@ -72,6 +76,11 @@ export interface LaunchRun {
   launch_project_slug: string
   launch_provider_name: string
   launch_state: 'running' | 'complete' | 'failed'
+  /** Display words and tone for the state, served with the run. */
+  launch_title: string
+  launch_log_label: string
+  launch_term_label: string
+  launch_tone: string
   launch_has_error: boolean
   stages: StageRow[]
   log_file: string
@@ -112,6 +121,8 @@ export interface CardHelp {
   route: string | null
   sql_view: string | null
   fields: { name: string; meaning: string }[]
+  /** Paths of the served rows the fields read, in order; the first row holding a field supplies its value. */
+  sample?: string[]
   filters: string
   formula: string
   freshness: string

@@ -20,7 +20,7 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
   const { sel, plan } = l
   if (step === 'project') {
     return launcher.projects.map(p => ({ key: p.project_slug, label: p.project_slug, meta: p.roster_count ? FORMAT.count(p.roster_count, 'agent') : 'any agent',
-      on: sel.project === p.project_slug, icon: p.project_icon_present && p.project_icon_file ? FORMAT.iconUrl(p.project_icon_file) : undefined, plain: !p.project_icon_present }))
+      on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined, plain: !p.project_icon_present }))
   }
   if (step === 'agent') {
     const choices = plan && 'agent_choices' in plan ? plan.agent_choices : []
