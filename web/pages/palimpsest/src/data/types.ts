@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import type { PreparedPoint } from '@/core/charts/shared/chartTypes'
+
 export type AreaId = 'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'
 
 export interface CaptureEnvelope<T = Record<string, unknown>> {
@@ -48,6 +51,7 @@ export interface UsageSummaryRow {
   output_tokens?: number | null
   tracked_tokens: number | null
   cache_read_tokens?: number | null
+  cache_savings_cache_read_tokens?: number | null
   total_tokens?: number | null
   sources: number | null
   projects: number | null
@@ -59,6 +63,47 @@ export interface UsageSummaryRow {
   unpriced_models?: number | null
   cache_savings_usd: number | null
 }
+
+export interface UsageCostByProviderRow {
+  local_date: string
+  provider: string | null
+  cost_usd: number | null
+  tracked_tokens?: number | null
+  unpriced_tracked_tokens?: number | null
+}
+
+/** The served per-provider series row: date-aligned arrays plus the provider totals. */
+export interface UsageCostByProviderSeriesRow {
+  provider: string | null
+  local_dates: string[]
+  cost_usd_series: (number | null)[]
+  tracked_tokens_series: (number | null)[]
+  unpriced_tracked_tokens_series: (number | null)[]
+  provider_cost_usd: number | null
+  provider_tracked_tokens: number | null
+  provider_unpriced_tracked_tokens: number | null
+  calendar_days: number
+  days_with_usage: number
+  priced_days: number
+  from_date: string
+  to_date: string
+  contributing_daily_rows: number
+  priced_daily_rows: number
+  cost_operands: unknown
+}
+
+/** The served provider rows a Foundation chart harness draws, with their literal column roles. */
+export interface CostProviderChartData {
+  rows: UsageCostByProviderSeriesRow[]
+  returned: number
+  available?: number
+  offset?: number
+  complete: boolean
+  columns: { category: 'local_dates'; series: 'provider'; value: 'cost_usd_series' }
+}
+
+/** A clicked mark: the served provider series row and the index of its aligned arrays. */
+export type CostProviderPoint = PreparedPoint<UsageCostByProviderSeriesRow>
 
 export interface UsageDailyStateRow {
   refreshed_at?: string | null
@@ -95,15 +140,6 @@ export interface UsageFlowRow {
   tracked_tokens: number | null
 }
 
-export interface UsageModelStreamRow {
-  provider?: string | null
-  exact_model: string | null
-  model_rank?: number | null
-  range_tracked_tokens?: number | null
-  local_date: string
-  tracked_tokens: number | null
-}
-
 export interface UsageModelRow {
   provider?: string | null
   exact_model: string | null
@@ -127,6 +163,93 @@ export interface UsageDailyRow {
   cost_usd?: number | null
 }
 
+/** The served day-to-models drill row: one model's tracked tokens inside its day. */
+export interface UsageDayModelRow {
+  local_date: string
+  source: string | null
+  provider: string | null
+  exact_model: string | null
+  tracked_tokens: number | null
+  day_tracked_tokens: number | null
+  day_models: number | null
+  from_date: string
+  to_date: string
+  contributing_daily_rows: number | null
+  day_contributing_rows: number | null
+}
+
+export interface ClaudeUsageQuotaRow {
+  file_generation_id: number
+  line_no: number
+  bucket_key: string
+  bucket_scope: string
+  percent_used: number | null
+  resets_at_raw: string | null
+  resets_at: string | null
+  resets_at_local: string | null
+  resets_local_date: string | null
+  resets_timezone: string | null
+}
+
+export interface ClaudeUsageWindowRow {
+  file_generation_id: number
+  line_no: number
+  window_index: number
+  window_key: string
+  window_label: string
+  period_hours: number
+  requests: number | null
+  sessions: number | null
+  requests_per_session: string | null
+}
+
+export interface ClaudeUsageWindowBehaviorRow {
+  file_generation_id: number
+  line_no: number
+  window_index: number
+  behavior_index: number
+  behavior_code: string
+  percent: number | null
+  description: string
+}
+
+export interface ClaudeUsageWindowItemRow {
+  file_generation_id: number
+  line_no: number
+  window_index: number
+  dimension: string
+  item_index: number
+  member: string
+  member_name: string
+  member_namespace: string | null
+  member_origin: string
+  percent: number | null
+  overflow: number | null
+}
+
+/** The latest /usage reading, as api.claude_usage_latest serves it. */
+export interface ClaudeUsageLatestRow {
+  provider: string | null
+  source: string | null
+  captured_ts_local: string | null
+  captured_local_date?: string | null
+  captured_age_hours?: number | null
+  captured_age_minutes_rem?: number | null
+  plan_type?: string | null
+  billing_mode?: string | null
+  parse_status?: string | null
+  capture_health_status?: string | null
+  percent_used_session?: number | null
+  resets_at_local_session?: string | null
+  percent_used_week_all_models?: number | null
+  resets_at_local_week_all_models?: string | null
+  percent_used_week_fable?: number | null
+  capped_session?: boolean | null
+  capped_week_all_models?: boolean | null
+  reading_since?: string | null
+  last_observed_at?: string | null
+}
+
 export interface ProviderUsageRow {
   provider: string | null
   source: string | null
@@ -145,6 +268,78 @@ export interface ProviderUsageRow {
   is_capped?: boolean | null
   resets_at_local?: string | null
   captured_age_seconds?: number | null
+}
+
+export interface QuotaLimitRow {
+  provider: string | null
+  source: string | null
+  group_key?: string | null
+  group_name?: string | null
+  bucket_key?: string | null
+  bucket_name?: string | null
+  bucket_display_name?: string | null
+  used_percent?: number | null
+  remaining_fraction?: number | null
+  resets_at_local?: string | null
+  captured_ts_local?: string | null
+  observation_age_minutes?: number | null
+  is_observation_stale?: boolean | null
+  state?: string | null
+}
+
+export interface ProviderUsageEnvelope extends CaptureEnvelope<ProviderUsageRow> {
+  quota_limits?: CaptureEnvelope<QuotaLimitRow>
+}
+
+export interface CorpusCoverageRow {
+  source: string
+  kind?: string | null
+  files?: number | null
+  records?: number | null
+  first_local_date?: string | null
+  last_local_date?: string | null
+  inventory_files?: number | null
+}
+
+export interface CollectorStatusRow {
+  collector: string
+  kind?: string | null
+  last_run_outcome?: string | null
+  last_run_state?: string | null
+  since_capture_seconds?: number | null
+  consecutive_failures?: number | null
+  collector_state?: string | null
+  freshness?: string | null
+}
+
+export interface SweepRow {
+  sweep_id?: number | null
+  source?: string | null
+  kind?: string | null
+  trigger?: string | null
+  sweep_state?: string | null
+  files_done?: number | null
+  rows_inserted?: number | null
+  files_failed?: number | null
+  duration_seconds?: number | null
+  finished_at?: string | null
+}
+
+export interface IngestFailureRow {
+  failure_id?: number | null
+  source?: string | null
+  file_path?: string | null
+  failed_at?: string | null
+  reason?: string | null
+}
+
+export interface EngineCommandRow {
+  command_id?: number | null
+  command?: string | null
+  source?: string | null
+  command_state?: string | null
+  requested_at?: string | null
+  rows_inserted?: number | null
 }
 
 export interface ClaudeLiveLimitRow {
@@ -225,6 +420,142 @@ export interface TokenCheckAlertRow {
   observed_on?: string | null
 }
 
+export interface BlockCompositionRow {
+  block_type: string | null
+  blocks: number | null
+  subagent_blocks?: number | null
+  block_share_percent?: string | null
+  text_characters?: number | null
+  input_characters?: number | null
+  unmeasured_blocks?: number | null
+  first_local_date?: string | null
+  last_local_date?: string | null
+  total_blocks?: number | null
+}
+
+export interface AgentActivityWindowRow {
+  source: string | null
+  agent_label: string | null
+  agent_id: string | null
+  project?: string | null
+  surface?: string | null
+  attribution_states?: string | null
+  window_minutes: number | null
+  sessions?: number | null
+  usage_events?: number | null
+  tool_calls?: number | null
+  tool_kinds?: number | null
+  input_tokens?: number | null
+  output_tokens?: number | null
+  cache_read_tokens?: number | null
+  total_tokens?: number | null
+  tokens_per_minute?: number | null
+  last_activity_at?: string | null
+  last_activity_local?: string | null
+}
+
+export interface CapForensicsDailyRow {
+  local_date: string
+  weekday_index?: number | null
+  week_start_local_date?: string | null
+  week_end_local_date?: string | null
+  captures?: number | null
+  filled_captures?: number | null
+  first_captured_at?: string | null
+  last_captured_at?: string | null
+  longest_capture_gap_minutes?: string | number | null
+  week_reset_in_day?: boolean | null
+  anthropic_week_percent_start?: number | null
+  anthropic_week_percent_end?: number | null
+  anthropic_week_percent_gain?: number | null
+  anthropic_week_percent_peak?: number | null
+  anthropic_week_fable_percent_end?: number | null
+  palimpsest_event_count?: number | null
+  palimpsest_session_count?: number | null
+  palimpsest_total_tokens?: number | null
+  palimpsest_week_cumulative_tokens?: string | number | null
+  palimpsest_tokens_per_cap_point?: string | number | null
+  prior_same_weekday_date?: string | null
+  prior_anthropic_week_percent_gain?: number | null
+  prior_palimpsest_total_tokens?: number | null
+  palimpsest_reference_cap_gain?: string | number | null
+  comparison_status?: string | null
+  comparison_direction?: string | null
+  week_comparison_ready_day_count?: number | null
+  coverage_state?: string | null
+}
+
+export interface CapForensicsWeeklyRow {
+  week_start_local_date: string
+  week_end_local_date: string
+  days_with_data?: number | null
+  days_captured?: number | null
+  days_collector_outage?: number | null
+  days_comparison_ready?: number | null
+  captures?: number | null
+  palimpsest_event_count?: number | null
+  palimpsest_total_tokens?: number | null
+  anthropic_week_percent_peak?: number | null
+  anthropic_week_percent_end?: number | null
+  palimpsest_tokens_per_cap_point?: string | number | null
+  implied_week_capacity_tokens?: string | number | null
+  week_state?: string | null
+}
+
+export interface CapForensicsIntervalRow {
+  file_generation_id?: number | null
+  line_no?: number | null
+  start_at?: string | null
+  end_at?: string | null
+  start_ts_local?: string | null
+  end_ts_local?: string | null
+  end_local_date?: string | null
+  span_minutes?: string | number | null
+  week_start_local_date?: string | null
+  week_end_local_date?: string | null
+  start_week_percent?: number | null
+  end_week_percent?: number | null
+  week_percent_delta?: string | number | null
+  week_reset_crossed?: boolean | null
+  palimpsest_event_count?: number | null
+  palimpsest_total_tokens?: number | null
+  capture_gap?: boolean | null
+  window_state?: string | null
+}
+
+export interface ClaudeUsageLatestCapture {
+  ok?: boolean
+  service_version?: string
+  latest?: ClaudeUsageLatestRow | null
+  /** The served response wraps each sub-list in its own completeness envelope. */
+  quota?: CaptureEnvelope<ClaudeUsageQuotaRow> | ClaudeUsageQuotaRow[]
+  windows?: CaptureEnvelope<ClaudeUsageWindowRow> | ClaudeUsageWindowRow[]
+  window_behaviors?: CaptureEnvelope<ClaudeUsageWindowBehaviorRow>
+  window_items?: CaptureEnvelope<ClaudeUsageWindowItemRow>
+  /** Aliases retained for page code written before the envelope shape; absent from the served response. */
+  behaviors?: ClaudeUsageWindowBehaviorRow[]
+  items?: ClaudeUsageWindowItemRow[]
+}
+
+export interface ClaudeAlertRow {
+  alert_kind?: string | null
+  severity?: string | null
+  project?: string | null
+  session_id?: string | null
+  detail?: string | null
+  observed_at?: string | null
+}
+
+export interface CodexLiveLimitRow {
+  sampled_at_local?: string | null
+  sampled_age_seconds?: number | null
+  rate_limit_plan_type?: string | null
+  rate_limit_primary_used_percent?: number | null
+  rate_limit_primary_resets_at_local?: string | null
+  rate_limit_secondary_used_percent?: number | null
+  rate_limit_secondary_resets_at_local?: string | null
+}
+
 export interface SeriesEntry {
   name: string
   dates: string[]
@@ -266,8 +597,22 @@ export interface ModalAction {
   done: string
 }
 
+export interface BreakdownRow {
+  key: string
+  label: string
+  detail?: string
+  value: string
+  share_percent?: number | null
+}
+
+export interface BreakdownSection {
+  title: string
+  note?: string
+  rows: BreakdownRow[]
+}
+
 export interface ChartOrModalSpec {
-  kind: 'area' | 'hstack' | 'hbars' | 'sankey' | 'calendar' | 'river' | 'rose' | 'gauges' | 'weeks' | 'dual' | 'table' | 'fields'
+  kind: 'area' | 'hstack' | 'hbars' | 'sankey' | 'calendar' | 'rose' | 'gauges' | 'weeks' | 'dual' | 'table' | 'fields'
   sig: string
   title: string
   units: string
@@ -291,15 +636,24 @@ export interface ChartOrModalSpec {
   cols?: Array<{ label: string; align: 'left' | 'right' | 'center' }>
   rows?: ModalRow[]
   fields?: ModalField[]
+  /** Grouped share lists rendered in the dialog; each row shows one served value. */
+  sections?: BreakdownSection[]
   action?: ModalAction
   returned?: number | null
+  available?: number | null
+  complete?: boolean | null
   next?: (point: { name?: string; series?: string; data?: unknown }) => ChartOrModalSpec | null
+  /** The Foundation chart rows for this spec, rendered in place of the page canvas. */
+  harnessChart?: CostProviderChartData
 }
 
 export interface TileItem {
   id: string
   title: string
   range: string
+  /** Optional pricing or model coverage shown in its own recessed well, never glued to dates. */
+  coverage?: string
+  status?: { label: string; tone: string }
   value: string
   note: string
   valueColor: string
@@ -308,6 +662,10 @@ export interface TileItem {
   exampleWhy: string
   hasMini: boolean
   hasNums: boolean
+  /** Spans two columns in a balanced deck. */
+  wide?: boolean
+  /** A Foundation chart harness plot, replacing the page canvas for this tile. */
+  plot?: ReactNode
   nums: Array<{ label: string; value: string; color: string; stripe: string }>
   harness: string
   harnessColor: string
