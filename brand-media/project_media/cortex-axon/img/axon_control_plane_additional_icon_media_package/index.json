@@ -1,0 +1,80 @@
+{
+  "package": "axon-control-plane-additional-icon-media-package",
+  "format": "PNG",
+  "icon_size": "512x512",
+  "background": "transparent",
+  "icons": [
+    "axonChangelog.png",
+    "bash_redirect.png",
+    "changelog.png",
+    "config_protected.png",
+    "delete.png",
+    "diff.png",
+    "recon.png",
+    "search.png",
+    "slop.png",
+    "visual.png"
+  ],
+  "verification": {
+    "axonChangelog.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 185524,
+      "nontransparent_pixel_count": 76620
+    },
+    "diff.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 181750,
+      "nontransparent_pixel_count": 80394
+    },
+    "search.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 187826,
+      "nontransparent_pixel_count": 74318
+    },
+    "bash_redirect.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 206317,
+      "nontransparent_pixel_count": 55827
+    },
+    "changelog.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 184689,
+      "nontransparent_pixel_count": 77455
+    },
+    "config_protected.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 162128,
+      "nontransparent_pixel_count": 100016
+    },
+    "delete.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 185629,
+      "nontransparent_pixel_count": 76515
+    },
+    "recon.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 192098,
+      "nontransparent_pixel_count": 70046
+    },
+    "slop.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 220154,
+      "nontransparent_pixel_count": 41990
+    },
+    "visual.png": {
+      "size": "512x512",
+      "has_transparency": true,
+      "transparent_pixel_count": 194504,
+      "nontransparent_pixel_count": 67640
+    }
+  }
+}
