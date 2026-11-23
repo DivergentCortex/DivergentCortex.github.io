@@ -16,6 +16,7 @@
 @import "./components/ContentState.css";
 @import "./components/DataSurfaces.css";
 @import "./components/Dialog.css";
+@import "./components/SourceDialog.css";
 @import "./components/ErrorNotice.css";
 @import "./components/FormControls.css";
 @import "./components/MessageRow.css";
