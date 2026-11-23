@@ -24,7 +24,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
         <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning') + ' md-fleet__advisor'} data-size="mini" data-attention={advisor ? undefined : ''}>
           <div className="md-fleet__advisor-row">
             <div className="md-fleet__advisor-id">
-              <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
+              <span className="cortex-tag" data-tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</span>
               <span className="cortex-agent-tile__light md-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
               <span className="status-card__value md-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
               <span className="status-card__detail">{advisor ? advisor.provider_name + ' · since ' + advisor.session_started_at : ''}</span>
@@ -36,8 +36,10 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
           <div key={agent.agent_id} className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
             <span className="cortex-agent-tile__name">{agent.persona}</span>
             <span className="cortex-agent-tile__status"><span className="cortex-agent-tile__light" />{agent.activity}</span>
-            <span className="cortex-agent-tile__meta">{agent.model_provider}</span>
-            <span className="cortex-agent-tile__meta">{agent.status} · {agent.first_tool_at ?? 'not reported'}</span>
+            <div className="cortex-agent-tile__meta md-fleet__tile-meta">
+              <span>{agent.model_provider}</span>
+              <span>{agent.status} · {agent.first_tool_at ?? 'not reported'}</span>
+            </div>
           </div>
         ))}
       </div>

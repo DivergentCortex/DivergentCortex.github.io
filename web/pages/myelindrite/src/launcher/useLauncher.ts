@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { launcher, launcherExample } from '../data/launcherData'
 import type { AgentChoice, DialogStep, LaunchPlan, LaunchRun, ProviderRow, Selection } from '../data/types'
 
@@ -28,20 +28,29 @@ export function providerByName(name: string | null): ProviderRow | null {
   return launcher.providers.find(p => p.provider_name === name) ?? null
 }
 
+/** A model that does not belong to the chosen provider falls back to that provider's default model. */
+function resolveModel(sel: Selection): string {
+  const p = providerByName(sel.provider)
+  if (!p) return ''
+  if (sel.model && p.models.includes(sel.model)) return sel.model
+  return sel.launchMode === 'advisor' ? p.advisor_default_model : p.agent_default_model
+}
+
+/** The launch run the endpoint serves. The showcase has no launch endpoint, so there is never a run to follow; the panels read this one value. */
+function servedRun(): LaunchRun | null {
+  return null
+}
+
 export function useLauncher() {
   const [sel, setSel] = useState<Selection>(INITIAL)
   const [dlg, setDlg] = useState<DialogStep>(null)
   const [fromCard, setFromCard] = useState(false)
-  const [running, setRunning] = useState(false)
   const [runOpen, setRunOpen] = useState(false)
-  const [runKind, setRunKind] = useState<'advisor' | 'specialist'>('advisor')
-  const [runStep, setRunStep] = useState(-1)
 
   const update = useCallback((patch: Partial<Selection>) => {
-    setRunStep(-1)
     setSel(prev => {
       const next = { ...prev, ...patch }
-      return { ...next, agent: resolveAgent(next) }
+      return { ...next, agent: resolveAgent(next), model: resolveModel(next) }
     })
   }, [])
 
@@ -54,31 +63,17 @@ export function useLauncher() {
   const refusal = sel.runtime && sel.provider !== 'claude' && sel.provider
     ? `-Runtime is valid only with -Provider 'claude'; refusing dispatch for '${sel.provider}'` : ''
   const ready = !!(sel.project && sel.agent && sel.provider)
-  const runs = launcherExample.launch_runs[runKind]
-  const run: LaunchRun | null = runStep >= 0 ? runs[runStep] ?? null : null
+  const run = servedRun()
+  const running = false
 
-
-
-  useEffect(() => {
-    if (running || !run || run.launch_kind !== 'advisor' || run.launch_state !== 'complete') return
-    setSel(prev => ({ ...prev, launchMode: 'direct', project: null, agent: null, resume: '',
-      model: providerByName(prev.provider)?.agent_default_model ?? prev.model }))
-  }, [running, run])
-
-  const startLaunch = useCallback((forKind: 'advisor' | 'specialist') => {
-    setRunKind(forKind)
-    setRunStep(-1)
-    setRunning(false)
-    setRunOpen(true)
-  }, [])
+  const startLaunch = useCallback(() => setRunOpen(true), [])
 
   const launch = useCallback(() => {
-    if (running || !ready || refusal) return
-    startLaunch(advisor ? 'advisor' : 'specialist')
-  }, [running, ready, refusal, advisor, startLaunch])
+    if (!ready || refusal) return
+    startLaunch()
+  }, [ready, refusal, startLaunch])
 
   function setMode(mode: 'advisor' | 'direct') {
-    if (running) return
     if (mode === 'advisor') {
       update({ launchMode: 'advisor', project: 'myelindrite', agent: launcher.fleet_advisor_key })
       setDlg(null)
@@ -89,7 +84,6 @@ export function useLauncher() {
   }
 
   function launchAdvisor() {
-    if (running) return
     setMode('advisor')
     setDlg('provider')
     setFromCard(true)
@@ -112,7 +106,7 @@ export function useLauncher() {
       update({ model: value })
       setDlg(null)
       setFromCard(false)
-      if (go) startLaunch('advisor')
+      if (go) startLaunch()
       return
     }
     const after = { ...sel, [step]: value }
@@ -121,8 +115,9 @@ export function useLauncher() {
   }
 
   function resumeSession(row: { project_slug: string; agent_key: string; provider_name: string; seat_id: string }) {
-    if (running) return
-    update({ launchMode: 'direct', project: row.project_slug, agent: row.agent_key, provider: row.provider_name, resume: row.seat_id, cont: false, runtime: false })
+    const p = providerByName(row.provider_name)
+    update({ launchMode: 'direct', project: row.project_slug, agent: row.agent_key, provider: row.provider_name,
+      model: p ? p.agent_default_model : '', effort: 'medium', resume: row.seat_id, cont: false, runtime: false })
   }
 
   return {

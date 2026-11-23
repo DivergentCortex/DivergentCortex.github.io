@@ -1,44 +1,31 @@
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { SourceDialog, type SourceTone } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
 import { cardHelp, dialogText } from '../data/launcherData'
+import { servedFieldValue } from '../data/servedSample'
 import type { CardId } from '../data/types'
-import { useModalLayer } from './useModalLayer'
 
 interface HelpDialogProps { card: CardId; onClose: () => void }
 
-/** The card's source dialog (DESIGN.md A15): what it shows, the request, view, fields, calculation, filters, freshness and known issues. */
+/** The card's source dialog (DESIGN.md A15): the shared Foundation dialog fed by this card's help entry and its served sample. */
 export function HelpDialog({ card, onClose }: HelpDialogProps) {
   const entry = cardHelp[card]
-  const panel = useModalLayer(onClose)
-  return <>
-    <div className="cortex-dialog-overlay" onClick={onClose} />
-    <div ref={panel} className="cortex-dialog md-dialog md-dialog--help" role="dialog" aria-modal="true" aria-labelledby="help-title" tabIndex={-1}>
-      <div className="cortex-dialog-heading">
-        <div className="md-dialog__title">
-          <h2 id="help-title" className="md-display">{entry.title}</h2>
-          <span className="cortex-tag" data-tone={entry.tag.tone}>{entry.tag.label + ' data'}</span>
-        </div>
-        <Button variant="quiet" size="small" onClick={onClose}>Close</Button>
-      </div>
-      <dl className="md-help">
-        <dt className="cortex-field-label">what it shows</dt><dd>{entry.shows}</dd>
-        <dt className="cortex-field-label">how to read it</dt><dd>{entry.read}</dd>
-        <dt className="cortex-field-label">request</dt><dd className="md-mono">{entry.route ?? dialogText.not_reported}</dd>
-        <dt className="cortex-field-label">sql view</dt><dd className="md-mono">{entry.sql_view ?? dialogText.not_reported}</dd>
-        <dt className="cortex-field-label">fields</dt>
-        <dd className="md-help__fields">
-          {entry.fields.map(field => (
-            <span key={field.name} className="md-help__field"><span className="cortex-badge cortex-tone--violet">{field.name}</span><span>{field.meaning}</span></span>
-          ))}
-        </dd>
-        <dt className="cortex-field-label">filters</dt><dd>{entry.filters}</dd>
-        <dt className="cortex-field-label">calculation</dt><dd className="md-help__code">{entry.formula}</dd>
-        <dt className="cortex-field-label">freshness</dt><dd className="md-mono">{entry.freshness}</dd>
-        {entry.caveats.length > 0 && <>
-          <dt className="cortex-field-label md-help__issues">known issues</dt>
-          <dd className="md-help__fields">{entry.caveats.map(caveat => <span key={caveat} className="cortex-tag md-wrap" data-tone="warning">{caveat}</span>)}</dd>
-        </>}
-      </dl>
-      <p className="md-help__foot">{entry.status}</p>
-    </div>
-  </>
+  const sample = entry.sample ?? []
+  return (
+    <SourceDialog
+      title={entry.title}
+      tag={{ label: entry.tag.label + ' data', tone: entry.tag.tone as SourceTone }}
+      shows={entry.shows}
+      read={entry.read}
+      request={entry.route ?? undefined}
+      sqlView={entry.sql_view}
+      fields={entry.fields.map(field => ({ ...field, value: servedFieldValue(sample, field.name) }))}
+      served={sample.length > 0}
+      filters={entry.filters}
+      formula={entry.formula}
+      freshness={entry.freshness}
+      caveats={entry.caveats}
+      foot={entry.status}
+      notReported={dialogText.not_reported}
+      onClose={onClose}
+    />
+  )
 }

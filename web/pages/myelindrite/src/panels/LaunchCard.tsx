@@ -93,7 +93,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
           {selects.map(select => (
             <label key={select.key} className="md-field">
               <span className="cortex-field-label">{select.label}</span>
-              <select className="cortex-select md-select" data-compact="true" value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
+              <select className="cortex-select md-select" data-compact="true" name={select.key} value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
                 onChange={event => update({ [select.key]: event.target.value } as Partial<Selection>)}>
                 {select.options.length === 0 && <option value="">choose a provider first</option>}
                 {select.options.map(option => <option key={option} value={option}>{option}</option>)}
