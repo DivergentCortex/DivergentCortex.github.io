@@ -1,0 +1,13 @@
+:root {
+  --cv-navy-950: #081220;
+  --cv-panel-800: #1B263B;
+  --cv-blue-500: #2563EB;
+  --cv-green-500: #10B981;
+  --cv-bone-100: #D7DBD4;
+  --cv-muted-400: #8292AD;
+  --cv-status-purple: #6D5DFB;
+  --cv-radius-sm: 6px;
+  --cv-radius-md: 10px;
+  --cv-stroke: 1.75px;
+  --cv-font: Inter, ui-sans-serif, system-ui, sans-serif;
+}
