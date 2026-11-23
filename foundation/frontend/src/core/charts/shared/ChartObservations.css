@@ -1,0 +1,14 @@
+.cortex-chart-observations {
+  font-family: var(--cortex-font-mono);
+  font-size: var(--cortex-text-data);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cortex-chart-observations ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cortex-space-sm);
+  list-style: none;
+  padding: var(--cortex-space-sm) 0;
+}
+.cortex-chart-observations button { white-space: normal; overflow-wrap: anywhere; }
