@@ -9,19 +9,20 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="foundation/frontend/src/core/foundation.css">
-<style>html{color-scheme:dark;}html,body{margin:0;height:100%;background:#040406;overflow:hidden;}a{color:#c4b5fd;text-decoration:none;}@keyframes portal-haze{from{transform:translate3d(-6%,1%,0)}to{transform:translate3d(6%,-1%,0)}}a:hover{color:#ffffff;}*{box-sizing:border-box;}</style>
+<style>html{color-scheme:dark;}html,body{margin:0;height:100%;background:#040406;overflow:hidden;}a{color:#c4b5fd;text-decoration:none;}@keyframes portal-haze{from{transform:translate3d(-6%,1%,0)}to{transform:translate3d(6%,-1%,0)}}a:hover{color:#ffffff;}*{box-sizing:border-box;}.portal-backdrop-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:brightness(0.78) saturate(1.05);}.portal-root[data-backdrop-video] .portal-scene-floor,.portal-root[data-backdrop-video] .portal-scene-pillar{display:none;}@media (prefers-reduced-motion: reduce){.portal-backdrop-video{display:none;}}</style>
 </helmet>
-<div style="position:fixed;inset:0;overflow:hidden;background:#040406;color:#e4e4e7;font-family:var(--cortex-font-display);">
-  <div style="position:absolute;inset:-8%;background:url(assets/portal-master.png) center 40% / cover no-repeat;filter:blur(28px) brightness(0.5) saturate(1.25);transform:scale(1.15);"></div>
+<div class="portal-root" style="position:fixed;inset:0;overflow:hidden;background:#040406;color:#e4e4e7;font-family:var(--cortex-font-display);">
+  <div style="position:absolute;inset:-8%;background:url(brand-media/brand_artwork/divergent-cortex-master-00.png) center 40% / cover no-repeat;filter:blur(28px) brightness(0.5) saturate(1.25);transform:scale(1.15);"></div>
+  {{ backdropVideo }}
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 50%, transparent 40%, rgba(4,4,6,0.7) 85%, #040406 100%);"></div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:url(assets/portal-master.png) center bottom / 100% auto no-repeat;filter:blur(2px) brightness(0.75);mask-image:linear-gradient(to bottom, transparent, #000 45%);"></div>
+  <div class="portal-scene-floor" style="position:absolute;left:0;right:0;bottom:0;height:34%;background:url(brand-media/brand_artwork/divergent-cortex-master-00.png) center bottom / 100% auto no-repeat;filter:blur(2px) brightness(0.75);mask-image:linear-gradient(to bottom, transparent, #000 45%);"></div>
   {{ fogLayer }}
-  <div style="position:absolute;left:3%;bottom:6%;height:64%;aspect-ratio:175 / 380;background:url(assets/portal-master.png) 0% 68.7% / 400% auto no-repeat;filter:brightness(0.95) blur(0.6px);mask-image:linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, #000 70%, transparent);mask-composite:intersect;"></div>
-  <div style="position:absolute;right:3%;bottom:6%;height:64%;aspect-ratio:155 / 380;background:url(assets/portal-master.png) 100% 68.7% / 451.6% auto no-repeat;filter:brightness(0.95) blur(0.6px);mask-image:linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to left, #000 70%, transparent);mask-composite:intersect;"></div>
+  <div class="portal-scene-pillar" style="position:absolute;left:3%;bottom:6%;height:64%;aspect-ratio:175 / 380;background:url(brand-media/brand_artwork/divergent-cortex-master-00.png) 0% 68.7% / 400% auto no-repeat;filter:brightness(0.95) blur(0.6px);mask-image:linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, #000 70%, transparent);mask-composite:intersect;"></div>
+  <div class="portal-scene-pillar" style="position:absolute;right:3%;bottom:6%;height:64%;aspect-ratio:155 / 380;background:url(brand-media/brand_artwork/divergent-cortex-master-00.png) 100% 68.7% / 451.6% auto no-repeat;filter:brightness(0.95) blur(0.6px);mask-image:linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to left, #000 70%, transparent);mask-composite:intersect;"></div>
 
   <div style="position:absolute;inset:0;perspective:1600px;perspective-origin:50% 45%;">
     <sc-for list="{{ doors }}" as="d" hint-placeholder-count="4">
-      <div role="button" tabindex="-1" aria-label="{{ d.name }}" onClick="{{ d.click }}" onMouseEnter="{{ d.enter }}" onMouseLeave="{{ d.leave }}" style="position:absolute;left:50%;top:calc(80px + (100vh - 300px) / 2);height:min(640px, calc(100vh - 300px));aspect-ratio:420 / 740;background:url(assets/portal-master.png) 53.6% 31.1% / 166.7% auto no-repeat;mask-image:radial-gradient(ellipse 58% 56% at 50% 47%, #000 58%, transparent 100%);transform-origin:49% 62%;cursor:pointer;transition:{{ d.transition }};transform:{{ d.transform }};opacity:{{ d.opacity }};filter:{{ d.filter }};z-index:{{ d.z }};pointer-events:{{ d.pe }};"></div>
+      <div role="button" tabindex="-1" aria-label="{{ d.name }}" onClick="{{ d.click }}" onMouseEnter="{{ d.enter }}" onMouseLeave="{{ d.leave }}" style="position:absolute;left:50%;top:calc(80px + (100vh - 300px) / 2);height:min(640px, calc(100vh - 300px));aspect-ratio:420 / 740;background:url(brand-media/brand_artwork/divergent-cortex-master-00.png) 53.6% 31.1% / 166.7% auto no-repeat;mask-image:radial-gradient(ellipse 58% 56% at 50% 47%, #000 58%, transparent 100%);transform-origin:49% 62%;cursor:pointer;transition:{{ d.transition }};transform:{{ d.transform }};opacity:{{ d.opacity }};filter:{{ d.filter }};z-index:{{ d.z }};pointer-events:{{ d.pe }};"></div>
     </sc-for>
   </div>
 
@@ -54,7 +55,7 @@
   <div style="position:absolute;inset:0;pointer-events:none;background:{{ consumeEdgeBg }};opacity:{{ consumeSolidOpacity }};transition:{{ consumeEdgeTransition }};"></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;enterLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Per door&quot;,&quot;Transcend&quot;,&quot;Discover&quot;,&quot;Ignite&quot;,&quot;Converge&quot;,&quot;Diverge&quot;],&quot;default&quot;:&quot;Per door&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;entryStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;passage&quot;,&quot;edge&quot;,&quot;black&quot;],&quot;default&quot;:&quot;passage&quot;,&quot;tsType&quot;:&quot;'passage' | 'edge' | 'black'&quot;},&quot;revolveOn&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;click&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;'hover' | 'click'&quot;},&quot;tintDoors&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;palimpsestUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;synapseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;myelindriteUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;axonUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;enterLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Per door&quot;,&quot;Transcend&quot;,&quot;Discover&quot;,&quot;Ignite&quot;,&quot;Converge&quot;,&quot;Diverge&quot;],&quot;default&quot;:&quot;Per door&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;entryStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;passage&quot;,&quot;edge&quot;,&quot;black&quot;],&quot;default&quot;:&quot;passage&quot;,&quot;tsType&quot;:&quot;'passage' | 'edge' | 'black'&quot;},&quot;revolveOn&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;click&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;'hover' | 'click'&quot;},&quot;tintDoors&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;palimpsestUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;synapseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;myelindriteUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;axonUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;backgroundVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;brand-media/portal-revolver-fog.mp4&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Background&quot;}}">
 const DOOR_STYLES = {
   threshold: { hue: 0, glow: '155,123,255' },
   frost: { hue: -80, glow: '94,231,255' },
@@ -62,6 +63,10 @@ const DOOR_STYLES = {
   sodium: { hue: 133, glow: '255,170,60' }
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const portalLogger = import('./web/pages/portal/dist/browser-logger.js').then(logger => {
+  logger.initBrowserLog({ endpoint: '/api/client-log', context: 'portal.page' });
+  return logger;
+});
 class Component extends DCLogic {
   state = { pos: 0, entering: false, notice: '', doors: [], siteName: '', tagline: '' };
   componentDidMount() {
@@ -99,12 +104,58 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('wheel', this.onWheel, { passive: true });
+    this.backdropMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.syncBackdropVideo = () => {
+      const root = document.querySelector('.portal-root');
+      const video = document.querySelector('.portal-backdrop-video');
+      if (!root || !video) return;
+      if (this.backdropMotion.matches) {
+        video.pause();
+        root.removeAttribute('data-backdrop-video');
+        return;
+      }
+      video.muted = true;
+      video.style.display = '';
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(error => {
+        void portalLogger.then(({ logError }) => logError(error, { source: 'portal.background.playback' }));
+        video.style.display = 'none';
+        root.removeAttribute('data-backdrop-video');
+      });
+      root.setAttribute('data-backdrop-video', 'on');
+    };
+    this.backdropMotion.addEventListener('change', this.syncBackdropVideo);
+    this.syncBackdropVideo();
   }
   componentWillUnmount() {
     this.mounted = false;
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('wheel', this.onWheel);
+    if (this.backdropMotion) this.backdropMotion.removeEventListener('change', this.syncBackdropVideo);
     clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
+  }
+  backdropVideoLayer() {
+    if (!this.props.backgroundVideo) return null;
+    return React.createElement('video', {
+      key: 'backdrop-video',
+      className: 'portal-backdrop-video',
+      src: this.props.backgroundVideo,
+      poster: 'brand-media/brand_artwork/divergent-cortex-master-00.png',
+      muted: true,
+      autoPlay: true,
+      loop: true,
+      playsInline: true,
+      preload: 'auto',
+      tabIndex: -1,
+      'aria-hidden': 'true',
+      onError: event => {
+        const error = event.currentTarget.error;
+        void portalLogger.then(({ logError }) => logError(new Error('Portal background media error: ' + (error?.message || 'unknown media error')), { source: 'portal.background.media', data: { code: error?.code } }));
+        event.currentTarget.style.display = 'none';
+        const root = event.currentTarget.closest('.portal-root');
+        if (root) root.removeAttribute('data-backdrop-video');
+      }
+    })
   }
   idx(p) { const n = this.state.doors.length; return ((p % n) + n) % n; }
   go(p) { clearTimeout(this.dwell); this.setState({ pos: p }); }
@@ -156,6 +207,7 @@ class Component extends DCLogic {
       doors: [], siteName, tagline, activeName: '', counter: '', titleGlow: 'none',
       titleColor: 'inherit', enter: () => {}, enterLabel: '', uiOpacity: 1,
       ...this.entryLayers('155,123,255', false), fogLayer: null,
+      backdropVideo: this.backdropVideoLayer(),
       hasNotice: !!this.state.notice, notice: this.state.notice
     };
     const active = this.idx(pos);
@@ -202,6 +254,7 @@ class Component extends DCLogic {
       uiOpacity: entering ? 0 : 1,
       ...this.entryLayers(glow, entering),
       consumeSolidOpacity: entering ? 1 : 0,
+      backdropVideo: this.backdropVideoLayer(),
 
       fogLayer: React.createElement('div', { key: 'fog', 'aria-hidden': 'true', style: {
         position: 'absolute', inset: '-20% -30%', pointerEvents: 'none', filter: 'blur(24px)',
