@@ -1,5 +1,638 @@
 # Changelog
 
+## [2026.11.22.523] - Report portal background media errors
+Report portal background media errors
+
+## [2026.11.22.522] - Report rejected portal background playback
+Report rejected portal background playback
+
+## [2026.11.22.521] - Initialize the canonical browser logger on the portal
+Initialize the canonical browser logger on the portal
+
+## [2026.11.22.520] - Bundle the canonical browser logger for the portal
+Bundle the canonical browser logger for the portal
+
+## [2026.11.22.519] - Copy the background asset archive into the brand media collection
+Copy the background asset archive into the brand media collection
+
+## [2026.11.22.518] - Copy the 1080p background film into the brand media collection
+Copy the 1080p background film into the brand media collection
+
+## [2026.11.22.517] - Document the main-site film and translucent panel tokens
+Document the main-site film and translucent panel tokens
+
+Update the shared environment description to the current backdrop source, dim and panel surface values.
+
+## [2026.11.22.516] - Expose the backdrop through the Palimpsest workspace
+Expose the backdrop through the Palimpsest workspace
+
+## [2026.11.22.515] - Expose the shared backdrop beneath the shell
+Expose the shared backdrop beneath the shell
+
+## [2026.11.22.514] - Brighten the shared background film
+Brighten the shared background film
+
+## [2026.11.22.513] - Adjust panel transparency over the shared film
+Adjust panel transparency over the shared film
+
+## [2026.11.22.512] - Panel alpha raised to 0.72 so primary panel text keeps contrast over the brightest part of the film
+Panel alpha raised to 0.72 so primary panel text keeps contrast over the brightest part of the film
+--cortex-panel-alpha 0.6 to 0.72 in tokens.css; ink on the brightest sampled film region reads 7.7 to 1.
+
+## [2026.11.22.511] - Backdrop dim token set to 40 percent so the film reads under the panels
+Backdrop dim token set to 40 percent so the film reads under the panels
+--cortex-backdrop-dim lowered from 52 to 40 percent in tokens.css.
+
+## [2026.11.22.510] - Film backdrop without the floor and pillar layers; Synapse thread panels read the panel surface token
+Film backdrop without the floor and pillar layers; Synapse thread panels read the panel surface token
+Backdrop drops the wet-floor and pillar layers, keeps the blurred atmosphere, the poster still and the film. The Synapse thread and lane panels take the panel surface and its blur from the Foundation tokens instead of a page-local gradient.
+
+## [2026.11.22.509] - Requests pop-out: research link tag shows the missing mark until a task-link field is served
+Requests pop-out: research link tag shows the missing mark until a task-link field is served
+RequestsView no longer derives a linked-task label from the record; the tag renders the missing mark, and NOT_SHOWN.md states the absent field and that the same-width layout comparison is partial (frame, header, tabs, toolbar, footer).
+
+## [2026.11.22.508] - Main-site film background and translucent panel surface (in progress)
+Main-site film background and translucent panel surface (in progress)
+Foundation Backdrop now carries the beyond-the-portal film (muted, looping, poster still under reduced motion or on a media error, paused when the tab is hidden) through useBackdropFilm. The panel surface alpha, its blur and the backdrop dim are tokens in tokens.css; cards, workspace sections, status cards, overview and source dialogs read them. beyond-the-portal-assets copied from visage/brand-media into brand-media/.
+
+## [2026.11.22.507] - docs(synapse): name the requests and research relay routes and the fields each tab reads
+docs(synapse): name the requests and research relay routes and the fields each tab reads
+
+The Requests and Research rows of the Synapse data inventory now name the Visage relay routes that would serve them (GET /api/synapse/requests view=deferral to Synapse /api/task-deferral-requests, GET /api/synapse/research view=search to Synapse /api/research), their envelopes, their operator-session and activation gates, and the served column behind each mockup field, including the absent precomputed parked age. The running API answers 404 for both routes and no capture entry exists, so both tabs continue to show not reported.
+
+## [2026.11.22.506] - fix(synapse): copy the requests and research pop-out rows verbatim
+fix(synapse): copy the requests and research pop-out rows verbatim
+
+The Requests and research pop-out renders the mockup's request and research row structures with their chip, tag, owner, age, title, body, revision, citation, link, timestamp and file slots, local selection and expanded state, and the mockup's action groups; the extra missing-data paragraph is removed. No request or research record is supplied, so both lists render empty and every mockup field is inventoried in NOT_SHOWN.md with its source or as having no source. The two remaining provenance comments in the pop-outs are rewritten to state current behavior.
+
+## [2026.11.22.505] - feat(palimpsest): serve the day-models drill from the captured response
+feat(palimpsest): serve the day-models drill from the captured response
+
+The Usage board loads the usage-day-models capture (api.json capture, route metadata and AREA_ROUTES id) and the daily trend's day drill renders the served rows for the clicked day: exact_model labels and tracked_tokens values in the response order, with the day's served model count as the returned figure. A day with no served rows keeps the existing unavailable wording; a null model stays not reported. No values are computed, filtered, sorted or renamed.
+
+## [2026.11.22.504] - feat(portal): play the portal-revolver-fog film behind the portal page
+feat(portal): play the portal-revolver-fog film behind the portal page
+
+The root portal page renders the film as a full-page background layer above the still scene and beneath the vignette, fog, doors, header and controls: muted, looping, inline, no controls, tabIndex -1 and aria-hidden. The still master remains the poster and the fallback; when prefers-reduced-motion matches, or the film errors or is absent, the video is removed from the picture and the scene floor and pillars return, so the page reads exactly as the still scene does. A media-query listener starts and pauses the film and is removed on unmount. The file is referenced once through the backgroundVideo page prop. docs/DESIGN.md records the portal background source under One shared environment.
+
+## [2026.11.22.503] - fix(portal): resolve the preview background media from the served scratch path
+fix(portal): resolve the preview background media from the served scratch path
+
+The portal preview keeps its document base at the site root so the portal configuration and artwork resolve as they do in production, and the preview video and static background are addressed by their root-relative scratch paths so the browser fetches them from the preview folder instead of the site root.
+
+## [2026.11.22.502] - Portal: play portal-revolver-fog.mp4 as the page background
+Portal: play portal-revolver-fog.mp4 as the page background
+
+The root portal page plays brand-media/portal-revolver-fog.mp4 behind the existing doors and controls: muted, looping, inline, no controls, not focusable and hidden from assistive technology. The still scene artwork remains the poster and the reduced-motion and video-absent fallback. The film is referenced once through the backgroundVideo page prop. brand-media takes the seven donor files missing from its copy (background_01.png, portal-revolver-fog.mp4, visage-campus-two-layer-motion.mp4, visage-distant-campus-fog.mp4, visage-golden-ridge.mp4, visage-ridge-doorway.mp4, visage-visible-fog.mp4); the donor copy is unchanged and no media file was edited, cropped or re-encoded.
+
+## [2026.11.22.501] - chore(portal): stage a private preview of the candidate portal background
+chore(portal): stage a private preview of the candidate portal background
+
+A private preview page under the project scratch root renders the portal composition over the portal-revolver-fog video, with the scene layers the video already carries hidden and the doors, header, footer and vignette kept. The preview references the Visage brand-media copies by relative path and is not part of the site. background_01.png is staged beside it for the static variant.
+
+## [2026.11.22.500] - fix(charts): report a served plot click as the served row and aligned index
+fix(charts): report a served plot click as the served row and aligned index
+
+ChartCanvas resolves a click on a prepared plot to the served series row and the aligned category index before it calls onSelectPoint, so the plot and its keyboard observation list share one point contract. The chart panel and chart drill pass that consumer through, and a prepared plot does not call onSelect with a raw mark value.
+
+## [2026.11.22.499] - docs(charts): name the prepared plot and served click contracts
+docs(charts): name the prepared plot and served click contracts
+
+The shared charts contract names the prepared plot input: the served category column, the served identity and values columns, and one served row per drawn series. It also names the served point reported by onSelectPoint with the aligned index, and the series tooltip used when a prepared plot draws the shared DOM tooltip. The stacked-area contract states that a plot without a prepared input raises a configuration error instead of deriving membership.
+
+## [2026.11.22.498] - feat(palimpsest): read the served cost-by-provider series for the cost card
+feat(palimpsest): read the served cost-by-provider series for the cost card
+
+The Usage board loads the cost-by-provider-series slice from the post-API capture and passes the served per-provider rows to the Foundation area-trend harness as its prepared series. The served priced_days field decides which provider rows the plot draws. The flat cost-by-provider slice stays loaded for the card's returned count and range.
+
+The chart's keyboard observation list and its point selection read the same served series rows and aligned indexes, so the accessible list names exactly the points the plot draws.
+
+## [2026.11.22.497] - feat(charts): route prepared plot clicks to the served series row
+feat(charts): route prepared plot clicks to the served series row
+
+The area-trend builder draws the served category array and one line series per served row, with no dataset transforms, no filtered dataset per provider and no membership derived from rows. A plot that carries served categories and series and has no prepared click handler draws without a click target rather than passing a raw mark value to a row consumer.
+
+The chart canvas reports a click on a prepared plot as the library click parameters, and the chart panel passes that report through, so the harness resolves the clicked series row and aligned index before calling the consumer.
+
+## [2026.11.22.496] - feat(charts): draw served chart series directly in the area-trend harness
+feat(charts): draw served chart series directly in the area-trend harness
+
+The area-trend chart harness accepts served categories and series rows through a prepared input and draws them without deriving category or series sets from flat rows. A prepared plot carries the served category column and one entry per served series row, with the identity column and the aligned values column; a click on the plot reports the served series row with the aligned index.
+
+The Palimpsest Cost by provider card and pop-out read the refreshed cost-by-provider-series capture: the served priced_days field decides which provider rows the plot draws, and the point detail keeps the served local_date, provider, cost_usd, tracked_tokens and unpriced_tracked_tokens values at the clicked index.
+
+The previous post-API capture is archived at .archive/palimpsest/usage-post_api-run-20261122T110847Z.before-recapture.json.
+
+## [2026.11.22.495] - fix(palimpsest): recapture v7 API samples and draw the plain chart frame with served data
+fix(palimpsest): recapture v7 API samples and draw the plain chart frame with served data
+
+Recaptured the post-API sample set with the palimpsest-v7 capture script after the v7 API restart (run 20261123T011431Z, service_version 2026.11.22.588). usage.json now carries day-models (193 rows covering all 30 captured days), projects requested with top=15 (16 rows including the remainder row), daily-by-lane-series and cost-by-provider-series (five provider rows each). Values are copied exactly as served.
+
+The recapture alone changes the Cost by provider figures: openai gpt-6.1-sol is served as no_price_row in the deployed build, so only anthropic carries priced cost in the captured window. The summary cost_usd moves from 16718.7621 to 15216.0023.
+
+Foundation chart harness: the plain frame keeps its keyboard observation list and canvas tab stop as a focus-revealed control, and the chart canvas and chart panel record draw, appearance, option and configuration failures through the canonical @modules/tslogger/browser logger. The Palimpsest page initializes that logger with its client-log endpoint and installs the window error handlers at startup.
+
+## [2026.11.22.494] - fix(charts): keep keyboard observations for plain frames and record chart failures
+fix(charts): keep keyboard observations for plain frames and record chart failures
+
+The plain chart frame keeps its observation list and canvas tab stop; the list stays visually hidden until keyboard focus (observationMode focus), so a card or dialog adds no visible chrome, and a decorative thumbnail passes observations=false. ChartCanvas and ChartPanel record draw, appearance, option and configuration failures through the canonical browser logger (@modules/tslogger/browser logError) while the visible error state stays. Palimpsest resolves @modules, initializes the browser logger from config/client-log.json at startup, and the Cost by provider detail uses the clicked served row instead of looking it up again. The Foundation chart contracts in shared/index.md and area-trend-drill/index.md are updated.
+
+## [2026.11.22.493] - fix(synapse,palimpsest): page-local wells move to Foundation Well; example tooltip copy moves to help config
+fix(synapse,palimpsest): page-local wells move to Foundation Well; example tooltip copy moves to help config
+
+The Synapse hand-off bar and the task search bar now render the Foundation Well (.cortex-well in Surface.tsx); their page classes keep only layout and spacing, and threads.css and tasks.css no longer define a recessed surface. Both surfaces look unchanged, verified against the control-recess, panel-well and radius-md tokens in computed style. The two example tooltip strings in UsageBoard.tsx now read kpi_example and hero_example from the Palimpsest help.config.json $well_tooltips block, with the displayed wording unchanged.
+
+## [2026.11.22.492] - fix(synapse): label the Efficiency help from the configured copy
+fix(synapse): label the Efficiency help from the configured copy
+
+The Task efficiency help summary and its help region take their aria-label from the page configuration's efficiency button text, as the mockup binds help.button, so the accessible name reads "What do these figures mean?". The two sentences the dialog already shows stay verbatim. The mockup help slots that define its legacy example columns or call the data sample values (heading, values grid, source line and three collapsible sections) are not rendered against the served columns; each is listed with its Foundation class, config key and reason in the task record. npm run build and npm run typecheck pass.
+
+## [2026.11.22.491] - fix(palimpsest): resolve the Foundation chart dependencies in the page build
+fix(palimpsest): resolve the Foundation chart dependencies in the page build
+
+web/pages/palimpsest/vite.config.ts maps radix-ui, @tanstack/react-query and echarts, including echarts subpaths, to the page's installed copies, so a page that imports a Foundation chart harness builds. npm run typecheck exits 0 and npm run build exits 0 with the same served bundle hash the advisor captured.
+
+## [2026.11.22.490] - fix(synapse): restore the System pop-out subtitle and service-row layout
+fix(synapse): restore the System pop-out subtitle and service-row layout
+
+The System pop-out now shows its configured one-line description beside the title, as the Performance and Advisor pop-outs already do and the mockup shows. System service rows take Foundation's data-plain single-column variant: without the select box the row grid had placed the row body in its 16px box column, stacking the status tag above the name and stretching each row. Rendered at 1440 against mockup/Synapse Pop-outs.dc.html, the rows now read the status and name on one line. npm run build and npm run typecheck pass.
+
+## [2026.11.22.489] - fix(charts): bind overlay series to their palette slot
+fix(charts): bind overlay series to their palette slot
+
+The area-trend overlay emits only series that have observations and tags each with its palette index; chartPresentation applies that theme color to the line, item and area fill so a provider keeps its token when an empty series sits before it. The harness contracts and DESIGN.md record supplied rows, the plain frame, plot height, the display options and the Cost by provider wiring.
+
+## [2026.11.22.488] - feat(palimpsest): wire the Cost by provider card to the Foundation area-trend harness
+feat(palimpsest): wire the Cost by provider card to the Foundation area-trend harness
+
+UsageBoard builds the chart response from the served usage-cost-by-provider envelope and the literal column roles local_date, provider and cost_usd. The deck tile renders CostProviderChart from '@/core' and DetailModal renders the same harness in the pop-out, routing a point click to the existing field detail. DeckSection accepts a supplied harness plot and TileItem carries it. The page-local cost pivot is removed; the hero area branch stays because the other cards still use it. A local verification build script proves the page build with the page module aliases merged inline while the page vite config is held by another seat.
+
+## [2026.11.22.487] - feat(palimpsest): draw Cost by provider with the Foundation area-trend harness
+feat(palimpsest): draw Cost by provider with the Foundation area-trend harness
+
+Foundation area-trend and shared chart harness: a chart may render a supplied rows response instead of fetching, a plain frame that omits the section title, notes paragraph and help button, and an explicit plot height. New display options carry the density (panel or thumbnail), area mode (stacked or overlay), display value format, missing text, native or surface tooltip and selectable flag. The stacked-area builder draws one unstacked, null-gapped line per series value in overlay mode, with the page look's grid, smoothing, symbols, fill and line width. Chart labels take the text-label token and the tooltip and legend ink follow the page look. ChartDrill routes a click to the consumer through onSelect.
+Palimpsest Usage: the Cost by provider card thumbnail and pop-out are drawn by AreaTrendDrillChart imported through '@/core'; the page passes the served usage-cost-by-provider envelope and the literal column roles local_date, provider and cost_usd. The page-local cost series pivot (costSeriesFromRows) is removed.
+
+## [2026.11.22.486] - Document the Foundation copy relationship and add page typecheck scripts (#3668 R1)
+Document the Foundation copy relationship and add page typecheck scripts (#3668 R1)
+
+docs/ARCHITECTURE.md now states that foundation/frontend/src/core is a hand-refreshed copy of Visage Foundation rather than a link, that missing files are refreshed by copying from Visage, that a file present in both trees keeps this repository's version where the versions differ, and that pages reach it through the '@/core' alias or a relative import.
+
+The palimpsest, synapse and myelindrite package.json files gain a typecheck script running tsc --noEmit, so each page build exposes the same check the acceptance runs.
+
+## [2026.11.22.485] - Keep overview and drilldown dialogs opaque over page content.
+Keep overview and drilldown dialogs opaque over page content.
+
+## [2026.11.22.484] - Keep card help dialogs opaque over page content.
+Keep card help dialogs opaque over page content.
+
+## [2026.11.22.483] - Copy the missing Visage Foundation pieces into the local snapshot (#3668 R1)
+Copy the missing Visage Foundation pieces into the local snapshot (#3668 R1)
+
+Copied 82 files from ~/projects/visage/sites/foundation/frontend/src/core into foundation/frontend/src/core, one file at a time with axon_copy_path: the eleven chart pattern folders and charts/shared (45 files), 30 component TSX and CSS files, layout/Workspace.tsx and the six runtime files. layout/Backdrop.tsx and Backdrop.css are skipped for #3669. No file that already existed here was overwritten; the 22 files present on both sides and the local-only files stay as they are. charts/calendar-heatmap, cartesian, sankey and streamgraph have no index.md in the donor and none was written; charts/shared and the seven drill patterns carry their donor index.md.
+
+Added the copied code's dependencies to the three page builds: @tanstack/react-query, echarts and radix-ui to palimpsest, synapse and myelindrite, and lucide-react to myelindrite, which the copied components import. Added the '@/core' import alias to each page's vite.config.ts and tsconfig.json paths, plus the package paths the foundation files need when a page typechecks them. palimpsest's tsconfig now includes foundation/frontend/src/core/charts so its tsc --noEmit typechecks the harnesses. No page source file changed and no page imports a harness in this task.
+
+## [2026.11.22.482] - Archive the superseded root portal artwork.
+Archive the superseded root portal artwork.
+
+## [2026.11.22.481] - Archive the superseded local brand mark.
+Archive the superseded local brand mark.
+
+## [2026.11.22.480] - Use shared site media for the Foundation brand mark.
+Use shared site media for the Foundation brand mark.
+
+## [2026.11.22.479] - Archive the unused local backdrop image.
+Archive the unused local backdrop image.
+
+## [2026.11.22.478] - Resolve portal artwork from shared site media.
+Resolve portal artwork from shared site media.
+
+## [2026.11.22.477] - Point the static shell brand mark to site media.
+Point the static shell brand mark to site media.
+
+## [2026.11.22.476] - Use the shared site brand mark in the Palimpsest shell.
+Use the shared site brand mark in the Palimpsest shell.
+
+## [2026.11.22.475] - Use the shared site brand mark in the site shell.
+Use the shared site brand mark in the site shell.
+
+## [2026.11.22.474] - Point the Synapse workspace image to shared site media.
+Point the Synapse workspace image to shared site media.
+
+## [2026.11.22.473] - Point the shell door marks to the shared site media.
+Point the shell door marks to the shared site media.
+
+## [2026.11.22.472] - Point the shell doorway artwork to the shared site media.
+Point the shell doorway artwork to the shared site media.
+
+## [2026.11.22.471] - Add the site brand mark to the shared brand media collection.
+Add the site brand mark to the shared brand media collection.
+
+## [2026.11.22.470] - Add the site portal artwork to the shared brand media collection.
+Add the site portal artwork to the shared brand media collection.
+
+## [2026.11.22.469] - Mount the Foundation backdrop in the Palimpsest shell.
+Mount the Foundation backdrop in the Palimpsest shell.
+
+## [2026.11.22.468] - Import the Foundation backdrop in the Palimpsest shell.
+Import the Foundation backdrop in the Palimpsest shell.
+
+## [2026.11.22.467] - Use the master artwork for the portal doorways.
+Use the master artwork for the portal doorways.
+
+## [2026.11.22.466] - Use the master artwork for the portal right pillar.
+Use the master artwork for the portal right pillar.
+
+## [2026.11.22.465] - Use the master artwork for the portal left pillar.
+Use the master artwork for the portal left pillar.
+
+## [2026.11.22.464] - Use the master brand artwork for the portal floor.
+Use the master brand artwork for the portal floor.
+
+## [2026.11.22.463] - Use the master brand artwork for the portal atmosphere.
+Use the master brand artwork for the portal atmosphere.
+
+## [2026.11.22.462] - Document the showcase artwork backdrop and translucent panel surface.
+Document the showcase artwork backdrop and translucent panel surface.
+
+## [2026.11.22.461] - Bind backdrop layers to the runtime master artwork path.
+Bind backdrop layers to the runtime master artwork path.
+
+## [2026.11.22.460] - Type the shared backdrop style properties.
+Type the shared backdrop style properties.
+
+## [2026.11.22.459] - Resolve backdrop artwork through the component at runtime.
+Resolve backdrop artwork through the component at runtime.
+
+## [2026.11.22.458] - Restore divergent-cortex-mark-dimensional.svg from the canonical brand collection.
+Restore divergent-cortex-mark-dimensional.svg from the canonical brand collection.
+
+## [2026.11.22.457] - Archive the superseded divergent-cortex-mark-dimensional.svg brand master.
+Archive the superseded divergent-cortex-mark-dimensional.svg brand master.
+
+## [2026.11.22.456] - Restore divergent-cortex-glyph.svg from the canonical brand collection.
+Restore divergent-cortex-glyph.svg from the canonical brand collection.
+
+## [2026.11.22.455] - Archive the superseded divergent-cortex-glyph.svg brand master.
+Archive the superseded divergent-cortex-glyph.svg brand master.
+
+## [2026.11.22.454] - Mount the shared backdrop behind site shell content.
+Mount the shared backdrop behind site shell content.
+
+## [2026.11.22.453] - Import the shared backdrop in the site shell.
+Import the shared backdrop in the site shell.
+
+## [2026.11.22.452] - Mount the shared backdrop behind application shell content.
+Mount the shared backdrop behind application shell content.
+
+## [2026.11.22.451] - Import the shared backdrop in the application shell.
+Import the shared backdrop in the application shell.
+
+## [2026.11.22.450] - Let the shared card surface reveal the backdrop.
+Let the shared card surface reveal the backdrop.
+
+## [2026.11.22.449] - Use the master artwork for the Foundation backdrop layers.
+Use the master artwork for the Foundation backdrop layers.
+
+## [2026.11.22.448] - Point the shared backdrop artwork at the site brand collection.
+Point the shared backdrop artwork at the site brand collection.
+
+## [2026.11.22.447] - Remove the bundled backdrop import before linking the shared artwork.
+Remove the bundled backdrop import before linking the shared artwork.
+
+## [2026.11.22.446] - Add the shared backdrop component to Foundation.
+Add the shared backdrop component to Foundation.
+
+## [2026.11.22.445] - Add source-geometry.json to the brand media masters.
+Add source-geometry.json to the brand media masters.
+
+## [2026.11.22.444] - Add divergent-cortex-mark-wireframe-white.svg to the brand media masters.
+Add divergent-cortex-mark-wireframe-white.svg to the brand media masters.
+
+## [2026.11.22.443] - Add divergent-cortex-mark-wireframe-black.svg to the brand media masters.
+Add divergent-cortex-mark-wireframe-black.svg to the brand media masters.
+
+## [2026.11.22.442] - Add divergent-cortex-mark-white.svg to the brand media masters.
+Add divergent-cortex-mark-white.svg to the brand media masters.
+
+## [2026.11.22.441] - Add divergent-cortex-mark-outline.svg to the brand media masters.
+Add divergent-cortex-mark-outline.svg to the brand media masters.
+
+## [2026.11.22.440] - Add divergent-cortex-mark-outline-black.svg to the brand media masters.
+Add divergent-cortex-mark-outline-black.svg to the brand media masters.
+
+## [2026.11.22.439] - Add divergent-cortex-mark-flat.svg to the brand media masters.
+Add divergent-cortex-mark-flat.svg to the brand media masters.
+
+## [2026.11.22.438] - Add divergent-cortex-mark-color.svg to the brand media masters.
+Add divergent-cortex-mark-color.svg to the brand media masters.
+
+## [2026.11.22.437] - Add divergent-cortex-mark-black.svg to the brand media masters.
+Add divergent-cortex-mark-black.svg to the brand media masters.
+
+## [2026.11.22.436] - Add divergent-cortex-glyph-white.svg to the brand media masters.
+Add divergent-cortex-glyph-white.svg to the brand media masters.
+
+## [2026.11.22.435] - Add divergent-cortex-glyph-black.svg to the brand media masters.
+Add divergent-cortex-glyph-black.svg to the brand media masters.
+
+## [2026.11.22.434] - Add DivergentCortex_Media/quality-report.json to the showcase brand media collection.
+Add DivergentCortex_Media/quality-report.json to the showcase brand media collection.
+
+## [2026.11.22.433] - Add DivergentCortex_Media/asset-manifest.json to the showcase brand media collection.
+Add DivergentCortex_Media/asset-manifest.json to the showcase brand media collection.
+
+## [2026.11.22.432] - Add DivergentCortex_Media/SHA256SUMS.txt to the showcase brand media collection.
+Add DivergentCortex_Media/SHA256SUMS.txt to the showcase brand media collection.
+
+## [2026.11.22.431] - Add DivergentCortex_Media/README.md to the showcase brand media collection.
+Add DivergentCortex_Media/README.md to the showcase brand media collection.
+
+## [2026.11.22.430] - Add DivergentCortex_Media/BRAND_MARK.md to the showcase brand media collection.
+Add DivergentCortex_Media/BRAND_MARK.md to the showcase brand media collection.
+
+## [2026.11.22.429] - Add DivergentCortex_Media/wireframe to the showcase brand media collection.
+Add DivergentCortex_Media/wireframe to the showcase brand media collection.
+
+## [2026.11.22.428] - Add DivergentCortex_Media/previews to the showcase brand media collection.
+Add DivergentCortex_Media/previews to the showcase brand media collection.
+
+## [2026.11.22.427] - Add DivergentCortex_Media/outline to the showcase brand media collection.
+Add DivergentCortex_Media/outline to the showcase brand media collection.
+
+## [2026.11.22.426] - Add DivergentCortex_Media/originals to the showcase brand media collection.
+Add DivergentCortex_Media/originals to the showcase brand media collection.
+
+## [2026.11.22.425] - Add DivergentCortex_Media/monochrome to the showcase brand media collection.
+Add DivergentCortex_Media/monochrome to the showcase brand media collection.
+
+## [2026.11.22.424] - Add DivergentCortex_Media/icons to the showcase brand media collection.
+Add DivergentCortex_Media/icons to the showcase brand media collection.
+
+## [2026.11.22.423] - Add DivergentCortex_Media/glyph to the showcase brand media collection.
+Add DivergentCortex_Media/glyph to the showcase brand media collection.
+
+## [2026.11.22.422] - Add DivergentCortex_Media/full-color to the showcase brand media collection.
+Add DivergentCortex_Media/full-color to the showcase brand media collection.
+
+## [2026.11.22.421] - Add DivergentCortex_Media/flat to the showcase brand media collection.
+Add DivergentCortex_Media/flat to the showcase brand media collection.
+
+## [2026.11.22.420] - Add project_media to the showcase brand media collection.
+Add project_media to the showcase brand media collection.
+
+## [2026.11.22.419] - Add older_img to the showcase brand media collection.
+Add older_img to the showcase brand media collection.
+
+## [2026.11.22.418] - Add brand_artwork to the showcase brand media collection.
+Add brand_artwork to the showcase brand media collection.
+
+## [2026.11.22.417] - Add the brand asset index to the showcase media collection.
+Add the brand asset index to the showcase media collection.
+
+## [2026.11.22.416] - W6 cleanup pass (part 5): remaining PipelineBoard and SystemBoard cortex-tag pills moved onto Foundation RecessedWell (#3666 R1)
+W6 cleanup pass (part 5): remaining PipelineBoard and SystemBoard cortex-tag pills moved onto Foundation RecessedWell (#3666 R1)
+
+### Changed
+- `web/pages/palimpsest/src/boards/PipelineBoard.tsx`: replaced adapter row kind/state/freshness/last_error tags and audit example tag with Foundation `RecessedWell`.
+- `web/pages/palimpsest/src/boards/SystemBoard.tsx`: replaced Alerts section header count tags (`claude alerts`, `token-check alerts`) with Foundation `RecessedWell`.
+
+## [2026.11.22.415] - Copy Foundation activity strip
+Copy Foundation activity strip
+
+Copied the Visage activity strip component into the local Foundation snapshot without changing page imports.
+
+## [2026.11.22.414] - W6 cleanup pass (part 4): Synapse TaskBoard empty-state wells on Foundation RecessedWell (#3666 R1)
+W6 cleanup pass (part 4): Synapse TaskBoard empty-state wells on Foundation RecessedWell (#3666 R1)
+
+### Changed
+- `web/pages/synapse/src/boards/TaskBoard.tsx`: replaced empty-state `span.cortex-metric-pill` spans with Foundation `RecessedWell`.
+
+## [2026.11.22.413] - W6 cleanup pass (part 3): SystemBoard alert/service tags and journal wells, Synapse TaskFilters, PerformanceBoard, and TaskBoard on Foundation RecessedWell (#3666 R1)
+W6 cleanup pass (part 3): SystemBoard alert/service tags and journal wells, Synapse TaskFilters, PerformanceBoard, and TaskBoard on Foundation RecessedWell (#3666 R1)
+
+### Changed
+- `web/pages/palimpsest/src/boards/SystemBoard.tsx`: migrated Claude alert, token-check alert, and service row severity/state/descriptive `cortex-tag` chips onto Foundation `RecessedWell` (preserving status colours and Acknowledge/Resolve controls untouched) and replaced inline `155deg` journal blocks with Foundation `.cortex-well`.
+- `web/pages/synapse/src/{tasks/TaskFilters.tsx,boards/PerformanceBoard.tsx,boards/TaskBoard.tsx}`: migrated hand-written `span.cortex-metric-pill` elements onto Foundation `RecessedWell`.
+
+## [2026.11.22.412] - Foundation harness mapping: rendering differences per card, copy decision
+Foundation harness mapping: rendering differences per card, copy decision
+FOUNDATION_HARNESS_MAPPING.md section 11 lists what each Visage harness renders differently from the Palimpsest page today (Cost by provider first); B1 records the copy-not-link decision. No source changed.
+
+## [2026.11.22.411] - W6 cleanup pass (part 2): PipelineBoard, QuotasBoard, Synapse threads.css, IconTip, TaskEfficiencyView, TaskActionBar on Foundation wells (#3666 R1)
+W6 cleanup pass (part 2): PipelineBoard, QuotasBoard, Synapse threads.css, IconTip, TaskEfficiencyView, TaskActionBar on Foundation wells (#3666 R1)
+
+### Changed
+- `web/pages/palimpsest/src/boards/PipelineBoard.tsx`: replaced count-card inline inset well with Foundation `.cortex-well` and audit-card bare spans/meter with Foundation `RecessedWell` and `.cortex-meter`.
+- `web/pages/palimpsest/src/boards/QuotasBoard.tsx`: replaced provider meter track and Claude/Codex live-limit inline inset wells with Foundation `.cortex-meter`, `.cortex-well`, and `RecessedWell`.
+- `web/pages/synapse/src/styles/threads.css`: replaced `.synapse-handoff` `linear-gradient(155deg, ...)` + `inset 0 2px 8px` with Foundation tokens `var(--cortex-control-recess)` and `var(--cortex-panel-well)`.
+- `web/pages/synapse/src/{icons/IconTip.tsx,tasks/TaskEfficiencyView.tsx,tasks/TaskActionBar.tsx}`: switched hand-written `span.cortex-metric-pill` elements to call Foundation `RecessedWell` directly.
+
+## [2026.11.22.410] - W6 cleanup pass (part 1): RecessedWell props, DetailModal, ArchiveBoard, and PipelineBoard daemon wells (#3666 R1)
+W6 cleanup pass (part 1): RecessedWell props, DetailModal, ArchiveBoard, and PipelineBoard daemon wells (#3666 R1)
+
+### Changed
+- `foundation/frontend/src/core/components/RecessedWell.tsx`: added optional `role`, `title`, and `dataLabel` props so Synapse table/filter/action consumers can call `RecessedWell` directly.
+- `web/pages/palimpsest/src/popouts/DetailModal.tsx`: replaced inline `linear-gradient(155deg, ...)` + `inset 0 2px 8px` help block and field tiles with Foundation `.cortex-well` and `RecessedWell`.
+- `web/pages/palimpsest/src/boards/ArchiveBoard.tsx`: replaced inline inset wells on corpus-coverage lanes and search container with Foundation `.cortex-well`, and replaced bare hex metadata/empty spans with Foundation `RecessedWell` / `.cortex-well`.
+- `web/pages/palimpsest/src/boards/PipelineBoard.tsx`: replaced Indexer daemon inline state/metadata/warning/note spans and progress bar track with Foundation `RecessedWell` and `.cortex-meter`.
+
+## [2026.11.22.409] - Foundation harness mapping records the operator's look decision
+Foundation harness mapping records the operator's look decision
+FOUNDATION_HARNESS_MAPPING.md: the current Palimpsest look stays (operator 79865); harnesses replace the drawing and behavior layer and Foundation absorbs the current style; calendar keeps the served intensity_band ramp (gap G8). No source changed.
+
+## [2026.11.22.408] - Foundation harness mapping specified
+Foundation harness mapping specified
+Added docs/FOUNDATION_HARNESS_MAPPING.md: how this repository receives Foundation, the file difference list against Visage core, and the mapping of every Palimpsest card and chart and every card, modal, table, button, input and well in the Palimpsest, Synapse and MyelinDrite pages to the existing Visage harnesses, with Foundation gaps and the wiring build order. docs/DESIGN.md A15 links it. No source changed.
+
+## [2026.11.22.407] - Palimpsest QuotasBoard, PipelineBoard, and ArchiveBoard migrated onto Foundation RecessedWell (#3666 R1)
+Palimpsest QuotasBoard, PipelineBoard, and ArchiveBoard migrated onto Foundation RecessedWell (#3666 R1)
+
+### Changed
+- `web/pages/palimpsest/src/boards/QuotasBoard.tsx`: replaced `provider quota buckets · latest reading`, provider status `999px` pill, and Claude/Codex live-limit `cortex-badge` pills with Foundation `RecessedWell` carrying animated icons (`evidence`, `working`/`attention`, `session`, `dateRange`) and tooltips from `config/help.config.json`; wired `DeckSection` `?` help (`deck_quotas`).
+- `web/pages/palimpsest/src/boards/PipelineBoard.tsx`: replaced count-tile `cortex-badge` pills with Foundation `RecessedWell` (`evidence` icon + tooltip) and wired `DeckSection` `?` help (`deck_pipeline`), removing the bare deck sentence from the page surface.
+- `web/pages/palimpsest/src/boards/ArchiveBoard.tsx`: replaced `corpus coverage` `cortex-badge` pill and session provider `999px` pill with Foundation `RecessedWell`.
+
+## [2026.11.22.406] - Palimpsest workspace strip, DetailModal, UsageBoard, SystemBoard, and board imports migrated onto Foundation RecessedWell (#3666 R1)
+Palimpsest workspace strip, DetailModal, UsageBoard, SystemBoard, and board imports migrated onto Foundation RecessedWell (#3666 R1)
+
+### Changed
+- `web/pages/palimpsest/src/PalimpsestWorkspace.tsx`: migrated top status-strip chips onto Foundation `RecessedWell` with semantic tones, animated icons (`working`/`idle`, `session`, `sync`, `tokens`, `completed`/`attention`), and below-positioned tooltips from `config/help.config.json`.
+- `web/pages/palimpsest/src/popouts/DetailModal.tsx`: placed modal header metadata in Foundation `RecessedWell` (`dateRange` icon + tooltip) and replaced table cell `999px` pill radius with `var(--cortex-radius-sm)`.
+- `web/pages/palimpsest/src/boards/UsageBoard.tsx`: split pricing coverage out of `Top models by cost` range into its own `coverage` well (`coverage` icon + amber tone + tooltip), replaced filter-bar range pill, KPI caption pills, and hero metadata/hint text with Foundation `RecessedWell`, and wired `DeckSection` `?` help (`deck_usage`).
+- `web/pages/palimpsest/src/boards/SystemBoard.tsx`: passed database name and migration count via `DeckSection` `meta` well and wired `deck_system` `?` help.
+- `web/pages/palimpsest/src/boards/{QuotasBoard.tsx,PipelineBoard.tsx,ArchiveBoard.tsx}`: wired Foundation `RecessedWell` imports ahead of pill-to-well replacement.
+
+## [2026.11.22.405] - Foundation canonical recessed well (.cortex-metric-pill + RecessedWell), animated dateRange/coverage icons, Synapse consolidation, and Palimpsest deck wells (#3666 R1)
+Foundation canonical recessed well (.cortex-metric-pill + RecessedWell), animated dateRange/coverage icons, Synapse consolidation, and Palimpsest deck wells (#3666 R1)
+
+### Changed
+- `foundation/frontend/src/core/components/DataSurfaces.css`: lifted the exact Efficiency-row recessed-well styles from `.cortex-metric-list .cortex-metric-pill` onto `.cortex-metric-pill` + `.cortex-tone--*` (built on `--cortex-panel-well`), adding interactive button states, `[data-icon-only]`, `[data-stacked]`, and hover/focus Foundation `.cortex-tooltip` presentation with `prefers-reduced-motion` and `prefers-contrast` guards.
+- `foundation/frontend/src/core/components/MetricList.css`: removed the superseded scoped `.cortex-metric-list .cortex-metric-pill` well duplicate so one Foundation well definition governs every page.
+- `foundation/frontend/src/core/components/RecessedWell.tsx`: added the shared Foundation `RecessedWell` React component wrapping `.cortex-metric-pill`, Foundation animated icons, and accessible hover/focus tooltips.
+- `foundation/frontend/src/core/components/icons/{VisageIcons.tsx,README.md,utility/dateRange.svg,utility/dateRange.still.svg,utility/coverage.svg,utility/coverage.still.svg}`: added animated `dateRange` and `coverage` utility icons (with `.still.svg` variants and `prefers-reduced-motion` guards) in Foundation's icon set.
+- `web/pages/synapse/src/icons/IconTip.tsx`, `web/pages/synapse/src/styles/icons.css`: retired Synapse's page-local `.synapse-icontip` well styles and switched `IconTip` to consume Foundation `.cortex-metric-pill[data-icon-only]`.
+- `web/pages/palimpsest/src/controls/DeckSection.tsx`, `src/data/types.ts`, `config/help.config.json`, `config/strings.json`: deleted page-local `wellSurface`/`wellInset`/`textWell` inline constants, moved deck range, separate coverage, status, note, and stacked metric wells onto Foundation `RecessedWell` with animated icons and `$well_tooltips` from `help.config.json`, moved bare deck explanatory sentences and Usage's `Some panels show examples.` out of the page surface into `?` help entries (`deck_usage`, `deck_quotas`, `deck_pipeline`, `deck_system`).
+- `docs/DESIGN.md`: recorded the one Foundation recessed-well rule, prohibition on page-local wells/pills and bare explanatory sentences, and Foundation animated icon/tooltip rules.
+
+## [2026.11.22.404] - Palimpsest charts: line markers drawn on every served point
+Palimpsest charts: line markers drawn on every served point
+Area chart series set showAllSymbol so ECharts no longer hides markers along part of a line; every served non-null point shows its marker and is clickable.
+
+## [2026.11.22.403] - Palimpsest: Pipeline text contained, orphan routes removed, drill and notes recorded
+Palimpsest: Pipeline text contained, orphan routes removed, drill and notes recorded
+Deck tile number wells ellipsize long served text (full text in the tooltip), which also removes the Pipeline horizontal scroll the unsliced ingest reason caused. The adapter last-error tag stays inside its card. The orphan tool-outcomes, hook-activity and usage-model-streams route entries are removed from api.json. NOT_SHOWN.md records the Cost by provider chart, the Token flow sankey and the drill level that waits on api.usage_day_models. DESIGN.md records the full-row deck, the wells and the bounded client grouping. The unused Quotas cliWindows local is removed.
+
+## [2026.11.22.402] - Palimpsest Usage: Cost by provider area chart and Token flow sankey restored, card text in wells, full-row deck
+Palimpsest Usage: Cost by provider area chart and Token flow sankey restored, card text in wells, full-row deck
+The Cost by provider area chart and the Token flow sankey are back on the card and in the modal. One bounded grouping module (src/controls/usageChartGrouping.ts) groups the served rows into aligned series and nodes with no arithmetic. Each provider has its own colour and only providers with priced rows get a line or legend entry. Clicking a cost point opens that provider-day's served row. Cost by provider and Top models help text now matches the capture. Card range and note text sit in recessed wells (the range well opens the card's source dialog and carries a tooltip) instead of pills. The Usage deck ends on full rows: Agent activity windows spans two columns at five columns, and the last card fills its row at four and two columns. Unused river chart kind removed.
+
+## [2026.11.22.401] - docs(palimpsest): NOT_SHOWN.md and DESIGN.md record the nine-card Usage deck, the removed cards and the ledger table in the Daily breakdown drill-down
+docs(palimpsest): NOT_SHOWN.md and DESIGN.md record the nine-card Usage deck, the removed cards and the ledger table in the Daily breakdown drill-down
+
+## [2026.11.22.400] - feat(palimpsest): remove the Tool outcomes, Hook activity and Model streams cards from Usage by operator order; Daily ledger is now the table inside the Daily breakdown drill-down; their specs, tiles, help entries, strings, route binding and types are removed
+feat(palimpsest): remove the Tool outcomes, Hook activity and Model streams cards from Usage by operator order; Daily ledger is now the table inside the Daily breakdown drill-down; their specs, tiles, help entries, strings, route binding and types are removed
+
+## [2026.11.22.399] - fix(palimpsest): peer-check fixes: tile previews only where rows exist, ranges read the served from and to dates, adapter and database tones neutral without served state, served timestamps and reasons shown unsliced, and NOT_SHOWN.md matches the current capture and page
+fix(palimpsest): peer-check fixes: tile previews only where rows exist, ranges read the served from and to dates, adapter and database tones neutral without served state, served timestamps and reasons shown unsliced, and NOT_SHOWN.md matches the current capture and page
+
+## [2026.11.22.398] - fix(palimpsest): System open alerts light is neutral because no served field carries an alert-set state, and NOT_SHOWN.md names the missing fields
+fix(palimpsest): System open alerts light is neutral because no served field carries an alert-set state, and NOT_SHOWN.md names the missing fields
+
+## [2026.11.22.397] - fix(palimpsest): Usage cost and flow modals show the served rows as tables with no client grouping, Quotas panels show the first served daily row and the served window index with no selection or join, and NOT_SHOWN.md matches the current capture and the page
+fix(palimpsest): Usage cost and flow modals show the served rows as tables with no client grouping, Quotas panels show the first served daily row and the served window index with no selection or join, and NOT_SHOWN.md matches the current capture and the page
+
+## [2026.11.22.396] - MyelinDrite Fleet now shows the served start time as served
+MyelinDrite Fleet now shows the served start time as served
+
+FORMAT.stamp is removed and the Fleet now tiles print first_tool_at exactly as the capture carries it. NOT_SHOWN.md records that a display-ready start-time field is requested from the Synapse agents route.
+
+## [2026.11.21.395] - fix(palimpsest): Quotas CLI usage chart renders every served item with its window label instead of filtering by window index in the client
+fix(palimpsest): Quotas CLI usage chart renders every served item with its window label instead of filtering by window index in the client
+
+## [2026.11.21.394] - MyelinDrite Fleet now shows the served start time as date and hour:minute
+MyelinDrite Fleet now shows the served start time as date and hour:minute
+
+Each agent tile prints first_tool_at as 2026-11-21 17:17, the date and hour:minute parts of the served local string taken as written through FORMAT.stamp. The served value is unchanged and the Fleet now help dialog still shows it in full.
+
+## [2026.11.21.393] - MyelinDrite launcher drops the unreachable run replay state
+MyelinDrite launcher drops the unreachable run replay state
+
+useLauncher no longer holds runStep, runKind, setRunning or the effect that reset the selection after a completed advisor run; none could change from its initial value. The launch run is read from one servedRun function that returns no run, because the showcase has no launch endpoint.
+
+## [2026.11.21.392] - fix(synapse): Advisor conversation surface restores the mockup's flex 3 1 420px basis
+fix(synapse): Advisor conversation surface restores the mockup's flex 3 1 420px basis
+
+## [2026.11.21.391] - fix(palimpsest): cost panels render served money as currency with thousands separators and two decimals, state priced and unpriced model coverage, and enum and column-name screen text reads as plain labels
+fix(palimpsest): cost panels render served money as currency with thousands separators and two decimals, state priced and unpriced model coverage, and enum and column-name screen text reads as plain labels
+
+## [2026.11.21.390] - NOT_SHOWN states that browser log records have no receiver on a static host
+NOT_SHOWN states that browser log records have no receiver on a static host
+
+The MyelinDrite gap inventory now says load failures and uncaught page errors are sent once to /api/client-log and dropped where only a static host serves the page.
+
+## [2026.11.21.389] - MyelinDrite page serves project keys unchanged, carries run display words, records load failures
+MyelinDrite page serves project keys unchanged, carries run display words, records load failures
+
+Project choices keep the configuration keys (name, icon, team, agents) from build_launcher_example.py through ChoiceDialog. Launch runs arrive with launch_title, launch_log_label, launch_term_label and launch_tone, so runView no longer maps launch_state. index.html records a failed version manifest or bundle load through the tslogger browser entry (src/loadFailure.ts, config/client-log.json), main.tsx starts browser logging and window error handlers, and NOT_SHOWN.md describes Launch and Resume as the static dialog and settings fill they are. The three launch selects carry name attributes. A contract test pins the project keys, run display fields and the load-failure hook.
+
+## [2026.11.21.388] - fix(palimpsest): Quotas Cap trend and Same-weekday notes and chart legends read as plain labels instead of raw column names and enum values
+fix(palimpsest): Quotas Cap trend and Same-weekday notes and chart legends read as plain labels instead of raw column names and enum values
+
+## [2026.11.21.387] - Palimpsest quota notes name the served fields, the status strip reads usage rows on every area, and the capture coverage notes match the page
+Palimpsest quota notes name the served fields, the status strip reads usage rows on every area, and the capture coverage notes match the page
+Cap trend and Same-weekday comparison notes name anthropic_week_percent_end and anthropic_week_percent_gain with prior_anthropic_week_percent_gain, plus the served coverage_state. The Quotas, Archive and System areas now load usage-daily-state so the header strip shows usage rows without visiting Usage first. NOT_SHOWN.md states which panels show captured values on each area and which stay not reported with the reason, including the 100 of 230 day capture of cap-forensics-daily.
+
+## [2026.11.21.386] - Source dialog key column sized to its longest key
+Source dialog key column sized to its longest key
+
+In a served record block the name column is as wide as its longest name and the names no longer break mid-word, so part_bytes reads whole.
+
+## [2026.11.21.385] - Source dialog shows a served list of records as stacked name and value rows
+Source dialog shows a served list of records as stacked name and value rows
+
+A served array of records now renders one recessed block per record with each field as a name and value pair, so it fits the Served value cell at any width and the fields table no longer scrolls sideways.
+
+## [2026.11.21.384] - Palimpsest chart click binding stays on one chart instance
+Palimpsest chart click binding stays on one chart instance
+
+ChartCanvas holds the click callback in a ref, so a parent re-render no longer disposes and re-creates the chart or its listener; the chart is rebuilt only when its spec or size mode changes. A drill click still opens the next level.
+
+## [2026.11.21.383] - Agent performance summary cards and leaderboard use Foundation icons with tooltips in recessed wells
+Agent performance summary cards and leaderboard use Foundation icons with tooltips in recessed wells
+The five summary cards show an icon and a status icon in wells with the served label, detail and state as the tooltip, and the value in a toned well. The leaderboard columns are icons with tooltips, each row and cell sits in the Efficiency well structure, and the provider is its icon with the provider name as the tooltip. A reusable IconTip well component and the glyph map are added under web/pages/synapse/src/icons.
+
+## [2026.11.21.382] - Source dialog renders served lists and records as formatted elements
+Source dialog renders served lists and records as formatted elements
+
+A served array of scalars shows as chips, an array of records as a small table in the served column order, and a record as name and value pairs, so MyelinDrite Instructions no longer prints prompt_parts as JSON. The close button reads Close from the shared component on every page. Pages hand the served value to the dialog unchanged.
+
+## [2026.11.21.381] - Bind Palimpsest SystemBoard claude alerts, ArchiveBoard corpus coverage, and QuotasBoard quota_limits
+Bind Palimpsest SystemBoard claude alerts, ArchiveBoard corpus coverage, and QuotasBoard quota_limits
+
+- web/pages/palimpsest/src/boards/QuotasBoard.tsx and src/controls/DeckSection.tsx: switch provider quota cards to provider-usage.json quota_limits.rows so Antigravity displays bucket_display_name matching used_percent and Claude displays both 5-hour and 7-day buckets, and add formatted status badge support on DeckSection tiles.
+- web/pages/palimpsest/src/boards/SystemBoard.tsx, config/api.json, and config/help.config.json: bind cli.json alerts.claude (10 rows) alongside token-check alerts with separate available badges and register claude-alerts route.
+- web/pages/palimpsest/src/boards/ArchiveBoard.tsx and src/data/types.ts: render corpus.json coverage lanes above Conversations and add Rule 0 types for quota limits, corpus coverage, and operations tables.
+
+## [2026.11.21.380] - Source dialog layout, MyelinDrite served values and design record
+Source dialog layout, MyelinDrite served values and design record
+
+The source dialog fields column no longer breaks field names, the request line wraps as one code block, and the fields table takes the wide column beside the source rail. Array and object values from the served sample are shown whole instead of cut at 80 characters. Every MyelinDrite help card now names its served sample rows in config/help.config.json, so its fields show served values. docs/DESIGN.md A15 records the dialog composition as a proposal for operator acknowledgment.
+
+## [2026.11.21.379] - Bind Palimpsest QuotasBoard forensics panels and add cache-busting asset and capture fetches
+Bind Palimpsest QuotasBoard forensics panels and add cache-busting asset and capture fetches
+
+- web/pages/palimpsest/src/boards/QuotasBoard.tsx, src/data/types.ts, and config/help.config.json: bind all five Cap forensics panels (Cap trend, Same-weekday comparison, Implied capacity with 4 of 12 incomplete completeness, Capture windows with 100 of 9,262 incomplete completeness, Claude /usage report from cli.json usage-latest.claude) and add Codex live limits strip from cli.json rate-limits-live.codex, removing all example tags.
+- web/pages/palimpsest/vite.config.ts, index.html, and src/data/captureLoader.ts: emit dist/version.json SHA-256 asset hashes, load palimpsest.css and palimpsest.js via ?v=<hash> with cache no-store, and fetch config/data/post_api/*.json with cache no-store so stale captures and bundles are never served on reload.
+
+## [2026.11.21.378] - Card help dialog redesigned once in Foundation
+Card help dialog redesigned once in Foundation
+
+The card help dialog is now one shared Foundation component, foundation/frontend/src/core/components/SourceDialog (with SourceDialog.css and useModalLayer). The panel leads with what the card shows and how to read it, lists the served fields as a table of field, meaning and served value, shows request and SQL view as code, filters as prose, freshness as a status, the calculation as a formula block and known issues as warning rows. Palimpsest and MyelinDrite open it; their page-local dialog markup and the dead MyelinDrite help styles are gone. Field values read the served sample row; a field the sample holds no value for reads not reported. MyelinDrite help entries gain a `sample` list of served row paths. No wording moved into code and no value is calculated.
+
+## [2026.11.21.377] - Bind Palimpsest UsageBoard panels to post_api captures and fix tile layout and calendar shading
+Bind Palimpsest UsageBoard panels to post_api captures and fix tile layout and calendar shading
+
+- web/pages/palimpsest/config/api.json and src/data/captureLoader.ts: register post_api captures and area routes for block-composition, agent-activity-windows, cap-forensics-daily/weekly/intervals, quota-capture-gaps, claude-usage-latest, claude-alerts, engine-commands, source-file-changes, source-keys, and usage-daily-by-lane/cost-by-provider.
+- web/pages/palimpsest/src/boards/UsageBoard.tsx and src/data/types.ts: bind Block composition to forensics.json block-composition (rose chart, total_blocks, block_share_percent, no example tag), add Agent activity windows panel from agent.json activity-windows, bind Cost by provider directly to post_api usage.json cost-by-provider and summary cost_usd (no hardcoded not reported), and add cache_savings_cache_read_tokens to Cache savings detail.
+- web/pages/palimpsest/src/controls/DeckSection.tsx, chartOptions.ts, DetailModal.tsx, and config/help.config.json: prevent mid-number wrapping and note truncation on deck tiles, set visualMap dimension 1 on calendar heatmap so intensity_band shades cells properly, render served returned/available/complete metadata in DetailModal, and mark blocks and activityWindows live in help.config.json.
+
+## [2026.11.21.376] - Inventory request and research fields
+Inventory request and research fields
+
+Record each mockup field with its source or missing-source disposition.
+
+## [2026.11.21.375] - Clarify popout footer comment
+Clarify popout footer comment
+
+Describe the footer without source provenance.
+
+## [2026.11.21.374] - Clarify unavailable list comment
+Clarify unavailable list comment
+
+Describe the current list state without source provenance.
+
+## [2026.11.21.373] - Clarify requests section comment
+Clarify requests section comment
+
+Describe the current section switch without source provenance.
+
+## [2026.11.21.372] - Fix resumed provider model sync in MyelinDrite launcher and verify precomputed instruction totals
+Fix resumed provider model sync in MyelinDrite launcher and verify precomputed instruction totals
+
+- web/pages/myelindrite/src/launcher/useLauncher.ts: add resolveModel guard inside update and set model and effort from providerByName(row.provider_name).agent_default_model in resumeSession so Ready to launch and the Model select always match the resumed provider's model.
+- web/pages/myelindrite/tests/pageContract.test.mjs: add contract test asserting every plan in config/data/example/launcher.json carries precomputed prompt_total_size, prompt_warning_label, and prompt_over_warning from build_launcher_example.py, all provider defaults exist in models, and InstructionsPanel performs no client math.
+
+## [2026.11.21.371] - Fix five MyelinDrite page Chrome findings in web/pages/myelindrite
+Fix five MyelinDrite page Chrome findings in web/pages/myelindrite
+
+- FleetNow.tsx and MyelinDriteWorkspace.css: stack provider and status/timestamp inside a single .cortex-agent-tile__meta (.md-fleet__tile-meta) block to prevent grid-area overlap, and tag the advisor row as advisor: example while tagging card provenance as post_api/agents.json.
+- help.config.json: update cards.fleet tag label and status text to reflect cards from post_api/agents.json and advisor line as example.
+- SessionHistory.tsx: remove duplicate example tag in header, leaving the single example tag rendered by CardHelpButton.
+- InstructionsPanel.tsx: default activePlan to launcherExample.advisor_plan so the four example instruction segments and header badge render on load with no client math.
+- ProgressPanel.tsx: fall back to launcherExample.advisor_plan.launch_stages so all five steps render in their not-started mockup state with no client timers.
+
 ## [2026.11.21.370] - Remove token division in formatTokens and replace Mist readable text with Steel across Palimpsest
 Remove token division in formatTokens and replace Mist readable text with Steel across Palimpsest
 
