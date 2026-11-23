@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { StatusIcon } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { RecessedWell } from '../../../../foundation/frontend/src/core/components/RecessedWell'
+import helpConfig from '../config/help.config.json'
 import strings from '../config/strings.json'
 import { ArchiveArea } from './boards/ArchiveBoard'
 import { PipelineArea } from './boards/PipelineBoard'
@@ -14,6 +15,7 @@ import { SourceDialog } from './popouts/SourceDialog'
 import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
 
 const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
+const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
 function readInitialArea(): AreaId {
   const param = new URLSearchParams(window.location.search).get('area')
@@ -128,7 +130,7 @@ export function PalimpsestWorkspace() {
         style={{
           display: 'flex',
           minHeight: '100vh',
-          backgroundColor: '#06060C',
+          backgroundColor: 'transparent',
           backgroundImage:
             'radial-gradient(ellipse at 82% 78%, rgba(155,107,255,0.13), transparent 52%), radial-gradient(ellipse at 22% 24%, rgba(155,107,255,0.10), transparent 46%)',
           color: '#D6D6E6',
@@ -157,11 +159,51 @@ export function PalimpsestWorkspace() {
               color: '#8A8AA8',
             }}
           >
-            <span className="cortex-tag" data-tone="ok">{health?.engine_state === 'running' && <span aria-hidden="true"><StatusIcon status="working" /></span>}{headerEngine}</span>
-            <span className="cortex-tag">{headerLastIndexed}</span>
-            <span className="cortex-tag" data-tone="frost">{headerGenerations}</span>
-            <span className="cortex-tag" data-tone="frost">{headerRows}</span>
-            <span className="cortex-tag" data-tone="warning">{headerStatus}</span>
+            <RecessedWell
+              tone="ok"
+              statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}
+              tooltip={wellTips.header_engine}
+              tipPos="below"
+              ariaLabel={`${headerEngine}. ${wellTips.header_engine ?? ''}`}
+            >
+              <span>{headerEngine}</span>
+            </RecessedWell>
+            <RecessedWell
+              tone="quiet"
+              utilityIcon="session"
+              tooltip={wellTips.header_tick}
+              tipPos="below"
+              ariaLabel={`${headerLastIndexed}. ${wellTips.header_tick ?? ''}`}
+            >
+              <span>{headerLastIndexed}</span>
+            </RecessedWell>
+            <RecessedWell
+              tone="frost"
+              utilityIcon="sync"
+              tooltip={wellTips.header_generations}
+              tipPos="below"
+              ariaLabel={`${headerGenerations}. ${wellTips.header_generations ?? ''}`}
+            >
+              <span>{headerGenerations}</span>
+            </RecessedWell>
+            <RecessedWell
+              tone="frost"
+              utilityIcon="tokens"
+              tooltip={wellTips.header_rows}
+              tipPos="below"
+              ariaLabel={`${headerRows}. ${wellTips.header_rows ?? ''}`}
+            >
+              <span>{headerRows}</span>
+            </RecessedWell>
+            <RecessedWell
+              tone={health?.degraded ? 'warning' : 'ok'}
+              statusIcon={health?.degraded ? 'attention' : 'completed'}
+              tooltip={wellTips.header_capture}
+              tipPos="below"
+              ariaLabel={`${headerStatus}. ${wellTips.header_capture ?? ''}`}
+            >
+              <span>{headerStatus}</span>
+            </RecessedWell>
             <span style={{ flex: 1 }} />
             <button
               type="button"

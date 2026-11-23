@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import helpConfig from '../../config/help.config.json'
 import strings from '../../config/strings.json'
-import { copyPlainText, formatCount, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
+import { copyPlainText, formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
-import type { CaptureEnvelope, ChartOrModalSpec, CortexSessionRow } from '../data/types'
+import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
+
+const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
 const SRC_COLOR: Record<string, string> = {
   anthropic: T.s1,
@@ -40,6 +44,11 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const sessions = useMemo(
     () => (envelope && Array.isArray(envelope.rows) ? envelope.rows : []),
     [envelope],
+  )
+  const coverageEnvelope = apiData['corpus-coverage'] as CaptureEnvelope<CorpusCoverageRow> | undefined
+  const coverageRows = useMemo(
+    () => (coverageEnvelope && Array.isArray(coverageEnvelope.rows) ? coverageEnvelope.rows : []),
+    [coverageEnvelope],
   )
 
   const trimmedQuery = query.trim().toLowerCase()
@@ -128,6 +137,53 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   return (
     <main style={{ padding: '24px 28px 48px', display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '1560px', width: '100%' }}>
       <PageHeader title={strings.screens.archive.title} description={strings.screens.archive.description} />
+      {coverageRows.length > 0 && (
+        <section aria-label="Corpus coverage" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
+            <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.corpus_coverage}>
+              <span>corpus coverage · {formatCount(coverageEnvelope?.returned)} lanes</span>
+            </RecessedWell>
+            <span style={{ flex: 1 }} />
+            <button
+              type="button"
+              className="cortex-button"
+              data-slot="button"
+              data-variant="quiet"
+              data-size="small"
+              onClick={() => onOpenSource('count_conversations')}
+              aria-label="What corpus coverage shows and where it comes from"
+            >
+              <span className="cortex-button__face">?</span>
+            </button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+            {coverageRows.map(lane => (
+              <div
+                key={lane.source}
+                className="cortex-well"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--cortex-space-xs)',
+                  padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
+                  fontFamily: 'var(--cortex-font-mono)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: 'var(--cortex-text-data)', color: 'var(--cortex-panel-ink)' }}>{lane.source}</span>
+                  <RecessedWell tone="quiet"><span>{formatLabel(lane.kind)}</span></RecessedWell>
+                </div>
+                <span style={{ fontSize: '1.125rem', fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-data-frost)' }}>
+                  {formatCount(lane.records)} records
+                </span>
+                <RecessedWell tone="quiet" utilityIcon="dateRange">
+                  <span>{formatCount(lane.files)} files{lane.first_local_date && lane.last_local_date ? ` · ${lane.first_local_date} → ${lane.last_local_date}` : ''}</span>
+                </RecessedWell>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <section
           aria-label="Conversations"
@@ -145,14 +201,12 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
           }}
         >
           <div
+            className="cortex-well"
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '0 10px',
-              borderRadius: '3px',
-              background: 'linear-gradient(155deg, #06060C, #0E0E16)',
-              boxShadow: 'inset 0 2px 8px rgba(6,6,12,0.9), 0 1px 0 rgba(214,214,230,0.1)',
+              gap: 'var(--cortex-space-sm)',
+              padding: '0 var(--cortex-space-sm)',
             }}
           >
             <span aria-hidden="true" style={{ color: '#8A8AA8' }}>⌕</span>
@@ -238,7 +292,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               ))}
             </div>
             <span style={{ flex: 1 }} />
-            <span style={{ color: '#ADA9C4' }}>{resultLine}</span>
+            <RecessedWell tone="quiet"><span>{resultLine}</span></RecessedWell>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', maxHeight: '620px', overflowY: 'auto' }}>
             {visibleSessions.slice(0, 50).map((c, idx) => {
@@ -270,7 +324,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                     style={{
                       fontSize: '0.875rem',
                       lineHeight: 1.4,
-                      color: '#D6D6E6',
+                      color: 'var(--cortex-text-primary)',
                       display: '-webkit-box',
                       WebkitBoxOrient: 'vertical',
                       WebkitLineClamp: 2,
@@ -279,23 +333,23 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   >
                     {c.session_id ?? NOT_REPORTED}
                   </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: '#8A8AA8' }}>
-                    <span style={{ padding: '0 7px', borderRadius: '999px', background: '#1B0F2E', color: srcColor }}>
-                      {c.last_provider ?? NOT_REPORTED}
-                    </span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>
+                    <RecessedWell tone="violet" style={{ color: srcColor }}>
+                      <span>{c.last_provider ?? NOT_REPORTED}</span>
+                    </RecessedWell>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
                       {c.cwd ?? NOT_REPORTED}
                     </span>
                     <span style={{ flex: 1 }} />
-                    <span style={{ whiteSpace: 'nowrap' }}>{c.first_local_date ?? NOT_REPORTED}</span>
+                    <RecessedWell tone="quiet"><span>{c.first_local_date ?? NOT_REPORTED}</span></RecessedWell>
                   </span>
                 </button>
               )
             })}
             {visibleSessions.length === 0 && (
-              <span style={{ padding: '12px 10px', fontSize: '0.875rem', color: '#8A8AA8' }}>
-                No conversation matches. Clear a filter or the search.
-              </span>
+              <RecessedWell tone="quiet">
+                <span>No conversation matches. Clear a filter or the search.</span>
+              </RecessedWell>
             )}
           </div>
         </section>
@@ -315,13 +369,13 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <h2 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.4, color: '#ECE6FF' }}>
+            <div style={{ flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
+              <h2 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.4, color: 'var(--cortex-panel-ink)' }}>
                 {selected?.session_id ?? NOT_REPORTED}
               </h2>
-              <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: '#8A8AA8' }}>
-                {readerMeta}
-              </span>
+              <RecessedWell tone="quiet" utilityIcon="evidence" style={{ alignSelf: 'flex-start' }}>
+                <span>{readerMeta}</span>
+              </RecessedWell>
             </div>
             <div style={{ display: 'flex', gap: '6px' }}>
               <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={copySummary}>
@@ -369,11 +423,11 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 boxShadow: `inset 2px 0 0 ${T.steel}`,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem' }}>
-                <span style={{ textTransform: 'uppercase', letterSpacing: '0.06em', color: T.steel }}>blocks</span>
-                <span style={{ padding: '0 7px', borderRadius: '2px', background: '#1F1F2B', color: '#ADA9C4' }}>{NOT_REPORTED}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)' }}>
+                <span style={{ textTransform: 'uppercase', letterSpacing: 'var(--cortex-tracking-label)', color: 'var(--cortex-steel)' }}>blocks</span>
+                <RecessedWell tone="quiet"><span>{NOT_REPORTED}</span></RecessedWell>
                 <span style={{ flex: 1 }} />
-                <span style={{ color: 'var(--cortex-steel)' }}>{selected?.last_ts ?? NOT_REPORTED}</span>
+                <RecessedWell tone="quiet" utilityIcon="session"><span>{selected?.last_ts ?? NOT_REPORTED}</span></RecessedWell>
                 <button
                   type="button"
                   className="cortex-button"
@@ -385,7 +439,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   <span className="cortex-button__face">{copied === 'b0' ? 'copied ✓' : 'copy'}</span>
                 </button>
               </div>
-              <div style={{ fontFamily: SANS, fontSize: '0.9375rem', lineHeight: 1.6, color: '#ADA9C4', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+              <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: SANS, fontSize: 'var(--cortex-text-body)', lineHeight: 1.6, color: 'var(--cortex-steel-bright)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                 Message block bodies: {NOT_REPORTED} (captured corpus-cortex-sessions carries session metadata and counts only).
               </div>
             </article>
@@ -401,13 +455,13 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   boxShadow: `inset 2px 0 0 ${T.s1}`,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem' }}>
-                  <span style={{ textTransform: 'uppercase', letterSpacing: '0.06em', color: T.s1 }}>session metadata</span>
-                  <span style={{ padding: '0 7px', borderRadius: '2px', background: '#1F1F2B', color: '#ADA9C4' }}>{selected.last_model ?? NOT_REPORTED}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)' }}>
+                  <span style={{ textTransform: 'uppercase', letterSpacing: 'var(--cortex-tracking-label)', color: 'var(--cortex-data-frost)' }}>session metadata</span>
+                  <RecessedWell tone="quiet"><span>{selected.last_model ?? NOT_REPORTED}</span></RecessedWell>
                   <span style={{ flex: 1 }} />
-                  <span style={{ color: 'var(--cortex-steel)' }}>{selected.first_ts ?? NOT_REPORTED}</span>
+                  <RecessedWell tone="quiet" utilityIcon="session"><span>{selected.first_ts ?? NOT_REPORTED}</span></RecessedWell>
                 </div>
-                <div style={{ fontFamily: MONO, fontSize: '0.8125rem', lineHeight: 1.6, color: '#D6D6E6', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: MONO, fontSize: 'var(--cortex-text-data)', lineHeight: 1.6, color: 'var(--cortex-text-primary)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                   {`cwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
                 </div>
               </article>
