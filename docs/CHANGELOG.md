@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.23.545] - fix(foundation): keep the recessed-well tooltip inside narrow dialogs
+fix(foundation): keep the recessed-well tooltip inside narrow dialogs
+
+The Foundation recessed-well tooltip now wins its own width rule against the shared tooltip base: the well tip selector is scoped to the pill and caps at min(36ch, calc(100vw - 6rem)), so at 375px the meta tip stays inside the dialog scroller instead of widening it as a hidden element. No page-local well style is added. The same change carries the last of the #3679 rework documentation: NOT_SHOWN.md and help.config.json now state that the Claude usage breakdown shows every served window. The #3679 harness verifies all 36 window_items and 10 window_behaviors rows, the open meta tooltip at 375, no horizontal scroll in the dialog at 1440/1024/768/375, and a clean console.
+
+## [2026.11.23.544] - fix(palimpsest): show every served Claude usage window with Foundation wells
+fix(palimpsest): show every served Claude usage window with Foundation wells
+
+Rework of #3679 from both raven verdicts. The Claude usage breakdown dialog now renders every served row instead of only the first window: all 36 window_items and 10 window_behaviors from the capture, sectioned by the served window_index and dimension values with the served window_label in the title, in served order. Section rows are the served interfaces unchanged (member_name, percent, dimension, behavior_code, bucket_key, window_label); the label and share_percent rekeys are removed and no row is filtered out. The card headline and three tile numbers read the first served rows in served order without a dimension filter. The section rows and share bars now use the Foundation RecessedWell and Meter components with tokens; the page-local row surface and its literal colors, spacing and radii are gone. The completeness line remains the window_items envelope and is now truthful because all 36 item rows render.
+
+## [2026.11.23.543] - List the Claude usage breakdown in the Usage ten-card summary
+List the Claude usage breakdown in the Usage ten-card summary
+
+config/data/NOT_SHOWN.md now names ten Usage cards with Claude usage breakdown included and describes what it shows, and it records that Daily breakdown and Top models by cost end at their charts with no drill-down (operator 80375), replacing the stale daily-ledger claim. Peer-check gap closed on #3679.
+
 ## [2026.11.23.542] - Verify the launcher zombie guard on the live process table
 Verify the launcher zombie guard on the live process table
 
