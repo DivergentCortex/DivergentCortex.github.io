@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img"><title>Divergent Cortex — Clean full-color icon</title><desc>Source-traced outer doorway, asymmetrically recessed inner doorway, and diagonal projecting ramp. No environmental scene.</desc>
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343044"/><stop offset=".42" stop-color="#211b30"/><stop offset="1" stop-color="#100d19"/></linearGradient>
+ <linearGradient id="lintel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#676076"/><stop offset=".4" stop-color="#393246"/><stop offset="1" stop-color="#1c142a"/></linearGradient>
+ <linearGradient id="right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#33273e"/><stop offset="1" stop-color="#15111e"/></linearGradient>
+ <linearGradient id="depth" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#201a2a"/><stop offset="1" stop-color="#0a0910"/></linearGradient>
+ <linearGradient id="violet-left" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#433363"/><stop offset=".55" stop-color="#8f65c5"/><stop offset="1" stop-color="#e5d5ff"/></linearGradient>
+ <linearGradient id="violet-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#684992"/><stop offset=".7" stop-color="#bc9deb"/><stop offset="1" stop-color="#eee1ff"/></linearGradient>
+ <linearGradient id="violet-right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#eee1ff"/><stop offset=".5" stop-color="#aa83dd"/><stop offset="1" stop-color="#4b346b"/></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63422e"/><stop offset=".5" stop-color="#a36135"/><stop offset="1" stop-color="#40281f"/></linearGradient>
+ <linearGradient id="amber-left" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bb632b"/><stop offset="1" stop-color="#ffdb8c"/></linearGradient>
+ <linearGradient id="amber-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e99845"/><stop offset="1" stop-color="#ffe6a9"/></linearGradient>
+ <linearGradient id="amber-right" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe4a5"/><stop offset="1" stop-color="#dc7828"/></linearGradient>
+ <linearGradient id="ramp" gradientUnits="userSpaceOnUse" x1="536" y1="905" x2="675" y2="1024"><stop stop-color="#e8a150"/><stop offset=".25" stop-color="#a66d40"/><stop offset=".56" stop-color="#504047"/><stop offset="1" stop-color="#6d5e86"/></linearGradient>
+</defs>
+<g id="canonical-mark" transform="translate(10.65 -37.875) scale(1.05)">
+<path id="outer-depth" d="M 797,131 L 831,229 L 831,1075 L 799,1084 Z" fill="#332442" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-left" d="M 290,214 L 382,315 L 381,1074 L 286,1075 Z" fill="#493258" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-lintel" d="M 290,214 L 797,131 L 695,270 L 382,315 Z" fill="#644879" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-right" d="M 695,270 L 797,131 L 799,1084 L 695,1080 Z" fill="#402c50" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-reveal-left" d="M 382,315 L 420,345 L 419,1040 L 381,1074 Z" fill="url(#violet-left)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-reveal-top" d="M 382,315 L 695,270 L 684,312 L 420,345 Z" fill="url(#violet-top)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="outer-reveal-right" d="M 695,270 L 684,312 L 684,1050 L 695,1080 Z" fill="url(#violet-right)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="ramp-side" d="M 496,901 L 496,1009 L 673,1046 Z" fill="#493653" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-left" d="M 496,670 L 522,714 L 520,903 L 496,901 Z" fill="#b86e34" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-lintel" d="M 496,670 L 607,725 L 591,742 L 522,714 Z" fill="#da8e43" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-right" d="M 607,725 L 607,912 L 591,911 L 591,742 Z" fill="#b87538" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-reveal-left" d="M 522,714 L 525,725 L 523,902 L 520,903 Z" fill="#ffc877" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-reveal-top" d="M 522,714 L 591,742 L 578,747 L 525,725 Z" fill="#ffd69a" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="inner-reveal-right" d="M 591,742 L 591,911 L 578,907 L 578,747 Z" fill="#ffc877" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path id="ramp-top" d="M 496,901 L 588,912 L 684,958 L 673,1046 Z" fill="url(#ramp)" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</g></svg>
