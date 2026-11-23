@@ -1,0 +1,1224 @@
+{
+  "transparent_pngs_checked": 120,
+  "vector_masters_checked": 12,
+  "assertions": [
+    "All stated dimensions match",
+    "RGBA alpha exists",
+    "All four outer borders and corners have alpha zero",
+    "Wide side margins are fully transparent",
+    "Monochrome nontransparent pixels use only the declared RGB color, including antialiased fringes",
+    "SVG masters contain real path geometry and no embedded raster image",
+    "Flat, monochrome, wireframe, outline and glyph masters contain no gradients"
+  ],
+  "visual_review": [
+    "Source contours compared against source-geometry-overlay.jpg",
+    "Large mark and wireframe reviewed on contrasting surfaces",
+    "16, 24 and 32 px glyphs inspected on the native-pixel contact sheet"
+  ],
+  "limits": [
+    "Recognition at 16 px depends on display contrast. The inner aperture is subpixel and does not retain architectural detail. The large frame, small inner-door feature and diagonal ramp remain the intended hierarchy.",
+    "SVG dimensions are traced manually from the supplied raster; obscured surfaces are minimally reconstructed. No original CAD/vector source was available."
+  ],
+  "files": [
+    {
+      "file": "full-color/divergent-cortex-mark-dimensional.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-dimensional-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-dimensional-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-dimensional-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-dimensional-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-dimensional-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-dimensional-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-dimensional-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-dimensional-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-dimensional-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "full-color/divergent-cortex-mark-color.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-color-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-color-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-color-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-color-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-color-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-color-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-color-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-color-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-color-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "flat/divergent-cortex-mark-flat.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-flat-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-flat-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-flat-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-flat-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-flat-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-flat-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-flat-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-flat-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-flat-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "monochrome/white/divergent-cortex-mark-white.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-white-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-white-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-white-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-white-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-white-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-white-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-white-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-white-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-white-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "monochrome/black/divergent-cortex-mark-black.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-black-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-black-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-black-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-black-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-black-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-black-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-black-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-black-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-black-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "wireframe/white/divergent-cortex-mark-wireframe-white.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-wireframe-white-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-wireframe-white-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-wireframe-white-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-wireframe-white-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-wireframe-white-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-wireframe-white-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-wireframe-white-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-wireframe-white-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-wireframe-white-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "wireframe/black/divergent-cortex-mark-wireframe-black.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-wireframe-black-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-wireframe-black-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-wireframe-black-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-wireframe-black-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-wireframe-black-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-wireframe-black-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-wireframe-black-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-wireframe-black-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-wireframe-black-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "outline/divergent-cortex-mark-outline.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-outline-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-outline-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-outline-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-outline-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-outline-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-outline-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-outline-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-outline-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-outline-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "outline/divergent-cortex-mark-outline-black.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-mark-outline-black-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-mark-outline-black-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-mark-outline-black-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-mark-outline-black-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-mark-outline-black-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-mark-outline-black-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-mark-outline-black-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-mark-outline-black-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-mark-outline-black-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "glyph/divergent-cortex-glyph.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-glyph-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-glyph-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-glyph-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-glyph-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-glyph-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-glyph-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-glyph-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-glyph-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-glyph-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "glyph/divergent-cortex-glyph-white.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-glyph-white-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-glyph-white-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-glyph-white-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-glyph-white-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-glyph-white-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-glyph-white-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-glyph-white-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-glyph-white-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-glyph-white-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "glyph/divergent-cortex-glyph-black.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/16/divergent-cortex-glyph-black-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/24/divergent-cortex-glyph-black-24.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/32/divergent-cortex-glyph-black-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/48/divergent-cortex-glyph-black-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/64/divergent-cortex-glyph-black-64.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/128/divergent-cortex-glyph-black-128.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/256/divergent-cortex-glyph-black-256.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/512/divergent-cortex-glyph-black-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    },
+    {
+      "file": "icons/1024/divergent-cortex-glyph-black-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "border_alpha": 0,
+      "status": "pass"
+    }
+  ]
+}
