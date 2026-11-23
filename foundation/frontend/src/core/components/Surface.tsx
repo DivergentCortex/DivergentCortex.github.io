@@ -1,0 +1,40 @@
+import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react'
+import './Surface.css'
+
+interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
+  title?: ReactNode
+  actions?: ReactNode
+  /** Stays under the body when the body scrolls, e.g. a selection summary or a composer. */
+  footer?: ReactNode
+  /** The body scrolls while the header and footer stay put. The card then fills the height its parent gives it. */
+  scroll?: boolean
+  /** An identity colour drawn as a line along the top edge, normally var(--cortex-project-*). */
+  accent?: string
+  /** Sits between the header and the body and does not scroll with the body, e.g. a batch action bar. */
+  toolbar?: ReactNode
+  /** The scrolling body element, for a list that keeps its newest row in view. */
+  bodyRef?: Ref<HTMLDivElement>
+}
+
+/** The raised panel, for content that is not a workspace section: columns, lanes and other free-standing cards. */
+export function Card({ title, actions, footer, scroll = false, accent, toolbar, bodyRef, children, className = '', style, ...props }: CardProps) {
+  const accentStyle = accent ? { ...style, '--card-accent': accent } as CSSProperties : style
+  return (
+    <section {...props} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
+      {(title || actions) && (
+        <div className="cortex-card__head">
+          {title && <h2 className="cortex-card__title">{title}</h2>}
+          {actions && <div className="cortex-card__actions">{actions}</div>}
+        </div>
+      )}
+      {toolbar && <div className="cortex-card__toolbar">{toolbar}</div>}
+      <div ref={bodyRef} className="cortex-card__body">{children}</div>
+      {footer && <div className="cortex-card__foot">{footer}</div>}
+    </section>
+  )
+}
+
+/** The recessed surface that holds inputs, segmented controls and action bars. */
+export function Well({ className = '', ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={`cortex-well ${className}`} />
+}

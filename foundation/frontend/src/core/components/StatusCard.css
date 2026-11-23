@@ -8,6 +8,7 @@
   padding: var(--cortex-space-lg);
   border-radius: var(--cortex-radius-panel);
   background: var(--cortex-panel-surface);
+  backdrop-filter: var(--cortex-panel-backdrop);
   box-shadow: var(--cortex-panel-depth);
 }
 
