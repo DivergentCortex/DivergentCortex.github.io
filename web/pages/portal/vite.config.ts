@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
 
-const portalArtwork = new URL('../../../assets/portal-master.png', import.meta.url).pathname
+const portalArtwork = new URL('../../../brand-media/site/portal-master.png', import.meta.url).pathname
 
 export default defineConfig({
   base: './',
@@ -37,6 +37,11 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    lib: { entry: 'src/main.tsx', formats: ['es'], fileName: () => 'portal.js', cssFileName: 'portal' },
+    lib: {
+      entry: { portal: 'src/main.tsx', 'browser-logger': '../../../_modules/ts/tslogger/dist/browser.js' },
+      formats: ['es'],
+      fileName: (_format, entryName) => entryName + '.js',
+      cssFileName: 'portal',
+    },
   },
 })
