@@ -1,6 +1,7 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import { Layers } from 'lucide-react'
 import { ArrivalVeil } from './ArrivalVeil'
+import { Backdrop } from './Backdrop'
 import './AppShell.css'
 
 declare global {
@@ -41,6 +42,7 @@ export function AppShell({ siteName, pages, activePath, onNavigate, children, co
   }, [activePath, pages])
   return (
     <div className="app-shell">
+      <Backdrop dim />
       <a className="app-shell__skip" href="#workspace">Skip to workspace</a>
       <header className="app-shell__header">
         <span className="app-shell__brand"><span className="app-shell__mark"><Layers aria-hidden="true" /></span>{siteName}</span>

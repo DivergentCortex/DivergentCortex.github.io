@@ -5,7 +5,7 @@
 .cortex-workspace__heading p { max-width: 65ch; color: var(--cortex-steel-bright); }
 .cortex-workspace h2, .cortex-workspace__section > h3 { margin: 0; font: 400 var(--cortex-text-panel-title)/var(--cortex-leading-heading) var(--cortex-font-display, var(--cortex-font-sans)); letter-spacing: 0.02em; color: var(--cortex-panel-ink); }
 /* A section is a panel: a translucent raised card over the backdrop, with its title in the display face, a mono caption and optional actions. */
-.cortex-workspace__section { display: flex; min-width: 0; flex-direction: column; align-self: start; gap: var(--cortex-space-md); padding: var(--cortex-space-lg); border-radius: var(--cortex-radius-panel); background: var(--cortex-panel-surface); box-shadow: var(--cortex-panel-depth); }
+.cortex-workspace__section { display: flex; min-width: 0; flex-direction: column; align-self: start; gap: var(--cortex-space-md); padding: var(--cortex-space-lg); border-radius: var(--cortex-radius-panel); background: var(--cortex-panel-surface); backdrop-filter: var(--cortex-panel-backdrop); box-shadow: var(--cortex-panel-depth); }
 .cortex-workspace__section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cortex-space-md); }
 .cortex-workspace__section-titles { display: grid; min-width: 0; gap: var(--cortex-hairline); }
 .cortex-workspace__section-caption { color: var(--cortex-steel); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); }

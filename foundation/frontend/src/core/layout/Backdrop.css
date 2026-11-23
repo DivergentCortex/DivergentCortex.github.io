@@ -1,4 +1,4 @@
-/* The shared scene behind every page, cut from one master artwork. Sits beneath its parent's content; the parent is positioned and isolated. */
+/* The shared scene behind every page: the beyond-the-portal film over its poster still. Sits beneath its parent's content; the parent is positioned and isolated. */
 .cortex-backdrop {
   --backdrop-light: var(--cortex-door-light-threshold);
   position: absolute;
@@ -12,60 +12,25 @@
 .cortex-backdrop[data-light='verdant'] { --backdrop-light: var(--cortex-door-light-verdant); }
 .cortex-backdrop[data-light='sodium'] { --backdrop-light: var(--cortex-door-light-sodium); }
 
-.cortex-backdrop__atmosphere,
-.cortex-backdrop__floor,
-.cortex-backdrop__pillars-left,
-.cortex-backdrop__pillars-right { background-image: url('./backdrop.png'); background-repeat: no-repeat; }
-
 .cortex-backdrop__atmosphere {
   position: absolute;
   inset: -8%;
-  background-position: center 40%;
-  background-size: cover;
+  background: var(--backdrop-artwork) center 40% / cover no-repeat;
   filter: blur(28px) brightness(0.5) saturate(1.25);
   transform: scale(1.15);
 }
-.cortex-backdrop__atmosphere::after {
-  content: '';
+
+/* The poster is the still the film plays over, and what stays when the film does not play. */
+.cortex-backdrop__still,
+.cortex-backdrop__film {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 40%, color-mix(in srgb, var(--cortex-void) 70%, transparent) 85%, var(--cortex-void));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
-.cortex-backdrop__floor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 34%;
-  background-position: center bottom;
-  background-size: 100% auto;
-  filter: blur(2px) brightness(0.75);
-  mask-image: linear-gradient(to bottom, transparent, #000 45%);
-}
-
-.cortex-backdrop__pillars-left,
-.cortex-backdrop__pillars-right {
-  position: absolute;
-  bottom: 6%;
-  height: 64%;
-  filter: brightness(0.95) blur(0.6px);
-  mask-composite: intersect;
-}
-.cortex-backdrop__pillars-left {
-  left: 3%;
-  aspect-ratio: 175 / 380;
-  background-size: 400% auto;
-  background-position: 0% 68.7%;
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, #000 70%, transparent);
-}
-.cortex-backdrop__pillars-right {
-  right: 3%;
-  aspect-ratio: 155 / 380;
-  background-size: 451.6% auto;
-  background-position: 100% 68.7%;
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to left, #000 70%, transparent);
-}
+.cortex-backdrop__still { background: var(--backdrop-poster) center / cover no-repeat; }
+.cortex-backdrop[data-film='still'] .cortex-backdrop__film { display: none; }
 
 .cortex-backdrop__fog {
   position: absolute;
@@ -85,12 +50,12 @@
   to { transform: translate3d(6%, -1%, 0); }
 }
 
-/* Dense pages sit over a darker scene. */
+/* Dense pages sit under a layer of the void; its share is one token. */
 .cortex-backdrop[data-dim]::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--cortex-void) 58%, transparent);
+  background: color-mix(in srgb, var(--cortex-void) var(--cortex-backdrop-dim), transparent);
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {

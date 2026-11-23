@@ -47,7 +47,7 @@ class CortexAppShell extends HTMLElement {
       <div class="app-shell" data-light="${door ? esc(door.light) : ''}">
         <a class="app-shell__skip" href="#workspace">Skip to workspace</a>
         <header class="app-shell__header">
-          <button type="button" class="app-shell__brand" aria-expanded="true" aria-controls="site-nav" data-site-toggle="" title="Show or hide the site navigation"><span class="app-shell__mark"><img class="cortex-brand-mark" src="${CORE}components/brand-mark.png" alt="" aria-hidden="true" draggable="false"></span>${esc(this.site.site.name)}<span class="app-shell__brand-caret" aria-hidden="true"></span></button>
+          <button type="button" class="app-shell__brand" aria-expanded="true" aria-controls="site-nav" data-site-toggle="" title="Show or hide the site navigation"><span class="app-shell__mark"><img class="cortex-brand-mark" src="${root}brand-media/site/brand-mark.png" alt="" aria-hidden="true" draggable="false"></span>${esc(this.site.site.name)}<span class="app-shell__brand-caret" aria-hidden="true"></span></button>
           <nav class="app-shell__doors" aria-label="Projects">
             ${doors.map((d) => `<a class="app-shell__door" data-light="${esc(d.light)}" href="${at(d.href || '#')}"${d.id === cur ? ' aria-current="location"' : ''}><span class="app-shell__door-name">${esc(d.display_name)}</span></a>`).join('')}
           </nav>
