@@ -6,8 +6,9 @@
   "cards": {
     "fleet": {
       "title": "Fleet now",
-      "status": "Captured from Synapse list_project_agents(project_path, only_online=true) on 2026-11-21 17:30 (config/data/post_api/agents.json). Not live: the showcase does not poll Synapse.",
-      "tag": { "label": "captured", "tone": "frost" },
+      "sample": ["post_api_agents.agents.0"],
+      "status": "Five agent cards captured from Synapse list_project_agents(project_path, only_online=true) on 2026-11-21 17:30 (config/data/post_api/agents.json). Advisor line uses example input from config/data/example/launcher.json. Not live.",
+      "tag": { "label": "cards: post_api/agents.json · advisor: example", "tone": "frost" },
       "shows": "Captured agent rows and an independent example advisor card.",
       "read": "The agent tiles show the captured persona, activity, status, model provider and first tool time. The advisor card is example input, not live.",
       "route": null,
@@ -27,6 +28,7 @@
     },
     "launch": {
       "title": "Launch",
+      "sample": ["example_launcher.launcher.projects.0", "example_launcher.launcher.providers.0", "example_launcher.launcher", "example_launcher.plans.career-vulture.agent_choices.0"],
       "status": "Projects and agents are read from the served config files. Providers, models, effort levels and execution modes are the example launcher response.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "The launch settings: the advisor provider or the project, agent and provider steps, then model, effort, execution mode and the option switches.",
@@ -48,6 +50,7 @@
     },
     "log": {
       "title": "Launch log",
+      "sample": ["example_launcher.launch_runs.advisor.0", "example_launcher.launch_runs.advisor.0.log_lines.0"],
       "status": "Example data: the log is an example launch written by the stand-in endpoint, not a line from logs/srv.launcher_*.log.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "The launcher's log for the current launch, one line per entry with its time, severity and message.",
@@ -67,6 +70,7 @@
     },
     "ready": {
       "title": "Ready to launch",
+      "sample": ["example_launcher.advisor_plan"],
       "status": "Example data: sizes and counts come from the example launch plan.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "Whether the project, agent, provider and instructions are chosen, and the one Launch control.",
@@ -85,6 +89,7 @@
     },
     "instructions": {
       "title": "Instructions",
+      "sample": ["example_launcher.advisor_plan"],
       "status": "Example data: part sizes are example values, not the real baseline and append files.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "The composed instructions for the launch as a bar of its four parts: baseline, project append, agent identity and launch context.",
@@ -103,6 +108,7 @@
     },
     "progress": {
       "title": "Launch progress",
+      "sample": ["example_launcher.launch_runs.advisor.0", "example_launcher.launch_runs.advisor.0.stages.0"],
       "status": "Example data: stages come from the example launch plan and an example run.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "The five launch stages: identity enrolled, instructions composed, terminal opened, provider started, on the Synapse fleet.",
@@ -122,6 +128,7 @@
     },
     "history": {
       "title": "Session history",
+      "sample": ["example_launcher.launcher.sessions.0"],
       "status": "Example inputs, not live. Resume rows are independent of the captured fleet rows.",
       "tag": { "label": "example", "tone": "warning" },
       "shows": "Recent seats with their agent, provider, project, start time and state, each with a Resume button.",

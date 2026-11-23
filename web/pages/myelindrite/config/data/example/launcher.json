@@ -65,259 +65,517 @@
   "projects": [
    {
     "project_slug": "career-vulture",
-    "project_icon_file": "career-vulture",
+    "name": "Career Vulture",
+    "icon": "img/Myelindrite_Project_Media/icons/512/career-vulture.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "transcript-inventory",
-    "project_icon_file": null,
+    "name": "Transcript Inventory",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "comfyui",
-    "project_icon_file": "comfyui",
+    "name": "ComfyUI",
+    "icon": "img/Myelindrite_Project_Media/icons/512/comfyui.png",
+    "team": [
+     "cortex-toolbox:comfyui-architect"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "cortex-codex",
-    "project_icon_file": "cortex-codex",
+    "name": "Cortex Codex",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-codex.png",
+    "team": [
+     "cortex-toolbox:the-doctor"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "cortex-caledon",
-    "project_icon_file": "cortex-caledon",
+    "name": "Cortex Caledon",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-caledon.png",
+    "team": [
+     "caledon:janus-caledon"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "cortex-mcp",
-    "project_icon_file": "cortex-mcp",
+    "name": "Cortex MCP Root",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-mcp.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "chrome-devtools-mcp",
-    "project_icon_file": null,
+    "name": "Chrome DevTools MCP",
+    "icon": null,
+    "team": [
+     "cortex-toolbox:mcp-developer",
+     "cortex-toolbox:typescript-expert"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 2
    },
    {
     "project_slug": "divergentcortex-marketplace",
-    "project_icon_file": null,
+    "name": "DivergentCortex Marketplace",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-plugins",
-    "project_icon_file": null,
+    "name": "Cortex Plugins Root",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-murmur",
-    "project_icon_file": "cortex-murmur",
+    "name": "Cortex Murmur",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-murmur.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-pg",
-    "project_icon_file": "cortex-pg",
+    "name": "Cortex-PG",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-pg.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-axon",
-    "project_icon_file": "cortex-axon",
+    "name": "Cortex Axon",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-axon.png",
+    "team": [
+     "cortex-toolbox:axon-maestro",
+     "cortex-toolbox:mcp-developer"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 2
    },
    {
     "project_slug": "cortex-modules",
-    "project_icon_file": "cortex-modules",
+    "name": "Cortex Modules",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-modules.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-toolbox",
-    "project_icon_file": "cortex-toolbox",
+    "name": "Cortex Toolbox",
+    "icon": "img/Myelindrite_Project_Media/icons/512/cortex-toolbox.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor",
+     "cortex-toolbox:the-mentor",
+     "cortex-toolbox:the-doctor"
+    ],
     "project_icon_present": true,
     "roster_count": 2
    },
    {
     "project_slug": "corvex",
-    "project_icon_file": null,
+    "name": "Corvex",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "dbdowser",
-    "project_icon_file": null,
+    "name": "DbDowser",
+    "icon": null,
+    "team": [
+     "cortex-toolbox:powershell-module-architect"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "dowser",
-    "project_icon_file": "dowser",
+    "name": "Dowser",
+    "icon": "img/Myelindrite_Project_Media/icons/512/dowser.png",
+    "team": [
+     "cortex-toolbox:powershell-module-architect"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "general-scripts",
-    "project_icon_file": "general-scripts",
+    "name": "General Scripts",
+    "icon": "img/Myelindrite_Project_Media/icons/512/general-scripts.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "hermes",
-    "project_icon_file": "hermes",
+    "name": "Hermes",
+    "icon": "img/Myelindrite_Project_Media/icons/512/hermes.png",
+    "team": [
+     "cortex-toolbox:hermes-specialist"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 1
    },
    {
     "project_slug": "liber-aerie",
-    "project_icon_file": "liber-aerie",
+    "name": "Liber Aerie",
+    "icon": "img/Myelindrite_Project_Media/icons/512/liber-aerie.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 0
    },
    {
     "project_slug": "local-commit",
-    "project_icon_file": null,
+    "name": "Local Commit",
+    "icon": null,
+    "team": [
+     "cortex-toolbox:javascript-expert"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "mathematician",
-    "project_icon_file": "mathematician",
+    "name": "Mathematician",
+    "icon": "img/Myelindrite_Project_Media/icons/512/mathematician.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "OBS",
-    "project_icon_file": "OBS",
+    "name": "OBS",
+    "icon": "img/Myelindrite_Project_Media/icons/512/OBS.png",
+    "team": [
+     "cortex-toolbox:obs-director"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "reckoner",
-    "project_icon_file": "image",
+    "name": "reckoner",
+    "icon": "/home/operator/projects/b&r/img/image.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "rig-dashboard",
-    "project_icon_file": "rig-dashboard",
+    "name": "Rig Dashboard",
+    "icon": "img/Myelindrite_Project_Media/icons/512/rig-dashboard.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "myelindrite",
-    "project_icon_file": "myelindrite",
+    "name": "myelindrite",
+    "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
+    "team": [
+     "myelindrite:myelind-maestro"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 1
    },
    {
     "project_slug": "number_predictions",
-    "project_icon_file": "number_predictions",
+    "name": "Number Predictions",
+    "icon": "img/Myelindrite_Project_Media/icons/512/number_predictions.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "palimpsest",
-    "project_icon_file": "palimpsest",
+    "name": "Palimpsest",
+    "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 0
    },
    {
     "project_slug": "palimpsest-v7",
-    "project_icon_file": "palimpsest",
+    "name": "Palimpsest v7",
+    "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 0
    },
    {
     "project_slug": "mcp-connection-manager",
-    "project_icon_file": "myelindrite",
+    "name": "MCP Connection Manager",
+    "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": true,
     "roster_count": 0
    },
    {
     "project_slug": "sccm-client-health",
-    "project_icon_file": "sccm-client-health",
+    "name": "SCCM Client Health",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-client-health.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "sccm-lab",
-    "project_icon_file": "sccm-lab",
+    "name": "SCCM Lab",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-lab.png",
+    "team": [
+     "cortex-toolbox:sccm-engineer"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "sccm-toolkit",
-    "project_icon_file": "sccm-toolkit",
+    "name": "SccmToolkit",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm-toolkit.png",
+    "team": [
+     "cortex-toolbox:powershell-5-expert"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "sccm_scripts",
-    "project_icon_file": "sccm_scripts",
+    "name": "SccmScripts",
+    "icon": "img/Myelindrite_Project_Media/icons/512/sccm_scripts.png",
+    "team": [
+     "cortex-toolbox:powershell-5-expert"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "script_mgmt",
-    "project_icon_file": "script_mgmt",
+    "name": "Script-Management",
+    "icon": "img/Myelindrite_Project_Media/icons/512/script_mgmt.png",
+    "team": [
+     "cortex-toolbox:powershell-module-architect"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "warden",
-    "project_icon_file": null,
+    "name": "Warden",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "write-log",
-    "project_icon_file": null,
+    "name": "Write-Log",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "curts_resumes",
-    "project_icon_file": null,
+    "name": "Curts Resumes",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "semantic-reservations-vitrine",
-    "project_icon_file": "semantic-reservations-vitrine",
+    "name": "Semantic Reservations Vitrine",
+    "icon": "img/Myelindrite_Project_Media/icons/512/semantic-reservations-vitrine.png",
+    "team": [
+     "caledon:showcase-architect"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "cortex-ventures",
-    "project_icon_file": null,
+    "name": "Cortex Ventures",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    },
    {
     "project_slug": "cortex-visage",
-    "project_icon_file": "myelindrite_main_01",
+    "name": "Cortex Visage",
+    "icon": "/home/operator/projects/cortex-plugins/myelindrite/img/myelindrite_main_01.png",
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor",
+     "cortex-toolbox:the-scenographer",
+     "cortex-toolbox:the-horologist",
+     "cortex-toolbox:api-engineer",
+     "cortex-toolbox:backend-architect",
+     "cortex-toolbox:visage-excavator"
+    ],
     "project_icon_present": false,
     "roster_count": 5
    },
    {
     "project_slug": "metanoia",
-    "project_icon_file": null,
+    "name": "Metanoia",
+    "icon": null,
+    "team": [
+     "liber-aerie:verity-vulture"
+    ],
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 1
    },
    {
     "project_slug": "projects",
-    "project_icon_file": null,
+    "name": "Projects Root",
+    "icon": null,
+    "team": null,
+    "agents": [
+     "myelindrite:synapse-advisor"
+    ],
     "project_icon_present": false,
     "roster_count": 0
    }
@@ -99168,6 +99426,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching the fleet advisor",
     "launch_has_error": false,
     "stages": [
      {
@@ -99220,6 +99482,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching the fleet advisor",
     "launch_has_error": false,
     "stages": [
      {
@@ -99282,6 +99548,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching the fleet advisor",
     "launch_has_error": false,
     "stages": [
      {
@@ -99354,6 +99624,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching the fleet advisor",
     "launch_has_error": false,
     "stages": [
      {
@@ -99431,6 +99705,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching the fleet advisor",
     "launch_has_error": false,
     "stages": [
      {
@@ -99518,6 +99796,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "complete",
+    "launch_log_label": "complete",
+    "launch_term_label": "on the fleet",
+    "launch_tone": "ok",
+    "launch_title": "Launch complete",
     "launch_has_error": false,
     "stages": [
      {
@@ -99607,6 +99889,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching",
     "launch_has_error": false,
     "stages": [
      {
@@ -99659,6 +99945,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching",
     "launch_has_error": false,
     "stages": [
      {
@@ -99721,6 +100011,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching",
     "launch_has_error": false,
     "stages": [
      {
@@ -99793,6 +100087,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching",
     "launch_has_error": false,
     "stages": [
      {
@@ -99870,6 +100168,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "running",
+    "launch_log_label": "following",
+    "launch_term_label": "launching",
+    "launch_tone": "warning",
+    "launch_title": "Launching",
     "launch_has_error": false,
     "stages": [
      {
@@ -99957,6 +100259,10 @@
     "launch_project_slug": "myelindrite",
     "launch_provider_name": "claude",
     "launch_state": "complete",
+    "launch_log_label": "complete",
+    "launch_term_label": "on the fleet",
+    "launch_tone": "ok",
+    "launch_title": "Launch complete",
     "launch_has_error": false,
     "stages": [
      {

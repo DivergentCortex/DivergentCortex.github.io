@@ -79,16 +79,18 @@ service_version `2026.11.21.387`, run `20261121T165139Z`, API `http://127.0.0.1:
 
 ## post_api
 
-service_version `2026.11.21.406`, run `20261122T014326Z`, API `http://127.0.0.1:7771`, window 2026-10-23 to 2026-11-21.
+service_version `2026.11.22.588`, run `20261123T031250Z`, API `http://127.0.0.1:7771`, window 2026-10-24 to 2026-11-22.
 
 | File | Route | View | Source or id | Request |
 |---|---|---|---|---|
+| `agent.json` | `/api/agent` | activity-windows |  | `/api/agent?view=activity-windows` |
 | `agent.json` | `/api/agent` | context-latest |  | `/api/agent?view=context-latest` |
 | `agent.json` | `/api/agent` | sessions |  | `/api/agent?view=sessions` |
 | `agent.json` | `/api/agent` | usage-daily |  | `/api/agent?view=usage-daily` |
 | `cli.json` | `/api/cli` | sessions | claude | `/api/cli?source=claude&view=sessions` |
 | `cli.json` | `/api/cli` | context-sessions | codex | `/api/cli?source=codex&view=context-sessions` |
 | `cli.json` | `/api/cli` | context-sessions | claude | `/api/cli?source=claude&view=context-sessions` |
+| `cli.json` | `/api/cli` | alerts | claude | `/api/cli?source=claude&view=alerts` |
 | `cli.json` | `/api/cli` | burn-by-agent | claude | `/api/cli?source=claude&view=burn-by-agent` |
 | `cli.json` | `/api/cli` | compactions | claude | `/api/cli?source=claude&view=compactions` |
 | `cli.json` | `/api/cli` | context-samples | claude | `/api/cli?source=claude&view=context-samples` |
@@ -103,11 +105,11 @@ service_version `2026.11.21.406`, run `20261122T014326Z`, API `http://127.0.0.1:
 | `cli.json` | `/api/cli` | usage-latest | claude | `/api/cli?source=claude&view=usage-latest` |
 | `corpus.json` | `/api/corpus` | cortex-sessions |  | `/api/corpus?view=cortex-sessions` |
 | `corpus.json` | `/api/corpus` | coverage |  | `/api/corpus?view=coverage` |
-| `forensics.json` | `/api/forensics` | block-composition |  | `/api/forensics?view=block-composition&from=2026-10-23` |
-| `forensics.json` | `/api/forensics` | block-composition-daily |  | `/api/forensics?view=block-composition-daily&from=2026-10-23` |
-| `forensics.json` | `/api/forensics` | cap-forensics-daily |  | `/api/forensics?view=cap-forensics-daily` |
+| `forensics.json` | `/api/forensics` | block-composition |  | `/api/forensics?view=block-composition&from=2026-10-24` |
+| `forensics.json` | `/api/forensics` | block-composition-daily |  | `/api/forensics?view=block-composition-daily&from=2026-10-24` |
+| `forensics.json` | `/api/forensics` | cap-forensics-daily |  | `/api/forensics?view=cap-forensics-daily&limit=2000` |
 | `forensics.json` | `/api/forensics` | cap-forensics-intervals |  | `/api/forensics?view=cap-forensics-intervals` |
-| `forensics.json` | `/api/forensics` | cap-forensics-weekly |  | `/api/forensics?view=cap-forensics-weekly` |
+| `forensics.json` | `/api/forensics` | cap-forensics-weekly |  | `/api/forensics?view=cap-forensics-weekly&limit=2000` |
 | `forensics.json` | `/api/forensics` | quota-capture-gaps |  | `/api/forensics?view=quota-capture-gaps` |
 | `forensics.json` | `/api/forensics` | token-check-alerts |  | `/api/forensics?view=token-check-alerts` |
 | `forensics.json` | `/api/forensics` | token-check-daily |  | `/api/forensics?view=token-check-daily` |
@@ -132,18 +134,23 @@ service_version `2026.11.21.406`, run `20261122T014326Z`, API `http://127.0.0.1:
 | `synapse.json` | `/api/synapse` | conversation-bounds | codex | `/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78` |
 | `synapse.json` | `/api/synapse` | tool-calls | claude | `/api/synapse?view=tool-calls&source=claude` |
 | `synapse.json` | `/api/synapse` | tool-calls | codex | `/api/synapse?view=tool-calls&source=codex` |
-| `usage.json` | `/api/usage` | projects |  | `/api/usage?view=projects&from=2026-10-23&to=2026-11-21` |
+| `usage.json` | `/api/usage` | summary |  | `/api/usage?view=summary&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | projects |  | `/api/usage?view=projects&top=15&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | models |  | `/api/usage?view=models&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | flow |  | `/api/usage?view=flow&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | day-models |  | `/api/usage?view=day-models&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | daily-by-lane |  | `/api/usage?view=daily-by-lane&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | daily-by-lane-series |  | `/api/usage?view=daily-by-lane-series&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | cost-by-provider |  | `/api/usage?view=cost-by-provider&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | cost-by-provider-series |  | `/api/usage?view=cost-by-provider-series&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | agent-dispatch |  | `/api/usage?view=agent-dispatch&from=2026-10-24&to=2026-11-22` |
+| `usage.json` | `/api/usage` | agent-dispatch-daily |  | `/api/usage?view=agent-dispatch-daily&from=2026-10-24&to=2026-11-22` |
 | `usage.json` | `/api/usage` | burn |  | `/api/usage?view=burn&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
-| `usage.json` | `/api/usage` | calendar |  | `/api/usage?view=calendar&to=2026-11-21` |
-| `usage.json` | `/api/usage` | cost-by-provider |  | `/api/usage?view=cost-by-provider&from=2026-10-23&to=2026-11-21` |
+| `usage.json` | `/api/usage` | calendar |  | `/api/usage?view=calendar&to=2026-11-22` |
 | `usage.json` | `/api/usage` | daily |  | `/api/usage?view=daily` |
-| `usage.json` | `/api/usage` | daily-by-lane |  | `/api/usage?view=daily-by-lane&from=2026-10-23&to=2026-11-21` |
 | `usage.json` | `/api/usage` | daily-state |  | `/api/usage?view=daily-state` |
-| `usage.json` | `/api/usage` | flow |  | `/api/usage?view=flow&from=2026-10-23&to=2026-11-21` |
 | `usage.json` | `/api/usage` | model-prices |  | `/api/usage?view=model-prices` |
-| `usage.json` | `/api/usage` | model-streams |  | `/api/usage?view=model-streams&from=2026-10-23&to=2026-11-21` |
-| `usage.json` | `/api/usage` | models |  | `/api/usage?view=models&from=2026-10-23&to=2026-11-21` |
-| `usage.json` | `/api/usage` | summary |  | `/api/usage?view=summary&from=2026-10-23&to=2026-11-21` |
+| `usage.json` | `/api/usage` | model-streams |  | `/api/usage?view=model-streams&from=2026-10-24&to=2026-11-22` |
 
 ## legacy
 

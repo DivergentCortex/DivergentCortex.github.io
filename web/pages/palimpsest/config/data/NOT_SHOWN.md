@@ -1,16 +1,22 @@
 # Palimpsest capture coverage
 
-This is a source-level inventory, not browser verification. Each row identifies a post_api slice and its current page binding, if any. A configured fetch alone is not a displayed panel. The capture inventory is in INDEX.md; pre_post_diff.json records the compared slices. In post_api run `20261122T014326Z`, `agent.json: activity-windows` and `cli.json: alerts` are absent (`504 timeout, fix on palimpsest-v7 #3609`).
+This is a source-level inventory, not browser verification. Each row identifies a post_api slice and its current page binding, if any. A configured fetch alone is not a displayed panel. The capture inventory is in INDEX.md; pre_post_diff.json records the compared slices. The slices are present in post_api run `20261122T110847Z`, including `agent.json: activity-windows` and `cli.json: alerts`; `forensics.json: cap-forensics-daily` is complete at 231 of 231 days and `cap-forensics-weekly` at 13 of 13 weeks.
+
+Cost panels (Usage): Est. generation cost, Cache savings, Cost by provider and Top models by cost are bound directly to `usage.json` (`summary`, `cost-by-provider`, `models`) with no hardcoded fallback and no client grouping. The capture from run `20261122T110847Z` carries prices: the summary shows $16,718.76 cost and $191,072.93 cache savings as currency, with the served four-decimal value in the cache modal's field table, and states pricing coverage from the served `priced_models` and `unpriced_models` ("5 models priced · 12 unpriced") so a partial cost is not read as the total. Cost by provider opens as a table of the served daily rows (date, provider, cost, tracked tokens, unpriced tokens) because a chart needs the rows grouped into one series per provider and the page does not group; a chart-ready series is requested from palimpsest-v7 #3614. Token flow opens as a table of the served source, provider, model, events and tracked-token rows because a sankey needs distinct nodes built from the rows; chart-ready nodes are requested from palimpsest-v7 #3635. The Top models tile shows the first served `models` row, which the view orders by cost rank.
+
+Panels that stay `not reported` today and why:
+- Agent dispatch (Usage): no `post_api` slice serves agent dispatches; it is bound when palimpsest-v7 #3664 serves them. The Tool outcomes, Hook activity and Model streams cards were removed from Usage by operator order 79779, and the Daily ledger is no longer a card: its served rows are the table opened from any mark in Daily breakdown.
+- Audit breakdown cards (Pipeline: Project attribution, Title quality, Subagent metadata, Index freshness) and Table rows (System: `dbTables`): no `post_api` slice serves them.
 
 The per-field sections below supersede the older slice table and historical panel notes where they differ. `tests/listCaptureFields.mjs` lists captured row fields without values; it accepts the capture directory and a scratch log path. Empty captures have no observed row fields.
 
 | File | View | Source | Page binding or disposition |
 |---|---|---|---|
-| agent.json | activity-windows | | NOT SHOWN (absent in run 20261122T014326Z: 504 timeout, fix on palimpsest-v7 #3609) |
+| agent.json | activity-windows | | Usage Agent activity windows: agent_label, window_minutes, tool_calls, usage_events, tokens_per_minute, last_activity_local, returned/available |
 | agent.json | context-latest | | NOT SHOWN |
 | agent.json | sessions | | NOT SHOWN |
 | agent.json | usage-daily | | NOT SHOWN |
-| cli.json | alerts | claude | NOT SHOWN (absent in run 20261122T014326Z: 504 timeout, fix on palimpsest-v7 #3609) |
+| cli.json | alerts | claude | System Alerts: alert_kind, severity, project, session_id, detail, observed_at, available count alongside token-check alerts |
 | cli.json | sessions | claude | NOT SHOWN |
 | cli.json | context-sessions | claude | NOT SHOWN |
 | cli.json | context-sessions | codex | NOT SHOWN |
@@ -18,65 +24,65 @@ The per-field sections below supersede the older slice table and historical pane
 | cli.json | compactions | claude | NOT SHOWN |
 | cli.json | context-samples | claude | NOT SHOWN |
 | cli.json | context-samples | codex | NOT SHOWN |
-| cli.json | rate-limits-live | claude | Quotas live limits: five_hour_used_percentage, five_hour_resets_at_local, seven_day_used_percentage, seven_day_resets_at_local, sampled_age_seconds |
-| cli.json | rate-limits-live | codex | NOT SHOWN |
+| cli.json | rate-limits-live | claude | Quotas Claude live limits: five_hour_used_percentage, five_hour_resets_at_local, seven_day_used_percentage, seven_day_resets_at_local, sampled_age_seconds |
+| cli.json | rate-limits-live | codex | Quotas Codex live limits: rate_limit_plan_type, rate_limit_primary_used_percent, rate_limit_primary_resets_at_local, rate_limit_secondary_used_percent, rate_limit_secondary_resets_at_local, sampled_age_seconds |
 | cli.json | session-daily | claude | NOT SHOWN |
 | cli.json | session-daily | codex | NOT SHOWN |
 | cli.json | session-interval | claude | NOT SHOWN |
 | cli.json | session-interval | codex | NOT SHOWN |
 | cli.json | session-windows | claude | NOT SHOWN |
-| cli.json | usage-latest | claude | NOT SHOWN |
-| corpus.json | cortex-sessions | | NOT SHOWN |
-| corpus.json | coverage | | NOT SHOWN |
-| forensics.json | block-composition | | NOT SHOWN |
+| cli.json | usage-latest | claude | Quotas Claude /usage report: latest, quota, windows, behaviors, items |
+| corpus.json | cortex-sessions | | Archive Conversations list and reader metadata: session_id, last_provider, last_model, cwd, messages, events, total_tokens, source_cost_usd, first_local_date, returned/available |
+| corpus.json | coverage | | Archive Corpus coverage strip: source, kind, files, records, first_local_date, last_local_date |
+| forensics.json | block-composition | | Usage Block composition rose chart: block_type, blocks, block_share_percent, total_blocks, first_local_date, last_local_date |
 | forensics.json | block-composition-daily | | NOT SHOWN |
-| forensics.json | cap-forensics-daily | | NOT SHOWN |
-| forensics.json | cap-forensics-intervals | | NOT SHOWN |
-| forensics.json | cap-forensics-weekly | | NOT SHOWN |
+| forensics.json | cap-forensics-daily | | Quotas Cap trend and Same-weekday comparison: local_date, anthropic_week_percent_end, anthropic_week_percent_gain, prior_same_weekday_date, prior_anthropic_week_percent_gain, comparison_direction, returned/available/complete |
+| forensics.json | cap-forensics-intervals | | Quotas Capture windows table and preview: start_ts_local, end_ts_local, span_minutes, start_week_percent, end_week_percent, week_percent_delta, palimpsest_total_tokens, window_state, returned/available/complete |
+| forensics.json | cap-forensics-weekly | | Quotas Implied capacity bars: week_start_local_date, implied_week_capacity_tokens, week_state, returned/available/complete (13 of 13, complete) |
 | forensics.json | quota-capture-gaps | | NOT SHOWN |
-| forensics.json | token-check-alerts | | NOT SHOWN |
+| forensics.json | token-check-alerts | | System Alerts: exact_model, alert_kind, observed_on, tokenizer_version, text_only_median_shift_tokens, tool_call_overhead_shift_tokens, available |
 | forensics.json | token-check-daily | | NOT SHOWN |
 | forensics.json | token-check-models | | NOT SHOWN |
-| health.json | health | | NOT SHOWN |
+| health.json | health | | Pipeline header/counts and System health strip: engine_state, engine_run_id, engine_mode, engine_heartbeat_age_seconds, database, migrations_applied, open_generations, adapters_failing, adapters_processing, adapters_unavailable |
 | operations.json | adapter-status | | Pipeline adapters: returned, engine_state, engine_run_id, kind, source, percent_done, files_done, files_discovered, adapter_state, freshness and details |
 | operations.json | collector-runs | | NOT SHOWN |
-| operations.json | collector-status | | NOT SHOWN |
-| operations.json | component-health | | NOT SHOWN |
-| operations.json | engine-commands | | NOT SHOWN |
+| operations.json | collector-status | | Pipeline Operations evidence Collectors card and modal: collector, kind, collector_state, freshness, since_capture_seconds, consecutive_failures, returned/available |
+| operations.json | component-health | | System Services list: component, kind, state, detail, last_activity_at |
+| operations.json | engine-commands | | Pipeline Operations evidence Engine commands card and modal: command, source, command_state, requested_at, rows_inserted, returned/available |
 | operations.json | engine-runs | | NOT SHOWN |
-| operations.json | ingest-failures | | NOT SHOWN |
+| operations.json | ingest-failures | | Pipeline Operations evidence Ingest failures card and modal: source, failed_at, reason, returned/available |
 | operations.json | ingest-file-state | | NOT SHOWN |
 | operations.json | source-file-changes | | NOT SHOWN |
 | operations.json | source-keys | | NOT SHOWN |
-| operations.json | sweeps | | NOT SHOWN |
+| operations.json | sweeps | | Pipeline count card and Operations evidence Sweeps card and modal: source, trigger, sweep_state, files_done, rows_inserted, files_failed, returned/available |
 | operations.json | v6-migrated-files | | NOT SHOWN |
 | operations.json | v6-migration-runs | | NOT SHOWN |
-| provider-usage.json | latest | | NOT SHOWN |
+| provider-usage.json | latest | | Quotas provider bucket cards (`quota_limits.rows`): provider, source, group_name, bucket_display_name, used_percent, resets_at_local, observation_age_minutes, state |
 | routes.json | routes | | NOT SHOWN |
 | synapse.json | conversation-bounds | claude | NOT SHOWN |
 | synapse.json | conversation-bounds | codex | NOT SHOWN |
 | synapse.json | tool-calls | claude | NOT SHOWN |
 | synapse.json | tool-calls | codex | NOT SHOWN |
-| usage.json | projects | | Usage project selector: project |
+| usage.json | projects | | Usage project selector and Projects panel: project, tracked_tokens |
 | usage.json | burn | | NOT SHOWN |
 | usage.json | calendar | | Usage calendar: local_date, intensity_band, tracked_tokens, is_busiest_day, busiest_day_tracked_tokens |
-| usage.json | cost-by-provider | | NOT SHOWN; chart retains prepared series pending #3614 |
-| usage.json | daily | | NOT SHOWN |
-| usage.json | daily-by-lane | | NOT SHOWN; chart retains prepared series pending #3614 |
-| usage.json | daily-state | | NOT SHOWN |
-| usage.json | flow | | Usage flow: source, exact_model, tracked_tokens; returned count |
-| usage.json | model-prices | | NOT SHOWN |
-| usage.json | model-streams | | Usage streams: local_date, tracked_tokens, exact_model; returned count |
-| usage.json | models | | Usage models: exact_model, cost_usd and cost_rank |
-| usage.json | summary | | Usage headlines: from_date, to_date, tracked_tokens, sources, projects, events, cost_usd, priced_models, cache_savings_usd |
+| usage.json | cost-by-provider | | Usage Cost by provider (bound directly; the modal is a table of the served rows, cost_usd served with prices in run 20261122T110847Z) |
+| usage.json | daily | | Usage Daily breakdown drill-down table: local_date, source, provider, exact_model, project, events, tracked_tokens |
+| usage.json | daily-by-lane | | Usage hero and Daily breakdown (chart uses prepared series; SourceDialog reads daily-by-lane rows) |
+| usage.json | daily-state | | Pipeline usage rows count card: usage_rows, store_state |
+| usage.json | flow | | Usage flow (modal table): source, provider, exact_model, events, tracked_tokens; returned count |
+| usage.json | model-prices | | NOT SHOWN (the capture carries price rows in run 20261122T110847Z; the page shows model cost from models) |
+| usage.json | model-streams | | NOT SHOWN (card removed by operator order 79779; no longer fetched) |
+| usage.json | models | | Usage Top models by cost: exact_model, cost_usd and cost_rank (cost_usd served with prices in run 20261122T110847Z) |
+| usage.json | summary | | Usage headlines: from_date, to_date, tracked_tokens, sources, projects, events, cost_usd, priced_models, cache_savings_usd, cache_savings_cache_read_tokens |
 
-## agent.json: activity-windows, NOT SHOWN
+## agent.json: activity-windows, BOUND
 
-Absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading this slice shows `not reported`, never zero, never old data.
+Present in post_api run `20261122T110847Z` (30 rows). Rendered on UsageBoard in the Agent activity windows panel (`agent_label`, `window_minutes`, `tool_calls`, `usage_events`, `tokens_per_minute`, `last_activity_local`, plus full detail drill-down).
 
-## cli.json: alerts, NOT SHOWN
+## cli.json: alerts, BOUND
 
-Absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading this slice shows `not reported`, never zero, never old data. System alerts read `forensics.json: token-check-alerts`, not `cli.json: alerts`.
+Present in post_api run `20261122T110847Z` (8 rows). Rendered on SystemBoard in the Alerts section alongside `forensics.json: token-check-alerts`, with separate `available` counts shown side by side.
 
 ## agent.json: context-latest, NOT SHOWN
 
@@ -172,7 +178,9 @@ NOT SHOWN:
 - `started_at_local`
 - `transcript_path`
 
-## cli.json: unrendered routes, NOT SHOWN
+## cli.json: unrendered routes and fields, NOT SHOWN
+
+Displayed from this route set: `rate-limits-live.codex` shows `rate_limit_plan_type`, `rate_limit_primary_used_percent`, `rate_limit_primary_resets_at_local`, `rate_limit_secondary_used_percent`, `rate_limit_secondary_resets_at_local`, `sampled_age_seconds` (Quotas Codex live limits); `usage-latest.claude` shows `latest.captured_ts_local`, `latest.percent_used_week_all_models`, `latest.percent_used_session`, `latest.capture_health_status`, `items.member_name`, `items.member`, `items.dimension`, `items.percent`, `items.window_index` and `behaviors.behavior_code`, `behaviors.description`, `behaviors.percent` (Quotas Claude /usage report and its chart). Every other field listed below is NOT SHOWN, including the rows of `rate-limits-live.codex` and `usage-latest.claude` fields not named here.
 
 - sessions.claude: `activity_state`, `cache_create_tokens`, `cache_read_percent`, `cache_read_tokens`, `compactions`, `context_epoch`, `context_peak_in_epoch`, `context_sampled_at`, `context_state`, `context_used_percentage`, `context_window_size`, `cost_total_usd`, `duration_seconds`, `entrypoints`, `exact_models`, `files`, `first_ts`, `five_hour_used_percentage`, `input_tokens`, `last_hour_messages`, `last_hour_tokens`, `last_ts`, `live_model`, `live_state`, `messages`, `output_tokens`, `project`, `session_id`, `seven_day_used_percentage`, `since_last_message_seconds`, `subagent_messages`, `subagent_total_tokens`, `subagents`, `tokens_per_message`, `tokens_per_minute`, `total_tokens`, `tracked_tokens`.
 - context-sessions.codex: `agent_id`, `agent_project_slug`, `agent_role`, `attribution_basis`, `attribution_confidence`, `attribution_source`, `attribution_state`, `cache_read_tokens`, `context_window_size`, `cwd`, `event_ordinal`, `exact_model`, `headroom_tokens`, `input_tokens`, `measured_age_seconds`, `measured_at`, `measured_at_local`, `measured_ordinal`, `observation_basis`, `observations_count`, `output_tokens`, `peak_total_tokens`, `peak_used_percentage`, `provider_input_tokens`, `rate_limit_plan_type`, `rate_limit_primary_resets_at`, `rate_limit_primary_resets_at_local`, `rate_limit_primary_used_percent`, `rate_limit_primary_window_minutes`, `rate_limit_secondary_resets_at`, `rate_limit_secondary_resets_at_local`, `rate_limit_secondary_used_percent`, `rate_limit_secondary_window_minutes`, `reasoning_tokens`, `remaining_percentage`, `sampled_age_seconds`, `sampled_at`, `sampled_at_local`, `session_id`, `session_state`, `token_provenance`, `total_tokens`, `turn_id`, `used_percentage`.
@@ -210,9 +218,9 @@ NOT SHOWN: `cache_create_tokens`, `file_generation_id`, `file_session_id`, `mode
 
 ## corpus.json: coverage
 
-Pipeline corpus coverage help (`SourceDialog`, when coverage has been loaded): `files`, `first_local_date`, `last_local_date`, `records`, `source`.
+Pipeline corpus coverage help (`SourceDialog`, when coverage has been loaded) and Archive coverage lanes (`ArchiveBoard`): `files`, `first_local_date`, `kind`, `last_local_date`, `records`, `source`.
 
-NOT SHOWN: `inventory_files`, `kind`.
+NOT SHOWN: `inventory_files`.
 
 ## health.json: health
 
@@ -220,7 +228,9 @@ Status strip, Pipeline and System (`PalimpsestWorkspace`, `PipelineBoard`, `Syst
 
 NOT SHOWN: `commands_orphaned`, `commands_pending`, `engine_started_at`, `now`, `source_changes_24h`.
 
-## forensics.json: unbound routes, NOT SHOWN
+## forensics.json: field inventory
+
+Bound and displayed: `block-composition` shows `block_type`, `blocks`, `block_share_percent`, `total_blocks`, `first_local_date`, `last_local_date` (Usage Block composition); `cap-forensics-daily` shows `local_date`, `anthropic_week_percent_end`, `anthropic_week_percent_gain`, `prior_anthropic_week_percent_gain`, `prior_same_weekday_date`, `comparison_direction`, `coverage_state` (Quotas Cap trend and Same-weekday comparison); `cap-forensics-intervals` shows `start_ts_local`, `end_ts_local`, `span_minutes`, `start_week_percent`, `end_week_percent`, `week_percent_delta`, `palimpsest_event_count`, `palimpsest_total_tokens`, `capture_gap`, `window_state` (Quotas Capture windows and preview); `cap-forensics-weekly` shows `week_start_local_date`, `implied_week_capacity_tokens`, `week_state` (Quotas Implied capacity). Every other field listed below on those four routes is NOT SHOWN. `block-composition-daily` and `quota-capture-gaps` are unbound: every field listed for them is NOT SHOWN.
 
 - block-composition: `block_share_percent`, `block_type`, `blocks`, `first_local_date`, `input_characters`, `last_local_date`, `subagent_blocks`, `text_characters`, `total_blocks`, `unmeasured_blocks`.
 - block-composition-daily: `block_share_percent`, `block_type`, `blocks`, `input_characters`, `local_date`, `subagent_blocks`, `text_characters`, `total_blocks`, `unmeasured_blocks`.
@@ -235,7 +245,9 @@ NOT SHOWN: `commands_orphaned`, `commands_pending`, `engine_started_at`, `now`, 
 
 System alert journal (`SystemBoard`) renders the complete selected row: `alert_kind`, `exact_model`, `minimum_recent_text_only_messages`, `observed_on`, `text_only_median_delta_tokens`, `text_only_median_delta_tokens_7d`, `text_only_median_shift_tokens`, `text_only_messages`, `text_only_messages_7d`, `text_only_shift_threshold_tokens`, `tokenizer_family`, `tokenizer_version`, `tool_call_median_overhead_tokens`, `tool_call_median_overhead_tokens_7d`, `tool_call_overhead_shift_tokens`, `tool_call_shift_threshold_tokens`.
 
-## operations.json: unbound routes, NOT SHOWN
+## operations.json: field inventory
+
+Bound and displayed: `collector-status` shows `collector`, `kind`, `collector_state`, `freshness`, `since_capture_seconds`, `consecutive_failures` (Pipeline Collectors card and modal); `engine-commands` shows `command`, `source`, `command_state`, `requested_at`, `rows_inserted` (Pipeline Engine commands card and modal); `ingest-failures` shows `source`, `failed_at`, `reason` (Pipeline Ingest failures card and modal). Every other field listed below on those three routes is NOT SHOWN. `collector-runs`, `ingest-file-state`, `source-file-changes`, `source-keys`, `v6-migrated-files` and `v6-migration-runs` are unbound.
 
 - collector-runs: `capture_id`, `collector`, `collector_run_id`, `collector_state`, `duration_seconds`, `error_message`, `finished_at`, `kind`, `outcome`, `run_id`, `started_at`.
 - collector-status: `collector`, `collector_state`, `consecutive_failures`, `consecutive_no_readings`, `freshness`, `kind`, `last_capture_at`, `last_capture_id`, `last_error`, `last_failure_at`, `last_note`, `last_recorded_at`, `last_run_finished_at`, `last_run_id`, `last_run_outcome`, `last_run_started_at`, `last_run_state`, `since_capture_seconds`.
@@ -271,9 +283,9 @@ NOT SHOWN: `bytes_appended`, `bytes_read`, `command_id`, `current_file_path`, `e
 
 ## provider-usage.json: latest
 
-Quota provider cards and details (`QuotasBoard`, `SourceDialog`): `bucket_key`, `bucket_name`, `captured_age_seconds`, `is_capped`, `parse_status`, `plan_type`, `provider`, `resets_at_local`, `source`, `used_percent`.
+Quota provider cards and details (`QuotasBoard`, `SourceDialog`): `bucket_display_name`, `bucket_key`, `bucket_name`, `captured_age_seconds`, `group_name`, `is_capped`, `observation_age_minutes`, `parse_status`, `plan_type`, `provider`, `resets_at_local`, `source`, `state`, `used_percent`.
 
-NOT SHOWN: `billing_mode`, `cache_read_tokens`, `capped_session`, `capped_week_all_models`, `capture_health_status`, `capture_id`, `capture_timezone`, `captured_age_hours`, `captured_age_minutes_rem`, `captured_local_date`, `captured_ts_epoch`, `captured_ts_local`, `cli_session_id`, `exact_model`, `file_generation_id`, `group_description`, `group_key`, `group_name`, `is_disabled`, `last_observed_at`, `line_no`, `output_tokens`, `percent_used_session`, `percent_used_week_all_models`, `percent_used_week_fable`, `provider_input_tokens`, `reading_since`, `reasoning_tokens`, `remaining_fraction`, `repeats_previous`, `reset_is_anchored`, `resets_at_epoch`, `resets_at_epoch_session`, `resets_at_epoch_week_all_models`, `resets_at_local_session`, `resets_at_local_week_all_models`, `source_percent_used`, `total_tokens`, `unrecognized_line_count`, `usage_known`, `week_end_local_date`, `week_start_local_date`, `window_minutes`.
+NOT SHOWN: `billing_mode`, `cache_read_tokens`, `capped_session`, `capped_week_all_models`, `capture_health_status`, `capture_id`, `capture_timezone`, `captured_age_hours`, `captured_age_minutes_rem`, `captured_local_date`, `captured_ts_epoch`, `captured_ts_local`, `cli_session_id`, `exact_model`, `file_generation_id`, `group_description`, `group_key`, `is_disabled`, `last_observed_at`, `line_no`, `output_tokens`, `percent_used_session`, `percent_used_week_all_models`, `percent_used_week_fable`, `provider_input_tokens`, `reading_since`, `reasoning_tokens`, `remaining_fraction`, `repeats_previous`, `reset_is_anchored`, `resets_at_epoch`, `resets_at_epoch_session`, `resets_at_epoch_week_all_models`, `resets_at_local_session`, `resets_at_local_week_all_models`, `source_percent_used`, `total_tokens`, `unrecognized_line_count`, `usage_known`, `week_end_local_date`, `week_start_local_date`, `window_minutes`.
 
 ## routes.json: NOT SHOWN
 
@@ -292,9 +304,9 @@ NOT SHOWN: `billing_mode`, `cache_read_tokens`, `capped_session`, `capped_week_a
 
 Burn coverage: `baseline_days`, `event_source` are NOT SHOWN.
 
-## usage.json: cost-by-provider, NOT SHOWN
+## usage.json: cost-by-provider
 
-The displayed chart reads the separate prepared series, not these rows: `cost_usd`, `local_date`, `provider`, `tracked_tokens`, `unpriced_tracked_tokens`.
+The Cost by provider card and modal draw an area chart from the served rows: `cost_usd` on each `local_date`, one line per `provider` that has a priced day. A day with no served `cost_usd` is a gap, never zero. Clicking a point opens that provider-day's served row: `local_date`, `provider`, `cost_usd`, `tracked_tokens`, `unpriced_tracked_tokens`. The page groups rows into series on the client in one bounded module (`src/controls/usageChartGrouping.ts`) until the API serves chart-ready series (palimpsest-v7 #3614); delete that function then. Providers with no priced day (deepseek, google, xai in run `20261122T110847Z`) have rows but no line. Models for one provider-day need the served `api.usage_day_models` rows (palimpsest-v7 #3614).
 
 ## usage.json: daily-by-lane, NOT SHOWN
 
@@ -318,19 +330,15 @@ NOT SHOWN: `last_change_before_yesterday_at`, `refresh_duration_ms`, `refreshes`
 
 ## usage.json: flow
 
-Usage flow and help (`UsageBoard`, `SourceDialog`): `exact_model`, `provider`, `source`, `tracked_tokens`.
-
-NOT SHOWN: `events`.
+Usage flow and help (`UsageBoard`, `SourceDialog`): `exact_model`, `source`, `tracked_tokens` draw the sankey (nodes and links grouped on the client in `src/controls/usageChartGrouping.ts` until the API serves nodes and links, palimpsest-v7 #3635). NOT SHOWN in the chart: `events`, `provider`.
 
 ## usage.json: model-prices
 
-The capture has no rows.
+The capture carries price rows in run `20261122T110847Z`. NOT SHOWN: the page shows model cost from `models` (with `price_state` served there) and does not render the price table itself.
 
 ## usage.json: model-streams
 
-Usage streams and help (`UsageBoard`, `SourceDialog`): `exact_model`, `local_date`, `model_rank`, `provider`, `tracked_tokens`.
-
-NOT SHOWN: `range_tracked_tokens`.
+NOT SHOWN: the Model streams card was removed from Usage by operator order 79779 (Daily breakdown and Top models by cost cover the same ground), so no field of this slice is rendered and the page no longer fetches it.
 
 ## usage.json: models
 
@@ -340,9 +348,9 @@ NOT SHOWN: `cache_create_1h_tokens`, `cache_create_5m_tokens`, `cache_create_tok
 
 ## usage.json: summary
 
-Usage headlines, range-dependent details and cache modal (`UsageBoard`): `cache_read_tokens`, `cache_savings_usd`, `cost_usd`, `events`, `from_date`, `priced_models`, `projects`, `sources`, `to_date`, `tracked_tokens`.
+Usage headlines, range-dependent details and cache modal (`UsageBoard`): `cache_read_tokens`, `cache_savings_cache_read_tokens`, `cache_savings_usd`, `calendar_days`, `cost_usd`, `events`, `from_date`, `priced_models`, `projects`, `sources`, `to_date`, `tracked_tokens`, `unpriced_models`.
 
-NOT SHOWN: `cache_create_1h_tokens`, `cache_create_5m_tokens`, `cache_create_tokens`, `cache_savings_cache_read_tokens`, `calendar_days`, `days_with_usage`, `events_without_total`, `input_tokens`, `models`, `output_tokens`, `priced_tracked_tokens`, `total_tokens`, `unpriced_models`, `unpriced_tracked_tokens`.
+NOT SHOWN: `cache_create_1h_tokens`, `cache_create_5m_tokens`, `cache_create_tokens`, `days_with_usage`, `events_without_total`, `input_tokens`, `models`, `output_tokens`, `priced_tracked_tokens`, `total_tokens`, `unpriced_tracked_tokens`.
 
 ## Project capture fields not shown
 
@@ -362,13 +370,14 @@ The project ranking displays `project` and `tracked_tokens`.
 - Model-to-daily drill: selected `exact_model` needs a supplied daily series with `local_date` and `tracked_tokens`; owner palimpsest-v7 #3614.
 - Project-to-daily drill: selected `project` needs a supplied daily series with `local_date` and `tracked_tokens`; owner palimpsest-v7 #3614.
 - Range selection: the selected 7D, 14D, 30D or 90D needs a matching supplied range identity, `from_date`, `to_date` and series; owner palimpsest-v7 #3614.
-- Ledger card preview needs a separately served four-row response with `returned`, `available` and `complete`; the full ledger stays in the pop-out. Owner palimpsest-v7 #3633.
+- Cost by provider: models for one provider-day need served `api.usage_day_models` rows; the first level (the provider-day's served row) works now. Owner palimpsest-v7 #3614.
 - Projects ranking awaits served top-N and a remainder row; current full ranking labels overlap in the pop-out.
-- Blocks-to-source, tools-to-calls and agents-to-detail drills are unproven: their current missing-data views have no selectable marks.
+- Blocks-to-source and agents-to-detail drills are unproven: their current views have no selectable marks that return rows.
 
 ## Panels without real capture bindings
 
-- `agent.json: activity-windows` and `cli.json: alerts`: absent in post_api run `20261122T014326Z` (`504 timeout, fix on palimpsest-v7 #3609`). Any panel reading them shows `not reported`, never zero, never old data.
+- `agent.json: activity-windows` and `cli.json: alerts` are present in post_api and bound: Usage Agent activity windows and System Alerts. A panel whose capture has no rows shows `not reported`, never zero, never old data.
+- `forensics.json: cap-forensics-daily` is captured complete in run `20261122T110847Z`: 231 rows returned of 231 available. The Quotas Cap trend and Same-weekday comparison panels show the served `returned of available` and add `incomplete` only when the served `complete` is false. The Same-weekday panel shows the first served daily row, not a selected comparable row; when that row has no `prior_anthropic_week_percent_gain` the prior value reads `not reported`.
 - Human-scaled minute/hour age strings and compact B/M/k token abbreviations wait on pre-formatted display fields from Palimpsest; `formatAge` renders served `*_age_seconds` in seconds and `formatTokens` formats served token integers with separators without client division or rounding.
 - Pipeline Tails/Documents sections wait on adapter rows grouped by kind from palimpsest #3614 R1; rendered as one grid until then.
 
@@ -376,14 +385,15 @@ The project ranking displays `project` and `tracked_tokens`.
 
 - Range selection requires a usage capture for each 7D, 14D and 30D range; today only post_api/usage.json is available.
 
-- Quotas CLI usage ranking: the panel needs tool or server identities and request share percentages; `usage-latest` serves quota buckets and request counts by time window instead.
+- Quotas CLI usage ranking: `usage-latest` serves item identities (`member_name`, `dimension`) and share percentages, shown with the served `window_index`; the window labels are served on a separate `windows` list, so the page shows the index until each item carries its window label (palimpsest-v7 #3635).
 - Quotas session windows table: the panel needs interval boundaries, week cap changes, CLI request changes, corpus evidence and flag state; `session-windows` serves per-session token windows and comparison state instead.
 - Archive conversation list and reader: the panel needs conversation titles, snippets, source and subagent identities, and selectable message blocks; `cortex-sessions` serves session metadata and counts, not those reader fields.
 
 - Usage source chips and hero trend: legacy usage-daily-by-source remains in use pending #3614.
-- Usage blocks, tools, hooks, agents, projects ranking, ledger and cache drilldown: NO REAL DATA; generated or made-up inputs remain in the page.
-- Quotas provider cards: NO REAL DATA; the layout requires a SQL-served grouped-per-provider view with its windows, pending #3614. Trend, weeks, capacity, windows and CLI usage also retain example inputs.
-- Archive conversations, reader, blocks and counts: NO REAL DATA; example inputs remain in the page.
-- Pipeline counts and audit cards: NO REAL DATA; example inputs remain in the page.
-- System health tiles: NO REAL DATA for healthy service count and total, open alerts by severity, database size, conversation count, CPU, RAM and host load. The current health capture does not serve those tile fields; their example inputs remain. Alerts, services and database tables also retain example inputs.
-- Usage cost and daily series charts: prepared legacy series remain pending #3614.
+- Usage: nine cards (Daily breakdown, Cost by provider, Top models by cost, Token flow, Usage calendar, Block composition, Agent activity windows, Agent dispatch, Projects) and the headlines. All show captured values except Agent dispatch, which shows `not reported` because no post_api slice serves it. The served daily rows open as a table from any mark in Daily breakdown.
+- Quotas: provider cards, Claude and Codex live limits, Cap trend, Same-weekday comparison, Implied capacity, Capture windows and Claude /usage report show captured values; Cap trend and Same-weekday comparison show the served 231 of 231 days. The Claude /usage chart lists every served item with its served `window_index` (the page does not join items to windows); window labels wait on palimpsest-v7 #3635.
+- Archive: the conversation list and session metadata show captured `cortex-sessions` and `coverage` values. Message block bodies, thinking counts, tool use counts, hook fire counts, hook context counts and metadata counts show `not reported` because `cortex-sessions` serves none of them.
+- Pipeline: the Indexer daemon strip, counts, adapters, Operations evidence and Sweeps show captured values. The audit cards Project attribution, Title quality, Subagent metadata and Index freshness show `not reported` with an `example` tag because no post_api slice serves them.
+- System: the health lights (engine, open alerts, database, adapters), Alerts and Services show captured values. The open alerts light is neutral because no served field carries an open or critical alert state or count for the whole alert set (the alert rows carry `severity` per row only); it shows the served `available` counts, and a served alert state is requested from palimpsest-v7. The Open/Resolved tab and the Acknowledge and Resolve buttons keep their page-local state until alert lifecycle state and actions are served. The mockup's Cost by provider area chart and Token flow sankey wait on the served per-provider series and node lists (palimpsest-v7 #3614 and #3635); the modals are tables of the served rows until then. The Table rows panel (`dbTables`) shows `not reported` with an `example` tag because no post_api slice serves table row counts; healthy service totals, database size, CPU, RAM and host load are not shown because the health capture does not serve them.
+- Status strip: engine state, last tick, open generations and usage rows read `health` and `usage-daily-state` on every area.
+- Usage cost and daily series charts: the daily series charts read the prepared legacy series; the Cost by provider and Token flow modals are tables of the served rows, with no client grouping.

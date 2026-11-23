@@ -1,0 +1,4 @@
+{
+  "endpoint": "/api/client-log",
+  "context": "myelindrite.page"
+}
