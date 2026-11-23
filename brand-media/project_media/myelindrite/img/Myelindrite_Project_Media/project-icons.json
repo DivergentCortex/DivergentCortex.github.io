@@ -1,0 +1,398 @@
+{
+  "career-vulture": {
+    "name": "Career Vulture",
+    "description": "Placement hunting plugin",
+    "icon": "icons/256/career-vulture.png",
+    "original": "originals/career-vulture.png",
+    "sizes": {
+      "64": "icons/64/career-vulture.png",
+      "128": "icons/128/career-vulture.png",
+      "256": "icons/256/career-vulture.png",
+      "512": "icons/512/career-vulture.png"
+    }
+  },
+  "comfyui": {
+    "name": "ComfyUI",
+    "description": "Fleet's ComfyUI generative-media workflow specialist (node-graph image/video/audio/3D generation)",
+    "icon": "icons/256/comfyui.png",
+    "original": "originals/comfyui.png",
+    "sizes": {
+      "64": "icons/64/comfyui.png",
+      "128": "icons/128/comfyui.png",
+      "256": "icons/256/comfyui.png",
+      "512": "icons/512/comfyui.png"
+    }
+  },
+  "cortex-codex": {
+    "name": "Cortex Codex",
+    "description": "Plug-in for launching Codex into review mode, using and based on the OpenAI released plug-in functionality for Claude.Modified specifically for Codex within our environment.",
+    "icon": "icons/256/cortex-codex.png",
+    "original": "originals/cortex-codex.png",
+    "sizes": {
+      "64": "icons/64/cortex-codex.png",
+      "128": "icons/128/cortex-codex.png",
+      "256": "icons/256/cortex-codex.png",
+      "512": "icons/512/cortex-codex.png"
+    }
+  },
+  "cortex-caledon": {
+    "name": "Cortex Caledon",
+    "description": "Workspace and tools for the Git Caledon agent that vets repos for unwanted commited secrets, license violations, and other policy infractions",
+    "icon": "icons/256/cortex-caledon.png",
+    "original": "originals/cortex-caledon.png",
+    "sizes": {
+      "64": "icons/64/cortex-caledon.png",
+      "128": "icons/128/cortex-caledon.png",
+      "256": "icons/256/cortex-caledon.png",
+      "512": "icons/512/cortex-caledon.png"
+    }
+  },
+  "cortex-mcp": {
+    "name": "Cortex MCP",
+    "description": "MCP server workspace root for new server builds and cross-server work",
+    "icon": "icons/256/cortex-mcp.png",
+    "original": "originals/cortex-mcp.png",
+    "sizes": {
+      "64": "icons/64/cortex-mcp.png",
+      "128": "icons/128/cortex-mcp.png",
+      "256": "icons/256/cortex-mcp.png",
+      "512": "icons/512/cortex-mcp.png"
+    }
+  },
+  "cortex-murmur": {
+    "name": "Cortex Murmur",
+    "description": "Push-to-talk voice dictation for Linux (offline, auto-detect hardware, accurate model selection)",
+    "icon": "icons/256/cortex-murmur.png",
+    "original": "originals/cortex-murmur.png",
+    "sizes": {
+      "64": "icons/64/cortex-murmur.png",
+      "128": "icons/128/cortex-murmur.png",
+      "256": "icons/256/cortex-murmur.png",
+      "512": "icons/512/cortex-murmur.png"
+    }
+  },
+  "cortex-pg": {
+    "name": "Cortex-PG",
+    "description": "PostgreSQL MCP server",
+    "icon": "icons/256/cortex-pg.png",
+    "original": "originals/cortex-pg.png",
+    "sizes": {
+      "64": "icons/64/cortex-pg.png",
+      "128": "icons/128/cortex-pg.png",
+      "256": "icons/256/cortex-pg.png",
+      "512": "icons/512/cortex-pg.png"
+    }
+  },
+  "cortex-axon": {
+    "name": "Cortex Axon",
+    "description": "Filesystem and process MCP server",
+    "icon": "icons/256/cortex-axon.png",
+    "original": "originals/cortex-axon.png",
+    "sizes": {
+      "64": "icons/64/cortex-axon.png",
+      "128": "icons/128/cortex-axon.png",
+      "256": "icons/256/cortex-axon.png",
+      "512": "icons/512/cortex-axon.png"
+    }
+  },
+  "cortex-dossier": {
+    "name": "Cortex Dossier",
+    "description": "Job search and pipeline MCP server",
+    "icon": "icons/256/cortex-dossier.png",
+    "original": "originals/cortex-dossier.png",
+    "sizes": {
+      "64": "icons/64/cortex-dossier.png",
+      "128": "icons/128/cortex-dossier.png",
+      "256": "icons/256/cortex-dossier.png",
+      "512": "icons/512/cortex-dossier.png"
+    }
+  },
+  "cortex-memory": {
+    "name": "Cortex Memory",
+    "description": "Memory and knowledge MCP server",
+    "icon": "icons/256/cortex-memory.png",
+    "original": "originals/cortex-memory.png",
+    "sizes": {
+      "64": "icons/64/cortex-memory.png",
+      "128": "icons/128/cortex-memory.png",
+      "256": "icons/256/cortex-memory.png",
+      "512": "icons/512/cortex-memory.png"
+    }
+  },
+  "cortex-modules": {
+    "name": "Cortex Modules",
+    "description": "Fleet Standards Code Modules for all projects",
+    "icon": "icons/256/cortex-modules.png",
+    "original": "originals/cortex-modules.png",
+    "sizes": {
+      "64": "icons/64/cortex-modules.png",
+      "128": "icons/128/cortex-modules.png",
+      "256": "icons/256/cortex-modules.png",
+      "512": "icons/512/cortex-modules.png"
+    }
+  },
+  "cortex-toolbox": {
+    "name": "Cortex Toolbox",
+    "description": "Fleet Skills and Agents",
+    "icon": "icons/256/cortex-toolbox.png",
+    "original": "originals/cortex-toolbox.png",
+    "sizes": {
+      "64": "icons/64/cortex-toolbox.png",
+      "128": "icons/128/cortex-toolbox.png",
+      "256": "icons/256/cortex-toolbox.png",
+      "512": "icons/512/cortex-toolbox.png"
+    }
+  },
+  "dowser": {
+    "name": "Dowser",
+    "description": "Filesystem forensics module",
+    "icon": "icons/256/dowser.png",
+    "original": "originals/dowser.png",
+    "sizes": {
+      "64": "icons/64/dowser.png",
+      "128": "icons/128/dowser.png",
+      "256": "icons/256/dowser.png",
+      "512": "icons/512/dowser.png"
+    }
+  },
+  "general-scripts": {
+    "name": "General Scripts",
+    "description": "Enterprise PowerShell script library",
+    "icon": "icons/256/general-scripts.png",
+    "original": "originals/general-scripts.png",
+    "sizes": {
+      "64": "icons/64/general-scripts.png",
+      "128": "icons/128/general-scripts.png",
+      "256": "icons/256/general-scripts.png",
+      "512": "icons/512/general-scripts.png"
+    }
+  },
+  "git-pulse": {
+    "name": "git-pulse",
+    "description": "Local-LLM-driven auto-commit daemon for git repos",
+    "icon": "icons/256/git-pulse.png",
+    "original": "originals/git-pulse.png",
+    "sizes": {
+      "64": "icons/64/git-pulse.png",
+      "128": "icons/128/git-pulse.png",
+      "256": "icons/256/git-pulse.png",
+      "512": "icons/512/git-pulse.png"
+    }
+  },
+  "hermes": {
+    "name": "Hermes",
+    "description": "Local general-purpose agent peer (NousResearch/hermes-agent), own inference rig, fleet MCP and skill parity",
+    "icon": "icons/256/hermes.png",
+    "original": "originals/hermes.png",
+    "sizes": {
+      "64": "icons/64/hermes.png",
+      "128": "icons/128/hermes.png",
+      "256": "icons/256/hermes.png",
+      "512": "icons/512/hermes.png"
+    }
+  },
+  "liber-aerie": {
+    "name": "Liber Aerie",
+    "description": "Research intelligence plugin",
+    "icon": "icons/256/liber-aerie.png",
+    "original": "originals/liber-aerie.png",
+    "sizes": {
+      "64": "icons/64/liber-aerie.png",
+      "128": "icons/128/liber-aerie.png",
+      "256": "icons/256/liber-aerie.png",
+      "512": "icons/512/liber-aerie.png"
+    }
+  },
+  "llm-lab": {
+    "name": "LLM Lab",
+    "description": "Hybrid GPU+RAM local llama.cpp inference lab under active development: MoE expert-offload build, model store, launch scripts",
+    "icon": "icons/256/llm-lab.png",
+    "original": "originals/llm-lab.png",
+    "sizes": {
+      "64": "icons/64/llm-lab.png",
+      "128": "icons/128/llm-lab.png",
+      "256": "icons/256/llm-lab.png",
+      "512": "icons/512/llm-lab.png"
+    }
+  },
+  "mathematician": {
+    "name": "Mathematician",
+    "description": "Claude Code plugin scaffold auditing an existing transcript indexer's token and cost math via a Seneschal-governed blind multi-agent team, an isolated oracle, adversarial mutation tests, and exact reconciliation; not a calculator itself, adapters unconfigured (fail-closed) until integrated with a real production system",
+    "icon": "icons/256/mathematician.png",
+    "original": "originals/mathematician.png",
+    "sizes": {
+      "64": "icons/64/mathematician.png",
+      "128": "icons/128/mathematician.png",
+      "256": "icons/256/mathematician.png",
+      "512": "icons/512/mathematician.png"
+    }
+  },
+  "OBS": {
+    "name": "OBS",
+    "description": "Project for recording demos, primarily with the synapse and terminals, for demonstration on multi-agent workflows through the synapse for GitHub.",
+    "icon": "icons/256/OBS.png",
+    "original": "originals/OBS.png",
+    "sizes": {
+      "64": "icons/64/OBS.png",
+      "128": "icons/128/OBS.png",
+      "256": "icons/256/OBS.png",
+      "512": "icons/512/OBS.png"
+    }
+  },
+  "rig-dashboard": {
+    "name": "Rig Dashboard",
+    "description": "Live GPU/CPU/RAM monitoring dashboard for the LLM rig (systemd service), undergoing an in-progress FastAPI+Svelte rewrite",
+    "icon": "icons/256/rig-dashboard.png",
+    "original": "originals/rig-dashboard.png",
+    "sizes": {
+      "64": "icons/64/rig-dashboard.png",
+      "128": "icons/128/rig-dashboard.png",
+      "256": "icons/256/rig-dashboard.png",
+      "512": "icons/512/rig-dashboard.png"
+    }
+  },
+  "myelindrite": {
+    "name": "myelindrite",
+    "description": "System prompt launcher and project registry",
+    "icon": "icons/256/myelindrite.png",
+    "original": "originals/myelindrite.png",
+    "sizes": {
+      "64": "icons/64/myelindrite.png",
+      "128": "icons/128/myelindrite.png",
+      "256": "icons/256/myelindrite.png",
+      "512": "icons/512/myelindrite.png"
+    }
+  },
+  "number_predictions": {
+    "name": "Number Predictions",
+    "description": "Lottery draw-history pipeline, statistical analysis, and prediction tool across 8 games, with a PySide6 desktop GUI",
+    "icon": "icons/256/number_predictions.png",
+    "original": "originals/number_predictions.png",
+    "sizes": {
+      "64": "icons/64/number_predictions.png",
+      "128": "icons/128/number_predictions.png",
+      "256": "icons/256/number_predictions.png",
+      "512": "icons/512/number_predictions.png"
+    }
+  },
+  "palimpsest": {
+    "name": "Palimpsest",
+    "description": "Multi-source AI conversation corpus (indexer, search, provenance)",
+    "icon": "icons/256/palimpsest.png",
+    "original": "originals/palimpsest.png",
+    "sizes": {
+      "64": "icons/64/palimpsest.png",
+      "128": "icons/128/palimpsest.png",
+      "256": "icons/256/palimpsest.png",
+      "512": "icons/512/palimpsest.png"
+    }
+  },
+  "palimpsest-v7": {
+    "name": "Palimpsest-v7",
+    "description": "A rebuild of the current indexer, the old search providence, the old entire shebang.",
+    "icon": "icons/256/palimpsest-v7.png",
+    "original": "originals/palimpsest-v7.png",
+    "sizes": {
+      "64": "icons/64/palimpsest-v7.png",
+      "128": "icons/128/palimpsest-v7.png",
+      "256": "icons/256/palimpsest-v7.png",
+      "512": "icons/512/palimpsest-v7.png"
+    }
+  },
+  "sccm-client-health": {
+    "name": "SCCM Client Health",
+    "description": "SCCM client diagnostics and remediation",
+    "icon": "icons/256/sccm-client-health.png",
+    "original": "originals/sccm-client-health.png",
+    "sizes": {
+      "64": "icons/64/sccm-client-health.png",
+      "128": "icons/128/sccm-client-health.png",
+      "256": "icons/256/sccm-client-health.png",
+      "512": "icons/512/sccm-client-health.png"
+    }
+  },
+  "sccm-lab": {
+    "name": "SCCM Lab",
+    "description": "GOAD-built SCCM and Active Directory test environment (4 Windows Server 2019 VMs on VirtualBox, domain sccm.lab, site P01) used to exercise the SccmScripts cm_* modules against a real ConfigMgr site; standalone project holding installer, docs, and VM state in one root",
+    "icon": "icons/256/sccm-lab.png",
+    "original": "originals/sccm-lab.png",
+    "sizes": {
+      "64": "icons/64/sccm-lab.png",
+      "128": "icons/128/sccm-lab.png",
+      "256": "icons/256/sccm-lab.png",
+      "512": "icons/512/sccm-lab.png"
+    }
+  },
+  "sccm-toolkit": {
+    "name": "SccmToolkit",
+    "description": "Public-portfolio PowerShell 5.1 SCCM/ConfigMgr administration module (field scripts 2022-2026), mid-rework campaign bringing every script to one shared standard",
+    "icon": "icons/256/sccm-toolkit.png",
+    "original": "originals/sccm-toolkit.png",
+    "sizes": {
+      "64": "icons/64/sccm-toolkit.png",
+      "128": "icons/128/sccm-toolkit.png",
+      "256": "icons/256/sccm-toolkit.png",
+      "512": "icons/512/sccm-toolkit.png"
+    }
+  },
+  "sccm_scripts": {
+    "name": "SccmScripts",
+    "description": "HP Inc. production ConfigMgr/SCCM automation (packaging, deployments, collections, distribution points, client remediation), currently under development without live environment validation access",
+    "icon": "icons/256/sccm_scripts.png",
+    "original": "originals/sccm_scripts.png",
+    "sizes": {
+      "64": "icons/64/sccm_scripts.png",
+      "128": "icons/128/sccm_scripts.png",
+      "256": "icons/256/sccm_scripts.png",
+      "512": "icons/512/sccm_scripts.png"
+    }
+  },
+  "script_mgmt": {
+    "name": "Script-Management",
+    "description": "PowerShell script management with static project inventory and dot-source dependency analysis",
+    "icon": "icons/256/script_mgmt.png",
+    "original": "originals/script_mgmt.png",
+    "sizes": {
+      "64": "icons/64/script_mgmt.png",
+      "128": "icons/128/script_mgmt.png",
+      "256": "icons/256/script_mgmt.png",
+      "512": "icons/512/script_mgmt.png"
+    }
+  },
+  "cortex-valhalla": {
+    "name": "Cortex Valhalla",
+    "description": "Central execution boundary for multi-model adversarial review: owns process lifecycles, captures terminal streams, enforces deterministic seeded agent pairings, and validates output formats before a final synthesis pass, turning temporary model executions into a durable, auditable record of code health.",
+    "icon": "icons/256/cortex-valhalla.png",
+    "original": "originals/cortex-valhalla.png",
+    "sizes": {
+      "64": "icons/64/cortex-valhalla.png",
+      "128": "icons/128/cortex-valhalla.png",
+      "256": "icons/256/cortex-valhalla.png",
+      "512": "icons/512/cortex-valhalla.png"
+    }
+  },
+  "github-tools": {
+    "name": "GitHub Tools",
+    "description": "Fleet-authored Python FastMCP server for GitHub REST and local git: task-shaped tools, instrumented calls, writes gated by construction, token isolated behind launch.sh. Destructive git lives in caledon.",
+    "icon": "icons/256/github-tools.png",
+    "original": "originals/github-tools.png",
+    "sizes": {
+      "64": "icons/64/github-tools.png",
+      "128": "icons/128/github-tools.png",
+      "256": "icons/256/github-tools.png",
+      "512": "icons/512/github-tools.png"
+    }
+  },
+  "semantic-reservations-vitrine": {
+    "name": "Semantic Reservations Vitrine",
+    "description": "Public presentation site for the Semantic Reservations paper series",
+    "icon": "icons/256/semantic-reservations-vitrine.png",
+    "original": "originals/semantic-reservations-vitrine.png",
+    "sizes": {
+      "64": "icons/64/semantic-reservations-vitrine.png",
+      "128": "icons/128/semantic-reservations-vitrine.png",
+      "256": "icons/256/semantic-reservations-vitrine.png",
+      "512": "icons/512/semantic-reservations-vitrine.png"
+    }
+  }
+}
