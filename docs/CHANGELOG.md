@@ -1,5 +1,86 @@
 # Changelog
 
+## [2026.11.23.542] - Verify the launcher zombie guard on the live process table
+Verify the launcher zombie guard on the live process table
+
+Added .reviews/evidence-3679/test-zombie-guard.ps1, a verification harness for the operator's blocked desktop launch. It parses the patched myelindrite Private/Process/Invoke-AgentProcess.ps1 (PARSE_OK) and proves the new guard reads the ChatGPT zombie pid 166772 as Linux state Z and skips it, while the process still reports HasExited false, which was the WaitForExit timeout. The launcher file is in the myelindrite project and is reviewed and committed by its owner seat; this entry covers only the harness under this project.
+
+## [2026.11.23.541] - Document the Claude usage capture bindings accurately
+Document the Claude usage capture bindings accurately
+
+config/data/NOT_SHOWN.md now lists only the still-unrendered fields of usage-latest.claude (the latest reading, quota, windows, first-window window_items and window_behaviors are bound by the Usage Claude usage breakdown card), states that the Quotas Claude /usage report reads legacy items/behaviors keys this capture does not serve, and corrects the capture index row to match.
+
+## [2026.11.23.540] - Claude usage breakdown: balance the ten-card Usage deck across column counts
+Claude usage breakdown: balance the ten-card Usage deck across column counts
+
+web/pages/palimpsest/src/styles/palimpsest.css ends the deck on a full row at five, four and three columns by letting the last card take the remaining row, while two and one columns fill whole rows without a span; docs/DESIGN.md records that rule. Deck measurements at 1920, 1760, 1440, 1280, 1024, 768 and 375 confirm full final rows, with Agent activity windows spanning two columns above three columns. The browser verification harness and deck probes under .reviews/evidence-3679 produced the captures and the report.
+
+## [2026.11.23.539] - Claude usage breakdown: serve the latest reading row in the card help dialog
+Claude usage breakdown: serve the latest reading row in the card help dialog
+
+The Claude usage breakdown card's help entry in config/help.config.json binds the served latest reading row (captured_ts_local, percent_used_session, resets_at_local_session, percent_used_week_all_models, resets_at_local_week_all_models, percent_used_week_fable, capture_health_status) and explains the quota, windows, window_items and window_behaviors columns in its how-to-read text, so the modal shows scalar served values instead of whole nested records. The page SourceDialog returns the latest row for the claude-usage-latest route so the fields table and the card read the same capture. The verification harness under .reviews/evidence-3679 opens the card, its dialog and its help dialog on the served page at 1440, 1024, 768 and 375, compares every rendered section row with the capture file, and writes the captures and the JSON report.
+
+## [2026.11.23.538] - Document the Claude usage breakdown card
+Document the Claude usage breakdown card
+
+DESIGN.md records the tenth Usage card, its no-drill rule and its approximate overlapping shares; NOT_SHOWN.md binds the captured /usage sub-lists to the card and marks the removed Daily breakdown drill-down as out of reach; the help entry names the five served views, their fields and the capture.
+
+## [2026.11.23.537] - Add the Claude usage breakdown card
+Add the Claude usage breakdown card
+
+The Usage deck gains a card from the captured Claude /usage reading: session and week limits, request windows, approximate shares by MCP server, plugin and skill for the first served window, and Anthropic's contributing notes. Values are shown as served; shares are never summed.
+
+## [2026.11.23.536] - Clarify drill navigation scope
+Clarify drill navigation scope
+
+## [2026.11.23.535] - Record the terminal Usage charts
+Record the terminal Usage charts
+
+Daily breakdown and Top models by cost stop at their chart dialogs.
+
+## [2026.11.23.534] - Remove the unreachable model daily drill
+Remove the unreachable model daily drill
+
+## [2026.11.23.533] - Remove the unused Daily ledger row type import
+Remove the unused Daily ledger row type import
+
+## [2026.11.23.532] - Remove the ledger dependency from tile memoization
+Remove the ledger dependency from tile memoization
+
+## [2026.11.23.531] - Remove stale ledger memo dependencies
+Remove stale ledger memo dependencies
+
+## [2026.11.23.530] - Remove the unused ledger capture binding
+Remove the unused ledger capture binding
+
+## [2026.11.23.529] - Remove the unreachable Daily ledger specification
+Remove the unreachable Daily ledger specification
+
+The Daily breakdown no longer routes to the ledger or its row detail.
+
+## [2026.11.23.528] - Remove the unused model drill binding
+Remove the unused model drill binding
+
+## [2026.11.23.527] - Stop the model-cost drill at its chart
+Stop the model-cost drill at its chart
+
+Selecting a model bar no longer opens another chart.
+
+## [2026.11.23.526] - Stop the Daily breakdown at the chart
+Stop the Daily breakdown at the chart
+
+The Daily breakdown no longer opens the ledger when a segment is selected.
+
+## [2026.11.23.525] - Trap and restore keyboard focus in the Palimpsest drill dialog
+Trap and restore keyboard focus in the Palimpsest drill dialog
+
+The detail dialog now uses the shared Foundation useModalLayer: focus moves into the dialog when it opens, Tab and Shift+Tab stay inside at every drill level, each level change moves focus to the new level's dialog, and the final close restores focus to the control that opened it. Finding 1 of peer check W2 on task #3677; DESIGN.md records the behavior.
+
+## [2026.11.23.524] - Fix Palimpsest drill-down close and the Daily breakdown pop-out
+Fix Palimpsest drill-down close and the Daily breakdown pop-out
+
+The detail modal's Close, backdrop and Esc now return one drill level, and only closing the first level returns to the page. The Daily breakdown pop-out draws every served day's date, names the hovered segment above the day's served rows with a non-color marker, states what a bar and a segment are in its help text, and keeps every value-axis label inside the plot. DESIGN.md records the design and help.config.json carries the pop-out wording. Task #3629 R2.
+
 ## [2026.11.22.523] - Report portal background media errors
 Report portal background media errors
 
