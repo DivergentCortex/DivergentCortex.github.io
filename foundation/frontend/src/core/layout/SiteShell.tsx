@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import brandMark from '../components/brand-mark.png'
+import { Backdrop } from './Backdrop'
+import brandMark from '../../../../../brand-media/site/brand-mark.png'
 import './AppShell.css'
 
 export interface SiteShellDoor {
@@ -39,6 +40,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
   const current = doors.find(door => door.id === currentDoor)
   return (
     <div className="app-shell" data-light={current?.light}>
+      <Backdrop light={current?.light} dim />
       <a className="app-shell__skip" href="#workspace">Skip to workspace</a>
       <header className="app-shell__header">
         <button type="button" className="app-shell__brand" aria-expanded={open} aria-controls="site-nav"
