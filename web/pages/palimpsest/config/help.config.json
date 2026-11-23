@@ -1028,7 +1028,7 @@
   },
   "$panel_descriptions": {
     "trend": "Total tokens per day for each selected source, stacked. Days with no indexed activity are gaps, never drawn as zero. Click a day to see which models used those tokens.",
-    "daily": "Captured daily tracked tokens by provider and source. The sample covers the range shown; changing the filters does not refetch it.",
+    "daily": "Captured daily tracked tokens by provider and source. One bar is one day, and each colored segment in it is one provider/source's tracked tokens for that day; the tooltip names the segment under the pointer and lists every segment in that bar. The sample covers the range shown; changing the filters does not refetch it.",
     "cost": "Estimated daily cost by provider, as served. A provider has a line only if some of its usage is priced. A day with no priced usage is a gap, never zero. Click a point for that provider-day's served row, including its unpriced tokens.",
     "models": "Estimated cost by model, as served. A model with no price has no cost shown. The range chip beside the title gives how many models are priced and how many are not.",
     "flow": "Captured tracked tokens by source and model. The sample covers the range shown; changing the filters does not refetch it.",
@@ -1036,6 +1036,7 @@
     "blocks": "What conversations in range are made of: message-level block types, by count. Click a type to see which sources produced it.",
     "agents": "Sub-agent dispatches in range, most frequent first. Click an agent for its success rate and runtime, with sample counts.",
     "projects": "Tokens per project over the range. Click a project for its daily tokens.",
+    "claudeUsage": "Anthropic's own /usage breakdown from the latest captured reading: session and week limits, request windows, approximate shares by MCP server, plugin and skill for the first served window, and Anthropic's contributing notes. Shares overlap and are not parts of one total. The capture is a snapshot; filters do not refetch it.",
     "ledger": "Captured usage rows by date, source, provider, model and project, exactly as served. Open it from any mark in Daily breakdown.",
     "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
     "capTrend": "Anthropic-reported usage for the 4-hour session and the 7-day week, as captured every 15 minutes. Gaps are missed captures.",
@@ -1461,6 +1462,54 @@
       "sql_file": null,
       "reads_today": "api.usage_daily",
       "needs": "project (project path); tracked_tokens (tokens); project_rank (rank)"
+    },
+    "claudeUsage": {
+      "title": "Claude usage breakdown",
+      "status": "live",
+      "wired": true,
+      "route": "claude-usage-latest",
+      "sql_view": "api.claude_usage_latest, api.claude_usage_latest_quota, api.claude_usage_latest_windows, api.claude_usage_latest_window_behaviors, api.claude_usage_latest_window_items",
+      "shows": "Anthropic's own usage report: session and week limits, request windows, and approximate shares by MCP server, plugin and skill, with Anthropic's contributing notes.",
+      "read": "The latest captured /usage reading and its four served sub-lists, shown as sent. The fields table shows the served latest reading row. In quota, bucket_key names the limit, percent_used is its share and resets_at_local its reset time. In windows, requests and sessions are Anthropic's counts and requests_per_session is served as text. In window_items, dimension says mcp_server, plugin or skill, member_name is the item, percent is Anthropic's approximate share and overflow 1 marks an item Anthropic moved to its overflow list. window_behaviors carries Anthropic's notes. The card shows window_items and window_behaviors for the first served window (Last 24h).",
+      "fields": [
+        {
+          "name": "captured_ts_local",
+          "meaning": "when Anthropic wrote the reading, local time"
+        },
+        {
+          "name": "percent_used_session",
+          "meaning": "percent of the session limit Anthropic reported"
+        },
+        {
+          "name": "resets_at_local_session",
+          "meaning": "when the session limit resets, local time"
+        },
+        {
+          "name": "percent_used_week_all_models",
+          "meaning": "percent of the week limit across all models"
+        },
+        {
+          "name": "resets_at_local_week_all_models",
+          "meaning": "when that week limit resets, local time"
+        },
+        {
+          "name": "percent_used_week_fable",
+          "meaning": "percent of the week limit Anthropic reports for this model"
+        },
+        {
+          "name": "capture_health_status",
+          "meaning": "the CLI capture health at this reading"
+        }
+      ],
+      "formula": "No calculation on the page. Every percentage is Anthropic's own figure from the captured /usage reading. Shares are approximate and overlap; they are never added together. The card prints the served percent as text and uses it as a bar length.",
+      "filters": "None. The capture is the latest reading in post_api run 20261123T031250Z (service_version 2026.11.22.588).",
+      "freshness": "captured_ts_local on the latest row; the card shows it as its range chip.",
+      "caveats": [
+        "Anthropic's approximate, overlapping shares: they are not parts of one total and must never be summed.",
+        "The capture is a snapshot; changing the range or filters does not refetch it.",
+        "window_items served 36 rows at capture, split across two windows; the card shows the first served window."
+      ],
+      "sql_file": "views/usage/40_provider_usage_latest.sql"
     },
     "capTrend": {
       "title": "Claude weekly gauge by day",

@@ -282,6 +282,7 @@
       "blocks": "Block composition",
       "agents": "Agent dispatch",
       "projects": "Projects",
+      "claudeUsage": "Claude usage breakdown",
       "ledger": "Daily ledger",
       "cache": "Cache savings",
       "capTrend": "Cap trend",
