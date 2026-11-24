@@ -21,7 +21,7 @@ export interface MetricTileProps {
 export function MetricTile({ label, value, tone, note, onInfo, onOpen, openHelp, exampleReason, children }: MetricTileProps) {
   const valueTone = value == null ? 'quiet' : tone
   return (
-    <div className={`cortex-metric-tile cortex-tone--${valueTone}`}>
+    <div className={`cortex-metric-tile cortex-panel cortex-tone--${valueTone}`}>
       <div className="cortex-metric-tile__header">
         <Pill>{label}</Pill>
         <span className="cortex-metric-tile__spacer" />

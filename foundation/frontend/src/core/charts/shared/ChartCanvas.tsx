@@ -17,9 +17,10 @@ import './ChartCanvas.css'
 echarts.use([BarChart, GaugeChart, LineChart, PieChart, DatasetComponent, GridComponent, LegendComponent, TitleComponent, TooltipComponent, TransformComponent, CanvasRenderer])
 
 /** The keyboard list of a served-series plot: every drawn point, in served order. */
-function PreparedObservations<Row extends object>({ prepared, onSelectPoint }: {
+function PreparedObservations<Row extends object>({ prepared, onSelectPoint, missingText }: {
   prepared: PreparedPlot<Row>
   onSelectPoint?: (point: PreparedPoint<Row>, origin: HTMLElement) => void
+  missingText?: string
 }) {
   const categories = prepared.rows.length > 0 && Array.isArray(prepared.rows[0][prepared.category])
     ? prepared.rows[0][prepared.category] as unknown[]
@@ -27,8 +28,8 @@ function PreparedObservations<Row extends object>({ prepared, onSelectPoint }: {
   return <>{prepared.rows.flatMap(row => {
     const values = Array.isArray(row[prepared.values]) ? row[prepared.values] as unknown[] : []
     return categories.map((category, index) => {
-      const text = [chartLabel(category, 'category'), chartLabel(row[prepared.id], 'series'),
-        chartLabel(values[index], 'observation')].join(' ')
+      const text = [chartLabel(category, 'category', missingText), chartLabel(row[prepared.id], 'series', missingText),
+        chartLabel(values[index], 'observation', missingText)].join(' ')
       const point = { row, index, category: String(category), value: values[index] }
       return <li key={JSON.stringify([category, String(row[prepared.id])])}>{onSelectPoint ?
         <Button compact variant="quiet" onClick={event => onSelectPoint(point, event.currentTarget)}>{text}</Button> :
@@ -37,7 +38,7 @@ function PreparedObservations<Row extends object>({ prepared, onSelectPoint }: {
   })}</>
 }
 
-export function ChartCanvas<Row extends object>({ option, rows, columns, label, sizing = 'trend', height, observations = true, observationMode = 'inline', onSelect, onSelectPoint, prepared }: {
+export function ChartCanvas<Row extends object>({ option, rows, columns, label, sizing = 'trend', height, observations = true, observationMode = 'inline', onSelect, onSelectPoint, prepared, missingText }: {
   option: EChartsOption
   rows: Row[]
   columns: ChartColumns<Row>
@@ -54,6 +55,8 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
   onSelectPoint?: (point: PreparedPoint<Row>, origin: HTMLElement) => void
   /** Served categories and series; when present the plot and its keyboard list render these. */
   prepared?: PreparedPlot<Row>
+  /** Display text for a null or undefined observation in the keyboard list. */
+  missingText?: string
 }) {
   const observationsId = useId()
   const host = useRef<HTMLDivElement>(null)
@@ -137,11 +140,11 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
       aria-label={label} aria-describedby={observations ? observationsId : undefined}
       style={height ? { height } : undefined} />
     {observations && <ChartObservations title="Observations and keyboard selection" id={observationsId}>
-      {prepared ? <PreparedObservations prepared={prepared} onSelectPoint={onSelectPoint} /> : rows.map(row => {
+      {prepared ? <PreparedObservations prepared={prepared} onSelectPoint={onSelectPoint} missingText={missingText} /> : rows.map(row => {
         const identity = JSON.stringify([row[columns.category], columns.series && row[columns.series]])
-        const text = [chartLabel(row[columns.category], 'category'),
-          ...(columns.series ? [chartLabel(row[columns.series], 'series')] : []),
-          chartLabel(row[columns.valueText ?? columns.value], 'observation')].join(' ')
+        const text = [chartLabel(row[columns.category], 'category', missingText),
+          ...(columns.series ? [chartLabel(row[columns.series], 'series', missingText)] : []),
+          chartLabel(row[columns.valueText ?? columns.value], 'observation', missingText)].join(' ')
         return <li key={identity}>{onSelect ?
           <Button compact variant="quiet" onClick={event => onSelect(row, event.currentTarget)}>{text}</Button> :
           <span>{text}</span>}</li>

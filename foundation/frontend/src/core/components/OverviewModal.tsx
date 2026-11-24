@@ -25,6 +25,8 @@ interface OverviewModalProps<T extends { id: string }> {
   onClose: () => void
   title: string
   subtitle?: ReactNode
+  /** A page-level view name the page can size through `.cortex-overview[data-page-view]`, e.g. a wider advisor dialog. */
+  view?: string
   /** A segmented control that narrows the overview. */
   filters?: ReactNode
   /** Optional custom content in the overview body, before grouped cards. */
@@ -64,7 +66,7 @@ const noContent = () => null
  * Esc leaves a drill-down, then closes. The left and right arrows step through items in overview order and wrap.
  */
 export function OverviewModal<T extends { id: string }>({
-  open, onOpen, onClose, title, subtitle, filters, body, groups = EMPTY_GROUPS, emptyText = '',
+  open, onOpen, onClose, title, subtitle, view, filters, body, groups = EMPTY_GROUPS, emptyText = '',
   renderCard = noContent, selected = EMPTY_SELECTION, onSelected = noAction, drillId = null,
   onDrill = noAction, renderDrill = noContent, drillAccent, backLabel = '', footer, openKey,
 }: OverviewModalProps<T> | FreeOverviewModalProps<T>) {
@@ -96,7 +98,7 @@ export function OverviewModal<T extends { id: string }>({
     <Primitive.Root open={open} onOpenChange={(next) => { if (!next) onClose() }}>
       <Primitive.Portal>
         <Primitive.Overlay className="cortex-overview-backdrop" />
-        <Primitive.Content className="cortex-overview" data-view={drilled === null ? 'overview' : 'drill'} aria-describedby={undefined}
+        <Primitive.Content className="cortex-overview" data-view={drilled === null ? 'overview' : 'drill'} data-page-view={view} aria-describedby={undefined}
           style={drilled !== null && drillAccent ? { '--overview-accent': drillAccent(drilled) } as CSSProperties : undefined}
           onKeyDown={onKeyDown}
           onEscapeKeyDown={(event) => {
