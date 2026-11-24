@@ -24,12 +24,12 @@ Source-level inventory of the post_api sections listed in INDEX.md. Bound means 
 | tasks.json | list_views.status=superseded with project_path | NOT SHOWN |
 | tasks.json | list_views.query=#2056 | NOT SHOWN |
 | tasks.json | list_views.query=2056 | NOT SHOWN |
-| agents.json | roster | NOT SHOWN |
+| agents.json | roster | Project strip and Fleet in `src/SynapseWorkspace.tsx`: the captured roster (`view=roster&only_online=true`) supplies the strip's projects and Fleet's seats. The capture was seeded with `q=palimpsest-v7-backend-architect-i4-claude`, so it holds one online seat; the full online roster was not captured. Per-project per-status counts are not in this response, so the strip's three state buttons show not reported. |
 | agents.json | readiness | NOT SHOWN |
 | agents.json | performance | NOT SHOWN |
 | agents.json | scoreboard | Performance leaderboard in `boards/PerformanceBoard.tsx`: agent_persona, model_provider, output_tokens_per_resolved_task (grouped with `format/count.ts`), output_per_task_pct_of_max, tasks_resolved with tasks_measured, first_pass_pct with tasks_reviewed, first_pass_band, median_held_time_resolved, no_task_output_pct, no_task_band, rework_submissions; board_rank is not rendered. median_held_time_resolved is shown through `format/duration.ts`, which rewrites ISO 8601 duration units (PT7M3S as 7m 3s) and returns any other value unchanged. |
 | agents.json | tokens | NOT SHOWN |
-| projects.json | list | NOT SHOWN |
+| projects.json | list | Project strip, lanes and composer in `src/SynapseWorkspace.tsx`: project_path, display_name and active_agents. project_color is not served; a project without one falls back to the Foundation project token for its folder. |
 | projects.json | settings | NOT SHOWN |
 | sessions.json | list | NOT SHOWN |
 | sessions.json | active | NOT SHOWN |
@@ -52,9 +52,9 @@ Source-level inventory of the post_api sections listed in INDEX.md. Bound means 
 
 | Panel | Needed response or fields |
 |---|---|
-| Project scope and lanes | Project display_name, project_color and demo_status counts, with matching project identities and supplied lane views. |
+| Project scope and lanes | Per-project per-status counts and project_color (the captured projects response serves display_name and active_agents only), with supplied lane views. |
 | Thread stream, project lanes and composer | Parameterized message_views, advisor_message_views, copy_projection, topic selections and matching project identities; captured filtered views were refused. |
-| Fleet roster and agent detail | Parameterized roster_views with project groups, and agent_details with corresponding token and task records; captured activity-filtered views were refused. |
+| Fleet roster and agent detail | The captured online roster supplies the online seats; parameterized roster_views (activity-filtered and per project) and agent_details with corresponding token and task records are still needed; captured activity-filtered views were refused. |
 | Task list, filters and details | Matching task identities across list and detail, project_name and the complete supplied list_views and ledger_views for the existing controls. |
 | Task efficiency | Agent performance rows including project_name for the existing project controls. |
 | Performance summary cards | Card label, value, state and detail for each existing summary card. |

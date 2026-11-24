@@ -1,4 +1,129 @@
 {
+  "capture": {
+    "stage": "post_api",
+    "complete": true,
+    "service_version": "2026.11.21.1597",
+    "service_version_basis": "http://127.0.0.1:8710/health version",
+    "run": "20261123T211028Z",
+    "api": "http://127.0.0.1:8710",
+    "seeds": {
+      "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+      "task_id": "2844",
+      "session_id": "50",
+      "agent_id": "palimpsest-v7-backend-architect-i4-claude"
+    },
+    "agent_selection": "online, context observation present; none of 6 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=92",
+    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 2709 non-null scalar values across detail, ledger, reviews and history",
+    "reads": 116,
+    "reads_served": 43,
+    "responses_carrying_service_version": 0,
+    "complete_files": [
+      "projects",
+      "sessions"
+    ],
+    "incomplete_files": {
+      "tasks": [
+        "matrix",
+        "ok",
+        "project_path"
+      ],
+      "agents": [
+        "agent_details",
+        "roster_views.activity=all",
+        "roster_views.activity=all&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "roster_views.activity=attention",
+        "roster_views.activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "roster_views.activity=working",
+        "roster_views.activity=working&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite"
+      ],
+      "fleet": [
+        "terminal_frames"
+      ],
+      "messages": [
+        "advisor_message_views.filter=all&order=newest",
+        "advisor_message_views.filter=decisions&order=newest",
+        "advisor_message_views.filter=mine&order=newest",
+        "advisor_message_views.filter=response&order=newest",
+        "message_views.filter=all&order=newest",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=#3582 route audit status",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API consolidation audit",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API standards gap",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Current configuration and sequencing",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=PowerShell execution concern",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Reconciliation: task/3582",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Routes without a production caller: task 3582",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Sampler status",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77070: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77078: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77105: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77122: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API direction and standards boundary",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API execution",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage endpoints expedited",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[OPERATOR] Operator Guidance",
+        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[SYNAPSE] Excessive Token Consumption Detected",
+        "message_views.filter=all&order=newest&topic=#3582 route audit status",
+        "message_views.filter=all&order=newest&topic=API consolidation audit",
+        "message_views.filter=all&order=newest&topic=API standards gap",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Current configuration and sequencing",
+        "message_views.filter=all&order=newest&topic=PowerShell execution concern",
+        "message_views.filter=all&order=newest&topic=Reconciliation: task/3582",
+        "message_views.filter=all&order=newest&topic=Routes without a production caller: task 3582",
+        "message_views.filter=all&order=newest&topic=Sampler status",
+        "message_views.filter=all&order=newest&topic=Token warning #77070: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77078: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77105: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77122: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Visage API direction and standards boundary",
+        "message_views.filter=all&order=newest&topic=Visage API execution",
+        "message_views.filter=all&order=newest&topic=Visage endpoints expedited",
+        "message_views.filter=all&order=newest&topic=[OPERATOR] Operator Guidance",
+        "message_views.filter=all&order=newest&topic=[SYNAPSE] Excessive Token Consumption Detected",
+        "message_views.filter=decisions&order=newest",
+        "message_views.filter=decisions&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "message_views.filter=mine&order=newest",
+        "message_views.filter=mine&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "message_views.filter=response&order=newest",
+        "message_views.filter=response&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite"
+      ]
+    }
+  },
+  "requests": {
+    "list": "/api/synapse/projects",
+    "settings": "/api/synapse/projects?view=settings&path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite"
+  },
+  "selections": {
+    "list": {
+      "rule": "single response",
+      "nonnull": 251
+    },
+    "settings": {
+      "rule": "single response",
+      "nonnull": 17
+    }
+  },
+  "not_captured": {},
   "list": {
     "ok": true,
     "projects": [
@@ -7,23 +132,56 @@
         "display_name": "myelindrite",
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 4,
-        "thread_messages": 27375,
-        "project_color": "var(--cortex-project-myelindrite)",
-        "demo_status": {
-          "working": 4,
-          "stalled": 0,
-          "idle": 0
-        }
+        "active_agents": 2,
+        "thread_messages": 27813
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 1465
+      },
+      {
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 1244
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
         "display_name": "Cortex Axon",
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 0,
-        "thread_messages": 7234,
-        "project_color": "var(--cortex-project-cortex-axon)"
+        "active_agents": 1,
+        "thread_messages": 7354
+      },
+      {
+        "project_path": "/home/savage-henry/projects/visage",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 1,
+        "thread_messages": 1487
+      },
+      {
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 1,
+        "thread_messages": 742
+      },
+      {
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "display_name": "Dowser",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 1,
+        "thread_messages": 396
       },
       {
         "project_path": "/home/savage-henry/projects/palimpsest",
@@ -31,8 +189,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 6064,
-        "project_color": "var(--cortex-project-palimpsest)"
+        "thread_messages": 6077
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
@@ -40,8 +197,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5644,
-        "project_color": "var(--cortex-project-cortex-toolbox)"
+        "thread_messages": 5869
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
@@ -49,8 +205,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5155,
-        "project_color": "var(--cortex-project-career-vulture)"
+        "thread_messages": 5311
       },
       {
         "project_path": "/home/savage-henry/projects/modules",
@@ -58,8 +213,279 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 2436,
-        "project_color": "var(--cortex-project-cortex-modules)"
+        "thread_messages": 2514
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "display_name": "Cortex-PG",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 733
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "display_name": "Cortex Murmur",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 569
+      },
+      {
+        "project_path": "/home/savage-henry/projects/OBS",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 471
+      },
+      {
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "display_name": "Rig Dashboard",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 444
+      },
+      {
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "display_name": "Script-Management",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 437
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "display_name": "Cortex Caledon",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 429
+      },
+      {
+        "project_path": "/home/savage-henry/projects/corvex",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 385
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 340
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 330
+      },
+      {
+        "project_path": "/home/savage-henry/.hermes",
+        "display_name": "Hermes",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 281
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "display_name": "Liber Aerie",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 278
+      },
+      {
+        "project_path": "/home/savage-henry/projects/b&r",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 241
+      },
+      {
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 221
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "display_name": "Cortex MCP",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 218
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "display_name": "Cortex Codex",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 215
+      },
+      {
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "display_name": "General Scripts",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "display_name": "Mathematician",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "display_name": "Number Predictions",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "display_name": "SCCM Client Health",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/lab",
+        "display_name": "SCCM Lab",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "display_name": "SccmScripts",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "display_name": "SccmToolkit",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 213
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "display_name": "Synapse Co-Lab",
+        "phase": "build",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 187
+      },
+      {
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 155
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 153
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 138
+      },
+      {
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 88
+      },
+      {
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 81
+      },
+      {
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 42
+      },
+      {
+        "project_path": "/home/savage-henry/projects",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 32
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 30
+      },
+      {
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 21
+      },
+      {
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 21
       }
     ],
     "active_project": "/home/savage-henry/projects/cortex-plugins/myelindrite"

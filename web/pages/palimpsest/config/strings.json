@@ -271,7 +271,7 @@
         "note": "81.16 GB · 33,314 conversations"
       }
     },
-    "hero_meta": "tracked tokens, stacked by source",
+    "hero_meta": "tracked tokens by source",
     "panels": {
       "trend": "Token usage · {days} days",
       "daily": "Daily breakdown",
