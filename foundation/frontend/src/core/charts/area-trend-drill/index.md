@@ -6,12 +6,16 @@ Candidate #3184. Public import:
 import { AreaTrendDrillChart } from '@/core/charts/area-trend-drill/AreaTrendDrillChart'
 
 <AreaTrendDrillChart
-  title="Token trend" units="tokens" source="/api/metrics/provider-daily"
-  columns={{ category: 'bucket', series: 'provider', value: 'total_tokens' }}
+  title="Token trend" units="tokens"
+  rows={{ rows: seriesRows, returned: seriesRows.length, complete: true }}
+  columns={{ category: 'buckets', series: 'provider', value: 'total_tokens_series' }}
+  prepared={{ category: 'buckets', id: 'provider', values: 'total_tokens_series', rows: seriesRows }}
   series={[{ id: 'engine-a', label: 'Engine A' }]}
-  selectionKeys={['bucket']} levels={[]}
+  selectionKeys={['provider']} levels={[]}
 />
 ```
+
+`seriesRows` is the served series list: one row per provider carrying the ordered category array (`buckets`), its identity (`provider`) and its aligned values (`total_tokens_series`). Both `columns` and `prepared` name columns of that row; the plot draws the aligned arrays and derives no category or series set.
 
 Supply the existing Foundation runtime/query provider. Required props: title, units, columns (category, value and series), selectionKeys and levels, and one of source or rows. Optional series supplies raw id/display label pairs; unknown raw identities still render. Optional help, filters and actions default absent. Empty levels disables point drilling.
 
