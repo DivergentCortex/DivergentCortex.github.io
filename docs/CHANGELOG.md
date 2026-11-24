@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.24.634] - Register Palimpsest capture selectors
+Register Palimpsest capture selectors
+
+Record base file groups and response selectors in the site path registry.
+
 ## [2026.11.24.633] - Declare registry JSON import type
 Declare registry JSON import type
 
