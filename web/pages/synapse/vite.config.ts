@@ -20,9 +20,12 @@ export default defineConfig({
   resolve: {
     alias: {
       '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
+      '@modules': new URL('../../../_modules/ts', import.meta.url).pathname,
       react: new URL('./node_modules/react', import.meta.url).pathname,
       'react-dom': new URL('./node_modules/react-dom', import.meta.url).pathname,
       'lucide-react': new URL('./node_modules/lucide-react', import.meta.url).pathname,
+      'radix-ui': new URL('./node_modules/radix-ui', import.meta.url).pathname,
+      '@tanstack/react-query': new URL('./node_modules/@tanstack/react-query', import.meta.url).pathname,
     },
   },
   build: {

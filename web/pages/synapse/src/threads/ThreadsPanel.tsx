@@ -1,3 +1,5 @@
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import type { MessageViews } from '../data/messageViews'
 import { SynapseThreads } from './SynapseThreads'
 import { ThreadComposer, type ComposerLabels } from './ThreadComposer'
@@ -25,14 +27,21 @@ interface ThreadsPanelProps {
 }
 
 /** The thread list with its filters, hand-off bar and composer; the Watch board and the Advisor each give it their own supplied messages response. */
-export function ThreadsPanel({ title, label, scope, views, selection, project_path = null, handoffMessages, projects, topics, openFleet, onShowProject, composerLabels }: ThreadsPanelProps) {
-  return <section className="synapse-threads" aria-label={label} data-scope={scope}>
-    <ThreadControls title={title} filter={selection.filter} order={selection.order} onFilter={selection.setFilter} onOrder={selection.setOrder} />
-    {selection.topic && <button type="button" className="cortex-chip-bar__chip" onClick={() => selection.setTopic(null)}>topic · {selection.topic} ×</button>}
-    <ThreadHandoffBar messages={handoffMessages} staged={selection.staged} sent={selection.sent} unsent={selection.unsent} unread={selection.unread} counts={selection.counts} clearStaged={selection.clearStaged}
-      onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
-    <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage} onReply={selection.setReply} />
-    <ThreadComposer projects={projects} topics={topics} openFleet={openFleet} reply={selection.reply} labels={composerLabels}
-      onShowTopic={(path, value) => { onShowProject?.(path); selection.setFilter('all'); selection.setTopic(value) }} />
-  </section>
+export function ThreadsPanel({ title, label, views, selection, project_path = null, handoffMessages, projects, topics, openFleet, onShowProject, composerLabels }: ThreadsPanelProps) {
+  return (
+    <Card aria-label={label} title={title} scroll
+      actions={<ThreadControls filter={selection.filter} order={selection.order} onFilter={selection.setFilter} onOrder={selection.setOrder} />}
+      toolbar={(
+        <>
+          {selection.topic && <RecessedWell tone="violet" ariaLabel={`Remove the topic filter ${selection.topic}`}
+            onClick={() => selection.setTopic(null)}>topic · {selection.topic} ×</RecessedWell>}
+          <ThreadHandoffBar messages={handoffMessages} staged={selection.staged} sent={selection.sent} unsent={selection.unsent} unread={selection.unread} counts={selection.counts} clearStaged={selection.clearStaged}
+            onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
+        </>
+      )}
+      footer={<ThreadComposer projects={projects} topics={topics} openFleet={openFleet} reply={selection.reply} labels={composerLabels}
+        onShowTopic={(path, value) => { onShowProject?.(path); selection.setFilter('all'); selection.setTopic(value) }} />}>
+      <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage} onReply={selection.setReply} />
+    </Card>
+  )
 }

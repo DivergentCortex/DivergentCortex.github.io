@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Pill } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
 import { Well } from '../../../../../foundation/frontend/src/core/components/Surface'
 import type { ThreadMessage } from './ThreadMessages'
 import type { HandoffCounts } from './useThreadSelection'
@@ -56,7 +57,7 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, count
         <Button variant="quiet" size="small" disabled={!staged.size} onClick={clearStaged}>clear staged · {staged.size}</Button>
         <Button variant="quiet" size="small" disabled={!sent.size} onClick={() => { if (resetArmed) { onResetSent([...sent]); setResetArmed(false); setNote(`Sent state reset. ${SHOWCASE_NOTE}`) } else setResetArmed(true) }}>{resetArmed ? 'confirm reset?' : `reset sent · ${counts.sent ?? NOT_REPORTED}`}</Button>
       </div>
-      <div className="synapse-handoff__legend"><span><span className="synapse-handoff__swatch" data-state="unsent" />unsent</span><span><span className="synapse-handoff__swatch" data-state="staged" />staged</span><span><span className="synapse-handoff__swatch" data-state="sent" />sent to advisor</span><span className="synapse-thread-new">● new to you</span><span className="synapse-handoff__spacer" /><span className="synapse-handoff__note" role="status">{note}</span></div>
+      <div className="synapse-handoff__legend"><span><span className="synapse-handoff__swatch" data-state="unsent" />unsent</span><span><span className="synapse-handoff__swatch" data-state="staged" />staged</span><span><span className="synapse-handoff__swatch" data-state="sent" />sent to advisor</span><Pill tone="sodium">● new to you</Pill><span className="synapse-handoff__spacer" /><span className="synapse-handoff__note" role="status">{note}</span></div>
     </Well>
     {exportText && <div className="synapse-export"><div><span>{note}</span><Button variant="quiet" size="small" onClick={() => setExportText('')}>Close</Button></div><span className="cortex-composer" data-compact="true"><textarea className="cortex-textarea" readOnly value={exportText} aria-label="Copy text" /></span></div>}
   </>
