@@ -21,7 +21,6 @@ export default defineConfig({
   resolve: { alias: {
     '@palimpsest/strings': new URL('../../../' + paths.pages.palimpsest.strings, import.meta.url).pathname,
     '@palimpsest/help': new URL('../../../' + paths.pages.palimpsest.help, import.meta.url).pathname,
-    '@palimpsest/api': new URL('../../../' + paths.pages.palimpsest.api, import.meta.url).pathname,
     '@palimpsest/series': new URL('../../../' + paths.pages.palimpsest.presentation_series, import.meta.url).pathname,
     '@palimpsest/client-log': new URL('../../../' + paths.pages.palimpsest.client_log, import.meta.url).pathname,
     '@palimpsest/site': new URL('../../../' + paths.site, import.meta.url).pathname,

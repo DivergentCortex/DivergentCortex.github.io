@@ -1,14 +1,11 @@
-import apiConfig from '@palimpsest/api'
 import paths from '../../../../../config/paths.json'
-import { selectCapture, type CaptureLocation } from './capture'
+import { selectCapture } from './capture'
 import type { AreaId } from './types'
 
-type CapturesMap = Record<string, CaptureLocation>
-type RoutesMap = Record<string, { method?: string; path?: string | null; params?: Record<string, string> }>
-
-const captures = apiConfig.captures as CapturesMap
-const routes = apiConfig.routes as RoutesMap
+const captures: Record<string, string[]> = paths.pages.palimpsest.captures
+const dataPaths: Record<string, string> = paths.pages.palimpsest.data
 const fileCache = new Map<string, Promise<unknown>>()
+const requestLines = new Map<string, string>()
 
 export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
   usage: [
@@ -16,6 +13,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'usage-summary',
     'usage-daily-state',
     'usage-daily-by-lane',
+    'usage-daily-by-lane-series',
     'usage-cost-by-provider',
     'usage-cost-by-provider-series',
     'usage-day-models',
@@ -74,45 +72,46 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
   ],
 }
 
-function fetchCaptureDocument(relativeFile: string): Promise<unknown> {
-  const existing = fileCache.get(relativeFile)
+function fetchCaptureDocument(group: string): Promise<unknown> {
+  const existing = fileCache.get(group)
   if (existing) return existing
-  const fileName = relativeFile.split('/').at(-1)
-  const group = fileName?.slice(0, -'.json'.length) as keyof typeof paths.pages.palimpsest.data
-  const registered = paths.pages.palimpsest.data[group]
-  if (!registered) return Promise.reject(new Error(`No registered base file for ${relativeFile}`))
+  const registered = dataPaths[group]
+  if (!registered) return Promise.reject(new Error(`No registered base file for ${group}`))
   const url = new URL('../../../' + registered, window.location.href).href
   const promise = fetch(url, { cache: 'no-store' }).then(response => {
     if (!response.ok) {
-      throw new Error(`Capture ${relativeFile} returned HTTP ${response.status}`)
+      throw new Error(`Capture ${group} returned HTTP ${response.status}`)
     }
     return response.json()
   })
   promise.catch(() => {
-    fileCache.delete(relativeFile)
+    fileCache.delete(group)
   })
-  fileCache.set(relativeFile, promise)
+  fileCache.set(group, promise)
   return promise
 }
 
 export async function loadCaptureRoute(routeId: string): Promise<unknown> {
   const location = captures[routeId]
   if (!location) {
-    return { error: { code: 'not_configured', message: `Route ${routeId} has no post_api capture` } }
+    return { error: { code: 'not_configured', message: `Route ${routeId} has no configured capture` } }
   }
-  const document = await fetchCaptureDocument(location.file)
-  return selectCapture(document, location.keys)
+  const [group, ...keys] = location
+  const document = await fetchCaptureDocument(group)
+  if (document && typeof document === 'object' && 'requests' in document) {
+    let request: unknown = document.requests
+    for (const key of keys) {
+      if (!request || typeof request !== 'object' || !(key in request)) {
+        request = undefined
+        break
+      }
+      request = (request as Record<string, unknown>)[key]
+    }
+    if (typeof request === 'string') requestLines.set(routeId, `GET ${request}`)
+  }
+  return selectCapture(document, keys)
 }
 
-export function formatRequestLine(routeId: string, project: string): string {
-  const route = routes[routeId]
-  if (!route) return `route ${routeId} is not in config/api.json`
-  if (!route.path) return `no v7 route yet (${routeId} is a mockup-only key)`
-  const params = new URLSearchParams()
-  const merged = { ...(route.params ?? {}), ...(project !== 'all projects' ? { project } : {}) }
-  for (const [key, value] of Object.entries(merged)) {
-    if (value != null) params.set(key, value)
-  }
-  const query = decodeURIComponent(params.toString())
-  return `${route.method ?? 'GET'} ${route.path}${query ? '?' + query : ''}`
+export function formatRequestLine(routeId: string, _project: string): string {
+  return requestLines.get(routeId) ?? `Request for ${routeId} not reported`
 }
