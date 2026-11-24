@@ -1,5 +1,140 @@
 # Changelog
 
+## [2026.11.24.633] - Declare registry JSON import type
+Declare registry JSON import type
+
+Use the JSON import attribute in the Vite configuration.
+
+## [2026.11.24.632] - Use registered detail-dialog help
+Use registered detail-dialog help
+
+Resolve detail-dialog help through the configuration alias.
+
+## [2026.11.24.631] - Use registered deck help
+Use registered deck help
+
+Resolve deck help through the configuration alias.
+
+## [2026.11.24.630] - Use registered source-dialog help
+Use registered source-dialog help
+
+Resolve source-dialog help through the configuration alias.
+
+## [2026.11.24.629] - Use registered route metadata
+Use registered route metadata
+
+Resolve route configuration through its build alias.
+
+## [2026.11.24.628] - Use registered browser logging configuration
+Use registered browser logging configuration
+
+Resolve the client logging configuration through its build alias.
+
+## [2026.11.24.627] - Use registered usage configuration
+Use registered usage configuration
+
+Resolve usage labels, help and prepared series through build aliases.
+
+## [2026.11.24.626] - Use registered system configuration
+Use registered system configuration
+
+Resolve system help and strings through build aliases.
+
+## [2026.11.24.625] - Use registered quota configuration
+Use registered quota configuration
+
+Resolve quota help and strings through build aliases.
+
+## [2026.11.24.624] - Use registered pipeline configuration
+Use registered pipeline configuration
+
+Resolve pipeline help and strings through build aliases.
+
+## [2026.11.24.623] - Use registered archive configuration
+Use registered archive configuration
+
+Resolve archive help and strings through build aliases.
+
+## [2026.11.24.622] - Use registered workspace configuration
+Use registered workspace configuration
+
+Resolve workspace strings, help and site data through build aliases.
+
+## [2026.11.24.621] - Type-check Palimpsest configuration aliases
+Type-check Palimpsest configuration aliases
+
+Declare type-resolution paths for the registered configuration imports.
+
+## [2026.11.24.620] - Resolve Palimpsest configuration aliases from registry
+Resolve Palimpsest configuration aliases from registry
+
+Bind build aliases to paths declared in the canonical registry.
+
+## [2026.11.24.619] - Read the canonical paths registry in the Palimpsest build
+Read the canonical paths registry in the Palimpsest build
+
+Make the site registry available to the Palimpsest build configuration.
+
+## [2026.11.24.618] - Preserve usage page configuration
+Preserve usage page configuration
+
+Use retained usage labels and chart configuration after their rename.
+
+## [2026.11.24.617] - Preserve system page labels
+Preserve system page labels
+
+Use retained strings for the system page.
+
+## [2026.11.24.616] - Preserve quota page labels
+Preserve quota page labels
+
+Use retained strings for the quota page.
+
+## [2026.11.24.615] - Preserve pipeline page labels
+Preserve pipeline page labels
+
+Use retained strings for the pipeline page.
+
+## [2026.11.24.614] - Preserve archive page labels
+Preserve archive page labels
+
+Use the retained Palimpsest strings for the archive page.
+
+## [2026.11.24.613] - Preserve Palimpsest workspace labels
+Preserve Palimpsest workspace labels
+
+Point workspace labels to the retained page strings.
+
+## [2026.11.24.612] - Keep Palimpsest client logging configuration available
+Keep Palimpsest client logging configuration available
+
+Use the retained client logging configuration after its rename.
+
+## [2026.11.24.611] - Load summary using registered route
+Load summary using registered route
+
+Use the shared asynchronous capture route for summary data.
+
+## [2026.11.24.610] - Route summary helper through shared capture loader
+Route summary helper through shared capture loader
+
+Removed the direct post_api import from the summary helper.
+
+## [2026.11.24.609] - Load Palimpsest route captures from base configuration
+Load Palimpsest route captures from base configuration
+
+Resolve route capture groups through registered base data paths.
+
+## [2026.11.24.608] - Connect Palimpsest capture loader to registry
+Connect Palimpsest capture loader to registry
+
+Imported the canonical path registry and retained route metadata.
+
+## [2026.11.24.607] - Register Palimpsest base capture paths
+Register Palimpsest base capture paths
+
+Registered the base route data and retained configuration paths for Palimpsest.
+
 ## [2026.11.24.606] - Place Palimpsest comparison report beside captured data
 Place Palimpsest comparison report beside captured data
 
