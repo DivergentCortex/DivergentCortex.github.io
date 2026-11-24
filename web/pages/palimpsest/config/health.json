@@ -1,0 +1,65 @@
+{
+  "capture": {
+    "stage": "post_api",
+    "complete": true,
+    "service_version": "2026.11.23.698",
+    "run": "20261124T173904Z",
+    "api": "http://127.0.0.1:7771",
+    "from": "2026-10-26",
+    "to": "2026-11-24"
+  },
+  "requests": {
+    "health": "/api/health"
+  },
+  "selections": {
+    "health": {
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/health",
+            "fields_served": 24,
+            "fields_populated": 24,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/health",
+        "fields_served": 24,
+        "fields_populated": 24,
+        "fields_served_in_any_candidate": 24,
+        "fields_populated_in_any_candidate": 24,
+        "fields_null_in_every_candidate": [],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    }
+  },
+  "truncated": {},
+  "not_captured": {},
+  "health": {
+    "service_version": "2026.11.23.698",
+    "ok": true,
+    "version": "2026.11.23.698",
+    "database": "palimpsest_v7",
+    "now": "2026-11-24T17:42:53.036Z",
+    "open_generations": 43570,
+    "migrations_applied": 50,
+    "latest_migration": "0050_claude_sidechain_usage_local_date_index.sql",
+    "last_tick_at": "2026-11-24T17:42:45.066Z",
+    "last_quota_capture_at": "2026-11-24T17:42:28.408Z",
+    "last_anthropic_capture_at": "2026-11-24T17:36:35.827Z",
+    "engine_run_id": 308,
+    "engine_mode": "watch",
+    "engine_state": "running",
+    "engine_heartbeat_age_seconds": 5,
+    "engine_started_at": "2026-11-24T12:36:35.828Z",
+    "adapters_processing": 0,
+    "adapters_failing": 0,
+    "adapters_unavailable": 0,
+    "collectors_failing": 0,
+    "source_changes_24h": 79,
+    "commands_pending": 0,
+    "commands_orphaned": 0,
+    "degraded": false
+  }
+}
