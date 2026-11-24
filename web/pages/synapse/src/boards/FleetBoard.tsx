@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react'
 import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { FleetToolbar } from './FleetToolbar'
 import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
@@ -132,7 +133,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
     {command && <section className="cortex-task-board__panel synapse-row-editor" aria-label={command}>
       <h3>{command}</h3><p>Selected: {[...selected].join(', ')}</p>
       <label className="cortex-field-label" htmlFor="agent-command">{command === 'Relieve' ? 'Reason' : command}</label>
-      <input id="agent-command" className="cortex-input" value={commandText} onChange={event => setCommandText(event.target.value)} />
+      <Input id="agent-command" value={commandText} onChange={event => setCommandText(event.target.value)} />
       <div><Button variant="primary" size="small" disabled={!commandText.trim()} onClick={() => { setCommandNote(`Showcase: ${command} prepared for the selected agents; no command was sent.`); setCommand(null) }}>Confirm</Button> <Button variant="quiet" size="small" onClick={() => setCommand(null)}>Cancel</Button></div>
     </section>}
     {commandNote && <p role="status">{commandNote}</p>}
