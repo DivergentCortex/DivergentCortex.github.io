@@ -1,5 +1,69 @@
 # Changelog
 
+## [2026.11.24.602] - fix(synapse): carry served demo_status into the project strip
+fix(synapse): carry served demo_status into the project strip
+The strip's project mapping now copies demo_status from the captured project row, and the ProjectRow type allows the null the capture serves. Counts remain the not-reported dash until #3694 supplies per-status counts. Wiring trace for operator 81920: the strip reads agents.json roster and projects.json list.projects; Fleet reads the same roster through FleetBoard; threads read messages.json messages through the message fallback. Thread 81922, work W14.
+
+## [2026.11.24.601] - Drop the dead row-editor class from the Fleet command panel
+### Drop the dead row-editor class from the Fleet command panel
+
+The Fleet command panel keeps its Foundation panel class and no longer carries the page-local row-editor class, which no stylesheet defines.
+
+## [2026.11.24.600] - Record the Synapse capture coverage as served
+### Record the Synapse capture coverage as served
+
+NOT_SHOWN.md now states the data path the page actually uses: the capture wrote post_api, that capture was merged into the base config files, and the page reads base config. The tasks, agents, fleet and messages rows name the panels that render each captured section and the slices the capture does not hold, with the state each panel shows instead: board lane totals read not reported while the Tasks board renders, Fleet detail unavailable, filtered roster and message views absent, the Advisor conversation counts withheld, and the captured messages page being the myelindrite project's newest 50 system announcements.
+
+## [2026.11.24.599] - Rebuild after the composer id fix
+### Rebuild after the composer id fix
+
+The page bundle rebuilt from the per-instance composer field ids, staged for the swap.
+
+## [2026.11.24.598] - Cover the Synapse build outputs and composer ids
+### Cover the Synapse build outputs and composer ids
+
+Records the staged and swapped Synapse page bundles and their retained prior outputs beside the served dist, and the per-instance composer field ids, so the panel fixes and their build state share one changelog record.
+
+## [2026.11.24.597] - Give each composer instance unique field ids
+### Give each composer instance unique field ids
+
+The thread composer generates its field ids per instance, so the Watch board's composer and an open Advisor composer no longer share ids.
+
+## [2026.11.24.596] - Swap the rebuilt Synapse bundle into the served dist
+### Swap the rebuilt Synapse bundle into the served dist
+
+The rebuilt page bundle replaced the served dist, with the previous output kept beside it for recovery.
+
+## [2026.11.24.595] - Name the task search field and rebuild the page bundle
+### Name the task search field and rebuild the page bundle
+
+The Tasks search input carries an id, clearing the last missing-id form field in the page's own surfaces, and the bundle was rebuilt into the staging output for the swap.
+
+## [2026.11.24.594] - Rebuild the Synapse page bundle for the panel fixes
+### Rebuild the Synapse page bundle for the panel fixes
+
+The page bundle built from the Tasks panel, roster and composer fixes into the staging output, ready to swap into the served dist. Source and config unchanged by this entry.
+
+## [2026.11.24.593] - Synapse panels read the captured base config
+### Synapse panels read the captured base config
+
+The Synapse Tasks panel now renders the captured task list instead of failing on the one response slice the capture does not hold. The task matrix reader returns null when the capture has no matrix, and the filters show a quiet "Board lane totals · not reported" well, so the list, attention totals and page line render from the captured responses unchanged. Task assignees come from the captured online roster, the same source Fleet reads, so opening a task no longer requires the refused filtered roster views. The thread composer's new-topic and draft fields carry ids, clearing the missing-id form warning on the Watch board. No capture file, base config file or data path changed.
+
+## [2026.11.24.592] - Reset the panel error boundary when the view changes
+Reset the panel error boundary when the view changes
+
+The Synapse overview dialog keys its ErrorBoundary by the open view, so a missing capture in one panel does not hold its failure over the next panel.
+
+## [2026.11.24.591] - Rebuild the Synapse bundle with the panel error boundary
+Rebuild the Synapse bundle with the panel error boundary
+
+The Synapse dist bundle is rebuilt and swapped in whole; the superseded build directory is archived.
+
+## [2026.11.24.590] - Keep a captured panel's failure inside its dialog
+Keep a captured panel's failure inside its dialog
+
+Foundation gains an ErrorBoundary that renders the shared ErrorNotice, and the Synapse overview dialog body uses it, so a capture slice a panel needs but the post_api capture lacks keeps the shell and the other panels usable instead of unmounting the page.
+
 ## [2026.11.24.589] - Build the Synapse page bundle from the base config data
 Build the Synapse page bundle from the base config data
 
