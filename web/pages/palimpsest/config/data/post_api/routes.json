@@ -1,17 +1,18 @@
 {
   "capture": {
     "stage": "post_api",
-    "service_version": "2026.11.22.588",
-    "run": "20261123T031250Z",
+    "complete": true,
+    "service_version": "2026.11.23.686",
+    "run": "20261123T210607Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-24",
-    "to": "2026-11-22"
+    "from": "2026-10-25",
+    "to": "2026-11-23"
   },
   "requests": {
     "routes": "/api/routes"
   },
   "routes": {
-    "service_version": "2026.11.22.588",
+    "service_version": "2026.11.23.686",
     "ok": true,
     "rows": [
       {
@@ -48,6 +49,12 @@
             "required": []
           }
         ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/activity-by-agent",
+        "required": [],
+        "variants": []
       },
       {
         "method": "GET",
@@ -191,6 +198,12 @@
       {
         "method": "GET",
         "path": "/api/claude/usage-latest",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/claude/weekly-trend",
         "required": [],
         "variants": []
       },
@@ -789,6 +802,22 @@
             ]
           },
           {
+            "query": "view=slice-reconciliation",
+            "serves": "/api/usage/slice-reconciliation",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
+            "query": "view=unpriced-check",
+            "serves": "/api/usage/unpriced-check",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
             "query": "view=model-prices",
             "serves": "/api/usage/model-prices",
             "required": []
@@ -946,7 +975,25 @@
       },
       {
         "method": "GET",
+        "path": "/api/usage/slice-reconciliation",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/usage/summary",
+        "required": [
+          "from",
+          "to"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/usage/unpriced-check",
         "required": [
           "from",
           "to"
@@ -972,8 +1019,8 @@
         "variants": []
       }
     ],
-    "returned": 80,
-    "available": 80,
+    "returned": 84,
+    "available": 84,
     "offset": 0,
     "complete": true,
     "next_offset": null

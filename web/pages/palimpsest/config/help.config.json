@@ -1027,7 +1027,7 @@
     "checked_against": null
   },
   "$panel_descriptions": {
-    "trend": "Total tokens per day for each selected source, stacked. Days with no indexed activity are gaps, never drawn as zero. Click a day to see which models used those tokens.",
+    "trend": "Total tokens per day for each selected source, as a filled line. A day with no activity sits at zero, and the line rises when activity appears. Click a day to see which models used those tokens.",
     "daily": "Captured daily tracked tokens by provider and source. One bar is one day, and each colored segment in it is one provider/source's tracked tokens for that day; the tooltip names the segment under the pointer and lists every segment in that bar. The sample covers the range shown; changing the filters does not refetch it.",
     "cost": "Estimated daily cost by provider, as served. A provider has a line only if some of its usage is priced. A day with no priced usage is a gap, never zero. Click a point for that provider-day's served row, including its unpriced tokens.",
     "models": "Estimated cost by model, as served. A model with no price has no cost shown. The range chip beside the title gives how many models are priced and how many are not.",
@@ -1035,7 +1035,7 @@
     "calendar": "Captured daily tokens for 13 weeks. The provider supplies each day's shade; days without a total are not reported.",
     "blocks": "What conversations in range are made of: message-level block types, by count. Click a type to see which sources produced it.",
     "agents": "Sub-agent dispatches in range, most frequent first. Click an agent for its success rate and runtime, with sample counts.",
-    "projects": "Tokens per project over the range. Click a project for its daily tokens.",
+    "projects": "Tokens per project over the range, ranked, each bar labelled with the served project name. The Unattributed row shows its served unattributed_note under the chart and in the pop-out, and unattributed_sources names the sources. Other projects is the served remainder below the top projects. Click a project for its daily tokens.",
     "claudeUsage": "Anthropic's own /usage breakdown from the latest captured reading: session and week limits, request windows, approximate shares by MCP server, plugin and skill for every served window, and Anthropic's contributing notes. Shares overlap and are not parts of one total. The capture is a snapshot; filters do not refetch it.",
     "ledger": "Captured usage rows by date, source, provider, model and project, exactly as served. Open it from any mark in Daily breakdown.",
     "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
@@ -1163,8 +1163,8 @@
       "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "open": "Proposed route usage-daily?group_by=source. The sample shown is built from usage-daily rows to show the shape; grouping belongs in the view.",
-      "shows": "Tracked tokens per day, one coloured band per source, stacked.",
-      "read": "The top edge of the stack is the day's total. Turn a source off with its chip; the chart hides that row, it does not recalculate.",
+      "shows": "Tracked tokens per day, one filled line per source, overlaid.",
+      "read": "Each line is that source's own daily tracked tokens, with a day of no activity at zero. Turn a source off with its chip; the chart hides that line, it does not recalculate.",
       "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
       "caveats": [
         "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Chart the rows as served, or use /api/agent/usage-daily (per agent, source and day, with total_tokens and shares).",
@@ -1172,7 +1172,7 @@
       ],
       "sql_file": null,
       "reads_today": "api.usage_daily",
-      "needs": "usage_lane (provider · source, so DeepSeek inside Claude Code is its own band); local_date[] (shared date axis); tracked_tokens[] (tokens per day, null = no rows that day)"
+      "needs": "usage_lane (provider · source, so DeepSeek inside Claude Code is its own band); local_date[] (shared date axis); tracked_tokens[] (tokens per day, 0 = no rows that day)"
     },
     "daily": {
       "title": "Daily breakdown",
@@ -1364,40 +1364,30 @@
       "title": "Agent activity windows",
       "status": "live",
       "wired": true,
-      "route": "agent-activity-windows",
-      "sql_view": "api.agent_activity_windows",
-      "shows": "Active agent tool calls, usage events, and token throughput over 5, 30, and 60 minute windows.",
-      "read": "Each row is one agent and window from api.agent_activity_windows.",
+      "route": "activity-by-agent",
+      "sql_view": "api.agent_activity_by_agent",
+      "shows": "Every agent active in the last hour, one row per agent: tool calls and tokens per minute at 5, 30 and 60 minutes, and its last activity.",
+      "read": "Each row is one agent from api.agent_activity_by_agent; the 5, 30 and 60 minute values sit on that row.",
       "fields": [
-        {
-          "name": "agent_label",
-          "meaning": "agent name"
-        },
-        {
-          "name": "window_minutes",
-          "meaning": "lookback window in minutes"
-        },
-        {
-          "name": "tool_calls",
-          "meaning": "tool calls in window"
-        },
-        {
-          "name": "usage_events",
-          "meaning": "usage events in window"
-        },
-        {
-          "name": "tokens_per_minute",
-          "meaning": "tokens per minute"
-        },
-        {
-          "name": "last_activity_local",
-          "meaning": "last activity in local time"
-        }
+        { "name": "agent_label", "meaning": "agent name" },
+        { "name": "source", "meaning": "claude_code or codex" },
+        { "name": "agent_id", "meaning": "Synapse agent id when bound, NULL when not" },
+        { "name": "attribution_states", "meaning": "bound, reconstructed or unbound" },
+        { "name": "tool_calls_5m", "meaning": "tool calls in the 5 minute window" },
+        { "name": "tool_calls_30m", "meaning": "tool calls in the 30 minute window" },
+        { "name": "tool_calls_60m", "meaning": "tool calls in the 60 minute window" },
+        { "name": "tokens_per_minute_5m", "meaning": "tokens per minute over the 5 minute window" },
+        { "name": "tokens_per_minute_30m", "meaning": "tokens per minute over the 30 minute window" },
+        { "name": "tokens_per_minute_60m", "meaning": "tokens per minute over the 60 minute window" },
+        { "name": "last_activity_local", "meaning": "last activity in local time" },
+        { "name": "source_window_rows", "meaning": "window rows this row was pivoted from" }
       ],
-      "formula": "Per agent and window of 5, 30 and 60 minutes back from now: tool calls counted exactly from the transcripts, distinct tool names, tokens per minute of the window. Formulas in the file header.",
-      "filters": "As requested in config/api.json for agent-activity-windows.",
+      "formula": "One row per agent: the 5, 30 and 60 minute rows of api.agent_activity_windows pivoted into columns (sessions_, usage_events_, tool_calls_, tool_kinds_, total_tokens_, tokens_per_minute_ with suffix 5m, 30m, 60m) plus last_activity_local and source_window_rows. The page does no arithmetic; formulas are in the file header.",
+      "filters": "None; the capture is the served response.",
       "freshness": "last_activity_local on each row.",
-      "caveats": [],
+      "caveats": [
+        "Rows cover every agent active in the last hour; an unbound session is labelled by its surface and project."
+      ],
       "sql_file": "views/usage/67_agent_activity_windows.sql"
     },
     "agents": {
@@ -1445,23 +1435,35 @@
     },
     "projects": {
       "title": "Projects",
-      "status": "proposed",
-      "wired": false,
-      "route": "usage-by-project",
-      "sql_view": null,
-      "shows": "Tracked tokens per project in the range, ranked.",
-      "read": "Longest bar = busiest project.",
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "status": "live",
+      "wired": true,
+      "route": "projects",
+      "sql_view": "api.usage_projects(from, to, sources, project, top)",
+      "shows": "Tracked tokens per project in the range, ranked, with the served clean project name.",
+      "read": "Longest bar = busiest project. Each bar is one served row labelled with project_name; Unattributed and Other projects are served rows, not projects. The Unattributed row's served unattributed_note and unattributed_sources render as wells on the card and in its pop-out.",
+      "fields": [
+        { "name": "project_name", "meaning": "served clean project name" },
+        { "name": "project", "meaning": "project path as served" },
+        { "name": "tracked_tokens", "meaning": "tokens in range" },
+        { "name": "events", "meaning": "usage events in range" },
+        { "name": "cost_usd", "meaning": "cost in range" },
+        { "name": "share_pct", "meaning": "served share of range tokens" },
+        { "name": "project_rank", "meaning": "served rank" },
+        { "name": "is_unattributed", "meaning": "true on the Unattributed row" },
+        { "name": "unattributed_sources", "meaning": "sources whose transcripts record no project" },
+        { "name": "unattributed_note", "meaning": "served explanation of the Unattributed row" },
+        { "name": "is_remainder", "meaning": "true on the Other projects remainder row" },
+        { "name": "projects", "meaning": "projects folded into the remainder" },
+        { "name": "top_projects", "meaning": "top count the remainder follows" }
+      ],
+      "formula": "One row per project for the range: tracked_tokens, events, cost_usd and unpriced_tracked_tokens as served, share_pct of range_tracked_tokens and project_rank computed in the view. project_name is the served clean name and project the path. An is_unattributed row carries unattributed_sources and unattributed_note; an is_remainder row folds the projects below top_projects and serves projects and top_projects. Formulas in views/usage/85_usage_range.sql.",
+      "filters": "Range, sources and project from the filter bar, sent as from, to, sources and project; top comes from config/api.json.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "caveats": [
-        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind; /api/claude/session-daily and /api/codex/session-daily (per session per day with project). Open decision for the operator: Show sessions per project as served, or drop the ranking.",
-        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
+        "The Unattributed row renders its served unattributed_note on the card and in its pop-out; unattributed_sources names the sources.",
+        "Other projects is the served remainder below top_projects, not a project, and is not offered in the project filter."
       ],
-      "sql_file": null,
-      "reads_today": "api.usage_daily",
-      "needs": "project (project path); tracked_tokens (tokens); project_rank (rank)"
+      "sql_file": "views/usage/85_usage_range.sql"
     },
     "claudeUsage": {
       "title": "Claude usage breakdown",
@@ -1502,12 +1504,12 @@
         }
       ],
       "formula": "No calculation on the page. Every percentage is Anthropic's own figure from the captured /usage reading. Shares are approximate and overlap; they are never added together. The card prints the served percent as text and uses it as a bar length.",
-      "filters": "None. The capture is the latest reading in post_api run 20261123T031250Z (service_version 2026.11.22.588).",
+      "filters": "None. The capture is the latest reading in post_api run 20261123T210607Z (service_version 2026.11.23.686).",
       "freshness": "captured_ts_local on the latest row; the card shows it as its range chip.",
       "caveats": [
         "Anthropic's approximate, overlapping shares: they are not parts of one total and must never be summed.",
         "The capture is a snapshot; changing the range or filters does not refetch it.",
-        "window_items served 36 rows at capture, split across two windows; the card shows both served windows."
+        "window_items served 40 rows at capture, split across two windows; the card shows both served windows."
       ],
       "sql_file": "views/usage/40_provider_usage_latest.sql"
     },
@@ -2874,7 +2876,7 @@
       "filters": "Range, source and project filters apply to the hero chart; captured panel samples retain their recorded ranges.",
       "freshness": "See usage-daily-state refreshed_at.",
       "caveats": [
-        "Agent dispatch is currently not in the static capture and shows not reported until its route is wired."
+        "The Agent dispatch card was removed by operator order 80701 until palimpsest-v7 #3664 serves real dispatch data."
       ]
     },
     "deck_quotas": {
@@ -2930,7 +2932,7 @@
     "header_rows": "Total rows held in the daily usage store from api.usage_daily_state.",
     "header_capture": "Capture health state reported by /api/health.",
     "usage_range": "Recorded local date range of the captured daily usage series.",
-    "hero_meta": "Series definition: tracked tokens stacked by indexed source.",
+    "hero_meta": "Series definition: tracked tokens per indexed source per day, overlaid.",
     "quota_buckets": "Latest reading of each provider's quota buckets.",
     "quota_live": "Latest provider-reported live rate-limit window reading.",
     "corpus_coverage": "Indexed corpus lanes and counts from corpus-coverage.",

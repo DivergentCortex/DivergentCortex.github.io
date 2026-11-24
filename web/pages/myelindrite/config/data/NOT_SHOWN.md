@@ -58,7 +58,7 @@ The page reads agent and project configuration and captured fleet rows from `con
 
 | Record | State | Reason |
 |---|---|---|
-| Page load failures (version manifest or bundle) and uncaught page errors | Sent once with `navigator.sendBeacon` to `/api/client-log` (`config/client-log.json`); no retry, no queue. On a static host (the local `python3 -m http.server`, the public GitHub Pages site) nothing serves that route, so the record has no receiver and is dropped; the browser itself prints one failed-request line for it. The normal page load sends nothing and prints nothing. | The route belongs to the Visage web API (`client_log.py`), which a static showcase does not run. |
+| Page load failures (version manifest or bundle) and uncaught page errors | Sent once with `navigator.sendBeacon` to `/api/client-log` (`config/client-log.json`); no retry, no queue. On a static host (local static HTTP server or GitHub Pages) nothing serves that route, so the beacon receives HTTP 501 and leaves no `pylogger` record there. Durable recording starts wherever a server carrying the Visage `/api/client-log` route serves the page. The page renders its failure state cleanly, does not break on HTTP 501, and never claims the failure was logged. The normal page load sends nothing and prints nothing. | Static-host client-log exception recorded in `docs/DESIGN.md`; the receiving route belongs to the Visage web API (`client_log.py`), which a static showcase does not run. |
 
 ## Cards without an open button
 

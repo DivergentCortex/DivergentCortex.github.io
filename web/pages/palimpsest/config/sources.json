@@ -116,8 +116,8 @@
     "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
     "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
     "open": "Proposed route usage-daily?group_by=source. The sample shown is built from usage-daily rows to show the shape; grouping belongs in the view.",
-    "shows": "Tracked tokens per day, one coloured band per source, stacked.",
-    "read": "The top edge of the stack is the day's total. Turn a source off with its chip; the chart hides that row, it does not recalculate.",
+    "shows": "Tracked tokens per day, one filled line per source, overlaid.",
+    "read": "Each line is that source's own daily tracked tokens, with a day of no activity at zero. Turn a source off with its chip; the chart hides that line, it does not recalculate.",
     "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
     "caveats": [
       "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Chart the rows as served, or use /api/agent/usage-daily (per agent, source and day, with total_tokens and shares).",
@@ -125,7 +125,7 @@
     ],
     "sql_file": null,
     "reads_today": "api.usage_daily",
-    "needs": "usage_lane (provider · source, so DeepSeek inside Claude Code is its own band); local_date[] (shared date axis); tracked_tokens[] (tokens per day, null = no rows that day)"
+    "needs": "usage_lane (provider · source, so DeepSeek inside Claude Code is its own band); local_date[] (shared date axis); tracked_tokens[] (tokens per day, 0 = no rows that day)"
   },
   "daily": {
     "title": "Daily breakdown",
