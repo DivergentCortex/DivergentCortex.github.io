@@ -9,6 +9,12 @@
     "skipLibCheck": true,
     "types": ["vite/client"],
     "paths": {
+      "@palimpsest/strings": ["./config/strings.legacy.json"],
+      "@palimpsest/help": ["./config/help.config.json"],
+      "@palimpsest/api": ["./config/api.legacy.json"],
+      "@palimpsest/series": ["./config/usage-series.legacy.json"],
+      "@palimpsest/client-log": ["./config/client-log.legacy.json"],
+      "@palimpsest/site": ["../../config/site.json"],
       "@/core/*": ["../../../foundation/frontend/src/core/*"],
       "@modules/*": ["../../../_modules/ts/*"],
       "@tanstack/react-query": ["./node_modules/@tanstack/react-query"],

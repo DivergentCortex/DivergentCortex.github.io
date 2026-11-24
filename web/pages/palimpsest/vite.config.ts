@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
+import paths from '../../../config/paths.json' with { type: 'json' }
 
 export default defineConfig({
   base: '/web/pages/palimpsest/',
@@ -18,6 +19,12 @@ export default defineConfig({
   }],
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   resolve: { alias: {
+    '@palimpsest/strings': new URL('../../../' + paths.pages.palimpsest.strings, import.meta.url).pathname,
+    '@palimpsest/help': new URL('../../../' + paths.pages.palimpsest.help, import.meta.url).pathname,
+    '@palimpsest/api': new URL('../../../' + paths.pages.palimpsest.api, import.meta.url).pathname,
+    '@palimpsest/series': new URL('../../../' + paths.pages.palimpsest.presentation_series, import.meta.url).pathname,
+    '@palimpsest/client-log': new URL('../../../' + paths.pages.palimpsest.client_log, import.meta.url).pathname,
+    '@palimpsest/site': new URL('../../../' + paths.site, import.meta.url).pathname,
     '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
     '@modules': new URL('../../../_modules/ts', import.meta.url).pathname,
     '@tanstack/react-query': new URL('./node_modules/@tanstack/react-query', import.meta.url).pathname,

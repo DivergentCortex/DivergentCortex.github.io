@@ -1,4 +1,4 @@
-import apiConfig from '../../config/api.legacy.json'
+import apiConfig from '@palimpsest/api'
 import paths from '../../../../../config/paths.json'
 import { selectCapture, type CaptureLocation } from './capture'
 import type { AreaId } from './types'

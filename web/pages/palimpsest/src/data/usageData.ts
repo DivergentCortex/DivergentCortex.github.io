@@ -1,6 +1,4 @@
-import api from '../../config/api.json'
-import usage from '../../config/data/post_api/usage.json'
-import { selectCapture } from './capture'
+import { loadCaptureRoute } from './captureLoader'
 
 export interface UsageSummaryRow {
   from_date: string | null
@@ -17,6 +15,6 @@ export interface UsageSummaryRow {
 interface SummaryResponse { rows: UsageSummaryRow[] }
 
 /** The summary capture selected by its configured SQL response path. */
-export function usageSummary(): SummaryResponse {
-  return selectCapture(usage, api.captures['usage-summary'].keys) as SummaryResponse
+export async function usageSummary(): Promise<SummaryResponse> {
+  return await loadCaptureRoute('usage-summary') as SummaryResponse
 }
