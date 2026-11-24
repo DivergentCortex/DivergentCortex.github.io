@@ -12,13 +12,15 @@ import { dayModels, projectDaily } from '../controls/usageDrills'
 import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
 import type {
-  AgentActivityWindowRow,
+  AgentActivityByAgentRow,
   BlockCompositionRow,
   CaptureEnvelope,
   ChartOrModalSpec,
   ClaudeUsageLatestCapture,
   CostProviderChartData,
+  CostProviderPoint,
   ModalCell,
+  ModalField,
   PreparedSeriesCapture,
   ProjectUsageRow,
   TileItem,
@@ -77,7 +79,6 @@ interface UsageAreaProps {
   onToggleSource: (name: string) => void
   project: string
   onProject: (value: string) => void
-  showHarness: boolean
   onOpenSource: (sourceId: string) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
@@ -90,7 +91,6 @@ export function UsageArea({
   onToggleSource,
   project,
   onProject,
-  showHarness,
   onOpenSource,
   onOpenModal,
 }: UsageAreaProps) {
@@ -101,6 +101,14 @@ export function UsageArea({
     () => (projectsEnvelope && Array.isArray(projectsEnvelope.rows) ? projectsEnvelope.rows : []),
     [projectsEnvelope],
   )
+  const unattributedRow = useMemo(() => projectRows.find(r => r.is_unattributed) ?? null, [projectRows])
+  const unattributedNotes = useMemo<ModalField[]>(() => {
+    if (!unattributedRow) return []
+    return [
+      { label: 'unattributed_note', value: unattributedRow.unattributed_note ?? NOT_REPORTED, color: T.text },
+      { label: 'unattributed_sources', value: unattributedRow.unattributed_sources ?? NOT_REPORTED, color: T.steelBright },
+    ]
+  }, [unattributedRow])
   const calendarEnvelope = apiData['usage-calendar'] as CaptureEnvelope<UsageCalendarRow> | undefined
   const calendarRows = useMemo(
     () => (calendarEnvelope && Array.isArray(calendarEnvelope.rows) ? calendarEnvelope.rows : []),
@@ -146,7 +154,7 @@ export function UsageArea({
     () => (blockEnvelope && Array.isArray(blockEnvelope.rows) ? blockEnvelope.rows : []),
     [blockEnvelope],
   )
-  const activityEnvelope = apiData['agent-activity-windows'] as CaptureEnvelope<AgentActivityWindowRow> | undefined
+  const activityEnvelope = apiData['activity-by-agent'] as CaptureEnvelope<AgentActivityByAgentRow> | undefined
   const activityRows = useMemo(
     () => (activityEnvelope && Array.isArray(activityEnvelope.rows) ? activityEnvelope.rows : []),
     [activityEnvelope],
@@ -157,10 +165,11 @@ export function UsageArea({
   const seriesEntries = dailyCapture?.series ?? []
 
   const projectOptions = useMemo(() => {
-    const names = projectRows
-      .map(r => r.project)
-      .filter((p): p is string => typeof p === 'string' && p.length > 0)
-    return ['all projects', ...names]
+    const options = projectRows
+      .filter(r => !r.is_unattributed && !r.is_remainder)
+      .map(r => ({ value: r.project, label: r.project_name ?? NOT_REPORTED }))
+      .filter((o): o is { value: string; label: string } => typeof o.value === 'string' && o.value.length > 0)
+    return [{ value: 'all projects', label: 'all projects' }, ...options]
   }, [projectRows])
 
   const rangeText = summaryRow?.from_date && summaryRow?.to_date
@@ -177,7 +186,6 @@ export function UsageArea({
     const offSig = Object.keys(srcOff).filter(k => srcOff[k]).join(',')
     return {
       kind: 'area',
-      stack: true,
       sig: `hero:${seriesEntries.length}:${offSig}`,
       title: heroTitle,
       units: 'tokens',
@@ -234,21 +242,23 @@ export function UsageArea({
         range: costRange,
         harnessChart: costChartData,
         next: point => {
-          const row = point.data as UsageCostByProviderRow | undefined
-          if (!row || typeof row.local_date !== 'string') return null
+          const selection = point.data as CostProviderPoint | undefined
+          if (!selection) return null
+          const { row, index, category } = selection
+          const at = (series: readonly (number | null)[] | undefined) => series?.[index]
           return {
             kind: 'fields',
-            sig: `cost:${row.local_date}:${row.provider}`,
-            title: `${row.provider ?? NOT_REPORTED} · ${row.local_date}`,
+            sig: `cost:${category}:${row.provider}`,
+            title: `${row.provider ?? NOT_REPORTED} · ${category}`,
             units: 'USD',
             help: 'The served cost row for this provider and day. Tokens with no price are listed as unpriced; they are not in the cost.',
             harness: 'row-detail-drill · level',
             fields: [
-              { label: 'local_date', value: row.local_date, color: T.text },
+              { label: 'local_date', value: category, color: T.text },
               { label: 'provider', value: row.provider ?? NOT_REPORTED, color: T.text },
-              { label: 'cost_usd', value: formatUsdWithServed(row.cost_usd), color: T.text },
-              { label: 'tracked_tokens', value: formatTokens(row.tracked_tokens), color: T.steelBright },
-              { label: 'unpriced_tracked_tokens', value: formatTokens(row.unpriced_tracked_tokens), color: T.steelBright },
+              { label: 'cost_usd', value: formatUsdWithServed(at(row.cost_usd_series)), color: T.text },
+              { label: 'tracked_tokens', value: formatTokens(at(row.tracked_tokens_series)), color: T.steelBright },
+              { label: 'unpriced_tracked_tokens', value: formatTokens(at(row.unpriced_tracked_tokens_series)), color: T.steelBright },
             ],
           }
         },
@@ -314,23 +324,25 @@ export function UsageArea({
       },
       activityWindows: {
         kind: 'table',
-        sig: `activity-windows:${activityRows.length}`,
+        sig: `activity-by-agent:${activityRows.length}`,
         title: 'Agent activity windows',
         units: 'tool calls · tokens/min',
-        help: 'Active agent tool calls, usage events, and token throughput over 5, 30, and 60 minute windows from api.agent_activity_windows.',
+        help: 'Every agent active in the last hour, one row per agent, with tool calls and token throughput at 5, 30 and 60 minutes from api.agent_activity_by_agent.',
         harness: '+ ledger-table',
         range: '5 · 30 · 60 min',
         returned: activityEnvelope?.returned ?? null,
         available: activityEnvelope?.available ?? null,
         complete: activityEnvelope?.complete ?? null,
-        grid: 'minmax(86px,0.7fr) minmax(180px,1.5fr) 74px 90px 90px 110px minmax(120px,1fr)',
+        grid: 'minmax(60px,0.4fr) minmax(168px,1.5fr) repeat(3,minmax(54px,0.7fr)) repeat(3,minmax(76px,1fr)) minmax(104px,0.9fr)',
         cols: [
           { label: 'detail', align: 'left' },
           { label: 'agent_label', align: 'left' },
-          { label: 'window', align: 'right' },
-          { label: 'tool_calls', align: 'right' },
-          { label: 'events', align: 'right' },
-          { label: 'tokens/min', align: 'right' },
+          { label: 'calls 5m', align: 'right' },
+          { label: 'calls 30m', align: 'right' },
+          { label: 'calls 60m', align: 'right' },
+          { label: 'tok/min 5m', align: 'right' },
+          { label: 'tok/min 30m', align: 'right' },
+          { label: 'tok/min 60m', align: 'right' },
           { label: 'last_activity_local', align: 'left' },
         ],
         rows: activityRows.map((r, idx) => ({
@@ -338,48 +350,51 @@ export function UsageArea({
           stripe: 'none',
           detail: {
             kind: 'fields',
-            sig: `aw:${r.agent_id ?? idx}:${r.window_minutes ?? 0}`,
-            title: `${r.agent_label ?? NOT_REPORTED} · ${r.window_minutes != null ? `${r.window_minutes}m` : NOT_REPORTED}`,
-            units: 'activity window',
-            help: 'Served fields from api.agent_activity_windows (agent.json: activity-windows).',
+            sig: `aw:${r.agent_id ?? r.agent_label ?? idx}`,
+            title: `${r.agent_label ?? NOT_REPORTED} · 5 · 30 · 60 min`,
+            units: 'activity windows',
+            help: 'Served fields from api.agent_activity_by_agent (agent.json: activity-by-agent).',
             harness: 'row-detail-drill · detail',
             fields: [
               { label: 'source', value: r.source ?? NOT_REPORTED, color: T.text },
               { label: 'agent_label', value: r.agent_label ?? NOT_REPORTED, color: T.text },
               { label: 'agent_id', value: r.agent_id ?? NOT_REPORTED, color: T.text },
+              { label: 'project', value: r.project ?? NOT_REPORTED, color: T.text },
+              { label: 'surface', value: r.surface ?? NOT_REPORTED, color: T.text },
               { label: 'attribution_states', value: r.attribution_states ?? NOT_REPORTED, color: T.text },
-              { label: 'window_minutes', value: r.window_minutes != null ? String(r.window_minutes) : NOT_REPORTED, color: T.text },
-              { label: 'sessions', value: formatCount(r.sessions), color: T.text },
-              { label: 'usage_events', value: formatCount(r.usage_events), color: T.text },
-              { label: 'tool_calls', value: formatCount(r.tool_calls), color: T.text },
-              { label: 'tool_kinds', value: formatCount(r.tool_kinds), color: T.text },
-              { label: 'input_tokens', value: formatTokens(r.input_tokens), color: T.text },
-              { label: 'output_tokens', value: formatTokens(r.output_tokens), color: T.text },
-              { label: 'cache_read_tokens', value: formatTokens(r.cache_read_tokens), color: T.text },
-              { label: 'total_tokens', value: formatTokens(r.total_tokens), color: T.text },
-              { label: 'tokens_per_minute', value: formatTokens(r.tokens_per_minute), color: T.text },
+              { label: 'sessions_5m', value: formatCount(r.sessions_5m), color: T.text },
+              { label: 'usage_events_5m', value: formatCount(r.usage_events_5m), color: T.text },
+              { label: 'tool_calls_5m', value: formatCount(r.tool_calls_5m), color: T.text },
+              { label: 'tool_kinds_5m', value: formatCount(r.tool_kinds_5m), color: T.text },
+              { label: 'total_tokens_5m', value: formatTokens(r.total_tokens_5m), color: T.text },
+              { label: 'tokens_per_minute_5m', value: formatTokens(r.tokens_per_minute_5m), color: T.text },
+              { label: 'sessions_30m', value: formatCount(r.sessions_30m), color: T.text },
+              { label: 'usage_events_30m', value: formatCount(r.usage_events_30m), color: T.text },
+              { label: 'tool_calls_30m', value: formatCount(r.tool_calls_30m), color: T.text },
+              { label: 'tool_kinds_30m', value: formatCount(r.tool_kinds_30m), color: T.text },
+              { label: 'total_tokens_30m', value: formatTokens(r.total_tokens_30m), color: T.text },
+              { label: 'tokens_per_minute_30m', value: formatTokens(r.tokens_per_minute_30m), color: T.text },
+              { label: 'sessions_60m', value: formatCount(r.sessions_60m), color: T.text },
+              { label: 'usage_events_60m', value: formatCount(r.usage_events_60m), color: T.text },
+              { label: 'tool_calls_60m', value: formatCount(r.tool_calls_60m), color: T.text },
+              { label: 'tool_kinds_60m', value: formatCount(r.tool_kinds_60m), color: T.text },
+              { label: 'total_tokens_60m', value: formatTokens(r.total_tokens_60m), color: T.text },
+              { label: 'tokens_per_minute_60m', value: formatTokens(r.tokens_per_minute_60m), color: T.text },
               { label: 'last_activity_local', value: r.last_activity_local ?? NOT_REPORTED, color: T.steelBright },
+              { label: 'source_window_rows', value: formatCount(r.source_window_rows), color: T.steelBright },
             ],
           },
           cells: [
             makeCell(r.agent_label ?? NOT_REPORTED),
-            makeCell(r.window_minutes != null ? `${r.window_minutes}m` : NOT_REPORTED, { align: 'right', color: T.steelBright }),
-            makeCell(formatCount(r.tool_calls), { align: 'right' }),
-            makeCell(formatCount(r.usage_events), { align: 'right', color: T.steelBright }),
-            makeCell(formatTokens(r.tokens_per_minute), { align: 'right' }),
+            makeCell(formatCount(r.tool_calls_5m), { align: 'right' }),
+            makeCell(formatCount(r.tool_calls_30m), { align: 'right' }),
+            makeCell(formatCount(r.tool_calls_60m), { align: 'right' }),
+            makeCell(formatTokens(r.tokens_per_minute_5m), { align: 'right', color: T.steelBright }),
+            makeCell(formatTokens(r.tokens_per_minute_30m), { align: 'right', color: T.steelBright }),
+            makeCell(formatTokens(r.tokens_per_minute_60m), { align: 'right', color: T.steelBright }),
             makeCell(r.last_activity_local ?? NOT_REPORTED, { color: T.steelBright }),
           ],
         })),
-      },
-      agents: {
-        kind: 'fields',
-        sig: 'agents:nr',
-        title: strings.showcase.panels.agents,
-        units: 'dispatches',
-        help: panelHelp.agents ?? '',
-        harness: 'row-detail-drill',
-        range: rangeText,
-        fields: [{ label: 'agent dispatch', value: NOT_REPORTED, color: T.steelBright }],
       },
       projects: {
         kind: 'hbars',
@@ -389,8 +404,9 @@ export function UsageArea({
         help: panelHelp.projects ?? '',
         harness: 'ranked-bar-drill',
         range: rangeText,
-        cats: projectRows.map(r => r.project ?? NOT_REPORTED),
+        cats: projectRows.map(r => r.project_name ?? NOT_REPORTED),
         values: projectRows.map(r => r.tracked_tokens ?? null),
+        servedNotes: unattributedNotes,
         next: projectDaily,
         returned: projectsEnvelope?.returned ?? null,
       },
@@ -443,6 +459,7 @@ export function UsageArea({
     calendarRows,
     calendarEnvelope,
     projectRows,
+    unattributedNotes,
     projectsEnvelope,
     rangeText,
     summaryRow,
@@ -480,28 +497,26 @@ export function UsageArea({
       ],
       activityWindows: [
         activityEnvelope?.returned != null ? formatCount(activityEnvelope.returned) : NOT_REPORTED,
-        activityEnvelope?.available != null ? `of ${formatCount(activityEnvelope.available)} agent windows` : 'agent activity windows',
+        activityEnvelope?.available != null ? `of ${formatCount(activityEnvelope.available)} agents` : 'active agents',
       ],
-      agents: [NOT_REPORTED, 'agent dispatches not in capture'],
       projects: [
-        topProject?.project ?? NOT_REPORTED,
+        topProject?.project_name ?? NOT_REPORTED,
         topProject?.tracked_tokens != null ? `${formatTokens(topProject.tracked_tokens)} tokens` : NOT_REPORTED,
       ],
       claudeUsage: [claudeUsageTopInfo.value, claudeUsageTopInfo.note],
     }
 
     const activityNums = activityRows.slice(0, 4).map((r, idx) => ({
-      label: `${r.agent_label ?? `agent-${idx}`} · ${r.window_minutes != null ? `${r.window_minutes}m` : NOT_REPORTED}`,
-      value: `${formatCount(r.tool_calls)} calls`,
+      label: `${r.agent_label ?? NOT_REPORTED} · 5 · 30 · 60 min`,
+      value: `${formatCount(r.tool_calls_5m)} · ${formatCount(r.tool_calls_30m)} · ${formatCount(r.tool_calls_60m)} calls`,
       color: T.text,
       stripe: PAL[idx % PAL.length],
     }))
 
-    const tileIds = ['daily', 'cost', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'agents', 'projects', 'claudeUsage']
+    const tileIds = ['daily', 'cost', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'projects', 'claudeUsage']
     return tileIds.map(id => {
       const s = specs[id]
       const v = tileValues[id] ?? [NOT_REPORTED, '']
-      const isNew = s.harness.startsWith('+')
       const sourceId = id === 'cost' ? 'costProv' : id
       const isChartKind = !['fields', 'table'].includes(s.kind)
       return {
@@ -522,14 +537,15 @@ export function UsageArea({
           ? <CostProviderChart title={s.title} units={s.units} data={costChartData} height="108px" mini />
           : undefined,
         nums: id === 'claudeUsage' ? claudeUsageNums(claudeUsageCapture) : id === 'activityWindows' ? activityNums : [],
-        harness: isNew ? `${s.harness} (new harness)` : `● ${s.harness}`,
-        harnessColor: isNew ? '#C4A8FF' : '#8A8AA8',
+        servedNote: id === 'projects' && unattributedRow
+          ? { label: unattributedRow.project_name ?? NOT_REPORTED, value: unattributedRow.unattributed_note ?? NOT_REPORTED }
+          : undefined,
         spec: s,
         onInfo: () => onOpenSource(sourceId),
         onOpen: () => onOpenModal(s),
       }
     })
-  }, [specs, calendarRows, modelRows, costRows, costChartData, blockRows, activityRows, activityEnvelope, claudeUsageCapture, summaryRow, projectRows, dailyCapture, flowEnvelope, onOpenSource, onOpenModal])
+  }, [specs, calendarRows, modelRows, costRows, costChartData, blockRows, activityRows, activityEnvelope, claudeUsageCapture, summaryRow, projectRows, unattributedRow, dailyCapture, flowEnvelope, onOpenSource, onOpenModal])
 
   const heads = [
     {
@@ -585,6 +601,7 @@ export function UsageArea({
       <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '1560px', width: '100%' }}>
         <PageHeader title={strings.screens.usage.title} description={strings.screens.usage.description} />
         <div
+          className="cortex-panel"
           style={{
             position: 'sticky',
             top: 0,
@@ -595,7 +612,6 @@ export function UsageArea({
             flexWrap: 'wrap',
             padding: '10px 14px',
             borderRadius: '3px',
-            background: 'linear-gradient(160deg, rgba(22,22,31,0.96), rgba(9,9,14,0.97))',
             boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
             fontFamily: 'var(--cortex-font-mono)',
             fontSize: '0.75rem',
@@ -644,6 +660,8 @@ export function UsageArea({
           </div>
           <span>project</span>
           <select
+            id="usage-project"
+            name="project"
             className="cortex-select"
             data-compact="true"
             style={{ width: 'min(20rem, 50%)' }}
@@ -651,8 +669,8 @@ export function UsageArea({
             onChange={event => onProject(event.target.value)}
             aria-label="Project"
           >
-            {projectOptions.map(p => (
-              <option key={p} value={p}>{p}</option>
+            {projectOptions.map(o => (
+              <option key={o.value} value={o.value}>{o.label}</option>
             ))}
           </select>
           <span style={{ flex: 1 }} />
@@ -685,7 +703,7 @@ export function UsageArea({
           {heads.map(h => (
             <div
               key={h.id}
-              className={`cortex-tone--${h.tone}`}
+              className={`cortex-tone--${h.tone} cortex-panel`}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -693,7 +711,6 @@ export function UsageArea({
                 padding: 'var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-md)',
                 minWidth: 0,
                 borderRadius: 'var(--cortex-radius-sm)',
-                background: 'var(--cortex-void)',
                 boxShadow: 'inset 3px 0 0 var(--tone)',
               }}
             >
@@ -756,13 +773,13 @@ export function UsageArea({
 
         <section
           aria-label="Token usage"
+          className="cortex-panel"
           style={{
             display: 'flex',
             flexDirection: 'column',
             gap: '8px',
             padding: '16px 18px 12px',
             borderRadius: '3px',
-            background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
             boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
           }}
         >
@@ -818,7 +835,6 @@ export function UsageArea({
           </div>
           <ChartCanvas spec={heroSpec} style={{ height: '300px', minWidth: 0 }} onPointClick={point => onOpenModal(dayModelsSpec(point))} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>
-            {showHarness && <span style={{ color: 'var(--cortex-steel)' }}>● area-trend-drill</span>}
             <RecessedWell tone="quiet" utilityIcon="evidence">
               <span>click a day to see its models</span>
             </RecessedWell>
@@ -829,7 +845,6 @@ export function UsageArea({
         title={strings.showcase.deck.usage.title}
         onDeckInfo={() => onOpenSource('deck_usage')}
         tiles={tiles}
-        showHarness={showHarness}
         balanced
       />
     </>

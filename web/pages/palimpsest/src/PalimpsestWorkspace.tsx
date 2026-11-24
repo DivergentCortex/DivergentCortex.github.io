@@ -10,11 +10,14 @@ import { UsageArea } from './boards/UsageBoard'
 import { AREA_ROUTES, loadCaptureRoute } from './data/captureLoader'
 import { DetailModal } from './popouts/DetailModal'
 import { formatCount, NOT_REPORTED } from './format/format'
-import { PalimpsestShell } from './PalimpsestShell'
+import { SiteShell } from '../../../../foundation/frontend/src/core/layout/SiteShell'
+import site from '../../../config/site.json'
 import { SourceDialog } from './popouts/SourceDialog'
 import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
 
 const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
+const siteDoors = site.portal.doors
+const palimpsestPages = site.pages.filter(page => page.door === 'palimpsest')
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
 function readInitialArea(): AreaId {
@@ -125,7 +128,8 @@ export function PalimpsestWorkspace() {
   const openAlertsText = tokenAlertEnvelope?.available != null ? String(tokenAlertEnvelope.available) : NOT_REPORTED
 
   return (
-    <PalimpsestShell currentPage={area} onSelectPage={selectArea}>
+    <SiteShell siteName={site.site.name} doors={siteDoors} pages={palimpsestPages} sitePages={site.pages}
+      currentDoor="palimpsest" currentPage={area} homeHref={site.home} onPage={id => selectArea(id as AreaId)}>
       <div
         style={{
           display: 'flex',
@@ -146,13 +150,13 @@ export function PalimpsestWorkspace() {
             </div>
           )}
           <div
+            className="cortex-panel"
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '6px 22px',
               flexWrap: 'wrap',
               padding: '10px 28px',
-              background: 'rgba(9,9,14,0.7)',
               boxShadow: '0 6px 16px rgba(6,6,12,0.4)',
               fontFamily: 'var(--cortex-font-mono)',
               fontSize: '0.75rem',
@@ -226,7 +230,6 @@ export function PalimpsestWorkspace() {
               onToggleSource={toggleSource}
               project={project}
               onProject={setProject}
-              showHarness={showHarness}
               onOpenSource={openSource}
               onOpenModal={openModal}
             />
@@ -235,7 +238,6 @@ export function PalimpsestWorkspace() {
           {area === 'quotas' && (
             <QuotasArea
               apiData={apiData}
-              showHarness={showHarness}
               onOpenSource={openSource}
               onOpenModal={openModal}
             />
@@ -252,7 +254,6 @@ export function PalimpsestWorkspace() {
           {area === 'pipeline' && (
             <PipelineArea
               apiData={apiData}
-              showHarness={showHarness}
               onOpenSource={openSource}
               onOpenModal={openModal}
             />
@@ -261,7 +262,6 @@ export function PalimpsestWorkspace() {
           {area === 'system' && (
             <SystemArea
               apiData={apiData}
-              showHarness={showHarness}
               onOpenSource={openSource}
               onOpenModal={openModal}
             />
@@ -284,6 +284,6 @@ export function PalimpsestWorkspace() {
           onDrill={drillModal}
         />
       </div>
-    </PalimpsestShell>
+    </SiteShell>
   )
 }

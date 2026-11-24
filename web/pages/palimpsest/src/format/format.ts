@@ -21,9 +21,10 @@ export const T = {
   warn: '#FFC93D',
   crit: '#FF4D6A',
   critBright: '#FF8FA3',
+  sodium: '#FF9E1B',
 } as const
 
-export const PAL = [T.s1, T.s2, T.s3, T.s4] as const
+export const PAL = [T.s1, T.s2, T.s3, T.s4, T.sodium] as const
 
 export function formatTokens(v: number | null | undefined): string {
   if (v == null || Number.isNaN(v)) return NOT_REPORTED

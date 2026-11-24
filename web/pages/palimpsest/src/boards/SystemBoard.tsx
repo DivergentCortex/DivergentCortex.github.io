@@ -29,12 +29,11 @@ function statusIconForTone(tone: WellTone): StatusKey {
 
 interface SystemAreaProps {
   apiData: Record<string, unknown>
-  showHarness: boolean
   onOpenSource: (sourceId: string) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
 
-export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: SystemAreaProps) {
+export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaProps) {
   const [alertTab, setAlertTab] = useState<'open' | 'resolved'>('open')
   const [alertState, setAlertState] = useState<Record<string, 'ack' | 'resolved'>>({})
   const [openJournal, setOpenJournal] = useState<Record<string, boolean>>({})
@@ -138,8 +137,6 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: false,
         hasNums: false,
         nums: [],
-        harness: '● ranked-bar-drill',
-        harnessColor: '#8A8AA8',
         spec,
         onInfo: () => onOpenSource('dbTables'),
         onOpen: () => onOpenModal(spec),
@@ -552,7 +549,6 @@ export function SystemArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
         onDeckInfo={() => onOpenSource('deck_system')}
         tiles={dbTiles}
-        showHarness={showHarness}
       />
     </>
   )
