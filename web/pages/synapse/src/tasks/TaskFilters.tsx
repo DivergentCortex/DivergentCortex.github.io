@@ -31,19 +31,20 @@ function BoardLane({ lane }: { lane: TaskBoardLaneTotal }) {
 /** The status filter, search and tick control of the list, with the served board lane and attention totals. */
 export function TaskFilters({ request, page, allShownTicked, onRequest, onTickShown }: TaskFiltersProps) {
   const statusOptions: readonly RadioOption<string | null>[] = [{ id: null, label: 'all' }, ...readTaskFilterOptions().statuses.map(status => ({ id: status, label: statusText(status) }))]
-  const lanes = readTaskMatrix().board_lane_totals
+  const lanes = readTaskMatrix()?.board_lane_totals ?? null
   const attention = Object.entries(readTaskAttention().counts)
   return <>
     <div className="synapse-tasks__filters">
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
       <Well className="synapse-tasks__search" style={{ padding: '0 var(--tasks-gap-snug)' }}>
         <span aria-hidden="true" className="synapse-tasks__search-mark">⌕</span>
-        <input className="cortex-input" data-slot="input" data-compact="true" value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
+        <input id="synapse-task-search" className="cortex-input" data-slot="input" data-compact="true" value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
       </Well>
       <Button variant="quiet" size="small" onClick={onTickShown} title="Tick every task in this view">{allShownTicked ? 'untick shown' : 'tick shown'}</Button>
     </div>
     <div className="synapse-tasks__totals" aria-label="Board lane totals and attention counts as served">
-      {lanes.map(lane => <BoardLane key={lane.board_lane} lane={lane} />)}
+      {lanes !== null && lanes.map(lane => <BoardLane key={lane.board_lane} lane={lane} />)}
+      {lanes === null && <RecessedWell tone="quiet" title="Not supplied by this capture">Board lane totals · not reported</RecessedWell>}
       {attention.map(([name, value]) => <ServedTotal key={name} name={name.replaceAll('_', ' ')} value={value} warn={attentionCounts.has(name)} />)}
       {page !== null && <span className="synapse-tasks__served">Captured page {page.page} · {page.page_size} per page · {page.total} matching</span>}
     </div>
