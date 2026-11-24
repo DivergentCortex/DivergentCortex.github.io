@@ -1,5 +1,249 @@
 # Changelog
 
+## [2026.11.24.589] - Build the Synapse page bundle from the base config data
+Build the Synapse page bundle from the base config data
+
+The Synapse dist bundle is rebuilt from the base config JSON files and swapped in whole; the superseded build directories are archived.
+
+## [2026.11.24.588] - Read the Synapse board from the base config JSON files
+Read the Synapse board from the base config JSON files
+
+showcaseData.ts reads agents, fleet, messages, projects, sessions and tasks from web/pages/synapse/config/*.json, the one place the site reads display data. The post_api capture folder is the capture script's output and no page source imports it; the base files now carry the captured data.
+
+## [2026.11.24.587] - Read the Synapse board from the six captured post_api responses
+Read the Synapse board from the six captured post_api responses
+
+showcaseData.ts now supplies agents, fleet, messages, projects, sessions and tasks from config/data/post_api unchanged; the hand-made config copies are no longer imported. The messages reader opens the captured default response as the all/newest view and reports that no response is supplied for uncaptured filters, the advisor reader returns no views, and the agent detail reader returns no details, each because the post_api capture holds none of those slices.
+
+## [2026.11.24.586] - Move the Synapse Advisor column onto Foundation cards and controls
+Move the Synapse Advisor column onto Foundation cards and controls
+
+The Advisor seat is a Foundation FactWell; Attention and Authority are Foundation Cards, the attention rows use Feed and FeedItem, and the authority switches use the Foundation Toggle.
+
+## [2026.11.24.585] - Move the Synapse composer and Fleet command controls onto Foundation
+Move the Synapse composer and Fleet command controls onto Foundation
+
+The thread composer uses Foundation Select, Input, Textarea and Button instead of native selects, inputs and a bare textarea; the Fleet agent command field uses Foundation Input. NOT_SHOWN.md now records the per-project count and project-colour fields the captures still do not serve.
+
+## [2026.11.24.584] - Record the captured online roster coverage and project labels
+Record the captured online roster coverage and project labels
+
+The Synapse project strip labels a project without a served display name by its folder, and NOT_SHOWN.md records that the captured online roster is the strip and Fleet source, that the capture holds one seeded online seat, and that per-project per-status counts and project colours are not served.
+
+## [2026.11.24.583] - Put Palimpsest and Synapse on the one Foundation app shell
+Put Palimpsest and Synapse on the one Foundation app shell
+
+Palimpsest now renders inside the Foundation SiteShell instead of its page-local PalimpsestShell, which is archived; Synapse passes the full site page list, so both pages show the same door bar, header and sidebar. SiteShell persists the sidebar choice under the shared cortex-shell.sidebar key. The Synapse popouts use the Foundation OverviewModal, which gains a page view name for the advisor width. The Synapse project strip is restored to its DataBoard markup and reads its projects from the captured online roster.
+
+## [2026.11.24.582] - Bind the Synapse board and shell to the captured online roster
+Bind the Synapse board and shell to the captured online roster
+
+The project strip and Fleet read the captured online roster (only_online=true) instead of the fixed project and roster_views configurations; the strip lists only the projects that roster names, and Fleet renders only the served online seats. The Foundation SiteShell persists the sidebar choice under the shared key and accepts the full site page list, and OverviewModal gains a page view name for the advisor dialog.
+
+## [2026.11.24.581] - Move the Synapse Watch board onto Foundation components
+Move the Synapse Watch board onto Foundation components
+
+The Synapse Watch project strip now composes the Foundation Well, ControlRow and RecessedWell controls; the thread filter, order and board view use the Foundation RadioGroup; thread rows use the Foundation MessageRow with SelectBox, Pill, TextAction, InlineEditor and InlineConfirm; the threads panel is the Foundation Card. Page-local threads.css rules for the panel surface, heading, message list, row overrides, row editors and new marker are removed. The Synapse build resolves radix-ui and @tanstack/react-query from its own node modules.
+
+## [2026.11.23.580] - test(usage): check the rework accessibility and load (#3689 R0 rework)
+test(usage): check the rework accessibility and load (#3689 R0 rework)
+
+The Projects card's served note value now takes the `--cortex-text-primary` token; the label keeps `--cortex-steel-bright`. .reviews/evidence-3689/check-3689-a11y.mjs records the measured contrast against the frost well (label 6.57, value 10.38 against the strongest 16 percent frost tint), the keyboard path from the card's ? button through Tab to open, Enter opening each dialog, and Escape closing it with focus returned. .reviews/evidence-3689/check-3689-perf.mjs records the load: LCP 484ms, CLS 0.0875, longest task 77ms, and the pop-out opening with no interaction above the 16ms observer threshold.
+
+## [2026.11.23.579] - test(usage): correct the rework deck measurement (#3689 R0 rework)
+test(usage): correct the rework deck measurement (#3689 R0 rework)
+
+.reviews/evidence-3689/check-3689-rework.mjs now counts the 12px grid gap in each deck row's fill and asserts the row pattern (3,3,3 at 1440; 2,2,2,2,1 at 1024; one column at 768 and 375) instead of a raw card-width ratio that read 98.7 percent on a full row.
+
+## [2026.11.23.578] - docs(usage): the Projects card states the served unattributed note (#3689 R0 rework)
+docs(usage): the Projects card states the served unattributed note (#3689 R0 rework)
+
+docs/DESIGN.md now states that the Unattributed row's served `unattributed_note` and `unattributed_sources` render as wells under the card's chart and in its pop-out. config/help.config.json's Projects read text and caveat describe the rendered fields, and `$panel_descriptions.projects` no longer restates the explanation. config/data/NOT_SHOWN.md records the rendered note and sources on the `usage.json` projects row and the served `project_name` labels. .reviews/evidence-3689/check-3689-rework.mjs is the headless Chrome check for this rework: it compares the rendered note and sources to the capture and measures the deck at four widths.
+
+## [2026.11.23.577] - fix(usage): render the served unattributed note and drop dead tile label fields (#3689 R0 rework)
+fix(usage): render the served unattributed note and drop dead tile label fields (#3689 R0 rework)
+
+The Projects card now reads the served `unattributed_note` and `unattributed_sources` from the `is_unattributed` row: `ChartOrModalSpec.servedNotes` renders both as Foundation recessed wells in the Projects pop-out, and `TileItem.servedNote` draws the served project name and note as a well under the card's chart. The page-authored explanation in `$panel_descriptions.projects` and the Projects caveat now describe the rendered fields instead of restating them. `TileItem.harness` and `harnessColor` are deleted from the type and from the Usage, Quotas, System and Pipeline tile builders, so no board computes an unrendered harness label. The project select falls back to `not reported` instead of the cut path when `project_name` is absent, and the activity tile falls back to `not reported` instead of an invented `agent-<n>` label.
+
+Files: src/data/types.ts, src/boards/UsageBoard.tsx, src/boards/QuotasBoard.tsx, src/boards/SystemBoard.tsx, src/boards/PipelineBoard.tsx, src/controls/DeckSection.tsx, src/popouts/DetailModal.tsx, config/help.config.json.
+
+## [2026.11.23.576] - docs(foundation): close the checker's four items on the #3667 mapping
+docs(foundation): close the checker's four items on the #3667 mapping
+
+Checker W12 findings, fixed at their sources:
+
+1. docs/FOUNDATION_HARNESS_MAPPING.md:124 now reads `path: null` at api.json:702 (verified: 702 is `"path": null`, 703 is `"params": {}`, 705 is `"status": "needed"`). The parenthetical said :703.
+2. :208 now states that palimpsest.css:17-40 holds only the deck frame and grid container queries; the hover rules are `.palimpsest-provider-card:hover` at :3-5 (filter brightness) and `.palimpsest-conv-row:hover` at :7-8 (the `#1F1F2B` fill).
+3. :208 now carries the complete page TS/CSS hex census from the new `.reviews/evidence-3667/hex_census.py` (exit 0): 81 hex-literal lines across the four pages, with Palimpsest 69 in ten files (including UsageBoard.tsx:531, QuotasBoard.tsx, PipelineBoard.tsx, SystemBoard.tsx, ArchiveBoard.tsx, PalimpsestWorkspace.tsx:136,159, format/format.ts:7-17,19-24 and palimpsest.css:8), Portal 4 (Portal.css mask stencils), Synapse 8 (mockup-values.css custom properties) and MyelinDrite none. ArchiveBoard.tsx:125 is a Markdown heading, not a hex, and is not counted.
+4. W11's css_surfaces.py parenthetical summed to 43; the script prints 39 as Portal.css 5 plus portal-entry.css 1 plus palimpsest.css 1 plus SynapseWorkspace.css 1 plus fleet.css 1 plus tasks.css 9 plus threads.css 16 plus index.html 5. The correction is recorded in a follow-up work record; the documents already carry 39.
+
+Both evidence receipts (section 10 of each document) name hex_census.py. Reruns: drift_census.py exit 0, css_surfaces.py exit 0, core_diff.py exit 0 (127 Visage core files, 212 local, 84 identical, 41 different, 2 missing here, 87 local-only), hex_census.py exit 0. No application source edited.
+
+## [2026.11.23.575] - docs(evidence): derive the manifest attribution from the operation page (#3667 R1)
+docs(evidence): derive the manifest attribution from the operation page (#3667 R1)
+
+.reviews/evidence-3667/operations_manifest.py now builds its attribution sentence from the operation page: the snapshot time, each agent with its operation count and admission range, the complete operation read, and the named reconciliation for the two passes Axon did not attribute to task 3667 (the i4-deepseek census edits under slots 559, 560, 565 and 568, and this R1 rework from slot 574). The script records its own SHA-256 among the deliverables and states that the manifest files are written by a script run, not a journaled file operation.
+
+## [2026.11.23.574] - docs(foundation): reprove the R1 mapping counts, anchors and operation evidence (#3667 R1, reviews 5398 and 5399)
+docs(foundation): reprove the R1 mapping counts, anchors and operation evidence (#3667 R1, reviews 5398 and 5399)
+
+Every Palimpsest citation in docs/FOUNDATION_HARNESS_MAPPING.md now points at the current tree: the nine Usage rows, the Quotas, Pipeline, System and Archive rows, DetailModal, DeckSection and SourceDialog line anchors, the api.json status lines (614, 675, 685, 705 and 719-759), the hbars slice lines at chartOptions.ts:194 and 201, and the hex literals at chartOptions.ts:29, 254 and 267, DetailModal.tsx:110, 132, 172-173, 184, 250 and UsageBoard.tsx:66, 519, 607, 784. The activity detail row states the 26 rendered columns and names last_activity_at as the served column it does not show. The nine-card Usage deck keeps Claude usage breakdown in place of the removed Agent dispatch, api.agent_activity_by_agent for activity windows, the wired api.usage_cost_by_provider_series chart, and no drill-down on Daily breakdown and Top models per docs/DESIGN.md:750. .reviews/evidence-3667/operations_manifest.py derives agent attribution from the operation page and records itself as a deliverable; its run writes .reviews/evidence-3667/axon-operations.json and .md from the complete axon_inspect_task_changes read. The three census scripts rerun exit 0 and reproduce 128 core source files (33 component TSX), 39 CSS surface rules, and 127 Visage core files against 212 local (84 identical, 41 different, 2 missing here, 87 local only).
+
+## [2026.11.23.573] - docs(evidence): task 3671 operation manifest for review (R3)
+docs(evidence): task 3671 operation manifest for review (R3)
+
+The rework answer to the R3 finding that revision change retrieval and axon_inspect_task_changes were unavailable adds .reviews/evidence-3671/axon-operations.json and axon-operations.md: the complete 207 of 207 operation read of task 3671 through axon_inspect_task_changes, with each operation's edit locator, tool, status, revision, and per-target before and after journal hashes, grouped for the #3671 change surface (CostProviderChart, UsageBoard, ChartCanvas, ChartPanel, ChartDrill, area-trend-drill/index.md, usageChartGrouping, chartOptions, DetailModal, DESIGN.md), plus the static caller inventory for the shared chart components. operations_manifest.py regenerates both files from the operation pages.
+
+## [2026.11.23.572] - docs(usage): the Projects pop-out explains Unattributed and Other projects (#3689 item 4)
+docs(usage): the Projects pop-out explains Unattributed and Other projects (#3689 item 4)
+
+config/help.config.json $panel_descriptions.projects now says every bar is labelled with the served project name, that Unattributed is usage from sources whose transcripts record no project (unattributed_sources), that it cannot be assigned to one, and that Other projects is the served remainder below the top projects.
+
+## [2026.11.23.571] - feat(usage): Projects renders the served project names and its unattributed row (#3689 item 4)
+feat(usage): Projects renders the served project names and its unattributed row (#3689 item 4)
+
+The Projects card now labels every bar with the served `project_name` (myelindrite, cortex-toolbox, Unattributed, Other projects) instead of the cut-off path, and the header project select offers clean names while sending the served `project` path as the value (aggregate rows excluded from the filter). src/data/types.ts declares the served fields api.usage_projects returns (project_name, is_remainder, projects, top_projects, is_unattributed, unattributed_sources, unattributed_note, from_date, to_date, contributing_daily_rows, priced_daily_rows). config/api.json names the live /api/usage/projects route and its view; config/help.config.json's Projects entry moves from proposed to live and explains the Unattributed row's served note and the Other projects remainder in its caveats. docs/DESIGN.md states the clean label, the filter value and the help explanation. config/data/NOT_SHOWN.md records the served project fields and the activity-by-agent card (run 20261123T210607Z) with activity-windows marked superseded.
+
+## [2026.11.23.570] - test(usage): final exercise path and result for the documented area-trend example (#3671)
+test(usage): final exercise path and result for the documented area-trend example (#3671)
+
+The exercise runs the byte copy of charts/shared/builders/stackedArea.ts (with chartLabels.ts and chartTypes.ts) through the page's TypeScript compiler with module node16 and noCheck, then .reviews/evidence-3671/exercise/check.js requires the emitted builder and feeds it the documented example input. Exit 0, seven checks pass: two served buckets as categories, one line per served series row, the declared label winning for a known identity, an unknown identity still rendered, aligned values passing through with null kept missing, units naming the value axis, and the documented configuration error raised when prepared is absent. The refused rolldown runner files are archived.
+
+## [2026.11.23.569] - test(usage): exercise the documented area-trend example (#3671, muninn 3623 finding 1)
+test(usage): exercise the documented area-trend example (#3671, muninn 3623 finding 1)
+
+The evidence pack gains .reviews/evidence-3671/exercise: a byte copy of the shipped charts/shared builder (stackedArea.ts), chartLabels.ts and chartTypes.ts, a sandbox-only DOM tooltip stand-in (the example selects the native tooltip), a tsconfig, a compile script and a CommonJS check. The check feeds the documented example input (buckets, provider, total_tokens_series, prepared) to the copied builder and asserts categories, one line per served row, the declared label winning for a known identity, an unknown identity still rendering, null staying missing, the units axis name, and the documented configuration error without prepared. A refused rolldown runner path is replaced by the tsc compile path.
+
+## [2026.11.23.568] - docs(drift): count the chart token lines correctly (#3667 R1, horologist W8)
+docs(drift): count the chart token lines correctly (#3667 R1, horologist W8)
+
+docs/FOUNDATION_DRIFT_MAP.md section 3 now states 19 chart-token lines in 6 files: the 2 harness import and render lines in CostProviderChart plus 17 page lines in five files, with the option builder among the 17. The earlier text said 17 lines in 6 files plus the page option builder, which double counted chartOptions.ts:113.
+
+## [2026.11.23.567] - Document static-host client-log exception and capture final verification evidence for #3660 and #3673
+Document static-host client-log exception and capture final verification evidence for #3660 and #3673
+
+- Added the static-host client-log exception to `docs/DESIGN.md` under Status: pages keep the canonical `tslogger` browser beacon wired to `/api/client-log` with no site-local receiver on static hosts, durable `pylogger` recording starts wherever a server carrying the Visage `/api/client-log` route serves the pages, and pages render their failure state cleanly without claiming the failure was logged or breaking on HTTP 501.
+- Aligned `web/pages/myelindrite/config/data/NOT_SHOWN.md` (Browser log records without a receiver) with the `docs/DESIGN.md` static-host exception.
+- Added headless Chromium verification scripts and full post-build capture sets under `.reviews/evidence-3660/` (375/768/1024/1440 rest captures, mockup side-by-side, all 7 card help dialogs, project/agent/provider choice dialogs, launch run dialog, filled state, portal door navigation, load-failure beacon proof) and `.reviews/evidence-3673/` (375/768/1024/1440 playing captures, prefers-reduced-motion still capture, missing-video and rejected-play fallback and beacon proofs).
+
+## [2026.11.23.566] - docs(usage): the Quotas Claude /usage report reads the served window rows (#3662)
+docs(usage): the Quotas Claude /usage report reads the served window rows (#3662)
+
+config/data/NOT_SHOWN.md no longer says the Quotas Claude /usage report reads legacy items and behaviors keys. It records that both Claude usage cards read the served window_items and window_behaviors rows, and that the Quotas chart lists every served item with its served window_index. Verified rendered: the Quotas pop-out draws the served bars (evidence-3662/claude-usage-report-bars-after.png).
+
+## [2026.11.23.565] - Foundation drift map R1 corrections and census alias handling (#3667 R1)
+Foundation drift map R1 corrections and census alias handling (#3667 R1)
+
+Follows the horologist's R1 check (W6): the census reproduces and the documentary items are fixed. docs/FOUNDATION_DRIFT_MAP.md now says shared plus eleven pattern folders, states that #3668 also superseded the mapping document's alias and dependency rows, reconciles the 8 ground and panel declarations with css_surfaces.py's 39 rules, regenerates the Palimpsest line citations after the #3662, #3671 and #3689 edits (QuotasBoard one line later, UsageBoard eighteen), and says what to remove at threads.css:3-4 while keeping line 4's layout rule. .reviews/evidence-3667/drift_census.py resolves aliased Foundation imports to their local binding, so `SourceDialog as SharedSourceDialog` counts and a rerun reproduces the four shared dialogs. docs/FOUNDATION_HARNESS_MAPPING.md section 2 carries the #3668 supersession note. docs/DESIGN.md states the served per-agent activity row.
+
+## [2026.11.23.564] - Usage Agent activity windows reads the served per-agent rows (#3689 item 3)
+Usage Agent activity windows reads the served per-agent rows (#3689 item 3)
+
+The Agent activity windows card now draws `api.agent_activity_by_agent` through a new `activity-by-agent` capture: one row per agent with its tool calls and tokens per minute at 5, 30 and 60 minutes, its attribution state and last activity. config/api.json names the new route and capture, src/data/captureLoader.ts fetches it, src/data/types.ts declares AgentActivityByAgentRow with the served key names, and src/boards/UsageBoard.tsx renders the card table, tile values and detail from those columns with no page arithmetic. config/help.config.json states the new route, view and served fields, config/data/NOT_SHOWN.md records activity-windows as superseded on the page, and docs/DESIGN.md states the per-agent row. The evidence pack gains the recaptured Usage reduced-motion capture (archive-reduced-motion.png keeps the earlier Archive frame) and the #3671 DESIGN sentence.
+
+## [2026.11.23.563] - fix(palimpsest): served cost selection, missing text, served Claude usage keys
+fix(palimpsest): served cost selection, missing text, served Claude usage keys
+Checker findings on #3671 and #3662 plus the #3679 config staleness: the cost harness passes the clicked served series row and index instead of a renamed row, the chart keyboard list honors the configured missing text through ChartDrill, ChartPanel and ChartCanvas, QuotasBoard reads the served window_items and window_behaviors envelopes, and the Claude usage help and capture inventory name the current run, service version and values.
+
+## [2026.11.23.562] - Correct the local-only icons count in the foundation copy evidence pack. The components/icons directory holds 77 non-cache files plus a self-ignored .ruff_cache created before the copy revision, and the journal records zero write targets under it.
+Correct the local-only icons count in the foundation copy evidence pack. The components/icons directory holds 77 non-cache files plus a self-ignored .ruff_cache created before the copy revision, and the journal records zero write targets under it.
+
+## [2026.11.23.561] - fix(foundation): keep the one panel surface declaration and the 7px blur
+fix(foundation): keep the one panel surface declaration and the 7px blur
+#3669 final surface state: the shared card and panel declaration in Surface.css, the 7px panel blur and the 92 percent dialog ground in tokens.css, and the hidden metric-pill tooltips that no longer create a page scrollbar.
+
+## [2026.11.23.560] - docs(foundation): add the surface drift map and its census scripts
+docs(foundation): add the surface drift map and its census scripts
+Read-only #3667 census of every card, well, table, modal, button and chart on the four built pages, marked Foundation or page-local with file and line, plus the counting scripts under .reviews/evidence-3667 and the DESIGN.md A15 link. No application source is edited.
+
+## [2026.11.23.559] - docs(foundation): census the Foundation surface drift across the four pages
+docs(foundation): census the Foundation surface drift across the four pages
+Read-only #3667 drift map: a census script and the per-page inventory of every card, well, table, modal, button and chart, marked Foundation or page-local with file and line. No application source is edited.
+
+## [2026.11.23.558] - Note the growing operation journal in the Foundation copy evidence guide (#3668 R1)
+Note the growing operation journal in the Foundation copy evidence guide (#3668 R1)
+
+The guide now records that the Axon journal grows with every operation attributed to the revision, that this seat's read covered every operation through admission 94581, and that the stable proof is the 82 copy operations with equal source and destination hashes plus the protected-path write check. No project source changed; .reviews/evidence-3668/EVIDENCE.md is the only file this entry covers.
+
+## [2026.11.23.557] - Clarify the Foundation copy evidence guide dispositions (#3668 R1)
+Clarify the Foundation copy evidence guide dispositions (#3668 R1)
+
+The guide now states Backdrop.tsx's disposition (not copied; #3669's newer local file is the named file), the later-task mtime range, and the archived location of the verification scripts. No project source changed; .reviews/evidence-3668/EVIDENCE.md is the only file this entry covers.
+
+## [2026.11.23.556] - Remove the #3668 verification scratch directory after its evidence landed
+Remove the #3668 verification scratch directory after its evidence landed
+
+The read-only donor comparison and journal reconciliation scripts used for the task 3668 rework were archived to .archive/.archive_2026-11-23_133236_157.zip and removed from the live tree. The evidence they produced is in .reviews/evidence-3668; no project source changed.
+
+## [2026.11.23.555] - Correct the Foundation copy evidence guide against the journal (#3668 R1)
+Correct the Foundation copy evidence guide against the journal (#3668 R1)
+
+The palimpsest build transformed 835 modules, not the number first written. The operation reconciliation now states 24 scratch scripts in /tmp and three in the evidence scratch directory with one refused write, and the retried package.json admissions are 92143 to 92145. No project source changed; .reviews/evidence-3668/EVIDENCE.md is the only file this entry covers.
+
+## [2026.11.23.554] - Verify the Visage Foundation copy against the donor and recheck the three pages (#3668 R1)
+Verify the Visage Foundation copy against the donor and recheck the three pages (#3668 R1)
+
+The #3668 review evidence is recorded in .reviews/evidence-3668. The Axon operation journal for revision R1 was read to completion: 82 copy operations with source and destination state hashes equal (0 mismatches), 142 operations in all, 0 write targets under web/pages/*/src, under the 22 files that differed before the copy, or under the local-only files. Against the current donor, 67 of the 82 copied files remain byte-identical and 15 were changed afterwards by tasks #3671, #3666 and #3669, each named with its mtime and owning task. The two donor binaries brand-mark.png and backdrop.png were outside the copy set and are not referenced locally.
+
+Fresh checks on the current tree: typecheck and vite build exit 0 for web/pages/palimpsest (835 modules), synapse (119) and myelindrite (64); the palimpsest typecheck lists 35 foundation chart files in its program. Before and after Chrome captures for Palimpsest, Synapse and MyelinDrite are preserved in the evidence directory; the current pages render with a clean console except the pre-existing Synapse form-field id issue (count 2). The evidence guide EVIDENCE.md in the same directory carries the tables, hashes and reproduction notes. The read-only verification scripts under .scratch-3668 that produced the comparison are removed after the evidence lands.
+
+## [2026.11.23.553] - Foundation surface and backdrop follow-ups: shell alias, hidden tooltip overflow, design contract
+Foundation surface and backdrop follow-ups: shell alias, hidden tooltip overflow, design contract
+
+- web/pages/synapse/vite.config.ts and tsconfig.json: the page gains the @modules alias the other pages already carry, so the shared backdrop controller's browser logger resolves.
+- foundation/frontend/src/core/components/DataSurfaces.css: a metric pill's hidden tooltip is display:none at rest, so it cannot create the page's horizontal scrollbar; it shows on hover and focus.
+- docs/DESIGN.md: the one shared surface declaration, 7px blur, and the solid dialog and tooltip rule are recorded.
+
+## [2026.11.23.552] - One Foundation surface declaration and the shared backdrop film controller
+One Foundation surface declaration and the shared backdrop film controller
+
+- foundation/frontend/src/core/components/Surface.css: .cortex-card and .cortex-panel now read one shared surface declaration instead of two copies.
+- foundation/frontend/src/core/components/MetricTile.css and MetricTile.tsx: the metric tile takes the same panel surface instead of the opaque void.
+- web/pages/palimpsest/src/PalimpsestWorkspace.tsx and boards/ArchiveBoard.tsx: the status strip and the message block take the shared panel surface, removing the last page-local panel fills on Palimpsest.
+- foundation/frontend/src/core/layout/backdropFilm.js with backdropFilm.d.ts: one playback controller for the portal film and the Foundation backdrop.
+- foundation/frontend/src/core/layout/useBackdropFilm.ts: drives the shared controller and records playback and media failures through the canonical browser logger.
+- foundation/frontend/src/core/layout/Backdrop.css and Backdrop.tsx: the drifting haze animation is removed; the resting fog stays static per the design contract.
+- index.html: the portal plays its film through the shared controller and keeps its own presentation.
+
+## [2026.11.23.551] - Card and chart panels read the single Foundation panel surface over the film
+Card and chart panels read the single Foundation panel surface over the film
+
+- foundation/frontend/src/core/theme/tokens.css: the shared panel blur drops from 12px to 7px so the film reads through while numbers and lines stay legible.
+- foundation/frontend/src/core/components/Surface.css: adds the shared .cortex-panel surface so a card, chart panel or control bar reads the one panel token instead of a page-local fill.
+- web/pages/palimpsest/src/boards/UsageBoard.tsx: the four KPI cards, the range and sources bar and the token usage panel move onto the shared panel surface.
+- web/pages/palimpsest/src/controls/DeckSection.tsx: deck cards use the shared surface with the same blur.
+- web/pages/palimpsest/src/boards/PipelineBoard.tsx, ArchiveBoard.tsx, QuotasBoard.tsx: page-local near-opaque panel fills are replaced by the shared surface.
+
+## [2026.11.23.550] - Palimpsest usage timeline keeps its filled line chart with zero days and five source colors
+Palimpsest usage timeline keeps its filled line chart with zero days and five source colors
+
+- web/pages/palimpsest/src/format/format.ts: the palette gains the sodium series token so all five usage sources are distinct.
+- web/pages/palimpsest/src/boards/UsageBoard.tsx: the hero token chart drops stacking so each source plots its own daily value as an overlaid filled line.
+- web/pages/palimpsest/src/controls/chartOptions.ts: area lines set smoothMonotone on x so a curve never undershoots zero or overshoots a served day.
+- web/pages/palimpsest/config/help.config.json: the trend help describes a filled line timeline where a no-activity day sits at zero.
+- web/pages/palimpsest/config/usage-series.json: the presentation series stores 0 for a lane with no captured row, so the timeline is continuous.
+- .reviews/evidence-3695: build and file-history scripts that record the task evidence.
+
+## [2026.11.23.549] - Read-only evidence tooling for the site data pipeline (#3693, #3694)
+### Read-only evidence tooling for the site data pipeline (#3693, #3694)
+
+Added read-only checks under `.reviews/`: the per-page config inventory and the file-time census against the newest post_api write for #3693, the slice-reconciliation probe, the rendered palette-area checks and their local static server for #3662 and #3671, and the non-author check runners for the palimpsest-v7 capture and merge scripts (#3694). These scripts inspect files and render pages; none writes site data or base config.
+
+## [2026.11.23.548] - fix(foundation): align the area-trend example with the prepared plot it draws
+fix(foundation): align the area-trend example with the prepared plot it draws
+
+The public example in foundation/frontend/src/core/charts/area-trend-drill/index.md now passes the served series rows and the prepared plot (category, id, values, rows) that the stacked area builder requires, and states the series-row shape. The previous example omitted prepared, so following it raised the configuration error the same page documents. The identical prop contract runs in the Palimpsest Cost by provider card; a Chrome check of that card and dialog drew its canvases with a clean console.
+
+## [2026.11.23.547] - docs(palimpsest): reconcile the cost panel note with the current capture
+docs(palimpsest): reconcile the cost panel note with the current capture
+
+NOT_SHOWN.md now describes Cost by provider as drawn by the Foundation area-trend harness from the served cost-by-provider-series rows with no page grouping, retires the table fallback note, and states the current capture's served cost, cache savings and pricing coverage instead of the older run's values. This closes the remaining part of the Muninn finding on task 3662 about obsolete pricing and coverage claims; the other cited lines still match the page.
+
+## [2026.11.23.546] - fix(palimpsest): remove the empty Agent dispatch card and the card harness labels
+fix(palimpsest): remove the empty Agent dispatch card and the card harness labels
+
+Operator 80701 overrides #3662 R3: the Usage deck no longer renders the Agent dispatch card, which showed only a hardcoded NOT_REPORTED placeholder; its spec, tile value and tile id are removed, so the deck closes the gap. Card-level internal harness labels are gone from every Palimpsest deck: the DeckSection footer no longer renders harness names, and the Usage hero and Pipeline audit panel lose their local harness spans; the DetailModal pop-out footer is unchanged, as the task directs. Drill behavior and every control stay as they were. Items 3 and 4 of the order need served fields: one row per agent with its 5, 30 and 60 minute values, and a served project name plus unattributed label; the exact needs went to the palimpsest-v7 backend seat under #3635 after #3539 R1. Task 3689.
+
 ## [2026.11.23.545] - fix(foundation): keep the recessed-well tooltip inside narrow dialogs
 fix(foundation): keep the recessed-well tooltip inside narrow dialogs
 
