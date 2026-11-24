@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { type ControlOption, Input, Select, Textarea } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import type { ThreadMessage } from './ThreadMessages'
@@ -28,6 +28,7 @@ export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply
   const [newTopic, setNewTopic] = useState('')
   const [draft, setDraft] = useState('')
   const [note, setNote] = useState('')
+  const fieldId = useId()
   const topic = topicIndex === NEW_TOPIC ? undefined : topics[Number(topicIndex)]
   const projectOptions: readonly ControlOption[] = projects.map(item => ({ value: item.project_path, label: item.display_name ?? projectLabel(item.project_path) }))
   const topicOptions: readonly ControlOption[] = [
@@ -59,12 +60,12 @@ export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply
       <Select compact label="Thread kind" options={KINDS} value={kind} onValueChange={setKind} />
       <span className="cortex-field-label">topic</span>
       <Select compact label="Thread topic" options={topicOptions} value={topicIndex} onValueChange={value => { setTopicIndex(value); setNote('') }} />
-      {!topic && <Input compact value={newTopic} onChange={event => setNewTopic(event.target.value)} placeholder="name the new topic" aria-label="New topic" />}
+      {!topic && <Input id={fieldId + '-new-topic'} compact value={newTopic} onChange={event => setNewTopic(event.target.value)} placeholder="name the new topic" aria-label="New topic" />}
       <span className="synapse-handoff__spacer" />
       <Button variant="quiet" size="small" onClick={openFleet}>Agent commands</Button>
     </div>
     <div className="synapse-composer__entry">
-      <Textarea compact rows={2} aria-label={labels.ariaLabel} placeholder={labels.placeholder} value={draft} onChange={event => setDraft(event.target.value)} />
+      <Textarea id={fieldId + '-draft'} compact rows={2} aria-label={labels.ariaLabel} placeholder={labels.placeholder} value={draft} onChange={event => setDraft(event.target.value)} />
       {labels.attach === undefined
         ? <Button variant="primary" onClick={post}>{labels.submit}</Button>
         : <div className="synapse-composer__actions"><Button variant="quiet" size="small">{labels.attach}</Button><Button variant="primary" size="small" onClick={post}>{labels.submit}</Button></div>}

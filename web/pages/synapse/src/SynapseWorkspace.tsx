@@ -26,7 +26,7 @@ import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from '
 import { PopoutFoot } from './popouts/PopoutFoot'
 import './SynapseWorkspace.css'
 
-interface ProjectRow { project_path: string; display_name: string | null; project_color?: string; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> }
+interface ProjectRow { project_path: string; display_name: string | null; project_color?: string; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> | null }
 const NOT_REPORTED = String.fromCodePoint(0x2014)
 const projectLabel = (project_path: string) => project_path.split('/').pop() ?? project_path
 const watchBarLabels = showcasePageConfig.strings.fleet.watch_bar
@@ -42,6 +42,7 @@ const projects: ProjectRow[] = onlineProjectPaths(roster).map(project_path => {
     display_name: served?.display_name ?? null,
     project_color: served?.project_color ?? projectColor(project_path.split('/').pop() ?? project_path),
     active_agents: served?.active_agents ?? null,
+    demo_status: served?.demo_status ?? null,
   }
 })
 const messageResponse = showcaseCaptures.messages.messages as ThreadMessageResponse
@@ -112,7 +113,8 @@ export function SynapseWorkspace() {
         subtitle={modal === 'advisor' ? <><span className="cortex-badge cortex-tone--ok">● {readAdvisor().seat.status}</span> {readAdvisorMeta().subtitle}</> : modal === 'roadmap' ? NOT_REPORTED : modal === 'requests' ? showcasePageConfig.popouts.meta.requests.subtitle : modal === 'performance' ? showcasePageConfig.popouts.meta.performance.subtitle : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'roadmap' ? <RoadmapFoot /> : modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
-        body={<>
+        body={<ErrorBoundary key={modal} title="This view could not render">
+          <>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
         {modal === 'fleet' && <FleetBoard rosterViews={rosterViews} details={agentDetails} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
@@ -121,7 +123,7 @@ export function SynapseWorkspace() {
         {modal === 'roadmap' && <RoadmapView />}
         {modal === 'requests' && <RequestsView tab={requestsTab} />}
         {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
-        </>} />}
+          </></ErrorBoundary>} />}
     </SiteShell>
   )
 }

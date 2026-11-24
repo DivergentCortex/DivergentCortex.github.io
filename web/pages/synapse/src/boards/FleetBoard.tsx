@@ -130,7 +130,7 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
       {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
     </div>
-    {command && <section className="cortex-task-board__panel synapse-row-editor" aria-label={command}>
+    {command && <section className="cortex-task-board__panel" aria-label={command}>
       <h3>{command}</h3><p>Selected: {[...selected].join(', ')}</p>
       <label className="cortex-field-label" htmlFor="agent-command">{command === 'Relieve' ? 'Reason' : command}</label>
       <Input id="agent-command" value={commandText} onChange={event => setCommandText(event.target.value)} />
