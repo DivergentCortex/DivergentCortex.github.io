@@ -1,19 +1,113 @@
 {
   "capture": {
     "stage": "post_api",
+    "complete": true,
     "service_version": "2026.11.21.1597",
     "service_version_basis": "http://127.0.0.1:8710/health version",
-    "run": "20261121T173336Z",
+    "run": "20261123T211028Z",
     "api": "http://127.0.0.1:8710",
     "seeds": {
       "project_path": "~/projects/cortex-plugins/myelindrite",
-      "task_id": "2056",
+      "task_id": "2844",
       "session_id": "50",
-      "agent_id": "myelindrite-myelind-maestro-gemini"
+      "agent_id": "palimpsest-v7-backend-architect-i4-claude"
     },
+    "agent_selection": "online, context observation present; none of 6 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=92",
+    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 2709 non-null scalar values across detail, ledger, reviews and history",
     "reads": 116,
     "reads_served": 43,
-    "responses_carrying_service_version": 0
+    "responses_carrying_service_version": 0,
+    "complete_files": [
+      "projects",
+      "sessions"
+    ],
+    "incomplete_files": {
+      "tasks": [
+        "matrix",
+        "ok",
+        "project_path"
+      ],
+      "agents": [
+        "agent_details",
+        "roster_views.activity=all",
+        "roster_views.activity=all&project_path=~/projects/cortex-plugins/myelindrite",
+        "roster_views.activity=attention",
+        "roster_views.activity=attention&project_path=~/projects/cortex-plugins/myelindrite",
+        "roster_views.activity=working",
+        "roster_views.activity=working&project_path=~/projects/cortex-plugins/myelindrite"
+      ],
+      "fleet": [
+        "terminal_frames"
+      ],
+      "messages": [
+        "advisor_message_views.filter=all&order=newest",
+        "advisor_message_views.filter=decisions&order=newest",
+        "advisor_message_views.filter=mine&order=newest",
+        "advisor_message_views.filter=response&order=newest",
+        "message_views.filter=all&order=newest",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=#3582 route audit status",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=API consolidation audit",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=API standards gap",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-api-designer-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Current configuration and sequencing",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=PowerShell execution concern",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Reconciliation: task/3582",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Routes without a production caller: task 3582",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Sampler status",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77070: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77078: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77105: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77122: investigation and disposition",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage API direction and standards boundary",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage API execution",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage endpoints expedited",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=[OPERATOR] Operator Guidance",
+        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=[SYNAPSE] Excessive Token Consumption Detected",
+        "message_views.filter=all&order=newest&topic=#3582 route audit status",
+        "message_views.filter=all&order=newest&topic=API consolidation audit",
+        "message_views.filter=all&order=newest&topic=API standards gap",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-api-designer-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
+        "message_views.filter=all&order=newest&topic=Current configuration and sequencing",
+        "message_views.filter=all&order=newest&topic=PowerShell execution concern",
+        "message_views.filter=all&order=newest&topic=Reconciliation: task/3582",
+        "message_views.filter=all&order=newest&topic=Routes without a production caller: task 3582",
+        "message_views.filter=all&order=newest&topic=Sampler status",
+        "message_views.filter=all&order=newest&topic=Token warning #77070: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77078: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77105: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Token warning #77122: investigation and disposition",
+        "message_views.filter=all&order=newest&topic=Visage API direction and standards boundary",
+        "message_views.filter=all&order=newest&topic=Visage API execution",
+        "message_views.filter=all&order=newest&topic=Visage endpoints expedited",
+        "message_views.filter=all&order=newest&topic=[OPERATOR] Operator Guidance",
+        "message_views.filter=all&order=newest&topic=[SYNAPSE] Excessive Token Consumption Detected",
+        "message_views.filter=decisions&order=newest",
+        "message_views.filter=decisions&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
+        "message_views.filter=mine&order=newest",
+        "message_views.filter=mine&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
+        "message_views.filter=response&order=newest",
+        "message_views.filter=response&order=newest&project_path=~/projects/cortex-plugins/myelindrite"
+      ]
+    }
   },
   "requests": {
     "list": "/api/synapse/sessions?view=list&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
@@ -21,6 +115,26 @@
     "summary": "/api/synapse/sessions?view=summary&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
     "detail": {
       "50": "/api/synapse/sessions?id=50&include=agents%2Crecap"
+    }
+  },
+  "selections": {
+    "list": {
+      "rule": "single response",
+      "nonnull": 310
+    },
+    "active": {
+      "rule": "single response",
+      "nonnull": 9
+    },
+    "summary": {
+      "rule": "single response",
+      "nonnull": 34
+    },
+    "detail": {
+      "50": {
+        "rule": "single response",
+        "nonnull": 526
+      }
     }
   },
   "not_captured": {},
@@ -458,11 +572,54 @@
     "project_path": "~/projects/cortex-plugins/myelindrite",
     "hours": 24,
     "counts": {
-      "decisions": 0,
+      "decisions": 7,
       "tasks_shipped": 0,
       "handoffs": 0
     },
-    "decisions": [],
+    "decisions": [
+      {
+        "decision_id": 473,
+        "decision_text": "Operator standing authority (github-demo thread 80690), verbatim: \"Effective immediately, do NOT wait for operator approval to stop token waste, bloated context windows, or runaway loops. You have standing authority to execute immediate containment on any non-operator seat\". Thresholds: compact at 250K tokens or 50 percent of window; relieve and replace on deepseek or gemini if it does not fall or the seat is near done; advisor compacts itself above 250K.",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 11:45:54"
+      },
+      {
+        "decision_id": 472,
+        "decision_text": "Operator rule (github-demo thread 80634), verbatim: \"Typically, Axon and synapse should communicate over API.\" \"THAT WOULD MEAN THAT WE DECIDE WHAT WE NEED FROM EACH OTHER, RIGHT? AND THEN WE MAKE AN API TO SPECIFICALLY GET THAT INFORMATION\" \"Not some select all, read all, database stuff\" \"I'M JUST SAYING THAT THERE'S NO LIMIT ON WHAT INFORMATION EACH ONE CAN GET FROM EACH OTHER IF THEY NEED IT.\"",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 10:08:55"
+      },
+      {
+        "decision_id": 471,
+        "decision_text": "Operator clarification of decision 470 (github-demo thread 80632), verbatim: \"There's no way, in no way, did I say that axon should be pushing all of its data to synapse.\" \"the data should be available to synapse. And if we need to pull something from axon, there's no blockers there. That is an open communication channel, and you guys are free to open channel up in any way that we need. But first, we need to make sure axon's keeping all of its good records that it needs to be keeping.\"",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 10:05:19"
+      },
+      {
+        "decision_id": 470,
+        "decision_text": "Operator rule (github-demo thread 80629), verbatim: \"Axon can share ALL of its operation records with synapse.\" \"There's no limitation on that, no limitation at all. I have never set a limitation, and neither should you.\" \"the synapse needs information from axon. It should have availability to get it. I'm not saying there needs to be like some sort of open stream\" \"Security records, edit records, blockage records, hook records. Everything that Axon does should be getting saved, and we can move that to Postgres if we want to.\" \"But it's not. That's not required either. Just, but records is required.\" CORRECTS decision 469: its consequence line \"Neither system reads the other's store\" was the advisor's wording, not the operator's, and no longer applies as a limit on Synapse getting Axon records.",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 10:02:14"
+      },
+      {
+        "decision_id": 469,
+        "decision_text": "Operator boundary (github-demo thread 80623), refining decision 468, verbatim: \"Axon and synapse communicate. They do not share architecture. They do not share tooling.\" \"Axon can certainly hold its own data about happenings and edits etc... that are attributed to a task and an agent.\" \"But AXON needs to send that information to SYNAPSE\" \"And the way that information should be accessed Is through synapse.\" \"THEY'RE INDEPENDENT SYSTEMS THAT COMMUNICATE ACROSS A CLEAR BOUNDARY, WITH SYNAPSE ACTING AS THE SYSTEM OF RECORD FOR TASK-LEVEL TRACKING AND INSPECTION.\"",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 09:47:31"
+      },
+      {
+        "decision_id": 468,
+        "decision_text": "Operator architecture spec (github-demo thread 80619), verbatim: \"AXON IS NOT SUPPOSED TO CARRY FUCKING GODDAMN TOOLS THAT WE ARE RELATED TO SYNAPSES. IT'S SUPPOSED TO CARRY TOOLS THAT ARE RELATED TO AXON. SYNAPSE IS SUPPOSED TO BECOME THE HOLDER OF THAT INFORMATION, NOT AXON.\" \"THIS HAS ALWAYS BEEN THE SPEC. IS THAT AXON SENDS THE INFORMATION TO SYNAPSE. IT GETS ATTRIBUTED TO THE TASK. THEREFORE, THE TASK WOULD HOLD THE INFORMATION IN THE TASK\"",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 09:40:11"
+      },
+      {
+        "decision_id": 467,
+        "decision_text": "Operator standing rule (github-demo thread 80616), verbatim: \"EVERY TOOL SHOULD HAVE A LIMIT TO BE HOW MUCH TO HOW MUCH IT FUCKING RETURNS. EVERY TOOL SHOULD. AND THEN THERE SHOULD BE A PARAMETER TO GO AHEAD AND GET MORE IF YOU NEED IT.\"",
+        "author_id": "github-demo-synapse-advisor-i2-claude",
+        "created_at": "2026-11-23 09:38:04"
+      }
+    ],
     "tasks_shipped": [],
     "handoffs": []
   },
