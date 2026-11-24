@@ -67,6 +67,7 @@ const portalLogger = import('./web/pages/portal/dist/browser-logger.js').then(lo
   logger.initBrowserLog({ endpoint: '/api/client-log', context: 'portal.page' });
   return logger;
 });
+const backdropFilmModule = import('./foundation/frontend/src/core/layout/backdropFilm.js');
 class Component extends DCLogic {
   state = { pos: 0, entering: false, notice: '', doors: [], siteName: '', tagline: '' };
   componentDidMount() {
@@ -104,34 +105,42 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('wheel', this.onWheel, { passive: true });
-    this.backdropMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    this.syncBackdropVideo = () => {
+    this.backdropFilm = null;
+    this.startBackdropFilm = () => {
       const root = document.querySelector('.portal-root');
       const video = document.querySelector('.portal-backdrop-video');
-      if (!root || !video) return;
-      if (this.backdropMotion.matches) {
-        video.pause();
-        root.removeAttribute('data-backdrop-video');
-        return;
-      }
-      video.muted = true;
-      video.style.display = '';
-      const attempt = video.play();
-      if (attempt && typeof attempt.catch === 'function') attempt.catch(error => {
-        void portalLogger.then(({ logError }) => logError(error, { source: 'portal.background.playback' }));
+      if (!root || !video || this.backdropFilm) return;
+      backdropFilmModule.then(({ createBackdropFilm }) => {
+        if (!this.mounted || this.backdropFilm) return;
+        this.backdropFilm = createBackdropFilm(video, {
+          onState: state => {
+            if (state === 'film') {
+              video.style.display = '';
+              root.setAttribute('data-backdrop-video', 'on');
+            } else {
+              video.pause();
+              video.style.display = 'none';
+              root.removeAttribute('data-backdrop-video');
+            }
+          },
+          onFailure: ({ kind, error }) => {
+            void portalLogger.then(({ logError }) => logError(error ?? new Error('Portal background ' + kind + ' failure'), { source: 'portal.background.' + kind }));
+          }
+        });
+        this.backdropFilm.start();
+      }).catch(error => {
+        void portalLogger.then(({ logError }) => logError(error, { source: 'portal.background.controller' }));
         video.style.display = 'none';
         root.removeAttribute('data-backdrop-video');
       });
-      root.setAttribute('data-backdrop-video', 'on');
     };
-    this.backdropMotion.addEventListener('change', this.syncBackdropVideo);
-    this.syncBackdropVideo();
+    this.startBackdropFilm();
   }
   componentWillUnmount() {
     this.mounted = false;
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('wheel', this.onWheel);
-    if (this.backdropMotion) this.backdropMotion.removeEventListener('change', this.syncBackdropVideo);
+    if (this.backdropFilm) { this.backdropFilm.stop(); this.backdropFilm = null; }
     clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
   }
   backdropVideoLayer() {
@@ -147,14 +156,7 @@ class Component extends DCLogic {
       playsInline: true,
       preload: 'auto',
       tabIndex: -1,
-      'aria-hidden': 'true',
-      onError: event => {
-        const error = event.currentTarget.error;
-        void portalLogger.then(({ logError }) => logError(new Error('Portal background media error: ' + (error?.message || 'unknown media error')), { source: 'portal.background.media', data: { code: error?.code } }));
-        event.currentTarget.style.display = 'none';
-        const root = event.currentTarget.closest('.portal-root');
-        if (root) root.removeAttribute('data-backdrop-video');
-      }
+      'aria-hidden': 'true'
     })
   }
   idx(p) { const n = this.state.doors.length; return ((p % n) + n) % n; }
