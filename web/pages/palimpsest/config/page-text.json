@@ -1,0 +1,72 @@
+{
+  "page_title": "Palimpsest | Divergent Cortex",
+  "screens": {
+    "usage": {
+      "title": "Usage",
+      "description": "Tokens, cost and activity across indexed sources. Captured data keeps its recorded range."
+    },
+    "quotas": {
+      "title": "Quotas",
+      "description": "Provider-reported quota windows, as each provider reports them (used or remaining), and the forensics behind the Anthropic weekly cap."
+    },
+    "archive": {
+      "title": "Archive",
+      "description": "Browse, search and read every indexed conversation in one place. Type to search; clear the box to browse by most recent."
+    },
+    "pipeline": {
+      "title": "Pipeline",
+      "description": "The indexer, its source adapters and the integrity of what it wrote. Click an adapter or an audit result for its detail and repair."
+    },
+    "system": {
+      "title": "System",
+      "description": "Open alerts first, then the services that keep Palimpsest running and the database they write to."
+    }
+  },
+  "showcase": {
+    "headings": {
+      "cost": "est. generation cost",
+      "tokens": "tracked tokens",
+      "events": "usage events",
+      "cache": "cache savings"
+    },
+    "head_help": {
+      "cost": "Opens cost by model.",
+      "tokens": "Opens token usage.",
+      "events": "Opens block composition.",
+      "cache": "Opens cache savings."
+    },
+    "deck": {
+      "usage": { "title": "Panels" },
+      "quotas": { "title": "Cap forensics" },
+      "system": { "title": "Database" }
+    },
+    "hero_meta": "tracked tokens by source",
+    "panels": {
+      "trend": "Token usage \u00b7 {days} days",
+      "daily": "Daily breakdown",
+      "cost": "Cost by provider",
+      "models": "Top models by cost",
+      "flow": "Token flow",
+      "calendar": "Usage calendar",
+      "blocks": "Block composition",
+      "projects": "Projects",
+      "claudeUsage": "Claude usage breakdown",
+      "cache": "Cache savings",
+      "capTrend": "Cap trend",
+      "weeks": "Same-weekday comparison",
+      "capacity": "Implied capacity",
+      "windows": "Capture windows",
+      "cliUsage": "Claude /usage report",
+      "dbTables": "Table rows"
+    },
+    "sections": {
+      "adapters": "Source adapters",
+      "audit": "Audit",
+      "alerts": "Alerts",
+      "services": "Services"
+    },
+    "flow_records": "source-to-model records",
+    "daily_records": "daily lane records",
+    "cost_unavailable": "daily costs not reported"
+  }
+}
