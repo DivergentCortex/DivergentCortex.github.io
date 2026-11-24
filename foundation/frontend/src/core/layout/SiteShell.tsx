@@ -34,17 +34,38 @@ export interface SiteShellProps {
   onPage: (id: string) => void
 }
 
-/** Shared project navigation, using the same Foundation structure as the design reference. */
+const SIDEBAR_STORAGE_KEY = 'cortex-shell.sidebar'
+
+function readInitialSidebarOpen(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
+  } catch {
+    return true
+  }
+}
+
+/** Shared project navigation: one shell for every page, with the door bar, the full site sidebar and the page tray. */
 export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '../portal/', tray, children, onPage }: SiteShellProps) {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState<boolean>(readInitialSidebarOpen)
   const current = doors.find(door => door.id === currentDoor)
+  const toggle = () => {
+    setOpen(value => {
+      const next = !value
+      try {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'shown' : 'hidden')
+      } catch {
+        // Storage is unavailable: the choice then lasts for this visit only.
+      }
+      return next
+    })
+  }
   return (
     <div className="app-shell" data-light={current?.light}>
       <Backdrop light={current?.light} dim />
       <a className="app-shell__skip" href="#workspace">Skip to workspace</a>
       <header className="app-shell__header">
         <button type="button" className="app-shell__brand" aria-expanded={open} aria-controls="site-nav"
-          onClick={() => setOpen(value => !value)} title="Show or hide the site navigation">
+          onClick={toggle} title="Show or hide the site navigation">
           <span className="app-shell__mark"><img className="cortex-brand-mark" src={brandMark} alt="" draggable={false} /></span>
           {siteName}<span className="app-shell__brand-caret" aria-hidden="true" />
         </button>

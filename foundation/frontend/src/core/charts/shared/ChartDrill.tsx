@@ -48,6 +48,7 @@ function DrillSession<Row extends object>(props: SessionProps<Row>) {
     <ChartPanel<Row> source={source ?? undefined} rows={props.rows} columns={props.columns} title={props.title} units={props.units} summary={props.summary}
       prepared={props.prepared}
       notes={!plain} observations={observations} observationMode={observationMode} height={props.height}
+      missingText={props.display?.missingText}
       sizing={props.sizing ?? chartSizing[props.plot]}
       options={rows => chartOptions(props.plot, { rows, columns: props.columns, series: props.series,
         units: props.units, gaugeSlots: props.gaugeSlots, display: props.display, prepared: props.prepared })}

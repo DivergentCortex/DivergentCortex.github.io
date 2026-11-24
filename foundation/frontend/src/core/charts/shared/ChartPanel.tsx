@@ -20,6 +20,8 @@ interface ChartPanelFrame<Row extends object> {
   observations?: boolean
   /** `focus` keeps the list visually hidden until it receives keyboard focus. */
   observationMode?: 'inline' | 'focus'
+  /** Display text for a null or undefined value in the keyboard list. */
+  missingText?: string
   summary?: readonly MetricField<ChartRows<Row>>[]
   renderOverlay?: (rows: Row[], error: Error | null) => ReactNode
 }
@@ -54,7 +56,7 @@ type ChartPanelViewProps<Row extends object> = ChartPanelFrame<Row> & ChartPanel
 
 function ChartPanelView<Row extends object>(props: ChartPanelViewProps<Row>) {
   const { data, error, retry, title, units, sizing, height, notes = true, observations = true,
-    observationMode = 'inline', summary, renderOverlay } = props
+    observationMode = 'inline', missingText, summary, renderOverlay } = props
   let content: ReactNode
   try {
     content = data.rows.length === 0 ? <ContentState status="empty" /> :
@@ -62,7 +64,7 @@ function ChartPanelView<Row extends object>(props: ChartPanelViewProps<Row>) {
         <ChartCanvas option={props.options(data.rows)} rows={data.rows} columns={props.columns} sizing={sizing}
           height={height} observations={observations} observationMode={observationMode}
           label={title + '. ' + units + '. Categories and missing observations as supplied.'}
-          onSelect={props.onSelect} onSelectPoint={props.onSelectPoint} prepared={props.prepared} />
+          onSelect={props.onSelect} onSelectPoint={props.onSelectPoint} prepared={props.prepared} missingText={missingText} />
   } catch (failure) {
     logError(failure, { source: 'foundation.chart.panel.configuration', data: { chart: title } })
     content = <ContentState status="error" detail={'Chart configuration failed: ' +

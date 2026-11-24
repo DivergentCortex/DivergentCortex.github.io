@@ -61,11 +61,11 @@
   --cortex-font-display: 'Almendra', 'Palatino Linotype', Palatino, Georgia, serif;
   /* Panel: the translucent raised card every dashboard surface sits on, over the shared backdrop. */
   --cortex-panel-alpha: 0.45;
-  --cortex-panel-blur: 12px;
+  --cortex-panel-blur: 7px;
   --cortex-panel-backdrop: blur(var(--cortex-panel-blur));
   --cortex-panel-surface: linear-gradient(160deg, rgb(18 18 27 / var(--cortex-panel-alpha)), rgb(8 8 13 / calc(var(--cortex-panel-alpha) + 0.04)));
-  /* The ground a dialog keeps beneath the panel surface; it follows the same alpha so dialogs and cards change together. */
-  --cortex-panel-ground: color-mix(in srgb, var(--cortex-surface) calc(var(--cortex-panel-alpha) * 100%), transparent);
+  /* The solid ground a dialog keeps beneath the panel surface, so page content never reads through dialog text. */
+  --cortex-panel-ground: color-mix(in srgb, var(--cortex-surface) 92%, transparent);
   /* The film behind the shell: the share of the void laid over it so charts and text stay readable. */
   --cortex-backdrop-dim: 15%;
   --cortex-panel-depth: 0 18px 40px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.05);

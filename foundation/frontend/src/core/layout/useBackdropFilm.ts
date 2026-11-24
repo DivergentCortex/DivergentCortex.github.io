@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { logError } from '@modules/tslogger/browser'
+import { createBackdropFilm, type BackdropFilmState } from './backdropFilm'
 
-/** The film's state: playing, or the still poster (reduced motion, a media error, or a refused autoplay). */
-export type BackdropFilmState = 'film' | 'still'
+export type { BackdropFilmState }
 
 /**
- * Drives one background film: muted and looping, the poster still under prefers-reduced-motion or when the media fails,
- * paused while the tab is hidden. Every listener ties to one AbortController and is released on unmount.
+ * Drives one background film through the shared controller: muted and looping, the poster still
+ * under prefers-reduced-motion or when the media fails, paused while the tab is hidden.
+ * Every listener belongs to the controller and is released on unmount; every failure is recorded
+ * through the canonical browser logger.
  */
 export function useBackdropFilm(source: string | undefined) {
   const video = useRef<HTMLVideoElement>(null)
@@ -14,34 +17,17 @@ export function useBackdropFilm(source: string | undefined) {
   useEffect(() => {
     const element = video.current
     if (!source || !element) return
-    const controller = new AbortController()
-    const { signal } = controller
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    const sync = () => {
-      if (motion.matches) {
-        element.pause()
-        setState('still')
-        return
-      }
-      setState('film')
-      if (document.hidden) {
-        element.pause()
-        return
-      }
-      element.muted = true
-      const attempt = element.play()
-      if (attempt) attempt.catch(() => setState('still'))
-    }
-
-    motion.addEventListener('change', sync, { signal })
-    document.addEventListener('visibilitychange', sync, { signal })
-    element.addEventListener('error', () => setState('still'), { signal })
-    sync()
-    return () => {
-      controller.abort()
-      element.pause()
-    }
+    const controller = createBackdropFilm(element, {
+      onState: setState,
+      onFailure: ({ kind, error }) => {
+        logError(error ?? new Error(kind === 'media' ? 'Background film media error' : 'Background film playback refused'), {
+          source: `foundation.backdrop.film.${kind}`,
+          data: { film: source },
+        })
+      },
+    })
+    controller.start()
+    return () => controller.stop()
   }, [source])
 
   return { video, state }

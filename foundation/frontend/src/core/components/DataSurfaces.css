@@ -53,6 +53,7 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  display: none;
 }
 .cortex-metric-pill[data-tip-pos='below'] > .cortex-metric-pill__tip {
   inset-block-end: auto;
@@ -61,6 +62,7 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
 .cortex-metric-pill:is(:hover, :focus-visible) > .cortex-metric-pill__tip {
   opacity: 1;
   visibility: visible;
+  display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
   button.cortex-metric-pill { transition: box-shadow var(--cortex-motion-fast) var(--cortex-ease-out); }

@@ -42,13 +42,6 @@
   filter: blur(24px);
   transition: background 900ms var(--cortex-ease-out);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .cortex-backdrop__fog { animation: cortex-backdrop-haze 38s ease-in-out infinite alternate; }
-}
-@keyframes cortex-backdrop-haze {
-  from { transform: translate3d(-6%, 1%, 0); }
-  to { transform: translate3d(6%, -1%, 0); }
-}
 
 /* Dense pages sit under a layer of the void; its share is one token. */
 .cortex-backdrop[data-dim]::after {

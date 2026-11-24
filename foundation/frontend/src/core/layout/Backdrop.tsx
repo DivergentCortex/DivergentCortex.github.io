@@ -18,7 +18,7 @@ interface BackdropProps {
   backgroundVideo?: string
 }
 
-/** The shared scene behind every page: blurred atmosphere, the film over its poster still, and drifting haze. The parent must be positioned and isolated. */
+/** The shared scene behind every page: blurred atmosphere, the film over its poster still, and a still haze. The parent must be positioned and isolated. */
 export function Backdrop({ light, dim = false, backgroundVideo = backdropFilm }: BackdropProps) {
   const { video, state } = useBackdropFilm(backgroundVideo)
   const style = { '--backdrop-artwork': `url("${backdropArtwork}")`, '--backdrop-poster': `url("${backdropFilmPoster}")` } as CSSProperties
