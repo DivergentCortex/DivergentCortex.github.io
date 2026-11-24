@@ -1,20 +1,22 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { selectCapture, type CaptureLocation } from '../src/data/capture.ts'
+import { selectCapture } from '../src/data/capture.ts'
 
-const config = JSON.parse(await readFile(new URL('../config/api.json', import.meta.url), 'utf8')) as {
-  captures: Record<string, CaptureLocation>
+const registry = JSON.parse(await readFile(new URL('../../../../config/paths.json', import.meta.url), 'utf8')) as {
+  pages: { palimpsest: { data: Record<string, string>; captures: Record<string, string[]> } }
 }
+const { data, captures } = registry.pages.palimpsest
 
 test('configured board captures select unchanged responses', async () => {
-  for (const [route, location] of Object.entries(config.captures)) {
-    const document = JSON.parse(await readFile(new URL(`../config/${location.file}`, import.meta.url), 'utf8')) as unknown
+  for (const [route, [group, ...keys]] of Object.entries(captures)) {
+    assert.ok(data[group], `${route}: missing data path for ${group}`)
+    const document = JSON.parse(await readFile(new URL(`../../../../${data[group]}`, import.meta.url), 'utf8')) as unknown
     let expected = document
-    for (const key of location.keys) {
+    for (const key of keys) {
       assert.ok(expected && typeof expected === 'object' && key in expected, `${route}: missing ${key}`)
       expected = (expected as Record<string, unknown>)[key]
     }
-    assert.strictEqual(selectCapture(document, location.keys), expected, route)
+    assert.strictEqual(selectCapture(document, keys), expected, route)
   }
 })
