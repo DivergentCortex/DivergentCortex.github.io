@@ -1,4 +1,5 @@
-import apiConfig from '../../config/api.json'
+import apiConfig from '../../config/api.legacy.json'
+import paths from '../../../../../config/paths.json'
 import { selectCapture, type CaptureLocation } from './capture'
 import type { AreaId } from './types'
 
@@ -76,7 +77,11 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
 function fetchCaptureDocument(relativeFile: string): Promise<unknown> {
   const existing = fileCache.get(relativeFile)
   if (existing) return existing
-  const url = new URL('./config/' + relativeFile, window.location.href).href
+  const fileName = relativeFile.split('/').at(-1)
+  const group = fileName?.slice(0, -'.json'.length) as keyof typeof paths.pages.palimpsest.data
+  const registered = paths.pages.palimpsest.data[group]
+  if (!registered) return Promise.reject(new Error(`No registered base file for ${relativeFile}`))
+  const url = new URL('../../../' + registered, window.location.href).href
   const promise = fetch(url, { cache: 'no-store' }).then(response => {
     if (!response.ok) {
       throw new Error(`Capture ${relativeFile} returned HTTP ${response.status}`)
