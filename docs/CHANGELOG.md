@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.24.606] - Place Palimpsest comparison report beside captured data
+Place Palimpsest comparison report beside captured data
+
+Copied the existing read-only comparison report into the Palimpsest post_api directory.
+
 ## [2026.11.24.605] - fix(synapse): finish peer check F1 to F10
 fix(synapse): finish peer check F1 to F10
 The project strip, lanes and Fleet render only supplied responses: the captured online roster with its served returned, available and complete, the unavailable state for every filter, project and lane the capture does not hold. The strip and lanes name the missing active-projects response. NOT_SHOWN and the config README record the base-config-only contract, detail.2844 and its unreachability, the real message mix, and the absent views. Copy last matches the mockup; the Fleet detail wraps the served project path at 375.
