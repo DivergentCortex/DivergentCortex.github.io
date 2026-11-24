@@ -12,6 +12,7 @@ const NOT_REPORTED = String.fromCodePoint(0x2014)
 /** One lane per project, each reading the supplied roster and messages responses for that project. */
 export function ProjectLanes({ projects, rosterViews, messageViews, onOpen }: { projects: readonly Project[]; rosterViews: RosterViews; messageViews: MessageViews; onOpen: (path: string) => void }) {
   return <main className="synapse-lanes" aria-label="Threads by project">
+    {projects.length === 0 && <p className="cortex-overview__empty">Project lanes are not supplied by this capture.</p>}
     {projects.map(project => {
       const roster = rosterViews[rosterViewKey('all', project.project_path)]
       const messages = messageViews[messageViewKey('all', 'newest', project.project_path, null)]

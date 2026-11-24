@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.24.605] - fix(synapse): finish peer check F1 to F10
+fix(synapse): finish peer check F1 to F10
+The project strip, lanes and Fleet render only supplied responses: the captured online roster with its served returned, available and complete, the unavailable state for every filter, project and lane the capture does not hold. The strip and lanes name the missing active-projects response. NOT_SHOWN and the config README record the base-config-only contract, detail.2844 and its unreachability, the real message mix, and the absent views. Copy last matches the mockup; the Fleet detail wraps the served project path at 375.
+
+## [2026.11.24.604] - fix(synapse): peer check F2 to F10 remediation
+fix(synapse): peer check F2 to F10 remediation
+F2 removes tasks.matrix from the slice test. F3 retires the watchConfig test that imported the deleted mockup module. F6 retires the unused threads/handoff module. F7 uses the format/count module for token counts. F8 wraps the served project path inside the Fleet detail at 375. F10 matches the mockup's Copy last wording. F4 updates the config README to the base-config-only contract with the compare-then-apply capture bridge. F1 follow-ups keep the roster reader and Fleet on supplied responses only.
+
 ## [2026.11.24.603] - fix(synapse): render supplied roster responses only
 fix(synapse): render supplied roster responses only
 Peer check W15 F1: remove the derived roster filter and group views and the items.length counts. Fleet renders the captured online roster with its served returned, available and complete; other filters show the unavailable state; the strip shows that the capture supplies no active-projects response. The tray Advisor action gains the mockup's reachability dot (F9). Work in progress with F2 to F10 still open.
