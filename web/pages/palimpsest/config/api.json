@@ -33,7 +33,7 @@
     "usage-daily": { "file": "data/post_api/usage.json", "keys": ["daily"] },
     "usage-burn": { "file": "data/post_api/usage.json", "keys": ["burn"] },
     "block-composition": { "file": "data/post_api/forensics.json", "keys": ["block-composition"] },
-    "agent-activity-windows": { "file": "data/post_api/agent.json", "keys": ["activity-windows"] },
+    "activity-by-agent": { "file": "data/post_api/agent.json", "keys": ["activity-by-agent"] },
     "cap-forensics-daily": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-daily"] },
     "cap-forensics-weekly": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-weekly"] },
     "cap-forensics-intervals": { "file": "data/post_api/forensics.json", "keys": ["cap-forensics-intervals"] },
@@ -64,13 +64,12 @@
       "view": "api.adapter_status",
       "status": "live"
     },
-    "agent-activity-windows": {
+    "activity-by-agent": {
       "group": "agent",
       "method": "GET",
-      "path": "/api/agent/activity-windows",
+      "path": "/api/agent/activity-by-agent",
       "params": {},
-      "sample": "samples/agent-activity-windows.json",
-      "view": "api.agent_activity_windows",
+      "view": "api.agent_activity_by_agent",
       "status": "live"
     },
     "agent-context-latest": {
@@ -629,12 +628,10 @@
     "projects": {
       "group": "usage",
       "method": "GET",
-      "path": null,
+      "path": "/api/usage/projects",
       "params": {},
-      "sample": "samples/projects.json",
-      "status": "needed",
-      "view": null,
-      "note": "No v7 route or view. v7 names it: view api.<scope>_<subject>, served at /api/<scope>/<subject> (palimpsest-v7 api/README.md). This id is a mockup-only key."
+      "view": "api.usage_projects(from, to, sources, project, top)",
+      "status": "live"
     },
     "usage-cost-by-model": {
       "group": "proposed",
