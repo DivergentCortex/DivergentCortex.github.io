@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.24.646] - Update capture registry verification
+Update capture registry verification
+
+The Palimpsest capture check reads registered base data paths and selectors from the root path registry.
+
 ## [2026.11.24.645] - Remove obsolete route alias type path
 Remove obsolete route alias type path
 
