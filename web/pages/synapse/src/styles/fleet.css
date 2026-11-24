@@ -1,5 +1,8 @@
 @import './mockup-values.css';
 
+/* A served project path wraps inside the Fleet detail instead of overflowing the dialog at 375. */
+.cortex-fleet-detail__context .cortex-fleet-detail__indicator { overflow-wrap: anywhere; }
+
 /* Declarations of Synapse Watch.dc.html's Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow (lines 1111-1113), written with Foundation tokens and the tile values in mockup-values.css. */
 
 .synapse-fleet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
