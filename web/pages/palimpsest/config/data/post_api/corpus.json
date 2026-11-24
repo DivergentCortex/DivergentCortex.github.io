@@ -1,19 +1,114 @@
 {
   "capture": {
     "stage": "post_api",
-    "complete": true,
-    "service_version": "2026.11.23.686",
-    "run": "20261123T210607Z",
+    "complete": false,
+    "service_version": "2026.11.23.698",
+    "run": "20261124T173904Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-25",
-    "to": "2026-11-23"
+    "from": "2026-10-26",
+    "to": "2026-11-24"
   },
   "requests": {
     "cortex-sessions": "/api/corpus?view=cortex-sessions",
     "coverage": "/api/corpus?view=coverage"
   },
+  "selections": {
+    "cortex-sessions": {
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/corpus?view=cortex-sessions",
+            "fields_served": 31,
+            "fields_populated": 31,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/corpus?view=cortex-sessions",
+        "fields_served": 31,
+        "fields_populated": 31,
+        "fields_served_in_any_candidate": 31,
+        "fields_populated_in_any_candidate": 31,
+        "fields_null_in_every_candidate": [],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    },
+    "coverage": {
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/corpus?view=coverage",
+            "fields_served": 15,
+            "fields_populated": 14,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/corpus?view=coverage",
+        "fields_served": 15,
+        "fields_populated": 14,
+        "fields_served_in_any_candidate": 15,
+        "fields_populated_in_any_candidate": 14,
+        "fields_null_in_every_candidate": [
+          "next_offset"
+        ],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    }
+  },
+  "truncated": {
+    "cortex-sessions": {
+      "route": "/api/corpus",
+      "view": "cortex-sessions",
+      "source": null,
+      "request": "/api/corpus?view=cortex-sessions",
+      "returned": 100,
+      "available": 1384,
+      "complete": false,
+      "next_offset": 100
+    }
+  },
+  "not_captured": {
+    "conversations.chatgpt": {
+      "request": "/api/corpus?view=conversations&source=chatgpt",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "conversations.claude-desktop": {
+      "request": "/api/corpus?view=conversations&source=claude-desktop",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "conversations.perplexity": {
+      "request": "/api/corpus?view=conversations&source=perplexity",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "entries.perplexity": {
+      "request": "/api/corpus?view=entries&source=perplexity",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "messages.chatgpt": {
+      "request": "/api/corpus?view=messages&source=chatgpt",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "messages.claude-desktop": {
+      "request": "/api/corpus?view=messages&source=claude-desktop",
+      "status": null,
+      "error": "withheld: it carries conversation text; rerun with --include-content"
+    },
+    "cortex-sessions": {
+      "request": "/api/corpus?view=cortex-sessions",
+      "status": null,
+      "error": "cortex-sessions: partial page 100 of 1384"
+    }
+  },
   "cortex-sessions": {
-    "service_version": "2026.11.23.686",
+    "service_version": "2026.11.23.698",
     "ok": true,
     "rows": [
       {
@@ -2524,7 +2619,7 @@
     "next_offset": 100
   },
   "coverage": {
-    "service_version": "2026.11.23.686",
+    "service_version": "2026.11.23.698",
     "ok": true,
     "rows": [
       {

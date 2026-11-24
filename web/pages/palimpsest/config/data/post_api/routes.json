@@ -2,17 +2,44 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.23.686",
-    "run": "20261123T210607Z",
+    "service_version": "2026.11.23.698",
+    "run": "20261124T173904Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-25",
-    "to": "2026-11-23"
+    "from": "2026-10-26",
+    "to": "2026-11-24"
   },
   "requests": {
     "routes": "/api/routes"
   },
+  "selections": {
+    "routes": {
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/routes",
+            "fields_served": 17,
+            "fields_populated": 16,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/routes",
+        "fields_served": 17,
+        "fields_populated": 16,
+        "fields_served_in_any_candidate": 17,
+        "fields_populated_in_any_candidate": 16,
+        "fields_null_in_every_candidate": [
+          "next_offset"
+        ],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    }
+  },
+  "truncated": {},
+  "not_captured": {},
   "routes": {
-    "service_version": "2026.11.23.686",
+    "service_version": "2026.11.23.698",
     "ok": true,
     "rows": [
       {
