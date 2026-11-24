@@ -132,6 +132,7 @@ export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<
         name: s.name,
         stack: spec.stack ? 'a' : undefined,
         smooth: 0.35,
+        smoothMonotone: 'x',
         showSymbol: !mini && cats.length <= 31,
         showAllSymbol: true,
         symbolSize: 5,

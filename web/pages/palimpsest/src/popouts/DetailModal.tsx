@@ -231,8 +231,8 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
                 units={spec.units}
                 data={spec.harnessChart}
                 height={spec.height ?? '440px'}
-                onSelect={spec.next ? row => {
-                  const next = spec.next?.({ name: row.local_date, series: row.provider ?? NOT_REPORTED, data: row })
+                onSelect={spec.next ? point => {
+                  const next = spec.next?.({ name: point.category, series: point.row.provider ?? NOT_REPORTED, data: point })
                   if (next) onDrill(next)
                 } : undefined}
               />
@@ -245,6 +245,16 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
               onPointClick={spec.next ? point => { const next = spec.next?.(point); if (next) onDrill(next) } : undefined}
             />
           ))}
+          {spec.servedNotes && spec.servedNotes.length > 0 && (
+            <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+              {spec.servedNotes.map(note => (
+                <RecessedWell key={note.label} tone="frost" utilityIcon="evidence" stacked style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)' }}>
+                  <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>{note.label}</span>
+                  <span style={{ fontSize: 'var(--cortex-text-body)', color: note.color, overflowWrap: 'anywhere' }}>{note.value}</span>
+                </RecessedWell>
+              ))}
+            </div>
+          )}
           {isTable && (
             <div role="table" style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.8125rem' }}>
               <div role="row" style={{ display: 'grid', gridTemplateColumns: spec.grid ?? '1fr', gap: '12px', padding: '4px 10px', fontSize: '0.75rem', color: '#8A8AA8' }}>

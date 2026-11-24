@@ -3,6 +3,7 @@ import { RecessedWell } from '../../../../../foundation/frontend/src/core/compon
 import helpConfig from '../../config/help.config.json'
 import strings from '../../config/strings.json'
 import { DeckSection } from '../controls/DeckSection'
+import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
 import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
 import type {
@@ -46,12 +47,11 @@ function coverageLabel(state: string | null | undefined): string {
 
 interface QuotasAreaProps {
   apiData: Record<string, unknown>
-  showHarness: boolean
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
 
-export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: QuotasAreaProps) {
+export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaProps) {
   const providerEnvelope = apiData['provider-usage-latest'] as ProviderUsageEnvelope | undefined
   const providerRows = useMemo(
     () => (providerEnvelope?.quota_limits && Array.isArray(providerEnvelope.quota_limits.rows) ? providerEnvelope.quota_limits.rows : []),
@@ -286,8 +286,8 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
     }
 
     const cliLatest = cliUsageCapture?.latest ?? null
-    const cliItems = Array.isArray(cliUsageCapture?.items) ? cliUsageCapture.items : []
-    const cliBehaviors = Array.isArray(cliUsageCapture?.behaviors) ? cliUsageCapture.behaviors : []
+    const cliItems = claudeUsageItemRows(cliUsageCapture)
+    const cliBehaviors = claudeUsageBehaviorRows(cliUsageCapture)
     const barItems = cliItems
     const cliUsageSpec: ChartOrModalSpec = {
       kind: 'hbars',
@@ -327,8 +327,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: dailyChrono.length > 0,
         hasNums: false,
         nums: [],
-        harness: '● area-trend-drill',
-        harnessColor: '#8A8AA8',
         spec: capTrendSpec,
         onInfo: () => onOpenSource('capTrend'),
         onOpen: () => onOpenModal(capTrendSpec),
@@ -349,8 +347,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: dailyChrono.length > 0,
         hasNums: false,
         nums: [],
-        harness: '+ week-compare (new harness)',
-        harnessColor: '#C4A8FF',
         spec: weeksSpec,
         onInfo: () => onOpenSource('weeks'),
         onOpen: () => onOpenModal(weeksSpec),
@@ -370,8 +366,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: weeklyRows.length > 0,
         hasNums: false,
         nums: [],
-        harness: '+ dual-axis-timeline (new harness)',
-        harnessColor: '#C4A8FF',
         spec: capacitySpec,
         onInfo: () => onOpenSource('capacity'),
         onOpen: () => onOpenModal(capacitySpec),
@@ -391,8 +385,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: false,
         hasNums: intervalNums.length > 0,
         nums: intervalNums,
-        harness: '+ ledger-table (new harness)',
-        harnessColor: '#C4A8FF',
         spec: windowsSpec,
         onInfo: () => onOpenSource('windows'),
         onOpen: () => onOpenModal(windowsSpec),
@@ -412,8 +404,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         hasMini: barItems.length > 0 || cliBehaviors.length > 0,
         hasNums: false,
         nums: [],
-        harness: '● ranked-bar-drill',
-        harnessColor: '#8A8AA8',
         spec: cliUsageSpec,
         onInfo: () => onOpenSource('cliUsage'),
         onOpen: () => onOpenModal(cliUsageSpec),
@@ -452,13 +442,13 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
           {providerRows.length === 0 ? (
             <div
+              className="cortex-panel"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
                 padding: '12px 14px 14px 16px',
                 borderRadius: '3px',
-                background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
                 boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
               }}
             >
@@ -474,7 +464,7 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
               return (
                 <div
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
-                  className="palimpsest-provider-card"
+                  className="palimpsest-provider-card cortex-panel"
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
@@ -482,7 +472,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
                     padding: '12px 14px 14px 16px',
                     borderRadius: '3px',
                     color: 'inherit',
-                    background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
                     boxShadow: `0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06), inset 0 2px 0 ${edge}`,
                   }}
                 >
@@ -619,7 +608,6 @@ export function QuotasArea({ apiData, showHarness, onOpenSource, onOpenModal }: 
         title={strings.showcase.deck.quotas.title}
         onDeckInfo={() => onOpenSource('deck_quotas')}
         tiles={tiles}
-        showHarness={showHarness}
       />
     </>
   )

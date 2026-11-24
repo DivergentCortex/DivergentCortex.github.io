@@ -24,7 +24,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'usage-models',
     'usage-daily',
     'block-composition',
-    'agent-activity-windows',
+    'activity-by-agent',
     'agent-sessions',
     'claude-usage-latest',
     'claude-token-check-alerts',

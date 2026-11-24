@@ -187,6 +187,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
       <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <section
           aria-label="Conversations"
+          className="cortex-panel"
           style={{
             flex: '1 1 360px',
             maxWidth: '460px',
@@ -196,7 +197,6 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
             gap: '10px',
             padding: '14px',
             borderRadius: '3px',
-            background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
             boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
           }}
         >
@@ -356,6 +356,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
 
         <section
           aria-label="Reader"
+          className="cortex-panel"
           style={{
             flex: '3 1 520px',
             minWidth: 0,
@@ -364,7 +365,6 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
             gap: '12px',
             padding: '16px 18px',
             borderRadius: '3px',
-            background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
             boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
           }}
         >
@@ -413,13 +413,13 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <article
+              className="cortex-panel"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
                 padding: '10px 14px',
                 borderRadius: '2px',
-                background: 'rgba(31,31,43,0.35)',
                 boxShadow: `inset 2px 0 0 ${T.steel}`,
               }}
             >

@@ -1,6 +1,6 @@
 import { AreaTrendDrillChart } from '@/core/charts/area-trend-drill/AreaTrendDrillChart'
 import { formatUsd, NOT_REPORTED } from '../format/format'
-import type { CostProviderChartData, UsageCostByProviderRow } from '../data/types'
+import type { CostProviderChartData, CostProviderPoint } from '../data/types'
 
 /** The Cost by provider plot: served date-aligned series drawn by the Foundation area-trend harness. */
 export function CostProviderChart({ title, units, data, height, mini = false, onSelect }: {
@@ -9,7 +9,7 @@ export function CostProviderChart({ title, units, data, height, mini = false, on
   data?: CostProviderChartData
   height: string
   mini?: boolean
-  onSelect?: (row: UsageCostByProviderRow) => void
+  onSelect?: (point: CostProviderPoint) => void
 }) {
   if (!data) return <div style={{ height }} />
   const plot = <AreaTrendDrillChart
@@ -32,13 +32,7 @@ export function CostProviderChart({ title, units, data, height, mini = false, on
       missingText: NOT_REPORTED,
       selectable: false,
     }}
-    onSelectPoint={onSelect ? point => onSelect({
-      local_date: point.row.local_dates[point.index],
-      provider: point.row.provider,
-      cost_usd: point.row.cost_usd_series[point.index],
-      tracked_tokens: point.row.tracked_tokens_series[point.index],
-      unpriced_tracked_tokens: point.row.unpriced_tracked_tokens_series[point.index],
-    }) : undefined}
+    onSelectPoint={onSelect}
   />
   return mini ? <div style={{ pointerEvents: 'none' }}>{plot}</div> : plot
 }

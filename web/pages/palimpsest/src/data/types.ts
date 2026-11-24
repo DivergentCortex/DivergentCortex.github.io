@@ -115,6 +115,7 @@ export interface UsageDailyStateRow {
 
 export interface ProjectUsageRow {
   project: string | null
+  project_name?: string | null
   events?: number | null
   tracked_tokens?: number | null
   cost_usd?: number | null
@@ -122,6 +123,16 @@ export interface ProjectUsageRow {
   project_rank?: number | null
   range_tracked_tokens?: number | null
   share_pct?: string | null
+  from_date?: string | null
+  to_date?: string | null
+  contributing_daily_rows?: number | null
+  priced_daily_rows?: number | null
+  is_remainder?: boolean | null
+  projects?: number | null
+  top_projects?: number | null
+  is_unattributed?: boolean | null
+  unattributed_sources?: string | null
+  unattributed_note?: string | null
 }
 
 export interface UsageCalendarRow {
@@ -454,6 +465,36 @@ export interface AgentActivityWindowRow {
   last_activity_local?: string | null
 }
 
+export interface AgentActivityByAgentRow {
+  source: string | null
+  agent_label: string | null
+  agent_id: string | null
+  project?: string | null
+  surface?: string | null
+  attribution_states?: string | null
+  sessions_5m?: number | null
+  usage_events_5m?: number | null
+  tool_calls_5m?: number | null
+  tool_kinds_5m?: number | null
+  total_tokens_5m?: number | null
+  tokens_per_minute_5m?: number | null
+  sessions_30m?: number | null
+  usage_events_30m?: number | null
+  tool_calls_30m?: number | null
+  tool_kinds_30m?: number | null
+  total_tokens_30m?: number | null
+  tokens_per_minute_30m?: number | null
+  sessions_60m?: number | null
+  usage_events_60m?: number | null
+  tool_calls_60m?: number | null
+  tool_kinds_60m?: number | null
+  total_tokens_60m?: number | null
+  tokens_per_minute_60m?: number | null
+  last_activity_at?: string | null
+  last_activity_local?: string | null
+  source_window_rows?: number | null
+}
+
 export interface CapForensicsDailyRow {
   local_date: string
   weekday_index?: number | null
@@ -635,6 +676,8 @@ export interface ChartOrModalSpec {
   cols?: Array<{ label: string; align: 'left' | 'right' | 'center' }>
   rows?: ModalRow[]
   fields?: ModalField[]
+  /** Served field values that explain a row in this chart, rendered as given under it. */
+  servedNotes?: ModalField[]
   /** Grouped share lists rendered in the dialog; each row shows one served value. */
   sections?: BreakdownSection[]
   action?: ModalAction
@@ -666,8 +709,8 @@ export interface TileItem {
   /** A Foundation chart harness plot, replacing the page canvas for this tile. */
   plot?: ReactNode
   nums: Array<{ label: string; value: string; color: string; stripe: string }>
-  harness: string
-  harnessColor: string
+  /** The served explanation of a tile's row, drawn as a Foundation well under its chart. */
+  servedNote?: { label: string; value: string }
   spec: ChartOrModalSpec
   onInfo: () => void
   onOpen: () => void

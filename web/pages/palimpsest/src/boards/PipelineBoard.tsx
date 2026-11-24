@@ -22,7 +22,6 @@ const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, str
 
 interface PipelineAreaProps {
   apiData: Record<string, unknown>
-  showHarness: boolean
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
@@ -34,7 +33,7 @@ const AUDIT_CARDS = [
   { id: 'fresh', title: 'Index freshness', color: T.steelBright, action: 'Reindex older sessions' },
 ] as const
 
-export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }: PipelineAreaProps) {
+export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAreaProps) {
   const [rebuildArmed, setRebuildArmed] = useState(false)
   const [pipeNote, setPipeNote] = useState('')
 
@@ -222,8 +221,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
           color: r.collector_state === 'ok' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
-        harness: '+ ledger-table (new harness)',
-        harnessColor: '#C4A8FF',
         spec: collectorSpec,
         onInfo: () => onOpenSource('collectors'),
         onOpen: () => onOpenModal(collectorSpec),
@@ -246,8 +243,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
           color: r.sweep_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
-        harness: '+ ledger-table (new harness)',
-        harnessColor: '#C4A8FF',
         spec: sweepsSpec,
         onInfo: () => onOpenSource('audit'),
         onOpen: () => onOpenModal(sweepsSpec),
@@ -270,8 +265,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
           color: r.command_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
-        harness: '+ ledger-table (new harness)',
-        harnessColor: '#C4A8FF',
         spec: commandsSpec,
         onInfo: () => onOpenSource('commands'),
         onOpen: () => onOpenModal(commandsSpec),
@@ -294,8 +287,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
           color: T.warn,
           stripe: T.warn,
         })),
-        harness: '+ ledger-table (new harness)',
-        harnessColor: '#C4A8FF',
         spec: failuresSpec,
         onInfo: () => onOpenSource('failures'),
         onOpen: () => onOpenModal(failuresSpec),
@@ -365,6 +356,7 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
       <PageHeader title={strings.screens.pipeline.title} description={strings.screens.pipeline.description} />
       <section
         aria-label="Indexer daemon"
+        className="cortex-panel"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -372,7 +364,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
           flexWrap: 'wrap',
           padding: '14px 18px',
           borderRadius: '3px',
-          background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
           boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
         }}
       >
@@ -567,7 +558,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
         title="Operations evidence"
         onDeckInfo={() => onOpenSource('deck_pipeline')}
         tiles={opsTiles}
-        showHarness={showHarness}
       />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -591,13 +581,13 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
         {AUDIT_CARDS.map(card => (
           <div
             key={card.id}
+            className="cortex-panel"
             style={{
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
               padding: '12px 14px 14px 16px',
               borderRadius: '3px',
-              background: 'linear-gradient(160deg, rgba(22,22,31,0.85), rgba(9,9,14,0.9))',
               boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
             }}
           >
@@ -654,9 +644,6 @@ export function PipelineArea({ apiData, showHarness, onOpenSource, onOpenModal }
             <RecessedWell tone="quiet" utilityIcon="evidence" style={{ alignSelf: 'flex-start' }}>
               <span>No post_api audit route provides this breakdown yet.</span>
             </RecessedWell>
-            {showHarness && (
-              <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-threshold-bloom)' }}>+ share-bar</span>
-            )}
           </div>
         ))}
       </div>

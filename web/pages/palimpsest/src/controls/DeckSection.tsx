@@ -12,7 +12,6 @@ interface DeckSectionProps {
   /** Opens the deck's '?' help dialog where explanatory text lives. */
   onDeckInfo?: () => void
   tiles: readonly TileItem[]
-  showHarness: boolean
   /** Fill whole rows: a wide tile spans two columns and the last tile takes the rest of its row. */
   balanced?: boolean
 }
@@ -38,7 +37,7 @@ function asWellTone(tone: string): WellTone {
   return 'quiet'
 }
 
-export function DeckSection({ title, meta, onDeckInfo, tiles, showHarness, balanced = false }: DeckSectionProps) {
+export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false }: DeckSectionProps) {
   if (tiles.length === 0) return null
   return (
     <section
@@ -92,6 +91,7 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, showHarness, balan
             return (
               <div
                 key={t.id}
+                className="cortex-panel"
                 data-wide={t.wide ? 'true' : undefined}
                 data-last={index === tiles.length - 1 ? 'true' : undefined}
                 style={{
@@ -101,7 +101,6 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, showHarness, balan
                   padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
                   minWidth: 0,
                   borderRadius: 'var(--cortex-radius-md)',
-                  background: 'var(--cortex-panel-surface)',
                   boxShadow: 'var(--cortex-panel-depth)',
                 }}
               >
@@ -218,6 +217,12 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, showHarness, balan
                     style={{ height: '108px', minWidth: 0, pointerEvents: 'none' }}
                   />
                 ))}
+                {t.servedNote && (
+                  <RecessedWell tone="frost" utilityIcon="evidence" stacked style={{ width: '100%' }}>
+                    <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel-bright)', overflowWrap: 'anywhere' }}>{t.servedNote.label}</span>
+                    <span style={{ fontSize: 'var(--cortex-text-label)', lineHeight: 1.5, color: 'var(--cortex-text-primary)', overflowWrap: 'anywhere' }}>{t.servedNote.value}</span>
+                  </RecessedWell>
+                )}
                 {t.hasNums && (
                   <div style={{ minHeight: '108px', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--cortex-space-xs)' }}>
                     {t.nums.map(n => (
@@ -234,9 +239,6 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, showHarness, balan
                     ))}
                   </div>
                 )}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)' }}>
-                  {showHarness && <span style={{ color: t.harnessColor }}>{t.harness}</span>}
-                </div>
               </div>
             )
           })}
