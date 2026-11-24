@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.24.603] - fix(synapse): render supplied roster responses only
+fix(synapse): render supplied roster responses only
+Peer check W15 F1: remove the derived roster filter and group views and the items.length counts. Fleet renders the captured online roster with its served returned, available and complete; other filters show the unavailable state; the strip shows that the capture supplies no active-projects response. The tray Advisor action gains the mockup's reachability dot (F9). Work in progress with F2 to F10 still open.
+
 ## [2026.11.24.602] - fix(synapse): carry served demo_status into the project strip
 fix(synapse): carry served demo_status into the project strip
 The strip's project mapping now copies demo_status from the captured project row, and the ProjectRow type allows the null the capture serves. Counts remain the not-reported dash until #3694 supplies per-status counts. Wiring trace for operator 81920: the strip reads agents.json roster and projects.json list.projects; Fleet reads the same roster through FleetBoard; threads read messages.json messages through the message fallback. Thread 81922, work W14.
