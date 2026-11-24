@@ -1,5 +1,60 @@
 # Changelog
 
+## [2026.11.24.645] - Remove obsolete route alias type path
+Remove obsolete route alias type path
+
+Drop the deleted route metadata from TypeScript resolution.
+
+## [2026.11.24.644] - Remove deleted route metadata alias
+Remove deleted route metadata alias
+
+The capture loader now reads registered selectors instead.
+
+## [2026.11.24.643] - Type-check Palimpsest page text
+Type-check Palimpsest page text
+
+Resolve page string types from the new text configuration.
+
+## [2026.11.24.642] - Register Palimpsest page text
+Register Palimpsest page text
+
+Point page strings to the restored non-legacy text configuration.
+
+## [2026.11.24.641] - Restore Palimpsest page text configuration
+Restore Palimpsest page text configuration
+
+Add the page text consumed by the showcase, matching the current rendered bundle and approved mockup.
+
+## [2026.11.24.640] - Update browser log type resolution
+Update browser log type resolution
+
+Resolve the page logging alias to its current configuration.
+
+## [2026.11.24.639] - Register Palimpsest browser log configuration
+Register Palimpsest browser log configuration
+
+Point the path registry at the page logging configuration.
+
+## [2026.11.24.638] - Configure Palimpsest browser log transport
+Configure Palimpsest browser log transport
+
+Set the shared client-log endpoint and page context.
+
+## [2026.11.24.637] - Select base captures and their recorded requests
+Select base captures and their recorded requests
+
+Resolve each route through registered selectors and show the captured request.
+
+## [2026.11.24.636] - Load the daily lane series capture
+Load the daily lane series capture
+
+Expose the SQL prepared series to the usage area.
+
+## [2026.11.24.635] - Read capture selectors from the path registry
+Read capture selectors from the path registry
+
+Remove the deleted route metadata import from the capture loader.
+
 ## [2026.11.24.634] - Register Palimpsest capture selectors
 Register Palimpsest capture selectors
 
