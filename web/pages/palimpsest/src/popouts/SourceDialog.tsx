@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import helpConfig from '../../config/help.config.json'
+import helpConfig from '@palimpsest/help'
 import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
 import { formatRequestLine } from '../data/captureLoader'
 import { NOT_REPORTED } from '../format/format'

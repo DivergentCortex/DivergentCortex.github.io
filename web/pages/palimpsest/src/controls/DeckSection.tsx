@@ -1,4 +1,4 @@
-import helpConfig from '../../config/help.config.json'
+import helpConfig from '@palimpsest/help'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { ChartCanvas } from './ChartCanvas'
