@@ -8,17 +8,17 @@ Source-level inventory of the captured sections in this folder. The capture scri
 | tasks.json | attention | Task attention totals in `tasks/TaskFilters.tsx`: counts as served. |
 | tasks.json | lanes | Task lane choices in `tasks/TaskDetails.tsx`: lanes as served. |
 | tasks.json | filter_options | Task status filter in `tasks/TaskFilters.tsx`: statuses as served. |
-| tasks.json | detail.2056 | Task detail in `tasks/TaskDetailView.tsx` for the captured task id; another task id shows no served detail. |
+| tasks.json | detail.2844 | Task detail in `tasks/TaskDetailView.tsx` for task 2844; the captured list and list_views do not hold 2844, so the detail view does not render it. Another task id shows no served detail. |
 | tasks.json | list_views (project_path, status variants, query variants) | Supplied list responses selected by the filter controls; a selection the capture lacks shows its no-response state. |
 | tasks.json | matrix | NOT CAPTURED. The Tasks panel shows a quiet "Board lane totals · not reported" well and renders the rest of the captured board. |
-| agents.json | roster | Project strip and Fleet in `src/SynapseWorkspace.tsx`: the captured roster (`view=roster&only_online=true`) supplies the strip's projects and Fleet's seats. The capture was seeded with `q=palimpsest-v7-backend-architect-i4-claude`, so it holds one online seat; the full online roster was not captured. Per-project per-status counts are not in this response, so the strip's three state buttons show not reported. |
+| agents.json | roster | Fleet in `src/boards/FleetBoard.tsx`: the captured roster (`view=roster&only_online=true`) supplies the online seats and its served group_counts. The capture was seeded with `q=palimpsest-v7-backend-architect-i4-claude`, so it holds one online seat; the full online roster was not captured. The project strip reads a supplied active-projects response, which the capture does not hold, so it shows the unavailable state. |
 | agents.json | agent_details | NOT CAPTURED. Fleet renders the roster card and shows "No detail response is supplied for this agent." |
-| agents.json | roster_views (activity-filtered and per-project) | NOT CAPTURED. Fleet builds its filter views from the one captured online roster page, so every filter shows the same online seats. |
+| agents.json | roster_views (activity-filtered and per-project) | NOT CAPTURED. Fleet renders only the captured online roster; every activity filter other than the online view and every project selection shows the unavailable state. |
 | agents.json | readiness | NOT SHOWN |
 | agents.json | performance | NOT SHOWN |
 | agents.json | scoreboard | Performance leaderboard in `boards/PerformanceBoard.tsx`: agent_persona, model_provider, output_tokens_per_resolved_task (grouped with `format/count.ts`), output_per_task_pct_of_max, tasks_resolved with tasks_measured, first_pass_pct with tasks_reviewed, first_pass_band, median_held_time_resolved, no_task_output_pct, no_task_band, rework_submissions; board_rank is not rendered. median_held_time_resolved is shown through `format/duration.ts`, which rewrites ISO 8601 duration units (PT7M3S as 7m 3s) and returns any other value unchanged. |
 | agents.json | tokens | NOT SHOWN |
-| projects.json | list | Project strip, lanes and composer in `src/SynapseWorkspace.tsx`: project_path, display_name and active_agents. project_color is not served; a project without one falls back to the Foundation project token for its folder. |
+| projects.json | list | NOT SHOWN. The capture supplies no active-projects response, so the strip, lanes and composer show their unavailable state; the page does not filter or group the list. |
 | projects.json | settings | NOT SHOWN |
 | sessions.json | list | NOT SHOWN |
 | sessions.json | active | NOT SHOWN |
@@ -33,7 +33,7 @@ Source-level inventory of the captured sections in this folder. The capture scri
 | fleet.json | decisions | Roadmap recent decisions in `popouts/RoadmapView.tsx`, read by `popouts/readers/fleetDecisionsReader.ts`: decision_id, author_id, decision_text. |
 | fleet.json | telemetry | NOT SHOWN |
 | fleet.json | terminal_frames | NOT CAPTURED. |
-| messages.json | messages | Watch thread stream in `threads/ThreadMessages.tsx`: the default response page (`filter=all&order=newest`) as served, through the fallback in `src/data/messageViews.ts`. A project or filter selection the capture lacks shows "Data unavailable. No messages response is supplied for this selection". The captured page is the myelindrite project's newest 50 messages, all Synapse System announcements. |
+| messages.json | messages | Watch thread stream in `threads/ThreadMessages.tsx`: the default response page (`filter=all&order=newest`) as served, through the fallback in `src/data/messageViews.ts`. A project or filter selection the capture lacks shows "Data unavailable. No messages response is supplied for this selection". The captured page is the myelindrite project's newest 50 messages: 33 synapse-system, 9 synapse-operator, 7 myelindrite-synapse-advisor-claude and 1 myelindrite-myelind-maestro-claude. |
 | messages.json | topics | Thread composer topic choices in `threads/ThreadComposer.tsx`: topics as served. |
 | messages.json | message_views (filtered and per-project) | NOT CAPTURED. Only the default response above is served; every other filter and project selection has no response. |
 | messages.json | advisor_message_views | NOT CAPTURED. The Advisor conversation reports its counts as not reported and its send and mark-read actions stay disabled. |
@@ -101,7 +101,7 @@ The same-width comparison against the mockup is PARTIAL. It covers the frame, he
 
 | Control | Missing field | Page behaviour |
 |---|---|---|
-| Copy text grouped by project with a message range | A served export, or messages grouped by project_path with their own counts and id range | Not built. Copy text lists the chosen messages in the order of the supplied id list (the copy_projection list for unsent, staging order for selected, served page order for Copy newest N), each with its own project_name and project_path line, and carries no group, no count and no range. An id with no row on the loaded page has no text and is left out. |
+| Copy text grouped by project with a message range | A served export, or messages grouped by project_path with their own counts and id range | Not built. Copy text lists the chosen messages in the order of the supplied id list (the copy_projection list for unsent, staging order for selected, served page order for Copy last N), each with its own project_name and project_path line, and carries no group, no count and no range. An id with no row on the loaded page has no text and is left out. |
 | Copy last N | A served latest-messages list for each N | The first N rows of the loaded page in served order (the page is served newest first); no sort. |
 | Unsent, sent and unread counts after a showcase action | A recount from the server after the action | The count reads not reported (the dash) once a showcase action has moved that bucket; the supplied sent_count, unsent_count and unread_count_label show until then. |
 | Copy projection for the Advisor conversation | copy_projection on advisor_message_views | Counts read not reported and the unsent, sent and mark read actions stay disabled. |
@@ -114,8 +114,8 @@ The capture's own record lists these under `incomplete_files`; the page renders 
 |---|---|
 | tasks.matrix (with tasks.ok and tasks.project_path) | Board lane totals read not reported; the rest of the Tasks board renders from the captured list, attention, filter options, lanes and detail. |
 | agents.agent_details | Fleet card renders; the detail section reports that no detail response is supplied. |
-| agents.roster_views (activity=all, attention, working, each with and without the myelindrite project) | Fleet and the strip read the single captured online roster page instead; the filtered views were refused by the running API. |
+| agents.roster_views (activity=all, attention, working, each with and without the myelindrite project) | Fleet renders the single captured online roster; every filtered and per-project selection shows the unavailable state. The filtered views were refused by the running API. |
 | messages.message_views (filtered and per-project) | Only the default `messages` response is served; other selections show the no-response state. |
 | messages.advisor_message_views (all, decisions, mine, response) | Advisor conversation counts read not reported; its actions stay disabled. |
 | fleet.terminal_frames | No panel renders it. |
-| Per-project per-status agent counts, project_color on the captured project rows | The strip shows the dash and the project token fallback; no count is derived. |
+| Active-projects response (projects with online agents), per-project per-status counts, project_color | The strip shows the unavailable state; no project list, grouping or count is derived. |
