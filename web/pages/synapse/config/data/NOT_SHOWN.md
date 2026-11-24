@@ -1,30 +1,19 @@
 # Synapse capture coverage
 
-Source-level inventory of the post_api sections listed in INDEX.md. Bound means the page source reads the section from `post_api/` unchanged, through `src/data/showcaseData.ts`; the file is named in the row. NOT SHOWN means no existing panel matches the section's shape, controls and identities. Browser proof of the four bound sections is a peer check of the built bundle: each rendered captured values and the console showed no errors. Captures contain private data and must not be published.
+Source-level inventory of the captured sections in this folder. The capture scripts write `config/data/post_api/`; that capture was merged into the page's base files (`config/*.json`), and the page reads the base files unchanged through `src/data/showcaseData.ts`. Bound means a panel renders the section as served. NOT SHOWN means no existing panel matches the section's shape, controls and identities. The base files hold the run 20261123T211028Z capture; the rows below name what it does not hold and what the panel does instead. Captures contain private data and must not be published.
 
 | File | Captured section | Binding or disposition |
 |---|---|---|
-| tasks.json | list | NOT SHOWN |
-| tasks.json | attention | NOT SHOWN |
-| tasks.json | lanes | NOT SHOWN |
-| tasks.json | filter_options | NOT SHOWN |
-| tasks.json | detail.2056 | NOT SHOWN |
-| tasks.json | list_views.project_path | NOT SHOWN |
-| tasks.json | list_views.status=documentation | NOT SHOWN |
-| tasks.json | list_views.status=documentation with project_path | NOT SHOWN |
-| tasks.json | list_views.status=open | NOT SHOWN |
-| tasks.json | list_views.status=open with project_path | NOT SHOWN |
-| tasks.json | list_views.status=resolved | NOT SHOWN |
-| tasks.json | list_views.status=resolved with project_path | NOT SHOWN |
-| tasks.json | list_views.status=retired | NOT SHOWN |
-| tasks.json | list_views.status=retired with project_path | NOT SHOWN |
-| tasks.json | list_views.status=review | NOT SHOWN |
-| tasks.json | list_views.status=review with project_path | NOT SHOWN |
-| tasks.json | list_views.status=superseded | NOT SHOWN |
-| tasks.json | list_views.status=superseded with project_path | NOT SHOWN |
-| tasks.json | list_views.query=#2056 | NOT SHOWN |
-| tasks.json | list_views.query=2056 | NOT SHOWN |
+| tasks.json | list | Tasks list in `boards/TaskBoard.tsx` and `tasks/TaskFilters.tsx`: items, page, page_size and total as served (1334 matching in the capture). |
+| tasks.json | attention | Task attention totals in `tasks/TaskFilters.tsx`: counts as served. |
+| tasks.json | lanes | Task lane choices in `tasks/TaskDetails.tsx`: lanes as served. |
+| tasks.json | filter_options | Task status filter in `tasks/TaskFilters.tsx`: statuses as served. |
+| tasks.json | detail.2056 | Task detail in `tasks/TaskDetailView.tsx` for the captured task id; another task id shows no served detail. |
+| tasks.json | list_views (project_path, status variants, query variants) | Supplied list responses selected by the filter controls; a selection the capture lacks shows its no-response state. |
+| tasks.json | matrix | NOT CAPTURED. The Tasks panel shows a quiet "Board lane totals · not reported" well and renders the rest of the captured board. |
 | agents.json | roster | Project strip and Fleet in `src/SynapseWorkspace.tsx`: the captured roster (`view=roster&only_online=true`) supplies the strip's projects and Fleet's seats. The capture was seeded with `q=palimpsest-v7-backend-architect-i4-claude`, so it holds one online seat; the full online roster was not captured. Per-project per-status counts are not in this response, so the strip's three state buttons show not reported. |
+| agents.json | agent_details | NOT CAPTURED. Fleet renders the roster card and shows "No detail response is supplied for this agent." |
+| agents.json | roster_views (activity-filtered and per-project) | NOT CAPTURED. Fleet builds its filter views from the one captured online roster page, so every filter shows the same online seats. |
 | agents.json | readiness | NOT SHOWN |
 | agents.json | performance | NOT SHOWN |
 | agents.json | scoreboard | Performance leaderboard in `boards/PerformanceBoard.tsx`: agent_persona, model_provider, output_tokens_per_resolved_task (grouped with `format/count.ts`), output_per_task_pct_of_max, tasks_resolved with tasks_measured, first_pass_pct with tasks_reviewed, first_pass_band, median_held_time_resolved, no_task_output_pct, no_task_band, rework_submissions; board_rank is not rendered. median_held_time_resolved is shown through `format/duration.ts`, which rewrites ISO 8601 duration units (PT7M3S as 7m 3s) and returns any other value unchanged. |
@@ -43,9 +32,12 @@ Source-level inventory of the post_api sections listed in INDEX.md. Bound means 
 | fleet.json | token_burn | NOT SHOWN |
 | fleet.json | decisions | Roadmap recent decisions in `popouts/RoadmapView.tsx`, read by `popouts/readers/fleetDecisionsReader.ts`: decision_id, author_id, decision_text. |
 | fleet.json | telemetry | NOT SHOWN |
-| messages.json | messages | NOT SHOWN |
+| fleet.json | terminal_frames | NOT CAPTURED. |
+| messages.json | messages | Watch thread stream in `threads/ThreadMessages.tsx`: the default response page (`filter=all&order=newest`) as served, through the fallback in `src/data/messageViews.ts`. A project or filter selection the capture lacks shows "Data unavailable. No messages response is supplied for this selection". The captured page is the myelindrite project's newest 50 messages, all Synapse System announcements. |
+| messages.json | topics | Thread composer topic choices in `threads/ThreadComposer.tsx`: topics as served. |
+| messages.json | message_views (filtered and per-project) | NOT CAPTURED. Only the default response above is served; every other filter and project selection has no response. |
+| messages.json | advisor_message_views | NOT CAPTURED. The Advisor conversation reports its counts as not reported and its send and mark-read actions stay disabled. |
 | messages.json | transcript | NOT SHOWN |
-| messages.json | topics | NOT SHOWN |
 | messages.json | read_state | NOT SHOWN |
 
 ## Panels retaining example inputs
@@ -113,3 +105,17 @@ The same-width comparison against the mockup is PARTIAL. It covers the frame, he
 | Copy last N | A served latest-messages list for each N | The first N rows of the loaded page in served order (the page is served newest first); no sort. |
 | Unsent, sent and unread counts after a showcase action | A recount from the server after the action | The count reads not reported (the dash) once a showcase action has moved that bucket; the supplied sent_count, unsent_count and unread_count_label show until then. |
 | Copy projection for the Advisor conversation | copy_projection on advisor_message_views | Counts read not reported and the unsent, sent and mark read actions stay disabled. |
+
+## Capture slices the base files do not hold
+
+The capture's own record lists these under `incomplete_files`; the page renders each with the state named in the rows above.
+
+| Slice | Panel state |
+|---|---|
+| tasks.matrix (with tasks.ok and tasks.project_path) | Board lane totals read not reported; the rest of the Tasks board renders from the captured list, attention, filter options, lanes and detail. |
+| agents.agent_details | Fleet card renders; the detail section reports that no detail response is supplied. |
+| agents.roster_views (activity=all, attention, working, each with and without the myelindrite project) | Fleet and the strip read the single captured online roster page instead; the filtered views were refused by the running API. |
+| messages.message_views (filtered and per-project) | Only the default `messages` response is served; other selections show the no-response state. |
+| messages.advisor_message_views (all, decisions, mine, response) | Advisor conversation counts read not reported; its actions stay disabled. |
+| fleet.terminal_frames | No panel renders it. |
+| Per-project per-status agent counts, project_color on the captured project rows | The strip shows the dash and the project token fallback; no count is derived. |
