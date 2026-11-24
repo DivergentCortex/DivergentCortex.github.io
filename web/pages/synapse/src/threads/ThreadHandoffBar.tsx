@@ -47,9 +47,9 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, count
       <div className="synapse-handoff__actions">
         <Button variant="quiet" size="small" disabled={!unsent.size} onClick={() => void copy(rowsOf(unsent), 'Copy unsent')}>Copy unsent · {counts.unsent ?? NOT_REPORTED}</Button>
         <Button variant="quiet" size="small" disabled={!staged.size} onClick={() => void copy(rowsOf(staged), 'Copy selected')}>Copy selected · {staged.size}</Button>
-        <span role="group" aria-label="Copy the newest messages in served order" className="synapse-handoff__actions">
+        <span role="group" aria-label="Copy the last messages in served order" className="synapse-handoff__actions">
           <Button variant="quiet" size="small" disabled={lastN <= 5} aria-label="Five fewer" onClick={() => setLastN(n => n - 5)}>−</Button>
-          <Button variant="secondary" size="small" disabled={!messages.length} onClick={() => void copy(messages.slice(0, lastN), `Copy newest ${lastN}`)}>Copy newest {lastN}</Button>
+          <Button variant="secondary" size="small" disabled={!messages.length} onClick={() => void copy(messages.slice(0, lastN), `Copy last ${lastN}`)}>Copy last {lastN}</Button>
           <Button variant="quiet" size="small" disabled={lastN >= 50} aria-label="Five more" onClick={() => setLastN(n => n + 5)}>+</Button>
         </span>
         <span className="synapse-handoff__spacer" />
