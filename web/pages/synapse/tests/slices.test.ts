@@ -4,7 +4,7 @@ import test from 'node:test'
 import { capturedSlice, type SynapseCaptures, type SynapseSource } from '../src/data/slices.ts'
 
 const views: Record<SynapseSource, readonly string[]> = {
-  tasks: ['list', 'attention', 'lanes', 'filter_options', 'matrix', 'detail'],
+  tasks: ['list', 'attention', 'lanes', 'filter_options', 'detail'],
   projects: ['list', 'settings'],
   agents: ['roster', 'readiness', 'performance', 'scoreboard', 'tokens'],
   messages: ['messages', 'transcript', 'topics', 'read_state'],

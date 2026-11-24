@@ -6,8 +6,11 @@ import { Input } from '../../../../../foundation/frontend/src/core/components/Fo
 import { FleetToolbar } from './FleetToolbar'
 import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
-import { rosterViewKey, type AgentDetails, type RosterViews } from '../data/rosterViews'
+import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
+import { formatCount } from '../format/count'
 import { ProviderIcon, StatusIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+
+const NOT_REPORTED = String.fromCodePoint(0x2014)
 
 const statusKeys: readonly string[] = ['working', 'reviewing', 'idle', 'stalled', 'attention', 'queued', 'starting', 'offline', 'paused', 'completed', 'rework', 'blocked']
 function statusIcon(agent: AgentRow) {
@@ -41,22 +44,24 @@ export interface AgentTokens {
   tasks_reviewed: number | null
   rework_submissions: number | null
 }
-const grouped = (value: string | null | undefined) => value == null ? '—' : value.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-
-interface FleetBoardProps { rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
 
 /** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. */
-export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTask }: FleetBoardProps) {
+export function FleetBoard({ roster, rosterViews, details, scope, onClearScope, onOpenTask }: FleetBoardProps) {
   const [agent, setAgent] = useState<AgentRow | null>(null)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [motionPaused, setMotionPaused] = useState(false)
   const view = rosterViews[rosterViewKey(filter, scope?.project_path ?? null)]
-  const groups = view?.groups ?? []
+  const online = filter === 'all' && scope === null ? roster : null
+  const displayGroups = online
+    ? [{ project_path: '', display_name: 'Online agents', items: online.items }]
+    : view?.groups ?? []
+  const displayedView = online ?? view
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set())
   const [command, setCommand] = useState<string | null>(null)
   const [commandText, setCommandText] = useState('')
   const [commandNote, setCommandNote] = useState('')
-  const suppliedIds = groups.flatMap(group => group.items.map(item => item.agent_id))
+  const suppliedIds = displayGroups.flatMap(group => group.items.map(item => item.agent_id))
   const allSelected = suppliedIds.length > 0 && suppliedIds.every(id => selected.has(id))
   function toggleAll() {
     setSelected(allSelected ? new Set() : new Set(suppliedIds))
@@ -87,8 +92,8 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
       <div className="cortex-fact"><span className="cortex-fact__label">Surface</span><span>{agent.surface ?? 'Not reported'}</span></div>
     </div>
     {details[agent.agent_id]?.tokens && <section className="cortex-task-board__panel"><h3>Observed work and tokens</h3><div className="synapse-detail-facts">{(() => { const record = details[agent.agent_id].tokens!; return <>
-      <div className="cortex-fact"><span className="cortex-fact__label">Assigned total tokens</span>{grouped(record.assigned_total_tokens_observed_sum)}</div>
-      <div className="cortex-fact"><span className="cortex-fact__label">Assigned output tokens</span>{grouped(record.assigned_output_tokens_observed_sum)}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Assigned total tokens</span>{formatCount(record.assigned_total_tokens_observed_sum) ?? NOT_REPORTED}</div>
+      <div className="cortex-fact"><span className="cortex-fact__label">Assigned output tokens</span>{formatCount(record.assigned_output_tokens_observed_sum) ?? NOT_REPORTED}</div>
       <div className="cortex-fact"><span className="cortex-fact__label">Tasks worked</span>{record.tasks_worked ?? '—'}</div>
       <div className="cortex-fact"><span className="cortex-fact__label">Tasks resolved</span>{record.tasks_resolved ?? '—'}</div>
       <div className="cortex-fact"><span className="cortex-fact__label">Tasks reviewed</span>{record.tasks_reviewed ?? '—'}</div>
@@ -106,8 +111,8 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
       allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
     <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
-    {view && <span className="cortex-overview__subtitle" role="status">{view.available === undefined ? `${view.returned} agents returned` : `${view.returned} of ${view.available} agents returned`}{view.complete ? '' : view.available === undefined ? ', the total is not verified' : ', more available'}</span>}
-    {groups.map(group => <section className="cortex-overview__group" key={group.project_path} aria-label={group.display_name ?? group.project_path}>
+    {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
+    {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <div className="cortex-overview__grid">
       {group.items.map(item => <article className="cortex-fleet-card" key={item.agent_id} data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
@@ -118,15 +123,16 @@ export function FleetBoard({ rosterViews, details, scope, onClearScope, onOpenTa
           <span className="cortex-fleet-card__identity-icons">{item.model_provider && <ProviderIcon provider={item.model_provider.split('/')[0]} />}<span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? 'Not reported'}</span></span>
           <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? 'Not reported'}</span></span>
-          {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{grouped(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum)}</span></span>}
+          {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED}</span></span>}
           <span className="cortex-fleet-card__context" aria-label="Context reading unavailable"><span className="cortex-meter" aria-hidden="true" /><span>—</span></span>
         </button>
       </article>)}
     </div>
     </section>)}
     </div>
-    {view === undefined && <p className="cortex-overview__empty">No roster response is supplied for this selection.</p>}
-    {view !== undefined && groups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents{view.complete ? '' : ', and does not verify that there are none'}.</p>}
+    {!online && view === undefined && <p className="cortex-overview__empty">No roster response is supplied for this selection.</p>}
+    {!online && view !== undefined && displayGroups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents{view.complete ? '' : ', and does not verify that there are none'}.</p>}
+    {online && online.items.length === 0 && <p className="cortex-overview__empty">The roster response returned no agents{online.complete ? '' : ', and does not verify that there are none'}.</p>}
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
       {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
     </div>
