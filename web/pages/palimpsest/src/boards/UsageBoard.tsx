@@ -2,13 +2,12 @@ import { useMemo, type CSSProperties } from 'react'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
-import usageSeries from '@palimpsest/series'
 import { ChartCanvas } from '../controls/ChartCanvas'
 import { CostProviderChart } from '../controls/CostProviderChart'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageNums, claudeUsageSections, claudeUsageTop } from '../controls/claudeUsageBreakdown'
 import { flowGraphFromRows } from '../controls/usageChartGrouping'
-import { dayModels, projectDaily } from '../controls/usageDrills'
+import { dayModelsByDate, projectDaily } from '../controls/usageDrills'
 import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
 import type {
@@ -21,7 +20,7 @@ import type {
   CostProviderPoint,
   ModalCell,
   ModalField,
-  PreparedSeriesCapture,
+  UsageLaneSeriesRow,
   ProjectUsageRow,
   TileItem,
   UsageCalendarRow,
@@ -41,7 +40,7 @@ interface ShowcaseCardMeta {
 const showcaseCards = (helpConfig as unknown as { $showcase_cards?: Record<string, ShowcaseCardMeta> }).$showcase_cards ?? {}
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
-const preparedSeries = usageSeries as unknown as Record<string, PreparedSeriesCapture>
+const emptyDayModels: Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>> = {}
 
 function isExampleCard(id: string): boolean {
   if (['trend', 'daily', 'costProv', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'claudeUsage', 'projects', 'cost', 'tokens', 'events', 'cache'].includes(id)) return false
@@ -57,8 +56,9 @@ function exampleReason(id: string): string {
     : 'Route exists; this card still shows placeholder values.'
 }
 
-function captureRangeText(capture?: PreparedSeriesCapture): string {
-  return capture?.range ? `${capture.range.from} → ${capture.range.to}` : 'captured range not reported'
+function captureRangeText(capture?: CaptureEnvelope<UsageLaneSeriesRow>): string {
+  const row = capture?.rows?.[0]
+  return row?.from_date && row?.to_date ? `${row.from_date} → ${row.to_date}` : 'captured range not reported'
 }
 
 function makeCell(text: string, opts: { color?: string; align?: 'left' | 'right' | 'center'; bg?: string } = {}): ModalCell {
@@ -142,12 +142,8 @@ export function UsageArea({
       columns: { category: 'local_dates', series: 'provider', value: 'cost_usd_series' },
     }
   }, [costSeriesEnvelope])
-  const dayModelEnvelope = apiData['usage-day-models'] as CaptureEnvelope<UsageDayModelRow> | undefined
-  const dayModelRows = useMemo(
-    () => (dayModelEnvelope && Array.isArray(dayModelEnvelope.rows) ? dayModelEnvelope.rows : []),
-    [dayModelEnvelope],
-  )
-  const dayModelsSpec = useMemo(() => dayModels(dayModelRows, panelHelp.trend ?? ''), [dayModelRows])
+  const dayModelsCapture = (apiData['usage-day-models-by-date'] as Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>> | undefined) ?? emptyDayModels
+  const dayModelsSpec = useMemo(() => dayModelsByDate(dayModelsCapture, panelHelp.trend ?? ''), [dayModelsCapture])
   const flowGraph = useMemo(() => flowGraphFromRows(flowRows), [flowRows])
   const blockEnvelope = apiData['block-composition'] as CaptureEnvelope<BlockCompositionRow> | undefined
   const blockRows = useMemo(
@@ -161,8 +157,9 @@ export function UsageArea({
   )
   const claudeUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
-  const dailyCapture = preparedSeries['usage-daily-by-lane']
-  const seriesEntries = dailyCapture?.series ?? []
+  const dailyRecords = apiData['usage-daily-by-lane'] as CaptureEnvelope<unknown> | undefined
+  const dailyCapture = apiData['usage-daily-by-lane-series'] as CaptureEnvelope<UsageLaneSeriesRow> | undefined
+  const seriesEntries = dailyCapture?.rows ?? []
 
   const projectOptions = useMemo(() => {
     const options = projectRows
@@ -179,10 +176,7 @@ export function UsageArea({
   const heroTitle = strings.showcase.panels.trend.replace('{days} days', captureRangeText(dailyCapture))
 
   const heroSpec = useMemo<ChartOrModalSpec>(() => {
-    const activeSeries = seriesEntries
-      .map((entry, idx) => ({ entry, color: PAL[idx % PAL.length] }))
-      .filter(({ entry }) => !srcOff[entry.name])
-      .map(({ entry, color }) => ({ name: entry.name, color, data: entry.values }))
+    const laneRows = seriesEntries
     const offSig = Object.keys(srcOff).filter(k => srcOff[k]).join(',')
     return {
       kind: 'area',
@@ -192,19 +186,15 @@ export function UsageArea({
       help: panelHelp.trend ?? '',
       harness: 'area-trend-drill',
       range: captureRangeText(dailyCapture),
-      cats: seriesEntries[0]?.dates ?? [],
-      series: activeSeries,
+      usageLaneRows: laneRows,
+      hiddenUsageLanes: srcOff,
       next: dayModelsSpec,
       returned: dailyCapture?.returned ?? null,
     }
   }, [seriesEntries, srcOff, heroTitle, dailyCapture, dayModelsSpec])
 
   const specs = useMemo<Record<string, ChartOrModalSpec>>(() => {
-    const dailySeries = (dailyCapture?.series ?? []).map((entry, i) => ({
-      name: entry.name,
-      color: PAL[i % PAL.length],
-      data: entry.values,
-    }))
+    const dailyRows = dailyCapture?.rows ?? []
     const costRange = rangeText
     const firstBlock = blockRows[0] ?? null
     const blockRange = firstBlock?.first_local_date && firstBlock?.last_local_date
@@ -228,9 +218,8 @@ export function UsageArea({
         harness: 'stacked-bar-drill',
         range: captureRangeText(dailyCapture),
         height: '600px',
-        cats: dailyCapture?.series?.[0]?.dates ?? [],
-        series: dailySeries,
-        returned: dailyCapture?.returned ?? null,
+        usageLaneRows: dailyRows,
+        returned: dailyRecords?.returned ?? null,
       },
       cost: {
         kind: 'area',
@@ -407,7 +396,7 @@ export function UsageArea({
         cats: projectRows.map(r => r.project_name ?? NOT_REPORTED),
         values: projectRows.map(r => r.tracked_tokens ?? null),
         servedNotes: unattributedNotes,
-        next: projectDaily,
+        next: projectDaily(projectRows, (apiData['usage-project-daily-by-scope'] as Readonly<Record<string, CaptureEnvelope<import('../controls/usageDrills').ProjectDailyRow>>> | undefined) ?? {}),
         returned: projectsEnvelope?.returned ?? null,
       },
       claudeUsage: {
@@ -442,7 +431,9 @@ export function UsageArea({
     }
     return built
   }, [
+    apiData,
     dailyCapture,
+    dailyRecords,
     costRows,
     costChartData,
     costEnvelope,
@@ -473,7 +464,7 @@ export function UsageArea({
     const claudeUsageTopInfo = claudeUsageTop(claudeUsageCapture)
 
     const tileValues: Record<string, [string, string, string?]> = {
-      daily: [dailyCapture?.returned != null ? formatCount(dailyCapture.returned) : NOT_REPORTED, strings.showcase.daily_records],
+      daily: [dailyRecords?.returned != null ? formatCount(dailyRecords.returned) : NOT_REPORTED, strings.showcase.daily_records],
       cost: [
         summaryRow?.cost_usd != null ? formatUsd(summaryRow.cost_usd) : NOT_REPORTED,
         summaryRow?.cost_usd != null
@@ -545,7 +536,7 @@ export function UsageArea({
         onOpen: () => onOpenModal(s),
       }
     })
-  }, [specs, calendarRows, modelRows, costRows, costChartData, blockRows, activityRows, activityEnvelope, claudeUsageCapture, summaryRow, projectRows, unattributedRow, dailyCapture, flowEnvelope, onOpenSource, onOpenModal])
+  }, [specs, calendarRows, modelRows, costRows, costChartData, blockRows, activityRows, activityEnvelope, claudeUsageCapture, summaryRow, projectRows, unattributedRow, dailyRecords, flowEnvelope, onOpenSource, onOpenModal])
 
   const heads = [
     {
@@ -641,38 +632,39 @@ export function UsageArea({
           <span>sources</span>
           <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
             {seriesEntries.map((entry, idx) => {
-              const isOn = !srcOff[entry.name]
+              const isOn = !srcOff[entry.usage_lane]
               const swatch = isOn ? PAL[idx % PAL.length] : 'var(--cortex-slate)'
               return (
                 <button
-                  key={entry.name}
+                  key={entry.usage_lane}
                   type="button"
                   className="cortex-chip-bar__chip"
                   aria-pressed={isOn}
-                  onClick={() => onToggleSource(entry.name)}
+                  onClick={() => onToggleSource(entry.usage_lane)}
                   style={{ '--chip-swatch': swatch } as CSSProperties}
                 >
                   <span className="cortex-chip-bar__swatch" />
-                  {entry.name}
+                  {entry.usage_lane}
                 </button>
               )
             })}
           </div>
-          <span>project</span>
-          <select
-            id="usage-project"
-            name="project"
-            className="cortex-select"
-            data-compact="true"
-            style={{ width: 'min(20rem, 50%)' }}
-            value={project}
-            onChange={event => onProject(event.target.value)}
-            aria-label="Project"
-          >
-            {projectOptions.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
+          <label htmlFor="usage-project" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', maxWidth: '100%', minWidth: 0 }}>
+            <span>project</span>
+            <select
+              id="usage-project"
+              name="project"
+              className="cortex-select"
+              data-compact="true"
+              style={{ width: '20rem', maxWidth: '100%', minWidth: 0 }}
+              value={project}
+              onChange={event => onProject(event.target.value)}
+            >
+              {projectOptions.map(o => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </label>
           <span style={{ flex: 1 }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
             <RecessedWell

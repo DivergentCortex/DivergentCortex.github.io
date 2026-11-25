@@ -129,7 +129,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
   const actionVariant = action && action.confirm ? 'consequential' : 'primary'
   const hasNote = Boolean(note || (armed && action?.confirm))
   const noteText = note || (action?.confirm ?? '')
-  const noteColor = note ? '#3DFFB0' : '#FF8FA3'
+  const noteColor = note ? (action?.unavailable ? T.warn : T.ok) : 'var(--cortex-status-critical-bright)'
 
   const handleAction = () => {
     if (!action) return

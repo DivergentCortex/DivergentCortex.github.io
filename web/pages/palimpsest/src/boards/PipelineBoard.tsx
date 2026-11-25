@@ -386,7 +386,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             </RecessedWell>
           )}
           {pipeNote && (
-            <RecessedWell tone="ok" statusIcon="completed" role="status">
+            <RecessedWell tone="warning" statusIcon="attention" role="status">
               <span>{pipeNote}</span>
             </RecessedWell>
           )}
@@ -396,7 +396,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             data-slot="button"
             data-variant="primary"
             data-size="small"
-            onClick={() => { setPipeNote('Index pass queued.'); setRebuildArmed(false) }}
+            onClick={() => { setPipeNote('Index pass was not sent.'); setRebuildArmed(false) }}
           >
             <span className="cortex-button__face">Trigger index pass</span>
           </button>
@@ -409,7 +409,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             onClick={() => {
               if (rebuildArmed) {
                 setRebuildArmed(false)
-                setPipeNote('Full rebuild queued.')
+                setPipeNote('Full rebuild was not sent.')
               } else {
                 setRebuildArmed(true)
                 setPipeNote('')
@@ -625,8 +625,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
                     action: {
                       label: card.action,
-                      confirm: 'Rewrites stored metadata for every row in this queue. Click again to run.',
-                      done: `${card.action} queued.`,
+                      confirm: 'This action is unavailable and will not be sent.',
+                      done: `${card.action} was not sent.`,
+                      unavailable: true,
                     },
                   })
                 }

@@ -636,6 +636,7 @@ export interface ModalAction {
   label: string
   confirm?: string
   done: string
+  unavailable?: boolean
 }
 
 /** One section row is one served row, unchanged: quota, window, window item or window behavior. */
@@ -651,6 +652,14 @@ export interface BreakdownSection {
   rows: BreakdownRow[]
 }
 
+export interface UsageLaneSeriesRow {
+  usage_lane: string
+  local_dates: string[]
+  tracked_tokens_series: (number | null)[]
+  from_date: string
+  to_date: string
+}
+
 export interface ChartOrModalSpec {
   kind: 'area' | 'hstack' | 'hbars' | 'sankey' | 'calendar' | 'rose' | 'gauges' | 'weeks' | 'dual' | 'table' | 'fields'
   sig: string
@@ -664,6 +673,8 @@ export interface ChartOrModalSpec {
   max?: number
   color?: string
   fmt?: (v: number | null | undefined) => string
+  usageLaneRows?: readonly UsageLaneSeriesRow[]
+  hiddenUsageLanes?: Readonly<Record<string, boolean>>
   cats?: string[]
   values?: (number | null)[]
   series?: Array<{ name: string; color: string; data: (number | null)[]; dashed?: boolean; noFill?: boolean }>
@@ -684,7 +695,7 @@ export interface ChartOrModalSpec {
   returned?: number | null
   available?: number | null
   complete?: boolean | null
-  next?: (point: { name?: string; series?: string; data?: unknown }) => ChartOrModalSpec | null
+  next?: (point: { name?: string; series?: string; data?: unknown; dataIndex?: number }) => ChartOrModalSpec | null
   /** The Foundation chart rows for this spec, rendered in place of the page canvas. */
   harnessChart?: CostProviderChartData
 }
