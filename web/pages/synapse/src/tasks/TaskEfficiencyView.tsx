@@ -40,6 +40,7 @@ export function TaskEfficiencyView({ onShowProject }: { onShowProject: (project_
   return <section className="cortex-metric-list" aria-label="Task efficiency">
     <div className="cortex-metric-list__toolbar">
       <RecessedWell tone="quiet">Task outcomes by agent and provider</RecessedWell>
+      <RecessedWell tone="quiet">Compare review outcomes and completion times. Select an agent to see its project's tasks.</RecessedWell>
       <RecessedWell tone="quiet">{performance.returned} of {performance.available} records{performance.complete ? '' : ' · more available'}</RecessedWell>
       <button type="button" className="cortex-button" data-variant="secondary" data-size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}><span className="cortex-button__face">?</span></button>
     </div>

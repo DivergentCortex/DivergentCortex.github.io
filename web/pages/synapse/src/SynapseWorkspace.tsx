@@ -13,9 +13,9 @@ import { useThreadSelection } from './threads/useThreadSelection'
 import { messageViewKey, readCopyProjection, readMessageViews } from './data/messageViews'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
-import { readActiveProjects, readUnservedWorkingProjects } from './data/activeProjects'
+import { readActiveProjects, type ProjectRow } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
-import { readAgentDetails, readOnlineRoster, readRosterViews, readWorkingByProject } from './data/rosterViews'
+import { readAgentDetails, readOnlineRoster, readRosterViews } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
@@ -27,16 +27,15 @@ import { PopoutFoot } from './popouts/PopoutFoot'
 import './SynapseWorkspace.css'
 
 const NOT_REPORTED = String.fromCodePoint(0x2014)
-const projectLabel = (project_path: string) => project_path.split('/').pop() ?? project_path
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
 const roster = readOnlineRoster(showcaseCaptures)
 const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
-/** The projects whose served working-roster response returned seats; the buttons, the lanes and the composer read this list. */
-const projects = readActiveProjects(showcaseCaptures)
-const workingByProject = readWorkingByProject(showcaseCaptures)
-const unservedProjects = readUnservedWorkingProjects(showcaseCaptures)
+/** The projects the service lists as active, as served; null when the capture does not carry the list. The buttons, the lanes and the composer read it. */
+const servedProjects = readActiveProjects(showcaseCaptures)
+const NO_PROJECTS: readonly ProjectRow[] = []
+const projects = servedProjects ?? NO_PROJECTS
 const NO_MESSAGES: readonly ThreadMessage[] = []
 const copyProjection = readCopyProjection(showcaseCaptures)
 const threadViews = readMessageViews(showcaseCaptures)
@@ -96,13 +95,13 @@ export function SynapseWorkspace() {
               <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path} title={project.project_path}
                 onClick={() => setProjectPath(project.project_path)}>
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
-                <span className="cortex-watch-project__name">{project.display_name ?? projectLabel(project.project_path)}</span>
+                <span className="cortex-watch-project__name">{project.display_name}</span>
               </button>
-              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name ?? projectLabel(project.project_path)}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
+              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
             </div>)}
           </nav>
-          {projects.length === 0 && <p className="cortex-overview__empty">{workingByProject === null ? 'The per-project working-agent roster is not supplied by this capture, so no project buttons can be shown.' : 'The working-agent roster is supplied and no served project returned working agents.'}</p>}
-          {unservedProjects.length > 0 && <p className="cortex-overview__empty" role="status">Working agents are not served for: {unservedProjects.map(projectLabel).join(', ')}. That is unknown, not zero.</p>}
+          {servedProjects === null && <p className="cortex-overview__empty" role="status">The active-project list is not supplied by this capture, so no project buttons can be shown.</p>}
+          {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">The service lists no active project.</p>}
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
