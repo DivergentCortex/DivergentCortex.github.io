@@ -8,25 +8,28 @@ import {
   readiness_by_project,
   roster,
   roster_by_project,
+  scoreboard,
   tokens,
   tokens_by_project,
 } from '../../config/data/post_api/agents.json'
 import { capture as projectsRunRecord, list as projectList } from '../../config/data/post_api/projects.json'
+import { capture as fleetRunRecord, decisions } from '../../config/data/post_api/fleet.json'
 import type { SynapseCaptures } from './slices'
 
 export const postApiCaptures: SynapseCaptures = {
-  agents: { roster, roster_by_project, readiness, readiness_by_project, tokens, tokens_by_project },
+  agents: { roster, roster_by_project, readiness, readiness_by_project, scoreboard, tokens, tokens_by_project },
   projects: { list: projectList },
   tasks: {},
   messages: {},
   sessions: {},
-  fleet: {},
+  fleet: { decisions },
 }
 
 /** The run stamp each capture file records for itself, keyed by capture file name without its extension. */
 export const postApiRuns: Readonly<Record<string, string>> = {
   agents: agentsRunRecord.run,
   projects: projectsRunRecord.run,
+  fleet: fleetRunRecord.run,
 }
 
 interface ServedProject { project_path: string; display_name: string | null }

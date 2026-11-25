@@ -10,13 +10,11 @@
 /* Facts grid above Roadmap and System. */
 .synapse-popouts__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cortex-space-sm); flex: none; }
 
-/* Performance scoreboard: summary values and leaderboard rows sit in the Efficiency wells; the meter cell holds the bar and its value. */
-.synapse-perf__value { --row-hue: var(--tone); }
-.synapse-perf__value .status-card__value { color: var(--tone); }
+/* Performance scoreboard: every card and column carries its name beside its icon; the meter cell holds the bar and its value. */
+.synapse-perf__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); min-width: 0; }
 .synapse-perf__table { display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
-.synapse-perf__caption { display: flex; }
-.synapse-perf__table .cortex-metric-list__columns { align-items: center; }
-.synapse-perf__table .cortex-metric-list__columns > span { display: flex; }
+.synapse-perf__table .cortex-metric-list__columns { align-items: end; }
+.synapse-perf__table [role='columnheader'] { flex-wrap: nowrap; justify-content: center; text-align: center; }
 .synapse-perf__meter-cell { gap: var(--cortex-space-sm); }
 .synapse-perf__meter-cell .cortex-meter { flex: 1 0 var(--cortex-space-xxl); }
 .synapse-popouts__score-value { flex: none; min-inline-size: 9ch; text-align: end; white-space: nowrap; }
@@ -32,6 +30,7 @@
 /* Advisor and Roadmap two-column splits. */
 .synapse-popouts__advisor, .synapse-popouts__roadmap { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
 .synapse-popouts__advisor { align-items: stretch; }
+.synapse-popouts__advisor-identity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .synapse-popouts__advisor > .cortex-card { flex: 3 1 420px; min-height: 520px; }
 .cortex-overview[data-page-view='advisor'] { --overview-width: var(--synapse-advisor-width); }
 .cortex-overview[data-page-view='advisor'] .cortex-overview__title { font-size: var(--synapse-text-advisor-title); line-height: 1.2; }
@@ -41,11 +40,13 @@
 .synapse-popouts__roadmap-card { flex: 1 1 380px; }
 .synapse-popouts__card-body { padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
 
-/* Roadmap milestones and feeds. */
-.synapse-popouts__milestone-progress { width: 40%; }
-.synapse-popouts__milestone-meter { margin-block-start: var(--cortex-space-sm); }
+/* Roadmap decision feed. */
 .synapse-popouts__feed-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .synapse-popouts__feed-text { flex: 1 1 240px; }
+.synapse-popouts__record { display: flex; flex-direction: column; gap: var(--cortex-space-xs); margin: var(--cortex-space-sm) 0 0; }
+.synapse-popouts__record dt { color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.synapse-popouts__record dd { margin: 0; }
+.synapse-popouts__record-value { justify-content: flex-start; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; }
 
 /* Settings rows. */
 .synapse-popouts__cells { display: flex; flex-wrap: wrap; gap: var(--cortex-space-sm); }

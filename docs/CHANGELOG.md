@@ -1,5 +1,34 @@
 # Changelog
 
+## [2026.11.25.777] - Synapse removes code the Advisor, Roadmap and performance views no longer use (task #3599)
+### Synapse removes code the Advisor, Roadmap and performance views no longer use (task #3599)
+
+The icon-only tip component, the advisor example-data readers and their types, and the unused milestone styles are removed.
+
+## [2026.11.25.776] - Synapse Agent performance summary names its unserved read once (task #3599)
+### Synapse Agent performance summary names its unserved read once (task #3599)
+
+Each of the five summary cards reads "not served", and one line under them names the scoreboard summary read. The coding specialists card help states what the summary view serves.
+
+## [2026.11.25.775] - Synapse Advisor is global, and the composer sends to every live advisor seat (task #3599)
+### Synapse Advisor is global, and the composer sends to every live advisor seat (task #3599)
+
+The Advisor pop-out shows one advisor role with no project, and its composer names its audience as all live advisor seats in place of a project selector. The composer no longer offers the attach button or the Show threads link, neither of which had a served action. The thread list's unused reply path is removed.
+
+### Synapse Roadmap, performance and duration display (task #3599)
+
+The Roadmap has no footer component. A held time served as a bare number reads with its seconds unit. Agent performance names its fourth summary card coding specialists ranked, and its column headers keep their help button beside the name.
+
+## [2026.11.25.774] - Synapse Agent performance names every card and column and reads the scoreboard from the grouped capture (task #3599)
+### Synapse Agent performance names every card and column and reads the scoreboard from the grouped capture (task #3599)
+
+The five summary cards and the seven leaderboard columns now carry their name beside their icon and open a help dialog. The scoreboard comes from `config/data/post_api/agents.json`, with the served returned, available and complete. The summary cards no longer show the example figures from the page configuration; each names the scoreboard summary read that is not captured. A missing value reads "not reported", and the provider icon uses the shared key mapping. The Advisor, Roadmap and Agent performance pop-out headers carry their own help or global-role identity in place of a stale seat name and a placeholder dash, and the Roadmap has no footer.
+
+## [2026.11.25.773] - fix(synapse): keep scoped roster lookup independent of toolbar choices
+fix(synapse): keep scoped roster lookup independent of toolbar choices
+
+The scoped roster key preserves the service's activity group.
+
 ## [2026.11.25.772] - Synapse Roadmap reads decisions from the grouped capture and names its unserved reads (task #3599)
 ### Synapse Roadmap reads decisions from the grouped capture and names its unserved reads (task #3599)
 

@@ -1,78 +1,108 @@
-import roadmap from '../../config/roadmap.json'
+import { useState, type CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { FactWell } from '../../../../../foundation/frontend/src/core/components/OverviewModal'
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import '../styles/popouts.css'
-import { PopoutFoot } from './PopoutFoot'
+import { readProjectDisplayName } from '../data/postApi'
+import { NOT_REPORTED_TEXT } from '../format/stateTone'
+import { CardHelpButton } from '../help/CardHelp'
+import { UnservedState } from '../states/UnservedState'
+import { projectColor } from '../threads/threadAppearance'
 import { readFleetDecisions } from './readers/fleetDecisionsReader'
+import type { FleetDecision } from './types'
 
-const NOT_REPORTED = String.fromCodePoint(0x2014)
+const ROADMAP_FACTS = ['progress', 'blockers', 'in review', 'roadmap approval']
 
-/** The Roadmap pop-out foot: the note and the project-history action. */
-export function RoadmapFoot() {
-  return <PopoutFoot note="Click a milestone for its tasks in the Tasks pop-out.">
-    <Button variant="quiet" size="small">Project history</Button>
-  </PopoutFoot>
+function DecisionRecord({ decision, id }: { decision: FleetDecision; id: string }) {
+  const entries: readonly [string, string | number | null][] = [
+    ['rationale', decision.rationale],
+    ['consequences', decision.consequences],
+    ['source_message_id', decision.source_message_id],
+    ['project_path', decision.project_path],
+  ]
+  return (
+    <dl className="synapse-popouts__record" id={id}>
+      {entries.map(([key, value]) => (
+        <div key={key}>
+          <dt>{key}</dt>
+          <dd><RecessedWell tone="quiet" className="synapse-popouts__record-value">{value ?? NOT_REPORTED_TEXT}</RecessedWell></dd>
+        </div>
+      ))}
+    </dl>
+  )
 }
 
-/** Project milestones, blockers and current work from the captured roadmap summaries. */
-export function RoadmapView() {
-  const decisions = readFleetDecisions().items
-  return <>
-    {roadmap.map(project => <section key={project.project_path} aria-label={project.display_name}>
-      <h2 className="cortex-card__title">{project.display_name}</h2>
-      <div className="synapse-popouts__facts">
-        <div className="cortex-fact" data-tone="plain"><span className="cortex-fact__label">progress</span><span className="cortex-fact__value">{project.resolved_pct}%</span><span className="cortex-fact__note"><span className="cortex-meter" role="meter" aria-label="progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={project.resolved_pct}><span className="cortex-meter__fill" style={{ inlineSize: `${project.resolved_pct}%` }} /></span></span></div>
-        <div className="cortex-fact" data-tone="critical"><span className="cortex-fact__label">blockers</span><span className="cortex-fact__value">{project.blocker_count}</span></div>
-        <div className="cortex-fact" data-tone="plain"><span className="cortex-fact__label">in review</span><span className="cortex-fact__value">{project.in_review_count}</span></div>
-        <div className="cortex-fact" data-tone="warning"><span className="cortex-fact__label">roadmap approval</span><span className="cortex-fact__value">{NOT_REPORTED}</span></div>
+function DecisionRow({ decision, open, onToggle }: { decision: FleetDecision; open: boolean; onToggle: () => void }) {
+  const display_name = readProjectDisplayName(decision.project_path)
+  const recordId = `synapse-decision-${decision.decision_id}`
+  return (
+    <li className="cortex-feed__item cortex-tone--violet">
+      <div className="synapse-popouts__feed-line">
+        <RecessedWell tone="violet">#{decision.decision_id}</RecessedWell>
+        <RecessedWell tone="quiet" utilityIcon="agent">{decision.author_id ?? NOT_REPORTED_TEXT}</RecessedWell>
+        <RecessedWell tone="quiet" utilityIcon="history">{decision.created_at ?? NOT_REPORTED_TEXT}</RecessedWell>
+        <RecessedWell tone="quiet">
+          <span className="cortex-overview__swatch" style={{ '--swatch': projectColor(display_name) } as CSSProperties} />
+          <span>{display_name ?? decision.project_path ?? NOT_REPORTED_TEXT}</span>
+        </RecessedWell>
       </div>
+      <div className="synapse-popouts__feed-line">
+        <span className="synapse-popouts__feed-text">{decision.decision_text}</span>
+        <Button variant="quiet" size="small" aria-expanded={open} aria-controls={open ? recordId : undefined} onClick={onToggle}>
+          {open ? 'Close decision' : 'Read decision'}
+        </Button>
+      </div>
+      {open && <DecisionRecord decision={decision} id={recordId} />}
+    </li>
+  )
+}
+
+/** Roadmap progress, milestones, blockers and next steps with their unserved reads, and the captured decisions. */
+export function RoadmapView() {
+  const decisions = readFleetDecisions()
+  const [openDecision, setOpenDecision] = useState<number | null>(null)
+  return (
+    <>
+      <Card title="Progress and approval" actions={<CardHelpButton entryKey="roadmap_facts" />}>
+        <div className="synapse-popouts__facts">
+          {ROADMAP_FACTS.map(label => <FactWell key={label} label={label}><UnservedState>not served</UnservedState></FactWell>)}
+        </div>
+        <UnservedState>UNSERVED: GET /api/synapse/projects?view=roadmap&project_path=&lt;project_path&gt; serves these per project. The running service refuses the view (400), so none is captured.</UnservedState>
+      </Card>
       <div className="synapse-popouts__roadmap">
-        <section className="cortex-card synapse-popouts__roadmap-card">
-          <div className="cortex-card__head"><h3 className="cortex-card__title">Milestones</h3></div>
-          <div className="cortex-card__body">
-            <div className="cortex-table-scroll" role="region" aria-label="Milestones" tabIndex={0}>
-              <table className="cortex-table">
-                <thead><tr><th>milestone</th><th className="synapse-popouts__milestone-progress">progress</th><th>resolved</th></tr></thead>
-                <tbody>{project.milestones.map(milestone => <tr key={milestone.milestone}>
-                  <td>{milestone.milestone}</td>
-                  <td><span className="cortex-meter synapse-popouts__milestone-meter" role="meter" aria-label={milestone.milestone} aria-valuemin={0} aria-valuemax={100} aria-valuenow={milestone.resolved_pct}><span className="cortex-meter__fill" style={{ inlineSize: `${milestone.resolved_pct}%` }} /></span> {milestone.resolved_pct}%</td>
-                  <td className="synapse-popouts__nowrap">{milestone.resolved_tasks} of {milestone.total_tasks}</td>
-                </tr>)}</tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+        <Card className="synapse-popouts__roadmap-card" title="Milestones" actions={<CardHelpButton entryKey="roadmap_milestones" />}>
+          <UnservedState>UNSERVED: milestones from GET /api/synapse/projects?view=roadmap are not captured, so there is no milestone row to open.</UnservedState>
+        </Card>
         <div className="synapse-popouts__roadmap-column">
-          <section className="cortex-card">
-            <div className="cortex-card__head"><h3 className="cortex-card__title">Blocking forward movement</h3><div className="cortex-card__actions"><span className="cortex-badge cortex-tone--critical">{project.blocker_count}</span></div></div>
-            <div className="cortex-card__body synapse-popouts__card-body">
-              <ol className="cortex-feed">{project.blocker_count === 0 ? <li className="cortex-feed__item cortex-tone--quiet">None</li> : project.blocking_items.map(task => <li className="cortex-feed__item cortex-tone--critical" key={task.task_id}><div className="cortex-feed__meta">#{task.task_id} · {task.status}</div><div>{task.title}</div></li>)}</ol>
-            </div>
-          </section>
-          <section className="cortex-card">
-            <div className="cortex-card__head"><h3 className="cortex-card__title">Next steps</h3></div>
-            <div className="cortex-card__body synapse-popouts__card-body">
-              <ol className="cortex-feed">{project.current_work.map(task => <li className="cortex-feed__item cortex-tone--sodium" key={task.task_id}>
-                <div className="cortex-feed__meta">#{task.task_id} · {task.status}</div>
-                <div className="synapse-popouts__feed-line"><span className="synapse-popouts__feed-text">{task.title}</span><Button variant="quiet" size="small" disabled>Assign</Button></div>
-              </li>)}</ol>
-            </div>
-          </section>
+          <Card title="Blocking forward movement" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
+            <UnservedState>WRONG MEANING: the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</UnservedState>
+          </Card>
+          <Card title="Next steps" actions={<CardHelpButton entryKey="roadmap_next" />}>
+            <UnservedState>UNSERVED: current_work from GET /api/synapse/projects?view=roadmap is not captured.</UnservedState>
+          </Card>
         </div>
       </div>
-    </section>)}
-    <div className="synapse-popouts__roadmap"><div className="synapse-popouts__roadmap-column">
-        <section className="cortex-card">
-          <div className="cortex-card__head"><h2 className="cortex-card__title">Recent decisions</h2></div>
-          <div className="cortex-card__body synapse-popouts__card-body">
-            <ol className="cortex-feed">
-              {decisions.map(decision => <li className="cortex-feed__item cortex-tone--violet" key={decision.decision_id}>
-                <div className="cortex-feed__meta">#{decision.decision_id} · {decision.author_id ?? NOT_REPORTED}</div>
-                <div className="synapse-popouts__feed-line"><span className="synapse-popouts__feed-text">{decision.decision_text}</span><Button variant="quiet" size="small">Read decision</Button></div>
-              </li>)}
-            </ol>
-          </div>
-        </section>
-      </div>
-    </div>
-  </>
+      <Card
+        title="Recent decisions"
+        actions={
+          <>
+            <RecessedWell tone="violet">{decisions.returned} of {decisions.available} · {decisions.complete ? 'complete' : 'partial'}</RecessedWell>
+            <CardHelpButton entryKey="roadmap_decisions" served={{ returned: decisions.returned, available: decisions.available, complete: decisions.complete }} />
+          </>
+        }
+      >
+        <ol className="cortex-feed">
+          {decisions.items.map(decision => (
+            <DecisionRow
+              key={decision.decision_id}
+              decision={decision}
+              open={openDecision === decision.decision_id}
+              onToggle={() => setOpenDecision(openDecision === decision.decision_id ? null : decision.decision_id)}
+            />
+          ))}
+        </ol>
+      </Card>
+    </>
+  )
 }

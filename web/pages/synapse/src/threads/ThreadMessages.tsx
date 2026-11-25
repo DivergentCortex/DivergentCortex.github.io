@@ -45,7 +45,7 @@ const KIND_TONE: Readonly<Record<string, SurfaceTone>> = {
 }
 
 /** One thread message as a Foundation message row: select box, chip header, meta line, title and clamped body, actions on open, inline editor and confirm. */
-export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onReply, onRespond }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void; onRespond?: (message: ThreadMessage, opener: HTMLElement) => void }) {
+export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onRespond }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onRespond?: (message: ThreadMessage, opener: HTMLElement) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const [edits, setEdits] = useState<Record<number, string>>({})
   const [titles, setTitles] = useState<Record<string, string>>({})
@@ -132,7 +132,6 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
               {open ? (
                 <>
                   <TextAction inline onClick={() => toggle(message.message_id)}>collapse</TextAction>
-                  {onReply && <TextAction inline onClick={() => onReply(message)}>Respond</TextAction>}
                   <TextAction inline onClick={() => startEdit(message)}>Edit message</TextAction>
                   <TextAction inline onClick={() => startRename(message)}>Rename thread</TextAction>
                   <TextAction inline tone="critical" onClick={() => startDelete(message)}>Delete thread</TextAction>

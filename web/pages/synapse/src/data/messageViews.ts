@@ -33,12 +33,6 @@ export function readMessageViews(captures: SynapseCaptures): MessageViews {
   return supplied
 }
 
-/** The supplied responses for the advisor conversation; the post_api capture holds none. */
-export function readAdvisorMessageViews(captures: SynapseCaptures): MessageViews {
-  const views = (captures.messages as Record<string, unknown>).advisor_message_views
-  return views !== undefined && views !== null && typeof views === 'object' ? views as MessageViews : {}
-}
-
 /** The hand-off buckets the messages response supplies for the loaded page: counts and the message ids in each bucket. */
 export interface CopyProjection {
   sent_count: number
