@@ -2,21 +2,694 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.21.1597",
+    "service_version": "2026.11.25.1677",
     "service_version_basis": "http://127.0.0.1:8710/health version",
-    "run": "20261123T211028Z",
+    "run": "20261125T134049Z",
     "api": "http://127.0.0.1:8710",
     "seeds": {
       "project_path": "~/projects/cortex-plugins/myelindrite",
-      "task_id": "2844",
+      "task_id": "3714",
       "session_id": "50",
-      "agent_id": "palimpsest-v7-backend-architect-i4-claude"
+      "agent_id": "palimpsest-v7-synapse-advisor-i5-claude"
     },
-    "agent_selection": "online, context observation present; none of 6 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=92",
-    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 2709 non-null scalar values across detail, ledger, reviews and history",
-    "reads": 116,
-    "reads_served": 43,
-    "responses_carrying_service_version": 0,
+    "agent_selection": "online, context observation present; none of 3 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=89",
+    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 3936 non-null scalar values across detail, ledger, reviews and history",
+    "reads": 1108,
+    "reads_served": 1062,
+    "projects_read": 45,
+    "field_coverage": {
+      "tasks.list": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-murmur",
+        "fields_served": 53,
+        "fields_populated": 52,
+        "fields_null_in_every_candidate": 1
+      },
+      "tasks.attention": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=attention&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 20,
+        "fields_populated": 20,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.lanes": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=lanes",
+        "fields_served": 4,
+        "fields_populated": 4,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.filter_options": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=filters&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 13,
+        "fields_populated": 13,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.detail.3560": {
+        "candidates": 32,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?id=3560&include=ledger%2Caccountability%2Caxon_operations",
+        "fields_served": 326,
+        "fields_populated": 263,
+        "fields_null_in_every_candidate": 42
+      },
+      "tasks.list_views.project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=2",
+        "fields_served": 52,
+        "fields_populated": 47,
+        "fields_null_in_every_candidate": 5
+      },
+      "tasks.list_views.status=documentation": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=documentation",
+        "fields_served": 52,
+        "fields_populated": 46,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=documentation&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=documentation&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 52,
+        "fields_populated": 46,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=open": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=open&page=5",
+        "fields_served": 52,
+        "fields_populated": 46,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=open&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=open&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 52,
+        "fields_populated": 43,
+        "fields_null_in_every_candidate": 9
+      },
+      "tasks.list_views.status=resolved": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=resolved&page=21",
+        "fields_served": 52,
+        "fields_populated": 43,
+        "fields_null_in_every_candidate": 9
+      },
+      "tasks.list_views.status=resolved&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=resolved&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=8",
+        "fields_served": 52,
+        "fields_populated": 42,
+        "fields_null_in_every_candidate": 10
+      },
+      "tasks.list_views.status=retired": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=retired&page=5",
+        "fields_served": 52,
+        "fields_populated": 42,
+        "fields_null_in_every_candidate": 10
+      },
+      "tasks.list_views.status=retired&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=retired&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=5",
+        "fields_served": 52,
+        "fields_populated": 41,
+        "fields_null_in_every_candidate": 11
+      },
+      "tasks.list_views.status=review": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=review",
+        "fields_served": 53,
+        "fields_populated": 50,
+        "fields_null_in_every_candidate": 3
+      },
+      "tasks.list_views.status=review&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=review&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 6,
+        "fields_populated": 5,
+        "fields_null_in_every_candidate": 1
+      },
+      "tasks.list_views.status=superseded": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=superseded&page=8",
+        "fields_served": 52,
+        "fields_populated": 41,
+        "fields_null_in_every_candidate": 11
+      },
+      "tasks.list_views.status=superseded&project_path=~/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=superseded&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=2",
+        "fields_served": 52,
+        "fields_populated": 40,
+        "fields_null_in_every_candidate": 12
+      },
+      "tasks.list_views.query=#2056": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&q=%232056",
+        "fields_served": 52,
+        "fields_populated": 46,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.query=2056": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&q=2056",
+        "fields_served": 52,
+        "fields_populated": 46,
+        "fields_null_in_every_candidate": 6
+      },
+      "agents.roster_working": {
+        "candidates": 3,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=roster&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7&activity_group=active",
+        "fields_served": 80,
+        "fields_populated": 62,
+        "fields_null_in_every_candidate": 18
+      },
+      "agents.roster": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=roster&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7&only_online=true",
+        "fields_served": 84,
+        "fields_populated": 67,
+        "fields_null_in_every_candidate": 17
+      },
+      "agents.readiness": {
+        "candidates": 9,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?id=palimpsest-v7-synapse-advisor-i5-claude",
+        "fields_served": 7,
+        "fields_populated": 7,
+        "fields_null_in_every_candidate": 0
+      },
+      "agents.performance": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=performance&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 27,
+        "fields_populated": 27,
+        "fields_null_in_every_candidate": 0
+      },
+      "agents.scoreboard": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=scoreboard",
+        "fields_served": 28,
+        "fields_populated": 27,
+        "fields_null_in_every_candidate": 1
+      },
+      "agents.tokens": {
+        "candidates": 9,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=tokens&agent_id=palimpsest-v7-python-expert-i3-codex",
+        "fields_served": 48,
+        "fields_populated": 23,
+        "fields_null_in_every_candidate": 25
+      },
+      "projects.list_active": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/projects?view=list&activity_group=active",
+        "fields_served": 12,
+        "fields_populated": 11,
+        "fields_null_in_every_candidate": 1
+      },
+      "projects.list": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/projects",
+        "fields_served": 10,
+        "fields_populated": 10,
+        "fields_null_in_every_candidate": 0
+      },
+      "projects.settings": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 23,
+        "fields_populated": 23,
+        "fields_null_in_every_candidate": 0
+      },
+      "sessions.list": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=list&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 51,
+        "fields_populated": 49,
+        "fields_null_in_every_candidate": 2
+      },
+      "sessions.active": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=active&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+        "fields_served": 25,
+        "fields_populated": 16,
+        "fields_null_in_every_candidate": 9
+      },
+      "sessions.summary": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=summary&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fvisage",
+        "fields_served": 19,
+        "fields_populated": 18,
+        "fields_null_in_every_candidate": 1
+      },
+      "sessions.detail.45": {
+        "candidates": 23,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?id=45&include=agents%2Crecap",
+        "fields_served": 88,
+        "fields_populated": 79,
+        "fields_null_in_every_candidate": 1
+      },
+      "fleet.health": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=health",
+        "fields_served": 24,
+        "fields_populated": 24,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.services": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=services",
+        "fields_served": 17,
+        "fields_populated": 17,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.locks": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=locks&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 12,
+        "fields_populated": 9,
+        "fields_null_in_every_candidate": 3
+      },
+      "fleet.events": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=events&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 52,
+        "fields_populated": 51,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.fleet_operations": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=fleet_operations&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+        "fields_served": 164,
+        "fields_populated": 154,
+        "fields_null_in_every_candidate": 6
+      },
+      "fleet.token_burn": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=token_burn&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 272,
+        "fields_populated": 256,
+        "fields_null_in_every_candidate": 14
+      },
+      "fleet.decisions": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=decisions&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 16,
+        "fields_populated": 16,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.telemetry": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=telemetry",
+        "fields_served": 3053,
+        "fields_populated": 3050,
+        "fields_null_in_every_candidate": 3
+      },
+      "messages.messages": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcortex-toolbox",
+        "fields_served": 104,
+        "fields_populated": 94,
+        "fields_null_in_every_candidate": 7
+      },
+      "messages.messages_all": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages",
+        "fields_served": 104,
+        "fields_populated": 94,
+        "fields_null_in_every_candidate": 10
+      },
+      "messages.transcript": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=transcript&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 11,
+        "fields_populated": 11,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.topics": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=topics&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 15,
+        "fields_populated": 15,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.read_state": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=read_state&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 21,
+        "fields_populated": 21,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.agent_steering": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fmcp-connection-manager&kind=steering",
+        "fields_served": 99,
+        "fields_populated": 82,
+        "fields_null_in_every_candidate": 14
+      },
+      "messages.agent_decisions": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fvisage&kind=decision",
+        "fields_served": 89,
+        "fields_populated": 73,
+        "fields_null_in_every_candidate": 13
+      },
+      "messages.operator_posts": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fmcp-connection-manager&sender_id=synapse-operator",
+        "fields_served": 99,
+        "fields_populated": 82,
+        "fields_null_in_every_candidate": 16
+      }
+    },
+    "message_sender_kinds_by_project": {
+      "~/.hermes": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/Claude/transcript_inventory": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "~/lab": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/myenv/number_predictions": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects": {
+        "messages": 46,
+        "operator": 7,
+        "agent": 0,
+        "system": 39
+      },
+      "~/projects/DbDowser": {
+        "messages": 52,
+        "operator": 6,
+        "agent": 0,
+        "system": 46
+      },
+      "~/projects/DivergentCortex.github.io": {
+        "messages": 142,
+        "operator": 50,
+        "agent": 54,
+        "system": 38
+      },
+      "~/projects/Dowser": {
+        "messages": 73,
+        "operator": 50,
+        "agent": 1,
+        "system": 22
+      },
+      "~/projects/General_Scripts": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/OBS": {
+        "messages": 71,
+        "operator": 50,
+        "agent": 0,
+        "system": 21
+      },
+      "~/projects/SccmScripts": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/SccmScripts/SccmToolkit": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/Script_Mgmt": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/SampleDemo-Reservations-Vitrine": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/Tools/_SccmClientHealth": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/Write-Log": {
+        "messages": 57,
+        "operator": 7,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/b&r": {
+        "messages": 72,
+        "operator": 50,
+        "agent": 1,
+        "system": 21
+      },
+      "~/projects/cortex-mcp": {
+        "messages": 99,
+        "operator": 50,
+        "agent": 0,
+        "system": 49
+      },
+      "~/projects/cortex-mcp/chrome-devtools-mcp": {
+        "messages": 44,
+        "operator": 0,
+        "agent": 0,
+        "system": 44
+      },
+      "~/projects/cortex-mcp/cortex-axon": {
+        "messages": 134,
+        "operator": 50,
+        "agent": 53,
+        "system": 31
+      },
+      "~/projects/cortex-mcp/cortex-pg": {
+        "messages": 74,
+        "operator": 50,
+        "agent": 3,
+        "system": 21
+      },
+      "~/projects/cortex-mcp/mcp-connection-manager": {
+        "messages": 96,
+        "operator": 50,
+        "agent": 1,
+        "system": 45
+      },
+      "~/projects/cortex-mcp/palimpsest-v7": {
+        "messages": 150,
+        "operator": 50,
+        "agent": 53,
+        "system": 47
+      },
+      "~/projects/cortex-murmur": {
+        "messages": 102,
+        "operator": 50,
+        "agent": 3,
+        "system": 49
+      },
+      "~/projects/cortex-plugins": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/caledon": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/sample-tracker": {
+        "messages": 121,
+        "operator": 50,
+        "agent": 50,
+        "system": 21
+      },
+      "~/projects/cortex-plugins/cortex-codex": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/cortex-toolbox": {
+        "messages": 126,
+        "operator": 50,
+        "agent": 53,
+        "system": 23
+      },
+      "~/projects/cortex-plugins/liber-aerie": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/mathematician": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/myelindrite": {
+        "messages": 150,
+        "operator": 50,
+        "agent": 50,
+        "system": 50
+      },
+      "~/projects/cortex-plugins/myelindrite/synapse": {
+        "messages": 60,
+        "operator": 0,
+        "agent": 12,
+        "system": 48
+      },
+      "~/projects/cortex-plugins/warden": {
+        "messages": 56,
+        "operator": 6,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/cortex-ventures": {
+        "messages": 101,
+        "operator": 50,
+        "agent": 1,
+        "system": 50
+      },
+      "~/projects/corvex": {
+        "messages": 72,
+        "operator": 50,
+        "agent": 1,
+        "system": 21
+      },
+      "~/projects/curts_resumes": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/divergentcortex-marketplace": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "~/projects/img_gen": {
+        "messages": 35,
+        "operator": 0,
+        "agent": 0,
+        "system": 35
+      },
+      "~/projects/local-commit": {
+        "messages": 96,
+        "operator": 50,
+        "agent": 24,
+        "system": 22
+      },
+      "~/projects/local-llm-rig": {
+        "messages": 72,
+        "operator": 50,
+        "agent": 1,
+        "system": 21
+      },
+      "~/projects/metanoia": {
+        "messages": 35,
+        "operator": 0,
+        "agent": 0,
+        "system": 35
+      },
+      "~/projects/modules": {
+        "messages": 123,
+        "operator": 50,
+        "agent": 50,
+        "system": 23
+      },
+      "~/projects/palimpsest": {
+        "messages": 149,
+        "operator": 50,
+        "agent": 51,
+        "system": 48
+      },
+      "~/projects/visage": {
+        "messages": 139,
+        "operator": 50,
+        "agent": 39,
+        "system": 50
+      }
+    },
+    "coverage_gaps": [],
+    "responses_carrying_service_version": 50,
+    "truncated": {},
+    "read_failures": {
+      "no_answer": [],
+      "refused_session": []
+    },
     "complete_files": [
       "projects",
       "sessions"
@@ -24,156 +697,891 @@
     "incomplete_files": {
       "tasks": [
         "matrix",
+        "matrix_by_project.~/.hermes",
+        "matrix_by_project.~/Claude/transcript_inventory",
+        "matrix_by_project.~/lab",
+        "matrix_by_project.~/myenv/number_predictions",
+        "matrix_by_project.~/projects",
+        "matrix_by_project.~/projects/DbDowser",
+        "matrix_by_project.~/projects/DivergentCortex.github.io",
+        "matrix_by_project.~/projects/Dowser",
+        "matrix_by_project.~/projects/General_Scripts",
+        "matrix_by_project.~/projects/OBS",
+        "matrix_by_project.~/projects/SccmScripts",
+        "matrix_by_project.~/projects/SccmScripts/SccmToolkit",
+        "matrix_by_project.~/projects/Script_Mgmt",
+        "matrix_by_project.~/projects/SampleDemo-Reservations-Vitrine",
+        "matrix_by_project.~/projects/Tools/_SccmClientHealth",
+        "matrix_by_project.~/projects/Write-Log",
+        "matrix_by_project.~/projects/b&r",
+        "matrix_by_project.~/projects/cortex-mcp",
+        "matrix_by_project.~/projects/cortex-mcp/chrome-devtools-mcp",
+        "matrix_by_project.~/projects/cortex-mcp/cortex-axon",
+        "matrix_by_project.~/projects/cortex-mcp/cortex-pg",
+        "matrix_by_project.~/projects/cortex-mcp/mcp-connection-manager",
+        "matrix_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "matrix_by_project.~/projects/cortex-murmur",
+        "matrix_by_project.~/projects/cortex-plugins",
+        "matrix_by_project.~/projects/cortex-plugins/caledon",
+        "matrix_by_project.~/projects/cortex-plugins/sample-tracker",
+        "matrix_by_project.~/projects/cortex-plugins/cortex-codex",
+        "matrix_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "matrix_by_project.~/projects/cortex-plugins/liber-aerie",
+        "matrix_by_project.~/projects/cortex-plugins/mathematician",
+        "matrix_by_project.~/projects/cortex-plugins/myelindrite",
+        "matrix_by_project.~/projects/cortex-plugins/myelindrite/synapse",
+        "matrix_by_project.~/projects/cortex-plugins/warden",
+        "matrix_by_project.~/projects/cortex-ventures",
+        "matrix_by_project.~/projects/corvex",
+        "matrix_by_project.~/projects/curts_resumes",
+        "matrix_by_project.~/projects/divergentcortex-marketplace",
+        "matrix_by_project.~/projects/img_gen",
+        "matrix_by_project.~/projects/local-commit",
+        "matrix_by_project.~/projects/local-llm-rig",
+        "matrix_by_project.~/projects/metanoia",
+        "matrix_by_project.~/projects/modules",
+        "matrix_by_project.~/projects/palimpsest",
+        "matrix_by_project.~/projects/visage",
         "ok",
         "project_path"
       ],
       "agents": [
-        "agent_details",
-        "roster_views.activity=all",
-        "roster_views.activity=all&project_path=~/projects/cortex-plugins/myelindrite",
-        "roster_views.activity=attention",
-        "roster_views.activity=attention&project_path=~/projects/cortex-plugins/myelindrite",
-        "roster_views.activity=working",
-        "roster_views.activity=working&project_path=~/projects/cortex-plugins/myelindrite"
+        "agent_details"
       ],
       "fleet": [
         "terminal_frames"
+      ]
+    },
+    "truncated_files": {
+      "agents": [
+        "performance",
+        "performance_by_project.~/projects/cortex-plugins/myelindrite"
+      ],
+      "fleet": [
+        "decisions",
+        "decisions_by_project.~/projects/cortex-mcp/cortex-axon",
+        "decisions_by_project.~/projects/cortex-plugins/sample-tracker",
+        "decisions_by_project.~/projects/cortex-plugins/myelindrite",
+        "decisions_by_project.~/projects/palimpsest"
       ],
       "messages": [
-        "advisor_message_views.filter=all&order=newest",
-        "advisor_message_views.filter=decisions&order=newest",
-        "advisor_message_views.filter=mine&order=newest",
-        "advisor_message_views.filter=response&order=newest",
-        "message_views.filter=all&order=newest",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=#3582 route audit status",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=API consolidation audit",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=API standards gap",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-api-designer-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Current configuration and sequencing",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=PowerShell execution concern",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Reconciliation: task/3582",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Routes without a production caller: task 3582",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Sampler status",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77070: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77078: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77105: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Token warning #77122: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage API direction and standards boundary",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage API execution",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=Visage endpoints expedited",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=[OPERATOR] Operator Guidance",
-        "message_views.filter=all&order=newest&project_path=~/projects/cortex-plugins/myelindrite&topic=[SYNAPSE] Excessive Token Consumption Detected",
-        "message_views.filter=all&order=newest&topic=#3582 route audit status",
-        "message_views.filter=all&order=newest&topic=API consolidation audit",
-        "message_views.filter=all&order=newest&topic=API standards gap",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-api-designer-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: ~/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: ~/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Current configuration and sequencing",
-        "message_views.filter=all&order=newest&topic=PowerShell execution concern",
-        "message_views.filter=all&order=newest&topic=Reconciliation: task/3582",
-        "message_views.filter=all&order=newest&topic=Routes without a production caller: task 3582",
-        "message_views.filter=all&order=newest&topic=Sampler status",
-        "message_views.filter=all&order=newest&topic=Token warning #77070: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77078: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77105: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77122: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Visage API direction and standards boundary",
-        "message_views.filter=all&order=newest&topic=Visage API execution",
-        "message_views.filter=all&order=newest&topic=Visage endpoints expedited",
-        "message_views.filter=all&order=newest&topic=[OPERATOR] Operator Guidance",
-        "message_views.filter=all&order=newest&topic=[SYNAPSE] Excessive Token Consumption Detected",
-        "message_views.filter=decisions&order=newest",
-        "message_views.filter=decisions&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
-        "message_views.filter=mine&order=newest",
-        "message_views.filter=mine&order=newest&project_path=~/projects/cortex-plugins/myelindrite",
-        "message_views.filter=response&order=newest",
-        "message_views.filter=response&order=newest&project_path=~/projects/cortex-plugins/myelindrite"
+        "agent_decisions_by_project.~/projects/DivergentCortex.github.io",
+        "agent_decisions_by_project.~/projects/cortex-mcp/cortex-axon",
+        "agent_decisions_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "agent_decisions_by_project.~/projects/cortex-plugins/sample-tracker",
+        "agent_decisions_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "agent_decisions_by_project.~/projects/cortex-plugins/myelindrite",
+        "agent_decisions_by_project.~/projects/modules",
+        "agent_decisions_by_project.~/projects/palimpsest",
+        "agent_steering",
+        "agent_steering_by_project.~/.hermes",
+        "agent_steering_by_project.~/lab",
+        "agent_steering_by_project.~/myenv/number_predictions",
+        "agent_steering_by_project.~/projects/DivergentCortex.github.io",
+        "agent_steering_by_project.~/projects/Dowser",
+        "agent_steering_by_project.~/projects/General_Scripts",
+        "agent_steering_by_project.~/projects/OBS",
+        "agent_steering_by_project.~/projects/SccmScripts",
+        "agent_steering_by_project.~/projects/SccmScripts/SccmToolkit",
+        "agent_steering_by_project.~/projects/Script_Mgmt",
+        "agent_steering_by_project.~/projects/SampleDemo-Reservations-Vitrine",
+        "agent_steering_by_project.~/projects/Tools/_SccmClientHealth",
+        "agent_steering_by_project.~/projects/b&r",
+        "agent_steering_by_project.~/projects/cortex-mcp",
+        "agent_steering_by_project.~/projects/cortex-mcp/cortex-axon",
+        "agent_steering_by_project.~/projects/cortex-mcp/cortex-pg",
+        "agent_steering_by_project.~/projects/cortex-mcp/mcp-connection-manager",
+        "agent_steering_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "agent_steering_by_project.~/projects/cortex-murmur",
+        "agent_steering_by_project.~/projects/cortex-plugins/caledon",
+        "agent_steering_by_project.~/projects/cortex-plugins/sample-tracker",
+        "agent_steering_by_project.~/projects/cortex-plugins/cortex-codex",
+        "agent_steering_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "agent_steering_by_project.~/projects/cortex-plugins/liber-aerie",
+        "agent_steering_by_project.~/projects/cortex-plugins/mathematician",
+        "agent_steering_by_project.~/projects/cortex-plugins/myelindrite",
+        "agent_steering_by_project.~/projects/cortex-ventures",
+        "agent_steering_by_project.~/projects/corvex",
+        "agent_steering_by_project.~/projects/curts_resumes",
+        "agent_steering_by_project.~/projects/local-commit",
+        "agent_steering_by_project.~/projects/local-llm-rig",
+        "agent_steering_by_project.~/projects/modules",
+        "agent_steering_by_project.~/projects/palimpsest",
+        "agent_steering_by_project.~/projects/visage",
+        "messages",
+        "messages_all",
+        "messages_by_project.~/.hermes",
+        "messages_by_project.~/Claude/transcript_inventory",
+        "messages_by_project.~/lab",
+        "messages_by_project.~/myenv/number_predictions",
+        "messages_by_project.~/projects/DbDowser",
+        "messages_by_project.~/projects/DivergentCortex.github.io",
+        "messages_by_project.~/projects/Dowser",
+        "messages_by_project.~/projects/General_Scripts",
+        "messages_by_project.~/projects/OBS",
+        "messages_by_project.~/projects/SccmScripts",
+        "messages_by_project.~/projects/SccmScripts/SccmToolkit",
+        "messages_by_project.~/projects/Script_Mgmt",
+        "messages_by_project.~/projects/SampleDemo-Reservations-Vitrine",
+        "messages_by_project.~/projects/Tools/_SccmClientHealth",
+        "messages_by_project.~/projects/Write-Log",
+        "messages_by_project.~/projects/b&r",
+        "messages_by_project.~/projects/cortex-mcp",
+        "messages_by_project.~/projects/cortex-mcp/cortex-axon",
+        "messages_by_project.~/projects/cortex-mcp/cortex-pg",
+        "messages_by_project.~/projects/cortex-mcp/mcp-connection-manager",
+        "messages_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "messages_by_project.~/projects/cortex-murmur",
+        "messages_by_project.~/projects/cortex-plugins",
+        "messages_by_project.~/projects/cortex-plugins/caledon",
+        "messages_by_project.~/projects/cortex-plugins/sample-tracker",
+        "messages_by_project.~/projects/cortex-plugins/cortex-codex",
+        "messages_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "messages_by_project.~/projects/cortex-plugins/liber-aerie",
+        "messages_by_project.~/projects/cortex-plugins/mathematician",
+        "messages_by_project.~/projects/cortex-plugins/myelindrite",
+        "messages_by_project.~/projects/cortex-plugins/myelindrite/synapse",
+        "messages_by_project.~/projects/cortex-plugins/warden",
+        "messages_by_project.~/projects/cortex-ventures",
+        "messages_by_project.~/projects/corvex",
+        "messages_by_project.~/projects/curts_resumes",
+        "messages_by_project.~/projects/divergentcortex-marketplace",
+        "messages_by_project.~/projects/local-commit",
+        "messages_by_project.~/projects/local-llm-rig",
+        "messages_by_project.~/projects/modules",
+        "messages_by_project.~/projects/palimpsest",
+        "messages_by_project.~/projects/visage",
+        "operator_posts",
+        "operator_posts_by_project.~/.hermes",
+        "operator_posts_by_project.~/lab",
+        "operator_posts_by_project.~/myenv/number_predictions",
+        "operator_posts_by_project.~/projects/DivergentCortex.github.io",
+        "operator_posts_by_project.~/projects/Dowser",
+        "operator_posts_by_project.~/projects/General_Scripts",
+        "operator_posts_by_project.~/projects/OBS",
+        "operator_posts_by_project.~/projects/SccmScripts",
+        "operator_posts_by_project.~/projects/SccmScripts/SccmToolkit",
+        "operator_posts_by_project.~/projects/Script_Mgmt",
+        "operator_posts_by_project.~/projects/SampleDemo-Reservations-Vitrine",
+        "operator_posts_by_project.~/projects/Tools/_SccmClientHealth",
+        "operator_posts_by_project.~/projects/b&r",
+        "operator_posts_by_project.~/projects/cortex-mcp",
+        "operator_posts_by_project.~/projects/cortex-mcp/cortex-axon",
+        "operator_posts_by_project.~/projects/cortex-mcp/cortex-pg",
+        "operator_posts_by_project.~/projects/cortex-mcp/mcp-connection-manager",
+        "operator_posts_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "operator_posts_by_project.~/projects/cortex-murmur",
+        "operator_posts_by_project.~/projects/cortex-plugins/caledon",
+        "operator_posts_by_project.~/projects/cortex-plugins/sample-tracker",
+        "operator_posts_by_project.~/projects/cortex-plugins/cortex-codex",
+        "operator_posts_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "operator_posts_by_project.~/projects/cortex-plugins/liber-aerie",
+        "operator_posts_by_project.~/projects/cortex-plugins/mathematician",
+        "operator_posts_by_project.~/projects/cortex-plugins/myelindrite",
+        "operator_posts_by_project.~/projects/cortex-ventures",
+        "operator_posts_by_project.~/projects/corvex",
+        "operator_posts_by_project.~/projects/curts_resumes",
+        "operator_posts_by_project.~/projects/local-commit",
+        "operator_posts_by_project.~/projects/local-llm-rig",
+        "operator_posts_by_project.~/projects/modules",
+        "operator_posts_by_project.~/projects/palimpsest",
+        "operator_posts_by_project.~/projects/visage",
+        "topics",
+        "topics_by_project.~/.hermes",
+        "topics_by_project.~/lab",
+        "topics_by_project.~/myenv/number_predictions",
+        "topics_by_project.~/projects/DivergentCortex.github.io",
+        "topics_by_project.~/projects/Dowser",
+        "topics_by_project.~/projects/General_Scripts",
+        "topics_by_project.~/projects/OBS",
+        "topics_by_project.~/projects/SccmScripts",
+        "topics_by_project.~/projects/SccmScripts/SccmToolkit",
+        "topics_by_project.~/projects/Script_Mgmt",
+        "topics_by_project.~/projects/SampleDemo-Reservations-Vitrine",
+        "topics_by_project.~/projects/Tools/_SccmClientHealth",
+        "topics_by_project.~/projects/b&r",
+        "topics_by_project.~/projects/cortex-mcp",
+        "topics_by_project.~/projects/cortex-mcp/cortex-axon",
+        "topics_by_project.~/projects/cortex-mcp/cortex-pg",
+        "topics_by_project.~/projects/cortex-mcp/mcp-connection-manager",
+        "topics_by_project.~/projects/cortex-mcp/palimpsest-v7",
+        "topics_by_project.~/projects/cortex-murmur",
+        "topics_by_project.~/projects/cortex-plugins/caledon",
+        "topics_by_project.~/projects/cortex-plugins/sample-tracker",
+        "topics_by_project.~/projects/cortex-plugins/cortex-codex",
+        "topics_by_project.~/projects/cortex-plugins/cortex-toolbox",
+        "topics_by_project.~/projects/cortex-plugins/liber-aerie",
+        "topics_by_project.~/projects/cortex-plugins/mathematician",
+        "topics_by_project.~/projects/cortex-plugins/myelindrite",
+        "topics_by_project.~/projects/cortex-ventures",
+        "topics_by_project.~/projects/corvex",
+        "topics_by_project.~/projects/curts_resumes",
+        "topics_by_project.~/projects/local-commit",
+        "topics_by_project.~/projects/local-llm-rig",
+        "topics_by_project.~/projects/modules",
+        "topics_by_project.~/projects/palimpsest",
+        "topics_by_project.~/projects/visage"
       ]
     }
   },
   "requests": {
+    "list_active": "/api/synapse/projects?view=list&activity_group=active",
     "list": "/api/synapse/projects",
-    "settings": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite"
+    "settings": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+    "settings_by_project": {
+      "~/projects/cortex-mcp/palimpsest-v7": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+      "~/projects/cortex-plugins/myelindrite": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+      "~/projects/cortex-plugins/cortex-toolbox": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcortex-toolbox",
+      "~/projects/visage": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fvisage",
+      "~/projects/DivergentCortex.github.io": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDivergentCortex.github.io",
+      "~/projects/local-commit": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Flocal-commit",
+      "~/projects/Dowser": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDowser",
+      "~/projects/corvex": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcorvex",
+      "~/projects/cortex-mcp/cortex-axon": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fcortex-axon",
+      "~/projects/palimpsest": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fpalimpsest",
+      "~/projects/cortex-plugins/sample-tracker": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fsample-tracker",
+      "~/projects/modules": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fmodules",
+      "~/projects/cortex-mcp/cortex-pg": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fcortex-pg",
+      "~/projects/cortex-murmur": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-murmur",
+      "~/projects/OBS": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FOBS",
+      "~/projects/local-llm-rig": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Flocal-llm-rig",
+      "~/projects/Script_Mgmt": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FScript_Mgmt",
+      "~/projects/cortex-plugins/caledon": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcaledon",
+      "~/projects/cortex-ventures": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-ventures",
+      "~/projects/cortex-mcp/mcp-connection-manager": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fmcp-connection-manager",
+      "~/.hermes": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2F.hermes",
+      "~/projects/cortex-plugins/liber-aerie": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fliber-aerie",
+      "~/projects/b&r": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fb%26r",
+      "~/projects/SampleDemo-Reservations-Vitrine": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSampleDemo-Reservations-Vitrine",
+      "~/projects/cortex-mcp": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp",
+      "~/projects/cortex-plugins/cortex-codex": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcortex-codex",
+      "~/projects/curts_resumes": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcurts_resumes",
+      "~/projects/General_Scripts": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FGeneral_Scripts",
+      "~/projects/cortex-plugins/mathematician": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmathematician",
+      "~/myenv/number_predictions": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fmyenv%2Fnumber_predictions",
+      "~/projects/Tools/_SccmClientHealth": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FTools%2F_SccmClientHealth",
+      "~/lab": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Flab",
+      "~/projects/SccmScripts": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSccmScripts",
+      "~/projects/SccmScripts/SccmToolkit": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSccmScripts%2FSccmToolkit",
+      "~/projects/cortex-plugins/myelindrite/synapse": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite%2Fsynapse",
+      "~/projects/Write-Log": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FWrite-Log",
+      "~/projects/cortex-plugins/warden": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fwarden",
+      "~/projects/cortex-plugins": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins",
+      "~/projects/divergentcortex-marketplace": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fdivergentcortex-marketplace",
+      "~/Claude/transcript_inventory": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2FClaude%2Ftranscript_inventory",
+      "~/projects/DbDowser": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDbDowser",
+      "~/projects": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects",
+      "~/projects/cortex-mcp/chrome-devtools-mcp": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fchrome-devtools-mcp",
+      "~/projects/img_gen": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fimg_gen",
+      "~/projects/metanoia": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fmetanoia"
+    }
   },
   "selections": {
+    "list_active": {
+      "rule": "newest page as served",
+      "nonnull": 4,
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/synapse/projects?view=list&activity_group=active",
+            "fields_served": 12,
+            "fields_populated": 11,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/synapse/projects?view=list&activity_group=active",
+        "fields_served": 12,
+        "fields_populated": 11,
+        "fields_served_in_any_candidate": 12,
+        "fields_populated_in_any_candidate": 11,
+        "fields_null_in_every_candidate": [
+          "continuation"
+        ],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    },
     "list": {
       "rule": "single response",
-      "nonnull": 251
+      "nonnull": 273,
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/synapse/projects",
+            "fields_served": 10,
+            "fields_populated": 10,
+            "kept": true
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/synapse/projects",
+        "fields_served": 10,
+        "fields_populated": 10,
+        "fields_served_in_any_candidate": 10,
+        "fields_populated_in_any_candidate": 10,
+        "fields_null_in_every_candidate": [],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
     },
     "settings": {
       "rule": "single response",
-      "nonnull": 17
+      "nonnull": 18,
+      "coverage": {
+        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
+        "candidates": [
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": true
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcortex-toolbox",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fvisage",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDivergentCortex.github.io",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Flocal-commit",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDowser",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcorvex",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fcortex-axon",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fpalimpsest",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fsample-tracker",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fmodules",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fcortex-pg",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-murmur",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FOBS",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Flocal-llm-rig",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FScript_Mgmt",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcaledon",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-ventures",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fmcp-connection-manager",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2F.hermes",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fliber-aerie",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fb%26r",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSampleDemo-Reservations-Vitrine",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fcortex-codex",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcurts_resumes",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FGeneral_Scripts",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmathematician",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fmyenv%2Fnumber_predictions",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FTools%2F_SccmClientHealth",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Flab",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSccmScripts",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FSccmScripts%2FSccmToolkit",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite%2Fsynapse",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FWrite-Log",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fwarden",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fdivergentcortex-marketplace",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2FClaude%2Ftranscript_inventory",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2FDbDowser",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-mcp%2Fchrome-devtools-mcp",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fimg_gen",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          },
+          {
+            "request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fmetanoia",
+            "fields_served": 23,
+            "fields_populated": 23,
+            "kept": false
+          }
+        ],
+        "candidates_failed": [],
+        "kept_request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fexample-user%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 23,
+        "fields_populated": 23,
+        "fields_served_in_any_candidate": 23,
+        "fields_populated_in_any_candidate": 23,
+        "fields_null_in_every_candidate": [],
+        "fields_null_in_kept_populated_elsewhere": []
+      }
+    },
+    "settings_by_project": {
+      "~/projects/cortex-mcp/palimpsest-v7": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/myelindrite": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/cortex-toolbox": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/visage": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/DivergentCortex.github.io": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/local-commit": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/Dowser": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/corvex": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-mcp/cortex-axon": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/palimpsest": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/sample-tracker": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/modules": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-mcp/cortex-pg": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-murmur": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/OBS": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/local-llm-rig": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/Script_Mgmt": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/caledon": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-ventures": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-mcp/mcp-connection-manager": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/.hermes": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/liber-aerie": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/b&r": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/SampleDemo-Reservations-Vitrine": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-mcp": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/cortex-codex": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/curts_resumes": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/General_Scripts": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/mathematician": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/myenv/number_predictions": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/Tools/_SccmClientHealth": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/lab": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/SccmScripts": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/SccmScripts/SccmToolkit": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/myelindrite/synapse": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/Write-Log": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins/warden": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-plugins": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/divergentcortex-marketplace": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/Claude/transcript_inventory": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/DbDowser": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/cortex-mcp/chrome-devtools-mcp": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/img_gen": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      },
+      "~/projects/metanoia": {
+        "rule": "newest page as served",
+        "nonnull": 18
+      }
     }
   },
   "not_captured": {},
+  "truncated": {},
+  "list_active": {
+    "service_version": "2026.11.25.9308",
+    "ok": true,
+    "items": [
+      {
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "display_name": "Cortex Toolbox",
+        "activity_group": "active",
+        "seats": 1
+      },
+      {
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "display_name": "github-demo",
+        "activity_group": "active",
+        "seats": 1
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "display_name": "Palimpsest v7",
+        "activity_group": "active",
+        "seats": 3
+      }
+    ],
+    "available": 3,
+    "returned": 3,
+    "complete": true,
+    "continuation": null,
+    "relay_service_version": "2026.11.25.1677"
+  },
   "list": {
     "ok": true,
     "projects": [
+      {
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "display_name": "Palimpsest v7",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 5,
+        "thread_messages": 2073
+      },
       {
         "project_path": "~/projects/cortex-plugins/myelindrite",
         "display_name": "myelindrite",
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 2,
-        "thread_messages": 27813
+        "active_agents": 3,
+        "thread_messages": 28459
       },
       {
-        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
-        "display_name": null,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "display_name": "Cortex Toolbox",
         "phase": "consensus",
         "is_paused": false,
-        "active_agents": 2,
-        "thread_messages": 1465
-      },
-      {
-        "project_path": "~/projects/DivergentCortex.github.io",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 2,
-        "thread_messages": 1244
-      },
-      {
-        "project_path": "~/projects/cortex-mcp/cortex-axon",
-        "display_name": "Cortex Axon",
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 1,
-        "thread_messages": 7354
+        "active_agents": 3,
+        "thread_messages": 5960
       },
       {
         "project_path": "~/projects/visage",
-        "display_name": null,
+        "display_name": "Cortex Visage",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 2,
+        "thread_messages": 1903
+      },
+      {
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "display_name": "github-demo",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 1487
+        "thread_messages": 1859
       },
       {
         "project_path": "~/projects/local-commit",
-        "display_name": null,
+        "display_name": "Local Commit",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 742
+        "thread_messages": 789
       },
       {
         "project_path": "~/projects/Dowser",
@@ -181,7 +1589,23 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 396
+        "thread_messages": 457
+      },
+      {
+        "project_path": "~/projects/corvex",
+        "display_name": "Corvex",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 1,
+        "thread_messages": 431
+      },
+      {
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "display_name": "Cortex Axon",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 7563
       },
       {
         "project_path": "~/projects/palimpsest",
@@ -189,15 +1613,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 6077
-      },
-      {
-        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
-        "display_name": "Cortex Toolbox",
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 0,
-        "thread_messages": 5869
+        "thread_messages": 6091
       },
       {
         "project_path": "~/projects/cortex-plugins/sample-tracker",
@@ -205,7 +1621,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5311
+        "thread_messages": 5354
       },
       {
         "project_path": "~/projects/modules",
@@ -213,7 +1629,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 2514
+        "thread_messages": 2605
       },
       {
         "project_path": "~/projects/cortex-mcp/cortex-pg",
@@ -221,7 +1637,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 733
+        "thread_messages": 776
       },
       {
         "project_path": "~/projects/cortex-murmur",
@@ -229,15 +1645,15 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 569
+        "thread_messages": 583
       },
       {
         "project_path": "~/projects/OBS",
-        "display_name": null,
+        "display_name": "OBS",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 471
+        "thread_messages": 514
       },
       {
         "project_path": "~/projects/local-llm-rig",
@@ -245,7 +1661,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 444
+        "thread_messages": 487
       },
       {
         "project_path": "~/projects/Script_Mgmt",
@@ -253,7 +1669,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 437
+        "thread_messages": 451
       },
       {
         "project_path": "~/projects/cortex-plugins/caledon",
@@ -261,31 +1677,23 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 429
-      },
-      {
-        "project_path": "~/projects/corvex",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 0,
-        "thread_messages": 385
+        "thread_messages": 445
       },
       {
         "project_path": "~/projects/cortex-ventures",
-        "display_name": null,
+        "display_name": "Cortex Ventures",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 340
+        "thread_messages": 354
       },
       {
         "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
-        "display_name": null,
+        "display_name": "MCP Connection Manager",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 330
+        "thread_messages": 344
       },
       {
         "project_path": "~/.hermes",
@@ -293,7 +1701,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 281
+        "thread_messages": 295
       },
       {
         "project_path": "~/projects/cortex-plugins/liber-aerie",
@@ -301,31 +1709,31 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 278
+        "thread_messages": 292
       },
       {
         "project_path": "~/projects/b&r",
-        "display_name": null,
+        "display_name": "reckoner",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 241
+        "thread_messages": 284
       },
       {
         "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
-        "display_name": null,
+        "display_name": "Semantic Reservations Vitrine",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 221
+        "thread_messages": 235
       },
       {
         "project_path": "~/projects/cortex-mcp",
-        "display_name": "Cortex MCP",
+        "display_name": "Cortex MCP Root",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 218
+        "thread_messages": 232
       },
       {
         "project_path": "~/projects/cortex-plugins/cortex-codex",
@@ -333,15 +1741,15 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 215
+        "thread_messages": 229
       },
       {
         "project_path": "~/projects/curts_resumes",
-        "display_name": null,
+        "display_name": "Curts Resumes",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/General_Scripts",
@@ -349,7 +1757,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/cortex-plugins/mathematician",
@@ -357,7 +1765,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/myenv/number_predictions",
@@ -365,7 +1773,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/Tools/_SccmClientHealth",
@@ -373,7 +1781,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/lab",
@@ -381,7 +1789,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/SccmScripts",
@@ -389,7 +1797,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/SccmScripts/SccmToolkit",
@@ -397,7 +1805,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 227
       },
       {
         "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
@@ -409,86 +1817,87 @@
       },
       {
         "project_path": "~/projects/Write-Log",
-        "display_name": null,
+        "display_name": "Write-Log",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 155
+        "thread_messages": 169
       },
       {
         "project_path": "~/projects/cortex-plugins/warden",
-        "display_name": null,
+        "display_name": "Warden",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 153
+        "thread_messages": 167
       },
       {
         "project_path": "~/projects/cortex-plugins",
-        "display_name": null,
+        "display_name": "Cortex Plugins Root",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 138
+        "thread_messages": 152
       },
       {
         "project_path": "~/projects/divergentcortex-marketplace",
-        "display_name": null,
+        "display_name": "DivergentCortex Marketplace",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 88
+        "thread_messages": 102
       },
       {
         "project_path": "~/Claude/transcript_inventory",
-        "display_name": null,
+        "display_name": "Transcript Inventory",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 81
+        "thread_messages": 95
       },
       {
         "project_path": "~/projects/DbDowser",
-        "display_name": null,
+        "display_name": "DbDowser",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 42
+        "thread_messages": 58
       },
       {
         "project_path": "~/projects",
-        "display_name": null,
+        "display_name": "Projects Root",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 32
+        "thread_messages": 46
       },
       {
         "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
-        "display_name": null,
+        "display_name": "Chrome DevTools MCP",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 30
+        "thread_messages": 44
       },
       {
         "project_path": "~/projects/img_gen",
-        "display_name": null,
+        "display_name": "ComfyUI",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 21
+        "thread_messages": 35
       },
       {
         "project_path": "~/projects/metanoia",
-        "display_name": null,
+        "display_name": "Metanoia",
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 21
+        "thread_messages": 35
       }
     ],
-    "active_project": "~/projects/cortex-plugins/myelindrite"
+    "active_project": "~/projects/cortex-mcp/palimpsest-v7",
+    "relay_service_version": "2026.11.25.1677"
   },
   "settings": {
     "auto_sync": {
@@ -517,6 +1926,1359 @@
       "review_quota_override_enabled": false,
       "is_global_enabled": false,
       "is_project_enabled": false
+    },
+    "relay_service_version": "2026.11.25.1677"
+  },
+  "settings_by_project": {
+    "~/projects/cortex-mcp/palimpsest-v7": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/palimpsest-v7",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/myelindrite": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/cortex-toolbox": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-toolbox",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/visage": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/visage",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/visage",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/visage",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/visage",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/visage",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/DivergentCortex.github.io": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/DivergentCortex.github.io",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/local-commit": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/local-commit",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/local-commit",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/local-commit",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/local-commit",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/local-commit",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/Dowser": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/Dowser",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/Dowser",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Dowser",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Dowser",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/Dowser",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/corvex": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/corvex",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/corvex",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/corvex",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/corvex",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/corvex",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-mcp/cortex-axon": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-axon",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/palimpsest": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/palimpsest",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/palimpsest",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/palimpsest",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/palimpsest",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/palimpsest",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/sample-tracker": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/sample-tracker",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/modules": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/modules",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/modules",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/modules",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/modules",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/modules",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-mcp/cortex-pg": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/cortex-pg",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-murmur": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-murmur",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-murmur",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-murmur",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-murmur",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-murmur",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/OBS": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/OBS",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/OBS",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/OBS",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/OBS",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/OBS",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/local-llm-rig": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/local-llm-rig",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/local-llm-rig",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/local-llm-rig",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/local-llm-rig",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/local-llm-rig",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/Script_Mgmt": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/Script_Mgmt",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/Script_Mgmt",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Script_Mgmt",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Script_Mgmt",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/Script_Mgmt",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/caledon": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/caledon",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-ventures": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-ventures",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-ventures",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-ventures",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-ventures",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-ventures",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-mcp/mcp-connection-manager": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/mcp-connection-manager",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/.hermes": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/.hermes",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/.hermes",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/.hermes",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/.hermes",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/.hermes",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/liber-aerie": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/liber-aerie",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/b&r": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/b&r",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/b&r",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/b&r",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/b&r",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/b&r",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/SampleDemo-Reservations-Vitrine": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/SampleDemo-Reservations-Vitrine",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-mcp": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/cortex-codex": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/cortex-codex",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/curts_resumes": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/curts_resumes",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/curts_resumes",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/curts_resumes",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/curts_resumes",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/curts_resumes",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/General_Scripts": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/General_Scripts",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/General_Scripts",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/General_Scripts",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/General_Scripts",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/General_Scripts",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/mathematician": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/mathematician",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/myenv/number_predictions": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/myenv/number_predictions",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/myenv/number_predictions",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/myenv/number_predictions",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/myenv/number_predictions",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/myenv/number_predictions",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/Tools/_SccmClientHealth": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/Tools/_SccmClientHealth",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/lab": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/lab",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/lab",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/lab",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/lab",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/lab",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/SccmScripts": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/SccmScripts/SccmToolkit": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/SccmScripts/SccmToolkit",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/myelindrite/synapse": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "auto_wait_enabled": true
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "review_dispatch_enabled": false
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/myelindrite/synapse",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/Write-Log": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/Write-Log",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/Write-Log",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Write-Log",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/Write-Log",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/Write-Log",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins/warden": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/warden",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/warden",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/warden",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/warden",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins/warden",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-plugins": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-plugins",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/divergentcortex-marketplace": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/divergentcortex-marketplace",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/Claude/transcript_inventory": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/Claude/transcript_inventory",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/Claude/transcript_inventory",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/Claude/transcript_inventory",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/Claude/transcript_inventory",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/Claude/transcript_inventory",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/DbDowser": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/DbDowser",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/DbDowser",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/DbDowser",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/DbDowser",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/DbDowser",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/cortex-mcp/chrome-devtools-mcp": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/cortex-mcp/chrome-devtools-mcp",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/img_gen": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/img_gen",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/img_gen",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/img_gen",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/img_gen",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/img_gen",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
+    },
+    "~/projects/metanoia": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "~/projects/metanoia",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "~/projects/metanoia",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/metanoia",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "~/projects/metanoia",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "~/projects/metanoia",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      },
+      "relay_service_version": "2026.11.25.1677"
     }
   }
 }
