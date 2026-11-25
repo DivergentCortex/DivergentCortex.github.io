@@ -1,5 +1,209 @@
 # Changelog
 
+## [2026.11.24.708] - Isolate Synapse public build inputs
+Isolate Synapse public build inputs
+
+## [2026.11.24.707] - Label public Synapse example data
+Label public Synapse example data
+
+## [2026.11.24.706] - Add public example popout configuration.
+Add public example popout configuration.
+
+## [2026.11.24.705] - Populate public roadmap example
+Populate public roadmap example
+
+## [2026.11.24.704] - Add public example task input.
+Add public example task input.
+
+## [2026.11.24.703] - Describe example efficiency fields
+Describe example efficiency fields
+
+## [2026.11.24.702] - Add public example session input.
+Add public example session input.
+
+## [2026.11.24.701] - Add public example thread input.
+Add public example thread input.
+
+## [2026.11.24.700] - Add isolated public fleet example input.
+Add isolated public fleet example input.
+
+## [2026.11.24.699] - Add public example agent input.
+Add public example agent input.
+
+## [2026.11.24.698] - Add public roadmap input
+Add public roadmap input
+
+## [2026.11.24.697] - Add isolated public project example input.
+Add isolated public project example input.
+
+## [2026.11.24.696] - Add public example help data
+Add public example help data
+
+## [2026.11.24.695] - Add public example configuration directory
+Add public example configuration directory
+
+## [2026.11.24.694] - Refresh scoped project drill bindings with capture data.
+Refresh scoped project drill bindings with capture data.
+
+## [2026.11.24.693] - Connect project ranking clicks to scoped daily captures.
+Connect project ranking clicks to scoped daily captures.
+
+## [2026.11.24.692] - Bind project daily drills to captured scoped envelopes.
+Bind project daily drills to captured scoped envelopes.
+
+## [2026.11.24.691] - Load project daily envelopes with Usage captures.
+Load project daily envelopes with Usage captures.
+
+## [2026.11.24.690] - Register the grouped project daily capture path.
+Register the grouped project daily capture path.
+
+## [2026.11.24.689] - Pass the clicked chart index to drill handlers.
+Pass the clicked chart index to drill handlers.
+
+## [2026.11.24.688] - Carry chart selection indices through the callback contract.
+Carry chart selection indices through the callback contract.
+
+## [2026.11.24.687] - Expose the chart event index to its click handler.
+Expose the chart event index to its click handler.
+
+## [2026.11.24.686] - Allow chart drill callbacks to receive the selected data index.
+Allow chart drill callbacks to receive the selected data index.
+
+## [2026.11.24.685] - Remove range wide client day filtering
+Remove range wide client day filtering
+
+## [2026.11.24.684] - Bind selected day to its captured envelope
+Bind selected day to its captured envelope
+
+## [2026.11.24.683] - Keep empty daily capture stable
+Keep empty daily capture stable
+
+## [2026.11.24.682] - Use captured daily model drill
+Use captured daily model drill
+
+## [2026.11.24.681] - Load captured per day model envelopes
+Load captured per day model envelopes
+
+## [2026.11.24.680] - Register date keyed usage drill capture
+Register date keyed usage drill capture
+
+## [2026.11.24.679] - Mark audit actions unavailable
+Mark audit actions unavailable
+
+## [2026.11.24.678] - Preserve confirmation severity in modal
+Preserve confirmation severity in modal
+
+## [2026.11.24.677] - Show unavailable action results as warnings
+Show unavailable action results as warnings
+
+## [2026.11.24.676] - Represent unavailable modal actions
+Represent unavailable modal actions
+
+## [2026.11.24.675] - Mark unsent pipeline actions as warnings
+Mark unsent pipeline actions as warnings
+
+## [2026.11.24.674] - Report unavailable audit actions
+Report unavailable audit actions
+
+## [2026.11.24.673] - Report unsent full rebuild
+Report unsent full rebuild
+
+## [2026.11.24.672] - Report unsent index pass
+Report unsent index pass
+
+## [2026.11.24.671] - Bound compact card value height
+Bound compact card value height
+
+Keep long values scrollable without stretching the entire card row.
+
+## [2026.11.24.670] - Stage date keyed usage model drill
+Stage date keyed usage model drill
+
+Use the selected day's captured envelope and preserve its completeness metadata.
+
+## [2026.11.24.669] - Type day drill capture envelopes
+Type day drill capture envelopes
+
+## [2026.11.24.668] - Track daily count in card memo
+Track daily count in card memo
+
+## [2026.11.24.667] - Show served daily lane record count
+Show served daily lane record count
+
+## [2026.11.24.666] - Track daily count in chart memo
+Track daily count in chart memo
+
+## [2026.11.24.665] - Use daily record count in chart detail
+Use daily record count in chart detail
+
+## [2026.11.24.664] - Read daily record count from its capture
+Read daily record count from its capture
+
+## [2026.11.24.663] - Keep the project filter label with its selector
+Keep the project filter label with its selector
+
+Group the Usage project label and select so they wrap together.
+
+## [2026.11.24.662] - Type chart options for captured lane rows
+Type chart options for captured lane rows
+
+## [2026.11.24.661] - Bind source chips to served lane identities
+Bind source chips to served lane identities
+
+## [2026.11.24.660] - Use served lane series in daily chart
+Use served lane series in daily chart
+
+## [2026.11.24.659] - Bind daily chart to captured rows
+Bind daily chart to captured rows
+
+## [2026.11.24.658] - Bind lane visibility to trend
+Bind lane visibility to trend
+
+## [2026.11.24.657] - Bind trend to captured lane rows
+Bind trend to captured lane rows
+
+## [2026.11.24.656] - Read usage series from base capture
+Read usage series from base capture
+
+## [2026.11.24.655] - Read chart range from served lane fields
+Read chart range from served lane fields
+
+## [2026.11.24.654] - Allow compact card values to wrap
+Allow compact card values to wrap
+
+Keep capture-window state text visible instead of truncating it in the shared deck.
+
+## [2026.11.24.653] - Remove obsolete prepared series binding
+Remove obsolete prepared series binding
+
+## [2026.11.24.652] - Use captured lane row type
+Use captured lane row type
+
+## [2026.11.24.651] - Remove obsolete usage series import
+Remove obsolete usage series import
+
+The usage chart will read captured lane rows through the configured API data.
+
+## [2026.11.24.650] - Render charts from captured lane rows
+Render charts from captured lane rows
+
+Allow the chart canvas to render supplied lane series without a legacy series file.
+
+## [2026.11.24.649] - Bind usage lane rows to chart options
+Bind usage lane rows to chart options
+
+Preserve captured series values and control visibility through the chart legend.
+
+## [2026.11.24.648] - Allow chart specs to carry captured lane rows
+Allow chart specs to carry captured lane rows
+
+Keep lane rows and visibility state separate in the chart input.
+
+## [2026.11.24.647] - Declare served usage lane series fields
+Declare served usage lane series fields
+
+Describe the captured lane series using its original API field names.
+
 ## [2026.11.24.646] - Update capture registry verification
 Update capture registry verification
 
