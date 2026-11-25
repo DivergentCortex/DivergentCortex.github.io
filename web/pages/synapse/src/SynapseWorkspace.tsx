@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { SiteShell } from '../../../../foundation/frontend/src/core/layout/SiteShell'
 import { OverviewModal } from '../../../../foundation/frontend/src/core/components/OverviewModal'
 import { Button } from '../../../../foundation/frontend/src/core/components/Button'
@@ -13,6 +14,7 @@ import { useThreadSelection } from './threads/useThreadSelection'
 import { RespondDialog } from './threads/RespondDialog'
 import { useRespondDialog } from './threads/useRespondDialog'
 import { messageViewKey, readCopyProjection, readMessageViews } from './data/messageViews'
+import { readThreadTopics } from './data/threadTopics'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
 import { readActiveProjects, type ProjectRow } from './data/activeProjects'
@@ -41,7 +43,7 @@ const projects = servedProjects ?? NO_PROJECTS
 const NO_MESSAGES: readonly ThreadMessage[] = []
 const copyProjection = readCopyProjection(showcaseCaptures)
 const threadViews = readMessageViews(showcaseCaptures)
-const topics = (showcaseCaptures.messages.topics as { topics: { project_path: string; topic: string; last_used_at: string | null }[] }).topics
+const topics = readThreadTopics(showcaseCaptures).topics?.topics ?? []
 const pages = site.pages.filter(page => page.door === 'synapse')
 const doors = site.portal.doors
 
@@ -113,7 +115,12 @@ export function SynapseWorkspace() {
           onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'working' }, agent)} />}
       </div>
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus} projects={servedProjects} onClose={dialog.close}
-        onShowTopic={(path, topic) => { setProjectPath(path); threads.setFilter('all'); threads.setTopic(topic); setView('stream') }} />}
+        canShowTopic={(path, topic) => threadViews[messageViewKey('all', threads.order, path, topic)] !== undefined}
+        onShowTopic={(path, topic, draft) => {
+          // The topic chip must exist before the dialog closes, because focus moves to it.
+          flushSync(() => { setProjectPath(path); threads.setFilter('all'); threads.setTopic(topic); setView('stream') })
+          dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.synapse-threads__topic-chip'))
+        }} />}
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={() => { setModal(null); setTask(null) }}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
