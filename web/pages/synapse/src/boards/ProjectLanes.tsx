@@ -18,7 +18,7 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
       const roster = rosterViews[rosterViewKey('working', project.project_path)]
       const messages = messageViews[messageViewKey('all', 'newest', project.project_path, null)]
       return <section className="synapse-lane" key={project.project_path} style={{ '--lane-hue': projectColor(project.display_name) } as CSSProperties}>
-        <header className="synapse-lane__header"><div><h2>{project.display_name ?? project.project_path}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>{project.active_agents ?? NOT_REPORTED} active agents</span></header>
+        <header className="synapse-lane__header"><div><h2 title={project.project_path}>{project.display_name ?? project.project_path.split('/').pop() ?? project.project_path}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>{project.active_agents ?? NOT_REPORTED} active agents</span></header>
         <div className="synapse-lane__agents">
           {roster === undefined && <p>No working-agent response is supplied for this project.</p>}
           {roster?.groups.map(group => group.items.map(agent => <button key={agent.agent_id} type="button" className="synapse-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><span style={{ color: providerColor(agent.model_provider) }}>{agent.display_name ?? agent.agent_id}</span><span>{agent.activity ?? 'Not reported'}</span></button>))}
