@@ -45,7 +45,7 @@ const KIND_TONE: Readonly<Record<string, SurfaceTone>> = {
 }
 
 /** One thread message as a Foundation message row: select box, chip header, meta line, title and clamped body, actions on open, inline editor and confirm. */
-export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onReply }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void }) {
+export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onReply, onRespond }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onReply?: (message: ThreadMessage) => void; onRespond?: (message: ThreadMessage, opener: HTMLElement) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const [edits, setEdits] = useState<Record<number, string>>({})
   const [titles, setTitles] = useState<Record<string, string>>({})
@@ -127,17 +127,20 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
             meta={meta === '' ? undefined : meta}
             title={message.topic ?? undefined}
             body={edits[message.message_id] ?? message.body ?? ''}
-            actions={open ? (
-              <>
-                <TextAction inline onClick={() => toggle(message.message_id)}>collapse</TextAction>
-                {onReply && <TextAction inline onClick={() => onReply(message)}>Respond</TextAction>}
-                <TextAction inline onClick={() => startEdit(message)}>Edit message</TextAction>
-                <TextAction inline onClick={() => startRename(message)}>Rename thread</TextAction>
-                <TextAction inline tone="critical" onClick={() => startDelete(message)}>Delete thread</TextAction>
-              </>
-            ) : (
-              <TextAction inline onClick={() => toggle(message.message_id)}>expand</TextAction>
-            )}>
+            actions={<>
+              {onRespond && <TextAction tone="violet" ground aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</TextAction>}
+              {open ? (
+                <>
+                  <TextAction inline onClick={() => toggle(message.message_id)}>collapse</TextAction>
+                  {onReply && <TextAction inline onClick={() => onReply(message)}>Respond</TextAction>}
+                  <TextAction inline onClick={() => startEdit(message)}>Edit message</TextAction>
+                  <TextAction inline onClick={() => startRename(message)}>Rename thread</TextAction>
+                  <TextAction inline tone="critical" onClick={() => startDelete(message)}>Delete thread</TextAction>
+                </>
+              ) : (
+                <TextAction inline onClick={() => toggle(message.message_id)}>expand</TextAction>
+              )}
+            </>}>
             {editing === message.message_id && (
               <InlineEditor value={draft} onChange={setDraft} reason={editReason} onReason={setEditReason}
                 onSave={() => { setEdits(previous => ({ ...previous, [message.message_id]: draft })); setEditing(null) }}
