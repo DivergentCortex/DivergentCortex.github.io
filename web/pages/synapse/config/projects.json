@@ -4,19 +4,676 @@
     "complete": true,
     "service_version": "2026.11.21.1597",
     "service_version_basis": "http://127.0.0.1:8710/health version",
-    "run": "20261123T211028Z",
+    "run": "20261125T075357Z",
     "api": "http://127.0.0.1:8710",
     "seeds": {
       "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-      "task_id": "2844",
+      "task_id": "3714",
       "session_id": "50",
-      "agent_id": "palimpsest-v7-backend-architect-i4-claude"
+      "agent_id": "myelindrite-synapse-advisor-i24-claude"
     },
-    "agent_selection": "online, context observation present; none of 6 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=92",
-    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 2709 non-null scalar values across detail, ledger, reviews and history",
-    "reads": 116,
-    "reads_served": 43,
+    "agent_selection": "online, context observation present; none of 1 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=89",
+    "task_selection": "owner first, then revisions, work receipts, verdicts and history; 3899 non-null scalar values across detail, ledger, reviews and history",
+    "reads": 1100,
+    "reads_served": 1054,
+    "projects_read": 45,
+    "field_coverage": {
+      "tasks.list": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-murmur",
+        "fields_served": 52,
+        "fields_populated": 51,
+        "fields_null_in_every_candidate": 1
+      },
+      "tasks.attention": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=attention&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 19,
+        "fields_populated": 19,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.lanes": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=lanes",
+        "fields_served": 3,
+        "fields_populated": 3,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.filter_options": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=filters&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 12,
+        "fields_populated": 12,
+        "fields_null_in_every_candidate": 0
+      },
+      "tasks.detail.3560": {
+        "candidates": 32,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?id=3560&include=ledger%2Caccountability%2Caxon_operations",
+        "fields_served": 325,
+        "fields_populated": 262,
+        "fields_null_in_every_candidate": 45
+      },
+      "tasks.list_views.project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 52,
+        "fields_populated": 50,
+        "fields_null_in_every_candidate": 2
+      },
+      "tasks.list_views.status=documentation": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=documentation",
+        "fields_served": 51,
+        "fields_populated": 45,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=documentation&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=documentation&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 51,
+        "fields_populated": 45,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=open": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=open&page=5",
+        "fields_served": 51,
+        "fields_populated": 45,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.status=open&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=open&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 51,
+        "fields_populated": 42,
+        "fields_null_in_every_candidate": 9
+      },
+      "tasks.list_views.status=resolved": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=resolved&page=21",
+        "fields_served": 51,
+        "fields_populated": 42,
+        "fields_null_in_every_candidate": 9
+      },
+      "tasks.list_views.status=resolved&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=resolved&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=8",
+        "fields_served": 51,
+        "fields_populated": 41,
+        "fields_null_in_every_candidate": 10
+      },
+      "tasks.list_views.status=retired": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=retired&page=5",
+        "fields_served": 51,
+        "fields_populated": 41,
+        "fields_null_in_every_candidate": 10
+      },
+      "tasks.list_views.status=retired&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=retired&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=5",
+        "fields_served": 51,
+        "fields_populated": 40,
+        "fields_null_in_every_candidate": 11
+      },
+      "tasks.list_views.status=review": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=review",
+        "fields_served": 52,
+        "fields_populated": 49,
+        "fields_null_in_every_candidate": 3
+      },
+      "tasks.list_views.status=review&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=review&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 52,
+        "fields_populated": 49,
+        "fields_null_in_every_candidate": 3
+      },
+      "tasks.list_views.status=superseded": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=superseded&page=8",
+        "fields_served": 51,
+        "fields_populated": 40,
+        "fields_null_in_every_candidate": 11
+      },
+      "tasks.list_views.status=superseded&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&status=superseded&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&page=2",
+        "fields_served": 51,
+        "fields_populated": 39,
+        "fields_null_in_every_candidate": 12
+      },
+      "tasks.list_views.query=#2056": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&q=%232056",
+        "fields_served": 51,
+        "fields_populated": 45,
+        "fields_null_in_every_candidate": 6
+      },
+      "tasks.list_views.query=2056": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/tasks?view=list&q=2056",
+        "fields_served": 51,
+        "fields_populated": 45,
+        "fields_null_in_every_candidate": 6
+      },
+      "agents.roster": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=roster&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite&only_online=true",
+        "fields_served": 82,
+        "fields_populated": 65,
+        "fields_null_in_every_candidate": 17
+      },
+      "agents.readiness": {
+        "candidates": 7,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?id=myelindrite-synapse-advisor-i24-claude",
+        "fields_served": 6,
+        "fields_populated": 6,
+        "fields_null_in_every_candidate": 0
+      },
+      "agents.performance": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=performance&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 26,
+        "fields_populated": 26,
+        "fields_null_in_every_candidate": 0
+      },
+      "agents.scoreboard": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=scoreboard",
+        "fields_served": 27,
+        "fields_populated": 26,
+        "fields_null_in_every_candidate": 1
+      },
+      "agents.tokens": {
+        "candidates": 7,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/agents?view=tokens&agent_id=palimpsest-v7-python-expert-i2-codex",
+        "fields_served": 47,
+        "fields_populated": 22,
+        "fields_null_in_every_candidate": 25
+      },
+      "projects.list": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/projects",
+        "fields_served": 9,
+        "fields_populated": 9,
+        "fields_null_in_every_candidate": 0
+      },
+      "projects.settings": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/projects?view=settings&path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 22,
+        "fields_populated": 22,
+        "fields_null_in_every_candidate": 0
+      },
+      "sessions.list": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=list&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 50,
+        "fields_populated": 48,
+        "fields_null_in_every_candidate": 2
+      },
+      "sessions.active": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=active&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+        "fields_served": 24,
+        "fields_populated": 15,
+        "fields_null_in_every_candidate": 9
+      },
+      "sessions.summary": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?view=summary&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fvisage",
+        "fields_served": 18,
+        "fields_populated": 17,
+        "fields_null_in_every_candidate": 1
+      },
+      "sessions.detail.45": {
+        "candidates": 23,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/sessions?id=45&include=agents%2Crecap",
+        "fields_served": 87,
+        "fields_populated": 78,
+        "fields_null_in_every_candidate": 1
+      },
+      "fleet.health": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=health",
+        "fields_served": 23,
+        "fields_populated": 23,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.services": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=services",
+        "fields_served": 16,
+        "fields_populated": 16,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.locks": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=locks&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 11,
+        "fields_populated": 8,
+        "fields_null_in_every_candidate": 3
+      },
+      "fleet.events": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=events&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 51,
+        "fields_populated": 50,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.fleet_operations": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=fleet_operations&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7",
+        "fields_served": 157,
+        "fields_populated": 146,
+        "fields_null_in_every_candidate": 10
+      },
+      "fleet.token_burn": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=token_burn&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 271,
+        "fields_populated": 255,
+        "fields_null_in_every_candidate": 14
+      },
+      "fleet.decisions": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=decisions&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 15,
+        "fields_populated": 15,
+        "fields_null_in_every_candidate": 0
+      },
+      "fleet.telemetry": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/fleet?view=telemetry",
+        "fields_served": 3070,
+        "fields_populated": 3067,
+        "fields_null_in_every_candidate": 3
+      },
+      "messages.messages": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2FDivergentCortex.github.io",
+        "fields_served": 104,
+        "fields_populated": 98,
+        "fields_null_in_every_candidate": 6
+      },
+      "messages.messages_all": {
+        "candidates": 1,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages",
+        "fields_served": 98,
+        "fields_populated": 88,
+        "fields_null_in_every_candidate": 10
+      },
+      "messages.transcript": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=transcript&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 10,
+        "fields_populated": 10,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.topics": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=topics&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 14,
+        "fields_populated": 14,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.read_state": {
+        "candidates": 46,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=read_state&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite",
+        "fields_served": 20,
+        "fields_populated": 20,
+        "fields_null_in_every_candidate": 0
+      },
+      "messages.agent_steering": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7&kind=steering",
+        "fields_served": 98,
+        "fields_populated": 82,
+        "fields_null_in_every_candidate": 14
+      },
+      "messages.agent_decisions": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fvisage&kind=decision",
+        "fields_served": 88,
+        "fields_populated": 72,
+        "fields_null_in_every_candidate": 13
+      },
+      "messages.operator_posts": {
+        "candidates": 45,
+        "candidates_failed": 0,
+        "kept_request": "/api/synapse/thread?view=messages&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-mcp%2Fpalimpsest-v7&sender_id=synapse-operator",
+        "fields_served": 98,
+        "fields_populated": 82,
+        "fields_null_in_every_candidate": 16
+      }
+    },
+    "message_sender_kinds_by_project": {
+      "/home/savage-henry/.hermes": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/Claude/transcript_inventory": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/lab": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/myenv/number_predictions": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects": {
+        "messages": 41,
+        "operator": 7,
+        "agent": 0,
+        "system": 34
+      },
+      "/home/savage-henry/projects/DbDowser": {
+        "messages": 49,
+        "operator": 6,
+        "agent": 0,
+        "system": 43
+      },
+      "/home/savage-henry/projects/DivergentCortex.github.io": {
+        "messages": 132,
+        "operator": 50,
+        "agent": 63,
+        "system": 19
+      },
+      "/home/savage-henry/projects/Dowser": {
+        "messages": 74,
+        "operator": 50,
+        "agent": 1,
+        "system": 23
+      },
+      "/home/savage-henry/projects/General_Scripts": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/OBS": {
+        "messages": 68,
+        "operator": 50,
+        "agent": 0,
+        "system": 18
+      },
+      "/home/savage-henry/projects/SccmScripts": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/SccmScripts/SccmToolkit": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/Script_Mgmt": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/Symantic-Reservations-Vitrine": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/Tools/_SccmClientHealth": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/Write-Log": {
+        "messages": 57,
+        "operator": 7,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/b&r": {
+        "messages": 69,
+        "operator": 50,
+        "agent": 1,
+        "system": 18
+      },
+      "/home/savage-henry/projects/cortex-mcp": {
+        "messages": 99,
+        "operator": 50,
+        "agent": 0,
+        "system": 49
+      },
+      "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp": {
+        "messages": 39,
+        "operator": 0,
+        "agent": 0,
+        "system": 39
+      },
+      "/home/savage-henry/projects/cortex-mcp/cortex-axon": {
+        "messages": 130,
+        "operator": 50,
+        "agent": 53,
+        "system": 27
+      },
+      "/home/savage-henry/projects/cortex-mcp/cortex-pg": {
+        "messages": 71,
+        "operator": 50,
+        "agent": 3,
+        "system": 18
+      },
+      "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager": {
+        "messages": 96,
+        "operator": 50,
+        "agent": 1,
+        "system": 45
+      },
+      "/home/savage-henry/projects/cortex-mcp/palimpsest-v7": {
+        "messages": 143,
+        "operator": 50,
+        "agent": 67,
+        "system": 26
+      },
+      "/home/savage-henry/projects/cortex-murmur": {
+        "messages": 102,
+        "operator": 50,
+        "agent": 3,
+        "system": 49
+      },
+      "/home/savage-henry/projects/cortex-plugins": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/cortex-plugins/caledon": {
+        "messages": 98,
+        "operator": 50,
+        "agent": 0,
+        "system": 48
+      },
+      "/home/savage-henry/projects/cortex-plugins/career-vulture": {
+        "messages": 122,
+        "operator": 50,
+        "agent": 51,
+        "system": 21
+      },
+      "/home/savage-henry/projects/cortex-plugins/cortex-codex": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
+        "messages": 124,
+        "operator": 50,
+        "agent": 50,
+        "system": 24
+      },
+      "/home/savage-henry/projects/cortex-plugins/liber-aerie": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/cortex-plugins/mathematician": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/cortex-plugins/myelindrite": {
+        "messages": 122,
+        "operator": 50,
+        "agent": 55,
+        "system": 17
+      },
+      "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse": {
+        "messages": 60,
+        "operator": 0,
+        "agent": 12,
+        "system": 48
+      },
+      "/home/savage-henry/projects/cortex-plugins/warden": {
+        "messages": 56,
+        "operator": 6,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/cortex-ventures": {
+        "messages": 101,
+        "operator": 50,
+        "agent": 1,
+        "system": 50
+      },
+      "/home/savage-henry/projects/corvex": {
+        "messages": 70,
+        "operator": 50,
+        "agent": 1,
+        "system": 19
+      },
+      "/home/savage-henry/projects/curts_resumes": {
+        "messages": 100,
+        "operator": 50,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/divergentcortex-marketplace": {
+        "messages": 50,
+        "operator": 0,
+        "agent": 0,
+        "system": 50
+      },
+      "/home/savage-henry/projects/img_gen": {
+        "messages": 30,
+        "operator": 0,
+        "agent": 0,
+        "system": 30
+      },
+      "/home/savage-henry/projects/local-commit": {
+        "messages": 95,
+        "operator": 50,
+        "agent": 24,
+        "system": 21
+      },
+      "/home/savage-henry/projects/local-llm-rig": {
+        "messages": 69,
+        "operator": 50,
+        "agent": 1,
+        "system": 18
+      },
+      "/home/savage-henry/projects/metanoia": {
+        "messages": 30,
+        "operator": 0,
+        "agent": 0,
+        "system": 30
+      },
+      "/home/savage-henry/projects/modules": {
+        "messages": 124,
+        "operator": 50,
+        "agent": 50,
+        "system": 24
+      },
+      "/home/savage-henry/projects/palimpsest": {
+        "messages": 149,
+        "operator": 50,
+        "agent": 51,
+        "system": 48
+      },
+      "/home/savage-henry/projects/visage": {
+        "messages": 119,
+        "operator": 50,
+        "agent": 46,
+        "system": 23
+      }
+    },
+    "coverage_gaps": [],
     "responses_carrying_service_version": 0,
+    "truncated": {},
+    "read_failures": {
+      "no_answer": [],
+      "refused_session": []
+    },
     "complete_files": [
       "projects",
       "sessions"
@@ -24,106 +681,232 @@
     "incomplete_files": {
       "tasks": [
         "matrix",
+        "matrix_by_project./home/savage-henry/.hermes",
+        "matrix_by_project./home/savage-henry/Claude/transcript_inventory",
+        "matrix_by_project./home/savage-henry/lab",
+        "matrix_by_project./home/savage-henry/myenv/number_predictions",
+        "matrix_by_project./home/savage-henry/projects",
+        "matrix_by_project./home/savage-henry/projects/DbDowser",
+        "matrix_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "matrix_by_project./home/savage-henry/projects/Dowser",
+        "matrix_by_project./home/savage-henry/projects/General_Scripts",
+        "matrix_by_project./home/savage-henry/projects/OBS",
+        "matrix_by_project./home/savage-henry/projects/SccmScripts",
+        "matrix_by_project./home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "matrix_by_project./home/savage-henry/projects/Script_Mgmt",
+        "matrix_by_project./home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "matrix_by_project./home/savage-henry/projects/Tools/_SccmClientHealth",
+        "matrix_by_project./home/savage-henry/projects/Write-Log",
+        "matrix_by_project./home/savage-henry/projects/b&r",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "matrix_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "matrix_by_project./home/savage-henry/projects/cortex-murmur",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/caledon",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/mathematician",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "matrix_by_project./home/savage-henry/projects/cortex-plugins/warden",
+        "matrix_by_project./home/savage-henry/projects/cortex-ventures",
+        "matrix_by_project./home/savage-henry/projects/corvex",
+        "matrix_by_project./home/savage-henry/projects/curts_resumes",
+        "matrix_by_project./home/savage-henry/projects/divergentcortex-marketplace",
+        "matrix_by_project./home/savage-henry/projects/img_gen",
+        "matrix_by_project./home/savage-henry/projects/local-commit",
+        "matrix_by_project./home/savage-henry/projects/local-llm-rig",
+        "matrix_by_project./home/savage-henry/projects/metanoia",
+        "matrix_by_project./home/savage-henry/projects/modules",
+        "matrix_by_project./home/savage-henry/projects/palimpsest",
+        "matrix_by_project./home/savage-henry/projects/visage",
         "ok",
         "project_path"
       ],
       "agents": [
-        "agent_details",
-        "roster_views.activity=all",
-        "roster_views.activity=all&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "roster_views.activity=attention",
-        "roster_views.activity=attention&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "roster_views.activity=working",
-        "roster_views.activity=working&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite"
+        "agent_details"
       ],
       "fleet": [
         "terminal_frames"
+      ]
+    },
+    "truncated_files": {
+      "agents": [
+        "performance",
+        "performance_by_project./home/savage-henry/projects/cortex-plugins/myelindrite"
+      ],
+      "fleet": [
+        "decisions",
+        "decisions_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "decisions_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "decisions_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "decisions_by_project./home/savage-henry/projects/palimpsest"
       ],
       "messages": [
-        "advisor_message_views.filter=all&order=newest",
-        "advisor_message_views.filter=decisions&order=newest",
-        "advisor_message_views.filter=mine&order=newest",
-        "advisor_message_views.filter=response&order=newest",
-        "message_views.filter=all&order=newest",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=#3582 route audit status",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API consolidation audit",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=API standards gap",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Current configuration and sequencing",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=PowerShell execution concern",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Reconciliation: task/3582",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Routes without a production caller: task 3582",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Sampler status",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77070: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77078: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77105: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Token warning #77122: investigation and disposition",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API direction and standards boundary",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage API execution",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=Visage endpoints expedited",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[OPERATOR] Operator Guidance",
-        "message_views.filter=all&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite&topic=[SYNAPSE] Excessive Token Consumption Detected",
-        "message_views.filter=all&order=newest&topic=#3582 route audit status",
-        "message_views.filter=all&order=newest&topic=API consolidation audit",
-        "message_views.filter=all&order=newest&topic=API standards gap",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-api-designer-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Relieved by @myelindrite-synapse-advisor-i23-claude via Conduxon.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-backend-architect-i8-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i112-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has joined the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Launched via Proving Grounds; launch initiator unknown.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-mimir-i113-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i26-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-myelind-maestro-i48-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i12-codex has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Agent @myelindrite-synapse-advisor-i23-claude has left the project. Project: /home/savage-henry/projects/cortex-plugins/myelindrite. Disconnected from Synapse without a recorded relieving actor.",
-        "message_views.filter=all&order=newest&topic=Current configuration and sequencing",
-        "message_views.filter=all&order=newest&topic=PowerShell execution concern",
-        "message_views.filter=all&order=newest&topic=Reconciliation: task/3582",
-        "message_views.filter=all&order=newest&topic=Routes without a production caller: task 3582",
-        "message_views.filter=all&order=newest&topic=Sampler status",
-        "message_views.filter=all&order=newest&topic=Token warning #77070: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77078: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77105: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Token warning #77122: investigation and disposition",
-        "message_views.filter=all&order=newest&topic=Visage API direction and standards boundary",
-        "message_views.filter=all&order=newest&topic=Visage API execution",
-        "message_views.filter=all&order=newest&topic=Visage endpoints expedited",
-        "message_views.filter=all&order=newest&topic=[OPERATOR] Operator Guidance",
-        "message_views.filter=all&order=newest&topic=[SYNAPSE] Excessive Token Consumption Detected",
-        "message_views.filter=decisions&order=newest",
-        "message_views.filter=decisions&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "message_views.filter=mine&order=newest",
-        "message_views.filter=mine&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
-        "message_views.filter=response&order=newest",
-        "message_views.filter=response&order=newest&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite"
+        "agent_decisions_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "agent_decisions_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "agent_decisions_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "agent_decisions_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "agent_decisions_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "agent_decisions_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "agent_decisions_by_project./home/savage-henry/projects/modules",
+        "agent_decisions_by_project./home/savage-henry/projects/palimpsest",
+        "agent_steering",
+        "agent_steering_by_project./home/savage-henry/.hermes",
+        "agent_steering_by_project./home/savage-henry/lab",
+        "agent_steering_by_project./home/savage-henry/myenv/number_predictions",
+        "agent_steering_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "agent_steering_by_project./home/savage-henry/projects/Dowser",
+        "agent_steering_by_project./home/savage-henry/projects/General_Scripts",
+        "agent_steering_by_project./home/savage-henry/projects/OBS",
+        "agent_steering_by_project./home/savage-henry/projects/SccmScripts",
+        "agent_steering_by_project./home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "agent_steering_by_project./home/savage-henry/projects/Script_Mgmt",
+        "agent_steering_by_project./home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "agent_steering_by_project./home/savage-henry/projects/Tools/_SccmClientHealth",
+        "agent_steering_by_project./home/savage-henry/projects/b&r",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-mcp",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-murmur",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/caledon",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/mathematician",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "agent_steering_by_project./home/savage-henry/projects/cortex-ventures",
+        "agent_steering_by_project./home/savage-henry/projects/corvex",
+        "agent_steering_by_project./home/savage-henry/projects/curts_resumes",
+        "agent_steering_by_project./home/savage-henry/projects/local-commit",
+        "agent_steering_by_project./home/savage-henry/projects/local-llm-rig",
+        "agent_steering_by_project./home/savage-henry/projects/modules",
+        "agent_steering_by_project./home/savage-henry/projects/palimpsest",
+        "agent_steering_by_project./home/savage-henry/projects/visage",
+        "messages",
+        "messages_all",
+        "messages_by_project./home/savage-henry/.hermes",
+        "messages_by_project./home/savage-henry/Claude/transcript_inventory",
+        "messages_by_project./home/savage-henry/lab",
+        "messages_by_project./home/savage-henry/myenv/number_predictions",
+        "messages_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "messages_by_project./home/savage-henry/projects/Dowser",
+        "messages_by_project./home/savage-henry/projects/General_Scripts",
+        "messages_by_project./home/savage-henry/projects/OBS",
+        "messages_by_project./home/savage-henry/projects/SccmScripts",
+        "messages_by_project./home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "messages_by_project./home/savage-henry/projects/Script_Mgmt",
+        "messages_by_project./home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "messages_by_project./home/savage-henry/projects/Tools/_SccmClientHealth",
+        "messages_by_project./home/savage-henry/projects/Write-Log",
+        "messages_by_project./home/savage-henry/projects/b&r",
+        "messages_by_project./home/savage-henry/projects/cortex-mcp",
+        "messages_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "messages_by_project./home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "messages_by_project./home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "messages_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "messages_by_project./home/savage-henry/projects/cortex-murmur",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/caledon",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/mathematician",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "messages_by_project./home/savage-henry/projects/cortex-plugins/warden",
+        "messages_by_project./home/savage-henry/projects/cortex-ventures",
+        "messages_by_project./home/savage-henry/projects/corvex",
+        "messages_by_project./home/savage-henry/projects/curts_resumes",
+        "messages_by_project./home/savage-henry/projects/divergentcortex-marketplace",
+        "messages_by_project./home/savage-henry/projects/local-commit",
+        "messages_by_project./home/savage-henry/projects/local-llm-rig",
+        "messages_by_project./home/savage-henry/projects/modules",
+        "messages_by_project./home/savage-henry/projects/palimpsest",
+        "messages_by_project./home/savage-henry/projects/visage",
+        "operator_posts",
+        "operator_posts_by_project./home/savage-henry/.hermes",
+        "operator_posts_by_project./home/savage-henry/lab",
+        "operator_posts_by_project./home/savage-henry/myenv/number_predictions",
+        "operator_posts_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "operator_posts_by_project./home/savage-henry/projects/Dowser",
+        "operator_posts_by_project./home/savage-henry/projects/General_Scripts",
+        "operator_posts_by_project./home/savage-henry/projects/OBS",
+        "operator_posts_by_project./home/savage-henry/projects/SccmScripts",
+        "operator_posts_by_project./home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "operator_posts_by_project./home/savage-henry/projects/Script_Mgmt",
+        "operator_posts_by_project./home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "operator_posts_by_project./home/savage-henry/projects/Tools/_SccmClientHealth",
+        "operator_posts_by_project./home/savage-henry/projects/b&r",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-mcp",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-murmur",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/caledon",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/mathematician",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "operator_posts_by_project./home/savage-henry/projects/cortex-ventures",
+        "operator_posts_by_project./home/savage-henry/projects/corvex",
+        "operator_posts_by_project./home/savage-henry/projects/curts_resumes",
+        "operator_posts_by_project./home/savage-henry/projects/local-commit",
+        "operator_posts_by_project./home/savage-henry/projects/local-llm-rig",
+        "operator_posts_by_project./home/savage-henry/projects/modules",
+        "operator_posts_by_project./home/savage-henry/projects/palimpsest",
+        "operator_posts_by_project./home/savage-henry/projects/visage",
+        "topics",
+        "topics_by_project./home/savage-henry/.hermes",
+        "topics_by_project./home/savage-henry/lab",
+        "topics_by_project./home/savage-henry/myenv/number_predictions",
+        "topics_by_project./home/savage-henry/projects/DivergentCortex.github.io",
+        "topics_by_project./home/savage-henry/projects/Dowser",
+        "topics_by_project./home/savage-henry/projects/General_Scripts",
+        "topics_by_project./home/savage-henry/projects/OBS",
+        "topics_by_project./home/savage-henry/projects/SccmScripts",
+        "topics_by_project./home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "topics_by_project./home/savage-henry/projects/Script_Mgmt",
+        "topics_by_project./home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "topics_by_project./home/savage-henry/projects/Tools/_SccmClientHealth",
+        "topics_by_project./home/savage-henry/projects/b&r",
+        "topics_by_project./home/savage-henry/projects/cortex-mcp",
+        "topics_by_project./home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "topics_by_project./home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "topics_by_project./home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "topics_by_project./home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "topics_by_project./home/savage-henry/projects/cortex-murmur",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/caledon",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/career-vulture",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/mathematician",
+        "topics_by_project./home/savage-henry/projects/cortex-plugins/myelindrite",
+        "topics_by_project./home/savage-henry/projects/cortex-ventures",
+        "topics_by_project./home/savage-henry/projects/corvex",
+        "topics_by_project./home/savage-henry/projects/curts_resumes",
+        "topics_by_project./home/savage-henry/projects/local-commit",
+        "topics_by_project./home/savage-henry/projects/local-llm-rig",
+        "topics_by_project./home/savage-henry/projects/modules",
+        "topics_by_project./home/savage-henry/projects/palimpsest",
+        "topics_by_project./home/savage-henry/projects/visage"
       ]
     }
   },
-  "requests": {
-    "list": "/api/synapse/projects",
-    "settings": "/api/synapse/projects?view=settings&path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite"
-  },
-  "selections": {
-    "list": {
-      "rule": "single response",
-      "nonnull": 251
-    },
-    "settings": {
-      "rule": "single response",
-      "nonnull": 17
-    }
-  },
-  "not_captured": {},
   "list": {
     "ok": true,
     "projects": [
@@ -133,7 +916,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 2,
-        "thread_messages": 27813
+        "thread_messages": 28348
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
@@ -141,23 +924,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 2,
-        "thread_messages": 1465
-      },
-      {
-        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 2,
-        "thread_messages": 1244
-      },
-      {
-        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
-        "display_name": "Cortex Axon",
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 1,
-        "thread_messages": 7354
+        "thread_messages": 1941
       },
       {
         "project_path": "/home/savage-henry/projects/visage",
@@ -165,7 +932,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 1487
+        "thread_messages": 1781
       },
       {
         "project_path": "/home/savage-henry/projects/local-commit",
@@ -173,7 +940,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 742
+        "thread_messages": 783
       },
       {
         "project_path": "/home/savage-henry/projects/Dowser",
@@ -181,7 +948,23 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 1,
-        "thread_messages": 396
+        "thread_messages": 451
+      },
+      {
+        "project_path": "/home/savage-henry/projects/corvex",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 1,
+        "thread_messages": 425
+      },
+      {
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "display_name": "Cortex Axon",
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 7546
       },
       {
         "project_path": "/home/savage-henry/projects/palimpsest",
@@ -189,7 +972,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 6077
+        "thread_messages": 6086
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
@@ -197,7 +980,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5869
+        "thread_messages": 5934
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
@@ -205,7 +988,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 5311
+        "thread_messages": 5348
       },
       {
         "project_path": "/home/savage-henry/projects/modules",
@@ -213,7 +996,15 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 2514
+        "thread_messages": 2599
+      },
+      {
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "display_name": null,
+        "phase": "consensus",
+        "is_paused": false,
+        "active_agents": 0,
+        "thread_messages": 1814
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
@@ -221,7 +1012,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 733
+        "thread_messages": 770
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-murmur",
@@ -229,7 +1020,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 569
+        "thread_messages": 578
       },
       {
         "project_path": "/home/savage-henry/projects/OBS",
@@ -237,7 +1028,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 471
+        "thread_messages": 508
       },
       {
         "project_path": "/home/savage-henry/projects/local-llm-rig",
@@ -245,7 +1036,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 444
+        "thread_messages": 481
       },
       {
         "project_path": "/home/savage-henry/projects/Script_Mgmt",
@@ -253,7 +1044,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 437
+        "thread_messages": 446
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
@@ -261,15 +1052,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 429
-      },
-      {
-        "project_path": "/home/savage-henry/projects/corvex",
-        "display_name": null,
-        "phase": "consensus",
-        "is_paused": false,
-        "active_agents": 0,
-        "thread_messages": 385
+        "thread_messages": 440
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-ventures",
@@ -277,7 +1060,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 340
+        "thread_messages": 349
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
@@ -285,7 +1068,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 330
+        "thread_messages": 339
       },
       {
         "project_path": "/home/savage-henry/.hermes",
@@ -293,7 +1076,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 281
+        "thread_messages": 290
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
@@ -301,7 +1084,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 278
+        "thread_messages": 287
       },
       {
         "project_path": "/home/savage-henry/projects/b&r",
@@ -309,7 +1092,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 241
+        "thread_messages": 278
       },
       {
         "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
@@ -317,7 +1100,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 221
+        "thread_messages": 230
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp",
@@ -325,7 +1108,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 218
+        "thread_messages": 227
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
@@ -333,7 +1116,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 215
+        "thread_messages": 224
       },
       {
         "project_path": "/home/savage-henry/projects/curts_resumes",
@@ -341,7 +1124,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/General_Scripts",
@@ -349,7 +1132,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
@@ -357,7 +1140,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/myenv/number_predictions",
@@ -365,7 +1148,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
@@ -373,7 +1156,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/lab",
@@ -381,7 +1164,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/SccmScripts",
@@ -389,7 +1172,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
@@ -397,7 +1180,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 213
+        "thread_messages": 222
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
@@ -413,7 +1196,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 155
+        "thread_messages": 164
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
@@ -421,7 +1204,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 153
+        "thread_messages": 162
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-plugins",
@@ -429,7 +1212,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 138
+        "thread_messages": 147
       },
       {
         "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
@@ -437,7 +1220,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 88
+        "thread_messages": 97
       },
       {
         "project_path": "/home/savage-henry/Claude/transcript_inventory",
@@ -445,7 +1228,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 81
+        "thread_messages": 90
       },
       {
         "project_path": "/home/savage-henry/projects/DbDowser",
@@ -453,7 +1236,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 42
+        "thread_messages": 53
       },
       {
         "project_path": "/home/savage-henry/projects",
@@ -461,7 +1244,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 32
+        "thread_messages": 41
       },
       {
         "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
@@ -469,7 +1252,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 30
+        "thread_messages": 39
       },
       {
         "project_path": "/home/savage-henry/projects/img_gen",
@@ -477,7 +1260,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 21
+        "thread_messages": 30
       },
       {
         "project_path": "/home/savage-henry/projects/metanoia",
@@ -485,7 +1268,7 @@
         "phase": "consensus",
         "is_paused": false,
         "active_agents": 0,
-        "thread_messages": 21
+        "thread_messages": 30
       }
     ],
     "active_project": "/home/savage-henry/projects/cortex-plugins/myelindrite"
@@ -517,6 +1300,1313 @@
       "review_quota_override_enabled": false,
       "is_global_enabled": false,
       "is_project_enabled": false
+    }
+  },
+  "settings_by_project": {
+    "/home/savage-henry/projects/cortex-mcp/palimpsest-v7": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/visage": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/visage",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/visage",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/visage",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/visage",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/visage",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/myelindrite": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/DivergentCortex.github.io": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-mcp/cortex-axon": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/local-commit": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-commit",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/Dowser": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Dowser",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/corvex": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/corvex",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/corvex",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/corvex",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/corvex",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/corvex",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/palimpsest": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/palimpsest",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/palimpsest",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/palimpsest",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/palimpsest",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/palimpsest",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/cortex-toolbox": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/career-vulture": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/modules": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/modules",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/modules",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/modules",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/modules",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/modules",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-mcp/cortex-pg": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-murmur": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-murmur",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/OBS": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/OBS",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/OBS",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/OBS",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/OBS",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/OBS",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/local-llm-rig": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "documentation_dispatch_enabled": true
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/local-llm-rig",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/Script_Mgmt": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Script_Mgmt",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/caledon": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/caledon",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-ventures": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-ventures",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/mcp-connection-manager",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/.hermes": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/.hermes",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/.hermes",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/.hermes",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/.hermes",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/.hermes",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/liber-aerie": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/liber-aerie",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/b&r": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/b&r",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/b&r",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/b&r",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/b&r",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/b&r",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/Symantic-Reservations-Vitrine": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Symantic-Reservations-Vitrine",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-mcp": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/cortex-codex": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-codex",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/curts_resumes": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/curts_resumes",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/General_Scripts": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/General_Scripts",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/mathematician": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/mathematician",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/myenv/number_predictions": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/myenv/number_predictions",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/Tools/_SccmClientHealth": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Tools/_SccmClientHealth",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/lab": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/lab",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/lab",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/lab",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/lab",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/lab",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/SccmScripts": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/SccmScripts/SccmToolkit": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/SccmScripts/SccmToolkit",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "auto_wait_enabled": true
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "review_dispatch_enabled": false
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/Write-Log": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/Write-Log",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins/warden": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins/warden",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-plugins": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-plugins",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/divergentcortex-marketplace": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "auto_sync_enabled": false
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/divergentcortex-marketplace",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/Claude/transcript_inventory": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/Claude/transcript_inventory",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/DbDowser": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/DbDowser",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/cortex-mcp/chrome-devtools-mcp",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/img_gen": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/img_gen",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
+    },
+    "/home/savage-henry/projects/metanoia": {
+      "auto_sync": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "auto_sync_enabled": true
+      },
+      "auto_wait": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "auto_wait_enabled": false
+      },
+      "review_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "review_dispatch_enabled": true
+      },
+      "documentation_dispatch": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "documentation_dispatch_enabled": false
+      },
+      "review_quota_override": {
+        "ok": true,
+        "project_path": "/home/savage-henry/projects/metanoia",
+        "review_quota_override_enabled": false,
+        "is_global_enabled": false,
+        "is_project_enabled": false
+      }
     }
   }
 }

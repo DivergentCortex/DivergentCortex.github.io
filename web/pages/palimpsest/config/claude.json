@@ -2,44 +2,14 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.23.698",
-    "run": "20261124T173904Z",
+    "service_version": "2026.11.24.816",
+    "run": "20261125T065604Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-26",
     "to": "2026-11-24"
   },
-  "requests": {
-    "weekly-trend": "/api/claude/weekly-trend"
-  },
-  "selections": {
-    "weekly-trend": {
-      "coverage": {
-        "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
-        "candidates": [
-          {
-            "request": "/api/claude/weekly-trend",
-            "fields_served": 30,
-            "fields_populated": 29,
-            "kept": true
-          }
-        ],
-        "candidates_failed": [],
-        "kept_request": "/api/claude/weekly-trend",
-        "fields_served": 30,
-        "fields_populated": 29,
-        "fields_served_in_any_candidate": 30,
-        "fields_populated_in_any_candidate": 29,
-        "fields_null_in_every_candidate": [
-          "next_offset"
-        ],
-        "fields_null_in_kept_populated_elsewhere": []
-      }
-    }
-  },
-  "truncated": {},
-  "not_captured": {},
   "weekly-trend": {
-    "service_version": "2026.11.23.698",
+    "service_version": "2026.11.24.816",
     "ok": true,
     "rows": [
       {
@@ -1656,22 +1626,22 @@
         "has_sessions": true,
         "first_local_date": "2026-11-23",
         "last_local_date": "2026-11-24",
-        "sessions": 73,
-        "sessions_with_subagents": 10,
-        "messages": 24756,
-        "subagent_messages": 746,
-        "subagents": 21,
-        "total_tokens": 7187826233,
-        "subagent_total_tokens": 150738209,
-        "cache_read_tokens": 7118105697,
-        "subagent_session_share_pct": "13.7",
-        "subagent_token_share_pct": "2.1",
-        "tokens_per_message": "290346.8",
-        "cache_read_tokens_per_message": "287530.5",
-        "context_sampled_sessions": 69,
-        "context_samples": 33988,
-        "context_used_percentage_avg": "29.9",
-        "context_session_peak_avg_percentage": "37.5",
+        "sessions": 81,
+        "sessions_with_subagents": 11,
+        "messages": 25791,
+        "subagent_messages": 748,
+        "subagents": 22,
+        "total_tokens": 7400719330,
+        "subagent_total_tokens": 150786795,
+        "cache_read_tokens": 7325257044,
+        "subagent_session_share_pct": "13.6",
+        "subagent_token_share_pct": "2.0",
+        "tokens_per_message": "286949.7",
+        "cache_read_tokens_per_message": "284023.8",
+        "context_sampled_sessions": 75,
+        "context_samples": 35261,
+        "context_used_percentage_avg": "29.6",
+        "context_session_peak_avg_percentage": "36.6",
         "context_used_percentage_peak": "57"
       }
     ],

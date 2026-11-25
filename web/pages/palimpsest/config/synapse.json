@@ -2,165 +2,15 @@
   "capture": {
     "stage": "post_api",
     "complete": false,
-    "service_version": "2026.11.23.698",
-    "run": "20261124T173904Z",
+    "service_version": "2026.11.24.816",
+    "run": "20261125T065604Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-26",
     "to": "2026-11-24"
   },
-  "requests": {
-    "conversation-bounds": {
-      "claude": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=58395911-a1cd-4ae2-aa44-604097e12f9f",
-      "codex": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78"
-    },
-    "tool-calls": {
-      "claude": "/api/synapse?view=tool-calls&limit=100&source=claude",
-      "codex": "/api/synapse?view=tool-calls&limit=100&source=codex"
-    }
-  },
-  "selections": {
-    "conversation-bounds": {
-      "claude": {
-        "coverage": {
-          "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
-          "candidates": [
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=58395911-a1cd-4ae2-aa44-604097e12f9f",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": true
-            },
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=391ae3a4-7b02-473a-8311-d3314b326d79",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": false
-            },
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=f0fe472c-4a19-4e9b-85c4-7831481ff218",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": false
-            }
-          ],
-          "candidates_failed": [],
-          "kept_request": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=58395911-a1cd-4ae2-aa44-604097e12f9f",
-          "fields_served": 12,
-          "fields_populated": 11,
-          "fields_served_in_any_candidate": 12,
-          "fields_populated_in_any_candidate": 11,
-          "fields_null_in_every_candidate": [
-            "next_offset"
-          ],
-          "fields_null_in_kept_populated_elsewhere": []
-        }
-      },
-      "codex": {
-        "coverage": {
-          "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
-          "candidates": [
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": true
-            },
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-12b0-7d21-a2a4-e82ff5db3a98",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": false
-            },
-            {
-              "request": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-126b-7732-bf85-66dbdbc19c30",
-              "fields_served": 12,
-              "fields_populated": 11,
-              "kept": false
-            }
-          ],
-          "candidates_failed": [],
-          "kept_request": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78",
-          "fields_served": 12,
-          "fields_populated": 11,
-          "fields_served_in_any_candidate": 12,
-          "fields_populated_in_any_candidate": 11,
-          "fields_null_in_every_candidate": [
-            "next_offset"
-          ],
-          "fields_null_in_kept_populated_elsewhere": []
-        }
-      }
-    },
-    "tool-calls": {
-      "claude": {
-        "coverage": {
-          "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
-          "candidates": [
-            {
-              "request": "/api/synapse?view=tool-calls&limit=100&source=claude",
-              "fields_served": 23,
-              "fields_populated": 23,
-              "kept": true
-            }
-          ],
-          "candidates_failed": [],
-          "kept_request": "/api/synapse?view=tool-calls&limit=100&source=claude",
-          "fields_served": 23,
-          "fields_populated": 23,
-          "fields_served_in_any_candidate": 23,
-          "fields_populated_in_any_candidate": 23,
-          "fields_null_in_every_candidate": [],
-          "fields_null_in_kept_populated_elsewhere": []
-        }
-      },
-      "codex": {
-        "coverage": {
-          "rule": "fullest of the candidates tried: the most populated fields, then the most served fields; a tie keeps the first candidate tried",
-          "candidates": [
-            {
-              "request": "/api/synapse?view=tool-calls&limit=100&source=codex",
-              "fields_served": 6,
-              "fields_populated": 4,
-              "kept": true
-            }
-          ],
-          "candidates_failed": [],
-          "kept_request": "/api/synapse?view=tool-calls&limit=100&source=codex",
-          "fields_served": 6,
-          "fields_populated": 4,
-          "fields_served_in_any_candidate": 6,
-          "fields_populated_in_any_candidate": 4,
-          "fields_null_in_every_candidate": [
-            "continuation",
-            "rows"
-          ],
-          "fields_null_in_kept_populated_elsewhere": []
-        }
-      }
-    }
-  },
-  "truncated": {
-    "tool-calls.claude": {
-      "route": "/api/synapse",
-      "view": "tool-calls",
-      "source": "claude",
-      "request": "/api/synapse?view=tool-calls&limit=100&source=claude",
-      "returned": 100,
-      "available": null,
-      "complete": false,
-      "next_offset": null
-    }
-  },
-  "not_captured": {
-    "tool-calls.claude": {
-      "request": "/api/synapse?view=tool-calls&limit=100&source=claude",
-      "status": null,
-      "error": "tool-calls.claude: partial page of 100 rows with a continuation"
-    }
-  },
   "conversation-bounds": {
     "claude": {
-      "service_version": "2026.11.23.698",
+      "service_version": "2026.11.24.816",
       "ok": true,
       "rows": [
         {
@@ -177,7 +27,7 @@
       "next_offset": null
     },
     "codex": {
-      "service_version": "2026.11.23.698",
+      "service_version": "2026.11.24.816",
       "ok": true,
       "rows": [
         {
@@ -196,7 +46,7 @@
   },
   "tool-calls": {
     "claude": {
-      "service_version": "2026.11.23.698",
+      "service_version": "2026.11.24.816",
       "ok": true,
       "rows": [
         {
@@ -1809,7 +1659,7 @@
       }
     },
     "codex": {
-      "service_version": "2026.11.23.698",
+      "service_version": "2026.11.24.816",
       "ok": true,
       "rows": [],
       "returned": 0,
