@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.25.778] - Synapse Requests and research names the reads that would serve its rows (task #3599)
+### Synapse Requests and research names the reads that would serve its rows (task #3599)
+
+Each tab shows a named card with help, a "count not served" state and the read that is not captured, in place of dash counts and a blank body. Select all, Send to tasks, Retire and Link to task are gone because none had a served action. The requests footer note keeps its definition and no longer offers actions.
+
 ## [2026.11.25.777] - Synapse removes code the Advisor, Roadmap and performance views no longer use (task #3599)
 ### Synapse removes code the Advisor, Roadmap and performance views no longer use (task #3599)
 

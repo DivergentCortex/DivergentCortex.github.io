@@ -117,7 +117,7 @@ export function SynapseWorkspace() {
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={() => { setModal(null); setTask(null) }}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
-        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? showcasePageConfig.popouts.meta.requests.subtitle : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
+        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<ErrorBoundary key={modal} title="This view could not render">

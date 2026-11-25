@@ -648,6 +648,64 @@
       { "name": "rework_submissions", "meaning": "Rework submissions." }
     ]
   },
+  "requests_overview": {
+    "title": "Requests and research",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/tasks?view=list&status=deferred and GET /api/synapse/research?view=search",
+    "sql_view": "v_task_board and v_research_current",
+    "shows": "Two tabs: requests, which are deferred tasks, and research records.",
+    "read": "Pick a tab, then open a row to read its record.",
+    "filters": "Not captured.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": ["Neither list is in the grouped capture, so no count or row is shown."],
+    "fields": []
+  },
+  "requests_list": {
+    "title": "Requests",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/tasks?view=list&status=deferred",
+    "sql_view": "v_task_board",
+    "shows": "Tasks that were deferred and wait for a decision.",
+    "read": "Each row is one deferred task.",
+    "filters": "Status deferred. Not captured: the capture holds no deferred response.",
+    "formula": "No calculation; total, returned and complete come from the server.",
+    "freshness": "Not captured.",
+    "caveats": ["A missing response does not mean there are no deferred tasks."],
+    "fields": [
+      { "name": "id", "meaning": "The task number." },
+      { "name": "title", "meaning": "The task title." },
+      { "name": "status", "meaning": "The task status, deferred here." },
+      { "name": "total", "meaning": "Tasks the server matched." },
+      { "name": "returned", "meaning": "Tasks in this response." },
+      { "name": "complete", "meaning": "True when all of them are in this response." }
+    ]
+  },
+  "research_list": {
+    "title": "Research records",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/research?view=search&project_path=<project_path>",
+    "sql_view": "v_research_current",
+    "shows": "Research records, newest first, independent of task review and status.",
+    "read": "Each row is one record; view=detail with its research_id returns the body.",
+    "filters": "One registered project per request. Needs an operator session.",
+    "formula": "No calculation; returned, available and complete come from the server.",
+    "freshness": "Not captured.",
+    "caveats": ["The read is per project; the pop-out is fleet-wide and no fleet-wide research read exists."],
+    "fields": [
+      { "name": "research_id", "meaning": "The record number." },
+      { "name": "title", "meaning": "The record title." },
+      { "name": "summary", "meaning": "The current revision's summary." },
+      { "name": "current_revision_seq", "meaning": "The current revision." },
+      { "name": "citation_count", "meaning": "Citations on the record." },
+      { "name": "returned", "meaning": "Records in this response." },
+      { "name": "available", "meaning": "Records the server counted." },
+      { "name": "complete", "meaning": "True when all of them are in this response." }
+    ]
+  },
   "fleet_detail_thread": {
     "title": "Recent thread activity",
     "status": "unserved in capture",
