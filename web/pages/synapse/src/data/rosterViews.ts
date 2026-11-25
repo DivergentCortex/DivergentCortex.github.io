@@ -29,10 +29,10 @@ export function workingCount(roster: ProjectRoster): number | null {
   return roster.group_counts?.find(group => group.activity_group === WORKING_GROUP)?.count ?? null
 }
 
-/** The served `roster_by_project` responses, keyed by project path; an absent slice is an empty record, not a substitute. */
-export function readRosterByProject(captures: SynapseCaptures): RosterByProject {
+/** The served `roster_by_project` responses, keyed by project path; null when the capture does not carry the slice, which is not the same as a served empty record. */
+export function readRosterByProject(captures: SynapseCaptures): RosterByProject | null {
   const served = (captures.agents as Record<string, unknown>).roster_by_project
-  return served !== undefined && served !== null && typeof served === 'object' ? served as RosterByProject : {}
+  return served !== undefined && served !== null && typeof served === 'object' ? served as RosterByProject : null
 }
 
 /**
@@ -46,7 +46,7 @@ export function readRosterViews(captures: SynapseCaptures): RosterViews {
   const list = (captures.projects as Record<string, unknown>).list as { projects?: readonly { project_path: string; display_name: string | null }[] } | undefined
   const names = new Map((list?.projects ?? []).map(project => [project.project_path, project.display_name] as const))
   const views: Record<string, RosterView> = {}
-  for (const [project_path, response] of Object.entries(readRosterByProject(captures))) {
+  for (const [project_path, response] of Object.entries(readRosterByProject(captures) ?? {})) {
     const display_name = names.get(project_path) ?? null
     if (response.returned !== undefined) {
       views[rosterViewKey('all', project_path)] = { ok: response.ok, groups: [{ project_path, display_name, items: response.items }], returned: response.returned, available: response.available, complete: response.complete }

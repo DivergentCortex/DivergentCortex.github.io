@@ -25,7 +25,7 @@ function readProjectRows(captures: SynapseCaptures): readonly ProjectRow[] {
 export function readActiveProjects(captures: SynapseCaptures): ProjectRow[] {
   const served = readProjectRows(captures)
   const active: ProjectRow[] = []
-  for (const [project_path, response] of Object.entries(readRosterByProject(captures))) {
+  for (const [project_path, response] of Object.entries(readRosterByProject(captures) ?? {})) {
     if (!response.items.some(isWorking)) continue
     const row = served.find(project => project.project_path === project_path)
     active.push({

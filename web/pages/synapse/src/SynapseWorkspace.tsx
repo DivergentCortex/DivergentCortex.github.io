@@ -15,7 +15,7 @@ import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
 import { readActiveProjects } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
-import { readAgentDetails, readOnlineRoster, readRosterViews, WORKING_GROUP } from './data/rosterViews'
+import { readAgentDetails, readOnlineRoster, readRosterByProject, readRosterViews, WORKING_GROUP } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
@@ -35,6 +35,7 @@ const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
 /** The projects whose served roster response lists working seats; the buttons, the lanes and the composer read this list. */
 const projects = readActiveProjects(showcaseCaptures)
+const rosterByProject = readRosterByProject(showcaseCaptures)
 const NO_MESSAGES: readonly ThreadMessage[] = []
 const copyProjection = readCopyProjection(showcaseCaptures)
 const threadViews = readMessageViews(showcaseCaptures)
@@ -99,7 +100,7 @@ export function SynapseWorkspace() {
               <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name ?? projectLabel(project.project_path)}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: activity_group === WORKING_GROUP ? 'working' : 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
             </div>)}
           </nav>
-          {projects.length === 0 && <p className="cortex-overview__empty">No project with working agents is supplied by this capture.</p>}
+          {projects.length === 0 && <p className="cortex-overview__empty">{rosterByProject === null ? 'The per-project roster is not supplied by this capture, so no project buttons can be shown.' : 'The per-project roster is supplied and lists no project with working agents.'}</p>}
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
