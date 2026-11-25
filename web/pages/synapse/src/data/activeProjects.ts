@@ -8,7 +8,7 @@ export interface ProjectRow {
   display_name: string | null
   project_color?: string
   active_agents: number | null
-  demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> | null
+  group_counts: readonly { activity_group: string; count: number }[]
 }
 
 /** The served project rows (`projects.list`); an absent slice is an empty list. */
@@ -20,7 +20,7 @@ function readProjectRows(captures: SynapseCaptures): readonly ProjectRow[] {
 /**
  * The projects whose served roster response lists a seat in the served working group, in served order.
  * Roster presence alone does not make a project active. Name and color come from the served project row;
- * the working count is the served group count of that roster response.
+ * the working count and the per-group counts are the served group counts of that roster response.
  */
 export function readActiveProjects(captures: SynapseCaptures): ProjectRow[] {
   const served = readProjectRows(captures)
@@ -33,7 +33,7 @@ export function readActiveProjects(captures: SynapseCaptures): ProjectRow[] {
       display_name: row?.display_name ?? null,
       project_color: row?.project_color ?? projectColor(project_path.split('/').pop() ?? project_path),
       active_agents: workingCount(response),
-      demo_status: row?.demo_status ?? null,
+      group_counts: response.group_counts ?? [],
     })
   }
   return active
