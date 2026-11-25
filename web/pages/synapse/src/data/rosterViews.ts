@@ -50,7 +50,9 @@ export function readRosterViews(captures: SynapseCaptures): RosterViews {
     }
   }
   for (const [project_path, response] of Object.entries(readWorkingByProject(captures) ?? {})) {
-    views[rosterViewKey('working', project_path)] = { ok: response.ok, groups: [{ project_path, display_name: names.get(project_path) ?? null, items: response.items }], returned: response.returned ?? response.items.length, available: response.available, complete: response.complete }
+    if (response.returned !== undefined) {
+      views[rosterViewKey('working', project_path)] = { ok: response.ok, groups: [{ project_path, display_name: names.get(project_path) ?? null, items: response.items }], returned: response.returned, available: response.available, complete: response.complete }
+    }
   }
   return views
 }
