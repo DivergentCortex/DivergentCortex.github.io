@@ -27,7 +27,6 @@
 .synapse-composer__controls .cortex-input { flex: 0 1 220px; min-width: 0; width: auto; }
 .synapse-composer__entry { display: flex; align-items: flex-end; gap: 10px; }
 .synapse-composer__entry .cortex-composer { flex: 1; min-width: 0; }
-.synapse-composer__actions { display: flex; flex-direction: column; gap: calc(var(--cortex-space-xs) + var(--cortex-stripe)); }
 .synapse-composer__link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
 .synapse-composer__link-label { color: var(--cortex-threshold-bloom); }
 .synapse-composer__link-topic { color: var(--synapse-ink-quiet); }

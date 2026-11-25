@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.25.787] - Remove the unused composer actions style (task #3599)
+Remove the unused composer actions style (task #3599)
+
+web/pages/synapse/src/styles/threads.css no longer defines .synapse-composer__actions, which nothing renders: the composer has one Send button and no attach control.
+
 ## [2026.11.25.786] - Block an address-and-prefix-only Respond message and say how to get back to a kept draft
 Block an address-and-prefix-only Respond message and say how to get back to a kept draft
 
