@@ -87,7 +87,7 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
   return (
     <>
       {view === undefined && <ContentState status="unavailable" detail="No messages response is supplied for this selection." />}
-      {view !== undefined && !view.complete && <Pill tone="quiet">{view.available === undefined ? `${view.returned} messages shown, the total is not verified` : `${view.returned} of ${view.available} messages shown`}</Pill>}
+      {view !== undefined && <Pill tone="quiet">{view.available == null ? `${view.returned} messages shown, the total is not reported` : `${view.returned} of ${view.available} messages shown`}{view.complete ? "" : " · sample"}</Pill>}
       {view !== undefined && ordered.length === 0 && <ContentState status="empty" detail={`The messages response for this selection returned no messages${view.complete ? '' : ', and does not verify that there are none'}.`} />}
       {ordered.map(message => {
         const open = expanded.has(message.message_id)
