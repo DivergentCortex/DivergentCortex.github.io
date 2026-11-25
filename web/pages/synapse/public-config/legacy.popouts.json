@@ -1,0 +1,28 @@
+{
+  "example": true,
+  "meta": {
+    "advisor": { "title": "Advisor", "subtitle": "Example advisor", "note": "Illustrative data" },
+    "roadmap": { "title": "Roadmap", "subtitle": "Example project", "note": "Illustrative data" },
+    "performance": { "title": "Agent performance", "subtitle": "Example metrics", "note": "Illustrative data" },
+    "system": { "title": "System", "subtitle": "Example services", "note": "Illustrative data" },
+    "settings": { "title": "Settings", "subtitle": "Example settings", "note": "Illustrative data" },
+    "requests": { "title": "Requests and research", "subtitle": "Example records", "note": "Illustrative data" }
+  },
+  "advisor": {
+    "seat": { "status": "example", "provider": "not reported", "reach": "not connected", "last_seen": "not reported" },
+    "messages": [],
+    "attention": [{ "tone": "quiet", "meta": "Example project", "text": "This is an illustrative example." }],
+    "authority": [{ "key": "auth:read", "label": "Read and analyze" }]
+  },
+  "tabs": { "settings": [], "requests": [] },
+  "defaults": { "auth:read": false },
+  "roadmap_facts": [],
+  "system_facts": [],
+  "milestones": [],
+  "scoreboard": [],
+  "perf_cards": [{ "label": "Example metrics", "value": "not reported", "state": "idle", "detail": "Illustrative example" }],
+  "services": [],
+  "requests": [],
+  "decisions": [],
+  "max_tokens": 0
+}

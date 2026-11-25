@@ -1,0 +1,16 @@
+[
+  {
+    "project_path": "example-project",
+    "display_name": "Example project",
+    "resolved_pct": 50,
+    "blocker_count": 0,
+    "in_review_count": 1,
+    "milestones": [
+      { "milestone": "Example milestone", "resolved_pct": 50, "resolved_tasks": 1, "total_tasks": 2 }
+    ],
+    "blocking_items": [],
+    "current_work": [
+      { "task_id": 1, "status": "review", "title": "Review example work" }
+    ]
+  }
+]

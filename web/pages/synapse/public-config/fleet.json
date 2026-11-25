@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "health": { "health_status": { "overall": "unknown" } },
+  "services": { "services": [] },
+  "events": { "work_status": { "ok": true, "items": [], "returned": 0, "complete": true } },
+  "decisions": { "ok": true, "items": [], "page": 1, "available": 0, "returned": 0, "complete": true, "continuation": null }
+}

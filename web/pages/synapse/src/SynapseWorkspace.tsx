@@ -68,6 +68,7 @@ export function SynapseWorkspace() {
   }
   const health = (showcaseCaptures.fleet.health as { health_status?: { overall?: string } }).health_status?.overall
   const tray = <div className="synapse-tray">
+    {import.meta.env.MODE === 'public' && <span className="cortex-badge cortex-tone--warning">Example data, not live</span>}
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
