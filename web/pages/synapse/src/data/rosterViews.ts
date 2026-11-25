@@ -61,12 +61,78 @@ export function readOnlineRoster(captures: SynapseCaptures): OnlineRoster {
   return capturedSlice(captures, 'agents', 'roster') as OnlineRoster
 }
 
-/** The supplied detail response for one agent: its observed work and token record, and the tasks it owns or executes. */
-export interface AgentDetail { ok: boolean; agent_id: string; tokens: AgentTokens | null; tasks: { items: readonly TaskRow[]; returned: number; available?: number; complete: boolean; continuation?: number | null } }
+/** Served readiness response for one agent (`GET /api/synapse/agents?view=readiness&agent_id=`). */
+export interface AgentReadiness {
+  ok: boolean
+  ready: boolean
+  reason: string | null
+  agent_id: string | null
+  reservation_id: number | null
+  first_tool_at: string | null
+}
+
+/** The supplied detail response for one agent: its token record, readiness check and owned tasks when captured. */
+export interface AgentDetail {
+  ok: boolean
+  agent_id: string
+  tokens: AgentTokens | null
+  readiness: AgentReadiness | null
+  /** The owned-task list response (`GET /api/synapse/tasks?view=list&project_path=&owner_id=`); the route serves `total`. */
+  tasks: { items: readonly TaskRow[]; returned: number; total: number; complete: boolean; next_page?: number | null } | null
+}
 export type AgentDetails = Readonly<Record<string, AgentDetail>>
 
-/** The supplied detail responses; the post_api capture holds none, so Fleet shows that no detail is supplied. */
+function collectTokenRecords(source: unknown): readonly AgentTokens[] {
+  if (!source || typeof source !== 'object') return []
+  const items = (source as { items?: unknown }).items
+  return Array.isArray(items) ? (items as AgentTokens[]) : []
+}
+
+/** Index the served per-agent token, readiness and detail captures by their exact `agent_id` key. */
 export function readAgentDetails(captures: SynapseCaptures): AgentDetails {
-  const details = (captures.agents as Record<string, unknown>).agent_details
-  return details !== undefined && details !== null && typeof details === 'object' ? details as AgentDetails : {}
+  const agentsCapture = captures.agents as Record<string, unknown>
+  const merged: Record<string, AgentDetail> = {}
+  const existing = agentsCapture.agent_details
+  if (existing && typeof existing === 'object') {
+    for (const [id, detail] of Object.entries(existing as Record<string, AgentDetail>)) {
+      merged[id] = { ...detail, readiness: detail.readiness ?? null, tasks: detail.tasks ?? null }
+    }
+  }
+  const addTokens = (record: AgentTokens) => {
+    if (!record.agent_id) return
+    const current = merged[record.agent_id]
+    merged[record.agent_id] = {
+      ok: true,
+      agent_id: record.agent_id,
+      tokens: record,
+      readiness: current?.readiness ?? null,
+      tasks: current?.tasks ?? null,
+    }
+  }
+  for (const record of collectTokenRecords(agentsCapture.tokens)) addTokens(record)
+  const tokensByProject = agentsCapture.tokens_by_project
+  if (tokensByProject && typeof tokensByProject === 'object') {
+    for (const slice of Object.values(tokensByProject as Record<string, unknown>)) {
+      for (const record of collectTokenRecords(slice)) addTokens(record)
+    }
+  }
+  const addReadiness = (slice: unknown) => {
+    if (!slice || typeof slice !== 'object') return
+    const readiness = slice as AgentReadiness
+    if (!readiness.agent_id) return
+    const current = merged[readiness.agent_id]
+    merged[readiness.agent_id] = {
+      ok: true,
+      agent_id: readiness.agent_id,
+      tokens: current?.tokens ?? null,
+      readiness,
+      tasks: current?.tasks ?? null,
+    }
+  }
+  addReadiness(agentsCapture.readiness)
+  const readinessByProject = agentsCapture.readiness_by_project
+  if (readinessByProject && typeof readinessByProject === 'object') {
+    for (const slice of Object.values(readinessByProject as Record<string, unknown>)) addReadiness(slice)
+  }
+  return merged
 }
