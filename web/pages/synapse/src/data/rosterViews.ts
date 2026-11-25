@@ -1,6 +1,5 @@
 import type { AgentRow, AgentTokens } from '../boards/FleetBoard'
 import type { TaskRow } from '../tasks/types'
-import { type FleetFilter } from '../boards/fleetFilter'
 import { capturedSlice, type SynapseCaptures } from './slices'
 
 /** One supplied roster response for one set of request parameters, with the project groups the response carries. */
@@ -9,7 +8,7 @@ export interface RosterView { ok: boolean; groups: readonly RosterGroup[]; retur
 export type RosterViews = Readonly<Record<string, RosterView>>
 
 /** The capture key for a roster call: its request parameters, in a fixed order. */
-export function rosterViewKey(activity: FleetFilter, project_path: string | null): string {
+export function rosterViewKey(activity: string, project_path: string | null): string {
   return `activity=${activity}` + (project_path ? `&project_path=${project_path}` : '')
 }
 
