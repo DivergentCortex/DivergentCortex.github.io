@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.25.785] - DESIGN.md describes the global Advisor composer as built (task #3599)
+DESIGN.md describes the global Advisor composer as built (task #3599)
+
+docs/DESIGN.md states that the Advisor is one global role with no project, that its composer sends to all live advisor seats, that each area without a served global read names that read, and that Attach screenshot, Show threads and Respond are absent from the Advisor. The Foundation recessed-well consumer list no longer names IconTip, which is archived.
+
 ## [2026.11.25.784] - Record the Respond dialog's correlation, Show threads and addressing behaviour in DESIGN.md
 Record the Respond dialog's correlation, Show threads and addressing behaviour in DESIGN.md
 
