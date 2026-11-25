@@ -1,0 +1,62 @@
+import { SYSTEM_DESTINATION, SYSTEM_KIND } from './respondPayload'
+import type { ThreadMessage } from './ThreadMessages'
+
+export type Correlation = 'this' | 'none' | 'other'
+
+export const KIND_VALUES: readonly string[] = ['steering', 'proposal', 'decision', 'critique', 'question']
+
+/** What the operator has chosen and written in one Respond dialog. */
+export interface RespondDraft {
+  destination: string
+  correlation: Correlation
+  chosenKey: string
+  kind: string
+  topicDraft: string
+  body: string
+}
+
+/** A message reference is accepted only inside its own project, so another destination cannot reply to this thread. */
+export const canReferenceSource = (source: ThreadMessage | null, destination: string) =>
+  source !== null && source.project_path === destination
+
+export const linkedCorrelation = (source: ThreadMessage | null, draft: Pick<RespondDraft, 'correlation' | 'destination'>): Correlation =>
+  draft.correlation === 'this' && !canReferenceSource(source, draft.destination) ? 'none' : draft.correlation
+
+const replyPrefix = (source: ThreadMessage | null) => source === null ? '' : `Re #${source.message_id}: `
+
+/** What the kind, topic and message start as. A reply starts from its source; general steering starts from nothing. */
+function startingFields(source: ThreadMessage | null, linked: Correlation) {
+  if (source === null || linked === 'none') return { kind: SYSTEM_KIND, topicDraft: '', prefix: '' }
+  const kind = source.kind !== null && KIND_VALUES.includes(source.kind) ? source.kind : SYSTEM_KIND
+  return { kind, topicDraft: source.topic ?? '', prefix: replyPrefix(source) }
+}
+
+export function initialDraft(source: ThreadMessage | null, project_path: string | null): RespondDraft {
+  const destination = project_path ?? SYSTEM_DESTINATION
+  const correlation: Correlation = source === null ? 'none' : 'this'
+  const start = startingFields(source, linkedCorrelation(source, { correlation, destination }))
+  return { destination, correlation, chosenKey: '', kind: start.kind, topicDraft: start.topicDraft, body: start.prefix }
+}
+
+/** Change the destination or correlation. A field still at its starting value follows the change; an edited field stays. */
+export function relink(source: ThreadMessage | null, draft: RespondDraft, change: Partial<Pick<RespondDraft, 'destination' | 'correlation'>>): RespondDraft {
+  const next = { ...draft, ...change }
+  const from = startingFields(source, linkedCorrelation(source, draft))
+  const to = startingFields(source, linkedCorrelation(source, next))
+  const written = from.prefix !== '' && draft.body.startsWith(from.prefix) ? draft.body.slice(from.prefix.length) : draft.body
+  return {
+    ...next,
+    kind: draft.kind === from.kind ? to.kind : draft.kind,
+    topicDraft: draft.topicDraft === from.topicDraft ? to.topicDraft : draft.topicDraft,
+    body: from.prefix === to.prefix ? draft.body : written.startsWith(to.prefix) ? written : to.prefix + written,
+  }
+}
+
+/** Why the draft cannot be prepared yet, or null when it can. The reply prefix or the address alone is not a message. */
+export function blockedReason(source: ThreadMessage | null, draft: RespondDraft, threadChosen: boolean, topic: string): string | null {
+  if (linkedCorrelation(source, draft) === 'other' && !threadChosen) return 'Choose a thread to link to'
+  if (topic === '') return 'Name the topic'
+  const written = draft.body.trim()
+  const empty = written === '' || written === replyPrefix(source).trim() || written.toLowerCase() === SYSTEM_DESTINATION
+  return empty ? 'Write a message' : null
+}

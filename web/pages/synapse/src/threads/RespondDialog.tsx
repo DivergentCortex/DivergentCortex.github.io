@@ -5,6 +5,7 @@ import { showcaseCaptures } from '../data/showcaseData'
 import { readThreadTopics } from '../data/threadTopics'
 import { RespondForm, type RespondProject } from './RespondForm'
 import { RespondResult } from './RespondResult'
+import type { RespondDraft } from './respondDraft'
 import type { RespondPayload } from './respondPayload'
 import type { RespondRequest } from './useRespondDialog'
 import '../styles/respond.css'
@@ -17,11 +18,12 @@ interface RespondDialogProps {
   /** The served active projects, or null when the list is not supplied. */
   projects: readonly RespondProject[] | null
   onClose: () => void
-  onShowTopic: (project_path: string, topic: string) => void
+  canShowTopic: (project_path: string, topic: string) => boolean
+  onShowTopic: (project_path: string, topic: string, draft: RespondDraft) => void
 }
 
 /** Compose a reply or a steering message, then show the exact payload as a showcase action. */
-export function RespondDialog({ request, returnFocus, projects, onClose, onShowTopic }: RespondDialogProps) {
+export function RespondDialog({ request, returnFocus, projects, onClose, canShowTopic, onShowTopic }: RespondDialogProps) {
   const [prepared, setPrepared] = useState<RespondPayload | null>(null)
   const [editing, setEditing] = useState(true)
   const { source } = request
@@ -34,8 +36,8 @@ export function RespondDialog({ request, returnFocus, projects, onClose, onShowT
   }
 
   return <Dialog open={request.open} onClose={onClose} title={title} returnFocus={returnFocus} className="synapse-respond">
-    <RespondForm hidden={!editing} source={source} initialProject={request.project_path} projects={projects} threadTopics={threadTopics}
-      onPrepare={prepare} onCancel={onClose} onShowTopic={(project_path, topic) => { onClose(); onShowTopic(project_path, topic) }} />
+    <RespondForm hidden={!editing} source={source} initialProject={request.project_path} keptDraft={request.draft} projects={projects} threadTopics={threadTopics}
+      onPrepare={prepare} onCancel={onClose} canShowTopic={canShowTopic} onShowTopic={onShowTopic} />
     {!editing && prepared !== null && <RespondResult payload={prepared} onEdit={() => setEditing(true)} onClose={onClose} />}
   </Dialog>
 }

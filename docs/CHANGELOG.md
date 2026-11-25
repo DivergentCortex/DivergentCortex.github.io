@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.25.784] - Record the Respond dialog's correlation, Show threads and addressing behaviour in DESIGN.md
+Record the Respond dialog's correlation, Show threads and addressing behaviour in DESIGN.md
+
+## [2026.11.25.783] - Fix the Respond dialog's Show threads, correlation defaults, empty replies, @system addressing and edit focus
+Fix the Respond dialog's Show threads, correlation defaults, empty replies, @system addressing and edit focus
+
+Show threads is disabled, with the reason, when no messages response is supplied for the chosen topic. When it does navigate, the draft is kept for the same Respond or Steer control and focus moves to the topic filter chip. Choosing no correlation (directly or by changing destination) sets kind to steering and clears the untouched topic and reply prefix; a reply holding only the prefix or @system cannot be prepared. A broadcast body carries @system alone on its first line unless it already does. Edit message returns focus to the Message field. The workspace reads topics through the shared topics reader. Draft rules live in threads/respondDraft.ts.
+
 ## [2026.11.25.782] - Synapse leaderboard agent names wrap in full on a narrow screen (task #3599)
 ### Synapse leaderboard agent names wrap in full on a narrow screen (task #3599)
 
