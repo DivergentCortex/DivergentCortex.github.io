@@ -21,7 +21,7 @@ export interface ProjectRoster extends OnlineRoster { group_counts?: readonly { 
 export type RosterByProject = Readonly<Record<string, ProjectRoster>>
 
 /** The served activity group that marks a working seat; the page reads the served value and infers nothing from time or work. */
-const WORKING_GROUP = 'active'
+export const WORKING_GROUP = 'active'
 export const isWorking = (agent: AgentRow): boolean => agent.activity_group === WORKING_GROUP
 
 /** The served count of a project's working seats, or null when the response carries no group counts. */

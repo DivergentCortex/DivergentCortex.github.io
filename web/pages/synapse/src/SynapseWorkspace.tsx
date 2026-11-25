@@ -4,7 +4,7 @@ import { OverviewModal } from '../../../../foundation/frontend/src/core/componen
 import { Button } from '../../../../foundation/frontend/src/core/components/Button'
 import { ErrorBoundary } from '../../../../foundation/frontend/src/core/components/ErrorBoundary'
 import { RadioGroup } from '../../../../foundation/frontend/src/core/components/FormControls'
-import { StatusIcon } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { StatusIcon, type StatusKey } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import site from '../../../config/site.json'
 import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
 import type { ThreadMessage } from './threads/ThreadMessages'
@@ -15,7 +15,7 @@ import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
 import { readActiveProjects } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
-import { readAgentDetails, readOnlineRoster, readRosterViews } from './data/rosterViews'
+import { readAgentDetails, readOnlineRoster, readRosterViews, WORKING_GROUP } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
@@ -28,7 +28,8 @@ import './SynapseWorkspace.css'
 
 const NOT_REPORTED = String.fromCodePoint(0x2014)
 const projectLabel = (project_path: string) => project_path.split('/').pop() ?? project_path
-const watchBarLabels = showcasePageConfig.strings.fleet.watch_bar
+/** The served group names the status icon set draws; any other served group name is shown without an icon. */
+const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
 const roster = readOnlineRoster(showcaseCaptures)
 const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
@@ -95,7 +96,7 @@ export function SynapseWorkspace() {
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name ?? projectLabel(project.project_path)}</span>
               </button>
-              <span className="cortex-watch-project__states">{(['working', 'stalled', 'idle'] as const).map(status => { const served = project.group_counts.find(group => group.activity_group === status); if (!served) return null; const label = watchBarLabels[status]; return <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? projectLabel(project.project_path)}`} title={`${label} agents: ${served.count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: status }, null)}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{served.count}</span><span className="cortex-watch-project__state-label">{label}</span></button> })}</span>
+              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name ?? projectLabel(project.project_path)}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: activity_group === WORKING_GROUP ? 'working' : 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
             </div>)}
           </nav>
           {projects.length === 0 && <p className="cortex-overview__empty">No project with working agents is supplied by this capture.</p>}
