@@ -13,13 +13,51 @@ export function rosterViewKey(activity: FleetFilter, project_path: string | null
   return `activity=${activity}` + (project_path ? `&project_path=${project_path}` : '')
 }
 
-export function readRosterViews(captures: SynapseCaptures): RosterViews {
-  const views = (captures.agents as Record<string, unknown>).roster_views
-  return views !== undefined && views !== null && typeof views === 'object' ? views as RosterViews : {}
-}
-
 /** The captured roster read: Synapse answered with online seats only (`only_online=true`). */
 export interface OnlineRoster { ok: boolean; items: readonly AgentRow[]; returned?: number; available?: number; complete: boolean }
+
+/** One served roster response for one project, with the served counts of its seats per activity group. */
+export interface ProjectRoster extends OnlineRoster { group_counts?: readonly { activity_group: string; count: number }[] }
+export type RosterByProject = Readonly<Record<string, ProjectRoster>>
+
+/** The served activity group that marks a working seat; the page reads the served value and infers nothing from time or work. */
+const WORKING_GROUP = 'active'
+export const isWorking = (agent: AgentRow): boolean => agent.activity_group === WORKING_GROUP
+
+/** The served count of a project's working seats, or null when the response carries no group counts. */
+export function workingCount(roster: ProjectRoster): number | null {
+  return roster.group_counts?.find(group => group.activity_group === WORKING_GROUP)?.count ?? null
+}
+
+/** The served `roster_by_project` responses, keyed by project path; an absent slice is an empty record, not a substitute. */
+export function readRosterByProject(captures: SynapseCaptures): RosterByProject {
+  const served = (captures.agents as Record<string, unknown>).roster_by_project
+  return served !== undefined && served !== null && typeof served === 'object' ? served as RosterByProject : {}
+}
+
+/**
+ * The roster responses Fleet and the lanes read, keyed by request parameters. A served `roster_views` is used as served;
+ * otherwise each served per-project roster is keyed as that project's `all` response and, when it carries a served working
+ * count, as its `working` response holding the seats the served activity group marks working.
+ */
+export function readRosterViews(captures: SynapseCaptures): RosterViews {
+  const served = (captures.agents as Record<string, unknown>).roster_views
+  if (served !== undefined && served !== null && typeof served === 'object') return served as RosterViews
+  const list = (captures.projects as Record<string, unknown>).list as { projects?: readonly { project_path: string; display_name: string | null }[] } | undefined
+  const names = new Map((list?.projects ?? []).map(project => [project.project_path, project.display_name] as const))
+  const views: Record<string, RosterView> = {}
+  for (const [project_path, response] of Object.entries(readRosterByProject(captures))) {
+    const display_name = names.get(project_path) ?? null
+    if (response.returned !== undefined) {
+      views[rosterViewKey('all', project_path)] = { ok: response.ok, groups: [{ project_path, display_name, items: response.items }], returned: response.returned, available: response.available, complete: response.complete }
+    }
+    const working = workingCount(response)
+    if (working !== null) {
+      views[rosterViewKey('working', project_path)] = { ok: response.ok, groups: [{ project_path, display_name, items: response.items.filter(isWorking) }], returned: working, available: working, complete: response.complete }
+    }
+  }
+  return views
+}
 
 export function readOnlineRoster(captures: SynapseCaptures): OnlineRoster {
   return capturedSlice(captures, 'agents', 'roster') as OnlineRoster

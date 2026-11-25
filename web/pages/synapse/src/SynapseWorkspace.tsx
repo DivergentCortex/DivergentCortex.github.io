@@ -7,12 +7,13 @@ import { RadioGroup } from '../../../../foundation/frontend/src/core/components/
 import { StatusIcon } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import site from '../../../config/site.json'
 import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
-import type { ThreadMessageResponse } from './threads/ThreadMessages'
+import type { ThreadMessage } from './threads/ThreadMessages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
-import { readCopyProjection, readMessageViews } from './data/messageViews'
+import { messageViewKey, readCopyProjection, readMessageViews } from './data/messageViews'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
-import { FleetBoard } from './boards/FleetBoard'
+import { FleetBoard, type AgentRow } from './boards/FleetBoard'
+import { readActiveProjects } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
 import { readAgentDetails, readOnlineRoster, readRosterViews } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
@@ -25,16 +26,15 @@ import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from '
 import { PopoutFoot } from './popouts/PopoutFoot'
 import './SynapseWorkspace.css'
 
-interface ProjectRow { project_path: string; display_name: string | null; project_color?: string; active_agents: number | null; demo_status?: Partial<Record<'working' | 'stalled' | 'idle', number>> | null }
 const NOT_REPORTED = String.fromCodePoint(0x2014)
 const projectLabel = (project_path: string) => project_path.split('/').pop() ?? project_path
 const watchBarLabels = showcasePageConfig.strings.fleet.watch_bar
 const roster = readOnlineRoster(showcaseCaptures)
 const rosterViews = readRosterViews(showcaseCaptures)
 const agentDetails = readAgentDetails(showcaseCaptures)
-/** The capture holds no supplied active-projects response, so the strip renders its unavailable state. */
-const projects: ProjectRow[] = []
-const messageResponse = showcaseCaptures.messages.messages as ThreadMessageResponse
+/** The projects whose served roster response lists working seats; the buttons, the lanes and the composer read this list. */
+const projects = readActiveProjects(showcaseCaptures)
+const NO_MESSAGES: readonly ThreadMessage[] = []
 const copyProjection = readCopyProjection(showcaseCaptures)
 const threadViews = readMessageViews(showcaseCaptures)
 const topics = (showcaseCaptures.messages.topics as { topics: { project_path: string; topic: string; last_used_at: string | null }[] }).topics
@@ -59,16 +59,22 @@ export function SynapseWorkspace() {
   const [task, setTask] = useState<TaskRow | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [fleetScope, setFleetScope] = useState<FleetScope | null>(null)
+  const [fleetAgent, setFleetAgent] = useState<AgentRow | null>(null)
   const threads = useThreadSelection(copyProjection)
+  const shown = threadViews[messageViewKey(threads.filter, threads.order, project_path, threads.topic)]
   function openPage(id: string) {
     if (id === 'watch') { setModal(null); return }
-    if (id === 'fleet') setFleetScope(null)
+    if (id === 'fleet') { setFleetScope(null); setFleetAgent(null) }
     setTask(null)
     setModal(id)
   }
+  function openProjectFleet(scope: FleetScope, agent: AgentRow | null) {
+    setFleetScope(scope)
+    setFleetAgent(agent)
+    setModal('fleet')
+  }
   const health = (showcaseCaptures.fleet.health as { health_status?: { overall?: string } }).health_status?.overall
   const tray = <div className="synapse-tray">
-    {import.meta.env.MODE === 'public' && <span className="cortex-badge cortex-tone--warning">Example data, not live</span>}
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
@@ -89,14 +95,15 @@ export function SynapseWorkspace() {
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name ?? projectLabel(project.project_path)}</span>
               </button>
-              <span className="cortex-watch-project__states">{(['working', 'stalled', 'idle'] as const).map(status => { const label = watchBarLabels[status]; return <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? projectLabel(project.project_path)}`} title={`${label} agents: ${project.demo_status?.[status] ?? 'not supplied'}`} onClick={() => { setFleetScope({ project_path: project.project_path, activity: status }); setModal('fleet') }}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{project.demo_status?.[status] ?? NOT_REPORTED}</span><span className="cortex-watch-project__state-label">{label}</span></button> })}</span>
+              <span className="cortex-watch-project__states">{(['working', 'stalled', 'idle'] as const).map(status => { const label = watchBarLabels[status]; return <button key={status} type="button" className="cortex-watch-project__state" data-tone={status === 'working' ? 'ok' : status === 'stalled' ? 'warning' : 'quiet'} aria-label={`${label} agents in ${project.display_name ?? projectLabel(project.project_path)}`} title={`${label} agents: ${project.demo_status?.[status] ?? 'not supplied'}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: status }, null)}><StatusIcon status={status} /><span className="cortex-watch-stat__number">{project.demo_status?.[status] ?? NOT_REPORTED}</span><span className="cortex-watch-project__state-label">{label}</span></button> })}</span>
             </div>)}
           </nav>
-          {projects.length === 0 && <p className="cortex-overview__empty">Projects with active agents are not supplied by this capture.</p>}
+          {projects.length === 0 && <p className="cortex-overview__empty">No project with working agents is supplied by this capture.</p>}
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
-        {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={messageResponse.items}
-          projects={projects} topics={topics} openFleet={() => openPage('fleet')} onShowProject={setProjectPath} /> : <ProjectLanes projects={projects} rosterViews={rosterViews} messageViews={threadViews} onOpen={path => { setProjectPath(path); setView('stream') }} />}
+        {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
+          projects={projects} topics={topics} openFleet={() => openPage('fleet')} onShowProject={setProjectPath} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}
+          onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'working' }, agent)} />}
       </div>
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={() => { setModal(null); setTask(null) }}
@@ -107,7 +114,7 @@ export function SynapseWorkspace() {
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
-        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
+        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
