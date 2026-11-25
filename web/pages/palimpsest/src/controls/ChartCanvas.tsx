@@ -8,7 +8,7 @@ interface EChartsInstance {
   dispose: () => void
   isDisposed: () => boolean
   off: (event: string) => void
-  on: (event: string, handler: (params: { name?: string; seriesName?: string; data?: unknown }) => void) => void
+  on: (event: string, handler: (params: { name?: string; seriesName?: string; data?: unknown; dataIndex?: number }) => void) => void
 }
 
 interface EChartsGlobal {
@@ -27,7 +27,7 @@ interface ChartCanvasProps {
   spec: ChartOrModalSpec | null
   mini?: boolean
   style?: CSSProperties
-  onPointClick?: (point: { name?: string; series?: string; data?: unknown }) => void
+  onPointClick?: (point: { name?: string; series?: string; data?: unknown; dataIndex?: number }) => void
 }
 
 export function ChartCanvas({ spec, mini = false, style, onPointClick }: ChartCanvasProps) {
@@ -44,7 +44,7 @@ export function ChartCanvas({ spec, mini = false, style, onPointClick }: ChartCa
     if (!el || !spec || !CHART_KINDS.has(spec.kind)) return
     if (spec.kind === 'calendar' && !(spec.points && spec.points.length > 0)) return
     if (spec.kind === 'sankey' && !(spec.links && spec.links.length > 0)) return
-    if ((spec.kind === 'area' || spec.kind === 'hstack') && !(spec.series && spec.series.length > 0)) return
+    if ((spec.kind === 'area' || spec.kind === 'hstack') && !(spec.series?.length || spec.usageLaneRows?.length)) return
     if (spec.kind === 'hbars' && !(spec.cats && spec.cats.length > 0)) return
     if (spec.kind === 'rose' && !(spec.items && spec.items.length > 0)) return
 
@@ -71,7 +71,7 @@ export function ChartCanvas({ spec, mini = false, style, onPointClick }: ChartCa
       chart.setOption(buildChartOption(spec, mini), true)
       chart.off('click')
       chart.on('click', params => {
-        clickRef.current?.({ name: params.name, series: params.seriesName, data: params.data })
+        clickRef.current?.({ name: params.name, series: params.seriesName, data: params.data, dataIndex: params.dataIndex })
       })
       if (typeof ResizeObserver !== 'undefined') {
         observer = new ResizeObserver(() => {

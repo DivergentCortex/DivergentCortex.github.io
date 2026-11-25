@@ -110,9 +110,23 @@ function hstackTooltip(point: unknown, spec: ChartOrModalSpec, formatValue: (v: 
     `</div>`
 }
 
-export function buildChartOption(spec: ChartOrModalSpec, mini: boolean): Record<string, unknown> {
+export function buildChartOption(input: ChartOrModalSpec, mini: boolean): Record<string, unknown> {
+  const laneRows = input.usageLaneRows
+  const spec: ChartOrModalSpec = laneRows ? {
+    ...input,
+    cats: laneRows[0]?.local_dates ?? [],
+    series: laneRows.map((row, index) => ({
+      name: row.usage_lane,
+      color: PAL[index % PAL.length],
+      data: row.tracked_tokens_series,
+    })),
+  } : input
+  const selected: Record<string, boolean> = {}
+  if (laneRows && input.hiddenUsageLanes) {
+    for (const row of laneRows) selected[row.usage_lane] = !input.hiddenUsageLanes[row.usage_lane]
+  }
   const formatter = spec.fmt ?? formatTokens
-  const legend = mini ? { show: false } : { type: 'scroll', bottom: 0, left: 0 }
+  const legend = mini ? { show: false } : { type: 'scroll', bottom: 0, left: 0, selected }
   const grid = mini
     ? { left: 0, right: 0, top: 4, bottom: 0 }
     : { containLabel: true, left: '1%', right: '3%', top: 34, bottom: 40 }

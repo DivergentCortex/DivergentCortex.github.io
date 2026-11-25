@@ -1,4 +1,4 @@
-import type { ChartOrModalSpec, UsageDayModelRow } from '../data/types'
+import type { CaptureEnvelope, ChartOrModalSpec, UsageDayModelRow } from '../data/types'
 import { formatTokens, NOT_REPORTED, T } from '../format/format'
 
 type ChartPoint = { name?: string; series?: string; data?: unknown }
@@ -15,18 +15,12 @@ function missingDrill(title: string, label: string, harness: string): ChartOrMod
   }
 }
 
-/** The served models of one day, in the order the day-models response carries them. */
-export function dayModels(rows: readonly UsageDayModelRow[], help: string) {
+export function dayModelsByDate(captures: Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>>, help: string) {
   return (point: ChartPoint): ChartOrModalSpec => {
     const day = point.name ?? NOT_REPORTED
-    const served: UsageDayModelRow[] = []
-    for (const row of rows) if (row.local_date === point.name) served.push(row)
-    if (served.length === 0) return missingDrill(`${day} · models`, 'models for selected day', 'ranked-bar-drill · level')
-    const cats: string[] = []
-    const values: (number | null)[] = []
-    for (const row of served) {
-      cats.push(row.exact_model ?? NOT_REPORTED)
-      values.push(row.tracked_tokens)
+    const capture = captures[day]
+    if (!capture || capture.error || !Array.isArray(capture.rows)) {
+      return missingDrill(`${day} · models`, 'models for selected day', 'ranked-bar-drill · level')
     }
     return {
       kind: 'hbars',
@@ -37,13 +31,53 @@ export function dayModels(rows: readonly UsageDayModelRow[], help: string) {
       help,
       harness: 'ranked-bar-drill · level',
       range: day,
-      cats,
-      values,
-      returned: served[0].day_models,
+      cats: capture.rows.map(row => row.exact_model ?? NOT_REPORTED),
+      values: capture.rows.map(row => row.tracked_tokens),
+      returned: capture.returned ?? null,
+      available: capture.available ?? null,
+      complete: capture.complete ?? null,
     }
   }
 }
 
-export function projectDaily(point: ChartPoint): ChartOrModalSpec {
-  return missingDrill(`${point.name ?? NOT_REPORTED} · daily tokens`, 'daily series for selected project', 'area-trend-drill · level')
+export interface ProjectDailyRow {
+  project: string | null
+  is_unattributed: boolean
+  is_remainder: boolean
+  top_projects: number | null
+  local_date: string
+  tracked_tokens: number | null
+  from_date: string
+  to_date: string
+  day_contributing_rows: number | null
+  day_tracked_token_rows: number | null
+}
+
+export function projectDaily(
+  projects: readonly import('../data/types').ProjectUsageRow[],
+  captures: Readonly<Record<string, CaptureEnvelope<ProjectDailyRow>>>,
+) {
+  return (point: ChartPoint & { dataIndex?: number }): ChartOrModalSpec => {
+    const title = `${point.name ?? NOT_REPORTED} · daily tokens`
+    const project = point.dataIndex == null ? undefined : projects[point.dataIndex]
+    const key = project?.is_remainder ? 'remainder' : project?.is_unattributed ? 'unattributed' :
+      project?.project != null ? `project:${project.project}` : null
+    const capture = key == null ? undefined : captures[key]
+    if (!capture || capture.error || !Array.isArray(capture.rows)) {
+      return missingDrill(title, 'daily series for selected project', 'area-trend-drill · level')
+    }
+    return {
+      kind: 'area',
+      sig: `project-daily:${key}`,
+      title,
+      units: 'tokens',
+      help: 'Daily tracked tokens for the selected project and captured range.',
+      harness: 'area-trend-drill · level',
+      cats: capture.rows.map(row => row.local_date),
+      series: [{ name: 'tracked_tokens', color: T.luminous, data: capture.rows.map(row => row.tracked_tokens) }],
+      returned: capture.returned ?? null,
+      available: capture.available ?? null,
+      complete: capture.complete ?? null,
+    }
+  }
 }

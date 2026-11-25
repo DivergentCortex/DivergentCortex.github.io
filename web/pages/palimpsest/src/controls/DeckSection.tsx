@@ -234,7 +234,7 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false }
                         ariaLabel={`${n.label}: ${n.value}`}
                       >
                         <span style={{ fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)', overflowWrap: 'anywhere' }}>{n.label}</span>
-                        <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 'var(--cortex-text-body)', fontVariantNumeric: 'tabular-nums', color: n.color }}>{n.value}</span>
+                        <span tabIndex={0} style={{ minWidth: 0, maxHeight: '6em', overflow: 'auto', overflowWrap: 'anywhere', fontSize: 'var(--cortex-text-body)', fontVariantNumeric: 'tabular-nums', color: n.color }}>{n.value}</span>
                       </RecessedWell>
                     ))}
                   </div>
