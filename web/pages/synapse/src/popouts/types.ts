@@ -1,22 +1,13 @@
-/** The Advisor view's configuration, with the keys written in config/legacy.popouts.json. */
-
-export interface AdvisorSeat { status: string; provider: string; reach: string; last_seen: string }
-
-export interface AdvisorAttention { tone: string; meta: string; text: string }
-
-export interface AdvisorAuthority { key: string; label: string }
-
-export interface AdvisorConfig {
-  seat: AdvisorSeat
-  attention: readonly AdvisorAttention[]
-  authority: readonly AdvisorAuthority[]
-}
-
 /** One recorded decision, with the keys of the fleet decisions response. */
 export interface FleetDecision {
   decision_id: number
+  project_path: string | null
   author_id: string | null
   decision_text: string
+  rationale: string | null
+  consequences: string | null
+  source_message_id: number | null
+  created_at: string | null
 }
 
 export interface FleetDecisionsResponse {

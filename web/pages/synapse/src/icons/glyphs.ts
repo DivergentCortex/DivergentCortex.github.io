@@ -1,30 +1,23 @@
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import type { IconTipTone } from './IconTip'
 
-/** The icon that stands in for each Agent performance summary card caption, keyed by the served card label. */
-export const performanceCardIcons: Readonly<Record<string, { utility: string; tone: IconTipTone }>> = {
-  'tasks resolved, measured': { utility: 'complete', tone: 'violet' },
-  'output tokens per resolved task': { utility: 'tokens', tone: 'frost' },
-  'output with no task': { utility: 'noCapture', tone: 'quiet' },
-  'coding specialists ranked': { utility: 'builder', tone: 'violet' },
-  'segments still measuring': { utility: 'queue', tone: 'violet' },
-}
-
-/** Agent performance leaderboard column icons, in column order. The tip is the column wording. */
-export const leaderboardColumns: readonly { tip: string; utility?: string; status?: StatusKey }[] = [
-  { tip: 'agent', utility: 'agent' },
-  { tip: 'output tokens per resolved task', utility: 'tokens' },
-  { tip: 'resolved', utility: 'complete' },
-  { tip: 'first-review pass', utility: 'reviewer' },
-  { tip: 'median time held', utility: 'history' },
-  { tip: 'no-task output', utility: 'noCapture' },
-  { tip: 'rework', status: 'rework' },
+/**
+ * The Agent performance summary cards: the visible name, its help entry and the icon beside the name.
+ */
+export const performanceCards: readonly { label: string; help: string; utility: string }[] = [
+  { label: 'tasks resolved, measured', help: 'perf_card_resolved', utility: 'complete' },
+  { label: 'output tokens per resolved task', help: 'perf_card_output', utility: 'tokens' },
+  { label: 'output with no task', help: 'perf_card_no_task', utility: 'noCapture' },
+  { label: 'coding specialists ranked', help: 'perf_card_agents', utility: 'builder' },
+  { label: 'segments still measuring', help: 'perf_card_waiting', utility: 'queue' },
 ]
 
-/** A served card state mapped to the Foundation status icon and tone that show it. */
-export const cardStateIcons: Readonly<Record<string, { status: StatusKey; tone: IconTipTone }>> = {
-  ok: { status: 'completed', tone: 'ok' },
-  idle: { status: 'idle', tone: 'quiet' },
-  warning: { status: 'attention', tone: 'warning' },
-  critical: { status: 'blocked', tone: 'critical' },
-}
+/** Agent performance leaderboard columns, in column order: the visible name, its help entry and the icon beside it. */
+export const leaderboardColumns: readonly { label: string; help: string; utility?: string; status?: StatusKey }[] = [
+  { label: 'agent', help: 'perf_col_agent', utility: 'agent' },
+  { label: 'output tokens per resolved task', help: 'perf_col_output', utility: 'tokens' },
+  { label: 'resolved', help: 'perf_col_resolved', utility: 'complete' },
+  { label: 'first-review pass', help: 'perf_col_first_pass', utility: 'reviewer' },
+  { label: 'median time held', help: 'perf_col_held', utility: 'history' },
+  { label: 'no-task output', help: 'perf_col_no_task', utility: 'noCapture' },
+  { label: 'rework', help: 'perf_col_rework', status: 'rework' },
+]

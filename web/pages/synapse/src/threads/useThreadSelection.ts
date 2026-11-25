@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { CopyProjection } from '../data/messageViews'
 import type { ThreadFilter, ThreadOrder } from './ThreadControls'
-import type { ThreadMessage } from './ThreadMessages'
 
 const NO_IDS: readonly number[] = []
 
@@ -9,12 +8,11 @@ const NO_IDS: readonly number[] = []
 export interface HandoffCounts { sent: number | null; unsent: number | null; unread: string | null }
 const NO_COUNTS: HandoffCounts = { sent: null, unsent: null, unread: null }
 
-/** The selection and hand-off state of one thread list: what is filtered, staged, sent, unsent, unread and replied to. The sent, unsent and unread buckets start as the supplied copy projection lists them; a list with no projection starts with empty buckets. */
+/** The selection and hand-off state of one thread list: what is filtered, staged, sent, unsent and unread. The sent, unsent and unread buckets start as the supplied copy projection lists them; a list with no projection starts with empty buckets. */
 export function useThreadSelection(projection: CopyProjection | null) {
   const [filter, setFilter] = useState<ThreadFilter>('all')
   const [order, setOrder] = useState<ThreadOrder>('newest')
   const [topic, setTopic] = useState<string | null>(null)
-  const [reply, setReply] = useState<ThreadMessage | null>(null)
   const [staged, setStaged] = useState<ReadonlySet<number>>(() => new Set())
   const [sent, setSent] = useState<ReadonlySet<number>>(() => new Set(projection?.sent_message_ids ?? NO_IDS))
   const [unsent, setUnsent] = useState<ReadonlySet<number>>(() => new Set(projection?.unsent_message_ids ?? NO_IDS))
@@ -58,7 +56,7 @@ export function useThreadSelection(projection: CopyProjection | null) {
   const clearStaged = () => setStaged(new Set())
 
   return {
-    filter, setFilter, order, setOrder, topic, setTopic, reply, setReply,
+    filter, setFilter, order, setOrder, topic, setTopic,
     staged, sent, unsent, unread, read, counts,
     stage, copied, markRead, resetSent: unsend, clearStaged,
   }

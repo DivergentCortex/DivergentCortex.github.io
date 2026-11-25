@@ -21,14 +21,14 @@ import { readAgentDetails, readOnlineRoster, readRosterViews } from './data/rost
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
-import { AdvisorView } from './popouts/AdvisorView'
-import { readAdvisor, readAdvisorMeta } from './popouts/readers/advisorReader'
-import { RoadmapFoot, RoadmapView } from './popouts/RoadmapView'
+import { AdvisorSubtitle, AdvisorView } from './popouts/AdvisorView'
+import { readAdvisorMeta } from './popouts/readers/advisorReader'
+import { RoadmapView } from './popouts/RoadmapView'
+import { CardHelpButton } from './help/CardHelp'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
 import './SynapseWorkspace.css'
 
-const NOT_REPORTED = String.fromCodePoint(0x2014)
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
 const roster = readOnlineRoster(showcaseCaptures)
@@ -117,14 +117,14 @@ export function SynapseWorkspace() {
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={() => { setModal(null); setTask(null) }}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
-        subtitle={modal === 'advisor' ? <><span className="cortex-badge cortex-tone--ok">● {readAdvisor().seat.status}</span> {readAdvisorMeta().subtitle}</> : modal === 'roadmap' ? NOT_REPORTED : modal === 'requests' ? showcasePageConfig.popouts.meta.requests.subtitle : modal === 'performance' ? showcasePageConfig.popouts.meta.performance.subtitle : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
+        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? showcasePageConfig.popouts.meta.requests.subtitle : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
-        footer={modal === 'roadmap' ? <RoadmapFoot /> : modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
+        footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
         {modal === 'tasks' && <TaskBoard initialTask={task} />}
         {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
-        {modal === 'performance' && <PerformanceBoard items={(showcaseCaptures.agents.scoreboard as Parameters<typeof PerformanceBoard>[0] extends { items: infer T } ? { items: T } : never).items} cards={showcasePageConfig.popouts.perf_cards} />}
+        {modal === 'performance' && <PerformanceBoard />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {modal === 'roadmap' && <RoadmapView />}

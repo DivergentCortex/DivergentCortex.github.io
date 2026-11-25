@@ -1,15 +1,9 @@
-import { useState } from 'react'
-import { Feed, FeedItem, Pill, type SurfaceTone } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
-import { Toggle } from '../../../../../foundation/frontend/src/core/components/FormControls'
-import { FactWell } from '../../../../../foundation/frontend/src/core/components/OverviewModal'
+import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import '../styles/popouts.css'
-import { messageViewKey, readAdvisorMessageViews } from '../data/messageViews'
-import { showcaseCaptures } from '../data/showcaseData'
-import type { ComposerLabels } from '../threads/ThreadComposer'
-import { ThreadsPanel } from '../threads/ThreadsPanel'
-import { useThreadSelection } from '../threads/useThreadSelection'
-import { readAdvisor, readAuthorityDefaults } from './readers/advisorReader'
+import { CardHelpButton } from '../help/CardHelp'
+import { UnservedState } from '../states/UnservedState'
+import { ThreadComposer, type ComposerLabels } from '../threads/ThreadComposer'
 
 interface AdvisorViewProps {
   projects: readonly { project_path: string; display_name: string | null }[]
@@ -17,33 +11,46 @@ interface AdvisorViewProps {
   openFleet: () => void
 }
 
-const advisorViews = readAdvisorMessageViews(showcaseCaptures)
 const advisorComposerLabels: ComposerLabels = {
+  audience: 'all live advisor seats',
   placeholder: 'Ask the advisor: what needs my attention? Clean up this backlog. What shipped?',
   ariaLabel: 'Message to the advisor',
   submit: 'Send to advisor',
-  attach: 'Attach screenshot',
 }
 
-/** The Advisor pop-out: the conversation with the advisor, the advisor seat, the attention list and the authority switches. */
+/** The Advisor's identity in the pop-out header: one role, serving every project. */
+export function AdvisorSubtitle() {
+  return (
+    <span className="synapse-popouts__advisor-identity">
+      <RecessedWell tone="violet" utilityIcon="advisor">Role: advisor</RecessedWell>
+      <RecessedWell tone="quiet">Scope: global, no project</RecessedWell>
+      <CardHelpButton entryKey="advisor_overview" />
+    </span>
+  )
+}
+
+/** The Advisor pop-out: the conversation with the advisor role, its live seats, the attention list and its authority. */
 export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
-  const advisor = readAdvisor()
-  const selection = useThreadSelection(null)
-  const [authority, setAuthority] = useState<Readonly<Record<string, boolean>>>(readAuthorityDefaults)
-  return <div className="synapse-popouts__advisor">
-    <ThreadsPanel title="Conversation" label="Conversation with the advisor" scope="advisor" views={advisorViews} selection={selection}
-      handoffMessages={advisorViews[messageViewKey('all', 'newest', null, null)]?.items ?? []} projects={projects} topics={topics} openFleet={openFleet} composerLabels={advisorComposerLabels} />
-    <aside className="synapse-popouts__advisor-side" aria-label="Advisor seat">
-      <FactWell label="advisor seat" tone="ok" note={<><span>{advisor.seat.provider}</span><span>{advisor.seat.reach}</span><span>last seen {advisor.seat.last_seen}</span></>}>{advisor.seat.status}</FactWell>
-      <Card title="Attention" actions={<Pill tone="warning">example values</Pill>}>
-        <Feed>
-          {advisor.attention.map(item => <FeedItem key={`${item.meta}|${item.text}`} meta={item.meta} tone={item.tone as SurfaceTone}>{item.text}</FeedItem>)}
-        </Feed>
+  return (
+    <div className="synapse-popouts__advisor">
+      <Card
+        title="Conversation"
+        actions={<CardHelpButton entryKey="advisor_conversation" />}
+        footer={<ThreadComposer projects={projects} topics={topics} openFleet={openFleet} labels={advisorComposerLabels} />}
+      >
+        <UnservedState>UNSERVED: GET /api/synapse/advisor?view=conversation reads one project's conversation and needs an operator session. No global conversation read exists, and none is captured.</UnservedState>
       </Card>
-      <Card title="Authority" actions={<Pill tone="warning">example values</Pill>}>
-        {advisor.authority.map(control => <Toggle key={control.key} label={control.label} checked={authority[control.key] === true}
-          onCheckedChange={next => setAuthority(previous => ({ ...previous, [control.key]: next }))} />)}
-      </Card>
-    </aside>
-  </div>
+      <aside className="synapse-popouts__advisor-side" aria-label="Advisor seats, attention and authority">
+        <Card title="Live advisor seats" actions={<CardHelpButton entryKey="advisor_seats" />}>
+          <UnservedState>UNSERVED in capture: GET /api/synapse/advisor?view=agents with no project_path lists every live advisor seat. It needs an operator session and is not captured.</UnservedState>
+        </Card>
+        <Card title="Attention" actions={<CardHelpButton entryKey="advisor_attention" />}>
+          <UnservedState>WRONG SCOPE: GET /api/synapse/advisor?view=attention requires one project_path. No global attention read exists, and none is captured.</UnservedState>
+        </Card>
+        <Card title="Authority" actions={<CardHelpButton entryKey="advisor_authority" />}>
+          <UnservedState>UNSERVED in capture: GET /api/synapse/advisor?view=capabilities&agent_id=&lt;agent_id&gt; serves each seat's authority. It is not captured.</UnservedState>
+        </Card>
+      </aside>
+    </div>
+  )
 }
