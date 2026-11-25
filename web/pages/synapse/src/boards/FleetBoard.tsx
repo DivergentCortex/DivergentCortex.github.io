@@ -44,11 +44,11 @@ export interface AgentTokens {
   tasks_reviewed: number | null
   rework_submissions: number | null
 }
-interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
 
-/** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. */
-export function FleetBoard({ roster, rosterViews, details, scope, onClearScope, onOpenTask }: FleetBoardProps) {
-  const [agent, setAgent] = useState<AgentRow | null>(null)
+/** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. A drill-down from a project lane opens on that agent's detail. */
+export function FleetBoard({ roster, rosterViews, details, scope, initialAgent = null, onClearScope, onOpenTask }: FleetBoardProps) {
+  const [agent, setAgent] = useState<AgentRow | null>(initialAgent)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [motionPaused, setMotionPaused] = useState(false)
   const view = rosterViews[rosterViewKey(filter, scope?.project_path ?? null)]
@@ -100,6 +100,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, onClearScope, 
       <div className="cortex-fact"><span className="cortex-fact__label">Rework submissions</span>{record.rework_submissions ?? '—'}</div>
     </> })()}</div></section>}
     <section><span className="cortex-fleet-detail__indicator">Tasks in this capture</span>
+      {details[agent.agent_id]?.tasks && <span className="cortex-fleet-detail__indicator">{details[agent.agent_id].tasks.returned} of {details[agent.agent_id].tasks.available ?? NOT_REPORTED} tasks returned{details[agent.agent_id].tasks.complete ? "" : " · sample"}</span>}
       {details[agent.agent_id]?.tasks.items.map(task => <button key={task.task_id} type="button" className="cortex-row cortex-row--button" data-plain="" onClick={() => onOpenTask(task)}>#{task.task_id} · {task.title} · {task.status}</button>)}
       {details[agent.agent_id] === undefined && <p className="cortex-overview__empty">No detail response is supplied for this agent.</p>}
       {details[agent.agent_id]?.tasks.returned === 0 && <p className="cortex-overview__empty">The detail response for this agent returned no tasks{details[agent.agent_id].tasks.complete ? '' : ', and does not verify that there are none'}.</p>}
