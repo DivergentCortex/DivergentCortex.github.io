@@ -4,6 +4,8 @@ import type { ThreadMessage } from './ThreadMessages'
 export type Correlation = 'this' | 'none' | 'other'
 
 export const KIND_VALUES: readonly string[] = ['steering', 'proposal', 'decision', 'critique', 'question']
+/** Every @system token, bare or in inline code; `@system-wide` is a different word. */
+const ADDRESS_TOKENS = /`?@system(?![\w-])`?/gi
 
 /** What the operator has chosen and written in one Respond dialog. */
 export interface RespondDraft {
@@ -56,7 +58,6 @@ export function relink(source: ThreadMessage | null, draft: RespondDraft, change
 export function blockedReason(source: ThreadMessage | null, draft: RespondDraft, threadChosen: boolean, topic: string): string | null {
   if (linkedCorrelation(source, draft) === 'other' && !threadChosen) return 'Choose a thread to link to'
   if (topic === '') return 'Name the topic'
-  const written = draft.body.trim()
-  const empty = written === '' || written === replyPrefix(source).trim() || written.toLowerCase() === SYSTEM_DESTINATION
-  return empty ? 'Write a message' : null
+  const written = draft.body.replace(replyPrefix(source).trim(), '').replace(ADDRESS_TOKENS, '').trim()
+  return written === '' ? 'Write a message' : null
 }

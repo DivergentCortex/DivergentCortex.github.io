@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.25.786] - Block an address-and-prefix-only Respond message and say how to get back to a kept draft
+Block an address-and-prefix-only Respond message and say how to get back to a kept draft
+
+A message holding only @system tokens and the reply prefix, in any order, cannot be prepared. The Show threads note states that the board is filtered and how to see the source message again.
+
 ## [2026.11.25.785] - DESIGN.md describes the global Advisor composer as built (task #3599)
 DESIGN.md describes the global Advisor composer as built (task #3599)
 

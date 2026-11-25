@@ -110,7 +110,9 @@ export function RespondForm({ hidden, source, initialProject, keptDraft, project
         <MetricPill tone="violet">Last used {chosen.last_used_at ?? 'not reported'}</MetricPill>
         <Button variant="quiet" size="small" aria-label="Show threads with this topic" disabled={!showable} onClick={() => onShowTopic(chosen.project_path, chosen.topic, draft)}>Show threads</Button>
         {showable
-          ? <MetricPill>Show threads closes this dialog. The draft returns when you reopen {source === null ? 'Steer' : `Respond on #${source.message_id}`}.</MetricPill>
+          ? <MetricPill>Show threads closes this dialog and filters the board to this topic. {source === null
+              ? 'The draft returns when you reopen Steer.'
+              : `The draft returns on Respond on #${source.message_id}: remove the topic filter to see that message again${chosen.project_path === source.project_path ? '' : ', then select All projects'}.`}</MetricPill>
           : <MetricPill tone="warning">Show threads is unavailable: no messages response is supplied for this topic</MetricPill>}
       </div>}
     </div>}
