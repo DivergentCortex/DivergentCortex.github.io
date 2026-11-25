@@ -1,7 +1,27 @@
 @import './mockup-values.css';
 
-/* A served project path wraps inside the Fleet detail instead of overflowing the dialog at 375. */
-.cortex-fleet-detail__context .cortex-fleet-detail__indicator { overflow-wrap: anywhere; }
+/* Fleet agent detail layout: asymmetric semantic groups with recessed wells and Visage tokens only. */
+.synapse-fleet-detail { display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.synapse-fleet-detail__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-fleet-detail__separator { color: var(--cortex-steel); }
+.synapse-fleet-detail__here { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding-block-end: var(--cortex-stripe); box-shadow: inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-intense); color: var(--cortex-threshold-bloom); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: var(--cortex-tracking-label); cursor: default; }
+.synapse-fleet-detail__unserved { justify-content: flex-start; white-space: normal; overflow-wrap: anywhere; }
+.synapse-fleet-detail__hero-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-fleet-detail__provider { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
+.synapse-fleet-detail__path { overflow-wrap: anywhere; }
+.synapse-fleet-detail__group-title { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
+.synapse-fleet-detail__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--cortex-space-md); }
+.synapse-fleet-detail__facts { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
+.synapse-fleet-detail__row { display: grid; grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr); gap: var(--cortex-space-xs); align-items: center; }
+.synapse-fleet-detail__label { justify-content: flex-start; color: var(--cortex-steel-bright); }
+.synapse-fleet-detail__value { justify-content: flex-start; overflow-wrap: anywhere; }
+.synapse-fleet-detail__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--cortex-space-xs) var(--cortex-space-md); }
+.synapse-fleet-detail__list { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
+.synapse-fleet-detail__task-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.synapse-fleet-detail__task-title { flex: 1 1 12rem; text-align: left; }
+@media (width < 48rem) {
+  .synapse-fleet-detail__row { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Declarations of Synapse Watch.dc.html's Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow (lines 1111-1113), written with Foundation tokens and the tile values in mockup-values.css. */
 
@@ -12,5 +32,5 @@
 
 .synapse-fleet .cortex-overview__swatch { box-shadow: 0 0 6px var(--swatch); }
 .synapse-fleet .cortex-fleet-card { --fleet-card-bg: linear-gradient(160deg, var(--synapse-tile-top), var(--synapse-tile-bottom)); --fleet-card-shadow: inset var(--cortex-hairline) var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 5%, transparent), 0 var(--cortex-stripe) 6px color-mix(in srgb, var(--cortex-void) 50%, transparent); }
-.synapse-fleet .cortex-fleet-card[data-activity='stalled'] { --fleet-card-bg: linear-gradient(160deg, var(--synapse-tile-stuck-top), var(--synapse-tile-stuck-bottom)); --fleet-card-shadow: 0 var(--cortex-space-sm) 18px calc(-1 * var(--cortex-space-xs)) color-mix(in srgb, var(--cortex-void) 85%, transparent), inset var(--cortex-stripe) 0 0 var(--cortex-status-critical), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
+.synapse-fleet .cortex-fleet-card[data-activity='stalled'], .synapse-fleet .cortex-fleet-card[data-activity='stuck'] { --fleet-card-bg: linear-gradient(160deg, var(--synapse-tile-stuck-top), var(--synapse-tile-stuck-bottom)); --fleet-card-shadow: 0 var(--cortex-space-sm) 18px calc(-1 * var(--cortex-space-xs)) color-mix(in srgb, var(--cortex-void) 85%, transparent), inset var(--cortex-stripe) 0 0 var(--cortex-status-critical), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
 .synapse-fleet .cortex-fleet-card[data-selected='true'] { --fleet-card-bg: linear-gradient(160deg, var(--cortex-threshold-deep), var(--cortex-control-recess)); --fleet-card-shadow: 0 var(--cortex-space-sm) 18px calc(-1 * var(--cortex-space-xs)) color-mix(in srgb, var(--cortex-void) 85%, transparent), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-threshold-luminous) 55%, transparent), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent); }

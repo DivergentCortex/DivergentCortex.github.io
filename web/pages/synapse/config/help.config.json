@@ -56,5 +56,182 @@
       { "name": "avg_completion_seconds", "meaning": "Average claimed-to-resolved seconds over tasks with a recorded completion, rounded to a whole second." },
       { "name": "avg_completion_time", "meaning": "avg_completion_seconds formatted by fn_humanize_seconds." }
     ]
+  },
+  "fleet_detail_overview": {
+    "title": "Fleet agent detail",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "sql_view": "agents + v_advisor_reachability",
+    "shows": "One online seat: who it is, whether it is live, what it is doing, and which provider and project it serves.",
+    "read": "Check whether the seat is live, working or needing attention, and which provider and project it serves.",
+    "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items, looked up by agent_id. Online seats only.",
+    "formula": "Reported directly by read_roster from the agents table, surface resolver and v_advisor_reachability; no client calculation.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "Offline seats are absent because the capture ran with only_online=true; GET /api/synapse/agents?view=roster&only_online=false is not captured."
+    ],
+    "fields": [
+      { "name": "agent_id", "meaning": "Unique registered Synapse seat identifier." },
+      { "name": "display_name", "meaning": "Human-readable name served for the seat." },
+      { "name": "model_provider", "meaning": "Model provider string reported for this seat." },
+      { "name": "role", "meaning": "Registered fleet role for this seat." },
+      { "name": "activity", "meaning": "Server-derived current activity state (working, reviewing, idle, stalled, unknown, offline)." },
+      { "name": "status", "meaning": "Connection status reported by Synapse (online or offline)." },
+      { "name": "project_path", "meaning": "Workspace directory the seat is bound to." },
+      { "name": "surface", "meaning": "Runtime terminal surface resolved for the seat (Kitty or Process)." }
+    ]
+  },
+  "fleet_detail_identity": {
+    "title": "Identity",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "sql_view": "agents + v_advisor_reachability",
+    "shows": "Who the seat is: its model provider, role, terminal surface and whether the advisor can reach it.",
+    "read": "Confirm provider identity, fleet role and whether the seat can receive advisor traffic.",
+    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "formula": "Reported directly by read_roster and v_advisor_reachability; no client calculation.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "agent_id", "meaning": "Canonical Synapse seat identifier." },
+      { "name": "model_provider", "meaning": "Model provider string for this seat." },
+      { "name": "role", "meaning": "Seat role recorded at registration." },
+      { "name": "surface", "meaning": "Resolved runtime surface (Kitty or Process)." },
+      { "name": "advisor_reachable", "meaning": "Whether v_advisor_reachability marks this seat reachable as an advisor." }
+    ]
+  },
+  "fleet_detail_liveness": {
+    "title": "Liveness",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true | GET /api/synapse/agents?view=readiness&agent_id=<agent_id>",
+    "sql_view": "agents (roster) + check_agent_readiness (readiness)",
+    "shows": "Whether the seat is connected, its lifecycle, when it was last seen and whether it can take tool calls.",
+    "read": "Verify whether the seat's process binding is live and ready to accept tool calls.",
+    "filters": "Capture file config/data/post_api/agents.json, keys roster, readiness and readiness_by_project, looked up by agent_id.",
+    "formula": "Reported directly by the server; no client calculation or timezone conversion.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "The capture reads readiness for one seed seat per project; other seats show UNSERVED."
+    ],
+    "fields": [
+      { "name": "status", "meaning": "Online or offline registration status." },
+      { "name": "lifecycle", "meaning": "Seat lifecycle state (active or archived)." },
+      { "name": "runtime_presence", "meaning": "Process binding presence derived on the server." },
+      { "name": "last_seen_display", "meaning": "Last heartbeat timestamp formatted at ingestion in local time." },
+      { "name": "ready", "meaning": "Boolean MCP initialization readiness when readiness was captured for this seat." },
+      { "name": "reason", "meaning": "Readiness reason string returned by check_agent_readiness." },
+      { "name": "reservation_id", "meaning": "Active launcher reservation identifier when served." }
+    ]
+  },
+  "fleet_detail_work": {
+    "title": "Current work",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "sql_view": "agents + seat_relief",
+    "shows": "What the seat is doing now, why it needs attention, and which tasks it holds.",
+    "read": "See what the seat is actively doing or why terminal observation is unavailable.",
+    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "formula": "Reported directly by list_agents_page and seat_relief.relief_summary; no client calculation.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "activity_reason.task_id is the task the activity note names; relief.task_ids are the tasks the seat holds. They are shown separately."
+    ],
+    "fields": [
+      { "name": "activity", "meaning": "Current activity label reported by the roster." },
+      { "name": "activity_group", "meaning": "Server activity bucket (active, attention, idle, offline)." },
+      { "name": "last_activity_tool", "meaning": "Most recent Synapse MCP tool invoked by the seat." },
+      { "name": "activity_reason", "meaning": "Object holding code, summary and task_id when the server annotates activity." },
+      { "name": "relief", "meaning": "Server relief summary including task_ids currently held by the seat." }
+    ]
+  },
+  "fleet_detail_version": {
+    "title": "Version",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "sql_view": "agents",
+    "shows": "The release the seat is running, its seat key, instance number and divergence count.",
+    "read": "Spot seats running an older release version or with non-zero diverged_count.",
+    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "formula": "Reported directly from the agents record; no client calculation.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "running_version", "meaning": "Loaded release changelog slot reported at seat launch." },
+      { "name": "seat_key", "meaning": "Stable seat family key across instances." },
+      { "name": "instance_no", "meaning": "Numeric instance counter for this seat family." },
+      { "name": "diverged_count", "meaning": "Count of version or state divergences recorded by the server." }
+    ]
+  },
+  "fleet_detail_tokens": {
+    "title": "Observed work and tokens",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=tokens&agent_id=<agent_id>",
+    "sql_view": "public.v_agent_token_performance",
+    "shows": "The tasks this seat worked, resolved and had reviewed, and the tokens Palimpsest has bound to it.",
+    "read": "Review token consumption and task throughput attributed to this specific seat.",
+    "filters": "Capture file config/data/post_api/agents.json, keys tokens and tokens_by_project, looked up by agent_id.",
+    "formula": "Aggregated in SQL view public.v_agent_token_performance over agent_token_intervals and task work records; no client arithmetic.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "The capture reads tokens for one seed seat per project; other seats show UNSERVED.",
+      "assigned_total_tokens_observed_sum and assigned_output_tokens_observed_sum are null when Palimpsest has not yet bound token intervals to this seat."
+    ],
+    "fields": [
+      { "name": "assigned_total_tokens_observed_sum", "meaning": "Observed total tokens summed across task-assigned intervals." },
+      { "name": "assigned_output_tokens_observed_sum", "meaning": "Observed output tokens summed across task-assigned intervals." },
+      { "name": "tasks_worked", "meaning": "Distinct tasks this seat submitted work against." },
+      { "name": "tasks_resolved", "meaning": "Tasks resolved by this seat." },
+      { "name": "tasks_reviewed", "meaning": "Tasks owned by this seat that entered review." },
+      { "name": "rework_submissions", "meaning": "Rework submissions recorded for this seat." },
+      { "name": "work_submissions", "meaning": "Total work receipts recorded by this seat." },
+      { "name": "active_work_seconds", "meaning": "Server-summed active work seconds for this seat." }
+    ]
+  },
+  "fleet_detail_tasks": {
+    "title": "Owned tasks",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/tasks?view=list&project_path=<project_path>&owner_id=<agent_id>",
+    "sql_view": "fn_task_list_read",
+    "shows": "The tasks this seat owns. This is ownership, not a history of what the seat executed.",
+    "read": "Inspect the tasks assigned to this seat, filtered by the server.",
+    "filters": "Capture file config/data/post_api/tasks.json. The per-owner list read is not captured.",
+    "formula": "Server-filtered task list keyed by project_path and owner_id; the page does not filter task lists.",
+    "freshness": "Not captured.",
+    "caveats": [
+      "UNSERVED in capture: config/data/post_api/tasks.json does not hold the list read with both project_path and owner_id.",
+      "The route serves total, not available."
+    ],
+    "fields": [
+      { "name": "returned", "meaning": "Task rows returned in this page." },
+      { "name": "total", "meaning": "Matching tasks the server counted." },
+      { "name": "complete", "meaning": "True when all matching tasks fit in this response." }
+    ]
+  },
+  "fleet_detail_thread": {
+    "title": "Recent thread activity",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/thread?view=messages&sender_id=<agent_id>",
+    "sql_view": "messages",
+    "shows": "Thread posts this seat sent or was sent. No grouped read serves both directions.",
+    "read": "An author-only list does not show what was sent to the seat, so the card stays unserved.",
+    "filters": "Capture file config/data/post_api/messages.json. No read of this seat's authored posts is captured.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": [
+      "UNSERVED: the grouped thread read filters by sender_id only; a read of both directions for one agent does not exist."
+    ],
+    "fields": [
+      { "name": "returned", "meaning": "Messages returned." },
+      { "name": "available", "meaning": "Messages available." },
+      { "name": "complete", "meaning": "True when all matching messages were returned." }
+    ]
   }
 }
