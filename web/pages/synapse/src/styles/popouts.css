@@ -1,4 +1,6 @@
-/* Declarations of Synapse Pop-outs.dc.html that Foundation has no class for, for every view of the file. A mockup class that Foundation defines is used by its Foundation name in the markup and has no rule here. Each group names the surface whose inline style it copies. */
+@import './mockup-values.css';
+
+/* Synapse Pop-outs mockup declarations without a Foundation class. */
 
 /* Shared cells: nowrap table cells, fixed-size flex items and flexible spacer spans. */
 .synapse-popouts__nowrap { white-space: nowrap; }
@@ -21,7 +23,7 @@
 
 /* System: services heading and rows. */
 .synapse-popouts__section-head { display: flex; align-items: center; gap: var(--cortex-space-sm); }
-.synapse-popouts__section-title { margin: 0; font-family: var(--cortex-font-display); font-weight: 400; font-size: var(--cortex-text-panel-title); color: var(--cortex-panel-ink); }
+.synapse-popouts__section-title { margin: 0; font-family: var(--cortex-font-display); font-weight: var(--cortex-weight-regular); font-size: var(--cortex-text-panel-title); color: var(--cortex-panel-ink); }
 .synapse-popouts__row-head { align-items: center; }
 .synapse-popouts__row-title { font-family: var(--cortex-font-sans); font-size: var(--cortex-text-body); }
 .synapse-popouts__row-title--wrap { white-space: normal; }

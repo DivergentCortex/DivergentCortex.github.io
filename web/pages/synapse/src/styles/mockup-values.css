@@ -1,4 +1,4 @@
-/* Mockup values from Synapse Watch.dc.html that Foundation's tokens.css does not define: colours and the two type sizes between its text-label and text-data steps. Surface stylesheets read these properties; no other file under src/ holds a raw colour or type size. */
+/* Exact Watch and Pop-outs mockup values without a Foundation token. */
 :root {
   --synapse-text-caption: 0.6875rem;
   --synapse-text-subhead: 0.875rem;
@@ -7,7 +7,6 @@
   --synapse-ink-prose: #c9c6dc;
   --synapse-stripe-slate: #4a5470;
   --synapse-ink-quiet: #e8e6f5;
-  --synapse-surface-floor: #09090e;
   --synapse-tile-top: #1c1d26;
   --synapse-tile-bottom: #0e0f15;
   --synapse-tile-stuck-top: #2e1019;
