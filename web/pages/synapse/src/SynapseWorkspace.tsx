@@ -10,6 +10,8 @@ import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
 import type { ThreadMessage } from './threads/ThreadMessages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
+import { RespondDialog } from './threads/RespondDialog'
+import { useRespondDialog } from './threads/useRespondDialog'
 import { messageViewKey, readCopyProjection, readMessageViews } from './data/messageViews'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
@@ -63,6 +65,7 @@ export function SynapseWorkspace() {
   const [fleetScope, setFleetScope] = useState<FleetScope | null>(null)
   const [fleetAgent, setFleetAgent] = useState<AgentRow | null>(null)
   const threads = useThreadSelection(copyProjection)
+  const dialog = useRespondDialog()
   const shown = threadViews[messageViewKey(threads.filter, threads.order, project_path, threads.topic)]
   function openPage(id: string) {
     if (id === 'watch') { setModal(null); return }
@@ -79,6 +82,7 @@ export function SynapseWorkspace() {
   const tray = <div className="synapse-tray">
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
+    <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     <Action disabled>Pause</Action>
@@ -105,9 +109,11 @@ export function SynapseWorkspace() {
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
-          projects={projects} topics={topics} openFleet={() => openPage('fleet')} onShowProject={setProjectPath} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}
-          onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'working' }, agent)} />}
+          openFleet={() => openPage('fleet')} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}
+          onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'working' }, agent)} />}
       </div>
+      {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus} projects={servedProjects} onClose={dialog.close}
+        onShowTopic={(path, topic) => { setProjectPath(path); threads.setFilter('all'); threads.setTopic(topic); setView('stream') }} />}
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={() => { setModal(null); setTask(null) }}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}

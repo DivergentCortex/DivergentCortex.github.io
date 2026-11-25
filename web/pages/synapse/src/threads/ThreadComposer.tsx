@@ -5,9 +5,8 @@ import type { ThreadMessage } from './ThreadMessages'
 
 interface ComposerProject { project_path: string; display_name: string | null }
 interface Topic { project_path: string; topic: string; last_used_at: string | null }
-/** The wording of the entry row: the thread composer posts to a thread, the advisor composer sends to the advisor and can attach. */
+/** The wording of the entry row, and the attach control for a composer that can attach. */
 export interface ComposerLabels { placeholder: string; ariaLabel: string; submit: string; attach?: string }
-const threadLabels: ComposerLabels = { placeholder: 'Post to the thread', ariaLabel: 'Message', submit: 'Post' }
 
 const KINDS: readonly ControlOption[] = [
   { value: 'steering', label: 'steering' },
@@ -21,7 +20,7 @@ const KINDS: readonly ControlOption[] = [
 const NEW_TOPIC = '__new__'
 const projectLabel = (project_path: string) => project_path.split('/').pop() ?? project_path
 
-export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply, labels = threadLabels }: { projects: readonly ComposerProject[]; topics: readonly Topic[]; openFleet: () => void; onShowTopic: (project_path: string, topic: string) => void; reply: ThreadMessage | null; labels?: ComposerLabels }) {
+export function ThreadComposer({ projects, topics, openFleet, onShowTopic, reply, labels }: { projects: readonly ComposerProject[]; topics: readonly Topic[]; openFleet: () => void; onShowTopic: (project_path: string, topic: string) => void; reply: ThreadMessage | null; labels: ComposerLabels }) {
   const [project, setProject] = useState(projects[0]?.project_path ?? '')
   const [kind, setKind] = useState('steering')
   const [topicIndex, setTopicIndex] = useState(NEW_TOPIC)

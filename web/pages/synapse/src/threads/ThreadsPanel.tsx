@@ -1,3 +1,4 @@
+import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import type { MessageViews } from '../data/messageViews'
@@ -19,15 +20,20 @@ interface ThreadsPanelProps {
   selection: ThreadSelection
   project_path?: string | null
   handoffMessages: readonly ThreadMessage[]
-  projects: readonly ComposerProject[]
-  topics: readonly ComposerTopic[]
+  projects?: readonly ComposerProject[]
+  topics?: readonly ComposerTopic[]
   openFleet: () => void
-  onShowProject?: (project_path: string) => void
+  /** Gives the panel its own composer, whose entry row each message's Respond fills. */
   composerLabels?: ComposerLabels
+  /** Gives each message a Respond control that opens the caller's dialog. */
+  onRespond?: (message: ThreadMessage, opener: HTMLElement) => void
 }
 
-/** The thread list with its filters, hand-off bar and composer; the Watch board and the Advisor each give it their own supplied messages response. */
-export function ThreadsPanel({ title, label, views, selection, project_path = null, handoffMessages, projects, topics, openFleet, onShowProject, composerLabels }: ThreadsPanelProps) {
+const NO_PROJECTS: readonly ComposerProject[] = []
+const NO_TOPICS: readonly ComposerTopic[] = []
+
+/** The thread list with its filters and hand-off bar; the Watch board and the Advisor each give it their own supplied messages response. */
+export function ThreadsPanel({ title, label, views, selection, project_path = null, handoffMessages, projects = NO_PROJECTS, topics = NO_TOPICS, openFleet, composerLabels, onRespond }: ThreadsPanelProps) {
   return (
     <Card aria-label={label} title={title} scroll
       actions={<ThreadControls filter={selection.filter} order={selection.order} onFilter={selection.setFilter} onOrder={selection.setOrder} />}
@@ -39,9 +45,12 @@ export function ThreadsPanel({ title, label, views, selection, project_path = nu
             onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
         </>
       )}
-      footer={<ThreadComposer projects={projects} topics={topics} openFleet={openFleet} reply={selection.reply} labels={composerLabels}
-        onShowTopic={(path, value) => { onShowProject?.(path); selection.setFilter('all'); selection.setTopic(value) }} />}>
-      <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage} onReply={selection.setReply} />
+      footer={composerLabels
+        ? <ThreadComposer projects={projects} topics={topics} openFleet={openFleet} reply={selection.reply} labels={composerLabels}
+          onShowTopic={(_project_path, value) => { selection.setFilter('all'); selection.setTopic(value) }} />
+        : <div className="synapse-threads__foot"><Button variant="quiet" size="small" aria-label="Agent commands" onClick={openFleet}>Agent commands</Button></div>}>
+      <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage}
+        onReply={composerLabels ? selection.setReply : undefined} onRespond={onRespond} />
     </Card>
   )
 }

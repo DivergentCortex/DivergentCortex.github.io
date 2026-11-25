@@ -1,5 +1,79 @@
 # Changelog
 
+## [2026.11.25.772] - Synapse Roadmap reads decisions from the grouped capture and names its unserved reads (task #3599)
+### Synapse Roadmap reads decisions from the grouped capture and names its unserved reads (task #3599)
+
+The Roadmap no longer reads the static `config/roadmap.json`. Progress, milestones, blocking items and next steps name the roadmap read that is not captured, and the blocking card states that the served list is rework tasks, not blockers. Recent decisions come from `config/data/post_api/fleet.json` with the served returned, available and complete, and each decision opens its rationale, consequences and source message. The inert project history and assign buttons are gone. Each card has a help dialog.
+
+## [2026.11.25.771] - Respond result Done control is named by its visible text
+### Respond result Done control is named by its visible text
+
+The result view's Done button carries the accessible name `Done, close dialog`, which begins with the text on the button.
+
+## [2026.11.25.770] - fix(synapse): build explicit Plexus activity controls
+fix(synapse): build explicit Plexus activity controls
+
+Use Foundation buttons with the exact captured group on each drill control, and show the unavailable agent preview instead of an inferred count.
+
+## [2026.11.25.769] - Synapse Advisor view shows the role's unserved reads, and card help opens over the pop-out (task #3599)
+### Synapse Advisor view shows the role's unserved reads, and card help opens over the pop-out (task #3599)
+
+The Advisor view no longer shows example attention items, authority switches, an example seat or an attach button, none of which had a served read or action. Conversation, live advisor seats, attention and authority each name the read that would serve them and why it is not served; the conversation card keeps the composer. `AdvisorSubtitle` names the advisor once as a global role. The unused advisor message-view reader is removed. `UnservedState` is the one well for a named unserved read. A card's help dialog now mounts on the open pop-out, so a card's backdrop filter no longer confines it.
+
+## [2026.11.25.768] - fix(synapse): distinguish captured fleet health from live health
+fix(synapse): distinguish captured fleet health from live health
+
+Render the captured server time and served reason, or an explicit unavailable state.
+
+## [2026.11.25.767] - Respond dialog places the caret after the prefilled reference
+### Respond dialog places the caret after the prefilled reference
+
+The message field opens focused with the caret at the end of `Re #<message_id>: `, so typing follows the reference.
+
+## [2026.11.25.766] - fix(synapse): label the Plexus navigation link
+fix(synapse): label the Plexus navigation link
+
+Keep the Synapse door, watch route ID and href. Show Plexus in the sidebar.
+
+## [2026.11.25.765] - fix(synapse): name the main view Plexus
+fix(synapse): name the main view Plexus
+
+Use Plexus as the Synapse main view's browser document title.
+
+## [2026.11.25.764] - Design record for the Watch Respond and Steer dialog
+### Design record for the Watch Respond and Steer dialog
+
+docs/DESIGN.md describes the Watch board's Respond and Steer controls, the dialog's fields and result view, and the Advisor composer's topic picker.
+
+## [2026.11.25.763] - Synapse Watch: Respond and Steer wired into the board, browser logging started
+### Synapse Watch: Respond and Steer wired into the board, browser logging started
+
+The Watch tray gains a Steer control that opens the Respond dialog with no source message, addressed to the selected project or to all projects. Each thread row and project-lane message carries its Respond control, the ThreadsPanel renders a composer only when its caller supplies composer wording, and the page entry initializes the canonical browser logger and window error handlers from config/client-log.json.
+
+## [2026.11.25.762] - Remove the unused Fleet detail context rule (task #3599)
+### Remove the unused Fleet detail context rule (task #3599)
+
+`.cortex-fleet-detail__context` has no element since the Fleet agent detail moved to its own component, so its rule is gone from `fleet.css`. The stalled card treatment applies to `stuck` seats as well.
+
+## [2026.11.25.761] - Synapse Watch: Respond dialog replaces the bottom composer
+### Synapse Watch: Respond dialog replaces the bottom composer
+
+Each thread message row, in the stream and in the project lanes, gains a Respond control that opens a Foundation Dialog carrying the message's topic, a destination (source project, any served active project, or all projects through @system), a thread correlation (this thread, none, or another served topic), kind, topic and message. Preparing it shows the exact payload as a labelled showcase action that is not delivered, with a copy control. The Watch board's bottom composer is removed; Agent commands stays at the foot of the Threads card, and the Advisor pop-out keeps its composer. The payload names the reference ref_message_id, the key Synapse's thread post route reads, and offers it only for the source message's own project.
+
+## [2026.11.25.760] - Synapse Fleet agent detail reads the grouped captures (task #3599, view 1)
+### Synapse Fleet agent detail reads the grouped captures (task #3599, view 1)
+
+The Fleet agent detail takes its seat row, token record, readiness check and project display name from `web/pages/synapse/config/data/post_api` through `src/data/postApi.ts` and `src/data/fleetDetail.ts`, one imported key at a time. Facts are grouped as identity, liveness, current work and version, with every value in a recessed well toned by its kind and no tone chosen by a numeric comparison. Activity task and held tasks are separate rows. Owned tasks use the served `total`. A seat or slice the capture lacks is named as unserved with its read. The breadcrumb marks the current view without a control-like well. Each card's help fills the capture run from the capture file, and Escape closes the help without closing the pop-out. `stuck` and `stalling` map to their status glyphs and tones on the detail and the Fleet cards. DeepSeek takes the neutral identity colour, as DESIGN.md specifies for a provider without a seat token.
+
+## [2026.11.25.759] - Synapse Fleet agent detail view, shared state tone maps, and CARD_INFO help system
+Synapse Fleet agent detail view, shared state tone maps, and CARD_INFO help system
+
+Added shared presentation helpers (`src/format/stateTone.ts`, `src/help/CardHelp.tsx`) and rebuilt the Synapse Fleet agent detail view (`src/boards/FleetAgentDetail.tsx`, `src/boards/FleetBoard.tsx`, `src/data/rosterViews.ts`, `src/threads/threadAppearance.ts`, `src/styles/fleet.css`, `config/help.config.json`) under task #3599 R4:
+
+- Replaced the nine bare-text fact tiles, plain status bar, plain provider/role pills, and hard-coded thread activity sentence with four semantic group cards (Identity, Liveness, Current work, Version), matching provider identity icons/accents, token-toned `RecessedWell` state pills, and `not reported` placeholders.
+- Indexed real grouped-read token and readiness captures (`agents.tokens`, `agents.tokens_by_project`, `agents.readiness`, `agents.readiness_by_project`) by exact `agent_id`, with honest formatted UNSERVED empty states naming exact grouped routes for uncaptured per-agent tasks and thread posts.
+- Wired `CARD_INFO.md`-compliant `?` help buttons (`InfoButton` + `SourceDialog`) backed by `config/help.config.json` across every Fleet detail card and panel.
+
 ## [2026.11.25.758] - fix(synapse): use Foundation tokens for lane and fleet dimensions
 fix(synapse): use Foundation tokens for lane and fleet dimensions
 
