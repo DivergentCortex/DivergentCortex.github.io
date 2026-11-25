@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import helpConfig from '../../config/help.config.json'
 import { InfoButton } from '../../../../../foundation/frontend/src/core/components/InfoButton'
 import {
@@ -107,7 +108,11 @@ export function SynapseHelpDialog({
   )
 }
 
-/** A ? button bound to one config/help.config.json entry; opens Foundation SourceDialog on click. */
+/**
+ * A ? button bound to one config/help.config.json entry; opens Foundation SourceDialog on click.
+ * The dialog mounts on the open pop-out itself: a card's backdrop filter would otherwise hold the fixed dialog
+ * inside the card, and mounting outside the pop-out would leave it outside the pop-out's focus scope.
+ */
 export function CardHelpButton({
   entryKey,
   served,
@@ -115,13 +120,13 @@ export function CardHelpButton({
   entryKey: string
   served?: Readonly<Record<string, SourceValue>> | null
 }) {
-  const [open, setOpen] = useState(false)
+  const [host, setHost] = useState<Element | null>(null)
   const entry = readHelpEntry(entryKey)
   if (!entry) return null
   return (
     <>
-      <InfoButton label={`Help: ${entry.title}`} onClick={() => setOpen(true)} />
-      {open && <SynapseHelpDialog entry={entry} served={served} onClose={() => setOpen(false)} />}
+      <InfoButton label={`Help: ${entry.title}`} onClick={() => setHost(document.querySelector('.cortex-overview') ?? document.body)} />
+      {host && createPortal(<SynapseHelpDialog entry={entry} served={served} onClose={() => setHost(null)} />, host)}
     </>
   )
 }
