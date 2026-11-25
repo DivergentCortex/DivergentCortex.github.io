@@ -56,9 +56,6 @@
 .synapse-popouts__setting-number { max-width: 160px; }
 .synapse-popouts__setting-toggle { align-self: flex-start; }
 
-/* Research rows in Requests and research. */
-.synapse-popouts__research-row { --row-hue: var(--cortex-data-frost); }
-
 /* Footer line of the plain footer. */
 .synapse-popouts__foot-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm) var(--cortex-space-md); }
 .synapse-popouts__foot-note { flex: 1 1 260px; }
