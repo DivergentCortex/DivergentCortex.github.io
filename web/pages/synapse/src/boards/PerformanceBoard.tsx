@@ -32,9 +32,11 @@ interface Scoreboard { items: Score[]; returned: number; available: number; comp
 
 const columns = { '--cortex-metric-list-columns': 'minmax(12rem, 1.8fr) minmax(11rem, 1.8fr) repeat(5, minmax(0, 1fr))' } as CSSProperties
 
-/** A served cell in its served band's tone; a missing value reads "not reported" in the quiet tone. */
-function ValueCell({ value, tone = 'quiet' }: { value: string | number | null; tone?: WellTone }) {
-  return <RecessedWell tone={value === null ? 'quiet' : tone} role="cell">{value ?? NOT_REPORTED_TEXT}</RecessedWell>
+const [agentColumn, outputColumn, resolvedColumn, firstPassColumn, heldColumn, noTaskColumn, reworkColumn] = leaderboardColumns
+
+/** A served cell in its served band's tone; a missing value reads "not reported" in the quiet tone. The column name labels the cell where the columns are hidden. */
+function ValueCell({ column, value, tone = 'quiet' }: { column: (typeof leaderboardColumns)[number]; value: string | number | null; tone?: WellTone }) {
+  return <RecessedWell tone={value === null ? 'quiet' : tone} role="cell" dataLabel={column.label}>{value ?? NOT_REPORTED_TEXT}</RecessedWell>
 }
 
 /** A served part and its served total, shown together as sent. */
@@ -64,19 +66,19 @@ function LeaderboardRow({ row }: { row: Score }) {
   const providerKey = providerIconKey(row.model_provider)
   return <article className="cortex-row cortex-metric-list__row synapse-perf__row" role="row" data-plain="">
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-metric-list__values" style={columns}>
-      <RecessedWell tone="quiet" className="synapse-popouts__nowrap" role="cell">
+      <RecessedWell tone="quiet" className="synapse-popouts__nowrap" role="cell" dataLabel={agentColumn.label}>
         <span style={{ color: providerColor(row.model_provider) }}>{row.agent_persona ?? NOT_REPORTED_TEXT}</span>
         {providerKey && <ProviderIcon provider={providerKey} />}
       </RecessedWell>
-      <RecessedWell tone={row.output_tokens_per_resolved_task === null ? 'quiet' : 'frost'} className="synapse-perf__meter-cell" role="cell">
+      <RecessedWell tone={row.output_tokens_per_resolved_task === null ? 'quiet' : 'frost'} className="synapse-perf__meter-cell" role="cell" dataLabel={outputColumn.label}>
         {row.output_per_task_pct_of_max !== null && <span className="cortex-meter" role="meter" aria-label="Output tokens per resolved task" aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.output_per_task_pct_of_max}><span className="cortex-meter__fill" style={{ inlineSize: `${row.output_per_task_pct_of_max}%` }} /></span>}
         <span className="synapse-popouts__score-value">{formatCount(row.output_tokens_per_resolved_task) ?? NOT_REPORTED_TEXT}</span>
       </RecessedWell>
-      <ValueCell value={partOfTotal(row.tasks_resolved, row.tasks_measured)} tone="violet" />
-      <ValueCell value={row.first_pass_pct === null ? null : partOfTotal(`${row.first_pass_pct}%`, row.tasks_reviewed)} tone={bandTone(row.first_pass_band)} />
-      <ValueCell value={formatDuration(row.median_held_time_resolved)} />
-      <ValueCell value={row.no_task_output_pct === null ? null : `${row.no_task_output_pct}%`} tone={bandTone(row.no_task_band)} />
-      <ValueCell value={row.rework_submissions} tone="violet" />
+      <ValueCell column={resolvedColumn} value={partOfTotal(row.tasks_resolved, row.tasks_measured)} tone="violet" />
+      <ValueCell column={firstPassColumn} value={row.first_pass_pct === null ? null : partOfTotal(`${row.first_pass_pct}%`, row.tasks_reviewed)} tone={bandTone(row.first_pass_band)} />
+      <ValueCell column={heldColumn} value={formatDuration(row.median_held_time_resolved)} />
+      <ValueCell column={noTaskColumn} value={row.no_task_output_pct === null ? null : `${row.no_task_output_pct}%`} tone={bandTone(row.no_task_band)} />
+      <ValueCell column={reworkColumn} value={row.rework_submissions} tone="violet" />
     </div></div>
   </article>
 }

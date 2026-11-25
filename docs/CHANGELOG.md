@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.25.782] - Synapse leaderboard agent names wrap in full on a narrow screen (task #3599)
+### Synapse leaderboard agent names wrap in full on a narrow screen (task #3599)
+
+The agent cell wraps its name and provider icon where the leaderboard stacks, so no name is cut off.
+
+## [2026.11.25.781] - Synapse leaderboard cost cell wraps on a narrow screen (task #3599)
+### Synapse leaderboard cost cell wraps on a narrow screen (task #3599)
+
+The output tokens cell wraps its meter and value instead of widening the row.
+
+## [2026.11.25.780] - fix(synapse): preserve the captured activity group as a roster key
+fix(synapse): preserve the captured activity group as a roster key
+
+Scoped roster lookups use the exact activity value, independent from the toolbar presets.
+
+## [2026.11.25.779] - Synapse Agent performance cells keep their column names at narrow widths (task #3599)
+### Synapse Agent performance cells keep their column names at narrow widths (task #3599)
+
+Each leaderboard cell carries its column name, shown where the column headers are hidden, and each column header stacks its icon, name and help button so none overlaps. The Advisor message box moves onto its own line on a narrow screen.
+
 ## [2026.11.25.778] - Synapse Requests and research names the reads that would serve its rows (task #3599)
 ### Synapse Requests and research names the reads that would serve its rows (task #3599)
 
