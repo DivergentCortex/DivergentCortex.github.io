@@ -2,8 +2,8 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.23.698",
-    "run": "20261125T001047Z",
+    "service_version": "2026.11.24.816",
+    "run": "20261125T065604Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-26",
     "to": "2026-11-24"
@@ -39,7 +39,7 @@
   "truncated": {},
   "not_captured": {},
   "routes": {
-    "service_version": "2026.11.23.698",
+    "service_version": "2026.11.24.816",
     "ok": true,
     "rows": [
       {
@@ -782,6 +782,15 @@
             ]
           },
           {
+            "query": "view=project-daily",
+            "serves": "/api/usage/project-daily",
+            "required": [
+              "from",
+              "to",
+              "scope"
+            ]
+          },
+          {
             "query": "view=day-models",
             "serves": "/api/usage/day-models",
             "required": [
@@ -993,6 +1002,16 @@
       },
       {
         "method": "GET",
+        "path": "/api/usage/project-daily",
+        "required": [
+          "from",
+          "to",
+          "scope"
+        ],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/usage/projects",
         "required": [
           "from",
@@ -1046,8 +1065,8 @@
         "variants": []
       }
     ],
-    "returned": 84,
-    "available": 84,
+    "returned": 85,
+    "available": 85,
     "offset": 0,
     "complete": true,
     "next_offset": null
