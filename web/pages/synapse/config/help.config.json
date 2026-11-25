@@ -214,6 +214,440 @@
       { "name": "complete", "meaning": "True when all matching tasks fit in this response." }
     ]
   },
+  "advisor_overview": {
+    "title": "Advisor",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/advisor?view=agents",
+    "sql_view": "agents (role advisor, online) + v_advisor_reachability",
+    "shows": "The advisor is one role that serves every project. A message to it goes to every live advisor seat.",
+    "read": "The header names the role once. The seats card lists who currently holds it, when a read supplies them.",
+    "filters": "No advisor read is captured in config/data/post_api.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": ["Advisor reads need an operator session, so the capture run does not request them."],
+    "fields": [
+      { "name": "agents", "meaning": "The live advisor seats the read returns." }
+    ]
+  },
+  "advisor_seats": {
+    "title": "Live advisor seats",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/advisor?view=agents",
+    "sql_view": "agents (role advisor, online) + v_advisor_reachability",
+    "shows": "Every seat that currently holds the advisor role.",
+    "read": "All listed seats receive a message sent to the advisor.",
+    "filters": "With no project_path the server lists live advisors across every project. Not captured.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": ["The read needs an operator session."],
+    "fields": [
+      { "name": "agent_id", "meaning": "The advisor seat's identifier." },
+      { "name": "display_name", "meaning": "The seat's served name." },
+      { "name": "activity", "meaning": "What the seat is doing now." },
+      { "name": "runtime_presence", "meaning": "Whether the seat's process is present." },
+      { "name": "advisor_reachable", "meaning": "Whether the seat can be reached as an advisor." },
+      { "name": "routing_suppressed", "meaning": "Whether the operator has stopped routing to the seat." }
+    ]
+  },
+  "advisor_conversation": {
+    "title": "Conversation",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/advisor?view=conversation",
+    "sql_view": "inbox_messages",
+    "shows": "Messages between you and the advisor, and the box for a new message.",
+    "read": "The send button prepares a showcase message and delivers nothing.",
+    "filters": "The served read is scoped to one project's advisors. No global read exists, and none is captured. The topic choices come from the Watch topics capture and are not an advisor read.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": [
+      "The read needs an operator session.",
+      "Its history is keyed to a project, which does not match a global advisor."
+    ],
+    "fields": [
+      { "name": "message_id", "meaning": "The message's identifier." },
+      { "name": "sender_id", "meaning": "Who sent it." },
+      { "name": "recipient_id", "meaning": "Who it was sent to." },
+      { "name": "body", "meaning": "The message text." },
+      { "name": "kind", "meaning": "The message kind." },
+      { "name": "created_at", "meaning": "When it was sent." }
+    ]
+  },
+  "advisor_attention": {
+    "title": "Attention",
+    "status": "wrong semantics",
+    "route": "GET /api/synapse/advisor?view=attention&project_path=<project_path>",
+    "sql_view": "fn_advisor_attention_read",
+    "shows": "Unacknowledged attention messages the advisor has raised to you.",
+    "read": "A global list would show everything waiting on you, whichever project raised it.",
+    "filters": "The served read requires one project_path. No global read exists, and none is captured.",
+    "formula": "The SQL function splits messages into the active session and earlier ones.",
+    "freshness": "Not captured.",
+    "caveats": ["A single project's list does not answer for a global advisor."],
+    "fields": [
+      { "name": "current", "meaning": "Attention messages from the active session." },
+      { "name": "earlier", "meaning": "Attention messages from earlier sessions." },
+      { "name": "returned", "meaning": "Messages in this response." },
+      { "name": "available", "meaning": "Messages the server counted." },
+      { "name": "complete", "meaning": "True when all of them are in this response." }
+    ]
+  },
+  "advisor_authority": {
+    "title": "Authority",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/advisor?view=capabilities&agent_id=<agent_id>",
+    "sql_view": null,
+    "shows": "What an advisor seat is allowed to do.",
+    "read": "Authority is held per seat. This page shows it only as served and changes nothing.",
+    "filters": "One read per advisor seat. Not captured.",
+    "formula": "No calculation.",
+    "freshness": "Not captured.",
+    "caveats": ["The read needs an operator session."],
+    "fields": [
+      { "name": "agent_id", "meaning": "The advisor seat." },
+      { "name": "capabilities", "meaning": "The capabilities recorded for the seat." }
+    ]
+  },
+  "roadmap_overview": {
+    "title": "Roadmap",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "capture": "fleet",
+    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "sql_view": "v_project_roadmap_summary",
+    "shows": "Where each project stands: progress, milestones, blockers, next steps and recent decisions.",
+    "read": "Only the decisions are captured today. Each other panel names the read it waits for.",
+    "filters": "Decisions come from config/data/post_api/fleet.json, key decisions (run {run}). The roadmap view is not captured.",
+    "formula": "No calculation on the page.",
+    "freshness": "Decisions captured in run {run}.",
+    "caveats": ["The running service refuses view=roadmap with a 400, so no roadmap record is captured."],
+    "fields": [
+      { "name": "stage", "meaning": "The project's current phase." },
+      { "name": "resolved_pct", "meaning": "Share of tasks resolved, as the SQL view computes it." },
+      { "name": "approval_required", "meaning": "Whether the roadmap waits for approval." }
+    ]
+  },
+  "roadmap_facts": {
+    "title": "Progress and approval",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "sql_view": "v_project_roadmap_summary",
+    "shows": "Resolved share, blocker count, tasks in review and whether approval is pending.",
+    "read": "These will appear per project once the read is captured.",
+    "filters": "Not captured.",
+    "formula": "The SQL view computes every count and share.",
+    "freshness": "Not captured.",
+    "caveats": ["The running service refuses view=roadmap with a 400."],
+    "fields": [
+      { "name": "resolved_pct", "meaning": "Share of tasks resolved." },
+      { "name": "blocker_count", "meaning": "Tasks in rework. It does not count real blockers." },
+      { "name": "in_review_count", "meaning": "Tasks in review." },
+      { "name": "approval_required", "meaning": "Whether approval is pending." }
+    ]
+  },
+  "roadmap_milestones": {
+    "title": "Milestones",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "sql_view": "v_project_roadmap_summary",
+    "shows": "Each named milestone and how many of its tasks are resolved.",
+    "read": "A milestone row opens its tasks when rows are served.",
+    "filters": "Not captured.",
+    "formula": "The SQL view groups tasks by milestone.",
+    "freshness": "Not captured.",
+    "caveats": ["No milestone is captured."],
+    "fields": [
+      { "name": "milestones", "meaning": "Milestone name with total_tasks, resolved_tasks and resolved_pct." }
+    ]
+  },
+  "roadmap_blocking": {
+    "title": "Blocking forward movement",
+    "status": "wrong semantics",
+    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "sql_view": "v_project_roadmap_summary",
+    "shows": "What stops a project from moving forward.",
+    "read": "The served list is rework tasks. A task in rework is being fixed and is not a blocker.",
+    "filters": "The view lists at most 10 rework tasks.",
+    "formula": "blocker_count counts every task with status rework.",
+    "freshness": "Not captured.",
+    "caveats": ["A read of real dependencies does not exist."],
+    "fields": [
+      { "name": "blocker_count", "meaning": "Count of rework tasks." },
+      { "name": "blocking_items", "meaning": "Rework tasks, capped at 10." }
+    ]
+  },
+  "roadmap_next": {
+    "title": "Next steps",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "sql_view": "v_project_roadmap_summary",
+    "shows": "The work in hand for each project.",
+    "read": "Each task row opens the task when rows are served.",
+    "filters": "Not captured.",
+    "formula": "No calculation on the page.",
+    "freshness": "Not captured.",
+    "caveats": ["There is no served assign action, so no assign control is shown."],
+    "fields": [
+      { "name": "current_work", "meaning": "Tasks the view lists as current work." }
+    ]
+  },
+  "roadmap_decisions": {
+    "title": "Recent decisions",
+    "status": "captured post_api",
+    "capture": "fleet",
+    "route": "GET /api/synapse/fleet?view=decisions&project_path=<project_path>",
+    "sql_view": null,
+    "shows": "The latest recorded decisions of one project, with who recorded each and when.",
+    "read": "Read decision opens the rationale, consequences and source message.",
+    "filters": "Capture file config/data/post_api/fleet.json, key decisions: one project's first page.",
+    "formula": "No calculation. returned, available and complete are served.",
+    "freshness": "Captured in run {run}.",
+    "caveats": ["This is one page. complete=false means more decisions exist."],
+    "fields": [
+      { "name": "returned", "meaning": "Decisions in this page." },
+      { "name": "available", "meaning": "Decisions the server counted." },
+      { "name": "complete", "meaning": "True when all of them are in this page." }
+    ]
+  },
+  "perf_overview": {
+    "title": "Agent performance",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "How many output tokens each agent persona and provider spends to resolve a task, with its review and rework record.",
+    "read": "Rows are ranked fewest output tokens per resolved task first, as the server sends them.",
+    "filters": "Capture file config/data/post_api/agents.json, key scoreboard.",
+    "formula": "Every figure is computed in the SQL view from Palimpsest token intervals and task work records.",
+    "freshness": "Captured in run {run}.",
+    "caveats": ["The summary cards need the scoreboard summary read, which is not captured."],
+    "fields": [
+      { "name": "board_rank", "meaning": "The row's place by output tokens per resolved task." }
+    ]
+  },
+  "perf_card_resolved": {
+    "title": "Tasks resolved, measured",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "sql_view": "v_agent_scoreboard_summary",
+    "shows": "Resolved tasks across the fleet that have measured token intervals.",
+    "read": "Only measured work counts toward the board.",
+    "filters": "Not captured: the read needs an operator session.",
+    "formula": "The SQL view sums tasks_resolved over the board rows.",
+    "freshness": "Not captured.",
+    "caveats": ["No fleet total is captured."],
+    "fields": [
+      { "name": "tasks_resolved", "meaning": "Resolved measured tasks." },
+      { "name": "tasks_measured", "meaning": "Measured tasks." }
+    ]
+  },
+  "perf_card_output": {
+    "title": "Output tokens per resolved task",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "sql_view": "v_agent_scoreboard_summary",
+    "shows": "The fleet's output tokens on tasks for each resolved task.",
+    "read": "Lower means fewer tokens spent to finish a task.",
+    "filters": "Not captured: the read needs an operator session.",
+    "formula": "SUM(output_tokens_on_tasks) / SUM(tasks_resolved), rounded, in the SQL view.",
+    "freshness": "Not captured.",
+    "caveats": ["No fleet total is captured."],
+    "fields": [
+      { "name": "output_tokens_per_resolved_task", "meaning": "Fleet output tokens per resolved task." }
+    ]
+  },
+  "perf_card_no_task": {
+    "title": "Output with no task",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "sql_view": "v_agent_scoreboard_summary",
+    "shows": "The share of fleet output tokens spent outside any task.",
+    "read": "A high share means much work is not tied to a task.",
+    "filters": "Not captured: the read needs an operator session.",
+    "formula": "100 * no-task output / (task output + no-task output), rounded, in the SQL view.",
+    "freshness": "Not captured.",
+    "caveats": ["No fleet total is captured."],
+    "fields": [
+      { "name": "no_task_output_pct", "meaning": "Share of output tokens with no task." }
+    ]
+  },
+  "perf_card_agents": {
+    "title": "Coding specialists ranked",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "sql_view": "v_agent_scoreboard_summary",
+    "shows": "How many coding specialists are ranked on the board.",
+    "read": "Each ranked row is one agent persona and model provider.",
+    "filters": "Not captured: the read needs an operator session.",
+    "formula": "COUNT of board rows in the SQL view.",
+    "freshness": "Not captured.",
+    "caveats": ["The summary view serves agents_on_board, every persona and provider pair on the board, not a count of coding specialists."],
+    "fields": [
+      { "name": "agents_on_board", "meaning": "Rows on the board." }
+    ]
+  },
+  "perf_card_waiting": {
+    "title": "Segments still measuring",
+    "status": "unserved in capture",
+    "tone": "warning",
+    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "sql_view": "v_agent_scoreboard_summary",
+    "shows": "Work segments whose token counts have not been measured yet.",
+    "read": "They are not counted in any figure until measured.",
+    "filters": "Not captured: the read needs an operator session.",
+    "formula": "COUNT of v_agent_token_segments_due.",
+    "freshness": "Not captured.",
+    "caveats": ["No fleet total is captured."],
+    "fields": [
+      { "name": "segments_waiting", "meaning": "Segments waiting to be measured." }
+    ]
+  },
+  "perf_leaderboard": {
+    "title": "Leaderboard",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "One row per agent persona and model provider.",
+    "read": "Read across a row: cost per resolved task first, then resolved, review pass, time held, no-task share and rework.",
+    "filters": "Capture file config/data/post_api/agents.json, key scoreboard, in served order.",
+    "formula": "No calculation on the page; returned, available and complete are served.",
+    "freshness": "Captured in run {run}.",
+    "caveats": ["Rows without measured token output are not on the board."],
+    "fields": [
+      { "name": "returned", "meaning": "Rows in this response." },
+      { "name": "available", "meaning": "Rows the server counted." },
+      { "name": "complete", "meaning": "True when all rows are in this response." }
+    ]
+  },
+  "perf_col_agent": {
+    "title": "Agent",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "The agent persona and the model provider it ran on.",
+    "read": "The provider icon and colour identify the model family.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "Grouped by persona and provider in the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "agent_persona", "meaning": "The agent persona." },
+      { "name": "model_provider", "meaning": "The model provider." }
+    ]
+  },
+  "perf_col_output": {
+    "title": "Output tokens per resolved task",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "Output tokens spent on tasks for each resolved task. The bar compares it with the board's highest.",
+    "read": "Shorter bars are cheaper.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "output_tokens_on_tasks / tasks_resolved, rounded; the bar width is output_per_task_pct_of_max, both from the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": ["Not reported when the row has no resolved task."],
+    "fields": [
+      { "name": "output_tokens_per_resolved_task", "meaning": "Output tokens per resolved task." },
+      { "name": "output_per_task_pct_of_max", "meaning": "Share of the board's highest value." }
+    ]
+  },
+  "perf_col_resolved": {
+    "title": "Resolved",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "Resolved tasks out of the tasks measured for the row.",
+    "read": "Shown as resolved of measured.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "Both counts come from the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "tasks_resolved", "meaning": "Resolved measured tasks." },
+      { "name": "tasks_measured", "meaning": "Measured tasks." }
+    ]
+  },
+  "perf_col_first_pass": {
+    "title": "First-review pass",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "Share of reviewed tasks that passed their first review.",
+    "read": "The colour is the served band. Shown with the number of tasks reviewed.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "100 * tasks_first_verdict_pass / tasks_reviewed, rounded, in the SQL view; the band comes from the view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": ["No band below the view's minimum number of reviewed tasks."],
+    "fields": [
+      { "name": "first_pass_pct", "meaning": "First-review pass share." },
+      { "name": "tasks_reviewed", "meaning": "Tasks reviewed." },
+      { "name": "first_pass_band", "meaning": "ok, warning or critical." }
+    ]
+  },
+  "perf_col_held": {
+    "title": "Median time held",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "The middle active time spent on a resolved task.",
+    "read": "Half the resolved tasks took less, half more.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "percentile_cont(0.5) of active work seconds over resolved tasks, in the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "median_held_time_resolved", "meaning": "Median active time on resolved tasks." }
+    ]
+  },
+  "perf_col_no_task": {
+    "title": "No-task output",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "Share of the row's output tokens spent outside any task.",
+    "read": "The colour is the served band.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "100 * output_tokens_no_task / all measured output, rounded, in the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "no_task_output_pct", "meaning": "No-task share of output." },
+      { "name": "no_task_band", "meaning": "ok, warning or critical." }
+    ]
+  },
+  "perf_col_rework": {
+    "title": "Rework",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=scoreboard",
+    "sql_view": "v_agent_scoreboard",
+    "shows": "Rework submissions recorded on the row's measured tasks.",
+    "read": "Each is one return to fix after review.",
+    "filters": "Capture key scoreboard.items.",
+    "formula": "SUM of rework_submissions in the SQL view.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
+    "fields": [
+      { "name": "rework_submissions", "meaning": "Rework submissions." }
+    ]
+  },
   "fleet_detail_thread": {
     "title": "Recent thread activity",
     "status": "unserved in capture",

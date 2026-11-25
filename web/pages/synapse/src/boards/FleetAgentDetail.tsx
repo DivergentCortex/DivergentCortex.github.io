@@ -17,6 +17,7 @@ import {
   surfaceTone,
 } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
+import { UnservedState } from '../states/UnservedState'
 import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 
@@ -62,10 +63,6 @@ function GroupHead({ icon, title }: { icon: string; title: string }) {
   )
 }
 
-function Unserved({ children }: { children: ReactNode }) {
-  return <RecessedWell tone="warning" utilityIcon="noCapture" className="synapse-fleet-detail__unserved">{children}</RecessedWell>
-}
-
 function toRecord(value: unknown): Readonly<Record<string, SourceValue>> | null {
   return value && typeof value === 'object' ? (value as Readonly<Record<string, SourceValue>>) : null
 }
@@ -100,7 +97,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
       <div className="synapse-fleet-detail">
         <DetailTrail onBack={onBack} help={<CardHelpButton entryKey="fleet_detail_overview" />} />
         <Card title={agent_id}>
-          <Unserved>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</Unserved>
+          <UnservedState>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</UnservedState>
         </Card>
       </div>
     )
@@ -255,7 +252,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <ValueRow label="Active work seconds" value={formatCount(tokens.active_work_seconds ?? null)} kind="violet" utilityIcon="history" />
           </div>
         ) : (
-          <Unserved>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</Unserved>
+          <UnservedState>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</UnservedState>
         )}
       </Card>
 
@@ -287,7 +284,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
               )}
             </div>
           ) : (
-            <Unserved>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</Unserved>
+            <UnservedState>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</UnservedState>
           )}
         </Card>
 
@@ -295,7 +292,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="thread" title="Recent thread activity" />}
           actions={<CardHelpButton entryKey="fleet_detail_thread" />}
         >
-          <Unserved>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</Unserved>
+          <UnservedState>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</UnservedState>
         </Card>
       </div>
     </div>

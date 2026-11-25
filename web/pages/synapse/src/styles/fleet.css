@@ -5,7 +5,6 @@
 .synapse-fleet-detail__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .synapse-fleet-detail__separator { color: var(--cortex-steel); }
 .synapse-fleet-detail__here { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding-block-end: var(--cortex-stripe); box-shadow: inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-intense); color: var(--cortex-threshold-bloom); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: var(--cortex-tracking-label); cursor: default; }
-.synapse-fleet-detail__unserved { justify-content: flex-start; white-space: normal; overflow-wrap: anywhere; }
 .synapse-fleet-detail__hero-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .synapse-fleet-detail__provider { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
 .synapse-fleet-detail__path { overflow-wrap: anywhere; }
