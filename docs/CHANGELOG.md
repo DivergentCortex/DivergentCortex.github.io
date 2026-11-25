@@ -1,5 +1,165 @@
 # Changelog
 
+## [2026.11.25.758] - fix(synapse): use Foundation tokens for lane and fleet dimensions
+fix(synapse): use Foundation tokens for lane and fleet dimensions
+
+Keep the project lane stripe, spacing and focus outline and the Fleet card shadow offsets at their existing sizes through Foundation tokens.
+
+## [2026.11.25.757] - fix(synapse): use Foundation padding for task search
+fix(synapse): use Foundation padding for task search
+
+Keep the task search well's inline padding on the Foundation small space token after retiring the Tasks gap aliases.
+
+## [2026.11.25.756] - fix(synapse): restore mockup typography and reuse Foundation tokens
+fix(synapse): restore mockup typography and reuse Foundation tokens
+
+Use Foundation spacing, hairlines and panel type where they match the Synapse mockup. Restore Task detail captions and ledger headings, remove unused style aliases, and declare the shared mockup values in each consuming stylesheet. Archive the retired icon stylesheet; Foundation supplies the icon-in-well styling.
+
+## [2026.11.25.755] - fix(synapse): label project lanes by project name
+fix(synapse): label project lanes by project name
+
+ProjectLanes shows the served display name, or the project folder name when none is served, and keeps the full path in the title.
+
+## [2026.11.25.754] - feat(synapse): bind Watch project buttons and lane agents to served rosters
+feat(synapse): bind Watch project buttons and lane agents to served rosters
+
+Watch project buttons now come from readActiveProjects: the projects whose served agents.roster_by_project response lists a seat in the served active group, with name and color from the served project row and the working count from the served group_counts. rosterViews.ts reads roster_by_project into the per-project all and working roster views; messageViews.ts reads messages_all as the All projects thread list and messages_by_project per project, and the copy projection comes from messages_all. ProjectLanes renders each working agent as a button that opens Fleet on that agent's detail, FleetBoard takes an initialAgent, and the lanes follow the selected project.
+
+## [2026.11.24.753] - Withdraw the unfiltered project strip until active groups are supplied.
+Withdraw the unfiltered project strip until active groups are supplied.
+
+## [2026.11.24.752] - Show captured agent task coverage.
+Show captured agent task coverage.
+
+## [2026.11.24.751] - Show served thread coverage for complete and partial samples.
+Show served thread coverage for complete and partial samples.
+
+## [2026.11.24.750] - Archive empty public distribution directory
+Archive empty public distribution directory
+
+## [2026.11.24.749] - Archive empty public distribution directory
+Archive empty public distribution directory
+
+## [2026.11.24.748] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.747] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.746] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.745] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.744] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.743] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.742] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.741] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.740] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.739] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.738] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.737] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.736] - Archive rejected public distribution file
+Archive rejected public distribution file
+
+## [2026.11.24.735] - Explain the task efficiency comparison and project drill.
+Explain the task efficiency comparison and project drill.
+
+## [2026.11.24.734] - Show the captured Synapse project list.
+Show the captured Synapse project list.
+
+## [2026.11.24.733] - Archive rejected public build configuration
+Archive rejected public build configuration
+
+## [2026.11.24.732] - Archive rejected public entry point
+Archive rejected public entry point
+
+## [2026.11.24.731] - Archive rejected public media staging
+Archive rejected public media staging
+
+## [2026.11.24.730] - Restore normal Synapse build command
+Restore normal Synapse build command
+
+## [2026.11.24.729] - Remove public-only example badge
+Remove public-only example badge
+
+## [2026.11.24.728] - Restore internal project scope source
+Restore internal project scope source
+
+## [2026.11.24.727] - Align the example task milestone.
+Align the example task milestone.
+
+## [2026.11.24.726] - Stage public portal film
+Stage public portal film
+
+## [2026.11.24.725] - Stage public portal poster
+Stage public portal poster
+
+## [2026.11.24.724] - Stage public background artwork
+Stage public background artwork
+
+## [2026.11.24.723] - Prepare public portal media directory
+Prepare public portal media directory
+
+## [2026.11.24.722] - Prepare public site media directory
+Prepare public site media directory
+
+## [2026.11.24.721] - Provide a project scoped example task list.
+Provide a project scoped example task list.
+
+## [2026.11.24.720] - Align public roadmap counts with example task
+Align public roadmap counts with example task
+
+## [2026.11.24.719] - Provide project scoped example messages.
+Provide project scoped example messages.
+
+## [2026.11.24.718] - Align example roadmap task
+Align example roadmap task
+
+## [2026.11.24.717] - Bind public example project scope
+Bind public example project scope
+
+## [2026.11.24.716] - Provide the project scoped example roster.
+Provide the project scoped example roster.
+
+## [2026.11.24.715] - Provide the public example active project.
+Provide the public example active project.
+
+## [2026.11.24.714] - Include the public entry in its build
+Include the public entry in its build
+
+## [2026.11.24.713] - Load the public entry point for build
+Load the public entry point for build
+
+## [2026.11.24.712] - Add public example source entry point
+Add public example source entry point
+
+## [2026.11.24.711] - Use explicit Vite configuration extension
+Use explicit Vite configuration extension
+
+## [2026.11.24.710] - Add public example entry point
+Add public example entry point
+
+## [2026.11.24.709] - Add isolated public Synapse build command
+Add isolated public Synapse build command
+
 ## [2026.11.24.708] - Isolate Synapse public build inputs
 Isolate Synapse public build inputs
 
