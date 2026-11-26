@@ -1,5 +1,47 @@
 # Changelog
 
+## [2026.11.26.856] - Distinguish zero from missing
+Distinguish zero from missing
+
+Show zero and unknown rose values as distinct labels.
+
+## [2026.11.26.855] - Render unknown values in Foundation
+Render unknown values in Foundation
+
+Use the shared Pill for missing chart counts.
+
+## [2026.11.26.854] - Use Foundation value treatment
+Use Foundation value treatment
+
+Import the shared Pill for unknown values.
+
+## [2026.11.26.853] - Show missing chart values
+Show missing chart values
+
+Display unknown rose-chart values alongside the plot.
+
+## [2026.11.26.852] - Preserve missing block counts
+Preserve missing block counts
+
+Pass unknown block counts to the chart as null.
+
+## [2026.11.26.851] - Allow missing chart values
+Allow missing chart values
+
+Preserve null in chart item types.
+
+## [2026.11.26.850] - Foundation docs: separate built from specified, and list every page hover rule
+Foundation docs: separate built from specified, and list every page hover rule
+
+- FOUNDATION_CONFORMANCE_REPORT.md: the page-owned hover table now lists all four `:hover` rules in page `src` CSS. The two added rows are `web/pages/synapse/src/styles/threads.css:43` (`.synapse-lane__agent:hover`) and `web/pages/portal/src/Portal.css:133` (`.portal__door[aria-current]:hover`). Neither has a recorded approval, and both stay in place until a migration of that page is assigned.
+- DESIGN.md: the shared mono label class (`.cortex-type-label` and its `--quiet` variant), the icon motion stylesheet and the Palimpsest MetricTile option are marked as required but not yet built, each with its owning task. The source shows the gap: Foundation core has no such class, `visage-icons.css` holds no keyframes while `VisageIcons.tsx:9,14` still embeds them, and `MetricTile.tsx` has no such prop. This corrects slot 2026.11.26.848, which said "an opt-in option renders" the approved Usage tile, as though it were built. The pointer to a nonexistent ARCHITECTURE.md section 23 is removed.
+- FOUNDATION_HARNESS_MAPPING.md: `SynapseWorkspace.tsx:4,124` already uses `OverviewModal`, so that row is KEEP. Build step B11 no longer moves `OverviewDialog` or deletes the local `OverviewDialog.tsx` and `useModalLayer.ts`.
+
+## [2026.11.26.849] - Add Foundation subhead token
+Add Foundation subhead token
+
+Defined the shared subhead size.
+
 ## [2026.11.26.848] - DESIGN.md: record the Palimpsest MetricTile option
 DESIGN.md: record the Palimpsest MetricTile option
 

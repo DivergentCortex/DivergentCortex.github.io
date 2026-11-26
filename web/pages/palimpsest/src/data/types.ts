@@ -682,7 +682,7 @@ export interface ChartOrModalSpec {
   links?: Array<{ source: string; target: string; value: number | null }>
   points?: Array<unknown[]>
   calRange?: string[]
-  items?: Array<{ name: string; value: number; color?: string }>
+  items?: Array<{ name: string; value: number | null; color?: string }>
   grid?: string
   cols?: Array<{ label: string; align: 'left' | 'right' | 'center' }>
   rows?: ModalRow[]

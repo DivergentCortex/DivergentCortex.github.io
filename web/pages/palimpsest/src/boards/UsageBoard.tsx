@@ -305,7 +305,7 @@ export function UsageArea({
         range: blockRange,
         items: blockRows.map(r => ({
           name: formatLabel(r.block_type),
-          value: r.blocks ?? 0,
+          value: r.blocks ?? null,
         })),
         returned: blockEnvelope?.returned ?? null,
         available: blockEnvelope?.available ?? null,
