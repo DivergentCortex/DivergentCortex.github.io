@@ -725,5 +725,28 @@
       { "name": "available", "meaning": "Messages available." },
       { "name": "complete", "meaning": "True when all matching messages were returned." }
     ]
+  },
+  "threads_overview": {
+    "title": "Threads",
+    "status": "captured post_api",
+    "route": "GET /api/synapse/thread?view=messages[&project_path=<project_path>]; Respond's thread picker: ?view=topics",
+    "sql_view": null,
+    "shows": "The thread messages held in this capture, for all projects or the selected one.",
+    "read": "Read a message, or use Respond on it. Respond and Steer prepare the message on this page; nothing is delivered.",
+    "filters": "Capture file config/messages.json. It holds the all-projects and per-project responses with filter all, newest first. Another filter, order or topic shows that no response is supplied for it.",
+    "formula": "No calculation. The counts below are the served values of the response on screen.",
+    "freshness": "Static capture: this page does not refresh. capture.run below is the sampler run that read it.",
+    "caveats": [
+      "The topics read carries no message id, so linking Respond to another thread is by topic.",
+      "A missing value below reads not reported; it is not zero."
+    ],
+    "fields": [
+      { "name": "capture.run", "meaning": "The sampler run stamp, in UTC as recorded." },
+      { "name": "capture.complete", "meaning": "True when the whole capture run read everything it asked for." },
+      { "name": "service_version", "meaning": "The service version the response on screen carried." },
+      { "name": "returned", "meaning": "Messages in the response on screen." },
+      { "name": "available", "meaning": "Messages the service reported as available." },
+      { "name": "complete", "meaning": "True when all matching messages were returned." }
+    ]
   }
 }
