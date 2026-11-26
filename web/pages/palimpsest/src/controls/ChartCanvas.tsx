@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { Pill } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
 import { buildChartOption, CHART_KINDS, CORTEX_CHART_THEME } from './chartOptions'
 import type { ChartOrModalSpec } from '../data/types'
 
@@ -102,5 +103,14 @@ export function ChartCanvas({ spec, mini = false, style, onPointClick }: ChartCa
     }
   }, [spec, mini])
 
-  return <div ref={containerRef} style={style} />
+  return (
+    <>
+      <div ref={containerRef} style={style} />
+      {spec?.kind === 'rose' && spec.items?.map(item => (item.value == null || item.value === 0) && (
+        <Pill title={`${item.name}: ${item.value ?? 'not reported'}`} key={item.name}>
+          {item.name}: {item.value ?? 'not reported'}
+        </Pill>
+      ))}
+    </>
+  )
 }
