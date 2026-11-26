@@ -1,6 +1,6 @@
 # Showcase architecture
 
-This repository is a static demonstration of the Divergent Cortex interface. Its pages were derived from the private Visage site's designs and carry a local snapshot of Foundation. They are examples, not a running instance of the private services.
+This repository is a static demonstration of the Divergent Cortex interface. Its pages and their Foundation are formed here and promoted to the private Visage site. They are examples, not a running instance of the private services.
 
 ## Pages and data
 
@@ -21,11 +21,11 @@ The GitHub Pages workflow assembles the site from the repository and deploys onl
 
 ## Design and handoff material
 
-Page design is settled in this repository and then promoted to the private Visage repository. The [Visage instruction collection](VISAGE_INSTRUCTIONS.md) preserves the detailed handoff, proposed Foundation work, historical screen requirements and open questions for transfer and review. The extracts are historical records, not evidence that the work is complete. The showcase's [design](DESIGN.md) describes its inherited visual direction.
+Page design is settled in this repository and then promoted to the private Visage repository. The historical Visage instruction collection (`VISAGE_INSTRUCTIONS.md`) is not present in this checkout; its originals are records, not evidence that the work is complete. The showcase's [design](DESIGN.md) is the current design contract, and the [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md) and [harness mapping](FOUNDATION_HARNESS_MAPPING.md) record how the pages use Foundation today and which harness fits each element.
 
 The approved data workflow uses operational responses in local configuration to validate layout and null handling first, then requires a public sanitization pass before publication. The current data has not been cleared for publication. Preserve the original values while working on documentation.
 
-The approved architecture places reusable UI in Visage Foundation and area pages in Visage web. Cortex Modules owns shared engineering behavior. SQL views provide computed values and their field names pass unchanged through the API and frontend. Page code must not calculate data values; existing exceptions require correction at their owning layer. These are requirements, not a claim that every current page conforms.
+The approved architecture forms reusable UI in this repository's Foundation, shaped around the working Palimpsest and Synapse pages, and promotes it to Visage Foundation, with area pages promoted to Visage web. Cortex Modules owns shared engineering behavior. SQL views provide computed values and their field names pass unchanged through the API and frontend. Page code must not calculate data values; existing exceptions require correction at their owning layer. These are requirements, not a claim that every current page conforms.
 
 Before declaring the public cleanup complete, check forbidden identifying terms and paths across the tree, parse every JSON file, validate project and cross-reference integrity, and check local HTML and JavaScript references. Report counts and command output. The current privacy and data cleanup is unfinished.
 
