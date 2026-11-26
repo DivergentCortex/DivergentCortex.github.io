@@ -71,6 +71,44 @@ No showcase React surface uses any entry listed in this table.
 
 **Checks and gaps:** Axon ran `.reviews/evidence-3667/drift_census.py`, `hex_census.py` and `core_diff.py`, each exit 0. The hex check found 68 candidate lines, not 68 verified violations. The byte comparison found 213 canonical and 211 showcase core files: 150 identical, 55 differing, 8 upstream-only, 6 showcase-only. Different bytes are not automatically drift. The old CSS probe exited 1 on missing `web/pages/synapse/src/styles/icons.css`; its totals are not reused. A fresh Axon CSS declaration search (`search_213`) found 35 background, shadow or blur lines across seven page stylesheets; the Portal's inline rules are counted separately. Not inspected: the deployed Pages artifact, live provider outcomes, all generated swap bundles, every icon's internals, and visual parity of every interaction state. This report does not authorize removing an operator control or signify that every known issue is fixed.
 
+## 5. Appearance in page code
+
+The rule is in `docs/DESIGN.md` ("Page code carries no appearance" and "Ownership is the proof"): the check asks who owns each styling property, even when its value is a Foundation token. A page that sets `color: var(--cortex-text)` inline still decides the color, so that property is page-owned appearance. A Foundation component that takes a value and computes the treatment from it owns that appearance while the page supplies data.
+
+**Baseline counts (working tree on 2026-11-26).** Each count is a locator that points a reviewer at likely page-owned appearance; none is the acceptance number. The acceptance check for an authorized migration step is zero unapproved page-owned appearance in the surfaces that step migrated. `style={{` counts React inline style blocks, including blocks whose values are all Foundation tokens. `hex` counts `#rgb`/`#rrggbb` literals and `rgb` counts `rgb(`/`rgba(` calls, in page TS, TSX and CSS. Scope is each `web/pages/<page>/src`, excluding `node_modules`, generated `dist*`, `.vite`, `config` and reference mockups. The counts are rerun after every migration step and the new numbers are recorded here beside these.
+
+| Page or file | `style={{` | hex | rgb |
+| --- | --- | --- | --- |
+| Palimpsest, all of `src` | 218 | 66 | 36 |
+| `P/boards/ArchiveBoard.tsx` | 44 | 7 | 5 |
+| `P/popouts/DetailModal.tsx` | 38 | 7 | 5 |
+| `P/boards/PipelineBoard.tsx` | 35 | 6 | 8 |
+| `P/boards/QuotasBoard.tsx` | 27 | 12 | 7 |
+| `P/boards/UsageBoard.tsx` | 21 | 4 | 5 |
+| `P/boards/SystemBoard.tsx` | 21 | 1 | 0 |
+| `P/controls/DeckSection.tsx` | 19 | 0 | 0 |
+| `P/PalimpsestWorkspace.tsx` | 4 | 2 | 3 |
+| `P/popouts/SourceDialog.tsx` | 4 | 0 | 0 |
+| `P/PageHeader.tsx` | 3 | 0 | 0 |
+| `P/controls/CostProviderChart.tsx` | 2 | 0 | 0 |
+| `P/format/format.ts` | 0 | 17 | 1 |
+| `P/controls/chartOptions.ts` | 0 | 9 | 2 |
+| `P/styles/palimpsest.css` | 0 | 1 | 0 |
+| Synapse, all of `src` | 30 | 7 | 0 |
+| MyelinDrite, all of `src` | 7 | 0 | 0 |
+| React Portal, all of `src` | 5 | 8 | 0 |
+
+Synapse's seven hex literals are in `S/styles/mockup-values.css`; the Portal's are in `web/pages/portal/src/Portal.css` and its five inline blocks in `Portal.tsx`. The operator's count of 95 rendered elements carrying inline style in the running Palimpsest page is a browser measurement and has not been re-measured by this report; source blocks and rendered elements are different units.
+
+**Page-owned hover rules.**
+
+| File | Selector | Property | Status |
+| --- | --- | --- | --- |
+| `web/pages/palimpsest/src/styles/palimpsest.css` | `.palimpsest-conv-row:hover` | `background` (`#1F1F2B !important`) | Operator-approved exception. It stays in place until Foundation owns an equivalent row-hover treatment and the operator retires the exception. |
+| `web/pages/palimpsest/src/styles/palimpsest.css` | `.palimpsest-provider-card:hover` | `filter` (`brightness(1.08)`) | Page-owned appearance with no recorded approval. The file's opening comment says the approved mockup carries this hover, so it is a treatment Foundation needs; it stays in place, and the Palimpsest page is not edited, until a migration of that surface is assigned or the operator decides otherwise. |
+
+Any exception that is not listed here by file, selector or component, and property counts as a violation.
+
 
 ## Rework ledger: additional controls and search coverage
 
