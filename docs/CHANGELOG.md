@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.26.845] - Archive the old Synapse build copies dist-old-swap6 to dist-old-swap12
+Archive the old Synapse build copies dist-old-swap6 to dist-old-swap12
+
+The live Synapse build stays in web/pages/synapse/dist. Seven leftover copies of earlier builds sat beside it: dist-old-swap6 through dist-old-swap12 under web/pages/synapse/. Each held synapse.css and version.json, and every copy except dist-old-swap6 also held synapse.js. Nothing in the project loads them; the only reference is a .gitignore line. Each directory went into its own ZIP under .archive/ (.archive_2026-11-26_091658_372.zip through .archive_2026-11-26_091707_339.zip).
+
+## [2026.11.26.844] - Define Foundation metric tile sizing tokens
+Define Foundation metric tile sizing tokens
+
+Added the edge width, value size and line-height tokens used by MetricTile, matching the approved Palimpsest treatment.
+
 ## [2026.11.26.843] - docs(foundation): finish the #3548 rework on the Foundation docs (muninn review 5680)
 docs(foundation): finish the #3548 rework on the Foundation docs (muninn review 5680)
 
