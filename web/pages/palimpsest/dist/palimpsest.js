@@ -43558,7 +43558,7 @@ var wU = {
 		{
 			door: "synapse",
 			id: "watch",
-			title: "Watch board",
+			title: "Plexus",
 			href: "../synapse/"
 		},
 		{

@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { TextAction } from '../../../../../foundation/frontend/src/core/components/TextAction'
 import type { ThreadMessage } from '../threads/ThreadMessages'
 import { providerColor } from '../threads/threadAppearance'
 import { messageViewKey, type MessageViews } from '../data/messageViews'
@@ -25,7 +24,20 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
         <div className="synapse-lane__messages">
           {messages === undefined && <p>No messages response is supplied for this project.</p>}
           {messages !== undefined && !messages.complete && <p>{messages.available === undefined ? `${messages.returned} messages shown, the total is not verified` : `${messages.returned} of ${messages.available} messages shown`}</p>}
-          {messages?.items.map(message => <article className="cortex-row" data-plain="" key={message.message_id}><div className="cortex-row__main"><div className="cortex-row__chips"><span className="cortex-tag">{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</span><span className="cortex-tag">{message.kind}</span><span>{message.created_at}</span></div><p className="cortex-row__body">{message.body}</p><TextAction tone="violet" ground aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</TextAction></div></article>)}
+          {messages?.items.map(message => (
+            <article className="cortex-row" data-plain="" key={message.message_id}>
+              <div className="cortex-row__main">
+                <div className="cortex-row__chips">
+                  <span className="cortex-tag">{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</span>
+                  <span className="cortex-tag">{message.kind}</span>
+                  <span>{message.created_at}</span>
+                </div>
+                <p className="cortex-row__body">{message.body}</p>
+                <Button variant="secondary" size="small" aria-label={`Respond to message ${message.message_id}`}
+                  onClick={event => onRespond(message, event.currentTarget)}>Respond</Button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     })}

@@ -2,7 +2,7 @@
 
 /* Watch mockup treatments for the hand-off bar, composer and project lanes. Foundation owns the Watch surface, filter controls and message rows. */
 .synapse-threads__foot { display: flex; justify-content: flex-end; padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-md); }
-.synapse-lane__messages .cortex-text-action { align-self: flex-start; }
+.synapse-lane__messages .cortex-row__main > .cortex-button { align-self: flex-start; }
 
 .synapse-lane { background: var(--cortex-panel-surface); backdrop-filter: var(--cortex-panel-backdrop); border-radius: var(--cortex-radius-md); }
 

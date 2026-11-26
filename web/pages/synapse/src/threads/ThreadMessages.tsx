@@ -5,7 +5,6 @@ import { Pill, type SurfaceTone } from '../../../../../foundation/frontend/src/c
 import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { InlineConfirm, InlineEditor, MessageRow } from '../../../../../foundation/frontend/src/core/components/MessageRow'
 import { SelectBox } from '../../../../../foundation/frontend/src/core/components/SelectBox'
-import { TextAction } from '../../../../../foundation/frontend/src/core/components/TextAction'
 import { ControlRow } from '../../../../../foundation/frontend/src/core/layout/Workspace'
 import { projectColor, providerColor } from './threadAppearance'
 import type { MessageView } from '../data/messageViews'
@@ -128,16 +127,16 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
             title={message.topic ?? undefined}
             body={edits[message.message_id] ?? message.body ?? ''}
             actions={<>
-              {onRespond && <TextAction tone="violet" ground aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</TextAction>}
+              {onRespond && <Button variant="secondary" size="small" aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</Button>}
               {open ? (
                 <>
-                  <TextAction inline onClick={() => toggle(message.message_id)}>collapse</TextAction>
-                  <TextAction inline onClick={() => startEdit(message)}>Edit message</TextAction>
-                  <TextAction inline onClick={() => startRename(message)}>Rename thread</TextAction>
-                  <TextAction inline tone="critical" onClick={() => startDelete(message)}>Delete thread</TextAction>
+                  <Button variant="quiet" size="small" aria-expanded="true" onClick={() => toggle(message.message_id)}>collapse</Button>
+                  <Button variant="quiet" size="small" onClick={() => startEdit(message)}>Edit message</Button>
+                  <Button variant="quiet" size="small" onClick={() => startRename(message)}>Rename thread</Button>
+                  <Button variant="destructive" size="small" onClick={() => startDelete(message)}>Delete thread</Button>
                 </>
               ) : (
-                <TextAction inline onClick={() => toggle(message.message_id)}>expand</TextAction>
+                <Button variant="quiet" size="small" aria-expanded="false" onClick={() => toggle(message.message_id)}>expand</Button>
               )}
             </>}>
             {editing === message.message_id && (
@@ -149,7 +148,7 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
               <ControlRow>
                 <Input compact aria-label="Thread title" value={draft} onChange={event => setDraft(event.target.value)} />
                 <Button variant="primary" size="small" onClick={() => { setTitles(previous => ({ ...previous, [threadKey(message)]: draft })); setRenaming(null) }}>Save title</Button>
-                <TextAction inline onClick={() => setRenaming(null)}>cancel</TextAction>
+                <Button variant="quiet" size="small" onClick={() => setRenaming(null)}>cancel</Button>
               </ControlRow>
             )}
             {deleting === message.message_id && (
