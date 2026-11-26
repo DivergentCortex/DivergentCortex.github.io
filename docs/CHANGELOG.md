@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.11.26.843] - docs(foundation): finish the #3548 rework on the Foundation docs (muninn review 5680)
+docs(foundation): finish the #3548 rework on the Foundation docs (muninn review 5680)
+
+FOUNDATION_HARNESS_MAPPING.md marks build steps B3 to B12 as held under operators 86015 and 86017 in each table row, takes the palimpsest.css:8 row hover out of B10 and its Deletes column because it is a working Palimpsest style that stays, and states in section 11 that Foundation styling work builds each harness in Foundation and proves it on a render that imports only Foundation, with the pages unchanged. The section 10 receipt cites the DESIGN.md rule "Palimpsest Usage differs from the mockup" and section A15 by name, and no longer carries the archived drift map's section 8 as work while decision C2 is open.
+
+FOUNDATION_CONFORMANCE_REPORT.md records that the Button replacement it called uncommitted at cc37619 landed in 14d4640 (Foundation) and 3b2a05d (Synapse reply paths), and keeps the not-browser-verified limit.
+
+DESIGN.md cites this repository's foundation/frontend/src/core/theme/base.css:3 for the Almendra font-face rule and theme/tokens.css for the colour mixes, corrects the typography source lines (base.css:24, Surface.css:7, OverviewModal.css:7 and 13, StatusCard.css:83, AppShell.css:85, Synapse threads.css:39, Portal.css:153) and drops the Watch.css citation for a file that does not exist. The environment ruling names what is in source today (film backdrop, dim layer, shared panel surface, portal fog film) and what is only specified, and the backdrop paragraph drops a home-directory path and two verbatim operator remarks.
+
+## [2026.11.26.842] - Complete the Foundation treatment verification fixture
+Complete the Foundation treatment verification fixture
+
+The test page includes shared filter chips, type samples and the chart in its open dialog.
+
 ## [2026.11.26.841] - Keep the Foundation verification page free of a favicon request
 Keep the Foundation verification page free of a favicon request
 
