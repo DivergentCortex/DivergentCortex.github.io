@@ -1,8 +1,96 @@
 {
-  "hash": "2aa60003",
-  "configHash": "132748cf",
+  "hash": "424100b3",
+  "configHash": "b26bf01b",
   "lockfileHash": "e3b0c442",
-  "browserHash": "e0127c41",
-  "optimized": {},
-  "chunks": {}
+  "browserHash": "e4f2a013",
+  "optimized": {
+    "@tanstack/react-query": {
+      "src": "../../web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/index.js",
+      "file": "@tanstack_react-query.js",
+      "fileHash": "989f9fb0",
+      "needsInterop": false
+    },
+    "echarts/charts": {
+      "src": "../../web/pages/palimpsest/node_modules/echarts/charts.js",
+      "file": "echarts_charts.js",
+      "fileHash": "a978680b",
+      "needsInterop": false
+    },
+    "echarts/components": {
+      "src": "../../web/pages/palimpsest/node_modules/echarts/components.js",
+      "file": "echarts_components.js",
+      "fileHash": "a86f60e4",
+      "needsInterop": false
+    },
+    "echarts/core": {
+      "src": "../../web/pages/palimpsest/node_modules/echarts/core.js",
+      "file": "echarts_core.js",
+      "fileHash": "8ba7bf08",
+      "needsInterop": false
+    },
+    "echarts/renderers": {
+      "src": "../../web/pages/palimpsest/node_modules/echarts/renderers.js",
+      "file": "echarts_renderers.js",
+      "fileHash": "c6640ff2",
+      "needsInterop": false
+    },
+    "radix-ui": {
+      "src": "../../web/pages/palimpsest/node_modules/radix-ui/dist/index.mjs",
+      "file": "radix-ui.js",
+      "fileHash": "19959287",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../web/pages/palimpsest/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "40882f41",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../web/pages/palimpsest/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "37596f4e",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../web/pages/palimpsest/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "4c477f64",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "createSeriesData-99ZDrhKo": {
+      "file": "createSeriesData-99ZDrhKo.js",
+      "isDynamicEntry": false
+    },
+    "customGraphicKeyframeAnimation-DJvO0oDn": {
+      "file": "customGraphicKeyframeAnimation-DJvO0oDn.js",
+      "isDynamicEntry": false
+    },
+    "graphic-P50KwJSA": {
+      "file": "graphic-P50KwJSA.js",
+      "isDynamicEntry": false
+    },
+    "jsx-runtime-DfvIkIHB": {
+      "file": "jsx-runtime-DfvIkIHB.js",
+      "isDynamicEntry": false
+    },
+    "parseGeoJson-Ci-yvLWi": {
+      "file": "parseGeoJson-Ci-yvLWi.js",
+      "isDynamicEntry": false
+    },
+    "react-DE20Yk5X": {
+      "file": "react-DE20Yk5X.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-G8gK85Nl": {
+      "file": "react-dom-G8gK85Nl.js",
+      "isDynamicEntry": false
+    },
+    "rolldown-runtime-SbdDWaPq": {
+      "file": "rolldown-runtime-SbdDWaPq.js",
+      "isDynamicEntry": false
+    }
+  }
 }
