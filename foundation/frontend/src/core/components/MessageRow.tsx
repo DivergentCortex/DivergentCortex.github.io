@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Button } from './Button'
 import { Input, Textarea } from './FormControls'
-import { TextAction } from './TextAction'
 import './MessageRow.css'
 
 interface MessageRowProps {
@@ -25,7 +24,7 @@ interface MessageRowProps {
   sent?: boolean
   /** Ticked for the next batch action. */
   staged?: boolean
-  /** A row of text buttons. The row wraps between buttons, never inside one. */
+  /** A row of Foundation Buttons. The row wraps between buttons, never inside one. */
   actions: ReactNode
   /** Slot for an InlineEditor or InlineConfirm. */
   children?: ReactNode
@@ -76,7 +75,7 @@ export function InlineEditor({ value, onChange, reason, onReason, onSave, onCanc
       <div className="cortex-inline-form__row">
         <Input compact aria-label="Reason for revision" placeholder="Reason (optional)" value={reason} onChange={(event) => onReason(event.target.value)} />
         <Button size="small" disabled={value.trim() === ''} onClick={onSave}>{saveLabel}</Button>
-        <TextAction inline onClick={onCancel}>cancel</TextAction>
+        <Button variant="quiet" size="small" onClick={onCancel}>cancel</Button>
       </div>
     </div>
   )
@@ -102,7 +101,7 @@ export function InlineConfirm({ question, reason, onReason, reasonRequired, conf
         value={reason} onChange={(event) => onReason(event.target.value)} />
       <Button size="small" variant={tone === 'critical' ? 'destructive' : 'consequential'}
         disabled={reasonRequired && reason.trim() === ''} onClick={onConfirm}>{confirmLabel}</Button>
-      <TextAction inline onClick={onCancel}>cancel</TextAction>
+      <Button variant="quiet" size="small" onClick={onCancel}>cancel</Button>
     </div>
   )
 }
