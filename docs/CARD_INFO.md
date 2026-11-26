@@ -114,7 +114,7 @@ The required drift test belongs in the site repository because the help configur
 ## Foundation
 Foundation owns the reusable help modal: its structure, styling, accessibility, open and close behavior, and rendering of the sections, labels and values described by the page's help configuration. Pages supply the relevant card configuration and API data to this shared component rather than building their own card-specific dialogs. The component renders configured content and returned values; it does not calculate the data or invent missing inputs.
 
-This document defines the requirement; the historical handoff (`VISAGE_INSTRUCTIONS.md`, not present in this checkout) recorded proposals for SourceDialog and MetricTile. It does not prove that the shared help modal or the per-page configuration contract has been built, approved or adopted. The mockups use `Dialog.css`, `.cortex-badge`, `.cortex-tag` and the `cortex-tone--*` classes.
+This document defines the requirement; it does not prove that the shared help modal or the per-page configuration contract has been built, approved or adopted. The mockups use `Dialog.css`, `.cortex-badge`, `.cortex-tag` and the `cortex-tone--*` classes.
 
 ## Handoff status
 The checkout contains `help.config.json` in the Palimpsest and Synapse config directories. Palimpsest also has `strings.json`; Synapse has `legacy.strings.json`. The MyelinDrite config directory does not currently contain those files. File presence does not prove that every card, formula or response binding is wired. Verify each binding against its provider and page before claiming coverage.

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.26.836] - Remove the remaining references to the absent Visage instructions
+Remove the remaining references to the absent Visage instructions
+
+- Removed the VISAGE_INSTRUCTIONS.md mentions from INDEX.md, DESIGN.md, CARD_INFO.md and CONFIGURATION.md. The file stays absent: Visage receives the working pages, and the page code and its dependencies carry the design.
+- INDEX.md now points to ARCHITECTURE.md for the promotion instruction and states the Synapse status rule directly.
+- CONFIGURATION.md names the sample directory as Palimpsest's sample inventory.
+
 ## [2026.11.26.835] - State the promotion rule in place of the Visage instruction collection
 State the promotion rule in place of the Visage instruction collection
 

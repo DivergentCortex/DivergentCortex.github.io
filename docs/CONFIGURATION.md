@@ -37,7 +37,7 @@ The handoff recorded an adapter-status response taking 19.5 seconds on November 
 
 ### Sample provenance and privacy
 
-Palimpsest's historical sample inventory was kept in the Visage instruction collection (`VISAGE_INSTRUCTIONS.md`), which is not present in this checkout. It recorded capture provenance and field inventory and was never a current availability list. Check the sample directory and route configuration together; a captured response is not proof of a live provider response.
+Palimpsest's sample inventory is the sample directory itself. Check the sample directory and route configuration together; a captured response is not proof of a live provider response.
 
 Earlier cleanup and capture notes do not establish that the current files are safe to publish or that any particular response is present. Preserve the captured data unchanged during documentation work. Review the current files separately before any public deployment.
 
