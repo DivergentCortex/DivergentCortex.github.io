@@ -1,5 +1,120 @@
 # Changelog
 
+## [2026.11.26.881] - Tokenize selected row edge
+Tokenize selected row edge
+
+Use the shared hairline width.
+
+## [2026.11.26.880] - Tokenize row highlight
+Tokenize row highlight
+
+Use the shared hairline width.
+
+## [2026.11.26.879] - Tokenize row state edges
+Tokenize row state edges
+
+Use shared hairline widths for row states.
+
+## [2026.11.26.878] - Tokenize icon-button padding
+Tokenize icon-button padding
+
+Use the shared spacing value.
+
+## [2026.11.26.877] - Tokenize project control edges
+Tokenize project control edges
+
+Use shared focus and selection edge dimensions.
+
+## [2026.11.26.876] - Tokenize agent action spacing
+Tokenize agent action spacing
+
+Use shared gap and edge dimensions.
+
+## [2026.11.26.875] - Preserve tag padding role
+Preserve tag padding role
+
+Keep unmapped one-pixel padding as-is.
+
+## [2026.11.26.874] - Preserve chip padding role
+Preserve chip padding role
+
+Keep unmapped one-pixel padding as-is.
+
+## [2026.11.26.873] - Preserve fleet bar geometry
+Preserve fleet bar geometry
+
+Keep unmapped gap and radius values in their original roles.
+
+## [2026.11.26.872] - Tokenize fleet card text
+Tokenize fleet card text
+
+Use shared data size and spacing.
+
+## [2026.11.26.871] - Tokenize fleet card spacing
+Tokenize fleet card spacing
+
+Use shared dimensions and label size.
+
+## [2026.11.26.870] - Tokenize button focus edge
+Tokenize button focus edge
+
+Use the shared stripe width.
+
+## [2026.11.26.869] - Tokenize high-contrast button edge
+Tokenize high-contrast button edge
+
+Use the shared hairline width.
+
+## [2026.11.26.868] - Tokenize quiet button border
+Tokenize quiet button border
+
+Use the shared hairline width.
+
+## [2026.11.26.867] - Tokenize button face
+Tokenize button face
+
+Use shared edge and spacing tokens.
+
+## [2026.11.26.866] - Tokenize row focus
+Tokenize row focus
+
+Use shared focus edge and radius tokens.
+
+## [2026.11.26.865] - Tokenize health focus edges
+Tokenize health focus edges
+
+Use shared edge widths for hover and focus.
+
+## [2026.11.26.864] - Tokenize health tile edges
+Tokenize health tile edges
+
+Use shared radius and edge widths.
+
+## [2026.11.26.863] - Tokenize health labels
+Tokenize health labels
+
+Use the shared label size on health tiles.
+
+## [2026.11.26.862] - Tokenize row radius
+Tokenize row radius
+
+Use the Foundation radius token on rows.
+
+## [2026.11.26.861] - Tokenize row controls
+Tokenize row controls
+
+Use Foundation type and radius tokens in row controls.
+
+## [2026.11.26.860] - Tokenize row tags
+Tokenize row tags
+
+Use Foundation tokens for tag dimensions and type.
+
+## [2026.11.26.859] - Tokenize row text and spacing
+Tokenize row text and spacing
+
+Use Foundation tokens for row text and matching values.
+
 ## [2026.11.26.858] - Expose keyboard-accessible value tooltips
 Expose keyboard-accessible value tooltips
 

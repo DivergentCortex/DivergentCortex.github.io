@@ -9,12 +9,12 @@
   padding: var(--cortex-space-sm) var(--cortex-space-md);
   border-radius: var(--cortex-radius-md);
   background: linear-gradient(90deg, color-mix(in srgb, var(--row-hue) 11%, transparent) 0%, color-mix(in srgb, var(--cortex-surface) 92%, transparent) 32%, color-mix(in srgb, var(--cortex-background) 94%, transparent) 100%);
-  box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.05);
   transition: box-shadow var(--cortex-motion-fast, 120ms) ease, background var(--cortex-motion-fast, 120ms) ease;
 }
 .cortex-row[data-plain] { grid-template-columns: minmax(0, 1fr); }
-.cortex-row:hover { box-shadow: inset 3px 0 0 var(--row-hue), 0 10px 22px -8px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 0 0 1px color-mix(in srgb, var(--row-hue) 22%, transparent); }
-.cortex-row[data-open="true"] { box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px color-mix(in srgb, var(--row-hue) 30%, transparent); }
+.cortex-row:hover { box-shadow: inset 3px 0 0 var(--row-hue), 0 10px 22px -8px rgb(0 0 0 / 0.9), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.08), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--row-hue) 22%, transparent); }
+.cortex-row[data-open="true"] { box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.05), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--row-hue) 30%, transparent); }
 /* Addressed to the operator: sodium stripe wins over a page-set project hue. */
 .cortex-row[data-you="true"] {
   --row-hue: var(--cortex-far-sodium) !important;
@@ -23,7 +23,7 @@
 .cortex-row[data-dim="true"] { opacity: 0.6; }
 .cortex-row[data-selected="true"] {
   background: linear-gradient(90deg, color-mix(in srgb, var(--cortex-threshold-luminous) 20%, transparent) 0%, color-mix(in srgb, var(--cortex-surface) 92%, transparent) 32%, color-mix(in srgb, var(--cortex-background) 94%, transparent) 100%);
-  box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 0 0 1px color-mix(in srgb, var(--cortex-threshold-luminous) 50%, transparent);
+  box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-threshold-luminous) 50%, transparent);
 }
 .cortex-row[data-tone="warning"] { --row-hue: var(--cortex-status-warning); }
 .cortex-row[data-tone="ok"] { --row-hue: var(--cortex-status-ok); }
@@ -36,7 +36,7 @@
 .cortex-row__hit:focus-visible { box-shadow: 0 0 0 var(--cortex-stripe) var(--cortex-threshold-bloom); border-radius: var(--cortex-radius-sm); }
 .cortex-row__head { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); white-space: nowrap; }
 .cortex-row__chips { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 6px; }
-.cortex-row__chips .cortex-chip-bar__chip { padding: var(--cortex-hairline) var(--cortex-space-sm); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
+.cortex-row__chips .cortex-chip-bar__chip { padding: 1px var(--cortex-space-sm); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
 .cortex-row__end { flex: none; display: flex; align-items: center; gap: var(--cortex-space-sm); line-height: 22px; color: var(--cortex-steel); }
 .cortex-row__chev { color: var(--cortex-mist); font-size: var(--cortex-text-subhead); line-height: 1; }
 .cortex-row[data-open="true"] .cortex-row__chev { color: var(--cortex-threshold-bloom); }
@@ -48,7 +48,7 @@
 .cortex-row__file { flex: 1 1 280px; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); overflow-wrap: anywhere; }
 
 /* Tag: a small filled pill for a state or kind on a row. Never a control. */
-.cortex-tag { flex: none; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: var(--cortex-hairline) var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; white-space: nowrap; background: var(--cortex-surface-elevated); color: var(--cortex-steel-bright); }
+.cortex-tag { flex: none; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: 1px var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; white-space: nowrap; background: var(--cortex-surface-elevated); color: var(--cortex-steel-bright); }
 .cortex-tag[data-tone="ok"] { background: var(--cortex-status-ok-deep); color: var(--cortex-status-ok); }
 .cortex-tag[data-tone="warning"] { background: var(--cortex-status-warning-deep); color: var(--cortex-status-warning); }
 .cortex-tag[data-tone="critical"] { background: var(--cortex-status-critical-deep); color: var(--cortex-status-critical-bright); }
