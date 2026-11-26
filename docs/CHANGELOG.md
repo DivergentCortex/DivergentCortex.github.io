@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.26.858] - Expose keyboard-accessible value tooltips
+Expose keyboard-accessible value tooltips
+
+Render zero and missing values with Foundation wells.
+
+## [2026.11.26.857] - Use accessible value wells
+Use accessible value wells
+
+Import Foundation recessed wells for value tooltips.
+
 ## [2026.11.26.856] - Distinguish zero from missing
 Distinguish zero from missing
 
