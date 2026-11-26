@@ -1,5 +1,49 @@
 # Changelog
 
+## [2026.11.26.895] - Use the logger's warning level for clipboard fallback diagnostics.
+Use the logger's warning level for clipboard fallback diagnostics.
+
+## [2026.11.26.894] - Use the logger's warning level for sidebar write failures.
+Use the logger's warning level for sidebar write failures.
+
+## [2026.11.26.893] - Use the logger's warning level for sidebar read failures.
+Use the logger's warning level for sidebar read failures.
+
+## [2026.11.26.892] - Use the logger's warning level for clipboard failures.
+Use the logger's warning level for clipboard failures.
+
+## [2026.11.26.891] - Show block copy success only after the clipboard accepts it.
+Show block copy success only after the clipboard accepts it.
+
+## [2026.11.26.890] - Show summary copy success only after the clipboard accepts it.
+Show summary copy success only after the clipboard accepts it.
+
+## [2026.11.26.889] - Clear the previous copy result before copying a summary.
+Clear the previous copy result before copying a summary.
+
+## [2026.11.26.888] - Report clipboard failure and retain the copy fallback.
+Report clipboard failure and retain the copy fallback.
+
+## [2026.11.26.887] - Connect Palimpsest clipboard diagnostics to browser logging.
+Connect Palimpsest clipboard diagnostics to browser logging.
+
+## [2026.11.26.886] - Log unavailable sidebar preference writes.
+Log unavailable sidebar preference writes.
+
+## [2026.11.26.885] - Log unavailable sidebar preference reads.
+Log unavailable sidebar preference reads.
+
+## [2026.11.26.884] - Connect the site shell to browser logging.
+Connect the site shell to browser logging.
+
+## [2026.11.26.883] - Add a Foundation clipboard operation that reports failures.
+Add a Foundation clipboard operation that reports failures.
+
+## [2026.11.26.882] - Record Corvex conformance baseline
+Record Corvex conformance baseline
+
+Replace hand-grep counts with the supplied scan baseline.
+
 ## [2026.11.26.881] - Tokenize selected row edge
 Tokenize selected row edge
 
