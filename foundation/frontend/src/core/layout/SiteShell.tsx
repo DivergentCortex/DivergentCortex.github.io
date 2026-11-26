@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { log } from '@modules/tslogger/browser'
 import { Backdrop } from './Backdrop'
 import brandMark from '../../../../../brand-media/site/brand-mark.png'
 import './AppShell.css'
@@ -39,7 +40,8 @@ const SIDEBAR_STORAGE_KEY = 'cortex-shell.sidebar'
 function readInitialSidebarOpen(): boolean {
   try {
     return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
-  } catch {
+  } catch (error) {
+    log(`Sidebar preference read failed: ${String(error)}`, 'warning')
     return true
   }
 }
@@ -53,8 +55,8 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
       const next = !value
       try {
         window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'shown' : 'hidden')
-      } catch {
-        // Storage is unavailable: the choice then lasts for this visit only.
+      } catch (error) {
+        log(`Sidebar preference write failed: ${String(error)}`, 'warning')
       }
       return next
     })
