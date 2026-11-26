@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.26.837] - Archive the temporary browser snapshot
+Archive the temporary browser snapshot
+
+The generated browser snapshot is not part of the website.
+
 ## [2026.11.26.836] - Remove the remaining references to the absent Visage instructions
 Remove the remaining references to the absent Visage instructions
 
