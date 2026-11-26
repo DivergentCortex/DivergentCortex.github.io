@@ -119,15 +119,15 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     })
   }
 
-  const copySummary = () => {
+  const copySummary = async () => {
     if (!selected) return
+    setCopied('')
     const md = [
       `# ${selected.session_id ?? NOT_REPORTED}`,
       `${selected.last_provider ?? NOT_REPORTED} · ${selected.last_model ?? NOT_REPORTED} · ${selected.cwd ?? NOT_REPORTED}`,
       `messages: ${formatCount(selected.messages)} · events: ${formatCount(selected.events)} · total_tokens: ${formatTokens(selected.total_tokens)}`,
     ].join('\n')
-    copyPlainText(md)
-    setCopiedBriefly('all')
+    if (await copyPlainText(md)) setCopiedBriefly('all')
   }
 
   const readerMeta = selected
@@ -434,7 +434,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   data-slot="button"
                   data-variant="quiet"
                   data-size="small"
-                  onClick={() => { copyPlainText(NOT_REPORTED); setCopiedBriefly('b0') }}
+                  onClick={async () => { setCopied(''); if (await copyPlainText(NOT_REPORTED)) setCopiedBriefly('b0') }}
                 >
                   <span className="cortex-button__face">{copied === 'b0' ? 'copied ✓' : 'copy'}</span>
                 </button>
