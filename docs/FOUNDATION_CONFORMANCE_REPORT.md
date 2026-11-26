@@ -75,30 +75,20 @@ No showcase React surface uses any entry listed in this table.
 
 The rule is in `docs/DESIGN.md` ("Page code carries no appearance" and "Ownership is the proof"): the check asks who owns each styling property, even when its value is a Foundation token. A page that sets `color: var(--cortex-text)` inline still decides the color, so that property is page-owned appearance. A Foundation component that takes a value and computes the treatment from it owns that appearance while the page supplies data.
 
-**Baseline counts (working tree on 2026-11-26).** Each count is a locator that points a reviewer at likely page-owned appearance; none is the acceptance number. The acceptance check for an authorized migration step is zero unapproved page-owned appearance in the surfaces that step migrated. `style={{` counts React inline style blocks, including blocks whose values are all Foundation tokens. `hex` counts `#rgb`/`#rrggbb` literals and `rgb` counts `rgb(`/`rgba(` calls, in page TS, TSX and CSS. Scope is each `web/pages/<page>/src`, excluding `node_modules`, generated `dist*`, `.vite`, `config` and reference mockups. The counts are rerun after every migration step and the new numbers are recorded here beside these.
+**Corvex baseline at commit `3270e4f`.** The operator supplied these per-rule counts for the scan. Existing findings stay in this baseline rather than being re-reported. A migration or release check compares against the baseline; an authorized migration step still requires zero unapproved page-owned appearance in the surfaces it changes.
 
-| Page or file | `style={{` | hex | rgb |
-| --- | --- | --- | --- |
-| Palimpsest, all of `src` | 218 | 66 | 36 |
-| `P/boards/ArchiveBoard.tsx` | 44 | 7 | 5 |
-| `P/popouts/DetailModal.tsx` | 38 | 7 | 5 |
-| `P/boards/PipelineBoard.tsx` | 35 | 6 | 8 |
-| `P/boards/QuotasBoard.tsx` | 27 | 12 | 7 |
-| `P/boards/UsageBoard.tsx` | 21 | 4 | 5 |
-| `P/boards/SystemBoard.tsx` | 21 | 1 | 0 |
-| `P/controls/DeckSection.tsx` | 19 | 0 | 0 |
-| `P/PalimpsestWorkspace.tsx` | 4 | 2 | 3 |
-| `P/popouts/SourceDialog.tsx` | 4 | 0 | 0 |
-| `P/PageHeader.tsx` | 3 | 0 | 0 |
-| `P/controls/CostProviderChart.tsx` | 2 | 0 | 0 |
-| `P/format/format.ts` | 0 | 17 | 1 |
-| `P/controls/chartOptions.ts` | 0 | 9 | 2 |
-| `P/styles/palimpsest.css` | 0 | 1 | 0 |
-| Synapse, all of `src` | 30 | 7 | 0 |
-| MyelinDrite, all of `src` | 7 | 0 | 0 |
-| React Portal, all of `src` | 5 | 8 | 0 |
-
-Synapse's seven hex literals are in `S/styles/mockup-values.css`; the Portal's are in `web/pages/portal/src/Portal.css` and its five inline blocks in `Portal.tsx`. The operator's count of 95 rendered elements carrying inline style in the running Palimpsest page is a browser measurement and has not been re-measured by this report; source blocks and rendered elements are different units.
+| Corvex rule | Findings |
+| --- | ---: |
+| FND-003 | 183 |
+| FND-001 | 176 |
+| FND-002 | 80 |
+| CON-007 | 25 |
+| CON-001 | 8 |
+| CON-009 | 4 |
+| CON-006 | 3 |
+| CON-008 | 2 |
+| ERR-001 | 4 |
+| **Total** | **485** |
 
 **Page-owned hover rules.**
 
