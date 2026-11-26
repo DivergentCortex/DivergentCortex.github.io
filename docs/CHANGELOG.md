@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.26.898] - Pass the served block count through unchanged.
+Pass the served block count through unchanged.
+
+## [2026.11.26.897] - Remove synthetic block value wells from charts.
+Remove synthetic block value wells from charts.
+
 ## [2026.11.26.896] - Remove the unused chart well import.
 Remove the unused chart well import.
 
