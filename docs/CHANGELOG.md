@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.26.848] - DESIGN.md: record the Palimpsest MetricTile option
+DESIGN.md: record the Palimpsest MetricTile option
+
+MetricTile keeps its Pill label, cortex-tag example and cortex-badge note by default; an opt-in option renders the approved Usage tile (unboxed mono label, notes and example in RecessedWells with their icons), cited to UsageBoard.tsx:696-762.
+
 ## [2026.11.26.847] - Foundation docs: close the Mentor's #3548 R4 pre-flight items
 Foundation docs: close the Mentor's #3548 R4 pre-flight items
 
