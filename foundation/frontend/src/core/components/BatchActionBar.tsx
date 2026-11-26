@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from './Button'
 import { Well } from './Surface'
-import { TextAction } from './TextAction'
 import './BatchActionBar.css'
 
 export interface BatchAction {
@@ -36,12 +35,13 @@ interface BatchActionBarProps {
 
 function Action({ action }: { action: BatchAction }) {
   const armed = action.armed === true
+  const unavailable = action.count === 0
+  const variant = armed || action.tone === 'critical' ? 'destructive' : action.tone === 'attention' ? 'consequential' : 'quiet'
   return (
-    <TextAction title={action.title} disabled={action.count === 0} onClick={action.onRun}
-      tone={armed ? 'critical' : action.tone === 'attention' ? 'attention' : action.tone === 'critical' ? 'critical' : 'bright'}
-      ground={armed || action.tone === 'attention'}>
+    <Button variant={variant} size="small" title={action.title} aria-disabled={unavailable || undefined}
+      onClick={unavailable ? undefined : action.onRun}>
       {armed ? action.armedLabel ?? action.label : action.label}
-    </TextAction>
+    </Button>
   )
 }
 
