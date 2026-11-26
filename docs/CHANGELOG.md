@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.26.846] - Foundation docs: page-code appearance rule, one definition per treatment, Usage deck card text, and the held page wiring stated as mapping facts
+Foundation docs: page-code appearance rule, one definition per treatment, Usage deck card text, and the held page wiring stated as mapping facts
+
+- `docs/DESIGN.md`: the "Page code carries no appearance" rule (operator 86046) with "Ownership is the proof" (86050), where a token-valued inline property still counts as page-owned. "One definition per treatment" (86053) adds three rules: one shared uppercase mono label class, one shared motion stylesheet for inline icons, and a raw value that matches a token is replaced by the token. Copies are compared for equivalence before they are merged (86056). The Icons section separates standalone SVG files, which keep their own motion CSS, from inline icons. The MetricTile entry records the tokens at `tokens.css:137-139` (`5b06156`) and the fixture-render proof. The recessed-well rule gains the Palimpsest Usage deck card-text rule (86056): the shared range is shown once at deck level, a card shows its own range only when it differs, each card has one number and at most one qualifier, and the explanation goes in the card's `?` dialog. Every other page keeps its chips.
+- `docs/FOUNDATION_CONFORMANCE_REPORT.md`: new section 5, "Appearance in page code". It holds per-file baseline counts that serve as locators rather than acceptance, and the page-owned hover rules by file, selector and property. The row hover is the approved exception; the provider-card hover is unapproved, recorded, and left in place.
+- `docs/FOUNDATION_HARNESS_MAPPING.md`: the 86050 page-code proof is quoted word for word for B4 to B12. B10 names the row-hover exception by selector. Every line outside section 8 that scheduled a page edit or deletion (sections 5.1, 5.2, 5.3, 6.2, 9.3, 10 and 11) now states a mapping fact held under 86015/86017.
+
 ## [2026.11.26.845] - Archive the old Synapse build copies dist-old-swap6 to dist-old-swap12
 Archive the old Synapse build copies dist-old-swap6 to dist-old-swap12
 
