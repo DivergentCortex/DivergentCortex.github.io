@@ -26,9 +26,12 @@ export const linkedCorrelation = (source: ThreadMessage | null, draft: Pick<Resp
 
 const replyPrefix = (source: ThreadMessage | null) => source === null ? '' : `Re #${source.message_id}: `
 
-/** What the kind, topic and message start as. A reply starts from its source; general steering starts from nothing. */
-function startingFields(source: ThreadMessage | null, linked: Correlation) {
-  if (source === null || linked === 'none') return { kind: SYSTEM_KIND, topicDraft: '', prefix: '' }
+/**
+ * What the kind, topic and message start as, by the chosen correlation. A reply starts from its source; general steering
+ * starts from nothing. A destination that cannot reference the thread does not change what was chosen.
+ */
+function startingFields(source: ThreadMessage | null, chosen: Correlation) {
+  if (source === null || chosen === 'none') return { kind: SYSTEM_KIND, topicDraft: '', prefix: '' }
   const kind = source.kind !== null && KIND_VALUES.includes(source.kind) ? source.kind : SYSTEM_KIND
   return { kind, topicDraft: source.topic ?? '', prefix: replyPrefix(source) }
 }
@@ -36,15 +39,15 @@ function startingFields(source: ThreadMessage | null, linked: Correlation) {
 export function initialDraft(source: ThreadMessage | null, project_path: string | null): RespondDraft {
   const destination = project_path ?? SYSTEM_DESTINATION
   const correlation: Correlation = source === null ? 'none' : 'this'
-  const start = startingFields(source, linkedCorrelation(source, { correlation, destination }))
+  const start = startingFields(source, correlation)
   return { destination, correlation, chosenKey: '', kind: start.kind, topicDraft: start.topicDraft, body: start.prefix }
 }
 
 /** Change the destination or correlation. A field still at its starting value follows the change; an edited field stays. */
 export function relink(source: ThreadMessage | null, draft: RespondDraft, change: Partial<Pick<RespondDraft, 'destination' | 'correlation'>>): RespondDraft {
   const next = { ...draft, ...change }
-  const from = startingFields(source, linkedCorrelation(source, draft))
-  const to = startingFields(source, linkedCorrelation(source, next))
+  const from = startingFields(source, draft.correlation)
+  const to = startingFields(source, next.correlation)
   const written = from.prefix !== '' && draft.body.startsWith(from.prefix) ? draft.body.slice(from.prefix.length) : draft.body
   return {
     ...next,
