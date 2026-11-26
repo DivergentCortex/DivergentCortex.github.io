@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.26.835] - State the promotion rule in place of the Visage instruction collection
+State the promotion rule in place of the Visage instruction collection
+
+ARCHITECTURE.md now says that promotion copies the approved page with the styles, components, assets and interactions it actually uses and preserves how it looks and behaves, and that the working implementation is the source when shared pieces are promoted into Visage Foundation. VISAGE_INSTRUCTIONS.md stays absent; the page code and its dependencies carry the design.
+
 ## [2026.11.26.834] - Changed
 ### Changed
 - Reconciled the showcase documentation with the current repository direction: Foundation and the pages are formed in this repository and promoted to Visage. ARCHITECTURE.md no longer says the pages were derived from Visage designs or that reusable UI is placed in Visage first.

@@ -21,7 +21,7 @@ The GitHub Pages workflow assembles the site from the repository and deploys onl
 
 ## Design and handoff material
 
-Page design is settled in this repository and then promoted to the private Visage repository. The historical Visage instruction collection (`VISAGE_INSTRUCTIONS.md`) is not present in this checkout; its originals are records, not evidence that the work is complete. The showcase's [design](DESIGN.md) is the current design contract, and the [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md) and [harness mapping](FOUNDATION_HARNESS_MAPPING.md) record how the pages use Foundation today and which harness fits each element.
+Page design is settled in this repository and then promoted to the private Visage repository. Promotion copies the approved page with the styles, components, assets and interactions it actually uses, and preserves how it looks and behaves. When shared pieces are promoted into Visage Foundation, the working implementation is the source. The page code and its dependencies carry the design, so no separate recreation guide is kept. The showcase's [design](DESIGN.md) is the current design contract, and the [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md) and [harness mapping](FOUNDATION_HARNESS_MAPPING.md) record how the pages use Foundation today and which harness fits each element.
 
 The approved data workflow uses operational responses in local configuration to validate layout and null handling first, then requires a public sanitization pass before publication. The current data has not been cleared for publication. Preserve the original values while working on documentation.
 
