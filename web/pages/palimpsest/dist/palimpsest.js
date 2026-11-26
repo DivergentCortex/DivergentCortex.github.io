@@ -11940,10 +11940,17 @@ function tt({ spec: e, mini: t = !1, style: n, onPointClick: r }) {
 		return window.addEventListener("resize", u), () => {
 			r = !0, s !== null && window.clearTimeout(s), window.removeEventListener("resize", u), c && c.disconnect(), a.current && !a.current.isDisposed() && a.current.dispose(), a.current = null;
 		};
-	}, [e, t]), /* @__PURE__ */ (0, F.jsx)("div", {
+	}, [e, t]), /* @__PURE__ */ (0, F.jsxs)(F.Fragment, { children: [/* @__PURE__ */ (0, F.jsx)("div", {
 		ref: i,
 		style: n
-	});
+	}), e?.kind === "rose" && e.items?.map((e) => (e.value == null || e.value === 0) && /* @__PURE__ */ (0, F.jsxs)(I, {
+		tooltip: `${e.name}: ${e.value ?? "not reported"}`,
+		children: [
+			e.name,
+			": ",
+			e.value ?? "not reported"
+		]
+	}, e.name))] });
 }
 // src/controls/DeckSection.tsx
 var nt = De.$well_tooltips ?? {};
@@ -41662,7 +41669,7 @@ function XH({ apiData: e, range: t, onRange: n, srcOff: r, onToggleSource: i, pr
 				range: i,
 				items: k.map((e) => ({
 					name: Ne(e.block_type),
-					value: e.blocks ?? 0
+					value: e.blocks ?? null
 				})),
 				returned: O?.returned ?? null,
 				available: O?.available ?? null,
