@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.11.26.834] - Changed
+### Changed
+- Reconciled the showcase documentation with the current repository direction: Foundation and the pages are formed in this repository and promoted to Visage. ARCHITECTURE.md no longer says the pages were derived from Visage designs or that reusable UI is placed in Visage first.
+- Made the Foundation conformance report the current census in DESIGN.md, ARCHITECTURE.md, INDEX.md and the harness mapping. The harness mapping now states that its #3667 counts predate that report, that its TextAction rows are historical since commit 14d4640, and that its findings are inputs to harness work, not orders to restyle the working Palimpsest and Synapse pages.
+- Replaced the broken links to the absent VISAGE_INSTRUCTIONS.md in ARCHITECTURE.md, DESIGN.md, CARD_INFO.md and CONFIGURATION.md with a plain statement that the collection is not in this checkout. ARCHITECTURE.md now names DESIGN.md as the current design contract instead of an inherited visual direction.
+
+### Removed
+- Archived docs/FOUNDATION_DRIFT_MAP.md to .archive/.archive_2026-11-26_083618_804.zip. Its census was superseded by the conformance report, and its counts and fix list contradicted the later reading and the preserve-the-pages rule. The file remains in Git history, and every link to it was repointed or made plain text.
+
+## [2026.11.26.833] - Point the documentation index and README at the current docs
+Point the documentation index and README at the current docs
+
+The index describes DESIGN.md as the site's design contract, lists the three Foundation reports with their roles, and records that the Visage instruction collection is not in this checkout. The README states that Foundation is formed here and promoted to Visage.
+
 ## [2026.11.26.832] - Align status-chip tokens with the shared well radius
 Align status-chip tokens with the shared well radius
 
