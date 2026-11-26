@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.26.841] - Keep the Foundation verification page free of a favicon request
+Keep the Foundation verification page free of a favicon request
+
+The test entry uses an empty favicon so browser console checks do not report an unrelated missing resource.
+
+## [2026.11.26.840] - Provide the Foundation treatment test entry
+Provide the Foundation treatment test entry
+
+The test-only entry mounts the Foundation visual verification page.
+
+## [2026.11.26.839] - Add a Foundation treatment verification page
+Add a Foundation treatment verification page
+
+A test-only page renders the shared card, well, Button variants, metric tile, chart and dialog for visual comparison.
+
+## [2026.11.26.838] - Prepare the Foundation visual verification page location
+Prepare the Foundation visual verification page location
+
+Test-only Foundation pages live outside product page source.
+
 ## [2026.11.26.837] - Archive the temporary browser snapshot
 Archive the temporary browser snapshot
 
