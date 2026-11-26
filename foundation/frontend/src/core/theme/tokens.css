@@ -134,6 +134,9 @@
   --cortex-portal-ink-lit: #ffffff;
   --cortex-text-display: 2rem;
   --cortex-text-metric: 1.75rem;
+  --cortex-metric-tile-edge: 3px;
+  --cortex-metric-tile-value: 1.625rem;
+  --cortex-metric-tile-leading: 1.25;
   --cortex-text-heading: 1.0625rem;
   --cortex-text-body: 0.9375rem;
   --cortex-text-data: 0.8125rem;
