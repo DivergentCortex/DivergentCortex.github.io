@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.11.26.896] - Remove the unused chart well import.
+Remove the unused chart well import.
+
 ## [2026.11.26.895] - Use the logger's warning level for clipboard fallback diagnostics.
 Use the logger's warning level for clipboard fallback diagnostics.
 
