@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.26.847] - Foundation docs: close the Mentor's #3548 R4 pre-flight items
+Foundation docs: close the Mentor's #3548 R4 pre-flight items
+
+- DESIGN.md recessed-well rule: the Palimpsest Usage deck clause now carries only what operator message 86056 named (range once at deck level, a card's own range only when it differs, at most one distinct qualifier per card, explanation in the card's `?` dialog). It also states that the deck has not been changed to this rule and that the page edit waits for the operator's yes on 86059 and an assigned owner.
+- DESIGN.md A15: the harness pointer names this repository's Foundation, not Visage.
+- FOUNDATION_HARNESS_MAPPING.md 6.4 and 6.7: the 88/64 button figures and the 81-line hex figures are labelled as the #3667 census, and 6.7 points at section 5 of the conformance report for the current baseline.
+- README.md: states that no GitHub Pages site is published, and that the four document links open only for readers with access to the private repository. Relative links were not used because the root README.md carries the same text and relative links from there do not resolve.
+
 ## [2026.11.26.846] - Foundation docs: page-code appearance rule, one definition per treatment, Usage deck card text, and the held page wiring stated as mapping facts
 Foundation docs: page-code appearance rule, one definition per treatment, Usage deck card text, and the held page wiring stated as mapping facts
 
