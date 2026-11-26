@@ -10,14 +10,14 @@ The first reading of this task said Foundation had no chart harnesses. That was 
 
 ## 2. How this repository receives Foundation
 
-The acquisition policy is decided and recorded (`docs/ARCHITECTURE.md:16`, advisor decision in thread 79867, implemented by #3668): `foundation/frontend/src/core/` is a hand-refreshed copy of Visage Foundation (`~/projects/visage/sites/foundation/frontend/src/core`), not a symlink, so this public repository builds on its own for GitHub Pages. Refresh it by copying files missing here from Visage; where a file exists in both trees and the versions differ, this repository's version stays so the current page style wins over the Visage copy. No copy-versus-link question remains open.
+The acquisition policy is recorded in `docs/ARCHITECTURE.md:16`. `foundation/frontend/src/core/` is a plain copy, not a symlink, so this public repository builds on its own for GitHub Pages. It began as a copy of Visage Foundation (`~/projects/visage/sites/foundation/frontend/src/core`; #3668 copied the missing files under advisor thread 79867). Operator 83137 set the direction since then: nothing is copied from Visage into this repository, Foundation is formed here, and on promotion to Visage a file present in both trees takes this repository's version while a Visage file with no counterpart here stays (83111, 83162). No copy-versus-link question remains open.
 
 Current state (SOURCE):
 
 | Fact | Evidence |
 |---|---|
 | `foundation/` here is a plain directory, not a symlink; `foundation/frontend/` holds `src/core/` only (no `package.json`, `createViteConfig.ts`, `tsconfig`, `eslint.config.js`, `index.md`, `src/App.tsx`, `src/main.tsx`, or `tests/`) | `axon_enumerate_dir` on `foundation/frontend` and `.reviews/evidence-3667/core_diff.py` |
-| Recorded copy and precedence rule | `docs/ARCHITECTURE.md:16`: "That snapshot is a hand-refreshed copy of Visage Foundation ... not a link: this public repository builds on its own. Refresh it by copying files that are missing here from Visage. Where a file exists in both trees and the versions differ, this repository's version stays, so the current page style wins over the Visage copy." |
+| Recorded copy and precedence rule | `docs/ARCHITECTURE.md:16`: "Nothing is copied from Visage into this repository, and the snapshot changes only through work done in this repository. Promotion runs the other way: when this repository's Foundation and pages go to Visage, a file present in both trees takes this repository's version, and a Visage file with no counterpart here stays in Visage." |
 | `@/core` alias and Foundation dependencies are wired in all three page builds (#3668) | `web/pages/palimpsest/vite.config.ts:21`, `web/pages/synapse/vite.config.ts:22`, `web/pages/myelindrite/vite.config.ts:22`, `web/pages/portal/vite.config.ts:33`; `package.json:6` in `palimpsest`, `synapse`, and `myelindrite` lists `@tanstack/react-query`, `echarts`, `lucide-react`, and `radix-ui` |
 | Page imports still mix deep relative paths with `@/core` | `web/pages/palimpsest/src/controls/CostProviderChart.tsx:1` imports `@/core/charts/area-trend-drill/AreaTrendDrillChart`; older files such as `DeckSection.tsx:2` and `SynapseWorkspace.tsx:2-5` still use relative paths into `foundation/frontend/src/core/` |
 | Remaining non-harness Palimpsest charts still read `window.echarts` | `web/pages/palimpsest/index.html:8` loads `echarts@5.5.0` from CDN; `web/pages/palimpsest/src/controls/ChartCanvas.tsx:57-68` initializes `window.echarts`. Cost by provider uses the module import through Foundation `echarts ^6.0.0` |
@@ -225,7 +225,7 @@ Everything else in sections 5 and 6 exists in `foundation/frontend/src/core/`. T
 
 ## 8. Build order
 
-One piece per task, each one hour or less, in dependency order. Completed steps are marked **DONE** with their implementing task; only remaining work is planned below. The copy-by-copy acquisition policy is decided (`docs/ARCHITECTURE.md:16`), so nothing blocks wiring on copy-versus-link. "Deletes" lists page-local files or blocks removed when each remaining task lands. Visage-side upstreaming (U1) goes to the Visage Foundation owner through Synapse.
+One piece per task, each one hour or less, in dependency order. Completed steps are marked **DONE** with their implementing task; only remaining work is planned below. The acquisition policy is decided (`docs/ARCHITECTURE.md:16`, operator 83137): Foundation is formed here and nothing is copied in from Visage, so nothing blocks wiring on copy-versus-link. "Deletes" lists page-local files or blocks removed when each remaining task lands. Visage-side upstreaming (U1) goes to the Visage Foundation owner through Synapse.
 
 | Step | Status | Task | Deletes | Proof |
 |---|---|---|---|---|
@@ -246,10 +246,10 @@ One piece per task, each one hour or less, in dependency order. Completed steps 
 
 ## 9. Decisions, risks, and remaining unknowns
 
-1. **Decided and closed (acquisition policy)**: `foundation/frontend/src/core/` is refreshed from Visage by copy, not symlink, with local versions winning where both differ (`docs/ARCHITECTURE.md:16`, advisor thread 79867, implemented in #3668). No open copy-versus-link question remains.
+1. **Decided and closed (acquisition policy)**: `foundation/frontend/src/core/` is a copy, not a symlink, formed in this repository. Nothing is copied into it from Visage, and on promotion this repository's version wins where both trees hold a file (`docs/ARCHITECTURE.md:16`, operator 83137, 83111, 83162). No open copy-versus-link question remains.
 2. **Decided (visual look and interactions)**: operator 79865 keeps the current Palimpsest look as the reference (harnesses in this repository's Foundation take the page's style, and `CalendarHeatmap` keeps served `intensity_band` per gap G8); operator 80375 and `docs/DESIGN.md:750` keep Daily breakdown and Top models by cost terminal with no drill-down; operator 80701 removed Agent dispatch and replaced it in the nine-card deck with Claude usage breakdown.
 3. **Backend dependencies remaining**: `api.usage_cost_by_provider_series`, `api.usage_day_models`, `api.agent_activity_by_agent`, and `api.usage_projects` (`project_name`, `is_unattributed`, `is_remainder`) are now served and captured. Remaining backend prerequisites for wiring: `api.usage_daily_by_lane_series` capture (for B7 Hero and Daily breakdown), a served Sankey nodes-and-links view (for B9 Token flow), long-form or prepared series for Quotas `capTrend` and `weeks`, a `usage-by-project` daily route (for Projects drill), and `db-tables` / audit routes (`status: "needed"` in `api.json`).
-4. **Remaining UNKNOWNs (smallest reads)**: line-by-line `diff -u` merge direction for the 22 pre-existing differing Foundation files (needed only at step U1); Synapse raw-element search hits beyond the line-level census in [FOUNDATION_DRIFT_MAP.md](FOUNDATION_DRIFT_MAP.md); MyelinDrite panels beyond `LaunchCard`, `FleetNow`, `SessionHistory`, `ChoiceDialog`, `RunDialog`, and `HelpDialog`.
+4. **Remaining UNKNOWNs (smallest reads)**: the merge direction for the 22 pre-existing differing Foundation files is settled (this repository's version goes to Visage, 83111, 83162); only their line-by-line `diff -u` content remains unread (needed only at step U1); Synapse raw-element search hits beyond the line-level census in [FOUNDATION_DRIFT_MAP.md](FOUNDATION_DRIFT_MAP.md); MyelinDrite panels beyond `LaunchCard`, `FleetNow`, `SessionHistory`, `ChoiceDialog`, `RunDialog`, and `HelpDialog`.
 
 ## 10. Evidence receipt
 
@@ -257,7 +257,7 @@ Capability: Foundation card, modal, chart, table, button, and input harnesses ma
 
 ## 11. What each harness renders differently from the page today
 
-Rule (operator 79865): the current Palimpsest look is the reference. Each wiring task styles the harness copy in this repository's Foundation to match the page and proves no visual change with a before-and-after capture at the same viewport. Policy (`docs/ARCHITECTURE.md:16`): `foundation/` is refreshed by copy from Visage, not linked. Differences below come from reading the harness source against the current page source (SOURCE level).
+Rule (operator 79865): the current Palimpsest look is the reference. Each wiring task styles the harness copy in this repository's Foundation to match the page and proves no visual change with a before-and-after capture at the same viewport. Policy (`docs/ARCHITECTURE.md:16`, operator 83137): `foundation/` is formed here, not linked, and nothing is copied into it from Visage. Differences below come from reading the harness source against the current page source (SOURCE level).
 
 Cost by provider (**ALREADY WIRED in #3671**): `CostProviderChart.tsx` renders `AreaTrendDrillChart` with `frame="plain"`, `observations={!mini}`, `height`, and `display={{ density: mini ? 'thumbnail' : 'panel', areaMode: 'overlay', tooltip: 'native', formatValue: formatUsd, missingText: NOT_REPORTED, selectable: false }}`. Task #3671 already folded the thumbnail mode, plain frame, overlay area mode, native tooltip, and configurable `missingText` into this repository's Foundation (`charts/shared/chartTypes.ts`, `ChartPanel.tsx`, `ChartCanvas.tsx`, `builders/stackedArea.ts`). Remaining difference for Cost by provider is only its surrounding `DetailModal` wrapper (step B6).
 

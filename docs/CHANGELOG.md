@@ -1,5 +1,232 @@
 # Changelog
 
+## [2026.11.26.832] - Align status-chip tokens with the shared well radius
+Align status-chip tokens with the shared well radius
+
+The three status chip definitions use the Foundation well's small radius.
+
+## [2026.11.26.831] - Connect A14 to the value-tone mapping
+Connect A14 to the value-tone mapping
+
+Metric values use the semantic mapping in the core rules.
+
+## [2026.11.26.830] - Remove the conflicting example-marker instruction
+Remove the conflicting example-marker instruction
+
+The provenance rule preserves the protected page's existing visible labels.
+
+## [2026.11.26.829] - Clarify how transitional exceptions apply
+Clarify how transitional exceptions apply
+
+New work follows the governing data rule.
+
+## [2026.11.26.828] - Keep the Button rule direct
+Keep the Button rule direct
+
+The core text rule names the approved Button without a rejected alternative.
+
+## [2026.11.26.827] - Point to local Foundation implementation evidence
+Point to local Foundation implementation evidence
+
+The drift map records the inspected local implementation and its evidence date.
+
+## [2026.11.26.826] - Clarify Sodium's money-value use
+Clarify Sodium's money-value use
+
+The semantic value mapping remains distinct from decorative accent use.
+
+## [2026.11.26.825] - Remove the repeated Advisor modal sentence
+Remove the repeated Advisor modal sentence
+
+The complete Advisor modal rule remains in the preceding entry.
+
+## [2026.11.26.824] - Clarify the status chip treatment
+Clarify the status chip treatment
+
+Status chips use the shared well form and keep their state cues.
+
+## [2026.11.26.823] - Align status tag shape with the shared well
+Align status tag shape with the shared well
+
+Status tags retain their meaning through tone and non-color cues.
+
+## [2026.11.26.822] - Remove the unsupported dialog exception from core rules
+Remove the unsupported dialog exception from core rules
+
+The core rule retains Escape and focus return.
+
+## [2026.11.26.821] - Preserve approved example-data presentation
+Preserve approved example-data presentation
+
+Cloned examples carry their provenance in served data without imposing a new visible marker on a protected page.
+
+## [2026.11.26.820] - Remove the conflicting top-bar statement
+Remove the conflicting top-bar statement
+
+The shell rule retains its area doors and page-control tray.
+
+## [2026.11.26.819] - Preserve the shell navigation's visual details
+Preserve the shell navigation's visual details
+
+The corrected sidebar contract retains the existing door, link and heading treatments.
+
+## [2026.11.26.818] - Correct the design contract's promotion direction
+Correct the design contract's promotion direction
+
+The showcase governs its approved local Foundation work and promotes shared work to Visage.
+
+## [2026.11.26.817] - Reconcile the documented shell navigation
+Reconcile the documented shell navigation
+
+The navigation description now matches the single site-wide sidebar rule while preserving the approved shell.
+
+## [2026.11.26.816] - Align board state tags with the shared well form
+Align board state tags with the shared well form
+
+State remains identifiable by its semantic color and non-color cue.
+
+## [2026.11.26.815] - Name the launch-dialog dismissal exception
+Name the launch-dialog dismissal exception
+
+A running launch dialog remains open until the launch finishes.
+
+## [2026.11.26.814] - Clarify example provenance and transitional chart exceptions
+Clarify example provenance and transitional chart exceptions
+
+Data configuration stays separate from page logic; the existing chart exceptions are not patterns to copy.
+
+## [2026.11.26.813] - Specify the semantic value colors in the design
+Specify the semantic value colors in the design
+
+Money, tokens, counts, operational states and missing values retain their named shared tones.
+
+## [2026.11.26.812] - State the showcase design and Foundation ownership
+State the showcase design and Foundation ownership
+
+Approved local page work forms the Foundation here and is promoted to Visage.
+
+## [2026.11.26.811] - Remove the rejected text-action treatment from the design
+Remove the rejected text-action treatment from the design
+
+Message row actions use the approved Foundation Buttons; their behavior remains unchanged.
+
+## [2026.11.25.810] - Foundation acquisition docs now state the github.io-to-Visage direction
+Foundation acquisition docs now state the github.io-to-Visage direction
+
+- docs/ARCHITECTURE.md:16: the snapshot began as a copy of Visage Foundation and is formed here now. Nothing is copied from Visage into this repository. On promotion, a file in both trees takes this repository's version, and a Visage file with no counterpart here stays in Visage (operator 83137, 83111, 83162).
+- docs/ARCHITECTURE.md:24: page design is settled in this repository and then promoted to Visage. The sentence saying Visage owns the design is gone.
+- docs/FOUNDATION_HARNESS_MAPPING.md:13, :20, :228, :249, :252, :260 and docs/FOUNDATION_DRIFT_MAP.md:9 no longer say the snapshot is refreshed by copying from Visage. They restate the same rule and quote the new ARCHITECTURE.md:16 text. The merge direction for the 22 differing Foundation files is recorded as settled.
+
+## [2026.11.25.809] - Preserve the approved chart appearance in shared harnesses
+Preserve the approved chart appearance in shared harnesses
+
+Chart harnesses carry the approved page look with the shared mechanics.
+
+## [2026.11.25.808] - Build Foundation harnesses from the approved pages
+Build Foundation harnesses from the approved pages
+
+The shared contract preserves Palimpsest and Synapse appearance and behavior through rendered parity rather than restyling them to an existing harness.
+
+## [2026.11.25.807] - Keep the Foundation report's rework note current
+Keep the Foundation report's rework note current
+
+The additional findings are now included in the summary.
+
+## [2026.11.25.806] - Clarify the Foundation report's visible surfaces and summary
+Clarify the Foundation report's visible surfaces and summary
+
+The report names the additional control gaps, identifies consumers and historical source, and distinguishes entries with no showcase surface.
+
+## [2026.11.25.805] - Correct the recorded Foundation import search expressions
+Correct the recorded Foundation import search expressions
+
+The report uses the actual regex escapes required to reproduce the searches.
+
+## [2026.11.25.804] - Correct the Foundation report summary after rework
+Correct the Foundation report summary after rework
+
+The summary includes the newly recorded control families and distinguishes grouped source findings from rendered counts.
+
+## [2026.11.25.803] - Correct the TextAction source citation
+Correct the TextAction source citation
+
+The report closes the project-lane citation and keeps the uncommitted replacement clearly identified.
+
+## [2026.11.25.802] - Add the omitted Foundation control and import findings
+Add the omitted Foundation control and import findings
+
+The conformance report adds the missing control families, unused runtime and layout candidates, reproducible search scopes and review corrections.
+
+## [2026.11.25.801] - Complete the Foundation reuse and retirement inventory
+Complete the Foundation reuse and retirement inventory
+
+The report records source-wired reuse candidates, unused showcase entry points and the rejected TextAction family without claiming runtime adoption.
+
+## [2026.11.25.800] - Record the current showcase Foundation conformance findings
+Record the current showcase Foundation conformance findings
+
+The report distinguishes actual Foundation harness calls from borrowed styles and names the remaining gaps by page and source line.
+
+## [2026.11.25.799] - Name the rendered performance thresholds in the showcase design
+Name the rendered performance thresholds in the showcase design
+
+The site-wide verification section includes the standing LCP, CLS and INP targets alongside visual and accessibility checks.
+
+## [2026.11.25.798] - Archive the unused TextAction visual treatment
+Archive the unused TextAction visual treatment
+
+The retired stylesheet is no longer available through the showcase Foundation and remains recoverable from its Axon archive.
+
+## [2026.11.25.797] - Retire the unapproved TextAction component
+Retire the unapproved TextAction component
+
+The showcase Foundation exposes the approved Button for these actions. The unused TextAction source is recoverable from its Axon archive.
+
+## [2026.11.25.796] - Stop loading the retired TextAction stylesheet
+Stop loading the retired TextAction stylesheet
+
+The shared Foundation stylesheet loads the approved Button styles and no longer imports TextAction.
+
+## [2026.11.25.795] - Preserve the project-lane reply button alignment
+Preserve the project-lane reply button alignment
+
+The lane layout keeps the Foundation Respond Button aligned to the start of its existing row position.
+
+## [2026.11.25.794] - Use Foundation Button for project-lane replies
+Use Foundation Button for project-lane replies
+
+Each Respond action still opens the same message reply and restores focus to its opener.
+
+## [2026.11.25.793] - Use Foundation Buttons for thread message actions
+Use Foundation Buttons for thread message actions
+
+Respond, expand, collapse, edit, rename, delete and cancel keep their existing positions and behavior. The expand/collapse button also exposes its current state to assistive technology.
+
+## [2026.11.25.792] - Use Foundation Button for message editor and confirmation Cancel
+Use Foundation Button for message editor and confirmation Cancel
+
+Both inline Cancel controls keep their existing labels and callbacks and use the quiet Foundation Button.
+
+## [2026.11.25.791] - Use approved Foundation Buttons for batch actions
+Use approved Foundation Buttons for batch actions
+
+Batch actions retain their labels, tones, confirmation and callbacks. Unavailable actions remain focusable for their description and cannot run.
+
+## [2026.11.25.790] - Keep unavailable Foundation Buttons focusable when the action needs it
+Keep unavailable Foundation Buttons focusable when the action needs it
+
+The Button stylesheet applies its unavailable treatment to aria-disabled as well as native disabled, retaining the keyboard focus ring without enabled hover, press or pulse feedback.
+
+## [2026.11.25.789] - Put the core showcase rules in DESIGN.md
+Put the core showcase rules in DESIGN.md
+
+Every UI element uses its Foundation harness rather than a page-local imitation. The design contract states the shared rules for text, controls, layouts, cards, charts, served data, accessibility and browser verification. Button-shaped actions use the approved Foundation Button, not TextAction. This updates the design contract, not the running site.
+
+## [2026.11.25.788] - Add the Threads card help and keep a reply's topic when only the destination drops the reference
+Add the Threads card help and keep a reply's topic when only the destination drops the reference
+
+The Threads card has a ? help (config/help.config.json threads_overview) naming the capture file and routes, with the served capture run, service version and completeness of the response on screen. Choosing another project or All projects keeps the source topic and the Re # prefix; only an explicit No correlation clears them.
+
 ## [2026.11.25.787] - Remove the unused composer actions style (task #3599)
 Remove the unused composer actions style (task #3599)
 
