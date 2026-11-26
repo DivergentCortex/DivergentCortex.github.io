@@ -15,9 +15,9 @@
 - [Foundation harness mapping](FOUNDATION_HARNESS_MAPPING.md): each page element matched to the Foundation harness that fits it, the gap list and build order, and the file comparison against Visage Foundation. Its #3667 counts predate the conformance report, which is the later reading.
 - The #3667 Foundation drift map was retired into `.archive/` after the conformance report superseded its census; it remains in Git history.
 
-The Visage design and implementation instruction collection (`VISAGE_INSTRUCTIONS.md`) is not present in `docs/` in this checkout. It preserved the detailed source documents, proposed Foundation work, screen requirements, acceptance criteria and open questions for transfer to the private Visage project; its text was historical, and [Card information](CARD_INFO.md) carries the maintained card-help direction.
+Visage receives the working pages directly: [Architecture](ARCHITECTURE.md) carries the promotion instruction, and [Card information](CARD_INFO.md) carries the maintained card-help direction.
 
-The historical Synapse data notes include page-side status calculations that conflict with the current source-provided-data rule. The old A15 text says the server supplies formula wording, while current direction puts that wording in page help configuration. Those notes were kept in the instruction collection, which this checkout does not contain; the current rules are in [Design](DESIGN.md) and [Configuration](CONFIGURATION.md).
+Synapse status values come from the source data, and formula wording lives in page help configuration; the rules are in [Design](DESIGN.md) and [Configuration](CONFIGURATION.md).
 
 ## Area configuration
 
