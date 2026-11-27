@@ -59,7 +59,7 @@ export function useLauncher() {
   const advisor = sel.launchMode === 'advisor'
   const choice: AgentChoice | null = !advisor && choices && sel.agent ? choices.agent_choices.find(c => c.agent_choice === sel.agent) ?? null : null
   const plan = advisor ? launcherExample.advisor_plan : choices
-  const launchCount = advisor ? 1 : choice?.launch_agent_count ?? 0
+  const launchCount: number | null = advisor ? 1 : (choice?.launch_agent_count ?? null)
   const refusal = sel.runtime && sel.provider !== 'claude' && sel.provider
     ? `-Runtime is valid only with -Provider 'claude'; refusing dispatch for '${sel.provider}'` : ''
   const ready = !!(sel.project && sel.agent && sel.provider)

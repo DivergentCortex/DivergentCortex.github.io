@@ -25,7 +25,7 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
   if (step === 'agent') {
     const choices = plan && 'agent_choices' in plan ? plan.agent_choices : []
     return choices.map(c => ({ key: c.agent_choice, label: c.agent_choice_kind === 'roster' ? 'All project agents' : agentPersona(c.agent_choice),
-      meta: c.agent_choice_kind === 'roster' ? FORMAT.count(c.agent_choice_meta_count ?? 0, 'agent') : agentPlugin(c.agent_choice), on: sel.agent === c.agent_choice, plain: true }))
+      meta: c.agent_choice_kind === 'roster' ? (c.agent_choice_meta_count != null ? FORMAT.count(c.agent_choice_meta_count, 'agent') : 'not reported') : agentPlugin(c.agent_choice), on: sel.agent === c.agent_choice, plain: true }))
   }
   if (step === 'model') {
     const p = providerByName(sel.provider)
