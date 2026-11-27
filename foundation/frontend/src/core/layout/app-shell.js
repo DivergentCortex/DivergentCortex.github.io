@@ -9,6 +9,14 @@ class CortexAppShell extends HTMLElement {
   constructor() { super(); this.attachShadow({ mode: 'open' }); }
   connectedCallback() { this.load(); }
   attributeChangedCallback() { if (this.isConnected) this.load(); }
+  reportStorageError(operation, error) {
+    const root = new URL(this.getAttribute('root') || './', document.baseURI);
+    const logger = new URL('_modules/js/jslogger/browser.js', root);
+    void import(logger.href).then(() => {
+      globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'foundation.app-shell' });
+      globalThis.JsLogger.log(`Sidebar preference ${operation} failed: ${String(error)}`, 'warning');
+    });
+  }
   async load() {
     const cfgUrl = this.getAttribute('site-config') || this.getAttribute('siteconfig');
     if (this.loadedFrom === cfgUrl && this.site) { this.render(); return; }
@@ -64,8 +72,8 @@ class CortexAppShell extends HTMLElement {
     const nav = this.shadowRoot.getElementById('site-nav');
     const toggle = this.shadowRoot.querySelector('[data-site-toggle]');
     const KEY = 'cortex-shell.sidebar';
-    const setOpen = (open) => { nav.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); try { localStorage.setItem(KEY, open ? 'shown' : 'hidden'); } catch (e) {} };
-    let start = true; try { start = localStorage.getItem(KEY) !== 'hidden'; } catch (e) {}
+    const setOpen = (open) => { nav.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); try { localStorage.setItem(KEY, open ? 'shown' : 'hidden'); } catch (e) { this.reportStorageError('write', e); } };
+    let start = true; try { start = localStorage.getItem(KEY) !== 'hidden'; } catch (e) { this.reportStorageError('read', e); }
     nav.hidden = !start; toggle.setAttribute('aria-expanded', String(start));
     toggle.addEventListener('click', () => setOpen(nav.hidden));
   }

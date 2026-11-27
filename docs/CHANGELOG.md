@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.27.905] - Log mockup sidebar storage failures while preserving fallback.
+Log mockup sidebar storage failures while preserving fallback.
+
+## [2026.11.27.904] - Connect the mockup shell to the canonical browser logger.
+Connect the mockup shell to the canonical browser logger.
+
 ## [2026.11.27.903] - Guard block copy completion against unmount.
 Guard block copy completion against unmount.
 
