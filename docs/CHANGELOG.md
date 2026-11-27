@@ -1,5 +1,85 @@
 # Changelog
 
+## [2026.11.27.1004] - Restore the MyelinDrite prompt label expressions
+Restore the MyelinDrite prompt label expressions
+InstructionsPanel.tsx:12 and ReadyPanel.tsx:25 return to the pre-0d19303 concatenation; the two CVX-CON-001 joins they report are left out under operator 86090 as display formatting.
+Corvex diff --base d0eed19 on the restored tree reports 0 new findings; the rebuilt page shows the ready panel, Instructions badge and Agent step with a clean console.
+
+## [2026.11.27.1003] - Use shared motion for the moving icon.
+Use shared motion for the moving icon.
+
+## [2026.11.27.1002] - Use shared motion for the whisper icon.
+Use shared motion for the whisper icon.
+
+## [2026.11.27.1001] - Use shared motion for the heartbeat icon.
+Use shared motion for the heartbeat icon.
+
+## [2026.11.27.1000] - Use shared motion for the review attempts icon.
+Use shared motion for the review attempts icon.
+
+## [2026.11.27.999] - Use shared motion for the sync icon.
+Use shared motion for the sync icon.
+
+## [2026.11.27.998] - Use shared motion for the reassign icon.
+Use shared motion for the reassign icon.
+
+## [2026.11.27.997] - Use shared motion for the session icon.
+Use shared motion for the session icon.
+
+## [2026.11.27.996] - Use shared motion for the tokens icon.
+Use shared motion for the tokens icon.
+
+## [2026.11.27.995] - Use shared motion for the queue icon.
+Use shared motion for the queue icon.
+
+## [2026.11.27.994] - Use shared motion for the for-you icon.
+Use shared motion for the for-you icon.
+
+## [2026.11.27.993] - Use shared styling for the offline icon.
+Use shared styling for the offline icon.
+
+## [2026.11.27.992] - Use shared motion for the paused icon.
+Use shared motion for the paused icon.
+
+## [2026.11.27.991] - Use shared motion for the blocked icon.
+Use shared motion for the blocked icon.
+
+## [2026.11.27.990] - Use shared motion for the rework icon.
+Use shared motion for the rework icon.
+
+## [2026.11.27.989] - Use shared motion for the activity icon.
+Use shared motion for the activity icon.
+
+## [2026.11.27.988] - Use shared motion for the completed icon.
+Use shared motion for the completed icon.
+
+## [2026.11.27.987] - Use shared motion for the attention icon.
+Use shared motion for the attention icon.
+
+## [2026.11.27.986] - Use shared motion for the idle icon.
+Use shared motion for the idle icon.
+
+## [2026.11.27.985] - Use shared motion for the queued icon.
+Use shared motion for the queued icon.
+
+## [2026.11.27.984] - Use shared motion for the starting icon.
+Use shared motion for the starting icon.
+
+## [2026.11.27.983] - Use shared motion for the stalled icon.
+Use shared motion for the stalled icon.
+
+## [2026.11.27.982] - Use shared motion for the reviewing icon.
+Use shared motion for the reviewing icon.
+
+## [2026.11.27.981] - Use shared motion for the coverage icon.
+Use shared motion for the coverage icon.
+
+## [2026.11.27.980] - Use shared motion for the date range icon.
+Use shared motion for the date range icon.
+
+## [2026.11.27.979] - Define shared inline icon styling and motion.
+Define shared inline icon styling and motion.
+
 ## [2026.11.27.978] - Record the chart-scan and usage-chart verification scripts
 Record the chart-scan and usage-chart verification scripts
 - The archived-config comparison, the CON-007 artifact builder and the Usage chart capture live under reports.
