@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.11.27.1006] - Record the verification harness scripts under reports
+Record the verification harness scripts under reports
+The MyelinDrite ready-state and Corvex scripts and the chart capture, before-build and probe scripts stay under reports until their evidence lands; scratch scripts are archived after it does.
+
+## [2026.11.27.1005] - Resolve chart point clicks by served data and drop unread click fields
+Resolve chart point clicks by served data and drop unread click fields
+ChartCanvas resolves a clicked point by the library data index or the axis rank of the click pixel, logs an unresolved point instead of returning silently, and ChartClick drops the unread seriesName and seriesId; stackedArea drops rawId.
+Palimpsest typecheck and build exit 0.
+
 ## [2026.11.27.1004] - Restore the MyelinDrite prompt label expressions
 Restore the MyelinDrite prompt label expressions
 InstructionsPanel.tsx:12 and ReadyPanel.tsx:25 return to the pre-0d19303 concatenation; the two CVX-CON-001 joins they report are left out under operator 86090 as display formatting.

@@ -32,10 +32,10 @@ export interface PreparedPoint<Row extends object> {
 /** One click on a plotted mark, as the chart library reports it. */
 export interface ChartClick {
   name?: unknown
-  seriesName?: unknown
-  seriesId?: unknown
   seriesIndex?: number
+  dataIndex?: number
   data?: unknown
+  event?: { offsetX?: number; offsetY?: number }
 }
 export type ChartSizing = 'trend' | 'composition' | 'gauge' | 'gaugeRow' | 'ranked' | 'calendar' | 'flow'
 export type Plot = 'stackedBars' | 'bars' | 'line' | 'areaLine' | 'stackedArea' | 'pie' | 'donut' | 'rose' | 'ringGauge'
