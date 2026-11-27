@@ -446,7 +446,9 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   data-slot="button"
                   data-variant="quiet"
                   data-size="small"
-                  onClick={() => void copyWithFeedback(NOT_REPORTED, 'b0')}
+                  aria-disabled="true"
+                  aria-label="Copy unavailable: message block bodies are not reported"
+                  title="Copy unavailable: message block bodies are not reported"
                 >
                   <span className="cortex-button__face">{copied === 'b0' ? 'copied ✓' : 'copy'}</span>
                 </button>
