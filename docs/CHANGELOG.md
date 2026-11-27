@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.912] - Remove arithmetic operators on frontend display labels and rename portal ring slots
+### Remove arithmetic operators on frontend display labels and rename portal ring slots
+- Replaced string concatenation with template literals for served prompt size labels in MyelinDrite `InstructionsPanel` and `ReadyPanel`.
+- Renamed the doorway carousel ring length variable from `count` to `doorSlots` in `Portal.tsx`.
+
 ## [2026.11.27.911] - Preserve missing launcher counts as not reported
 ### Preserve missing launcher counts as not reported
 - Removed zero fallbacks on `agent_choice_meta_count` and `launch_agent_count` in MyelinDrite `ChoiceDialog`, `useLauncher`, `LaunchCard`, and `ReadyPanel`.
