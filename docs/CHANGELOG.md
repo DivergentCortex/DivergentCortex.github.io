@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.27.1077] - Documentation consolidation finalization (#3548): index the ledger contract and correct one hover citation
+Documentation consolidation finalization (#3548): index the ledger contract and correct one hover citation
+
+- docs/INDEX.md now lists the six ledger and value-state contract files under docs/contracts/ledger/, states which value-state parts are implemented and that LedgerTable is not yet built.
+- docs/FOUNDATION_CONFORMANCE_REPORT.md cites .synapse-lane__agent:hover at web/pages/synapse/src/styles/threads.css:41. That one-line correction is already in commit 95e5052.
+- Documentation only: no component with a version manifest changed.
+
 ## [2026.11.27.1076] - Map the Synapse mockup stylesheets in the documentation (#3589)
 Map the Synapse mockup stylesheets in the documentation (#3589)
 
