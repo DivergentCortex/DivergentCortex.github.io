@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1036] - Ignore Vite dependency caches
+Ignore Vite dependency caches
+Keep generated Vite caches out of version control.
+
 ## [2026.11.27.1035] - WP3 R4 verification harness and captures
 WP3 R4 verification harness and captures
 Scratch Vite fixture config, capture and comparison scripts under .wp3-r4-check; no source or component change.
