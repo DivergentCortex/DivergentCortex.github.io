@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.27.1012] - docs(reports): record the verified CON-007 candidate
+docs(reports): record the verified CON-007 candidate
+
+The artifact names commit ccad129 and the verified remote head.
+The fill click, line click, proof and composite paths are recorded.
+
 ## [2026.11.27.1011] - fix(charts): keep line and area clicks out of the point drill
 fix(charts): keep line and area clicks out of the point drill
 
