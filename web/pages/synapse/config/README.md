@@ -1,12 +1,12 @@
 # Synapse configuration
 
-The six consolidated files contain operational captures and must not be published before a separate sanitization pass. The React and TypeScript Synapse page in `../src` reads these base config files only; it does not import `data/post_api`. A capture writes `data/post_api` and a separate compare-then-apply step merges named files into the base config (see "Captured post_api responses" below). The verified page code is then copied to Visage for use with its matching live endpoints.
+The six consolidated files contain operational captures and must not be published before a separate sanitization pass. The React and TypeScript Synapse page in `../src` reads these base config files through `../src/data/showcaseData.ts`, and reads selected `data/post_api` slices through `../src/data/postApi.ts`. A capture writes `data/post_api` and a separate compare-then-apply step merges named files into the base config (see "Captured post_api responses" below). The verified page code is then copied to Visage for use with its matching live endpoints.
 
 | File | Captured slices |
 |---|---|
 | `tasks.json` | `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` keyed by task ID |
 | `projects.json` | `list`, `settings` |
-| `agents.json` | `roster`, `roster_views`, `agent_details`, `readiness`, `performance`, `scoreboard`, `tokens` |
+| `agents.json` | The file's top-level keys are the list. Watch and Fleet read `roster`, `roster_by_project`, `roster_working_by_project`, `tokens`, `tokens_by_project`, `readiness` and `readiness_by_project` |
 | `messages.json` | `messages`, `message_views`, `transcript`, `topics`, `read_state` |
 | `sessions.json` | `list`, `active`, `summary`, `detail` keyed by session ID |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
@@ -17,15 +17,29 @@ The six consolidated files contain operational captures and must not be publishe
 
 `data/post_api/` holds the capture output only: one file per section group, read from the Visage grouped routes. The capture writes nothing in the base config. `scripts/Compare-SampleCaptures.py` reads each post_api file against its base file and reports every differing value without writing. `scripts/Merge-SampleCaptures.py` is the only step that writes a base file, and only for the files named with `--only` after that comparison has been read; it refuses a capture whose `capture.complete` is not exactly true and holds every truncated page, so a partial page never replaces base data.
 
-The page reads the base files in this folder. It does not import `data/post_api`; when a captured slice is absent it renders the unavailable state, and `data/NOT_SHOWN.md` records the gap. `pre_api/`, the legacy copies, the diff and the index are capture inputs or history, not page inputs; do not edit the captures or the base data by hand.
+`src/data/postApi.ts` lists the `data/post_api` slices the page imports. When a captured slice is absent the page renders an unavailable state, and `data/NOT_SHOWN.md` records capture gaps. `pre_api/`, the legacy copies, the diff and the index are capture inputs or history, not page inputs; do not edit the captures or the base data by hand.
 
 ### Captured views the page reads
 
-`roster_views`, `agent_details`, `list_views` and `message_views` are not present in the current base files: the capture's grouped requests were refused or not made, and the operator moved the post_api files into the base config, replacing the earlier authored results. The page renders the captured responses it holds and the unavailable state for each absent view; it does not filter, group, join, map a status or derive a substitute. `agents.json` holds the online roster and its served group counts; `messages.json` holds one captured page. `data/NOT_SHOWN.md` names each gap; the capture in palimpsest-v7 #3694 must supply them.
+`roster_views`, `agent_details`, `message_views` and `advisor_message_views` are not present in the current base files. `data/NOT_SHOWN.md` records capture gaps.
+
+### Watch and Fleet responses
+
+| Surface | Response read | When absent |
+|---|---|---|
+| Project buttons | `projects.list_active`; per-project `group_counts` from `agents.roster_by_project[<project_path>]` | No `list_active`: a statement that the list is not supplied. No roster entry: the project shows no count buttons |
+| Fleet, filter `all`, no project scope | `agents.roster` (online seats) | `capturedSlice` throws `Missing Synapse capture: agents.roster` |
+| Fleet, any other selection | `roster_views[activity=<filter>[&project_path=<path>]]` | `No roster response is supplied for this selection.` |
+| Fleet card token line | `agents.tokens` and `agents.tokens_by_project`, indexed by `agent_id` | The line is omitted |
+| Fleet agent detail | `data/post_api/agents.json` through `src/data/fleetDetail.ts` | Each missing response is marked `UNSERVED` |
+
+`src/data/rosterViews.ts` uses a supplied `roster_views` object as it stands. The base files carry none, so the reader builds a project's `all` key from `roster_by_project` and its `working` key from `roster_working_by_project`, skipping a response without `returned`. No global `working`, `stalled`, `idle` or `attention` response, and no per-project `stalled`, `idle` or `attention` response, is built. The capture run recorded in `data/INDEX.md` shows the roster route refusing an `activity` parameter (HTTP 400 `parameter_not_accepted`), so live activity filtering has no served source in that record.
+
+Fleet does not filter or group roster rows in the browser and does not map one activity to another. A count line reads `N of M agents returned` when `available` is supplied and `N agents returned` when it is not; an incomplete response adds `more available` or `the total is not verified` respectively.
 
 `legacy.popouts.json` carries one authored key for the Advisor pop-out, `advisor`: `{ messages: [{ sender, color, kind, tone, forYou?, hasShot?, time, body }], attention: [{ tone, meta, text }], authority: [{ key, label }] }`, copied from the data written in Synapse Pop-outs.dc.html. The starting state of each authority switch is `defaults['<key>']`. These are example values, as the mockup labels them.
 
-The two showcase agents added to the roster (`activity_reason.code` of `showcase_sample`) are sample state, not live fleet state. A missing key is shown by the page as a missing supplied response, never filled in.
+A roster row whose `activity_reason.code` is `showcase_sample` is sample state, not live fleet state, and its Fleet card shows `activity_reason.summary`. The current base `agents.json` holds no such row.
 
 ## Historical configuration guide
 
