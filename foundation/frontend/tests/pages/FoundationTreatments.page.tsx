@@ -42,6 +42,8 @@ function FoundationTreatments() {
         <Button variant="consequential">consequential</Button><Button variant="destructive">destructive</Button>
       </div>
       <MetricTile label="Example value" value="3" tone="frost" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Measured zero" value={0} valueState="info" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Missing value" value={null} valueState="info" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <RecessedWell tone="quiet"><span style={{ fontFamily: 'var(--cortex-font-display)', fontSize: 'var(--cortex-text-heading)' }}>Heading</span></RecessedWell>
       <RecessedWell tone="quiet"><span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-data)' }}>Data</span></RecessedWell>
       <ExampleChart />
