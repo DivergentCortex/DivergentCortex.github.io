@@ -203,7 +203,7 @@ Read scope: every line of `DeckSection.tsx`, `DetailModal.tsx`, `popouts/SourceD
 
 ### 6.6 Well
 
-`RecessedWell.tsx` lives in this repository's Foundation copy only (gap G1). Current census (`drift_census.py`): 92 `RecessedWell` component uses (73 Palimpsest, 19 Synapse) plus 10 `.cortex-well` class lines (all in Palimpsest: `ArchiveBoard.tsx:163,204,442,464`, `PipelineBoard.tsx:436`, `QuotasBoard.tsx:552,584`, `SystemBoard.tsx:276,385`, `DetailModal.tsx:214`). `DetailModal.tsx` now renders its fields and Claude breakdown rows through `RecessedWell` (#3679). Visage has `MetricPill` and `Pill` but no tone-icon-tooltip `RecessedWell` variant (gap G1).
+`RecessedWell.tsx` lives in this repository's Foundation copy only (gap G1). The #3667 census (`drift_census.py`; [FOUNDATION_CONFORMANCE_REPORT.md](FOUNDATION_CONFORMANCE_REPORT.md) section 1 gives the later counts) found 92 `RecessedWell` component uses (73 Palimpsest, 19 Synapse) plus 10 `.cortex-well` class lines (all in Palimpsest: `ArchiveBoard.tsx:163,204,442,464`, `PipelineBoard.tsx:436`, `QuotasBoard.tsx:552,584`, `SystemBoard.tsx:276,385`, `DetailModal.tsx:214`). `DetailModal.tsx` now renders its fields and Claude breakdown rows through `RecessedWell` (#3679). Visage has `MetricPill` and `Pill` but no tone-icon-tooltip `RecessedWell` variant (gap G1).
 
 ### 6.7 Page code outside Foundation that is not UI assembly (for the record)
 
