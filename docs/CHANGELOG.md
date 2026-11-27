@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1037] - Ignore proof screenshots
+Ignore proof screenshots
+Keep generated screenshots out of version control.
+
 ## [2026.11.27.1036] - Ignore Vite dependency caches
 Ignore Vite dependency caches
 Keep generated Vite caches out of version control.
