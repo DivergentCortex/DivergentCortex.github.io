@@ -41,7 +41,7 @@
 
 /* Fields: a table of field, meaning and served value. */
 .cortex-source__table { font-family: var(--cortex-font-sans); }
-.cortex-source__table thead th { white-space: nowrap; }
+.cortex-source__table thead th { color: var(--cortex-steel); white-space: nowrap; }
 .cortex-source__table td { color: var(--cortex-steel-bright); font-size: var(--cortex-text-data); line-height: var(--cortex-leading-data); }
 .cortex-source__name { max-width: 100%; white-space: nowrap; }
 .cortex-source__meaning { min-width: 8rem; text-wrap: pretty; }
