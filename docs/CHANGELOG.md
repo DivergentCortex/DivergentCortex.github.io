@@ -1,5 +1,23 @@
 # Changelog
 
+## [2026.11.27.1085] - Align task list treatment with the ledger
+Align task list treatment with the ledger
+
+## [2026.11.27.1084] - Align the efficiency summary with the ledger
+Align the efficiency summary with the ledger
+
+## [2026.11.27.1083] - Point efficiency boards to the ledger contract
+Point efficiency boards to the ledger contract
+
+## [2026.11.27.1082] - Complete the Synapse index for the Watch, Fleet, threads and pop-out files (#3587)
+Complete the Synapse index for the Watch, Fleet, threads and pop-out files (#3587)
+
+- docs/INDEX.md maps the Watch and Fleet readers and boards, the src/threads/ modules, the pop-out pieces, three stylesheets and tests/slices.test.ts with their callers, and marks the files no module imports.
+- web/pages/synapse/config/data/NOT_SHOWN.md no longer states a captured roster count.
+
+## [2026.11.27.1081] - Restore value-state data boundary details
+Restore value-state data boundary details
+
 ## [2026.11.27.1080] - Documentation finalization for Synapse Watch project status and Fleet filters (#3587)
 Documentation finalization for Synapse Watch project status and Fleet filters (#3587)
 
