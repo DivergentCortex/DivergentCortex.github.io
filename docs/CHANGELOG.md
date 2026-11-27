@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.27.1078] - Documentation consolidation finalization (#3548): label the #3667 well counts as dated
+Documentation consolidation finalization (#3548): label the #3667 well counts as dated
+
+- docs/FOUNDATION_HARNESS_MAPPING.md section 6 called the #3667 RecessedWell counts the current census while the conformance report gives later, different counts. It now names them as the #3667 census and points to the report.
+- Documentation only: no component with a version manifest changed.
+
 ## [2026.11.27.1077] - Documentation consolidation finalization (#3548): index the ledger contract and correct one hover citation
 Documentation consolidation finalization (#3548): index the ledger contract and correct one hover citation
 
