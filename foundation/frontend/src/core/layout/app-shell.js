@@ -11,10 +11,14 @@ class CortexAppShell extends HTMLElement {
   attributeChangedCallback() { if (this.isConnected) this.load(); }
   reportStorageError(operation, error) {
     const root = new URL(this.getAttribute('root') || './', document.baseURI);
-    const logger = new URL('_modules/js/jslogger/browser.js', root);
+    const core = new URL((this.site.foundation && this.site.foundation.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root));
+    const logger = new URL('layout/generated/jslogger.browser.js', core);
     void import(logger.href).then(() => {
       globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'foundation.app-shell' });
       globalThis.JsLogger.log(`Sidebar preference ${operation} failed: ${String(error)}`, 'warning');
+    }).catch((loggerError) => {
+      globalThis.reportError(error);
+      globalThis.reportError(loggerError);
     });
   }
   async load() {
