@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.961] - Record the Palimpsest build step before serving
+Record the Palimpsest build step before serving
+- Run npm ci and npm run build in web/pages/palimpsest/.
+
 ## [2026.11.27.960] - Explain why unavailable message blocks cannot be copied.
 Explain why unavailable message blocks cannot be copied.
 
