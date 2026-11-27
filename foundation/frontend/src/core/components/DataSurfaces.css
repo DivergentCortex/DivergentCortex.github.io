@@ -29,6 +29,12 @@
   background: radial-gradient(ellipse at top, color-mix(in srgb, var(--tone) 16%, transparent), transparent), var(--cortex-void);
   box-shadow: var(--cortex-panel-well), inset 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tone) 14%, transparent);
 }
+.cortex-value-state-label { position: absolute; width: var(--cortex-hairline); height: var(--cortex-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cortex-metric-pill[data-value-state] { color: var(--cortex-steel-bright); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate)); box-shadow: var(--cortex-panel-well); }
+.cortex-metric-pill[data-value-state='good'] { box-shadow: var(--cortex-panel-well), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-ok); }
+.cortex-metric-pill[data-value-state='warning'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
+.cortex-metric-pill[data-value-state='critical'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-critical); }
+.cortex-metric-pill[data-value-state='missing'] { background: transparent; box-shadow: none; outline: var(--cortex-hairline) dashed var(--cortex-steel-bright); outline-offset: calc(-1 * var(--cortex-hairline)); }
 .cortex-metric-pill .cv-icon,
 .cortex-metric-pill .cv-status { pointer-events: none; flex: none; }
 .cortex-metric-pill[data-icon-only] { justify-content: center; flex: none; cursor: help; }
