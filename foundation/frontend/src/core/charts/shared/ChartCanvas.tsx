@@ -95,7 +95,11 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
               if (prepared && entry && index >= 0) {
                 const values = entry[prepared.values]
                 report({ row: entry, index, category: String((served as unknown[])[index]), value: Array.isArray(values) ? values[index] : undefined }, element)
-              } else log('Chart point click did not resolve a served category', 'warning', { data: { chart: latest.current.label, seriesIndex, dataIndex: click.dataIndex, name: click.name } })
+              } else if (typeof click.dataIndex === 'number' || click.name !== undefined) {
+                log('Chart point click did not resolve a served category', 'warning', { data: { chart: latest.current.label, seriesIndex, dataIndex: click.dataIndex, name: click.name } })
+              } else {
+                log('Chart line or area click does not select a point', 'info', { data: { chart: latest.current.label, seriesIndex } })
+              }
               return
             }
             if ('data' in click) latest.current.onSelect?.(click.data as Row, element)
