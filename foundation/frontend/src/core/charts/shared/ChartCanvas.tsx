@@ -91,13 +91,11 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
               if (entry && Array.isArray(served)) {
                 if (typeof click.dataIndex === 'number' && click.dataIndex >= 0 && click.dataIndex < served.length) index = click.dataIndex
                 if (index < 0) index = served.indexOf(click.name)
-                if (index < 0 && click.event && typeof click.event.offsetX === 'number' && typeof click.event.offsetY === 'number') {
-                  const nearest = instance.current?.convertFromPixel({ seriesIndex }, [click.event.offsetX, click.event.offsetY])
-                  if (Array.isArray(nearest) && typeof nearest[0] === 'number' && nearest[0] >= 0 && nearest[0] < served.length) index = Math.round(nearest[0])
-                }
               }
-              if (entry && index >= 0) report({ row: entry, index, category: String((served as unknown[])[index]), value: click.data }, element)
-              else log('Chart point click did not resolve a served category', 'warning', { data: { chart: latest.current.label, seriesIndex, dataIndex: click.dataIndex, name: click.name } })
+              if (prepared && entry && index >= 0) {
+                const values = entry[prepared.values]
+                report({ row: entry, index, category: String((served as unknown[])[index]), value: Array.isArray(values) ? values[index] : undefined }, element)
+              } else log('Chart point click did not resolve a served category', 'warning', { data: { chart: latest.current.label, seriesIndex, dataIndex: click.dataIndex, name: click.name } })
               return
             }
             if ('data' in click) latest.current.onSelect?.(click.data as Row, element)
