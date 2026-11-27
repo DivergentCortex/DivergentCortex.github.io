@@ -7,3 +7,4 @@ brand-media/beyond-the-portal-assets.zip
 .corvex
 .vite/
 reports/screenshots/
+/reports/*.json
