@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.1010] - docs(reports): record the verified remote for the CON-007 candidate
+docs(reports): record the verified remote for the CON-007 candidate
+
+The artifact now names both pushed commits, 0dcfaf4 and f98ed85, as verified on origin main.
+
 ## [2026.11.27.1009] - docs(reports): record the CON-007 rework proof and artifact
 docs(reports): record the CON-007 rework proof and artifact
 
