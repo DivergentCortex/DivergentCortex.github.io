@@ -1,5 +1,41 @@
 # Changelog
 
+## [2026.11.27.972] - Complete the second-pass clipboard and mockup shell remedy
+Complete the second-pass clipboard and mockup shell remedy
+- Prove the real clipboard fallback in the Respond dialog and record the final builds and Corvex run.
+
+## [2026.11.27.971] - Share the task action eyebrow treatment.
+Share the task action eyebrow treatment.
+
+## [2026.11.27.970] - Share the quiet status label variant.
+Share the quiet status label variant.
+
+## [2026.11.27.969] - Share the shell group label variant.
+Share the shell group label variant.
+
+## [2026.11.27.968] - Apply the second-pass review remedy to the clipboard and mockup shell
+Apply the second-pass review remedy to the clipboard and mockup shell
+- Remove the unreachable Archive copy branch and make the clipboard fallback prove focus before it reports success.
+- Name the configuration URL, the written sidebar value and the mockup shell context in the shell records.
+
+## [2026.11.27.967] - Share workspace field label styling.
+Share workspace field label styling.
+
+## [2026.11.27.966] - Share the source table label treatment.
+Share the source table label treatment.
+
+## [2026.11.27.965] - Share the source dialog label treatment.
+Share the source dialog label treatment.
+
+## [2026.11.27.964] - Share the step label treatment.
+Share the step label treatment.
+
+## [2026.11.27.963] - Share the field label treatment.
+Share the field label treatment.
+
+## [2026.11.27.962] - Define shared Foundation label treatments.
+Define shared Foundation label treatments.
+
 ## [2026.11.27.961] - Record the Palimpsest build step before serving
 Record the Palimpsest build step before serving
 - Run npm ci and npm run build in web/pages/palimpsest/.

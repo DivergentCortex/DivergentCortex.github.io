@@ -56,10 +56,11 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
   const toggle = () => {
     setOpen(value => {
       const next = !value
+      const preference = next ? 'shown' : 'hidden'
       try {
-        log('Writing sidebar preference', 'info')
-        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'shown' : 'hidden')
-        log('Sidebar preference written', 'success')
+        log(`Writing sidebar preference ${preference}`, 'info')
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, preference)
+        log(`Sidebar preference written ${preference}`, 'success')
       } catch (error) {
         log(`Sidebar preference write failed: ${String(error)}`, 'warning')
       }

@@ -32,7 +32,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const [scope, setScope] = useState<'all' | 'top'>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [chip, setChip] = useState('default')
-  const [copied, setCopied] = useState('')
+  const [copied, setCopied] = useState(false)
   const lifecycleRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
 
   useEffect(() => {
     if (!copied) return
-    const timer = window.setTimeout(() => setCopied(''), 1600)
+    const timer = window.setTimeout(() => setCopied(false), 1600)
     return () => window.clearTimeout(timer)
   }, [copied])
 
@@ -84,12 +84,12 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     ? `${formatCount(envelope.returned)} of ${formatCount(envelope.available)}`
     : NOT_REPORTED
 
-  const copyWithFeedback = async (text: string, key: string) => {
+  const copyWithFeedback = async (text: string) => {
     const signal = lifecycleRef.current?.signal
-    if (!signal || signal.aborted || text === NOT_REPORTED) return
-    setCopied('')
+    if (!signal || signal.aborted) return
+    setCopied(false)
     if (await copyText(text) && !signal.aborted) {
-      setCopied(key)
+      setCopied(true)
     }
   }
 
@@ -139,7 +139,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
       `${selected.last_provider ?? NOT_REPORTED} · ${selected.last_model ?? NOT_REPORTED} · ${selected.cwd ?? NOT_REPORTED}`,
       `messages: ${formatCount(selected.messages)} · events: ${formatCount(selected.events)} · total_tokens: ${formatTokens(selected.total_tokens)}`,
     ].join('\n')
-    void copyWithFeedback(md, 'all')
+    void copyWithFeedback(md)
   }
 
   const readerMeta = selected
@@ -391,7 +391,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
             </div>
             <div style={{ display: 'flex', gap: '6px' }}>
               <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={copySummary}>
-                <span className="cortex-button__face">{copied === 'all' ? 'copied ✓' : 'copy summary'}</span>
+                <span className="cortex-button__face">{copied ? 'copied ✓' : 'copy summary'}</span>
               </button>
               <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={openProvenance}>
                 <span className="cortex-button__face">provenance</span>
@@ -450,7 +450,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   aria-label="Copy unavailable: message block bodies are not reported"
                   title="Copy unavailable: message block bodies are not reported"
                 >
-                  <span className="cortex-button__face">{copied === 'b0' ? 'copied ✓' : 'copy'}</span>
+                  <span className="cortex-button__face">copy</span>
                 </button>
               </div>
               <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: SANS, fontSize: 'var(--cortex-text-body)', lineHeight: 1.6, color: 'var(--cortex-steel-bright)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
