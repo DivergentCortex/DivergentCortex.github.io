@@ -2,9 +2,12 @@ import { useId, type CSSProperties, type ReactNode } from 'react'
 import { StatusIcon, UtilityIcon, type StatusKey } from './icons/VisageIcons'
 
 export type WellTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
+export type ValueState = 'info' | 'good' | 'warning' | 'critical' | 'missing'
 
 export interface RecessedWellProps {
   tone?: WellTone
+  valueState?: ValueState
+  valueThreshold?: string
   utilityIcon?: string
   statusIcon?: StatusKey
   iconSize?: number
@@ -28,6 +31,8 @@ export interface RecessedWellProps {
  */
 export function RecessedWell({
   tone = 'quiet',
+  valueState,
+  valueThreshold,
   utilityIcon,
   statusIcon,
   iconSize = 14,
@@ -46,11 +51,15 @@ export function RecessedWell({
 }: RecessedWellProps) {
   const tipId = useId()
   const classes = ['cortex-metric-pill', `cortex-tone--${tone}`, className].filter(Boolean).join(' ')
-  const glyph = statusIcon
-    ? <span aria-hidden="true"><StatusIcon status={statusIcon} size={iconSize} /></span>
-    : utilityIcon
+  const stateIcons: Partial<Record<ValueState, StatusKey>> = { good: 'completed', warning: 'attention', critical: 'blocked' }
+  const effectiveIcon = valueState ? stateIcons[valueState] : statusIcon
+  const glyph = effectiveIcon
+    ? <span aria-hidden="true"><StatusIcon status={effectiveIcon} size={iconSize} /></span>
+    : !valueState && utilityIcon
       ? <span aria-hidden="true"><UtilityIcon name={utilityIcon} size={iconSize} /></span>
       : null
+  const stateLabel = valueState && <span className="cortex-value-state-label">{valueState}{valueThreshold !== undefined && `: threshold ${valueThreshold}`}: </span>
+  const content = valueState === 'missing' ? 'not reported' : children
   const tipEl = tooltip
     ? <span id={tipId} role="tooltip" className="cortex-metric-pill__tip cortex-tooltip">{tooltip}</span>
     : null
@@ -60,6 +69,7 @@ export function RecessedWell({
       <button
         type="button"
         className={classes}
+        data-value-state={valueState}
         data-has-tip={tooltip ? 'true' : undefined}
         data-tip-pos={tooltip && tipPos === 'below' ? 'below' : undefined}
         data-stacked={stacked ? 'true' : undefined}
@@ -71,8 +81,9 @@ export function RecessedWell({
         onClick={onClick}
         style={style}
       >
+        {stateLabel}
         {glyph}
-        {children}
+        {content}
         {tipEl}
       </button>
     )
@@ -83,6 +94,7 @@ export function RecessedWell({
       className={classes}
       role={role}
       tabIndex={tooltip ? 0 : undefined}
+      data-value-state={valueState}
       data-has-tip={tooltip ? 'true' : undefined}
       data-tip-pos={tooltip && tipPos === 'below' ? 'below' : undefined}
       data-stacked={stacked ? 'true' : undefined}
@@ -93,8 +105,9 @@ export function RecessedWell({
       aria-describedby={tooltip ? tipId : undefined}
       style={style}
     >
+      {stateLabel}
       {glyph}
-      {children}
+      {content}
       {tipEl}
     </span>
   )

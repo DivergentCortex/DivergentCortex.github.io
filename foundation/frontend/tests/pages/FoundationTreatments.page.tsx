@@ -27,6 +27,13 @@ function FoundationTreatments() {
   const [selected, setSelected] = useState(['a', 'b'])
   return <main style={{ padding: 'var(--cortex-space-lg)', display: 'grid', gap: 'var(--cortex-space-md)' }}>
     <Card title="Foundation treatments" actions={<Button variant="quiet" size="small" onClick={() => setOpen(true)}>open</Button>}>
+      <div style={{ display: 'flex', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
+        <RecessedWell valueState="info">0</RecessedWell>
+        <RecessedWell valueState="good" valueThreshold="90">95</RecessedWell>
+        <RecessedWell valueState="warning" valueThreshold="80">75</RecessedWell>
+        <RecessedWell valueState="critical" valueThreshold="50">40</RecessedWell>
+        <RecessedWell valueState="missing" />
+      </div>
       <RecessedWell tone="frost" tooltip="Example range">Example range</RecessedWell>
       <ChipFilterBar aria-label="Example sources" chips={chips} selected={selected} onChange={setSelected} />
       <div style={{ display: 'flex', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
