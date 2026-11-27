@@ -31,7 +31,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
   const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : agentPersona(sel.agent)
   const agentMeta = !sel.agent
     ? (sel.project && plan && 'agent_choices_count' in plan ? FORMAT.count(plan.agent_choices_count, 'choice') : 'choose a project first')
-    : sel.agent === 'roster' ? FORMAT.count(launchCount, 'agent') : agentPlugin(sel.agent)
+    : sel.agent === 'roster' ? (launchCount != null ? FORMAT.count(launchCount, 'agent') : 'not reported') : agentPlugin(sel.agent)
   const steps = [
     { n: '1', label: 'Project', value: sel.project || 'Choose a project', state: stepState(sel.project, dlg === 'project'), disabled: running,
       meta: project ? (project.roster_count ? FORMAT.count(project.roster_count, 'agent') + ' in its roster' : 'any agent') : FORMAT.count(launcher.projects_count, 'project'), open: () => setDlg('project') },

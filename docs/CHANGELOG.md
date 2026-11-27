@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.911] - Preserve missing launcher counts as not reported
+### Preserve missing launcher counts as not reported
+- Removed zero fallbacks on `agent_choice_meta_count` and `launch_agent_count` in MyelinDrite `ChoiceDialog`, `useLauncher`, `LaunchCard`, and `ReadyPanel`.
+- Missing served counts now render as `not reported` instead of `0`.
+
 ## [2026.11.27.910] - Resolve the generated logger from the configured Foundation path.
 Resolve the generated logger from the configured Foundation path.
 

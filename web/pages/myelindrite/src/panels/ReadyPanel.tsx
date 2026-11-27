@@ -11,7 +11,7 @@ function launchLabel(l: Launcher): string {
   if (!l.ready) return 'Launch'
   if (l.advisor) return 'Launch the fleet advisor'
   if (l.sel.resume) return 'Resume session'
-  return l.launchCount > 1 ? 'Launch ' + l.launchCount + ' agents' : 'Launch agent'
+  return l.launchCount != null && l.launchCount > 1 ? `Launch ${l.launchCount} agents` : 'Launch agent'
 }
 
 /** Ready to launch: the four readiness steps and the one launch control. */
@@ -19,7 +19,7 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
   const { sel, provider, plan, refusal, ready, running, run } = l
   const checks = [
     { label: 'Project', value: sel.project || 'not chosen', state: sel.project ? 'done' : 'pending' },
-    { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? 'all project agents · ' + l.launchCount : agentPersona(sel.agent), state: sel.agent ? 'done' : 'pending' },
+    { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? `all project agents · ${l.launchCount != null ? l.launchCount : 'not reported'}` : agentPersona(sel.agent), state: sel.agent ? 'done' : 'pending' },
     { label: 'Provider', value: !sel.provider ? 'not chosen' : sel.provider + ' · ' + sel.model + (provider && provider.effort_supported ? ' · ' + sel.effort : ''), state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
     { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
   ]
