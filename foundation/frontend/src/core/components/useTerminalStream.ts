@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { logError } from '@modules/tslogger/browser'
+import { copyText } from '../runtime/copyText'
 
 export interface TerminalEntry {
   /** Stable identity supplied by the consumer for this entry. */
@@ -71,11 +71,9 @@ export function useTerminalStream(entries: readonly TerminalEntry[]) {
       `- ${markdownText(entry.log_time)} ${markdownText(entry.log_severity_label)}: ${markdownText(entry.log_message)}`,
     ).join('\n')
     try {
-      await navigator.clipboard.writeText(markdown)
-      if (mounted.current && generation.current === currentGeneration) setCopied(end)
-    } catch (error) {
-      logError(error, { source: 'TerminalStream.copyNew' })
-      if (mounted.current) setCopyFailed(true)
+      const success = await copyText(markdown)
+      if (success && mounted.current && generation.current === currentGeneration) setCopied(end)
+      if (!success && mounted.current) setCopyFailed(true)
     } finally {
       copying.current = false
       if (mounted.current) setCopyPending(false)

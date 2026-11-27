@@ -39,7 +39,10 @@ const SIDEBAR_STORAGE_KEY = 'cortex-shell.sidebar'
 
 function readInitialSidebarOpen(): boolean {
   try {
-    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
+    log('Reading sidebar preference', 'verbose')
+    const open = window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
+    log('Sidebar preference read', 'verbose')
+    return open
   } catch (error) {
     log(`Sidebar preference read failed: ${String(error)}`, 'warning')
     return true
@@ -54,7 +57,9 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
     setOpen(value => {
       const next = !value
       try {
+        log('Writing sidebar preference', 'info')
         window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'shown' : 'hidden')
+        log('Sidebar preference written', 'success')
       } catch (error) {
         log(`Sidebar preference write failed: ${String(error)}`, 'warning')
       }

@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { log, logError } from '@modules/tslogger/browser'
+import { useEffect, useRef, useState } from 'react'
+import { log } from '@modules/tslogger/browser'
+import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { CodeSurface } from '../../../../../foundation/frontend/src/core/components/CodeSurface'
 import { MetricPill } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
@@ -8,19 +9,26 @@ import type { RespondPayload } from './respondPayload'
 /** The prepared payload, labelled as a local showcase action, with a copy control. Nothing is delivered. */
 export function RespondResult({ payload, onEdit, onClose }: { payload: RespondPayload; onEdit: () => void; onClose: () => void }) {
   const [copy, setCopy] = useState<{ text: string; copied: boolean } | null>(null)
+  const lifecycle = useRef<AbortController | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    lifecycle.current = controller
+    return () => {
+      controller.abort()
+      lifecycle.current = null
+    }
+  }, [])
   const text = JSON.stringify(payload, null, 2)
   // A clipboard write that resolves after the payload changed reports on text no longer shown.
   const outcome = copy?.text === text ? copy : null
 
   async function copyPayload() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopy({ text, copied: true })
-      log(`Respond payload copied to the clipboard (project_path=${payload.project_path})`, 'info')
-    } catch (error) {
-      setCopy({ text, copied: false })
-      logError(error, { source: 'synapse.respond.copy', data: { project_path: payload.project_path } })
-    }
+    const signal = lifecycle.current?.signal
+    if (!signal || signal.aborted) return
+    const copied = await copyText(text)
+    if (signal.aborted) return
+    setCopy({ text, copied })
+    if (copied) log(`Respond payload copied to the clipboard (project_path=${payload.project_path})`, 'info')
   }
 
   return <section className="synapse-respond__result" aria-label="Showcase action result">

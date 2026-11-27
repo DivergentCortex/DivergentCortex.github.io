@@ -1,5 +1,61 @@
 # Changelog
 
+## [2026.11.27.959] - Ignore clipboard completion after the response closes.
+Ignore clipboard completion after the response closes.
+
+## [2026.11.27.958] - Track response clipboard component lifetime.
+Track response clipboard component lifetime.
+
+## [2026.11.27.957] - Prepare response clipboard lifecycle cleanup.
+Prepare response clipboard lifecycle cleanup.
+
+## [2026.11.27.956] - Retire the site Corvex contract and the tracked Palimpsest bundle
+Retire the site Corvex contract and the tracked Palimpsest bundle
+- Archive corvex.toml; the site carries no Corvex configuration.
+- Ignore web/pages/palimpsest/dist and untrack its three files, which stay on disk.
+
+## [2026.11.27.955] - Prevent late handoff copy updates after unmount.
+Prevent late handoff copy updates after unmount.
+
+## [2026.11.27.954] - Track thread handoff mount lifecycle.
+Track thread handoff mount lifecycle.
+
+## [2026.11.27.953] - Prepare thread handoff lifecycle cleanup.
+Prepare thread handoff lifecycle cleanup.
+
+## [2026.11.27.952] - Apply shared copy results to terminal reader state.
+Apply shared copy results to terminal reader state.
+
+## [2026.11.27.951] - Connect terminal copying to the Foundation helper.
+Connect terminal copying to the Foundation helper.
+
+## [2026.11.27.950] - Use the shared copy outcome for response payloads.
+Use the shared copy outcome for response payloads.
+
+## [2026.11.27.949] - Connect response copy to the Foundation clipboard helper.
+Connect response copy to the Foundation clipboard helper.
+
+## [2026.11.27.948] - Mark thread handoff sent only after shared copy succeeds.
+Mark thread handoff sent only after shared copy succeeds.
+
+## [2026.11.27.947] - Connect thread handoff to the Foundation clipboard helper.
+Connect thread handoff to the Foundation clipboard helper.
+
+## [2026.11.27.946] - Remove the unused formatter logger import.
+Remove the unused formatter logger import.
+
+## [2026.11.27.945] - Retire the page-local clipboard helper after shared adoption.
+Retire the page-local clipboard helper after shared adoption.
+
+## [2026.11.27.944] - Use shared clipboard outcomes in the Archive.
+Use shared clipboard outcomes in the Archive.
+
+## [2026.11.27.943] - Connect the Archive to the shared clipboard helper.
+Connect the Archive to the shared clipboard helper.
+
+## [2026.11.27.942] - Preserve clipboard fallback in the shared Foundation helper.
+Preserve clipboard fallback in the shared Foundation helper.
+
 ## [2026.11.27.941] - Describe the mockup shell in its new location.
 Describe the mockup shell in its new location.
 
