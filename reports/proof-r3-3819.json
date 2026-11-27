@@ -1,0 +1,71 @@
+{
+  "chrome": "Chrome/157.0.8103.78",
+  "url": "http://127.0.0.1:8776/web/pages/synapse/index.html",
+  "writeTextPatched": true,
+  "writeTextCalls": 1,
+  "execCommandIsNative": true,
+  "copied": true,
+  "failed": false,
+  "clipboardTextMatchesPayload": true,
+  "clipboardTextLength": 216,
+  "payloadLength": 216,
+  "clipboardError": null,
+  "activeElement": {
+    "tag": "DIV",
+    "insideDialog": true
+  },
+  "loggerRecords": [
+    {
+      "level": "info",
+      "context": "synapse.page",
+      "component": "Td",
+      "source": "Td",
+      "line": 20708,
+      "target": "default",
+      "message": "Writing to clipboard"
+    },
+    {
+      "level": "warning",
+      "context": "synapse.page",
+      "component": "Td",
+      "source": "Td",
+      "line": 20710,
+      "target": "default",
+      "message": "Clipboard write failed, trying fallback: Error: writeText rejected for the R3 proof"
+    },
+    {
+      "level": "info",
+      "context": "synapse.page",
+      "component": "Td",
+      "source": "Td",
+      "line": 20715,
+      "target": "default",
+      "message": "Writing to clipboard with fallback"
+    },
+    {
+      "level": "success",
+      "context": "synapse.page",
+      "component": "Td",
+      "source": "Td",
+      "line": 20716,
+      "target": "default",
+      "message": "Clipboard fallback succeeded"
+    },
+    {
+      "level": "info",
+      "context": "synapse.page",
+      "component": "c",
+      "source": "c",
+      "line": 21366,
+      "target": "default",
+      "message": "Respond payload copied to the clipboard (project_path=/home/savage-henry/projects/cortex-plugins/myelindrite)"
+    }
+  ],
+  "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-r3-response-fallback.png",
+  "record": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": []
+  }
+}

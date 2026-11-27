@@ -1,0 +1,4451 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "chrome": "Chrome/157.0.8103.78",
+  "chromeLaunch": "headless Chrome at 127.0.0.1:9455",
+  "mockups": [
+    {
+      "name": "axon",
+      "url": "/web/pages/axon/mockup/axon.dc.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-axon.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:axon",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    },
+    {
+      "name": "myelindrite",
+      "url": "/web/pages/myelindrite/mockup/myelindrite.dc.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-myelindrite.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:myelindrite",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    },
+    {
+      "name": "palimpsest",
+      "url": "/web/pages/palimpsest/mockup/Palimpsest.dc.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-palimpsest.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:palimpsest",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    },
+    {
+      "name": "palimpsest-real",
+      "url": "/web/pages/palimpsest/mockup/Palimpsest.dc_real.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-palimpsest-real.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:palimpsest-real",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    },
+    {
+      "name": "synapse-popouts",
+      "url": "/web/pages/synapse/mockup/Synapse%20Pop-outs.dc.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-synapse-popouts.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:synapse-popouts",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    },
+    {
+      "name": "synapse-watch",
+      "url": "/web/pages/synapse/mockup/Synapse%20Watch.dc.html",
+      "shell": {
+        "host": true,
+        "shadow": true,
+        "navHidden": false,
+        "links": 17,
+        "groups": 4,
+        "doors": 4,
+        "brandToggle": true
+      },
+      "toggle": {
+        "clicked": true,
+        "before": false,
+        "after": true,
+        "restored": false,
+        "worked": true
+      },
+      "logger": {
+        "global": true,
+        "buildRecord": true
+      },
+      "screenshot": {
+        "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-synapse-watch.png",
+        "contentHeight": 1000,
+        "capturedHeight": 1000
+      },
+      "label": "mockup:synapse-watch",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "loggerResponses": []
+    }
+  ],
+  "storageFailure": {
+    "shell": {
+      "host": true,
+      "shadow": true,
+      "navHidden": false,
+      "links": 17,
+      "groups": 4,
+      "doors": 4,
+      "brandToggle": true
+    },
+    "toggle": {
+      "clicked": true,
+      "before": false,
+      "after": true,
+      "restored": false,
+      "worked": true
+    },
+    "logger": {
+      "global": true,
+      "buildRecord": true
+    },
+    "storageWrite": "write-threw:Error: storage disabled for test",
+    "loggerRecords": [
+      {
+        "level": "warning",
+        "context": "foundation.app-shell",
+        "message": "Sidebar preference read failed: Error: storage disabled for test"
+      },
+      {
+        "level": "warning",
+        "context": "foundation.app-shell",
+        "message": "Sidebar preference write failed: Error: storage disabled for test"
+      },
+      {
+        "level": "warning",
+        "context": "foundation.app-shell",
+        "message": "Sidebar preference write failed: Error: storage disabled for test"
+      }
+    ],
+    "screenshot": {
+      "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b2-storage-failure.png",
+      "contentHeight": 1000,
+      "capturedHeight": 1000
+    },
+    "label": "storage-failure",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "loggerResponses": []
+  },
+  "clipboard": {
+    "archive": {
+      "success": {
+        "clicked": {
+          "found": true,
+          "disabled": false,
+          "label": "copy summary"
+        },
+        "label": "archive-summary:success",
+        "copiedVisible": true,
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-archive-summary-success.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "failure": {
+        "clicked": {
+          "found": true,
+          "disabled": false,
+          "label": "copy summary"
+        },
+        "label": "archive-summary:failure",
+        "copiedVisible": false,
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-archive-summary-failure.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "fallback": {
+        "clicked": {
+          "found": true,
+          "disabled": false,
+          "label": "copy summary"
+        },
+        "label": "archive-summary:fallback",
+        "copiedVisible": true,
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-archive-summary-fallback.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "placeholder": {
+        "clicked": {
+          "found": true,
+          "ariaDisabled": "true",
+          "tabIndex": 0,
+          "ariaLabel": "Copy unavailable: message block bodies are not reported"
+        },
+        "label": "archive-placeholder",
+        "copiedVisible": false,
+        "callsBefore": 0,
+        "callsAfter": 0,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-archive-placeholder.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      }
+    },
+    "handoff": {
+      "success": {
+        "clicked": {
+          "found": true,
+          "disabled": false,
+          "label": "Copy last 10"
+        },
+        "note": "Copy last 10: copied and marked sent. Read state unchanged. Showcase action: nothing is sent to the server, so the supplied counts are not recounted.",
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-handoff-success.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "label": "handoff:success",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "failure": {
+        "clicked": {
+          "found": true,
+          "disabled": false,
+          "label": "Copy last 10"
+        },
+        "note": "Clipboard unavailable. Select and copy the text below; sent state has not changed.",
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-handoff-failure.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "label": "handoff:failure",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      }
+    },
+    "response": {
+      "success": {
+        "copied": true,
+        "failed": false,
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-response-success.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "label": "response:success",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "failure": {
+        "copied": false,
+        "failed": true,
+        "calls": 1,
+        "screenshot": {
+          "file": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3819-b3-response-failure.png",
+          "contentHeight": 1000,
+          "capturedHeight": 1000
+        },
+        "label": "response:failure",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      }
+    },
+    "unmount": {
+      "archive": {
+        "pending": 1,
+        "resolved": true,
+        "copiedVisible": false,
+        "label": "unmount:archive",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "handoff": {
+        "pending": 1,
+        "resolved": true,
+        "note": null,
+        "label": "unmount:handoff",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      },
+      "response": {
+        "pending": 1,
+        "resolved": true,
+        "copied": false,
+        "label": "unmount:response",
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [],
+        "loggerResponses": []
+      }
+    }
+  },
+  "serverRequests": [
+    {
+      "path": "/web/pages/axon/mockup/axon.dc.html",
+      "status": 200,
+      "bytes": 21844
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/axon/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/axon/mockup/axon.dc.html",
+      "status": 200,
+      "bytes": 21844
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/myelindrite/mockup/myelindrite.dc.html",
+      "status": 200,
+      "bytes": 33231
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/myelindrite/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/myelindrite/mockup/myelindrite.dc.html",
+      "status": 200,
+      "bytes": 33231
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/myelindrite/mockup/mock-endpoint.js",
+      "status": 200,
+      "bytes": 12900
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/web/pages/myelindrite/config/paths.json",
+      "status": 200,
+      "bytes": 443
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/web/pages/myelindrite/config/projects.json",
+      "status": 200,
+      "bytes": 19778
+    },
+    {
+      "path": "/web/pages/myelindrite/config/agents.json",
+      "status": 200,
+      "bytes": 51687
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/Palimpsest.dc.html",
+      "status": 200,
+      "bytes": 123821
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/Palimpsest.dc.html",
+      "status": 200,
+      "bytes": 123821
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/config/paths.json",
+      "status": 200,
+      "bytes": 10008
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/web/pages/palimpsest/config/page-text.json",
+      "status": 200,
+      "bytes": 2451
+    },
+    {
+      "path": "/web/pages/palimpsest/config/page.legacy.json",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/palimpsest/config/showcase-data.legacy.json",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/palimpsest/config/help.config.json",
+      "status": 200,
+      "bytes": 113514
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage-series.legacy.json",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/mock-endpoint.js",
+      "status": 200,
+      "bytes": 2616
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/Palimpsest.dc_real.html",
+      "status": 200,
+      "bytes": 140252
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/Palimpsest.dc_real.html",
+      "status": 200,
+      "bytes": 140252
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/palimpsest/config/sources.json",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/palimpsest/mockup/mock-endpoint.js",
+      "status": 200,
+      "bytes": 2616
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/palimpsest/config/api.json",
+      "status": 404
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Pop-outs.dc.html",
+      "status": 200,
+      "bytes": 54815
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/synapse/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Pop-outs.dc.html",
+      "status": 200,
+      "bytes": 54815
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/synapse/config/legacy.popouts.json",
+      "status": 200,
+      "bytes": 12431
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Watch.dc.html",
+      "status": 200,
+      "bytes": 187593
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ s.icon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.providerIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/synapse/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.glyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.emptyTaskIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.termIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ drill.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ f.icon }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ f.glyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.contextGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Watch.dc.html",
+      "status": 200,
+      "bytes": 187593
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/config/paths.json",
+      "status": 200,
+      "bytes": 10008
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/web/pages/synapse/config/projects.json",
+      "status": 200,
+      "bytes": 195723
+    },
+    {
+      "path": "/web/pages/synapse/config/legacy.strings.json",
+      "status": 200,
+      "bytes": 4728
+    },
+    {
+      "path": "/web/pages/synapse/config/help.config.json",
+      "status": 200,
+      "bytes": 42552
+    },
+    {
+      "path": "/web/pages/synapse/config/legacy.popouts.json",
+      "status": 200,
+      "bytes": 12431
+    },
+    {
+      "path": "/web/pages/synapse/config/agents.json",
+      "status": 200,
+      "bytes": 884472
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/web/pages/synapse/mockup/assets/portal-master.png",
+      "status": 200,
+      "bytes": 797495
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/synapse/config/tasks.json",
+      "status": 200,
+      "bytes": 22620159
+    },
+    {
+      "path": "/web/pages/synapse/config/messages.json",
+      "status": 200,
+      "bytes": 44003513
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/stalled.svg",
+      "status": 200,
+      "bytes": 2205
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/idle.svg",
+      "status": 200,
+      "bytes": 2166
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/working.svg",
+      "status": 200,
+      "bytes": 2241
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Watch.dc.html",
+      "status": 200,
+      "bytes": 187593
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ s.icon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.providerIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/web/pages/synapse/mockup/support.js",
+      "status": 200,
+      "bytes": 69150
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.glyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.emptyTaskIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ a.termIcon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ drill.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ f.icon }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.statusGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ f.glyph }}",
+      "status": 404
+    },
+    {
+      "path": "/web/pages/synapse/mockup/{{ t.contextGlyph }}",
+      "status": 404
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/web/pages/synapse/mockup/Synapse Watch.dc.html",
+      "status": 200,
+      "bytes": 187593
+    },
+    {
+      "path": "/web/mockup/app-shell.js",
+      "status": 200,
+      "bytes": 7057
+    },
+    {
+      "path": "/foundation/frontend/src/core/foundation.css",
+      "status": 200,
+      "bytes": 1466
+    },
+    {
+      "path": "/config/paths.json",
+      "status": 200,
+      "bytes": 10008
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/loading/Loader.css",
+      "status": 200,
+      "bytes": 1267
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/ArrivalVeil.css",
+      "status": 200,
+      "bytes": 1716
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Workspace.css",
+      "status": 200,
+      "bytes": 3212
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ActivityStrip.css",
+      "status": 200,
+      "bytes": 708
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/AttentionStrip.css",
+      "status": 200,
+      "bytes": 1202
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BatchActionBar.css",
+      "status": 200,
+      "bytes": 1714
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Button.css",
+      "status": 200,
+      "bytes": 8964
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChipFilterBar.css",
+      "status": 200,
+      "bytes": 2959
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Composer.css",
+      "status": 200,
+      "bytes": 1303
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataSurfaces.css",
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ContentState.css",
+      "status": 200,
+      "bytes": 310
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Dialog.css",
+      "status": 200,
+      "bytes": 936
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SourceDialog.css",
+      "status": 200,
+      "bytes": 11140
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ErrorNotice.css",
+      "status": 200,
+      "bytes": 1319
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/FormControls.css",
+      "status": 200,
+      "bytes": 15619
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MessageRow.css",
+      "status": 200,
+      "bytes": 3909
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Meter.css",
+      "status": 200,
+      "bytes": 2446
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/OverviewModal.css",
+      "status": 200,
+      "bytes": 7462
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/SelectBox.css",
+      "status": 200,
+      "bytes": 1809
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCard.css",
+      "status": 200,
+      "bytes": 9672
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusCardGrid.css",
+      "status": 200,
+      "bytes": 301
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/StatusGlyph.css",
+      "status": 200,
+      "bytes": 954
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Surface.css",
+      "status": 200,
+      "bytes": 2131
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Thumbnails.css",
+      "status": 200,
+      "bytes": 1675
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Tooltip.css",
+      "status": 200,
+      "bytes": 523
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/ChoiceTile.css",
+      "status": 200,
+      "bytes": 16323
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/MetricList.css",
+      "status": 200,
+      "bytes": 6797
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/Row.css",
+      "status": 200,
+      "bytes": 10705
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/TaskBoard.css",
+      "status": 200,
+      "bytes": 11305
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/DataBoard.css",
+      "status": 200,
+      "bytes": 15872
+    },
+    {
+      "path": "/_modules/js/jslogger/browser.js",
+      "status": 200,
+      "bytes": 1566
+    },
+    {
+      "path": "/web/config/site.json",
+      "status": 200,
+      "bytes": 2333
+    },
+    {
+      "path": "/web/pages/synapse/config/projects.json",
+      "status": 200,
+      "bytes": 195723
+    },
+    {
+      "path": "/web/pages/synapse/config/agents.json",
+      "status": 200,
+      "bytes": 884472
+    },
+    {
+      "path": "/web/pages/synapse/config/legacy.strings.json",
+      "status": 200,
+      "bytes": 4728
+    },
+    {
+      "path": "/web/pages/synapse/config/help.config.json",
+      "status": 200,
+      "bytes": 42552
+    },
+    {
+      "path": "/web/pages/synapse/config/legacy.popouts.json",
+      "status": 200,
+      "bytes": 12431
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/tokens.css",
+      "status": 200,
+      "bytes": 12818
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/BrandMark.css",
+      "status": 200,
+      "bytes": 66
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/Backdrop.css",
+      "status": 200,
+      "bytes": 2219
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/base.css",
+      "status": 200,
+      "bytes": 2057
+    },
+    {
+      "path": "/foundation/frontend/src/core/layout/AppShell.css",
+      "status": 200,
+      "bytes": 14464
+    },
+    {
+      "path": "/brand-media/site/brand-mark.png",
+      "status": 200,
+      "bytes": 10378
+    },
+    {
+      "path": "/web/pages/synapse/mockup/assets/portal-master.png",
+      "status": 200,
+      "bytes": 797495
+    },
+    {
+      "path": "/foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2",
+      "status": 200,
+      "bytes": 12212
+    },
+    {
+      "path": "/web/pages/synapse/config/tasks.json",
+      "status": 200,
+      "bytes": 22620159
+    },
+    {
+      "path": "/web/pages/synapse/config/messages.json",
+      "status": 200,
+      "bytes": 44003513
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/stalled.svg",
+      "status": 200,
+      "bytes": 2205
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/working.svg",
+      "status": 200,
+      "bytes": 2241
+    },
+    {
+      "path": "/foundation/frontend/src/core/components/icons/status/idle.svg",
+      "status": 200,
+      "bytes": 2166
+    },
+    {
+      "path": "/web/pages/palimpsest/index.html",
+      "status": 200,
+      "bytes": 1163
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.css",
+      "status": 200,
+      "bytes": 1256602
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.js",
+      "status": 200,
+      "bytes": 1561264
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/web/pages/palimpsest/config/health.json",
+      "status": 200,
+      "bytes": 1111
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/palimpsest/config/corpus.json",
+      "status": 200,
+      "bytes": 104435
+    },
+    {
+      "path": "/web/pages/palimpsest/config/forensics.json",
+      "status": 200,
+      "bytes": 990460
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage.json",
+      "status": 200,
+      "bytes": 3058037
+    },
+    {
+      "path": "/web/pages/palimpsest/index.html",
+      "status": 200,
+      "bytes": 1163
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.css",
+      "status": 200,
+      "bytes": 1256602
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.js",
+      "status": 200,
+      "bytes": 1561264
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/palimpsest/config/health.json",
+      "status": 200,
+      "bytes": 1111
+    },
+    {
+      "path": "/web/pages/palimpsest/config/corpus.json",
+      "status": 200,
+      "bytes": 104435
+    },
+    {
+      "path": "/web/pages/palimpsest/config/forensics.json",
+      "status": 200,
+      "bytes": 990460
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage.json",
+      "status": 200,
+      "bytes": 3058037
+    },
+    {
+      "path": "/web/pages/palimpsest/index.html",
+      "status": 200,
+      "bytes": 1163
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.css",
+      "status": 200,
+      "bytes": 1256602
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.js",
+      "status": 200,
+      "bytes": 1561264
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/palimpsest/config/health.json",
+      "status": 200,
+      "bytes": 1111
+    },
+    {
+      "path": "/web/pages/palimpsest/config/corpus.json",
+      "status": 200,
+      "bytes": 104435
+    },
+    {
+      "path": "/web/pages/palimpsest/config/forensics.json",
+      "status": 200,
+      "bytes": 990460
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage.json",
+      "status": 200,
+      "bytes": 3058037
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/web/pages/palimpsest/index.html",
+      "status": 200,
+      "bytes": 1163
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.css",
+      "status": 200,
+      "bytes": 1256602
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.js",
+      "status": 200,
+      "bytes": 1561264
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/web/pages/palimpsest/config/health.json",
+      "status": 200,
+      "bytes": 1111
+    },
+    {
+      "path": "/web/pages/palimpsest/config/corpus.json",
+      "status": 200,
+      "bytes": 104435
+    },
+    {
+      "path": "/web/pages/palimpsest/config/forensics.json",
+      "status": 200,
+      "bytes": 990460
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage.json",
+      "status": 200,
+      "bytes": 3058037
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/palimpsest/index.html",
+      "status": 200,
+      "bytes": 1163
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.js",
+      "status": 200,
+      "bytes": 1561264
+    },
+    {
+      "path": "/web/pages/palimpsest/dist/palimpsest.css",
+      "status": 200,
+      "bytes": 1256602
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/palimpsest/config/health.json",
+      "status": 200,
+      "bytes": 1111
+    },
+    {
+      "path": "/web/pages/palimpsest/config/corpus.json",
+      "status": 200,
+      "bytes": 104435
+    },
+    {
+      "path": "/web/pages/palimpsest/config/forensics.json",
+      "status": 200,
+      "bytes": 990460
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/web/pages/palimpsest/config/usage.json",
+      "status": 200,
+      "bytes": 3058037
+    },
+    {
+      "path": "/web/pages/palimpsest/config/agent.json",
+      "status": 200,
+      "bytes": 971153
+    },
+    {
+      "path": "/web/pages/palimpsest/config/cli.json",
+      "status": 200,
+      "bytes": 18770258
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    },
+    {
+      "path": "/web/pages/synapse/index.html",
+      "status": 200,
+      "bytes": 966
+    },
+    {
+      "path": "/web/pages/synapse/dist/version.json",
+      "status": 200,
+      "bytes": 146
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.css",
+      "status": 200,
+      "bytes": 2347309
+    },
+    {
+      "path": "/web/pages/synapse/dist/synapse.js",
+      "status": 200,
+      "bytes": 80172739
+    },
+    {
+      "path": "/brand-media/brand_artwork/divergent-cortex-master-00.png",
+      "status": 200,
+      "bytes": 1992553
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png",
+      "status": 200,
+      "bytes": 2536774
+    },
+    {
+      "path": "/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4",
+      "status": 200,
+      "bytes": 2865939
+    }
+  ],
+  "clientLogs": [
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"verbose\",\"context\":\"foundation.app-shell\",\"message\":\"Reading site configuration\"}",
+      "at": 1795778499589
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"verbose\",\"context\":\"foundation.app-shell\",\"message\":\"Site configuration read\"}",
+      "at": 1795778499591
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"verbose\",\"context\":\"foundation.app-shell\",\"message\":\"Reading sidebar preference\"}",
+      "at": 1795778499592
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"foundation.app-shell\",\"message\":\"Sidebar preference read failed: Error: storage disabled for test\"}",
+      "at": 1795778499592
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"foundation.app-shell\",\"message\":\"Writing sidebar preference\"}",
+      "at": 1795778501612
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"foundation.app-shell\",\"message\":\"Sidebar preference write failed: Error: storage disabled for test\"}",
+      "at": 1795778501612
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"foundation.app-shell\",\"message\":\"Writing sidebar preference\"}",
+      "at": 1795778501814
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"foundation.app-shell\",\"message\":\"Sidebar preference write failed: Error: storage disabled for test\"}",
+      "at": 1795778501814
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778504093
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778504093
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778505740
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10641,\"target\":\"default\",\"message\":\"Clipboard write failed, trying fallback: Error: denied\"}",
+      "at": 1795778505740
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10645,\"target\":\"default\",\"message\":\"Writing to clipboard with fallback\"}",
+      "at": 1795778505742
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10646,\"target\":\"default\",\"message\":\"Clipboard fallback returned failure\"}",
+      "at": 1795778505742
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778507365
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10641,\"target\":\"default\",\"message\":\"Clipboard write failed, trying fallback: Error: denied for fallback test\"}",
+      "at": 1795778507365
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10645,\"target\":\"default\",\"message\":\"Writing to clipboard with fallback\"}",
+      "at": 1795778507367
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10645,\"target\":\"default\",\"message\":\"Clipboard fallback succeeded\"}",
+      "at": 1795778507368
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778511827
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778511828
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778515014
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20710,\"target\":\"default\",\"message\":\"Clipboard write failed, trying fallback: Error: denied\"}",
+      "at": 1795778515015
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20714,\"target\":\"default\",\"message\":\"Writing to clipboard with fallback\"}",
+      "at": 1795778515021
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20715,\"target\":\"default\",\"message\":\"Clipboard fallback returned failure\"}",
+      "at": 1795778515021
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"f\",\"source\":\"f\",\"line\":21420,\"target\":\"default\",\"message\":\"Respond payload prepared, not delivered (project_path=/home/savage-henry/projects/cortex-plugins/myelindrite, kind=steering, ref_message_id=85342)\"}",
+      "at": 1795778518251
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778518255
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778518255
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"c\",\"source\":\"c\",\"line\":21364,\"target\":\"default\",\"message\":\"Respond payload copied to the clipboard (project_path=/home/savage-henry/projects/cortex-plugins/myelindrite)\"}",
+      "at": 1795778518255
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"f\",\"source\":\"f\",\"line\":21420,\"target\":\"default\",\"message\":\"Respond payload prepared, not delivered (project_path=/home/savage-henry/projects/cortex-plugins/myelindrite, kind=steering, ref_message_id=85342)\"}",
+      "at": 1795778521221
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778521226
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20710,\"target\":\"default\",\"message\":\"Clipboard write failed, trying fallback: Error: denied\"}",
+      "at": 1795778521226
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20714,\"target\":\"default\",\"message\":\"Writing to clipboard with fallback\"}",
+      "at": 1795778521227
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"warning\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20715,\"target\":\"default\",\"message\":\"Clipboard fallback returned failure\"}",
+      "at": 1795778521228
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778522883
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"palimpsest.page\",\"component\":\"Ae\",\"source\":\"Ae\",\"line\":10639,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778523799
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778526110
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778527123
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"f\",\"source\":\"f\",\"line\":21420,\"target\":\"default\",\"message\":\"Respond payload prepared, not delivered (project_path=/home/savage-henry/projects/cortex-plugins/myelindrite, kind=steering, ref_message_id=85342)\"}",
+      "at": 1795778529587
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"info\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Writing to clipboard\"}",
+      "at": 1795778529592
+    },
+    {
+      "path": "/api/client-log",
+      "body": "{\"level\":\"success\",\"context\":\"synapse.page\",\"component\":\"Td\",\"source\":\"Td\",\"line\":20708,\"target\":\"default\",\"message\":\"Clipboard write succeeded\"}",
+      "at": 1795778530507
+    }
+  ]
+}

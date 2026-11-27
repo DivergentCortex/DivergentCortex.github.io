@@ -1,0 +1,278 @@
+{
+  "config": "archived site corvex.toml",
+  "findings": [
+    {
+      "rule": "CVX-CON-007",
+      "path": "foundation/frontend/src/core/charts/shared/ChartDrillModal.tsx",
+      "line": 25,
+      "confidence": "confirmed",
+      "snippet": "detailRows.filter(row =>\n      identity.every(([key, value]) => row[key as keyof Row] === value))"
+    },
+    {
+      "rule": "CVX-CON-009",
+      "path": "foundation/frontend/src/core/charts/shared/builders/stackedBars.ts",
+      "line": 7,
+      "confidence": "confirmed",
+      "snippet": "new Set(rows.map(row => String(row[columns.series!])))"
+    },
+    {
+      "rule": "CVX-CON-009",
+      "path": "foundation/frontend/src/core/charts/shared/builders/stackedBars.ts",
+      "line": 22,
+      "confidence": "confirmed",
+      "snippet": "new Set(rows.map(row => String(row[columns.category])))"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/config/data/example/build_launcher_example.py",
+      "line": 81,
+      "confidence": "possible",
+      "snippet": "4000 + (sum(ord(c) * 31 for c in slug) % 12000)"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/config/data/example/build_launcher_example.py",
+      "line": 100,
+      "confidence": "confirmed",
+      "snippet": "sum(p[\"part_bytes\"] for p in parts)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 55,
+      "confidence": "possible",
+      "snippet": "cfg.agentRows.find(r => r.agent_key === key)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 81,
+      "confidence": "possible",
+      "snippet": "cfg.projectRows.find(p => p.project_slug === sel.project_slug)"
+    },
+    {
+      "rule": "CVX-CON-009",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 83,
+      "confidence": "confirmed",
+      "snippet": "new Set(project.roster_agent_keys.concat(cfg.agentRows.map(a => a.agent_key)))"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 94,
+      "confidence": "confirmed",
+      "snippet": "parts.reduce((t, p) => t + p.part_bytes, 0)"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 123,
+      "confidence": "confirmed",
+      "snippet": "(r.total / 1024).toFixed(1) + ' KB'"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+      "line": 132,
+      "confidence": "confirmed",
+      "snippet": "ids.slice(0, n - reused)"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/src/panels/InstructionsPanel.tsx",
+      "line": 12,
+      "confidence": "possible",
+      "snippet": "activePlan.prompt_total_size + ' \u00b7 ' + (activePlan.prompt_over_warning ? 'over' : 'under') + ' ' + activePlan.prompt_warning_label"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/myelindrite/src/panels/ReadyPanel.tsx",
+      "line": 25,
+      "confidence": "possible",
+      "snippet": "plan.prompt_total_size + ' \u00b7 over ' + plan.prompt_warning_label"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+      "line": 218,
+      "confidence": "confirmed",
+      "snippet": "collectorRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+      "line": 240,
+      "confidence": "confirmed",
+      "snippet": "sweepRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+      "line": 262,
+      "confidence": "confirmed",
+      "snippet": "commandRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+      "line": 284,
+      "confidence": "confirmed",
+      "snippet": "failureRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/QuotasBoard.tsx",
+      "line": 140,
+      "confidence": "confirmed",
+      "snippet": "[...dailyRows].reverse()"
+    },
+    {
+      "rule": "CVX-CON-008",
+      "path": "web/pages/palimpsest/src/boards/QuotasBoard.tsx",
+      "line": 144,
+      "confidence": "confirmed",
+      "snippet": "dailyChrono[dailyChrono.length - 1].local_date"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/QuotasBoard.tsx",
+      "line": 309,
+      "confidence": "confirmed",
+      "snippet": "intervalRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/SystemBoard.tsx",
+      "line": 98,
+      "confidence": "confirmed",
+      "snippet": "claudeAlertRows.filter((row, idx) => {\n    const id = `claude-${row.session_id ?? 's'}-${row.alert_kind ?? 'a'}-${row.observed_at ?? idx}`\n    const st = alertState[id]\n    return alertTab === 'open' ? st !== 'resolved' : st === 'resolved'\n  })"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/SystemBoard.tsx",
+      "line": 104,
+      "confidence": "confirmed",
+      "snippet": "alertRows.filter((row, idx) => {\n    const id = `${row.exact_model ?? 'm'}-${row.alert_kind ?? 'a'}-${row.observed_on ?? idx}`\n    const st = alertState[id]\n    return alertTab === 'open' ? st !== 'resolved' : st === 'resolved'\n  })"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+      "line": 104,
+      "confidence": "possible",
+      "snippet": "projectRows.find(r => r.is_unattributed)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+      "line": 165,
+      "confidence": "confirmed",
+      "snippet": "projectRows\n      .filter(r => !r.is_unattributed && !r.is_remainder)\n      .map(r => ({ value: r.project, label: r.project_name ?? NOT_REPORTED }))\n      .filter((o): o is { value: string; label: string } => typeof o.value === 'string' && o.value.length > 0)"
+    },
+    {
+      "rule": "CVX-CON-008",
+      "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+      "line": 208,
+      "confidence": "confirmed",
+      "snippet": "calendarRows[calendarRows.length - 1].local_date"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+      "line": 460,
+      "confidence": "possible",
+      "snippet": "calendarRows.find(r => r.is_busiest_day)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+      "line": 500,
+      "confidence": "confirmed",
+      "snippet": "activityRows.slice(0, 4)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/controls/claudeUsageBreakdown.ts",
+      "line": 53,
+      "confidence": "possible",
+      "snippet": "windows.find(row => row.window_index === windowIndex)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/controls/claudeUsageBreakdown.ts",
+      "line": 123,
+      "confidence": "confirmed",
+      "snippet": "claudeUsageItemRows(capture)\n    .slice(0, 3)"
+    },
+    {
+      "rule": "CVX-CON-009",
+      "path": "web/pages/palimpsest/src/controls/usageChartGrouping.ts",
+      "line": 17,
+      "confidence": "confirmed",
+      "snippet": "new Set(rows.map(r => r.source ?? NOT_REPORTED))"
+    },
+    {
+      "rule": "CVX-CON-009",
+      "path": "web/pages/palimpsest/src/controls/usageChartGrouping.ts",
+      "line": 18,
+      "confidence": "confirmed",
+      "snippet": "new Set(rows.map(r => r.exact_model ?? NOT_REPORTED))"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/popouts/SourceDialog.tsx",
+      "line": 85,
+      "confidence": "possible",
+      "snippet": "rows.find(r => Boolean(r.is_busiest_day))"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/palimpsest/src/popouts/SourceDialog.tsx",
+      "line": 91,
+      "confidence": "possible",
+      "snippet": "rows.find(r => String(r[match.field] ?? '') === match.value)"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/portal/src/Portal.tsx",
+      "line": 15,
+      "confidence": "confirmed",
+      "snippet": "(((index - position) % count) + count) % count"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/portal/src/Portal.tsx",
+      "line": 16,
+      "confidence": "confirmed",
+      "snippet": "offset >= count / 2"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/portal/src/Portal.tsx",
+      "line": 27,
+      "confidence": "confirmed",
+      "snippet": "((position % count) + count) % count"
+    },
+    {
+      "rule": "CVX-CON-001",
+      "path": "web/pages/portal/src/Portal.tsx",
+      "line": 98,
+      "confidence": "possible",
+      "snippet": "count - 1"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/synapse/src/data/fleetDetail.ts",
+      "line": 9,
+      "confidence": "possible",
+      "snippet": "readOnlineRoster(postApiCaptures).items.find(item => item.agent_id === agent_id)"
+    },
+    {
+      "rule": "CVX-CON-007",
+      "path": "web/pages/synapse/src/data/fleetDetail.ts",
+      "line": 12,
+      "confidence": "possible",
+      "snippet": "project.items.find(item => item.agent_id === agent_id)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "chrome": "headless CDP 9455 over static root 18784",
+  "url": "http://127.0.0.1:18784/web/pages/axon/mockup/axon.dc.html",
+  "loggerFailureReported": 1,
+  "storageFailuresReported": 2,
+  "otherOperationErrorsReported": 2,
+  "reported": [
+    "Failed to fetch dynamically imported module: http://127.0.0.1:18784/_modules/js/jslogger/browser.js",
+    "storage blocked",
+    "storage blocked",
+    "Site configuration request failed: 404",
+    "Site configuration request failed: 404"
+  ],
+  "pass": true
+}

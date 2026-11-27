@@ -1,0 +1,452 @@
+{
+  "task": 3827,
+  "rework": {
+    "verdicts": [4029, 4030, 4033, 4034, 4039, 4040],
+    "accepted": "X1",
+    "advisor": "github-demo-synapse-advisor-i4-claude",
+    "note": "huginn 4029 returned REWORK; muninn 4030 passed with non-blocking notes. At R8, huginn 4033 passed and muninn 4034 returned REWORK on the fill-click evidence; advisor 113595 names the four items remedied there. At R9, huginn 4039 passed and muninn 4040 returned REWORK on the project_paths.py path-standard regression; the R9 remedy archives that file with the harness and corrects the proof and artifact references. Finding 3 of 4029, finding 7 of 4030 and huginn 4039 finding 1 are Synapse or Axon evidence-access limits ruled out of this task."
+  },
+  "scan": {
+    "revision": "0dcfaf473d634d8f79f40e85287a5aab5a780c79",
+    "root": "/home/savage-henry/projects/DivergentCortex.github.io",
+    "rootOption": "corvex scan takes the repository root as its positional path and has no --root option (corvex scan --help: usage corvex scan ... [paths ...]). --root is a corvex diff option, and every diff recorded here passes it. The scan names the explicit absolute root positionally.",
+    "config": "/home/savage-henry/projects/corvex/corvex.toml (layers, foundation, canonical, identifiers); no site corvex.toml",
+    "command": "corvex scan /home/savage-henry/projects/DivergentCortex.github.io --format json --no-progress --no-open",
+    "workingTreeNote": "The scan ran on the shared working tree at commit 0dcfaf4; other seats' uncommitted Foundation CSS edits were present and belong to their tasks. The proof harness reports/proof-usage-charts-3827.py was present at scan time, parsed, and added no finding; it is now archived at .archive/.archive_2026-11-27_060257_101.zip, and the proof JSON embeds its source.",
+    "verdict": {
+      "text": "NO BLOCKING FINDINGS, INCOMPLETE COVERAGE (222 of 222 targets analyzed; 5 with partial analysis)",
+      "kind": "incomplete",
+      "targets": 222,
+      "analyzed": 222,
+      "blocking": 0,
+      "findings": 477,
+      "countsByRule": {
+        "CVX-CON-001": 6,
+        "CVX-CON-003": 3,
+        "CVX-CON-004": 2,
+        "CVX-CON-007": 19,
+        "CVX-CON-008": 2,
+        "CVX-CON-009": 4,
+        "CVX-FND-001": 178,
+        "CVX-FND-002": 80,
+        "CVX-FND-003": 183
+      }
+    },
+    "coverage": {
+      "excluded": 66,
+      "parsed": 217,
+      "partial": 5
+    },
+    "partialTargets": [
+      "web/pages/palimpsest/src/controls/usageDrills.ts (partial: import type at 57:22)",
+      "web/pages/synapse/src/boards/FleetAgentDetail.tsx (partial: JSX text '&' at 197:76, 255:82, 287:81, 287:136, 295:144)",
+      "web/pages/synapse/src/popouts/AdvisorView.tsx (partial: JSX text '&' at 51:89)",
+      "web/pages/synapse/src/popouts/RoadmapView.tsx (partial: JSX text '&' at 71:72)",
+      "web/pages/synapse/src/tasks/types.ts (partial: property starting 'in' at 142:3)"
+    ]
+  },
+  "diff": {
+    "chartFixDelta": {
+      "base": "cb6902d185fe627949b5822436980bc6f74820a8",
+      "command": "corvex diff --base cb6902d --root /home/savage-henry/projects/DivergentCortex.github.io --format text --no-progress --no-open",
+      "verdict": "NO BLOCKING FINDINGS, INCOMPLETE COVERAGE (222 of 222 targets analyzed; 5 with partial analysis)",
+      "findings": 0,
+      "config": "/home/savage-henry/projects/corvex/corvex.toml (layers, foundation, canonical, identifiers)",
+      "coverage": "66 excluded, 217 parsed, 5 partial",
+      "note": "This block records the chart-fix delta against cb6902d. The candidate delta for the R8 and R9 change is verification.diff with base 0dcfaf4."
+    },
+    "taskBaseline": {
+      "base": "2f5c131d69319507a6dd2df6b58a6304846dfb35",
+      "command": "corvex diff --base 2f5c131 --root /home/savage-henry/projects/DivergentCortex.github.io --format text --no-progress --no-open",
+      "verdict": "NO BLOCKING FINDINGS, INCOMPLETE COVERAGE (222 of 222 targets analyzed; 5 with partial analysis)",
+      "findings": 2,
+      "detail": "Both findings are the MyelinDrite joins restored by #3826 at web/pages/myelindrite/src/panels/InstructionsPanel.tsx:12 and web/pages/myelindrite/src/panels/ReadyPanel.tsx:25, left out under operator 86090. No finding is in a file this task touched.",
+      "config": "/home/savage-henry/projects/corvex/corvex.toml (layers, foundation, canonical, identifiers)",
+      "coverage": "66 excluded, 217 parsed, 5 partial"
+    },
+    "previousChartDelta": {
+      "base": "fc513426ae7cd144fce7175d61797787bb6a762c",
+      "command": "corvex diff --base fc51342 --root /home/savage-henry/projects/DivergentCortex.github.io --format text --no-progress --no-open",
+      "findings": 0,
+      "note": "Recorded before the current correction; the candidate delta is verification.diff with base 0dcfaf4."
+    }
+  },
+  "current": {
+    "rule": "CVX-CON-007",
+    "count": 19,
+    "rows": [
+      {
+        "path": "foundation/frontend/src/core/charts/shared/ChartDrillModal.tsx",
+        "line": 25,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "#3822 names this file and this fix."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+        "line": 218,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 collector rows belong in the view as a served rank or request parameter, carried with the held page migration (86038, B3-B12)."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+        "line": 240,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 sweep rows belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+        "line": 262,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 command rows belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/PipelineBoard.tsx",
+        "line": 284,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 failure rows belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/QuotasBoard.tsx",
+        "line": 140,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the descending order of served daily rows belongs in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/QuotasBoard.tsx",
+        "line": 309,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 interval rows belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/SystemBoard.tsx",
+        "line": 98,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; open and resolved alert filtering is authorized showcase local UI state under operator 86104, with persisted state required before product promotion, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/SystemBoard.tsx",
+        "line": 104,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the same operator 86104 alert-state ruling, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+        "line": 104,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; selects the served is_unattributed flag and computes nothing."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+        "line": 165,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; selects served rows by the served is_unattributed and is_remainder flags and computes nothing."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+        "line": 460,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; selects the served is_busiest_day flag and computes nothing."
+      },
+      {
+        "path": "web/pages/palimpsest/src/boards/UsageBoard.tsx",
+        "line": 500,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-4 activity rows belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/controls/claudeUsageBreakdown.ts",
+        "line": 53,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; selects a window by the served window_index and computes nothing."
+      },
+      {
+        "path": "web/pages/palimpsest/src/controls/claudeUsageBreakdown.ts",
+        "line": 123,
+        "confidence": "confirmed",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; the top-3 items belong in the view, carried with the held page migration."
+      },
+      {
+        "path": "web/pages/palimpsest/src/popouts/SourceDialog.tsx",
+        "line": 85,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; selects the served is_busiest_day flag and computes nothing."
+      },
+      {
+        "path": "web/pages/palimpsest/src/popouts/SourceDialog.tsx",
+        "line": 91,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Protected Palimpsest page; matches a served field value for the source dialog and computes nothing."
+      },
+      {
+        "path": "web/pages/synapse/src/data/fleetDetail.ts",
+        "line": 9,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Approved Synapse page; an identity lookup by the served agent_id, UI bookkeeping under operator 86090."
+      },
+      {
+        "path": "web/pages/synapse/src/data/fleetDetail.ts",
+        "line": 12,
+        "confidence": "possible",
+        "status": "left out",
+        "reason": "Approved Synapse page; the same served agent_id lookup under operator 86090."
+      }
+    ]
+  },
+  "fixedChartRows": {
+    "count": 3,
+    "rows": [
+      {
+        "path": "foundation/frontend/src/core/charts/shared/ChartCanvas.tsx",
+        "line": 87,
+        "fix": "5e67cdb replaced the served-row find by the clicked series index. The click path resolves the library data index or the served category name and reports the served value at that index; a point click that fails to resolve logs at warning, while an expected line or area click logs at info. The click-pixel fallback added by cb6902d is removed because it made a line click drill where the pop-out help says Click a point."
+      },
+      {
+        "path": "foundation/frontend/src/core/charts/shared/ChartCanvas.tsx",
+        "line": 88,
+        "fix": "The second find call is gone with the same change."
+      },
+      {
+        "path": "foundation/frontend/src/core/charts/shared/builders/stackedArea.ts",
+        "line": 26,
+        "fix": "5e67cdb computes each series label from its served row and drops the identifier lookup; the now unread rawId is deleted."
+      }
+    ],
+    "note": "These three are in the 25-finding baseline and in neither the current scan nor the archived-config scan of the current tree because 5e67cdb fixed them before those scans. They are not the baseline gap."
+  },
+  "baseline": {
+    "count": 25,
+    "source": "docs/FOUNDATION_CONFORMANCE_REPORT.md:85 at 3270e4f",
+    "archivedConfigCountOnCurrentTree": 22,
+    "archivedConfig": "archived site corvex.toml (web/** no-compute), recovered from .archive",
+    "gap": [
+      {
+        "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+        "line": 55,
+        "rule": "CVX-CON-007",
+        "reason": "The fleet layers do not cover the read-only mockup, so this row is absent from the fleet scan; the file is the mockup's stand-in for the server endpoint, not page code, and leaves this task under R5."
+      },
+      {
+        "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+        "line": 81,
+        "rule": "CVX-CON-007",
+        "reason": "Same mockup gap and same R5 exclusion."
+      },
+      {
+        "path": "web/pages/myelindrite/mockup/mock-endpoint.js",
+        "line": 132,
+        "rule": "CVX-CON-007",
+        "reason": "Same mockup gap and same R5 exclusion."
+      }
+    ],
+    "reconciliation": "The archived site-config scan of the current tree reports 22 CVX-CON-007: the 19 fleet rows plus the three mock-endpoint.js rows. The 25 baseline equals those 22 plus the three chart rows fixed by 5e67cdb. The three baseline findings absent from the fleet scan are the mock-endpoint.js rows, not the chart rows; the chart rows are listed separately as fixed since that scan."
+  },
+  "leftOut": {
+    "exampleScript": [
+      "web/pages/myelindrite/config/data/example/build_launcher_example.py:81 (CVX-CON-001, possible) leaves under R5 as an offline generator of invented example input.",
+      "web/pages/myelindrite/config/data/example/build_launcher_example.py:100 (CVX-CON-001, confirmed) leaves under the same R5 ruling."
+    ],
+    "otherRules": "CVX-CON-001 in the MyelinDrite panels and Portal stay with #3826 and operator 86090; CVX-CON-008 and CVX-CON-009 rows belong to their own tasks."
+  },
+  "deletions": [
+    "stackedArea.ts rawId, unread after 5e67cdb and removed after a search found no other reader.",
+    "chartTypes.ts seriesName and seriesId, unread by any click handler after a search of the repository; the tooltip has its own local type.",
+    "chartTypes.ts ChartClick.event, unread after the click-pixel fallback was removed and its only reader was deleted."
+  ],
+  "log": "ChartCanvas logs a point click that cannot be mapped to a served category at warning level, with the chart label, series index, data index and name. A click that carries neither a data index nor a name is a line or area click, which is expected not to select a point, and is logged at info as Chart line or area click does not select a point. The candidate proof observed one new info record from the between-points line click and one from the fill click, and no warning.",
+  "remedy": {
+    "huginn4029": [
+      {
+        "finding": 1,
+        "resolution": "The scan ran at candidate 0dcfaf4 and records the explicit absolute root, the tool's config source and sections, coverage 66 excluded, 217 parsed, 5 partial, and 477 findings with the verdict line. The installed scan subcommand has no --root option; scan.rootOption records the help contract, and every diff here uses --root."
+      },
+      {
+        "finding": 2,
+        "resolution": "The proof harness ran from reports/proof-usage-charts-3827.py and is now archived at .archive/.archive_2026-11-27_060257_101.zip; the proof JSON embeds its source. Its FAILURE_CONDITION constant and its assertions state that the run exits nonzero on a drill-title mismatch, a line-click drill, a fill-click drill, or any console or page error."
+      },
+      {
+        "finding": 3,
+        "resolution": "Advisor 113582 rules this a Synapse revision-change retrieval limit, not this task's work. The candidate and the earlier chart commits 5e67cdb and cb6902d, with their changed files, are recorded for traceability."
+      }
+    ],
+    "muninn4030": [
+      {
+        "finding": 1,
+        "resolution": "The third recorded drill was a point click, not a line click, and the artifact now says so. A true between-points click at x=1043 was executed: on cb6902d it drilled google 2026-11-18 through the clicked-pixel fallback; on the candidate it does not drill and writes the line-or-area info record."
+      },
+      {
+        "finding": 2,
+        "resolution": "The fallback made the line click drill on cb6902d; it is removed, so the candidate line click does not drill. At R8 the fill click is exercised inside the anthropic fill at x=811, y=485 (fill span 189px, pixel alpha 28), between the 2026-11-11 and 2026-11-12 points; it does not drill and writes one new line-or-area info record. The earlier record of a fill click at y=679 was outside the plot and is corrected under muninn4034 finding 1. The pop-out help says Click a point and the approved behavior is restored."
+      },
+      {
+        "finding": 3,
+        "resolution": "ChartCanvas reports the served value at the resolved index, entry[prepared.values][index], instead of click.data."
+      },
+      {
+        "finding": 4,
+        "resolution": "The proof records the expected provider and day from the native axis tooltip at the same pixels and asserts the drill title equals them; all three assertions pass. The harness source is embedded in the proof JSON; the script itself is archived at .archive/.archive_2026-11-27_060257_101.zip."
+      },
+      {
+        "finding": 5,
+        "resolution": "The scan command records the explicit absolute root and the CLI contract that scan has no --root option; the diff commands use --root."
+      },
+      {
+        "finding": 6,
+        "resolution": "The consumer callback error handling predates this change and belongs to the Foundation chart owner; recorded, not changed, and it does not hold this task."
+      },
+      {
+        "finding": 7,
+        "resolution": "Advisor 113582 rules this a Synapse revision-change retrieval limit, not this task's work; the commit trace is recorded."
+      }
+    ],
+    "huginn4033": [
+      {
+        "finding": 1,
+        "resolution": "The change is readable at ChartCanvas.tsx:81-104: the click path resolves the served index, reports the served value, and splits the log level between a failed point click and an expected line or area click. The reviewer could not retrieve revision changes (Synapse limit); the proof source is embedded in the proof JSON and the work receipt records the change."
+      },
+      {
+        "finding": 2,
+        "resolution": "The direct pre-5e67cdb and current pair is now composed: reports/screenshots/3827-cost-card-before5e67cdb-vs-current.png and reports/screenshots/3827-cost-popout-before5e67cdb-vs-current.png pair the pre-5e67cdb captures with the current build. The earlier -r7 pair used cb6902d as its before, which was the reviewer's objection."
+      },
+      {
+        "finding": 3,
+        "resolution": "This rework reruns the build and the browser proof on the new candidate. The build ran typecheck and build exit 0; the proof ran from reports/proof-usage-charts-3827.py, now archived at .archive/.archive_2026-11-27_060257_101.zip, with the results in reports/proof-usage-charts-3827.json."
+      }
+    ],
+    "muninn4034": [
+      {
+        "finding": 1,
+        "resolution": "The fill click is inside the anthropic fill, between the 2026-11-11 and 2026-11-12 points: x=811, click y=485.17, anthropic line y=419.02, fill bottom y=608.02, span 189px, pixel alpha 28. The axis tooltip at that pixel shows 2026-11-11, anthropic, $1,291.74. No drill opens and the click writes one new line-or-area record (1 to 2). The line click now asserts its tooltip and a new record (0 to 1). The harness fails on a missing tooltip, no new record, a fill span under 60px, alpha at or below 8, a drill, or a console error."
+      },
+      {
+        "finding": 2,
+        "resolution": "The composites pair reports/screenshots/3827-cost-card-before.png and 3827-cost-popout-before.png, from the pre-5e67cdb build recorded in reports/proof-usage-before-3827.json, with the current captures. They are cited in verification.beforeAfter."
+      },
+      {
+        "finding": 3,
+        "resolution": "Expected line and area clicks now log at info as Chart line or area click does not select a point; warning remains only for a point click that fails to resolve. The proof observed two info records (seriesIndex 2 for the line, 0 for the fill) and no warning."
+      },
+      {
+        "finding": 4,
+        "resolution": "The harness loaded project_paths.py through load_project_paths(__file__) and wrote its run through pylogger init_log('proof.usage-charts'); no print remained. At R9 the harness and project_paths.py were archived after the proof landed; the proof JSON embeds the source, and the archive removes the path-standard regression."
+      }
+    ],
+    "huginn4039": [
+      {
+        "finding": 1,
+        "resolution": "The Axon task-change endpoint was unavailable to the reviewer (MCP approval policy); the change is readable in the candidate files and the W11 and X2 receipts record it. This is the same evidence-access limit as the earlier rounds, not a missing change."
+      },
+      {
+        "finding": 2,
+        "resolution": "The build was run by the author; W11 records typecheck and build exit 0 at 1.15s. No independent build seat ran it; the served captures and the build receipt are the evidence."
+      }
+    ],
+    "muninn4040": [
+      {
+        "finding": 1,
+        "resolution": "project_paths.py is archived with the harness. The harness archive is .archive/.archive_2026-11-27_060257_101.zip and the project_paths.py archive is .archive/.archive_2026-11-27_060908_592.zip. The proof JSON embeds the harness source and failure condition, and the artifact's harness field points at that embedded source. No .parent remains in the files this task added or touched. The consumer search for root discovery and sys.path manipulation found only the pre-existing web/pages/myelindrite/config/data/example/build_launcher_example.py:14-15, which counts up on its own and is out of this task under the R5 ruling; that hit is routed to the advisor for the MyelinDrite page owner."
+      },
+      {
+        "finding": 2,
+        "resolution": "The proof JSON's comparisons.before_build.proof now points to reports/proof-usage-before-3827.json, the pre-5e67cdb build; the composed images were already from that build."
+      },
+      {
+        "finding": 3,
+        "resolution": "The stale diff block is relabeled chartFixDelta and notes that verification.diff with base 0dcfaf4 is the candidate delta."
+      },
+      {
+        "finding": 4,
+        "resolution": "The harness is archived; the missing exception logging no longer applies. The proof JSON embeds the source as run."
+      }
+    ]
+  },
+  "verification": {
+    "commit": "The chart candidate is ccad1298d0ae29fabef83a51299db0a226863637; the R9 correction commit is d79776d58944091544443f9072922de52cc88343, which removes project_paths.py.",
+    "remote": "origin main at d79776d58944091544443f9072922de52cc88343; memexon git_verify_remote_commits confirms ccad129, 0aa696e and d79776d.",
+    "build": "cd web/pages/palimpsest; npm run typecheck and npm run build exit 0 (built in 1.15s).",
+    "scan": "The recorded scan is at 0dcfaf4 with the explicit positional absolute root, the fleet config and the recorded counts: 222 of 222 targets, 5 partial, 477 findings. The diff below covers the current change.",
+    "diff": {
+      "base": "0dcfaf473d634d8f79f40e85287a5aab5a780c79",
+      "command": "corvex diff --base 0dcfaf4 --root /home/savage-henry/projects/DivergentCortex.github.io --format text --no-progress --no-open",
+      "verdict": "NO BLOCKING FINDINGS, INCOMPLETE COVERAGE (221 of 221 targets analyzed; 5 with partial analysis)",
+      "findings": 0,
+      "config": "/home/savage-henry/projects/corvex/corvex.toml (layers, foundation, canonical, identifiers)",
+      "coverage": "80 excluded, 216 parsed, 5 partial",
+      "detail": "25 changed code files; 477 head findings, 508 at base, 0 matched structurally across the change; no finding in the changed files."
+    },
+    "consumerSearch": "Axon content search for \\.parent\\.parent|sys\\.path\\.(append|insert)|Path\\(__file__\\)|get_project_root|load_project_paths in *.py under the project root: one hit, web/pages/myelindrite/config/data/example/build_launcher_example.py:14-15 (Path(__file__).resolve().parent and HERE.parent.parent.parent). It is pre-existing and out of this task under the R5 ruling; routed to the advisor for the MyelinDrite page owner. The archived project_paths.py and harness no longer appear.",
+    "drillProof": "reports/proof-usage-charts-3827.json",
+    "harness": "Archived after the proof landed: .archive/.archive_2026-11-27_060257_101.zip (reports/proof-usage-charts-3827.py); project_paths.py archived at .archive/.archive_2026-11-27_060908_592.zip. The proof JSON embeds the harness source and failure condition.",
+    "failureCondition": "The proof exits nonzero when any point drill title differs from the provider and date the native axis tooltip shows at that category; when the between-points line click or the fill click opens a drill; when the axis tooltip is absent at the line or fill click; when either click writes no new line-or-area record; when the fill click is not inside the anthropic fill (span under 60px or pixel alpha at or below 8); or when the page records a console or page error.",
+    "drills": [
+      {
+        "click": "point in anthropic",
+        "expected": "anthropic · 2026-11-11",
+        "title": "anthropic · 2026-11-11",
+        "assertion": "passed",
+        "screenshot": "reports/screenshots/3827-cost-drill-series-1.png"
+      },
+      {
+        "click": "point in openai",
+        "expected": "openai · 2026-11-03",
+        "title": "openai · 2026-11-03",
+        "assertion": "passed",
+        "screenshot": "reports/screenshots/3827-cost-drill-series-2.png"
+      },
+      {
+        "click": "point in google",
+        "expected": "google · 2026-11-19",
+        "title": "google · 2026-11-19",
+        "assertion": "passed",
+        "screenshot": "reports/screenshots/3827-cost-drill-series-3.png"
+      }
+    ],
+    "lineClick": {
+      "mark": {"x": 1043, "y": 659.015625},
+      "tooltip": "2026-11-18, google, $57.37",
+      "title": "Cost by provider",
+      "drillOpened": false,
+      "records": "0 to 1 new line-or-area info record",
+      "capture": "reports/screenshots/3827-line-click-after-r8.png",
+      "viewportCapture": "reports/screenshots/3827-line-click-after-r8-viewport.png",
+      "before": "reports/proof-usage-before-r7-3827.json: the same click drilled google 2026-11-18 on cb6902d"
+    },
+    "fillClick": {
+      "mark": {"x": 811, "y": 485.165625, "lineY": 419.015625, "fillBottomY": 608.015625, "span": 189, "alpha": 28},
+      "tooltip": "2026-11-11, anthropic, $1,291.74",
+      "title": "Cost by provider",
+      "drillOpened": false,
+      "records": "1 to 2 new line-or-area info record",
+      "capture": "reports/screenshots/3827-fill-click-after-r8.png",
+      "viewportCapture": "reports/screenshots/3827-fill-click-after-r8-viewport.png",
+      "hoverCapture": "reports/screenshots/3827-fill-hover-after-r8-viewport.png",
+      "before": "reports/proof-usage-before-r7-3827.json: the old fill click at x=1043, y=679 was outside the plot (tooltip null); the line click at x=1043 drilled google 2026-11-18 on cb6902d."
+    },
+    "beforeAfter": {
+      "card": "reports/screenshots/3827-cost-card-before5e67cdb-vs-current.png",
+      "popout": "reports/screenshots/3827-cost-popout-before5e67cdb-vs-current.png",
+      "lineClick": "reports/screenshots/3827-line-click-before-after-r7.png (cb6902d vs 0dcfaf4; the line click drilled on cb6902d and does not on the current build)",
+      "beforeProof": "reports/proof-usage-before-3827.json (pre-5e67cdb build in /tmp/3827-before)",
+      "afterProof": "reports/proof-usage-charts-3827.json"
+    },
+    "console": "0 console errors, 0 page errors, 0 failed requests in the proof run.",
+    "approvalRegister": "The Palimpsest page is approved and protected (79865, 85897, 85904; decisions 494, 495). The change is interaction-only: the cost card and pop-out composites are visually identical before and after, and the click path restores the pre-cb6902d behavior the pop-out help describes (Click a point)."
+  }
+}
