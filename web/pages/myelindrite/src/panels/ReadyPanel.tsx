@@ -21,8 +21,8 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
   const checks = [
     { label: 'Project', value: sel.project || 'not chosen', state: sel.project ? 'done' : 'pending' },
     { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? `all project agents · ${l.launchCount != null ? l.launchCount : 'not reported'}` : agentPersona(sel.agent), state: sel.agent ? 'done' : 'pending' },
-    { label: 'Provider', value: !sel.provider ? 'not chosen' : `${sel.provider} · ${sel.model}${provider && provider.effort_supported ? ` · ${sel.effort}` : ''}`, state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
-    { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : (plan.prompt_over_warning ? `${plan.prompt_total_size} · over ${plan.prompt_warning_label}` : plan.prompt_total_size), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
+    { label: 'Provider', value: !sel.provider ? 'not chosen' : sel.provider + ' · ' + sel.model + (provider && provider.effort_supported ? ' · ' + sel.effort : ''), state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
+    { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : (plan.prompt_over_warning ? plan.prompt_total_size + ' · over ' + plan.prompt_warning_label : plan.prompt_total_size), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
   ]
   return (
     <section aria-label="Ready to launch" className="md-section">

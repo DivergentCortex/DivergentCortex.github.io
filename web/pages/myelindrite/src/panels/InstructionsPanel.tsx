@@ -9,7 +9,7 @@ interface InstructionsPanelProps { launcherState: Launcher; onHelp: (card: CardI
 export function InstructionsPanel({ launcherState: { plan }, onHelp }: InstructionsPanelProps) {
   const activePlan = plan ?? launcherExample.advisor_plan
   const parts = activePlan.prompt_parts
-  const label = `${activePlan.prompt_total_size} · ${activePlan.prompt_over_warning ? 'over' : 'under'} ${activePlan.prompt_warning_label}`
+  const label = activePlan.prompt_total_size + ' · ' + (activePlan.prompt_over_warning ? 'over' : 'under') + ' ' + activePlan.prompt_warning_label
   return (
     <section aria-label="Composed instructions" className="md-section">
       <div className="md-section__head">
