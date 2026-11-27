@@ -1,6 +1,6 @@
-import { $ as scaleRawExtentInfoEnableBoxCoordSysUsage, $a as remRadian, $r as updateProps, Ai as COMPONENT_MAIN_TYPE_SERIES, An as hasBreaks, Ar as getTransform$1, At as increaseInterval, B as findEventDispatcher, Ba as mathMax$1, Bn as injectCoordSysByOption, Bt as createSymbol$1, Ca as MAX_SAFE_INTEGER, Ci as leaveEmphasis, Cr as ensureCopyRect, Ct as updateIntervalOrLogScaleForNiceOrAligned, Ea as getAcceptableTickPrecision, Et as IntervalScale, Fa as isRadianAroundZero, Ft as isTimeScale, Gn as SeriesData, Gr as transformDirection, Ha as mathPI, Hr as setTooltipConfig, Ht as normalizeSymbolSize, Ia as linearMap, It as getScaleExtentForMappingUnsafe, J as createOrUpdate, Ja as parsePositionSizeOption, Jr as getAnimationConfig, Jt as createTooltipMarkup, Kn as createDimNameMap, Kr as traverseElements, La as mathAbs, Li as getECData, Lr as mergePath, Lt as OrdinalMeta, Ma as isNullableNumberFinite, Mr as groupTransition, Mt as isIntervalOrLogScale, Nn as getUID, Nr as isBoundingRectAxisAligned, Nt as isLogScale, Oi as toggleHoverEmphasis, Ot as ensureValidSplitNumber, Pa as isPositionSizeOptionPercent, Pt as isOrdinalScale, Q as scaleRawExtentInfoCreate, Qn as passesSanitizationFilter, Qr as saveOldStyle, R as createOrUpdatePatternFromDecal, Ra as mathCeil, Rr as payloadDisableAnimation, S as registerAction, Sa as warn, Sr as decomposeTransform, St as shouldShowAllLabels, Ta as asc, Ti as setDefaultStateProxy, Tr as expandOrShrinkRect, Tt as LogScale, Ua as mathRound, Va as mathMin$1, Vi as SINGLE_REFERRING, Vr as retrieveZInfo, Vt as normalizeSymbolOffset, W as ComponentView, Wa as nice, Wn as prepareSeriesDataSchema, Wr as subPixelOptimizeLine, Wt as SeriesModel, X as adoptScaleRawExtentInfoAndPrepare, Xa as quantity, Xr as removeElement, Yr as initProps, Zn as parseSanitizationFilter, Zt as tokens, _r as applyTransform, _t as isAxisOnBand, a as scaleCalcNice, aa as makeQueryConditionKindA, ai as BezierCurve, an as applyPreserveAspect, ar as Model, at as eachSeriesDealForAxisStat, bi as enterEmphasis, bt as retrieveAxisBreaksOption, c as AxisModelCommonMixin, ci as Polygon, cn as createBoxLayoutReference, ct as requireAxisStatistics, di as Ellipse, dr as getLabelStatesModels, dt as createAxisLabelsComputingContext, eo as round, er as retrieveRawValue, et as Axis, fi as Circle, fn as getLayoutParams, ft as createScaleByModel, gi as enableComponentHighDownFeatures, gr as XY, gt as getTickValueOutermost, hi as SPECIAL_STATES, hr as WH, ht as getScaleValuePositionKind, ir as DataDiffer, ji as ROAM_ACTION_TYPE_SUFFIX, jt as intervalScaleEnsureValidExtent, ki as getViewOfComponentOrSeries, kn as getScaleBreakHelper, kt as getIntervalPrecision, li as Ring, ln as fetchLayoutMode, lr as createTextStyle, mn as mergeLayoutParam, n as GeoJSONRegion, ni as RadialGradient, no as makeStyleMapper, nt as associateSeriesWithAxis, oi as Line$1, or as LabelMarginType, pi as createFromString, pn as getLayoutRect, pr as setLabelStyle, pt as determineAxisType, q as clear, qa as parsePercent, qi as defaultEmphasis, r as GeoSVGRegion, ra as makeInner, ri as LinearGradient, rn as ComponentModel, ro as __extends, rr as makeSeriesEncodeForNameBased, sa as normalizeToArray, si as Polyline, st as registerMetricImpl, t as parseGeoJSON, ti as OrientedBoundingRect, tt as calcBandWidth, ut as AxisTickLabelComputingKind, va as error, vt as isNameLocationCenter, wa as addSafe, wr as ensureCopyTransform, wt as AXIS_TYPES, xt as shouldAxisShow, ya as log, yr as clipPointsByRect, yt as isOnAxisZeroDiscouraged, za as mathFloor, zn as decideCoordSysUsageKind } from "./parseGeoJson-Ci-yvLWi.js";
-import { $n as map, At as transformableCreate, Bn as isArrayLike, Bt as boundingRectContain, C as Group, Cn as assert, D as Rect, Dn as createHashMap, Dt as TRANSFORMABLE_PROPS, Fn as find, G as cloneValue, Gn as isNumber, H as Displayable, Hn as isFunction, Ht as boundingRectCreate, In as hasOwn, Jn as isString, Jt as copy, Kn as isObject$1, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, M as TSpan, Mn as eqNaN, Nn as extend, On as curry, Ot as Transformable, P as Path, Pn as filter, Rt as boundingRectApplyTransform, S as CompoundPath, Tn as clone, Vt as boundingRectCopy, W as Eventful, Wt as Point, Zn as keys, _n as scale, _t as parseCssFloat, ar as reduce, cr as retrieve3, dn as create, dr as trim, er as merge, fn as identity, g as isMiddleOrRightButtonOnMouseUpDown, gn as rotate, gt as parse, hn as mul, ht as modifyHSL, j as ZRImage, jn as each$1, jt as transformableGetLocalTransform, kn as defaults, kt as copyTransform, mt as modifyAlpha, nn as min, nr as mixin, on as set, or as retrieve, pn as invert, rn as normalize, rr as noop, sn as sub, sr as retrieve2, tn as max, tr as mergeAll, un as copy$1, ut as fastLerp, v as stop, vn as translate, vt as stringify, w as ZRText, wn as bind, zn as isArray, zt as boundingRectCalculateTransform } from "./graphic-P50KwJSA.js";
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/labelHelper.js
+import { $ as scaleRawExtentInfoEnableBoxCoordSysUsage, $a as remRadian, $r as updateProps, Ai as COMPONENT_MAIN_TYPE_SERIES, An as hasBreaks, Ar as getTransform$1, At as increaseInterval, B as findEventDispatcher, Ba as mathMax$1, Bn as injectCoordSysByOption, Bt as createSymbol$1, Ca as MAX_SAFE_INTEGER, Ci as leaveEmphasis, Cr as ensureCopyRect, Ct as updateIntervalOrLogScaleForNiceOrAligned, Ea as getAcceptableTickPrecision, Et as IntervalScale, Fa as isRadianAroundZero, Ft as isTimeScale, Gn as SeriesData, Gr as transformDirection, Ha as mathPI, Hr as setTooltipConfig, Ht as normalizeSymbolSize, Ia as linearMap, It as getScaleExtentForMappingUnsafe, J as createOrUpdate, Ja as parsePositionSizeOption, Jr as getAnimationConfig, Jt as createTooltipMarkup, Kn as createDimNameMap, Kr as traverseElements, La as mathAbs, Li as getECData, Lr as mergePath, Lt as OrdinalMeta, Ma as isNullableNumberFinite, Mr as groupTransition, Mt as isIntervalOrLogScale, Nn as getUID, Nr as isBoundingRectAxisAligned, Nt as isLogScale, Oi as toggleHoverEmphasis, Ot as ensureValidSplitNumber, Pa as isPositionSizeOptionPercent, Pt as isOrdinalScale, Q as scaleRawExtentInfoCreate, Qn as passesSanitizationFilter, Qr as saveOldStyle, R as createOrUpdatePatternFromDecal, Ra as mathCeil, Rr as payloadDisableAnimation, S as registerAction, Sa as warn, Sr as decomposeTransform, St as shouldShowAllLabels, Ta as asc, Ti as setDefaultStateProxy, Tr as expandOrShrinkRect, Tt as LogScale, Ua as mathRound, Va as mathMin$1, Vi as SINGLE_REFERRING, Vr as retrieveZInfo, Vt as normalizeSymbolOffset, W as ComponentView, Wa as nice, Wn as prepareSeriesDataSchema, Wr as subPixelOptimizeLine, Wt as SeriesModel, X as adoptScaleRawExtentInfoAndPrepare, Xa as quantity, Xr as removeElement, Yr as initProps, Zn as parseSanitizationFilter, Zt as tokens, _r as applyTransform, _t as isAxisOnBand, a as scaleCalcNice, aa as makeQueryConditionKindA, ai as BezierCurve, an as applyPreserveAspect, ar as Model, at as eachSeriesDealForAxisStat, bi as enterEmphasis, bt as retrieveAxisBreaksOption, c as AxisModelCommonMixin, ci as Polygon, cn as createBoxLayoutReference, ct as requireAxisStatistics, di as Ellipse, dr as getLabelStatesModels, dt as createAxisLabelsComputingContext, eo as round, er as retrieveRawValue, et as Axis, fi as Circle, fn as getLayoutParams, ft as createScaleByModel, gi as enableComponentHighDownFeatures, gr as XY, gt as getTickValueOutermost, hi as SPECIAL_STATES, hr as WH, ht as getScaleValuePositionKind, ir as DataDiffer, ji as ROAM_ACTION_TYPE_SUFFIX, jt as intervalScaleEnsureValidExtent, ki as getViewOfComponentOrSeries, kn as getScaleBreakHelper, kt as getIntervalPrecision, li as Ring, ln as fetchLayoutMode, lr as createTextStyle, mn as mergeLayoutParam, n as GeoJSONRegion, ni as RadialGradient, no as makeStyleMapper, nt as associateSeriesWithAxis, oi as Line$1, or as LabelMarginType, pi as createFromString, pn as getLayoutRect, pr as setLabelStyle, pt as determineAxisType, q as clear, qa as parsePercent, qi as defaultEmphasis, r as GeoSVGRegion, ra as makeInner, ri as LinearGradient, rn as ComponentModel, ro as __extends, rr as makeSeriesEncodeForNameBased, sa as normalizeToArray, si as Polyline, st as registerMetricImpl, t as parseGeoJSON, ti as OrientedBoundingRect, tt as calcBandWidth, ut as AxisTickLabelComputingKind, va as error, vt as isNameLocationCenter, wa as addSafe, wr as ensureCopyTransform, wt as AXIS_TYPES, xt as shouldAxisShow, ya as log, yr as clipPointsByRect, yt as isOnAxisZeroDiscouraged, za as mathFloor, zn as decideCoordSysUsageKind } from "./parseGeoJson-B1CXyAKF.js";
+import { $n as map, At as transformableCreate, Bn as isArrayLike, Bt as boundingRectContain, C as Group, Cn as assert, D as Rect, Dn as createHashMap, Dt as TRANSFORMABLE_PROPS, Fn as find, G as cloneValue, Gn as isNumber, H as Displayable, Hn as isFunction, Ht as boundingRectCreate, In as hasOwn, Jn as isString, Jt as copy, Kn as isObject$1, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, M as TSpan, Mn as eqNaN, Nn as extend, On as curry, Ot as Transformable, P as Path, Pn as filter, Rt as boundingRectApplyTransform, S as CompoundPath, Tn as clone, Vt as boundingRectCopy, W as Eventful, Wt as Point, Zn as keys, _n as scale, _t as parseCssFloat, ar as reduce, cr as retrieve3, dn as create, dr as trim, er as merge, fn as identity, g as isMiddleOrRightButtonOnMouseUpDown, gn as rotate, gt as parse, hn as mul, ht as modifyHSL, j as ZRImage, jn as each$1, jt as transformableGetLocalTransform, kn as defaults, kt as copyTransform, mt as modifyAlpha, nn as min, nr as mixin, on as set, or as retrieve, pn as invert, rn as normalize, rr as noop, sn as sub, sr as retrieve2, tn as max, tr as mergeAll, un as copy$1, ut as fastLerp, v as stop, vn as translate, vt as stringify, w as ZRText, wn as bind, zn as isArray, zt as boundingRectCalculateTransform } from "./graphic-BMB1imhg.js";
+// node_modules/echarts/lib/chart/helper/labelHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -29,7 +29,7 @@ function getDefaultInterpolatedLabel(data, interpolatedValue) {
 	}
 	return vals.join(" ");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/Symbol.js
+// node_modules/echarts/lib/chart/helper/Symbol.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -276,7 +276,7 @@ var Symbol = function(_super) {
 function driftSymbol(dx, dy) {
 	this.parent.drift(dx, dy);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/SymbolDraw.js
+// node_modules/echarts/lib/chart/helper/SymbolDraw.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -426,7 +426,7 @@ var SymbolDraw = function() {
 	};
 	return SymbolDraw;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/util/vendor.js
+// node_modules/echarts/lib/util/vendor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -458,7 +458,7 @@ function tryEnsureTypedArray(tyArr, capacity) {
 	}
 	return tyArr;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/CoordinateSystem.js
+// node_modules/echarts/lib/coord/CoordinateSystem.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -469,7 +469,7 @@ function isGeoLikeCoordSys(coordSys) {
 	var dimensions = coordSys.dimensions;
 	return dimensions[0] === "lng" && dimensions[1] === "lat" && !!coordSys.getViewRect;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/styleCompat.js
+// node_modules/echarts/lib/util/styleCompat.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -620,7 +620,7 @@ function warnDeprecated(deprecated, insteadApproach) {
 		deprecatedLogs[key] = true;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/Axis2D.js
+// node_modules/echarts/lib/coord/cartesian/Axis2D.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -670,7 +670,7 @@ var Axis2D = function(_super) {
 	};
 	return Axis2D;
 }(Axis);
-// web/pages/palimpsest/node_modules/echarts/lib/label/labelLayoutHelper.js
+// node_modules/echarts/lib/label/labelLayoutHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -983,7 +983,7 @@ function labelIntersect(baseLayoutInfo, targetLayoutInfo, mtv, intersectOpt) {
 	if (baseLayoutInfo.axisAligned && targetLayoutInfo.axisAligned) return true;
 	return ensureOBB(baseLayoutInfo).intersect(ensureOBB(targetLayoutInfo), mtv, intersectOpt);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/axisBreakHelper.js
+// node_modules/echarts/lib/component/axis/axisBreakHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -991,9 +991,9 @@ var _impl = null;
 function getAxisBreakHelper() {
 	return _impl;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/axisAction.js
+// node_modules/echarts/lib/component/axis/axisAction.js
 var AXIS_BREAK_EXPAND_ACTION_TYPE = "expandAxisBreak";
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/AxisBuilder.js
+// node_modules/echarts/lib/component/axis/AxisBuilder.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1828,7 +1828,7 @@ function adjustBreakLabels(axisModel, axisRotation, labelLayoutList) {
 		getAxisBreakHelper().adjustBreakLabelPair(axisModel.axis.inverse, axisRotation, [ensureLabelLayoutWithGeometry(labelLayoutList[idxPair[0]]), ensureLabelLayoutWithGeometry(labelLayoutList[idxPair[1]])]);
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/cartesianAxisHelper.js
+// node_modules/echarts/lib/coord/cartesian/cartesianAxisHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1932,7 +1932,7 @@ function updateCartesianAxisViewCommonPartBuilder(axisBuilder, gridRect, axisMod
 function getCartesianAxisHashKey(axis) {
 	return axis.dim + "_" + axis.index;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisStatisticsMetricsImpl.js
+// node_modules/echarts/lib/coord/axisStatisticsMetricsImpl.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1990,7 +1990,7 @@ function metricLiPosMinGapImpl(ecModel, perKeyPerAxis, ecPreparePerKeyPerAxis) {
 	ecPreparePerKeyPerAxis.serUids = newSerUids;
 }
 var tmpValueBuffer = tryEnsureTypedArray({ ctor: Float64ArrayCtor }, 50);
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/axisSnippets.js
+// node_modules/echarts/lib/chart/helper/axisSnippets.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2023,7 +2023,7 @@ function createMetricsNonOrdinalLinearPositiveMinGap(axis) {
 	registerMetricImplLiPosMinGap();
 	return { liPosMinGap: !isOrdinalScale(axis.scale) };
 }
-// web/pages/palimpsest/node_modules/echarts/lib/layout/barCommon.js
+// node_modules/echarts/lib/layout/barCommon.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2041,7 +2041,7 @@ function getStartValue(baseAxis) {
 	assert(isNullableNumberFinite(val));
 	return val;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/GridModel.js
+// node_modules/echarts/lib/coord/cartesian/GridModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2089,7 +2089,7 @@ var GridModel = function(_super) {
 	};
 	return GridModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/createSeriesDataSimply.js
+// node_modules/echarts/lib/chart/helper/createSeriesDataSimply.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2111,7 +2111,7 @@ function createSeriesDataSimply(seriesModel, opt, nameList) {
 	list.initData(source, nameList);
 	return list;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/AxisModel.js
+// node_modules/echarts/lib/coord/cartesian/AxisModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2127,7 +2127,7 @@ var CartesianAxisModel = function(_super) {
 	return CartesianAxisModel;
 }(ComponentModel);
 mixin(CartesianAxisModel, AxisModelCommonMixin);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisDefault.js
+// node_modules/echarts/lib/coord/axisDefault.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2253,7 +2253,7 @@ var axisDefault_default = {
 	}, valueAxis),
 	log: defaults({ logBase: 10 }, valueAxis)
 };
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisModelCreator.js
+// node_modules/echarts/lib/coord/axisModelCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2312,7 +2312,7 @@ function axisModelCreator(registers, axisName, BaseAxisModelClass, extraDefaultO
 function getAxisType(option) {
 	return option.type || (option.data ? "category" : "value");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/Cartesian.js
+// node_modules/echarts/lib/coord/cartesian/Cartesian.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2344,7 +2344,7 @@ var Cartesian = function() {
 	};
 	return Cartesian;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/Cartesian2D.js
+// node_modules/echarts/lib/coord/cartesian/Cartesian2D.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2462,7 +2462,7 @@ var Cartesian2D = function(_super) {
 	};
 	return Cartesian2D;
 }(Cartesian);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisAlignTicks.js
+// node_modules/echarts/lib/coord/axisAlignTicks.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2609,7 +2609,7 @@ function scaleCalcAlign(targetAxis, alignToScale) {
 	});
 	targetScale.freeze();
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/cartesian/Grid.js
+// node_modules/echarts/lib/coord/cartesian/Grid.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3121,7 +3121,7 @@ var resolveAxisNameOverlapForGrid = function(cfg, ctx, axisModel, nameLayoutInfo
 		if (perpenRecord && perpenRecord.labelInfoList && perpenRecord.dirVec) moveIfOverlapByLinearLabels(perpenRecord.labelInfoList, perpenRecord.dirVec, nameLayoutInfo, nameMoveDirVec);
 	});
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/modelHelper.js
+// node_modules/echarts/lib/component/axisPointer/modelHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3315,7 +3315,7 @@ function isHandleTrigger(axisPointerModel) {
 function makeKey(model) {
 	return model.type + "||" + model.id;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/AxisView.js
+// node_modules/echarts/lib/component/axis/AxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3378,7 +3378,7 @@ var AxisView = function(_super) {
 	AxisView.type = "axis";
 	return AxisView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/axisSplitHelper.js
+// node_modules/echarts/lib/component/axis/axisSplitHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3450,7 +3450,7 @@ function rectCoordAxisBuildSplitArea(axisView, axisGroup, axisModel, gridModel) 
 function rectCoordAxisHandleRemove(axisView) {
 	inner$3(axisView).splitAreaColors = null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/CartesianAxisView.js
+// node_modules/echarts/lib/component/axis/CartesianAxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3611,7 +3611,7 @@ var CartesianYAxisView = function(_super) {
 	CartesianYAxisView.type = "yAxis";
 	return CartesianYAxisView;
 }(CartesianAxisView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/grid/installSimple.js
+// node_modules/echarts/lib/component/grid/installSimple.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3647,7 +3647,7 @@ function install$3(registers) {
 		if (option.xAxis && option.yAxis && !option.grid) option.grid = {};
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/radar/RadarModel.js
+// node_modules/echarts/lib/coord/radar/RadarModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3739,7 +3739,7 @@ var RadarModel = function(_super) {
 	};
 	return RadarModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/radar/RadarView.js
+// node_modules/echarts/lib/component/radar/RadarView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3869,7 +3869,7 @@ var RadarView = function(_super) {
 	RadarView.type = "radar";
 	return RadarView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/radar/IndicatorAxis.js
+// node_modules/echarts/lib/coord/radar/IndicatorAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3884,7 +3884,7 @@ var IndicatorAxis = function(_super) {
 	}
 	return IndicatorAxis;
 }(Axis);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/radar/Radar.js
+// node_modules/echarts/lib/coord/radar/Radar.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4007,7 +4007,7 @@ var Radar = function() {
 	Radar.dimensions = [];
 	return Radar;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/component/radar/install.js
+// node_modules/echarts/lib/component/radar/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4026,7 +4026,7 @@ function install$2(registers) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/interactionMutex.js
+// node_modules/echarts/lib/component/helper/interactionMutex.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4053,7 +4053,7 @@ registerAction({
 	event: "globalCursorTaken",
 	update: "update"
 }, noop);
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/cursorHelper.js
+// node_modules/echarts/lib/component/helper/cursorHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4077,7 +4077,7 @@ function onIrrelevantElement(e, api, targetComponent) {
 	if ((eventElCmptZInfo.zlevel - targetCmptZInfo.zlevel || eventElCmptZInfo.z - targetCmptZInfo.z) <= 0) return false;
 	return true;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/RoamController.js
+// node_modules/echarts/lib/component/helper/RoamController.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4361,7 +4361,7 @@ function isAvailableBehavior(behaviorToCheck, e, settings) {
 	var setting = settings[behaviorToCheck];
 	return !behaviorToCheck || setting && (!isString(setting) || e.event[setting + "Key"]);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/tool/parseXML.js
+// node_modules/zrender/lib/tool/parseXML.js
 function parseXML(svg) {
 	if (isString(svg)) svg = new DOMParser().parseFromString(svg, "text/xml");
 	var svgNode = svg;
@@ -4369,7 +4369,7 @@ function parseXML(svg) {
 	while (svgNode.nodeName.toLowerCase() !== "svg" || svgNode.nodeType !== 1) svgNode = svgNode.nextSibling;
 	return svgNode;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/tool/parseSVG.js
+// node_modules/zrender/lib/tool/parseSVG.js
 var nodeParsers;
 var INHERITABLE_STYLE_ATTRIBUTES_MAP = {
 	"fill": "fill",
@@ -4930,7 +4930,7 @@ function makeViewBoxTransform(viewBoxRect, boundingRect) {
 function parseSVG(xml, opt) {
 	return new SVGParser().parse(xml, opt);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/GeoSVGResource.js
+// node_modules/echarts/lib/coord/geo/GeoSVGResource.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5110,7 +5110,7 @@ function createRegions(named) {
 		regionsMap
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/fix/nanhai.js
+// node_modules/echarts/lib/coord/geo/fix/nanhai.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5230,7 +5230,7 @@ function fixNanhai(mapType, regions) {
 		}), geoCoord));
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/fix/textCoord.js
+// node_modules/echarts/lib/coord/geo/fix/textCoord.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5252,7 +5252,7 @@ function fixTextCoords(mapType, region) {
 		}
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/fix/diaoyuIsland.js
+// node_modules/echarts/lib/coord/geo/fix/diaoyuIsland.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5269,7 +5269,7 @@ function fixDiaoyuIsland(mapType, region) {
 		exterior: points[0]
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/GeoJSONResource.js
+// node_modules/echarts/lib/coord/geo/GeoJSONResource.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5354,7 +5354,7 @@ function calculateBoundingRect(regions) {
 function parseInput(source) {
 	return !isString(source) ? source : typeof JSON !== "undefined" && JSON.parse ? JSON.parse(source) : new Function("return (" + source + ");")();
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/geoSourceManager.js
+// node_modules/echarts/lib/coord/geo/geoSourceManager.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5795,7 +5795,7 @@ function calcCompensationScaleToPreserveNodeSize(viewCoordSys, model) {
 	var viewInner = inner$1(viewCoordSys);
 	return ((viewInner.zoom - 1) * nodeScaleRatio + 1) / (viewInner.trans[2].scaleX || 1);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/roamHelper.js
+// node_modules/echarts/lib/component/helper/roamHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5876,7 +5876,7 @@ function createViewCoordSysSimply(componentOrSeries, api, x, y, width, height, v
 	viewCoordSysSetRoamOptionFromModel(viewCoordSys, componentOrSeries);
 	return viewCoordSys;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/MapDraw.js
+// node_modules/echarts/lib/component/helper/MapDraw.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6454,7 +6454,7 @@ function buildAllMapSeriesGroups(ecModel, beforeSeriesFiltering) {
 	});
 	return allMapSeriesGroups;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/Geo.js
+// node_modules/echarts/lib/coord/geo/Geo.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6594,7 +6594,7 @@ function getCoordSys(finder) {
 	var seriesModel = finder.seriesModel;
 	return geoModel ? geoModel.coordinateSystem : seriesModel ? seriesModel.coordinateSystem || (seriesModel.getReferringComponents("geo", SINGLE_REFERRING).models[0] || {}).coordinateSystem : null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/geoCreator.js
+// node_modules/echarts/lib/coord/geo/geoCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6763,7 +6763,7 @@ var geoCreator = new (function() {
 	};
 	return GeoCreator;
 }())();
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/GeoModel.js
+// node_modules/echarts/lib/coord/geo/GeoModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6883,7 +6883,7 @@ var GeoModel = function(_super) {
 	};
 	return GeoModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/geo/GeoView.js
+// node_modules/echarts/lib/component/geo/GeoView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6950,7 +6950,7 @@ var GeoView = function(_super) {
 	GeoView.type = "geo";
 	return GeoView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/geo/install.js
+// node_modules/echarts/lib/component/geo/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7032,7 +7032,7 @@ function install$1(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/VisualMapping.js
+// node_modules/echarts/lib/visual/VisualMapping.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7393,7 +7393,7 @@ var normalizers = {
 function littleThan(close, a, b) {
 	return close ? a <= b : a < b;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/LinePath.js
+// node_modules/echarts/lib/chart/helper/LinePath.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7453,7 +7453,7 @@ var ECLinePath = function(_super) {
 	};
 	return ECLinePath;
 }(Path);
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/Line.js
+// node_modules/echarts/lib/chart/helper/Line.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7777,7 +7777,7 @@ var Line = function(_super) {
 	};
 	return Line;
 }(Group);
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/LineDraw.js
+// node_modules/echarts/lib/chart/helper/LineDraw.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7879,7 +7879,7 @@ function isPointNaN(pt) {
 function lineNeedsDraw(pts) {
 	return pts && !isPointNaN(pts[0]) && !isPointNaN(pts[1]);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/thumbnailBridge.js
+// node_modules/echarts/lib/component/helper/thumbnailBridge.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7898,7 +7898,7 @@ function getThumbnailBridge(model) {
 function injectThumbnailBridge(model, thumbnailBridge) {
 	if (model) inner(model).bridge = thumbnailBridge;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/parallelPreprocessor.js
+// node_modules/echarts/lib/coord/parallel/parallelPreprocessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7931,7 +7931,7 @@ function mergeAxisOptionFromParallel(option) {
 		if (parallelOption && parallelOption.parallelAxisDefault) merge(axisOption, parallelOption.parallelAxisDefault, false);
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/parallel/ParallelView.js
+// node_modules/echarts/lib/component/parallel/ParallelView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8007,7 +8007,7 @@ function checkTrigger(view, triggerOn) {
 	var model = view._model;
 	return model.get("axisExpandable") && model.get("axisExpandTriggerOn") === triggerOn;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/ParallelModel.js
+// node_modules/echarts/lib/coord/parallel/ParallelModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8084,7 +8084,7 @@ var ParallelModel = function(_super) {
 	};
 	return ParallelModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/ParallelAxis.js
+// node_modules/echarts/lib/coord/parallel/ParallelAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8101,7 +8101,7 @@ var ParallelAxis = function(_super) {
 	};
 	return ParallelAxis;
 }(Axis);
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/sliderMove.js
+// node_modules/echarts/lib/component/helper/sliderMove.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8163,7 +8163,7 @@ function getSpanSign(handleEnds, handleIndex) {
 function restrict$1(value, extend) {
 	return Math.min(extend[1] != null ? extend[1] : Infinity, Math.max(extend[0] != null ? extend[0] : -Infinity, value));
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/Parallel.js
+// node_modules/echarts/lib/coord/parallel/Parallel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8471,7 +8471,7 @@ function layoutAxisWithExpand(axisIndex, layoutInfo) {
 		nameTruncateMaxWidth
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/parallelCreator.js
+// node_modules/echarts/lib/coord/parallel/parallelCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8499,7 +8499,7 @@ function createParallelCoordSys(ecModel, api) {
 	return coordSysList;
 }
 var parallelCoordSysCreator = { create: createParallelCoordSys };
-// web/pages/palimpsest/node_modules/echarts/lib/coord/parallel/AxisModel.js
+// node_modules/echarts/lib/coord/parallel/AxisModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8552,7 +8552,7 @@ var ParallelAxisModel = function(_super) {
 	return ParallelAxisModel;
 }(ComponentModel);
 mixin(ParallelAxisModel, AxisModelCommonMixin);
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/BrushController.js
+// node_modules/echarts/lib/component/helper/BrushController.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9173,7 +9173,7 @@ function getLineRenderer(xyIndex) {
 		contain: mainShapeContain
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/brushHelper.js
+// node_modules/echarts/lib/component/helper/brushHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9201,7 +9201,7 @@ function makeRectIsTargetByCursor(rect, api, targetModel) {
 function normalizeRect(rect) {
 	return BoundingRect.create(rect);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/ParallelAxisView.js
+// node_modules/echarts/lib/component/axis/ParallelAxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9304,7 +9304,7 @@ function getCoverInfoList(axisModel) {
 function getCoordSysModel(axisModel, ecModel) {
 	return ecModel.getComponent("parallel", axisModel.get("parallelIndex"));
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/parallelAxisAction.js
+// node_modules/echarts/lib/component/axis/parallelAxisAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9333,7 +9333,7 @@ function installParallelActions(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/parallel/install.js
+// node_modules/echarts/lib/component/parallel/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9359,7 +9359,7 @@ function install(registers) {
 	axisModelCreator(registers, "parallel", ParallelAxisModel, defaultAxisOption);
 	installParallelActions(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/animation/customGraphicTransition.js
+// node_modules/echarts/lib/animation/customGraphicTransition.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9683,7 +9683,7 @@ function isNonStyleTransitionEnabled(optVal, elVal) {
 var checkTransformPropRefer = function(key, usedIn) {
 	if (!hasOwn(TRANSFORM_PROPS_MAP, key)) warn("Prop `" + key + "` is not a permitted in `" + usedIn + "`. Only `" + keys(TRANSFORM_PROPS_MAP).join("`, `") + "` are permitted.");
 };
-// web/pages/palimpsest/node_modules/echarts/lib/animation/customGraphicKeyframeAnimation.js
+// node_modules/echarts/lib/animation/customGraphicKeyframeAnimation.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */

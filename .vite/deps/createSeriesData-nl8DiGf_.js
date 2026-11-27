@@ -1,6 +1,6 @@
-import { $n as map, Dn as createHashMap, Hn as isFunction, On as curry, jn as each, or as retrieve, zn as isArray } from "./graphic-P50KwJSA.js";
-import { $n as getDimensionTypeByAxis, Fi as SOURCE_FORMAT_ORIGINAL, Fn as enableDataStack, Gn as SeriesData, Rn as CoordinateSystemManager, Vi as SINGLE_REFERRING, Wn as prepareSeriesDataSchema, Yi as getDataItemValue, nr as makeSeriesEncodeForAxisCoordSys, tr as createSourceFromSeriesDataOption } from "./parseGeoJson-Ci-yvLWi.js";
-// web/pages/palimpsest/node_modules/echarts/lib/model/referHelper.js
+import { $n as map, Dn as createHashMap, Hn as isFunction, On as curry, jn as each, or as retrieve, zn as isArray } from "./graphic-BMB1imhg.js";
+import { $n as getDimensionTypeByAxis, Fi as SOURCE_FORMAT_ORIGINAL, Fn as enableDataStack, Gn as SeriesData, Rn as CoordinateSystemManager, Vi as SINGLE_REFERRING, Wn as prepareSeriesDataSchema, Yi as getDataItemValue, nr as makeSeriesEncodeForAxisCoordSys, tr as createSourceFromSeriesDataOption } from "./parseGeoJson-B1CXyAKF.js";
+// node_modules/echarts/lib/model/referHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -124,7 +124,7 @@ var fetchers = {
 function isCategory(axisModel) {
 	return axisModel.get("type") === "category";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/createSeriesData.js
+// node_modules/echarts/lib/chart/helper/createSeriesData.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */

@@ -1,7 +1,7 @@
 import { r as __toESM } from "./rolldown-runtime-SbdDWaPq.js";
-import { t as require_react } from "./react-DE20Yk5X.js";
-import { t as require_jsx_runtime } from "./jsx-runtime-DfvIkIHB.js";
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/IsRestoringProvider.js
+import { t as require_react } from "./react-4hkZzRew.js";
+import { t as require_jsx_runtime } from "./jsx-runtime-cNwuCTLA.js";
+// node_modules/@tanstack/react-query/build/legacy/IsRestoringProvider.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var IsRestoringContext = import_react.createContext(false);
 /**
@@ -16,7 +16,7 @@ var useIsRestoring = () => import_react.useContext(IsRestoringContext);
 * being restored, read by `useIsRestoring`.
 */
 var IsRestoringProvider = IsRestoringContext.Provider;
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/QueryClientProvider.js
+// node_modules/@tanstack/react-query/build/legacy/QueryClientProvider.js
 var import_jsx_runtime = require_jsx_runtime();
 /**
 * The context that `useQueryClient` reads from. `QueryClientProvider` is the normal way to set it.
@@ -66,7 +66,7 @@ var QueryClientProvider = ({ client, children }) => {
 		children
 	});
 };
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/QueryErrorResetBoundary.js
+// node_modules/@tanstack/react-query/build/legacy/QueryErrorResetBoundary.js
 /**
 * Creates the value shared through the boundary's context, which tracks whether a reset was
 * requested.
@@ -166,7 +166,7 @@ var QueryErrorResetBoundary = ({ children }) => {
 		children: typeof children === "function" ? children(value) : children
 	});
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/subscribable.js
+// node_modules/@tanstack/query-core/build/modern/subscribable.js
 /**
 * The base class behind everything in Query that you can subscribe to: `QueryCache`, `MutationCache`,
 * the observers, and the `FocusManager`/`OnlineManager` behind `focusManager` and `onlineManager`.
@@ -218,7 +218,7 @@ var Subscribable = class {
 	*/
 	onUnsubscribe() {}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/focusManager.js
+// node_modules/@tanstack/query-core/build/modern/focusManager.js
 /**
 * The `FocusManager` manages the focus state within TanStack Query.
 *
@@ -329,7 +329,7 @@ var FocusManager = class extends Subscribable {
 * Singleton instance of {@link FocusManager}, used to manage and observe the focus state within TanStack Query.
 */
 var focusManager = new FocusManager();
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/timeoutManager.js
+// node_modules/@tanstack/query-core/build/modern/timeoutManager.js
 var defaultTimeoutProvider = {
 	setTimeout: (callback, delay) => setTimeout(callback, delay),
 	clearTimeout: (timeoutId) => clearTimeout(timeoutId),
@@ -488,7 +488,7 @@ var timeoutManager = new TimeoutManager();
 function systemSetTimeoutZero(callback) {
 	setTimeout(callback, 0);
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/utils.js
+// node_modules/@tanstack/query-core/build/modern/utils.js
 /**
 * @deprecated use `environmentManager.isServer()` instead.
 */
@@ -850,7 +850,7 @@ function addConsumeAwareSignal(object, getSignal, onCancelled, internalSignal) {
 	});
 	return object;
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/environmentManager.js
+// node_modules/@tanstack/query-core/build/modern/environmentManager.js
 var isServerFn = () => isServer;
 /**
 * Returns whether the current runtime should be treated as a server environment.
@@ -884,7 +884,7 @@ var environmentManager = {
 		isServerFn = isServerValue;
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/hydration.js
+// node_modules/@tanstack/query-core/build/modern/hydration.js
 /**
 * Reads the value of a promise synchronously if it has already resolved, e.g. a thenable that
 * resolves within its `then` call.
@@ -1078,7 +1078,7 @@ function hydrate(client, dehydratedState, options) {
 		if (promise && !syncData && !existingQueryIsPending && !existingQueryIsFetching && dehydratedAt > query.state.dataUpdatedAt) query.fetch(void 0, { initialPromise: Promise.resolve(promise).then(deserializeData) }).catch(noop);
 	});
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/infiniteQueryBehavior.js
+// node_modules/@tanstack/query-core/build/modern/infiniteQueryBehavior.js
 /**
 * Creates the behavior that fetches the pages of an infinite query: the next or previous page for
 * `fetchNextPage`/`fetchPreviousPage`, or all pages again from the start on a refetch.
@@ -1199,7 +1199,7 @@ function hasPreviousPage(options, data) {
 	if (!data || !options.getPreviousPageParam) return false;
 	return getPreviousPageParam(options, data) != null;
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/notifyManager.js
+// node_modules/@tanstack/query-core/build/modern/notifyManager.js
 /**
 * Default scheduling function used by the notify manager.
 * Schedules the callback with the system's `setTimeout(callback, 0)`.
@@ -1325,7 +1325,7 @@ function createNotifyManager() {
 * Handles scheduling and batching callbacks in TanStack Query.
 */
 var notifyManager = createNotifyManager();
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/removable.js
+// node_modules/@tanstack/query-core/build/modern/removable.js
 /**
 * The base class for cache entries that are garbage collected once nothing is using them —
 * `Query` and `Mutation` both extend it. `gcTime` controls how long an unused entry is kept.
@@ -1368,7 +1368,7 @@ var Removable = class {
 		}
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/onlineManager.js
+// node_modules/@tanstack/query-core/build/modern/onlineManager.js
 /**
 * The `OnlineManager` manages the online state within TanStack Query. It can
 * be used to change the default event listeners or to manually change the
@@ -1464,7 +1464,7 @@ var OnlineManager = class extends Subscribable {
 * Singleton instance of {@link OnlineManager}, used to manage and observe the online state within TanStack Query.
 */
 var onlineManager = new OnlineManager();
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/retryer.js
+// node_modules/@tanstack/query-core/build/modern/retryer.js
 /**
 * The default `retryDelay`: doubles with every failure, starting at 1 second, up to 30 seconds.
 * @param failureCount - The number of failures so far.
@@ -1624,7 +1624,7 @@ function createRetryer(config) {
 		}
 	};
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/query.js
+// node_modules/@tanstack/query-core/build/modern/query.js
 /**
 * Represents a single cached query. A `Query` holds the query's key, options,
 * state (data/error/status), and the observers currently subscribed to it.
@@ -2235,7 +2235,7 @@ function getDefaultState$1(options) {
 		fetchStatus: "idle"
 	};
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/queryObserver.js
+// node_modules/@tanstack/query-core/build/modern/queryObserver.js
 /**
 * A `QueryObserver` watches a single query in the `QueryCache` and computes a
 * `QueryObserverResult` from its state, recomputing and notifying subscribers
@@ -2748,7 +2748,7 @@ function shouldFetchOptionally(query, prevQuery, options, prevOptions) {
 function isStale(query, options) {
 	return resolveQueryValue(options.enabled, query) !== false && query.isStaleByTime(resolveQueryValue(options.staleTime, query));
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/infiniteQueryObserver.js
+// node_modules/@tanstack/query-core/build/modern/infiniteQueryObserver.js
 /**
 * An `InfiniteQueryObserver` extends `QueryObserver` to observe and switch
 * between infinite queries. It augments the base `QueryObserverResult` with
@@ -2875,7 +2875,7 @@ var InfiniteQueryObserver = class extends QueryObserver {
 		};
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/mutation.js
+// node_modules/@tanstack/query-core/build/modern/mutation.js
 /**
 * Represents a single mutation attempt. A `Mutation` holds the mutation's
 * options, state (data/error/status), and the `MutationObserver`s currently
@@ -3183,7 +3183,7 @@ function getDefaultState() {
 		submittedAt: 0
 	};
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/mutationCache.js
+// node_modules/@tanstack/query-core/build/modern/mutationCache.js
 /**
 * The `MutationCache` is the storage for mutations.
 *
@@ -3405,7 +3405,7 @@ var MutationCache = class extends Subscribable {
 function scopeFor(mutation) {
 	return mutation.options.scope?.id;
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/mutationObserver.js
+// node_modules/@tanstack/query-core/build/modern/mutationObserver.js
 /**
 * Observes a single mutation and derives a `MutationObserverResult` from it.
 * A framework hook like `useMutation` creates one `MutationObserver` per hook
@@ -3596,7 +3596,7 @@ var MutationObserver = class extends Subscribable {
 		});
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/queriesObserver.js
+// node_modules/@tanstack/query-core/build/modern/queriesObserver.js
 /**
 * Returns the items of `array1` that are not in `array2`.
 * @param array1 - The items to filter.
@@ -3850,7 +3850,7 @@ var QueriesObserver = class extends Subscribable {
 		}
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/queryCache.js
+// node_modules/@tanstack/query-core/build/modern/queryCache.js
 /**
 * The `QueryCache` is the storage mechanism for TanStack Query. It stores all the data, meta
 * information, and state of the queries it contains.
@@ -4082,7 +4082,7 @@ var QueryCache = class extends Subscribable {
 		});
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/queryClient.js
+// node_modules/@tanstack/query-core/build/modern/queryClient.js
 /**
 * `QueryClient` is used to interact with a cache of queries and mutations. It owns a
 * `QueryCache` and a `MutationCache` (creating default ones if none are passed in) and holds
@@ -4803,7 +4803,7 @@ var QueryClient = class {
 		this.#mutationCache.clear();
 	}
 };
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/streamedQuery.js
+// node_modules/@tanstack/query-core/build/modern/streamedQuery.js
 /**
 * This is a helper function to create a query function that streams data from an AsyncIterable.
 * Data will be an Array of all the chunks received.
@@ -4859,12 +4859,12 @@ function streamedQuery({ streamFn, refetchMode = "reset", reducer = (items, chun
 		return data === void 0 ? initialValue : data;
 	};
 }
-// web/pages/palimpsest/node_modules/@tanstack/query-core/build/modern/types.js
+// node_modules/@tanstack/query-core/build/modern/types.js
 /* istanbul ignore file */
 var dataTagSymbol = Symbol();
 var dataTagErrorSymbol = Symbol();
 var unsetMarker = Symbol();
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/errorBoundaryUtils.js
+// node_modules/@tanstack/react-query/build/legacy/errorBoundaryUtils.js
 /**
 * Turns off `retryOnMount` for a query that throws its errors (with `suspense` or `throwOnError`),
 * unless the error boundary has been reset, so a remount doesn't retry the failed query before the
@@ -4900,7 +4900,7 @@ var useClearResetErrorBoundary = (errorResetBoundary) => {
 var getHasError = ({ result, errorResetBoundary, throwOnError, query, suspense }) => {
 	return result.isError && !errorResetBoundary.isReset() && !result.isFetching && query && (suspense && result.data === void 0 || shouldThrowError(throwOnError, [result.error, query]));
 };
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/suspense.js
+// node_modules/@tanstack/react-query/build/legacy/suspense.js
 /**
 * The default `throwOnError` of the suspense hooks: throws the error to the nearest error boundary
 * only if the query has no data to show.
@@ -4942,7 +4942,7 @@ var shouldSuspend = (defaultedOptions, result) => (defaultedOptions === null || 
 var fetchOptimistic = (defaultedOptions, observer, errorResetBoundary) => observer.fetchOptimistic(defaultedOptions).catch(() => {
 	errorResetBoundary.clearReset();
 });
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useQueries.js
+// node_modules/@tanstack/react-query/build/legacy/useQueries.js
 /**
 * The `useQueries` hook can be used to fetch a variable number of queries.
 *
@@ -5123,7 +5123,7 @@ function useQueries({ queries, ...options }, queryClient) {
 	if (firstSingleResultWhichShouldThrow) throw firstSingleResultWhichShouldThrow.error;
 	return getCombinedResult(trackResult());
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useBaseQuery.js
+// node_modules/@tanstack/react-query/build/legacy/useBaseQuery.js
 /**
 * Base implementation shared by `useQuery`, `useInfiniteQuery`, `useSuspenseQuery`, and
 * `useSuspenseInfiniteQuery`.
@@ -5171,11 +5171,11 @@ function useBaseQuery(options, Observer, queryClient) {
 	})) throw result.error;
 	return !defaultedOptions.notifyOnChangeProps ? observer.trackResult(result) : result;
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useQuery.js
+// node_modules/@tanstack/react-query/build/legacy/useQuery.js
 function useQuery(options, queryClient) {
 	return useBaseQuery(options, QueryObserver, queryClient);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useSuspenseQuery.js
+// node_modules/@tanstack/react-query/build/legacy/useSuspenseQuery.js
 /**
 * The options for `useSuspenseQuery` are the same as for `useQuery`, except for `throwOnError`, `enabled`, and
 * `placeholderData` — and `queryFn` may not be `skipToken`, since Suspense hooks can't render a "disabled" state.
@@ -5251,7 +5251,7 @@ function useSuspenseQuery(options, queryClient) {
 		placeholderData: void 0
 	}, QueryObserver, queryClient);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useSuspenseInfiniteQuery.js
+// node_modules/@tanstack/react-query/build/legacy/useSuspenseInfiniteQuery.js
 /**
 * The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`,
 * `enabled`, and `placeholderData`.
@@ -5346,7 +5346,7 @@ function useSuspenseInfiniteQuery(options, queryClient) {
 		placeholderData: void 0
 	}, InfiniteQueryObserver, queryClient);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useSuspenseQueries.js
+// node_modules/@tanstack/react-query/build/legacy/useSuspenseQueries.js
 function useSuspenseQueries(options, queryClient) {
 	return useQueries({
 		...options,
@@ -5362,7 +5362,7 @@ function useSuspenseQueries(options, queryClient) {
 		})
 	}, queryClient);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/usePrefetchQuery.js
+// node_modules/@tanstack/react-query/build/legacy/usePrefetchQuery.js
 /**
 * `usePrefetchQuery` does not return anything, it should be used just to fire a prefetch during render, before
 * a suspense boundary that wraps a component that uses `useSuspenseQuery`. You can pass everything to
@@ -5399,7 +5399,7 @@ function usePrefetchQuery(options, queryClient) {
 	const client = useQueryClient(queryClient);
 	if (!client.getQueryState(options.queryKey)) client.query(options).catch(noop);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/usePrefetchInfiniteQuery.js
+// node_modules/@tanstack/react-query/build/legacy/usePrefetchInfiniteQuery.js
 /**
 * `usePrefetchInfiniteQuery` does not return anything, it should be used just to fire a prefetch during render,
 * before a suspense boundary that wraps a component that uses `useSuspenseInfiniteQuery`. You can pass
@@ -5445,15 +5445,15 @@ function usePrefetchInfiniteQuery(options, queryClient) {
 	const client = useQueryClient(queryClient);
 	if (!client.getQueryState(options.queryKey)) client.infiniteQuery(options).catch(noop);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/queryOptions.js
+// node_modules/@tanstack/react-query/build/legacy/queryOptions.js
 function queryOptions(options) {
 	return options;
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/infiniteQueryOptions.js
+// node_modules/@tanstack/react-query/build/legacy/infiniteQueryOptions.js
 function infiniteQueryOptions(options) {
 	return options;
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/HydrationBoundary.js
+// node_modules/@tanstack/react-query/build/legacy/HydrationBoundary.js
 /**
 * `HydrationBoundary` adds a previously dehydrated state into the `queryClient` that would be returned by
 * `useQueryClient()`. If the client already contains data, the new queries will be intelligently merged based on
@@ -5523,7 +5523,7 @@ var HydrationBoundary = ({ children, options = {}, state, queryClient }) => {
 	}, [client, hydrationQueue]);
 	return children;
 };
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useIsFetching.js
+// node_modules/@tanstack/react-query/build/legacy/useIsFetching.js
 /**
 * The `useIsFetching` hook returns the `number` of the queries that your application is loading or fetching in
 * the background (useful for app-wide loading indicators).
@@ -5562,7 +5562,7 @@ function useIsFetching(filters, queryClient) {
 	const queryCache = client.getQueryCache();
 	return import_react.useSyncExternalStore(import_react.useCallback((onStoreChange) => queryCache.subscribe(notifyManager.batchCalls(onStoreChange)), [queryCache]), () => client.isFetching(filters), () => client.isFetching(filters));
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useMutationState.js
+// node_modules/@tanstack/react-query/build/legacy/useMutationState.js
 /**
 * The `useIsMutating` hook returns the `number` of mutations that your application currently has `pending`
 * (useful for app-wide loading indicators).
@@ -5687,7 +5687,7 @@ function useMutationState(options = {}, queryClient) {
 	const getSnapshot = createSnapshot(mutationCache, options);
 	return import_react.useSyncExternalStore(import_react.useCallback((onStoreChange) => mutationCache.subscribe(notifyManager.batchCalls(onStoreChange)), [mutationCache]), getSnapshot, getSnapshot);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useMutation.js
+// node_modules/@tanstack/react-query/build/legacy/useMutation.js
 /**
 * Unlike queries, mutations are typically used to create/update/delete data or perform server side-effects.
 * `useMutation` is the hook for that.
@@ -5873,14 +5873,14 @@ function useMutation(options, queryClient) {
 		mutateAsync: result.mutate
 	};
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/mutationOptions.js
+// node_modules/@tanstack/react-query/build/legacy/mutationOptions.js
 function mutationOptions(options) {
 	return options;
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/useInfiniteQuery.js
+// node_modules/@tanstack/react-query/build/legacy/useInfiniteQuery.js
 function useInfiniteQuery(options, queryClient) {
 	return useBaseQuery(options, InfiniteQueryObserver, queryClient);
 }
-// web/pages/palimpsest/node_modules/@tanstack/react-query/build/legacy/index.js
+// node_modules/@tanstack/react-query/build/legacy/index.js
 /* istanbul ignore file */
 export { CancelledError, HydrationBoundary, InfiniteQueryObserver, IsRestoringProvider, Mutation, MutationCache, MutationObserver, QueriesObserver, Query, QueryCache, QueryClient, QueryClientContext, QueryClientProvider, QueryErrorResetBoundary, QueryObserver, dataTagErrorSymbol, dataTagSymbol, defaultScheduler, defaultShouldDehydrateMutation, defaultShouldDehydrateQuery, dehydrate, dehydrateQuery, environmentManager, streamedQuery as experimental_streamedQuery, focusManager, hashKey, hydrate, infiniteQueryOptions, isCancelledError, isServer, keepPreviousData, matchMutation, matchQuery, mutationOptions, noop, notifyManager, onlineManager, partialMatchKey, queryOptions, replaceEqualDeep, shouldThrowError, skipToken, timeoutManager, unsetMarker, useInfiniteQuery, useIsFetching, useIsMutating, useIsRestoring, useMutation, useMutationState, usePrefetchInfiniteQuery, usePrefetchQuery, useQueries, useQuery, useQueryClient, useQueryErrorResetBoundary, useSuspenseInfiniteQuery, useSuspenseQueries, useSuspenseQuery };

@@ -1,7 +1,7 @@
-import { $i as initExtentForUnion, $r as updateProps$1, $t as disableTransformOptionMerge, Aa as getPrecision, Ar as getTransform, B as findEventDispatcher, Ba as mathMax$1, Bi as MULTIPLE_REFERRING, Bn as injectCoordSysByOption, Bt as createSymbol, Ci as leaveEmphasis, Di as setStatesStylesFromModel, Dn as format, Dt as OrdinalScale, Ea as getAcceptableTickPrecision, En as windowOpen, Ft as isTimeScale, G as registerInternalOptionCreator, Gi as createSimpleOverallStageHandler, Gn as SeriesData, Gr as transformDirection, H as getVisualFromData, Ha as mathPI, Hi as clearTmpModel, Hn as simpleCoordSysInjectionProvider, Hr as setTooltipConfig, Ht as normalizeSymbolSize, Ia as linearMap$2, In as getStackedDimension, J as createOrUpdate, Ja as parsePositionSizeOption, Ji as ensureExtentAscSimply, Jn as createFilterComparator, Jt as createTooltipMarkup, Ka as parseDate, Ki as createSimpleOverallStageHandler2, Kt as TooltipMarkupStyleCreator, La as mathAbs, Li as getECData, Ln as isDimensionStacked, Lr as mergePath, Lt as OrdinalMeta, Ma as isNullableNumberFinite, Mi as SERIES_LAYOUT_BY_COLUMN, Mr as groupTransition, Nn as getUID, Oi as toggleHoverEmphasis, Pn as inheritDefaultOption, Pr as linePolygonIntersect, Pt as isOrdinalScale, Q as scaleRawExtentInfoCreate, Qa as reformIntervals, Qt as SourceManager, R as createOrUpdatePatternFromDecal, Ra as mathCeil, S as registerAction, Sa as warn, Si as leaveBlur, Sn as formatTplSimple, Ta as asc$1, Tn as toCamelCase, Tr as expandOrShrinkRect, U as setItemVisualFromData, Ui as compressBatches, Ut as symbolBuildProxies, V as getItemVisualFromData, Va as mathMin$1, Vi as SINGLE_REFERRING, Vr as retrieveZInfo, Vt as normalizeSymbolOffset, W as ComponentView, Wi as convertOptionIdName, Wr as subPixelOptimizeLine, Xn as parseDataValue, Yi as getDataItemValue, Yn as getRawValueParser, Yt as getPaddingFromTooltipModel, Z as registerAxisContainShapeHandler, Zi as getTooltipRenderMode, Zt as tokens, _i as enableHoverEmphasis, _r as applyTransform, _t as isAxisOnBand, a as scaleCalcNice, ar as Model, ba as makePrintable, bi as enterEmphasis, c as AxisModelCommonMixin, ca as parseFinder$1, ci as Polygon, cn as createBoxLayoutReference, da as queryDataIndex, dr as getLabelStatesModels, en as DataFormatMixin, eo as round$1, et as Axis, fa as queryReferringComponents, fi as Circle, fn as getLayoutParams, ft as createScaleByModel, ga as deprecateLog, gn as sizeCalculable, gr as XY$2, gt as getTickValueOutermost, hn as positionElement, hr as WH$2, i as contain, ia as makeInternalComponentId, in as LOCATION_PARAMS, ir as DataDiffer, it as eachAxisOnKey, jn as getLocaleModel, jr as graphic_exports, kr as getShapeClass, l as use, la as preParseFinder, li as Ring, lr as createTextStyle, lt as getCachePerECPrepare, mn as mergeLayoutParam, mt as getAxisRawValue, na as makeCallOnlyOnce, nn as getDecalFromPalette, nt as associateSeriesWithAxis, oa as mappingToExists, oi as Line, on as box, ot as eachSeriesOnAxisOnKey, pa as removeDuplicates, pn as getLayoutRect, pr as setLabelStyle, pt as determineAxisType, q as clear$1, qa as parsePercent, qi as defaultEmphasis, qn as SortOrderComparator, qr as traverseUpdateZ, qt as buildTooltipMarkup, ra as makeInner, ri as LinearGradient, rn as ComponentModel, ro as __extends, s as scaleCalcNiceDirectly, sa as normalizeToArray, si as Polyline, sn as copyLayoutParams, ta as isNameSpecified, tn as normalizeTooltipFormatResult, tt as calcBandWidth, ui as Sector, un as getBoxLayoutParams, ur as getFont, va as error, vr as calcZ2Range, wi as setAsHighDownDispatcher, wn as normalizeCssArray, xa as throwError, xn as formatTpl, xr as createIcon, yi as enterBlur, yn as convertToColorString, za as mathFloor, zi as ListIterator } from "./parseGeoJson-Ci-yvLWi.js";
-import { $n as map, Bn as isArrayLike, C as Group$2, Cn as assert, D as Rect$1, Dn as createHashMap, Fn as find, Gn as isNumber, H as Displayable, Hn as isFunction, In as hasOwn, It as parsePercent$1, Jn as isString, Kn as isObject, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, Mn as eqNaN, Nn as extend, O as subPixelOptimize, On as curry$1, Pn as filter, Pt as getBoundingRect, Qn as logError, Rt as boundingRectApplyTransform, Sn as env, Tn as clone$1, Vn as isDom, Wt as Point, Zn as keys, _ as normalizeEvent, b as transformLocalCoord, dn as create$1, dr as trim$1, er as merge, gn as rotate, gt as parse, h as addEventListener, hn as mul, j as ZRImage, jn as each$8, kn as defaults, mt as modifyAlpha, nr as mixin, on as set, or as retrieve, pn as invert, qn as isRegExp, rr as noop, sr as retrieve2, tr as mergeAll, v as stop, vn as translate, vt as stringify, w as ZRText, wn as bind$1, x as transformLocalCoordClear, y as encodeHTML, zn as isArray$1 } from "./graphic-P50KwJSA.js";
-import { Ct as SymbolDraw, G as install$11, H as viewCoordSysSetViewRect, J as AxisView, K as rectCoordAxisBuildSplitArea, L as viewCoordSysCopyBoundingRect, Q as axisModelCreator, R as viewCoordSysCopyOverallMatrix, U as RoamController, V as viewCoordSysSetBoundingRect, W as install$21, X as getAxisInfo$1, Y as collect, Z as makeKey, a as isTransitionAll, bt as isCoordinateSystemType, c as makeLinearBrushOtherExtent, ct as getCartesianAxisHashKey, d as BrushController, dt as AxisBuilder, f as sliderMove, ft as getAxisBreakHelper, gt as convertFromEC4CompatibleStyle, h as LineDraw, i as applyUpdateTransition, it as createBandWidthBasedAxisContainShapeHandler, j as View, l as makeRectIsTargetByCursor, m as injectThumbnailBridge, n as stopPreviousKeyframeAnimationAndRestore, nt as getStartValue, o as updateLeaveTo, q as rectCoordAxisHandleRemove, r as applyLeaveTransition, rt as requireAxisStatisticsForBaseBar, s as install$19, st as makeAxisStatKey2, t as applyKeyframeAnimation, u as makeRectPanelClipPath, ut as layout$1, v as VisualMapping, vt as isEC4CompatibleStyle, y as install$8, z as viewCoordSysCopyTrans } from "./customGraphicKeyframeAnimation-DJvO0oDn.js";
-// web/pages/palimpsest/node_modules/echarts/lib/coord/single/AxisModel.js
+import { $i as initExtentForUnion, $r as updateProps$1, $t as disableTransformOptionMerge, Aa as getPrecision, Ar as getTransform, B as findEventDispatcher, Ba as mathMax$1, Bi as MULTIPLE_REFERRING, Bn as injectCoordSysByOption, Bt as createSymbol, Ci as leaveEmphasis, Di as setStatesStylesFromModel, Dn as format, Dt as OrdinalScale, Ea as getAcceptableTickPrecision, En as windowOpen, Ft as isTimeScale, G as registerInternalOptionCreator, Gi as createSimpleOverallStageHandler, Gn as SeriesData, Gr as transformDirection, H as getVisualFromData, Ha as mathPI, Hi as clearTmpModel, Hn as simpleCoordSysInjectionProvider, Hr as setTooltipConfig, Ht as normalizeSymbolSize, Ia as linearMap$2, In as getStackedDimension, J as createOrUpdate, Ja as parsePositionSizeOption, Ji as ensureExtentAscSimply, Jn as createFilterComparator, Jt as createTooltipMarkup, Ka as parseDate, Ki as createSimpleOverallStageHandler2, Kt as TooltipMarkupStyleCreator, La as mathAbs, Li as getECData, Ln as isDimensionStacked, Lr as mergePath, Lt as OrdinalMeta, Ma as isNullableNumberFinite, Mi as SERIES_LAYOUT_BY_COLUMN, Mr as groupTransition, Nn as getUID, Oi as toggleHoverEmphasis, Pn as inheritDefaultOption, Pr as linePolygonIntersect, Pt as isOrdinalScale, Q as scaleRawExtentInfoCreate, Qa as reformIntervals, Qt as SourceManager, R as createOrUpdatePatternFromDecal, Ra as mathCeil, S as registerAction, Sa as warn, Si as leaveBlur, Sn as formatTplSimple, Ta as asc$1, Tn as toCamelCase, Tr as expandOrShrinkRect, U as setItemVisualFromData, Ui as compressBatches, Ut as symbolBuildProxies, V as getItemVisualFromData, Va as mathMin$1, Vi as SINGLE_REFERRING, Vr as retrieveZInfo, Vt as normalizeSymbolOffset, W as ComponentView, Wi as convertOptionIdName, Wr as subPixelOptimizeLine, Xn as parseDataValue, Yi as getDataItemValue, Yn as getRawValueParser, Yt as getPaddingFromTooltipModel, Z as registerAxisContainShapeHandler, Zi as getTooltipRenderMode, Zt as tokens, _i as enableHoverEmphasis, _r as applyTransform, _t as isAxisOnBand, a as scaleCalcNice, ar as Model, ba as makePrintable, bi as enterEmphasis, c as AxisModelCommonMixin, ca as parseFinder$1, ci as Polygon, cn as createBoxLayoutReference, da as queryDataIndex, dr as getLabelStatesModels, en as DataFormatMixin, eo as round$1, et as Axis, fa as queryReferringComponents, fi as Circle, fn as getLayoutParams, ft as createScaleByModel, ga as deprecateLog, gn as sizeCalculable, gr as XY$2, gt as getTickValueOutermost, hn as positionElement, hr as WH$2, i as contain, ia as makeInternalComponentId, in as LOCATION_PARAMS, ir as DataDiffer, it as eachAxisOnKey, jn as getLocaleModel, jr as graphic_exports, kr as getShapeClass, l as use, la as preParseFinder, li as Ring, lr as createTextStyle, lt as getCachePerECPrepare, mn as mergeLayoutParam, mt as getAxisRawValue, na as makeCallOnlyOnce, nn as getDecalFromPalette, nt as associateSeriesWithAxis, oa as mappingToExists, oi as Line, on as box, ot as eachSeriesOnAxisOnKey, pa as removeDuplicates, pn as getLayoutRect, pr as setLabelStyle, pt as determineAxisType, q as clear$1, qa as parsePercent, qi as defaultEmphasis, qn as SortOrderComparator, qr as traverseUpdateZ, qt as buildTooltipMarkup, ra as makeInner, ri as LinearGradient, rn as ComponentModel, ro as __extends, s as scaleCalcNiceDirectly, sa as normalizeToArray, si as Polyline, sn as copyLayoutParams, ta as isNameSpecified, tn as normalizeTooltipFormatResult, tt as calcBandWidth, ui as Sector, un as getBoxLayoutParams, ur as getFont, va as error, vr as calcZ2Range, wi as setAsHighDownDispatcher, wn as normalizeCssArray, xa as throwError, xn as formatTpl, xr as createIcon, yi as enterBlur, yn as convertToColorString, za as mathFloor, zi as ListIterator } from "./parseGeoJson-B1CXyAKF.js";
+import { $n as map, Bn as isArrayLike, C as Group$2, Cn as assert, D as Rect$1, Dn as createHashMap, Fn as find, Gn as isNumber, H as Displayable, Hn as isFunction, In as hasOwn, It as parsePercent$1, Jn as isString, Kn as isObject, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, Mn as eqNaN, Nn as extend, O as subPixelOptimize, On as curry$1, Pn as filter, Pt as getBoundingRect, Qn as logError, Rt as boundingRectApplyTransform, Sn as env, Tn as clone$1, Vn as isDom, Wt as Point, Zn as keys, _ as normalizeEvent, b as transformLocalCoord, dn as create$1, dr as trim$1, er as merge, gn as rotate, gt as parse, h as addEventListener, hn as mul, j as ZRImage, jn as each$8, kn as defaults, mt as modifyAlpha, nr as mixin, on as set, or as retrieve, pn as invert, qn as isRegExp, rr as noop, sr as retrieve2, tr as mergeAll, v as stop, vn as translate, vt as stringify, w as ZRText, wn as bind$1, x as transformLocalCoordClear, y as encodeHTML, zn as isArray$1 } from "./graphic-BMB1imhg.js";
+import { Ct as SymbolDraw, G as install$11, H as viewCoordSysSetViewRect, J as AxisView, K as rectCoordAxisBuildSplitArea, L as viewCoordSysCopyBoundingRect, Q as axisModelCreator, R as viewCoordSysCopyOverallMatrix, U as RoamController, V as viewCoordSysSetBoundingRect, W as install$21, X as getAxisInfo$1, Y as collect, Z as makeKey, a as isTransitionAll, bt as isCoordinateSystemType, c as makeLinearBrushOtherExtent, ct as getCartesianAxisHashKey, d as BrushController, dt as AxisBuilder, f as sliderMove, ft as getAxisBreakHelper, gt as convertFromEC4CompatibleStyle, h as LineDraw, i as applyUpdateTransition, it as createBandWidthBasedAxisContainShapeHandler, j as View, l as makeRectIsTargetByCursor, m as injectThumbnailBridge, n as stopPreviousKeyframeAnimationAndRestore, nt as getStartValue, o as updateLeaveTo, q as rectCoordAxisHandleRemove, r as applyLeaveTransition, rt as requireAxisStatisticsForBaseBar, s as install$19, st as makeAxisStatKey2, t as applyKeyframeAnimation, u as makeRectPanelClipPath, ut as layout$1, v as VisualMapping, vt as isEC4CompatibleStyle, y as install$8, z as viewCoordSysCopyTrans } from "./customGraphicKeyframeAnimation-CBcVzGTX.js";
+// node_modules/echarts/lib/coord/single/AxisModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -58,7 +58,7 @@ var SingleAxisModel = function(_super) {
 	return SingleAxisModel;
 }(ComponentModel);
 mixin(SingleAxisModel, AxisModelCommonMixin.prototype);
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/BaseAxisPointer.js
+// node_modules/echarts/lib/component/axisPointer/BaseAxisPointer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -356,7 +356,7 @@ function updateMandatoryProps(group, axisPointerModel, silent) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/viewHelper.js
+// node_modules/echarts/lib/component/axisPointer/viewHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -502,7 +502,7 @@ function calcAxisPointerShadowBandWidth(axis, seriesDataIndices, ecModel) {
 function calcAxisPointerShadowEnds(val, axisExtent, bandWidth) {
 	return [mathMax$1(mathMin$1(axisExtent[0], axisExtent[1]), val - bandWidth / 2), mathMin$1(val + bandWidth / 2, mathMax$1(axisExtent[0], axisExtent[1]))];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/CartesianAxisPointer.js
+// node_modules/echarts/lib/component/axisPointer/CartesianAxisPointer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -595,7 +595,7 @@ var pointerShapeBuilder$2 = {
 function getAxisDimIndex(axis) {
 	return axis.dim === "x" ? 0 : 1;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/AxisPointerModel.js
+// node_modules/echarts/lib/component/axisPointer/AxisPointerModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -653,7 +653,7 @@ var AxisPointerModel = function(_super) {
 	};
 	return AxisPointerModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/globalListener.js
+// node_modules/echarts/lib/component/axisPointer/globalListener.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -724,7 +724,7 @@ function unregister(key, api) {
 	var zr = api.getZr();
 	if ((inner$9(zr).records || {})[key]) inner$9(zr).records[key] = null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/AxisPointerView.js
+// node_modules/echarts/lib/component/axisPointer/AxisPointerView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -756,7 +756,7 @@ var AxisPointerView = function(_super) {
 	AxisPointerView.type = "axisPointer";
 	return AxisPointerView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/findPointFromSeries.js
+// node_modules/echarts/lib/component/axisPointer/findPointFromSeries.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -800,7 +800,7 @@ function findPointFromSeries(finder, ecModel) {
 		el
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/axisTrigger.js
+// node_modules/echarts/lib/component/axisPointer/axisTrigger.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1059,7 +1059,7 @@ function makeMapperParam(axisInfo) {
 function illegalPoint(point) {
 	return !point || point[0] == null || isNaN(point[0]) || point[1] == null || isNaN(point[1]);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/install.js
+// node_modules/echarts/lib/component/axisPointer/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1083,7 +1083,7 @@ function install$1(registers) {
 		update: ":updateAxisPointer"
 	}, axisTrigger);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/grid/install.js
+// node_modules/echarts/lib/component/grid/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1091,7 +1091,7 @@ function install$10(registers) {
 	use(install$11);
 	use(install$1);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/PolarAxisPointer.js
+// node_modules/echarts/lib/component/axisPointer/PolarAxisPointer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1183,7 +1183,7 @@ var pointerShapeBuilder$1 = {
 		};
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/PolarModel.js
+// node_modules/echarts/lib/coord/polar/PolarModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1212,7 +1212,7 @@ var PolarModel = function(_super) {
 	};
 	return PolarModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/AxisModel.js
+// node_modules/echarts/lib/coord/polar/AxisModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1248,7 +1248,7 @@ var RadiusAxisModel = function(_super) {
 	RadiusAxisModel.type = "radiusAxis";
 	return RadiusAxisModel;
 }(PolarAxisModel);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/RadiusAxis.js
+// node_modules/echarts/lib/coord/polar/RadiusAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1264,7 +1264,7 @@ var RadiusAxis = function(_super) {
 }(Axis);
 RadiusAxis.prototype.dataToRadius = Axis.prototype.dataToCoord;
 RadiusAxis.prototype.radiusToData = Axis.prototype.coordToData;
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/AngleAxis.js
+// node_modules/echarts/lib/coord/polar/AngleAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1312,7 +1312,7 @@ var AngleAxis = function(_super) {
 }(Axis);
 AngleAxis.prototype.dataToAngle = Axis.prototype.dataToCoord;
 AngleAxis.prototype.angleToData = Axis.prototype.coordToData;
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/Polar.js
+// node_modules/echarts/lib/coord/polar/Polar.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1482,7 +1482,7 @@ function getCoordSys$3(finder) {
 	var polarModel = finder.polarModel;
 	return polarModel && polarModel.coordinateSystem || seriesModel && seriesModel.coordinateSystem;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/polar/polarCreator.js
+// node_modules/echarts/lib/coord/polar/polarCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1573,7 +1573,7 @@ var polarCreator = {
 		return polarList;
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/AngleAxisView.js
+// node_modules/echarts/lib/component/axis/AngleAxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1820,7 +1820,7 @@ var angelAxisElementsBuilders = {
 		}));
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/RadiusAxisView.js
+// node_modules/echarts/lib/component/axis/RadiusAxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1951,7 +1951,7 @@ function layoutAxis(polar, radiusAxisModel, axisAngle) {
 		z2: 1
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/layout/barPolar.js
+// node_modules/echarts/lib/layout/barPolar.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2118,7 +2118,7 @@ function registerBarPolarAxisHandlers(registers, seriesType) {
 		registerAxisContainShapeHandler(axisStatKey, createBandWidthBasedAxisContainShapeHandler(axisStatKey));
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/polar/install.js
+// node_modules/echarts/lib/component/polar/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2153,7 +2153,7 @@ function install$20(registers) {
 	registers.registerLayout(barLayoutPolarStageHandler);
 	registerBarPolarAxisHandlers(registers, "bar");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/single/singleAxisHelper.js
+// node_modules/echarts/lib/coord/single/singleAxisHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2199,7 +2199,7 @@ function layout(axisModel, opt) {
 	layout.z2 = 1;
 	return layout;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/axis/SingleAxisView.js
+// node_modules/echarts/lib/component/axis/SingleAxisView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2300,7 +2300,7 @@ var axisElementBuilders = {
 		if (axisBreakHelper && scale.type !== "ordinal") axisBreakHelper.rectCoordBuildBreakAxis(group, axisView, axisModel, axisModel.coordinateSystem.getRect(), api);
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/coord/single/SingleAxis.js
+// node_modules/echarts/lib/coord/single/SingleAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2324,7 +2324,7 @@ var SingleAxis = function(_super) {
 	};
 	return SingleAxis;
 }(Axis);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/single/Single.js
+// node_modules/echarts/lib/coord/single/Single.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2468,7 +2468,7 @@ function getCoordSys$2(finder) {
 	var singleModel = finder.singleAxisModel;
 	return singleModel && singleModel.coordinateSystem || seriesModel && seriesModel.coordinateSystem;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/single/singleCreator.js
+// node_modules/echarts/lib/coord/single/singleCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2500,7 +2500,7 @@ var singleCreator = {
 	create,
 	dimensions: singleDimensions
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/axisPointer/SingleAxisPointer.js
+// node_modules/echarts/lib/component/axisPointer/SingleAxisPointer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2595,7 +2595,7 @@ function getGlobalExtent(coordSys, dimIndex) {
 	var rect = coordSys.getRect();
 	return [rect[XY$1[dimIndex]], rect[XY$1[dimIndex]] + rect[WH$1[dimIndex]]];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/singleAxis/install.js
+// node_modules/echarts/lib/component/singleAxis/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2618,7 +2618,7 @@ function install$22(registers) {
 	axisModelCreator(registers, "single", SingleAxisModel, SingleAxisModel.defaultOption);
 	registers.registerCoordinateSystem("single", singleCreator);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/calendar/CalendarModel.js
+// node_modules/echarts/lib/coord/calendar/CalendarModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2711,7 +2711,7 @@ function mergeAndNormalizeLayoutParams$1(target, raw) {
 		ignoreSize
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/calendar/CalendarView.js
+// node_modules/echarts/lib/component/calendar/CalendarView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2992,7 +2992,7 @@ var CalendarView = function(_super) {
 	CalendarView.type = "calendar";
 	return CalendarView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/calendar/Calendar.js
+// node_modules/echarts/lib/coord/calendar/Calendar.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3296,7 +3296,7 @@ function getCoordSys$1(finder) {
 	var seriesModel = finder.seriesModel;
 	return calendarModel ? calendarModel.coordinateSystem : seriesModel ? seriesModel.coordinateSystem : null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/calendar/install.js
+// node_modules/echarts/lib/component/calendar/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3305,7 +3305,7 @@ function install$3(registers) {
 	registers.registerComponentView(CalendarView);
 	registers.registerCoordinateSystem("calendar", Calendar);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/matrix/matrixCoordHelper.js
+// node_modules/echarts/lib/coord/matrix/matrixCoordHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3475,7 +3475,7 @@ function createNaNRectLike() {
 		height: NaN
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/matrix/MatrixDim.js
+// node_modules/echarts/lib/coord/matrix/MatrixDim.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3731,7 +3731,7 @@ function createUniqueValueGenerator(dim) {
 		ensureValueUnique
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/matrix/MatrixBodyCorner.js
+// node_modules/echarts/lib/coord/matrix/MatrixBodyCorner.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3880,7 +3880,7 @@ var _tmpERBCMLocator = [];
 function makeCellMapKey(x, y) {
 	return x + "|" + y;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/matrix/MatrixModel.js
+// node_modules/echarts/lib/coord/matrix/MatrixModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3983,7 +3983,7 @@ var MatrixDimensionModel = function(_super) {
 	};
 	return MatrixDimensionModel;
 }(Model);
-// web/pages/palimpsest/node_modules/echarts/lib/component/matrix/MatrixView.js
+// node_modules/echarts/lib/component/matrix/MatrixView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4228,7 +4228,7 @@ function createMatrixLine(shape, style, z2) {
 		z2
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/matrix/Matrix.js
+// node_modules/echarts/lib/coord/matrix/Matrix.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4575,7 +4575,7 @@ function isCoordInLayoutInfo(coord, cell) {
 function isCoordInRect(coord, rect, dimIdx) {
 	return rect[XY$2[dimIdx]] <= coord && coord <= rect[XY$2[dimIdx]] + rect[WH$2[dimIdx]];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/matrix/install.js
+// node_modules/echarts/lib/component/matrix/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4584,7 +4584,7 @@ function install$18(registers) {
 	registers.registerComponentView(MatrixView);
 	registers.registerCoordinateSystem("matrix", Matrix);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/graphic/GraphicModel.js
+// node_modules/echarts/lib/component/graphic/GraphicModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4728,7 +4728,7 @@ var GraphicComponentModel = function(_super) {
 	GraphicComponentModel.defaultOption = { elements: [] };
 	return GraphicComponentModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/graphic/GraphicView.js
+// node_modules/echarts/lib/component/graphic/GraphicView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4991,7 +4991,7 @@ function setEventData(el, graphicModel, elOption) {
 	};
 	if (eventData) eventData.info = elOption.info;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/graphic/install.js
+// node_modules/echarts/lib/component/graphic/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5006,7 +5006,7 @@ function install$9(registers) {
 		} else if (graphicOption && !graphicOption.elements) option.graphic = [{ elements: [graphicOption] }];
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/helper.js
+// node_modules/echarts/lib/component/dataZoom/helper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5142,7 +5142,7 @@ function getAlignTo(dataZoomModel, axisProxy) {
 	var alignToAxis = axisProxy.getAxisModel().axis.__alignTo;
 	return alignToAxis && dataZoomModel.getAxisProxy(alignToAxis.dim, alignToAxis.model.componentIndex) ? getAxisProxyFromModel(alignToAxis.model) : null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/DataZoomModel.js
+// node_modules/echarts/lib/component/dataZoom/DataZoomModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5464,7 +5464,7 @@ function retrieveRawOption(option) {
 	});
 	return ret;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/SelectZoomModel.js
+// node_modules/echarts/lib/component/dataZoom/SelectZoomModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5478,7 +5478,7 @@ var SelectDataZoomModel = function(_super) {
 	SelectDataZoomModel.type = "dataZoom.select";
 	return SelectDataZoomModel;
 }(DataZoomModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/DataZoomView.js
+// node_modules/echarts/lib/component/dataZoom/DataZoomView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5497,7 +5497,7 @@ var DataZoomView = function(_super) {
 	DataZoomView.type = "dataZoom";
 	return DataZoomView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/SelectZoomView.js
+// node_modules/echarts/lib/component/dataZoom/SelectZoomView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5511,7 +5511,7 @@ var SelectDataZoomView = function(_super) {
 	SelectDataZoomView.type = "dataZoom.select";
 	return SelectDataZoomView;
 }(DataZoomView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/AxisProxy.js
+// node_modules/echarts/lib/component/dataZoom/AxisProxy.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5717,7 +5717,7 @@ var AxisProxy = function() {
 	};
 	return AxisProxy;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/dataZoomProcessor.js
+// node_modules/echarts/lib/component/dataZoom/dataZoomProcessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5777,7 +5777,7 @@ var dataZoomProcessor = {
 		});
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/dataZoomAction.js
+// node_modules/echarts/lib/component/dataZoom/dataZoomAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5794,7 +5794,7 @@ function installDataZoomAction(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/installCommon.js
+// node_modules/echarts/lib/component/dataZoom/installCommon.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5808,7 +5808,7 @@ function installCommon$1(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/installDataZoomSelect.js
+// node_modules/echarts/lib/component/dataZoom/installDataZoomSelect.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5817,7 +5817,7 @@ function install$32(registers) {
 	registers.registerComponentView(SelectDataZoomView);
 	installCommon$1(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/featureManager.js
+// node_modules/echarts/lib/component/toolbox/featureManager.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5832,7 +5832,7 @@ function registerFeature(name, ctor) {
 function getFeature(name) {
 	return features[name];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/ToolboxModel.js
+// node_modules/echarts/lib/component/toolbox/ToolboxModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5898,7 +5898,7 @@ var ToolboxModel = function(_super) {
 	};
 	return ToolboxModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/listComponent.js
+// node_modules/echarts/lib/component/helper/listComponent.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5919,7 +5919,7 @@ function makeBackground(rect, componentModel) {
 		z2: -1
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/ToolboxView.js
+// node_modules/echarts/lib/component/toolbox/ToolboxView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6109,7 +6109,7 @@ function isUserFeatureName(featureName) {
 function isTooltipFeature(feature) {
 	return feature instanceof ToolboxFeature;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/SaveAsImage.js
+// node_modules/echarts/lib/component/toolbox/feature/SaveAsImage.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6196,7 +6196,7 @@ var SaveAsImage = function(_super) {
 	};
 	return SaveAsImage;
 }(ToolboxFeature);
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/MagicType.js
+// node_modules/echarts/lib/component/toolbox/feature/MagicType.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6327,7 +6327,7 @@ registerAction({
 }, function(payload, ecModel) {
 	ecModel.mergeOption(payload.newOption);
 });
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/DataView.js
+// node_modules/echarts/lib/component/toolbox/feature/DataView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6658,7 +6658,7 @@ registerAction({
 	});
 	ecModel.mergeOption(defaults({ series: newSeriesOptList }, payload.newOption));
 });
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/history.js
+// node_modules/echarts/lib/component/dataZoom/history.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6722,7 +6722,7 @@ function getStoreSnapshots(ecModel) {
 	if (!store.snapshots) store.snapshots = [{}];
 	return store.snapshots;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/Restore.js
+// node_modules/echarts/lib/component/toolbox/feature/Restore.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6758,7 +6758,7 @@ registerAction({
 }, function(payload, ecModel) {
 	ecModel.resetOption("recreate");
 });
-// web/pages/palimpsest/node_modules/echarts/lib/component/helper/BrushTargetManager.js
+// node_modules/echarts/lib/component/helper/BrushTargetManager.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7015,7 +7015,7 @@ function getScales(xyMinMaxCurr, xyMinMaxOrigin) {
 function getSize(xyMinMax) {
 	return xyMinMax ? [xyMinMax[0][1] - xyMinMax[0][0], xyMinMax[1][1] - xyMinMax[1][0]] : [NaN, NaN];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/DataZoom.js
+// node_modules/echarts/lib/component/toolbox/feature/DataZoom.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7188,7 +7188,7 @@ registerInternalOptionCreator("dataZoom", function(ecModel) {
 	}
 	return dzOptions;
 });
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/install.js
+// node_modules/echarts/lib/component/toolbox/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7202,7 +7202,7 @@ function install$26(registers) {
 	registerFeature("restore", RestoreOption);
 	use(install$32);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/TooltipModel.js
+// node_modules/echarts/lib/component/tooltip/TooltipModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7259,7 +7259,7 @@ var TooltipModel = function(_super) {
 	};
 	return TooltipModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/helper.js
+// node_modules/echarts/lib/component/tooltip/helper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7297,7 +7297,7 @@ function getComputedStyle(el, style) {
 	var stl = el.currentStyle || document.defaultView && document.defaultView.getComputedStyle(el);
 	return stl ? style ? stl[style] : stl : null;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/TooltipHTMLContent.js
+// node_modules/echarts/lib/component/tooltip/TooltipHTMLContent.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7598,7 +7598,7 @@ var TooltipHTMLContent = function() {
 	};
 	return TooltipHTMLContent;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/TooltipRichContent.js
+// node_modules/echarts/lib/component/tooltip/TooltipRichContent.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7759,7 +7759,7 @@ function makeStyleCoord(out, zr, zrX, zrY) {
 	out[2] = out[0] / zr.getWidth();
 	out[3] = out[1] / zr.getHeight();
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/TooltipView.js
+// node_modules/echarts/lib/component/tooltip/TooltipView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8355,7 +8355,7 @@ function findComponentReference(payload, ecModel, api) {
 		el
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/install.js
+// node_modules/echarts/lib/component/tooltip/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8382,7 +8382,7 @@ function install$27(registers) {
 		update: "tooltip:manuallyHideTip"
 	}, noop);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/preprocessor.js
+// node_modules/echarts/lib/component/brush/preprocessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8415,7 +8415,7 @@ function brushPreprocessor(option, isNew) {
 	}, null);
 	if (isNew && !brushTypes.length) brushTypes.push.apply(brushTypes, DEFAULT_TOOLBOX_BTNS);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/visualSolution.js
+// node_modules/echarts/lib/visual/visualSolution.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8536,7 +8536,7 @@ function incrementalApplyVisual(stateList, visualMappings, getValueState, dim) {
 		}
 	} };
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/selector.js
+// node_modules/echarts/lib/component/brush/selector.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8603,7 +8603,7 @@ function getLineSelectors(xyIndex) {
 function inLineRange(p, range) {
 	return range[0] <= p && p <= range[1];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/visualEncoding.js
+// node_modules/echarts/lib/component/brush/visualEncoding.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8769,7 +8769,7 @@ var boundingRectBuilders = {
 function getBoundingRectFromMinMax(minMax) {
 	return new BoundingRect(minMax[0][0], minMax[1][0], minMax[0][1] - minMax[0][0], minMax[1][1] - minMax[1][0]);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/BrushView.js
+// node_modules/echarts/lib/component/brush/BrushView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8825,7 +8825,7 @@ var BrushView = function(_super) {
 	BrushView.type = "brush";
 	return BrushView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/BrushModel.js
+// node_modules/echarts/lib/component/brush/BrushModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8909,7 +8909,7 @@ function generateBrushOption(option, brushOption) {
 		z: option.z
 	}, brushOption, true);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/toolbox/feature/Brush.js
+// node_modules/echarts/lib/component/toolbox/feature/Brush.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8996,7 +8996,7 @@ var BrushFeature = function(_super) {
 	};
 	return BrushFeature;
 }(ToolboxFeature);
-// web/pages/palimpsest/node_modules/echarts/lib/component/brush/install.js
+// node_modules/echarts/lib/component/brush/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9050,7 +9050,7 @@ function install$2(registers) {
 	}, noop);
 	registerFeature("brush", BrushFeature);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/title/install.js
+// node_modules/echarts/lib/component/title/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9195,7 +9195,7 @@ function install$25(registers) {
 	registers.registerComponentModel(TitleModel);
 	registers.registerComponentView(TitleView);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/TimelineModel.js
+// node_modules/echarts/lib/component/timeline/TimelineModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9321,7 +9321,7 @@ var TimelineModel = function(_super) {
 	};
 	return TimelineModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/SliderTimelineModel.js
+// node_modules/echarts/lib/component/timeline/SliderTimelineModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9416,7 +9416,7 @@ var SliderTimelineModel = function(_super) {
 	return SliderTimelineModel;
 }(TimelineModel);
 mixin(SliderTimelineModel, DataFormatMixin.prototype);
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/TimelineView.js
+// node_modules/echarts/lib/component/timeline/TimelineView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9430,7 +9430,7 @@ var TimelineView = function(_super) {
 	TimelineView.type = "timeline";
 	return TimelineView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/TimelineAxis.js
+// node_modules/echarts/lib/component/timeline/TimelineAxis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9458,7 +9458,7 @@ var TimelineAxis = function(_super) {
 	};
 	return TimelineAxis;
 }(Axis);
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/SliderTimelineView.js
+// node_modules/echarts/lib/component/timeline/SliderTimelineView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9961,7 +9961,7 @@ function pointerMoveTo(pointer, progressLine, dataIndex, axis, timelineModel, no
 		progressLine && progressLine.animateTo({ shape: { x2: toCoord } }, animationCfg);
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/timelineAction.js
+// node_modules/echarts/lib/component/timeline/timelineAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9995,7 +9995,7 @@ function installTimelineAction(registers) {
 		if (timelineModel && payload.playState != null) timelineModel.setPlayState(payload.playState);
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/preprocessor.js
+// node_modules/echarts/lib/component/timeline/preprocessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10054,7 +10054,7 @@ function transferItem(opt) {
 function has$1(obj, attr) {
 	return obj.hasOwnProperty(attr);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/timeline/install.js
+// node_modules/echarts/lib/component/timeline/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10067,7 +10067,7 @@ function install$24(registers) {
 	installTimelineAction(registers);
 	registers.registerPreprocessor(timelinePreprocessor);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/checkMarkerInSeries.js
+// node_modules/echarts/lib/component/marker/checkMarkerInSeries.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10077,7 +10077,7 @@ function checkMarkerInSeries(seriesOpts, markerType) {
 	for (var idx = 0; idx < seriesOptArr.length; idx++) if (seriesOptArr[idx] && seriesOptArr[idx][markerType]) return true;
 	return false;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkerModel.js
+// node_modules/echarts/lib/component/marker/MarkerModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10188,7 +10188,7 @@ var MarkerModel = function(_super) {
 	return MarkerModel;
 }(ComponentModel);
 mixin(MarkerModel, DataFormatMixin.prototype);
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkPointModel.js
+// node_modules/echarts/lib/component/marker/MarkPointModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10217,7 +10217,7 @@ var MarkPointModel = function(_super) {
 	};
 	return MarkPointModel;
 }(MarkerModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/markerHelper.js
+// node_modules/echarts/lib/component/marker/markerHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10331,7 +10331,7 @@ function numCalculate(data, valueDataDim, type) {
 	} else if (type === "median") return data.getMedian(valueDataDim);
 	else return data.getDataExtent(valueDataDim)[type === "max" ? 1 : 0];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkerView.js
+// node_modules/echarts/lib/component/marker/MarkerView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10386,7 +10386,7 @@ function updateZ$1(ecModel, markerGroupMap, type) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkPointView.js
+// node_modules/echarts/lib/component/marker/MarkPointView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10505,7 +10505,7 @@ function createData(coordSys, seriesModel, mpModel) {
 	mpData.initData(dataOpt, null, dimValueGetter);
 	return mpData;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/installMarkPoint.js
+// node_modules/echarts/lib/component/marker/installMarkPoint.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10516,7 +10516,7 @@ function install$17(registers) {
 		if (checkMarkerInSeries(opt.series, "markPoint")) opt.markPoint = opt.markPoint || {};
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkLineModel.js
+// node_modules/echarts/lib/component/marker/MarkLineModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10552,7 +10552,7 @@ var MarkLineModel = function(_super) {
 	};
 	return MarkLineModel;
 }(MarkerModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkLineView.js
+// node_modules/echarts/lib/component/marker/MarkLineView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10786,7 +10786,7 @@ function createList$1(coordSys, seriesModel, mlModel) {
 		line: lineData
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/installMarkLine.js
+// node_modules/echarts/lib/component/marker/installMarkLine.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10797,7 +10797,7 @@ function install$16(registers) {
 		if (checkMarkerInSeries(opt.series, "markLine")) opt.markLine = opt.markLine || {};
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkAreaModel.js
+// node_modules/echarts/lib/component/marker/MarkAreaModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10828,7 +10828,7 @@ var MarkAreaModel = function(_super) {
 	};
 	return MarkAreaModel;
 }(MarkerModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/MarkAreaView.js
+// node_modules/echarts/lib/component/marker/MarkAreaView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11081,7 +11081,7 @@ function createList(coordSys, seriesModel, maModel) {
 	areaData.hasItemOption = true;
 	return areaData;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/marker/installMarkArea.js
+// node_modules/echarts/lib/component/marker/installMarkArea.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11092,7 +11092,7 @@ function install$15(registers) {
 		if (checkMarkerInSeries(opt.series, "markArea")) opt.markArea = opt.markArea || {};
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/LegendModel.js
+// node_modules/echarts/lib/component/legend/LegendModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11319,7 +11319,7 @@ var LegendModel = function(_super) {
 	};
 	return LegendModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/LegendView.js
+// node_modules/echarts/lib/component/legend/LegendView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11709,7 +11709,7 @@ function dispatchDownplayAction(seriesName, dataName, api, excludeSeriesId) {
 		excludeSeriesId
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/legendAction.js
+// node_modules/echarts/lib/component/legend/legendAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11778,7 +11778,7 @@ function installLegendAction(registers) {
 	*/
 	registers.registerAction("legendUnSelect", "legendunselected", curry$1(legendSelectActionHandler, "unSelect"));
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/legendFilter.js
+// node_modules/echarts/lib/component/legend/legendFilter.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11790,7 +11790,7 @@ function legendFilter(ecModel) {
 		return true;
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/installLegendPlain.js
+// node_modules/echarts/lib/component/legend/installLegendPlain.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11803,7 +11803,7 @@ function install$13(registers) {
 	});
 	installLegendAction(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/ScrollableLegendModel.js
+// node_modules/echarts/lib/component/legend/ScrollableLegendModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11860,7 +11860,7 @@ function mergeAndNormalizeLayoutParams(legendModel, target, raw) {
 		ignoreSize: !!ignoreSize
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/ScrollableLegendView.js
+// node_modules/echarts/lib/component/legend/ScrollableLegendView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12127,7 +12127,7 @@ var ScrollableLegendView = function(_super) {
 	ScrollableLegendView.type = "legend.scroll";
 	return ScrollableLegendView;
 }(LegendView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/scrollableLegendAction.js
+// node_modules/echarts/lib/component/legend/scrollableLegendAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12149,7 +12149,7 @@ function installScrollableLegendAction(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/installLegendScroll.js
+// node_modules/echarts/lib/component/legend/installLegendScroll.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12159,7 +12159,7 @@ function install$14(registers) {
 	registers.registerComponentView(ScrollableLegendView);
 	installScrollableLegendAction(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/legend/install.js
+// node_modules/echarts/lib/component/legend/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12167,7 +12167,7 @@ function install$12(registers) {
 	use(install$13);
 	use(install$14);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/InsideZoomModel.js
+// node_modules/echarts/lib/component/dataZoom/InsideZoomModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12189,7 +12189,7 @@ var InsideZoomModel = function(_super) {
 	});
 	return InsideZoomModel;
 }(DataZoomModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/roams.js
+// node_modules/echarts/lib/component/dataZoom/roams.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12351,7 +12351,7 @@ function installDataZoomRoamProcessor(registers) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/InsideZoomView.js
+// node_modules/echarts/lib/component/dataZoom/InsideZoomView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12481,7 +12481,7 @@ var getDirectionInfo = {
 		return ret;
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/installDataZoomInside.js
+// node_modules/echarts/lib/component/dataZoom/installDataZoomInside.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12491,7 +12491,7 @@ function install$5(registers) {
 	registers.registerComponentView(InsideZoomView);
 	installDataZoomRoamProcessor(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/SliderZoomModel.js
+// node_modules/echarts/lib/component/dataZoom/SliderZoomModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12567,7 +12567,7 @@ var SliderZoomModel = function(_super) {
 	});
 	return SliderZoomModel;
 }(DataZoomModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/SliderZoomView.js
+// node_modules/echarts/lib/component/dataZoom/SliderZoomView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13268,7 +13268,7 @@ function getOtherDim(thisDim) {
 function getCursor$1(orient) {
 	return orient === "vertical" ? "ns-resize" : "ew-resize";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/installDataZoomSlider.js
+// node_modules/echarts/lib/component/dataZoom/installDataZoomSlider.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13277,7 +13277,7 @@ function install$6(registers) {
 	registers.registerComponentView(SliderZoomView);
 	installCommon$1(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataZoom/install.js
+// node_modules/echarts/lib/component/dataZoom/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13285,7 +13285,7 @@ function install$4(registers) {
 	use(install$5);
 	use(install$6);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/visualDefault.js
+// node_modules/echarts/lib/visual/visualDefault.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13338,7 +13338,7 @@ var defaultOption = {
 		inactive: [0, 0]
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/VisualMapModel.js
+// node_modules/echarts/lib/component/visualMap/VisualMapModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13658,7 +13658,7 @@ var VisualMapModel = function(_super) {
 	};
 	return VisualMapModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/ContinuousModel.js
+// node_modules/echarts/lib/component/visualMap/ContinuousModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13834,7 +13834,7 @@ function getColorStopValues(visualMapModel, valueState, dataExtent) {
 	stopValues.push(dataExtent[1]);
 	return stopValues;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/VisualMapView.js
+// node_modules/echarts/lib/component/visualMap/VisualMapView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13932,7 +13932,7 @@ var VisualMapView = function(_super) {
 	VisualMapView.type = "visualMap";
 	return VisualMapView;
 }(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/helper.js
+// node_modules/echarts/lib/component/visualMap/helper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13997,7 +13997,7 @@ function makeHighDownBatch(batch, visualMapModel) {
 	});
 	return batch;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/ContinuousView.js
+// node_modules/echarts/lib/component/visualMap/ContinuousView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14509,7 +14509,7 @@ function useHoverLinkOnHandle(visualMapModel) {
 function getCursor(orient) {
 	return orient === "vertical" ? "ns-resize" : "ew-resize";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/visualMapAction.js
+// node_modules/echarts/lib/component/visualMap/visualMapAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14526,7 +14526,7 @@ var visualMapActionHander = function(payload, ecModel) {
 		model.setSelected(payload.selected);
 	});
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/visualEncoding.js
+// node_modules/echarts/lib/component/visualMap/visualEncoding.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14579,7 +14579,7 @@ function getColorVisual(seriesModel, visualMapModel, value, valueState) {
 		resultVisual[key] = value;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/preprocessor.js
+// node_modules/echarts/lib/component/visualMap/preprocessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14610,7 +14610,7 @@ function visualMapPreprocessor(option) {
 function has(obj, name) {
 	return obj && obj.hasOwnProperty && obj.hasOwnProperty(name);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/installCommon.js
+// node_modules/echarts/lib/component/visualMap/installCommon.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14627,7 +14627,7 @@ function installCommon(registers) {
 	});
 	registers.registerPreprocessor(visualMapPreprocessor);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/installVisualMapContinuous.js
+// node_modules/echarts/lib/component/visualMap/installVisualMapContinuous.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14636,7 +14636,7 @@ function install$30(registers) {
 	registers.registerComponentView(ContinuousView);
 	installCommon(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/PiecewiseModel.js
+// node_modules/echarts/lib/component/visualMap/PiecewiseModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14961,7 +14961,7 @@ function normalizeReverse(thisOption, pieceList) {
 	var inverse = thisOption.inverse;
 	if (thisOption.orient === "vertical" ? !inverse : inverse) pieceList.reverse();
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/PiecewiseView.js
+// node_modules/echarts/lib/component/visualMap/PiecewiseView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15107,7 +15107,7 @@ var PiecewiseVisualMapView = function(_super) {
 	PiecewiseVisualMapView.type = "visualMap.piecewise";
 	return PiecewiseVisualMapView;
 }(VisualMapView);
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/installVisualMapPiecewise.js
+// node_modules/echarts/lib/component/visualMap/installVisualMapPiecewise.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15116,7 +15116,7 @@ function install$31(registers) {
 	registers.registerComponentView(PiecewiseVisualMapView);
 	installCommon(registers);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/visualMap/install.js
+// node_modules/echarts/lib/component/visualMap/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15124,7 +15124,7 @@ function install$29(registers) {
 	use(install$30);
 	use(install$31);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/thumbnail/ThumbnailBridgeImpl.js
+// node_modules/echarts/lib/component/thumbnail/ThumbnailBridgeImpl.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15162,7 +15162,7 @@ var ThumbnailBridgeImpl = function() {
 	};
 	return ThumbnailBridgeImpl;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/component/thumbnail/ThumbnailModel.js
+// node_modules/echarts/lib/component/thumbnail/ThumbnailModel.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15236,7 +15236,7 @@ var ThumbnailModel = function(_super) {
 	};
 	return ThumbnailModel;
 }(ComponentModel);
-// web/pages/palimpsest/node_modules/echarts/lib/component/thumbnail/ThumbnailView.js
+// node_modules/echarts/lib/component/thumbnail/ThumbnailView.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15430,7 +15430,7 @@ function updateZ(thumbnailModel, thumbnailView) {
 	var zInfo = retrieveZInfo(thumbnailModel);
 	traverseUpdateZ(thumbnailView.group, zInfo.z, zInfo.zlevel);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/thumbnail/install.js
+// node_modules/echarts/lib/component/thumbnail/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15438,7 +15438,7 @@ function install$23(registers) {
 	registers.registerComponentModel(ThumbnailModel);
 	registers.registerComponentView(ThumbnailView);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/aria.js
+// node_modules/echarts/lib/visual/aria.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15611,7 +15611,7 @@ function ariaVisual(ecModel, api) {
 		return typeNames[type] || typeNames.chart;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/aria/preprocessor.js
+// node_modules/echarts/lib/component/aria/preprocessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15629,7 +15629,7 @@ function ariaPreprocessor(option) {
 		if (aria[name] != null) aria.label[name] = aria[name];
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/aria/install.js
+// node_modules/echarts/lib/component/aria/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15637,7 +15637,7 @@ function install(registers) {
 	registers.registerPreprocessor(ariaPreprocessor);
 	registers.registerVisual(registers.PRIORITY.VISUAL.ARIA, ariaVisualStageHandler);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/conditionalExpression.js
+// node_modules/echarts/lib/util/conditionalExpression.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15794,7 +15794,7 @@ var ConditionalExpressionParsed = function() {
 function parseConditionalExpression(exprOption, getters) {
 	return new ConditionalExpressionParsed(exprOption, getters);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/transform/filterTransform.js
+// node_modules/echarts/lib/component/transform/filterTransform.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15831,7 +15831,7 @@ var filterTransform = {
 		return { data: resultData };
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/transform/sortTransform.js
+// node_modules/echarts/lib/component/transform/sortTransform.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15916,7 +15916,7 @@ var sortTransform = {
 		return { data: resultData };
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/transform/install.js
+// node_modules/echarts/lib/component/transform/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15924,7 +15924,7 @@ function install$28(registers) {
 	registers.registerTransform(filterTransform);
 	registers.registerTransform(sortTransform);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/component/dataset/install.js
+// node_modules/echarts/lib/component/dataset/install.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */

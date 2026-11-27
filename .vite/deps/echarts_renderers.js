@@ -1,5 +1,5 @@
-import { $ as getShadowKey, $n as map, An as disableUserSelect, Cn as assert, Dn as createHashMap, E as parseFontSize, Ft as getLineHeight, Gn as isNumber, Hn as isFunction, J as encodeBase64, Jn as isString, K as TEXT_ALIGN_TO_ANCHOR, Kn as isObject, Lt as BoundingRect, M as TSpan, N as DEFAULT_PATH_STYLE, Nn as extend, P as Path, Pn as filter, Q as getSRTTransformString, Qn as logError, S as CompoundPath, Sn as env, T as hasSeparateFont, Tn as clone, U as devicePixelRatio, Un as isGradientObject, W as Eventful, Wn as isImagePatternObject, X as getMatrixStr, Y as getIdURL, Z as getPathPrecision, Zn as keys, a as getLineDash, at as isPattern, c as getElementSSRData, ct as round4, er as merge, et as hasShadow, hr as platformApi, i as createCanvasPattern, it as isLinearGradient, j as ZRImage, jn as each, kt as copyTransform, n as brushLoopFinalize, nt as isGradient, o as getCanvasGradient, ot as isRadialGradient, p as requestAnimationFrame, pt as liftColor, q as adjustTextY, r as brushSingle, rr as noop, rt as isImagePattern, s as getSize, sr as retrieve2, st as normalizeColor, t as brush$1, tt as isAroundZero, xn as __extends, y as encodeHTML, yn as createOrUpdateImage, yt as createCubicEasingFunc, z as PathProxy, zn as isArray } from "./graphic-P50KwJSA.js";
-// web/pages/palimpsest/node_modules/zrender/lib/svg/SVGPathRebuilder.js
+import { $ as getShadowKey, $n as map, An as disableUserSelect, Cn as assert, Dn as createHashMap, E as parseFontSize, Ft as getLineHeight, Gn as isNumber, Hn as isFunction, J as encodeBase64, Jn as isString, K as TEXT_ALIGN_TO_ANCHOR, Kn as isObject, Lt as BoundingRect, M as TSpan, N as DEFAULT_PATH_STYLE, Nn as extend, P as Path, Pn as filter, Q as getSRTTransformString, Qn as logError, S as CompoundPath, Sn as env, T as hasSeparateFont, Tn as clone, U as devicePixelRatio, Un as isGradientObject, W as Eventful, Wn as isImagePatternObject, X as getMatrixStr, Y as getIdURL, Z as getPathPrecision, Zn as keys, a as getLineDash, at as isPattern, c as getElementSSRData, ct as round4, er as merge, et as hasShadow, hr as platformApi, i as createCanvasPattern, it as isLinearGradient, j as ZRImage, jn as each, kt as copyTransform, n as brushLoopFinalize, nt as isGradient, o as getCanvasGradient, ot as isRadialGradient, p as requestAnimationFrame, pt as liftColor, q as adjustTextY, r as brushSingle, rr as noop, rt as isImagePattern, s as getSize, sr as retrieve2, st as normalizeColor, t as brush$1, tt as isAroundZero, xn as __extends, y as encodeHTML, yn as createOrUpdateImage, yt as createCubicEasingFunc, z as PathProxy, zn as isArray } from "./graphic-BMB1imhg.js";
+// node_modules/zrender/lib/svg/SVGPathRebuilder.js
 var mathSin = Math.sin;
 var mathCos = Math.cos;
 var PI = Math.PI;
@@ -86,7 +86,7 @@ var SVGPathRebuilder = function() {
 	};
 	return SVGPathRebuilder;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/svg/mapStyleToAttrs.js
+// node_modules/zrender/lib/svg/mapStyleToAttrs.js
 var NONE = "none";
 var mathRound = Math.round;
 function pathHasFill(style) {
@@ -144,7 +144,7 @@ function mapStyleToAttrs(updateAttr, style, el, forceUpdate) {
 		}
 	} else if (forceUpdate) updateAttr("stroke", NONE);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/core.js
+// node_modules/zrender/lib/svg/core.js
 var SVGNS = "http://www.w3.org/2000/svg";
 var XLINKNS = "http://www.w3.org/1999/xlink";
 var XMLNS = "http://www.w3.org/2000/xmlns/";
@@ -243,12 +243,12 @@ function createSVGVNode(width, height, children, useViewBox) {
 		"viewBox": useViewBox ? "0 0 " + width + " " + height : false
 	}, children);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/cssClassId.js
+// node_modules/zrender/lib/svg/cssClassId.js
 var cssClassIdx = 0;
 function getClassId() {
 	return cssClassIdx++;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/cssAnimation.js
+// node_modules/zrender/lib/svg/cssAnimation.js
 var EASING_MAP = {
 	cubicIn: "0.32,0,0.67,0",
 	cubicOut: "0.33,1,0.68,1",
@@ -456,7 +456,7 @@ function createCSSAnimation(el, attrs, scope, onlyShape) {
 		attrs["class"] = className;
 	}
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/cssEmphasis.js
+// node_modules/zrender/lib/svg/cssEmphasis.js
 function createCSSEmphasis(el, attrs, scope) {
 	if (!el.ignore) {
 		if (el.isSilent()) {
@@ -494,7 +494,7 @@ function setClassAttribute(style, attrs, scope, withHover) {
 	}
 	attrs["class"] = attrs["class"] ? attrs["class"] + " " + className : className;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/graphic.js
+// node_modules/zrender/lib/svg/graphic.js
 var round = Math.round;
 function isImageLike(val) {
 	return val && isString(val.src);
@@ -857,7 +857,7 @@ function setClipPath(clipPath, attrs, scope) {
 	}
 	attrs["clip-path"] = getIdURL(clipPathId);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/domapi.js
+// node_modules/zrender/lib/svg/domapi.js
 function createTextNode(text) {
 	return document.createTextNode(text);
 }
@@ -879,7 +879,7 @@ function nextSibling(node) {
 function setTextContent(node, text) {
 	node.textContent = text;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/patch.js
+// node_modules/zrender/lib/svg/patch.js
 var colonChar = 58;
 var xChar = 120;
 var emptyNode = createVNode("", "");
@@ -1044,7 +1044,7 @@ function patch(oldVnode, vnode) {
 	}
 	return vnode;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/Painter.js
+// node_modules/zrender/lib/svg/Painter.js
 var svgId = 0;
 var SVGPainter = function() {
 	function SVGPainter(root, storage, opts) {
@@ -1263,14 +1263,14 @@ function createBackgroundVNode(width, height, backgroundColor, scope) {
 	}
 	return bgVNode;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/renderer/installSVGRenderer.js
+// node_modules/echarts/lib/renderer/installSVGRenderer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
 function install$1(registers) {
 	registers.registerPainter("svg", SVGPainter);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/canvas/Layer.js
+// node_modules/zrender/lib/canvas/Layer.js
 function createDom(id, painter, dpr) {
 	var newDom = platformApi.createCanvas();
 	var width = painter.getWidth();
@@ -1523,7 +1523,7 @@ var Layer = function(_super) {
 	};
 	return Layer;
 }(Eventful);
-// web/pages/palimpsest/node_modules/zrender/lib/canvas/Painter.js
+// node_modules/zrender/lib/canvas/Painter.js
 var HOVER_LAYER_ZLEVEL = 1e5;
 var CANVAS_ZLEVEL = 314159;
 var HOVER_LAYER_DIRTY_NO = void 0;
@@ -2117,7 +2117,7 @@ var CanvasPainter = function() {
 	};
 	return CanvasPainter;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/renderer/installCanvasRenderer.js
+// node_modules/echarts/lib/renderer/installCanvasRenderer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
