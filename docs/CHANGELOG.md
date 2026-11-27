@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.978] - Record the chart-scan and usage-chart verification scripts
+Record the chart-scan and usage-chart verification scripts
+- The archived-config comparison, the CON-007 artifact builder and the Usage chart capture live under reports.
+
 ## [2026.11.27.977] - Restore the MyelinDrite label expressions and record the scan evidence
 Restore the MyelinDrite label expressions and record the scan evidence
 - InstructionsPanel and ReadyPanel return to concatenation; the two visible CON-001 findings are listed with operator 86090.
