@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.1008] - fix(charts): keep line and fill clicks from opening a point drill
+fix(charts): keep line and fill clicks from opening a point drill
+
+ChartCanvas resolves a point only by the library data index or the served category name, reports the served value at that index, and logs an unresolved click as a warning. The click-pixel fallback is removed, so a line or fill click no longer drills where it did nothing before.
+
 ## [2026.11.27.1007] - Record the CON-007 chart proof and its evidence artifact
 Record the CON-007 chart proof and its evidence artifact
 reports/con007-3827.json records the cb6902d scan, the 19 current rows with reasons, the three fixed chart rows and the mock-endpoint baseline gap; the capture, before-build and scan summary scripts served that evidence and are archived.

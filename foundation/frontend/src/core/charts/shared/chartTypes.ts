@@ -35,7 +35,6 @@ export interface ChartClick {
   seriesIndex?: number
   dataIndex?: number
   data?: unknown
-  event?: { offsetX?: number; offsetY?: number }
 }
 export type ChartSizing = 'trend' | 'composition' | 'gauge' | 'gaugeRow' | 'ranked' | 'calendar' | 'flow'
 export type Plot = 'stackedBars' | 'bars' | 'line' | 'areaLine' | 'stackedArea' | 'pie' | 'donut' | 'rose' | 'ringGauge'
