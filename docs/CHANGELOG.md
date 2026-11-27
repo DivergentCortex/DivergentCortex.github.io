@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.27.977] - Restore the MyelinDrite label expressions and record the scan evidence
+Restore the MyelinDrite label expressions and record the scan evidence
+- InstructionsPanel and ReadyPanel return to concatenation; the two visible CON-001 findings are listed with operator 86090.
+- The archived-config and probe scripts are retired under reports.
+
+## [2026.11.27.976] - Resolve chart clicks by served index and build series labels from served rows
+Resolve chart clicks by served index and build series labels from served rows
+- ChartCanvas takes the clicked series index into the prepared rows instead of searching by id or name.
+- stackedArea labels each entry from its served row and drops the id lookup.
+
 ## [2026.11.27.975] - Record the browser checks behind the clipboard and shell remedies
 Record the browser checks behind the clipboard and shell remedies
 - The R8 logger-failure proof, the R3 fallback proof and the ready-panel state fixture are kept under reports/.
