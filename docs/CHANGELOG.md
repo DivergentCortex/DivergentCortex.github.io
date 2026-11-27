@@ -1,5 +1,23 @@
 # Changelog
 
+## [2026.11.27.1018] - Use shared stalled tile surface tokens.
+Use shared stalled tile surface tokens.
+
+## [2026.11.27.1017] - docs(reports): record the R9 archive and verification
+docs(reports): record the R9 archive and verification
+
+The artifact names commit d79776d, both archive paths and the consumer search.
+The diff and scan counts are corrected to the current candidate.
+
+## [2026.11.27.1016] - Use shared fleet tile surface tokens.
+Use shared fleet tile surface tokens.
+
+## [2026.11.27.1015] - Use the shared quiet ink token in threads.
+Use the shared quiet ink token in threads.
+
+## [2026.11.27.1014] - Define shared Synapse treatment tokens.
+Define shared Synapse treatment tokens.
+
 ## [2026.11.27.1013] - chore(repo): archive the chart proof helper
 chore(repo): archive the chart proof helper
 
