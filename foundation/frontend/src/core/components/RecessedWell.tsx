@@ -31,7 +31,7 @@ export interface RecessedWellProps {
  */
 export function RecessedWell({
   tone = 'quiet',
-  valueState,
+  valueState: suppliedValueState,
   valueThreshold,
   utilityIcon,
   statusIcon,
@@ -49,6 +49,7 @@ export function RecessedWell({
   style,
   children,
 }: RecessedWellProps) {
+  const valueState = suppliedValueState && children == null ? 'missing' : suppliedValueState
   const tipId = useId()
   const classes = ['cortex-metric-pill', `cortex-tone--${tone}`, className].filter(Boolean).join(' ')
   const stateIcons: Partial<Record<ValueState, StatusKey>> = { good: 'completed', warning: 'attention', critical: 'blocked' }
