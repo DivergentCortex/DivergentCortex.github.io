@@ -19,7 +19,6 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
   const entries = prepared.rows.map(row => ({
     row,
     id: String(row[prepared.id]),
-    rawId: row[prepared.id],
     values: servedArray(row[prepared.values]),
     label: labels.get(String(row[prepared.id])) ?? chartLabel(row[prepared.id], 'series', display?.missingText),
   }))

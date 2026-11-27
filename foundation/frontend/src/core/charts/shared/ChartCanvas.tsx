@@ -4,7 +4,7 @@ import { BarChart, GaugeChart, LineChart, PieChart } from 'echarts/charts'
 import { DatasetComponent, GridComponent, LegendComponent, TitleComponent, TooltipComponent, TransformComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
-import { logError } from '@modules/tslogger/browser'
+import { log, logError } from '@modules/tslogger/browser'
 import { Button } from '../../components/Button'
 import { ContentState } from '../../components/ContentState'
 import { chartTheme } from './chartTheme'
@@ -87,8 +87,17 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
               const seriesIndex = typeof click.seriesIndex === 'number' ? click.seriesIndex : -1
               const entry = prepared && seriesIndex >= 0 ? prepared.rows[seriesIndex] : undefined
               const served = prepared?.rows[0]?.[prepared.category]
-              const index = entry && Array.isArray(served) ? (served as unknown[]).indexOf(click.name) : -1
-              if (entry && index >= 0) report({ row: entry, index, category: String(click.name), value: click.data }, element)
+              let index = -1
+              if (entry && Array.isArray(served)) {
+                if (typeof click.dataIndex === 'number' && click.dataIndex >= 0 && click.dataIndex < served.length) index = click.dataIndex
+                if (index < 0) index = served.indexOf(click.name)
+                if (index < 0 && click.event && typeof click.event.offsetX === 'number' && typeof click.event.offsetY === 'number') {
+                  const nearest = instance.current?.convertFromPixel({ seriesIndex }, [click.event.offsetX, click.event.offsetY])
+                  if (Array.isArray(nearest) && typeof nearest[0] === 'number' && nearest[0] >= 0 && nearest[0] < served.length) index = Math.round(nearest[0])
+                }
+              }
+              if (entry && index >= 0) report({ row: entry, index, category: String((served as unknown[])[index]), value: click.data }, element)
+              else log('Chart point click did not resolve a served category', 'warning', { data: { chart: latest.current.label, seriesIndex, dataIndex: click.dataIndex, name: click.name } })
               return
             }
             if ('data' in click) latest.current.onSelect?.(click.data as Row, element)
