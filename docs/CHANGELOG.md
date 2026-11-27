@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.1009] - docs(reports): record the CON-007 rework proof and artifact
+docs(reports): record the CON-007 rework proof and artifact
+
+The artifact records the 0dcfaf4 scan with its root, config, coverage and verdict, the corrected line-click record, and the before-and-after drill proof.
+
 ## [2026.11.27.1008] - fix(charts): keep line and fill clicks from opening a point drill
 fix(charts): keep line and fill clicks from opening a point drill
 
