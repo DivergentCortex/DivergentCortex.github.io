@@ -1,6 +1,6 @@
 import { t as __commonJSMin } from "./rolldown-runtime-SbdDWaPq.js";
-import { t as require_react } from "./react-DE20Yk5X.js";
-// web/pages/palimpsest/node_modules/react-dom/cjs/react-dom.development.js
+import { t as require_react } from "./react-4hkZzRew.js";
+// node_modules/react-dom/cjs/react-dom.development.js
 /**
 * @license React
 * react-dom.development.js
@@ -188,7 +188,7 @@ var require_react_dom_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
 }));
-// web/pages/palimpsest/node_modules/react-dom/index.js
+// node_modules/react-dom/index.js
 var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_development();
 }));

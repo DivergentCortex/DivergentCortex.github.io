@@ -1,8 +1,8 @@
 import { n as __exportAll, r as __toESM } from "./rolldown-runtime-SbdDWaPq.js";
-import { t as require_react } from "./react-DE20Yk5X.js";
-import { t as require_react_dom } from "./react-dom-G8gK85Nl.js";
-import { t as require_jsx_runtime } from "./jsx-runtime-DfvIkIHB.js";
-// web/pages/palimpsest/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+import { t as require_react } from "./react-4hkZzRew.js";
+import { t as require_react_dom } from "./react-dom-CRx58tZq.js";
+import { t as require_jsx_runtime } from "./jsx-runtime-cNwuCTLA.js";
+// node_modules/@radix-ui/react-compose-refs/dist/index.mjs
 var import_react_dom = /* @__PURE__ */ __toESM(require_react_dom(), 1);
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var __defProp$55 = Object.defineProperty;
@@ -37,7 +37,7 @@ function useComposedRefs(...refs) {
 	return import_react.useCallback(composeRefs(...refs), refs);
 }
 __name$55(useComposedRefs, "useComposedRefs");
-// web/pages/palimpsest/node_modules/@radix-ui/react-slot/dist/index.mjs
+// node_modules/@radix-ui/react-slot/dist/index.mjs
 var dist_exports$24 = /* @__PURE__ */ __exportAll({
 	Root: () => Slot$4,
 	Slot: () => Slot$4,
@@ -172,7 +172,7 @@ var createSlottableError = /* @__PURE__ */ __name$54((ownerName) => {
 	return `${ownerName} failed to slot onto its \`Slottable\`. Expected \`Slottable\` to receive a single React element child.`;
 }, "createSlottableError");
 var use = import_react[" use ".trim().toString()];
-// web/pages/palimpsest/node_modules/@radix-ui/react-primitive/dist/index.mjs
+// node_modules/@radix-ui/react-primitive/dist/index.mjs
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp$53 = Object.defineProperty;
 var __name$53 = (target, value) => __defProp$53(target, "name", {
@@ -218,7 +218,7 @@ function dispatchDiscreteCustomEvent(target, event) {
 	if (target) import_react_dom.flushSync(() => target.dispatchEvent(event));
 }
 __name$53(dispatchDiscreteCustomEvent, "dispatchDiscreteCustomEvent");
-// web/pages/palimpsest/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs
+// node_modules/@radix-ui/react-visually-hidden/dist/index.mjs
 var dist_exports$32 = /* @__PURE__ */ __exportAll({
 	Root: () => VisuallyHidden,
 	VISUALLY_HIDDEN_STYLES: () => VISUALLY_HIDDEN_STYLES,
@@ -251,7 +251,7 @@ var VisuallyHidden = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __n
 		}
 	});
 }, "VisuallyHidden"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-accessible-icon/dist/index.mjs
+// node_modules/@radix-ui/react-accessible-icon/dist/index.mjs
 var dist_exports = /* @__PURE__ */ __exportAll({
 	AccessibleIcon: () => AccessibleIcon,
 	Root: () => AccessibleIcon
@@ -268,7 +268,7 @@ var AccessibleIcon = /* @__PURE__ */ __name$51(({ children, label }) => {
 		focusable: "false"
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, { children: label })] });
 }, "AccessibleIcon");
-// web/pages/palimpsest/node_modules/@radix-ui/react-context/dist/index.mjs
+// node_modules/@radix-ui/react-context/dist/index.mjs
 var __defProp$50 = Object.defineProperty;
 var __name$50 = (target, value) => __defProp$50(target, "name", {
 	value,
@@ -369,9 +369,9 @@ function composeContextScopes(...scopes) {
 	return createScope;
 }
 __name$50(composeContextScopes, "composeContextScopes");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
+// node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
 var useLayoutEffect2 = globalThis?.document ? import_react.useLayoutEffect : () => {};
-// web/pages/palimpsest/node_modules/@radix-ui/react-collection/dist/index.mjs
+// node_modules/@radix-ui/react-collection/dist/index.mjs
 var __defProp$49 = Object.defineProperty;
 var __name$49 = (target, value) => __defProp$49(target, "name", {
 	value,
@@ -960,7 +960,7 @@ function getChildListObserver(callback) {
 	});
 }
 __name$49(getChildListObserver, "getChildListObserver");
-// web/pages/palimpsest/node_modules/@radix-ui/primitive/dist/index.mjs
+// node_modules/@radix-ui/primitive/dist/index.mjs
 var __defProp$48 = Object.defineProperty;
 var __name$48 = (target, value) => __defProp$48(target, "name", {
 	value,
@@ -1002,7 +1002,7 @@ function isFrame(element) {
 	return element.tagName === "IFRAME";
 }
 __name$48(isFrame, "isFrame");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-effect-event/dist/index.mjs
+// node_modules/@radix-ui/react-use-effect-event/dist/index.mjs
 var __defProp$47 = Object.defineProperty;
 var __name$47 = (target, value) => __defProp$47(target, "name", {
 	value,
@@ -1024,7 +1024,7 @@ function useEffectEvent(callback) {
 	return import_react.useMemo(() => ((...args) => ref.current?.(...args)), []);
 }
 __name$47(useEffectEvent, "useEffectEvent");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+// node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
 var __defProp$46 = Object.defineProperty;
 var __name$46 = (target, value) => __defProp$46(target, "name", {
 	value,
@@ -1142,7 +1142,7 @@ function useControllableStateReducer(reducer, userArgs, initialArg, init) {
 	return [state, dispatch];
 }
 __name$46(useControllableStateReducer, "useControllableStateReducer");
-// web/pages/palimpsest/node_modules/@radix-ui/react-presence/dist/index.mjs
+// node_modules/@radix-ui/react-presence/dist/index.mjs
 var __defProp$45 = Object.defineProperty;
 var __name$45 = (target, value) => __defProp$45(target, "name", {
 	value,
@@ -1283,7 +1283,7 @@ function getElementRef(element) {
 	return element.props.ref || element.ref;
 }
 __name$45(getElementRef, "getElementRef");
-// web/pages/palimpsest/node_modules/@radix-ui/react-id/dist/index.mjs
+// node_modules/@radix-ui/react-id/dist/index.mjs
 var __defProp$44 = Object.defineProperty;
 var __name$44 = (target, value) => __defProp$44(target, "name", {
 	value,
@@ -1299,7 +1299,7 @@ function useId(deterministicId) {
 	return deterministicId || (id ? `radix-${id}` : "");
 }
 __name$44(useId, "useId");
-// web/pages/palimpsest/node_modules/@radix-ui/react-collapsible/dist/index.mjs
+// node_modules/@radix-ui/react-collapsible/dist/index.mjs
 var dist_exports$6 = /* @__PURE__ */ __exportAll({
 	Collapsible: () => Collapsible,
 	CollapsibleContent: () => CollapsibleContent,
@@ -1423,7 +1423,7 @@ function getState$6(open) {
 	return open ? "open" : "closed";
 }
 __name$43(getState$6, "getState");
-// web/pages/palimpsest/node_modules/@radix-ui/react-direction/dist/index.mjs
+// node_modules/@radix-ui/react-direction/dist/index.mjs
 var dist_exports$9 = /* @__PURE__ */ __exportAll({
 	DirectionProvider: () => DirectionProvider,
 	Provider: () => DirectionProvider,
@@ -1451,7 +1451,7 @@ function useDirection(localDir) {
 	return localDir || globalDir || Direction$8.LTR;
 }
 __name$42(useDirection, "useDirection");
-// web/pages/palimpsest/node_modules/@radix-ui/react-accordion/dist/index.mjs
+// node_modules/@radix-ui/react-accordion/dist/index.mjs
 var dist_exports$1 = /* @__PURE__ */ __exportAll({
 	Accordion: () => Accordion,
 	AccordionContent: () => AccordionContent,
@@ -1714,7 +1714,7 @@ function getState$5(open) {
 	return open ? "open" : "closed";
 }
 __name$41(getState$5, "getState");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
+// node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
 var __defProp$40 = Object.defineProperty;
 var __name$40 = (target, value) => __defProp$40(target, "name", {
 	value,
@@ -1732,7 +1732,7 @@ function useCallbackRef$1(callback) {
 	return import_react.useMemo(() => ((...args) => callbackRef.current?.(...args)), []);
 }
 __name$40(useCallbackRef$1, "useCallbackRef");
-// web/pages/palimpsest/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
+// node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
 var __defProp$39 = Object.defineProperty;
 var __name$39 = (target, value) => __defProp$39(target, "name", {
 	value,
@@ -2013,7 +2013,7 @@ function handleAndDispatchCustomEvent$1(name, handler, detail, { discrete }) {
 	else target.dispatchEvent(event);
 }
 __name$39(handleAndDispatchCustomEvent$1, "handleAndDispatchCustomEvent");
-// web/pages/palimpsest/node_modules/@radix-ui/react-focus-scope/dist/index.mjs
+// node_modules/@radix-ui/react-focus-scope/dist/index.mjs
 var __defProp$38 = Object.defineProperty;
 var __name$38 = (target, value) => __defProp$38(target, "name", {
 	value,
@@ -2259,7 +2259,7 @@ function removeLinks(items) {
 	return items.filter((item) => item.tagName !== "A");
 }
 __name$38(removeLinks, "removeLinks");
-// web/pages/palimpsest/node_modules/@radix-ui/react-portal/dist/index.mjs
+// node_modules/@radix-ui/react-portal/dist/index.mjs
 var dist_exports$17 = /* @__PURE__ */ __exportAll({
 	Portal: () => Portal,
 	Root: () => Portal
@@ -2279,7 +2279,7 @@ var Portal = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __name$37(f
 		ref: forwardedRef
 	}), container) : null;
 }, "Portal"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-focus-guards/dist/index.mjs
+// node_modules/@radix-ui/react-focus-guards/dist/index.mjs
 var __defProp$36 = Object.defineProperty;
 var __name$36 = (target, value) => __defProp$36(target, "name", {
 	value,
@@ -2324,7 +2324,7 @@ function createFocusGuard() {
 	return element;
 }
 __name$36(createFocusGuard, "createFocusGuard");
-// web/pages/palimpsest/node_modules/tslib/tslib.es6.mjs
+// node_modules/tslib/tslib.es6.mjs
 var __assign = function() {
 	__assign = Object.assign || function __assign(t) {
 		for (var s, i = 1, n = arguments.length; i < n; i++) {
@@ -2352,7 +2352,7 @@ function __spreadArray(to, from, pack) {
 	}
 	return to.concat(ar || Array.prototype.slice.call(from));
 }
-// web/pages/palimpsest/node_modules/react-remove-scroll-bar/dist/es2015/constants.js
+// node_modules/react-remove-scroll-bar/dist/es2015/constants.js
 var zeroRightClassName = "right-scroll-bar-position";
 var fullWidthClassName = "width-before-scroll-bar";
 var noScrollbarsClassName = "with-scroll-bars-hidden";
@@ -2361,7 +2361,7 @@ var noScrollbarsClassName = "with-scroll-bars-hidden";
 * ! might be undefined ! use will fallback!
 */
 var removedBarSizeVariable = "--removed-body-scroll-bar-size";
-// web/pages/palimpsest/node_modules/use-callback-ref/dist/es2015/assignRef.js
+// node_modules/use-callback-ref/dist/es2015/assignRef.js
 /**
 * Assigns a value for a given ref, no matter of the ref format
 * @param {RefObject} ref - a callback function or ref object
@@ -2380,7 +2380,7 @@ function assignRef(ref, value) {
 	else if (ref) ref.current = value;
 	return ref;
 }
-// web/pages/palimpsest/node_modules/use-callback-ref/dist/es2015/useRef.js
+// node_modules/use-callback-ref/dist/es2015/useRef.js
 /**
 * creates a MutableRef with ref change callback
 * @param initialValue - initial ref value
@@ -2417,7 +2417,7 @@ function useCallbackRef(initialValue, callback) {
 	ref.callback = callback;
 	return ref.facade;
 }
-// web/pages/palimpsest/node_modules/use-callback-ref/dist/es2015/useMergeRef.js
+// node_modules/use-callback-ref/dist/es2015/useMergeRef.js
 var useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
 var currentValues = /* @__PURE__ */ new WeakMap();
 /**
@@ -2457,7 +2457,7 @@ function useMergeRefs(refs, defaultValue) {
 	}, [refs]);
 	return callbackRef;
 }
-// web/pages/palimpsest/node_modules/use-sidecar/dist/es2015/medium.js
+// node_modules/use-sidecar/dist/es2015/medium.js
 function ItoI(a) {
 	return a;
 }
@@ -2536,7 +2536,7 @@ function createSidecarMedium(options) {
 	}, options);
 	return medium;
 }
-// web/pages/palimpsest/node_modules/use-sidecar/dist/es2015/exports.js
+// node_modules/use-sidecar/dist/es2015/exports.js
 var SideCar = function(_a) {
 	var sideCar = _a.sideCar, rest = __rest(_a, ["sideCar"]);
 	if (!sideCar) throw new Error("Sidecar: please provide `sideCar` property to import the right car");
@@ -2549,9 +2549,9 @@ function exportSidecar(medium, exported) {
 	medium.useMedium(exported);
 	return SideCar;
 }
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/medium.js
+// node_modules/react-remove-scroll/dist/es2015/medium.js
 var effectCar = createSidecarMedium();
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/UI.js
+// node_modules/react-remove-scroll/dist/es2015/UI.js
 var nothing = function() {};
 /**
 * Removes scrollbar from the page and contain the scroll within the Lock
@@ -2609,7 +2609,7 @@ RemoveScroll.classNames = {
 var getNonce = function() {
 	if (typeof __webpack_nonce__ !== "undefined") return __webpack_nonce__;
 };
-// web/pages/palimpsest/node_modules/react-style-singleton/dist/es2015/singleton.js
+// node_modules/react-style-singleton/dist/es2015/singleton.js
 function makeStyleTag() {
 	if (!document) return null;
 	var tag = document.createElement("style");
@@ -2647,7 +2647,7 @@ var stylesheetSingleton = function() {
 		}
 	};
 };
-// web/pages/palimpsest/node_modules/react-style-singleton/dist/es2015/hook.js
+// node_modules/react-style-singleton/dist/es2015/hook.js
 /**
 * creates a hook to control style singleton
 * @see {@link styleSingleton} for a safer component version
@@ -2668,7 +2668,7 @@ var styleHookSingleton = function() {
 		}, [styles && isDynamic]);
 	};
 };
-// web/pages/palimpsest/node_modules/react-style-singleton/dist/es2015/component.js
+// node_modules/react-style-singleton/dist/es2015/component.js
 /**
 * create a Component to add styles on demand
 * - styles are added when first instance is mounted
@@ -2684,7 +2684,7 @@ var styleSingleton = function() {
 	};
 	return Sheet;
 };
-// web/pages/palimpsest/node_modules/react-remove-scroll-bar/dist/es2015/utils.js
+// node_modules/react-remove-scroll-bar/dist/es2015/utils.js
 var zeroGap = {
 	left: 0,
 	top: 0,
@@ -2718,7 +2718,7 @@ var getGapWidth = function(gapMode) {
 		gap: Math.max(0, windowWidth - documentWidth + offsets[2] - offsets[0])
 	};
 };
-// web/pages/palimpsest/node_modules/react-remove-scroll-bar/dist/es2015/component.js
+// node_modules/react-remove-scroll-bar/dist/es2015/component.js
 var Style = styleSingleton();
 var lockAttribute = "data-scroll-locked";
 var getStyles = function(_a, allowRelative, gapMode, important) {
@@ -2755,7 +2755,7 @@ var RemoveScrollBar = function(_a) {
 	}, [gapMode]);
 	return import_react.createElement(Style, { styles: getStyles(gap, !noRelative, gapMode, !noImportant ? "!important" : "") });
 };
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js
+// node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js
 var passiveSupported = false;
 if (typeof window !== "undefined") try {
 	var options = Object.defineProperty({}, "passive", { get: function() {
@@ -2768,7 +2768,7 @@ if (typeof window !== "undefined") try {
 	passiveSupported = false;
 }
 var nonPassive = passiveSupported ? { passive: false } : false;
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/handleScroll.js
+// node_modules/react-remove-scroll/dist/es2015/handleScroll.js
 var alwaysContainsScroll = function(node) {
 	return node.tagName === "TEXTAREA";
 };
@@ -2850,7 +2850,7 @@ var handleScroll = function(axis, endTarget, event, sourceDelta, noOverscroll) {
 	else if (!isDeltaPositive && (noOverscroll && Math.abs(availableScrollTop) < 1 || !noOverscroll && -delta > availableScrollTop)) shouldCancelScroll = true;
 	return shouldCancelScroll;
 };
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/SideEffect.js
+// node_modules/react-remove-scroll/dist/es2015/SideEffect.js
 var getTouchXY = function(event) {
 	return "changedTouches" in event ? [event.changedTouches[0].clientX, event.changedTouches[0].clientY] : [0, 0];
 };
@@ -3004,9 +3004,9 @@ function getOutermostShadowParent(node) {
 	}
 	return shadowParent;
 }
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/sidecar.js
+// node_modules/react-remove-scroll/dist/es2015/sidecar.js
 var sidecar_default = exportSidecar(effectCar, RemoveScrollSideCar);
-// web/pages/palimpsest/node_modules/react-remove-scroll/dist/es2015/Combination.js
+// node_modules/react-remove-scroll/dist/es2015/Combination.js
 var ReactRemoveScroll = import_react.forwardRef(function(props, ref) {
 	return import_react.createElement(RemoveScroll, __assign({}, props, {
 		ref,
@@ -3014,7 +3014,7 @@ var ReactRemoveScroll = import_react.forwardRef(function(props, ref) {
 	}));
 });
 ReactRemoveScroll.classNames = RemoveScroll.classNames;
-// web/pages/palimpsest/node_modules/aria-hidden/dist/es2015/index.js
+// node_modules/aria-hidden/dist/es2015/index.js
 var getDefaultParent = function(originalTarget) {
 	if (typeof document === "undefined") return null;
 	return (Array.isArray(originalTarget) ? originalTarget[0] : originalTarget).ownerDocument.body;
@@ -3119,7 +3119,7 @@ var hideOthers = function(originalTarget, parentNode, markerName) {
 	targets.push.apply(targets, Array.from(activeParentNode.querySelectorAll("[aria-live], script")));
 	return applyAttributeToOthers(targets, activeParentNode, markerName, "aria-hidden");
 };
-// web/pages/palimpsest/node_modules/@radix-ui/react-dialog/dist/index.mjs
+// node_modules/@radix-ui/react-dialog/dist/index.mjs
 var dist_exports$8 = /* @__PURE__ */ __exportAll({
 	Close: () => DialogClose,
 	Content: () => DialogContent,
@@ -3402,7 +3402,7 @@ function getState$4(open) {
 	return open ? "open" : "closed";
 }
 __name$35(getState$4, "getState");
-// web/pages/palimpsest/node_modules/@radix-ui/react-alert-dialog/dist/index.mjs
+// node_modules/@radix-ui/react-alert-dialog/dist/index.mjs
 var dist_exports$2 = /* @__PURE__ */ __exportAll({
 	Action: () => AlertDialogAction,
 	AlertDialog: () => AlertDialog,
@@ -3529,7 +3529,7 @@ var AlertDialogCancel = import_react.forwardRef(/* @__PURE__ */ __name$34(functi
 		ref
 	});
 }, "AlertDialogCancel"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-aspect-ratio/dist/index.mjs
+// node_modules/@radix-ui/react-aspect-ratio/dist/index.mjs
 var dist_exports$3 = /* @__PURE__ */ __exportAll({
 	AspectRatio: () => AspectRatio,
 	Root: () => AspectRatio
@@ -3562,7 +3562,7 @@ var AspectRatio = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __name
 		})
 	});
 }, "AspectRatio"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-avatar/dist/index.mjs
+// node_modules/@radix-ui/react-avatar/dist/index.mjs
 var dist_exports$4 = /* @__PURE__ */ __exportAll({
 	Avatar: () => Avatar,
 	AvatarFallback: () => AvatarFallback,
@@ -3706,7 +3706,7 @@ function useUpdateImageCount(setImageCount) {
 	}, [setImageCount]);
 }
 __name$32(useUpdateImageCount, "useUpdateImageCount");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-size/dist/index.mjs
+// node_modules/@radix-ui/react-use-size/dist/index.mjs
 var __defProp$31 = Object.defineProperty;
 var __name$31 = (target, value) => __defProp$31(target, "name", {
 	value,
@@ -3754,7 +3754,7 @@ function useSize(element) {
 	return size;
 }
 __name$31(useSize, "useSize");
-// web/pages/palimpsest/node_modules/@radix-ui/react-checkbox/dist/index.mjs
+// node_modules/@radix-ui/react-checkbox/dist/index.mjs
 var dist_exports$5 = /* @__PURE__ */ __exportAll({
 	Checkbox: () => Checkbox,
 	CheckboxIndicator: () => CheckboxIndicator,
@@ -3969,7 +3969,7 @@ function getState$3(checked) {
 	return isIndeterminate$1(checked) ? "indeterminate" : checked ? "checked" : "unchecked";
 }
 __name$30(getState$3, "getState");
-// web/pages/palimpsest/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+// node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
 /**
 * Custom positioning reference element.
 * @see https://floating-ui.com/docs/virtual-elements
@@ -4097,7 +4097,7 @@ function rectToClientRect(rect) {
 		y
 	};
 }
-// web/pages/palimpsest/node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+// node_modules/@floating-ui/core/dist/floating-ui.core.mjs
 function computeCoordsFromPlacement(_ref, placement, rtl) {
 	let { reference, floating } = _ref;
 	const sideAxis = getSideAxis(placement);
@@ -4637,7 +4637,7 @@ var size$1 = function(options) {
 		}
 	};
 };
-// web/pages/palimpsest/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+// node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
 function hasWindow() {
 	return typeof window !== "undefined";
 }
@@ -4749,7 +4749,7 @@ function getOverflowAncestors(node, list, traverseIframes) {
 function getFrameElement(win) {
 	return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
 }
-// web/pages/palimpsest/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+// node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
 function getCssDimensions(element) {
 	const css = getComputedStyle$1(element);
 	let width = parseFloat(css.width) || 0;
@@ -5282,7 +5282,7 @@ var computePosition = (reference, floating, options) => {
 		platform: platformWithCache
 	});
 };
-// web/pages/palimpsest/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
+// node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
 var index = typeof document !== "undefined" ? import_react.useLayoutEffect : function noop() {};
 function deepEqual(a, b) {
 	if (a === b) return true;
@@ -5595,7 +5595,7 @@ var arrow = (options, deps) => {
 		options: [options, deps]
 	};
 };
-// web/pages/palimpsest/node_modules/@radix-ui/react-arrow/dist/index.mjs
+// node_modules/@radix-ui/react-arrow/dist/index.mjs
 var __defProp$29 = Object.defineProperty;
 var __name$29 = (target, value) => __defProp$29(target, "name", {
 	value,
@@ -5613,7 +5613,7 @@ var Arrow = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __name$29(fu
 		children: props.asChild ? children : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", { points: "0,0 30,0 15,10" })
 	});
 }, "Arrow"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-popper/dist/index.mjs
+// node_modules/@radix-ui/react-popper/dist/index.mjs
 var __defProp$28 = Object.defineProperty;
 var __name$28 = (target, value) => __defProp$28(target, "name", {
 	value,
@@ -5887,7 +5887,7 @@ function getSideAndAlignFromPlacement(placement) {
 	return [side, align];
 }
 __name$28(getSideAndAlignFromPlacement, "getSideAndAlignFromPlacement");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs
+// node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs
 var __defProp$27 = Object.defineProperty;
 var __name$27 = (target, value) => __defProp$27(target, "name", {
 	value,
@@ -5915,7 +5915,7 @@ function useIsHydratedModern() {
 }
 __name$27(useIsHydratedModern, "useIsHydratedModern");
 var useIsHydrated2 = typeof useReactSyncExternalStore === "function" ? useIsHydratedModern : useIsHydrated;
-// web/pages/palimpsest/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+// node_modules/@radix-ui/react-roving-focus/dist/index.mjs
 var __defProp$26 = Object.defineProperty;
 var __name$26 = (target, value) => __defProp$26(target, "name", {
 	value,
@@ -6122,7 +6122,7 @@ function wrapArray$3(array, startIndex) {
 	return array.map((_, index) => array[(startIndex + index) % array.length]);
 }
 __name$26(wrapArray$3, "wrapArray");
-// web/pages/palimpsest/node_modules/@radix-ui/react-menu/dist/index.mjs
+// node_modules/@radix-ui/react-menu/dist/index.mjs
 var __defProp$25 = Object.defineProperty;
 var __name$25 = (target, value) => __defProp$25(target, "name", {
 	value,
@@ -6883,7 +6883,7 @@ function whenMouse$1(handler) {
 	return (event) => event.pointerType === "mouse" ? handler(event) : void 0;
 }
 __name$25(whenMouse$1, "whenMouse");
-// web/pages/palimpsest/node_modules/@radix-ui/react-context-menu/dist/index.mjs
+// node_modules/@radix-ui/react-context-menu/dist/index.mjs
 var dist_exports$7 = /* @__PURE__ */ __exportAll({
 	Arrow: () => ContextMenuArrow,
 	CheckboxItem: () => ContextMenuCheckboxItem,
@@ -7184,7 +7184,7 @@ function whenTouchOrPen(handler) {
 	return (event) => event.pointerType !== "mouse" ? handler(event) : void 0;
 }
 __name$24(whenTouchOrPen, "whenTouchOrPen");
-// web/pages/palimpsest/node_modules/@radix-ui/react-dropdown-menu/dist/index.mjs
+// node_modules/@radix-ui/react-dropdown-menu/dist/index.mjs
 var dist_exports$10 = /* @__PURE__ */ __exportAll({
 	Arrow: () => DropdownMenuArrow,
 	CheckboxItem: () => DropdownMenuCheckboxItem,
@@ -7461,7 +7461,7 @@ var DropdownMenuSubContent = /* @__PURE__ */ import_react.forwardRef(/* @__PURE_
 		}
 	});
 }, "DropdownMenuSubContent"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-label/dist/index.mjs
+// node_modules/@radix-ui/react-label/dist/index.mjs
 var dist_exports$13 = /* @__PURE__ */ __exportAll({
 	Label: () => Label,
 	Root: () => Label
@@ -7482,7 +7482,7 @@ var Label = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __name$22(fu
 		}
 	});
 }, "Label"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-form/dist/index.mjs
+// node_modules/@radix-ui/react-form/dist/index.mjs
 var dist_exports$11 = /* @__PURE__ */ __exportAll({
 	Control: () => FormControl,
 	Field: () => FormField,
@@ -7932,7 +7932,7 @@ function concatAriaDescribedby$2(...values) {
 	return ids.size > 0 ? Array.from(ids).join(" ") : void 0;
 }
 __name$21(concatAriaDescribedby$2, "concatAriaDescribedby");
-// web/pages/palimpsest/node_modules/@radix-ui/react-hover-card/dist/index.mjs
+// node_modules/@radix-ui/react-hover-card/dist/index.mjs
 var dist_exports$12 = /* @__PURE__ */ __exportAll({
 	Arrow: () => HoverCardArrow,
 	Content: () => HoverCardContent,
@@ -8148,7 +8148,7 @@ function getTabbableNodes(container) {
 	return nodes;
 }
 __name$20(getTabbableNodes, "getTabbableNodes");
-// web/pages/palimpsest/node_modules/@radix-ui/react-menubar/dist/index.mjs
+// node_modules/@radix-ui/react-menubar/dist/index.mjs
 var dist_exports$14 = /* @__PURE__ */ __exportAll({
 	Arrow: () => MenubarArrow,
 	CheckboxItem: () => MenubarCheckboxItem,
@@ -8544,7 +8544,7 @@ function wrapArray$1(array, startIndex) {
 	return array.map((_, index) => array[(startIndex + index) % array.length]);
 }
 __name$19(wrapArray$1, "wrapArray");
-// web/pages/palimpsest/node_modules/@radix-ui/react-use-previous/dist/index.mjs
+// node_modules/@radix-ui/react-use-previous/dist/index.mjs
 var __defProp$18 = Object.defineProperty;
 var __name$18 = (target, value) => __defProp$18(target, "name", {
 	value,
@@ -8564,7 +8564,7 @@ function usePrevious(value) {
 	}, [value]);
 }
 __name$18(usePrevious, "usePrevious");
-// web/pages/palimpsest/node_modules/@radix-ui/react-navigation-menu/dist/index.mjs
+// node_modules/@radix-ui/react-navigation-menu/dist/index.mjs
 var dist_exports$15 = /* @__PURE__ */ __exportAll({
 	Content: () => NavigationMenuContent,
 	Indicator: () => NavigationMenuIndicator,
@@ -9337,7 +9337,7 @@ function whenMouse(handler) {
 	return (event) => event.pointerType === "mouse" ? handler(event) : void 0;
 }
 __name$17(whenMouse, "whenMouse");
-// web/pages/palimpsest/node_modules/@radix-ui/number/dist/index.mjs
+// node_modules/@radix-ui/number/dist/index.mjs
 var __defProp$16 = Object.defineProperty;
 var __name$16 = (target, value) => __defProp$16(target, "name", {
 	value,
@@ -9347,7 +9347,7 @@ function clamp(value, [min, max]) {
 	return Math.min(max, Math.max(min, value));
 }
 __name$16(clamp, "clamp");
-// web/pages/palimpsest/node_modules/@radix-ui/react-one-time-password-field/dist/index.mjs
+// node_modules/@radix-ui/react-one-time-password-field/dist/index.mjs
 var dist_exports$33 = /* @__PURE__ */ __exportAll({
 	HiddenInput: () => OneTimePasswordFieldHiddenInput,
 	Input: () => OneTimePasswordFieldInput,
@@ -9856,7 +9856,7 @@ function isInputEvent(event) {
 	return event.type === "input";
 }
 __name$15(isInputEvent, "isInputEvent");
-// web/pages/palimpsest/node_modules/@radix-ui/react-password-toggle-field/dist/index.mjs
+// node_modules/@radix-ui/react-password-toggle-field/dist/index.mjs
 var dist_exports$34 = /* @__PURE__ */ __exportAll({
 	Icon: () => PasswordToggleFieldIcon,
 	Input: () => PasswordToggleFieldInput,
@@ -10090,7 +10090,7 @@ function requestIdleCallback(window2, callback, options) {
 	};
 }
 __name$14(requestIdleCallback, "requestIdleCallback");
-// web/pages/palimpsest/node_modules/@radix-ui/react-popover/dist/index.mjs
+// node_modules/@radix-ui/react-popover/dist/index.mjs
 var dist_exports$16 = /* @__PURE__ */ __exportAll({
 	Anchor: () => PopoverAnchor,
 	Arrow: () => PopoverArrow,
@@ -10404,7 +10404,7 @@ function concatAriaDescribedby$1(...values) {
 	return ids.size > 0 ? Array.from(ids).join(" ") : void 0;
 }
 __name$13(concatAriaDescribedby$1, "concatAriaDescribedby");
-// web/pages/palimpsest/node_modules/@radix-ui/react-progress/dist/index.mjs
+// node_modules/@radix-ui/react-progress/dist/index.mjs
 var dist_exports$18 = /* @__PURE__ */ __exportAll({
 	Indicator: () => ProgressIndicator,
 	Progress: () => Progress,
@@ -10491,7 +10491,7 @@ function getInvalidValueError(propValue, componentName) {
 Defaulting to \`null\`.`;
 }
 __name$12(getInvalidValueError, "getInvalidValueError");
-// web/pages/palimpsest/node_modules/@radix-ui/react-radio-group/dist/index.mjs
+// node_modules/@radix-ui/react-radio-group/dist/index.mjs
 var dist_exports$19 = /* @__PURE__ */ __exportAll({
 	Indicator: () => RadioGroupIndicator,
 	Item: () => RadioGroupItem,
@@ -10807,7 +10807,7 @@ var RadioGroupIndicator = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ *
 		ref: forwardedRef
 	});
 }, "RadioGroupIndicator"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-scroll-area/dist/index.mjs
+// node_modules/@radix-ui/react-scroll-area/dist/index.mjs
 var dist_exports$20 = /* @__PURE__ */ __exportAll({
 	Content: () => ScrollAreaContent,
 	Corner: () => ScrollAreaCorner,
@@ -11559,7 +11559,7 @@ function useResizeObserver(element, onResize) {
 	}, [element, handleResize]);
 }
 __name$10(useResizeObserver, "useResizeObserver");
-// web/pages/palimpsest/node_modules/@radix-ui/react-select/dist/index.mjs
+// node_modules/@radix-ui/react-select/dist/index.mjs
 var dist_exports$21 = /* @__PURE__ */ __exportAll({
 	Arrow: () => SelectArrow,
 	Content: () => SelectContent,
@@ -12638,7 +12638,7 @@ function wrapArray(array, startIndex) {
 	return array.map((_, index) => array[(startIndex + index) % array.length]);
 }
 __name$9(wrapArray, "wrapArray");
-// web/pages/palimpsest/node_modules/@radix-ui/react-separator/dist/index.mjs
+// node_modules/@radix-ui/react-separator/dist/index.mjs
 var dist_exports$22 = /* @__PURE__ */ __exportAll({
 	Root: () => Separator,
 	Separator: () => Separator
@@ -12673,7 +12673,7 @@ function isValidOrientation(orientation) {
 	return ORIENTATIONS.includes(orientation);
 }
 __name$8(isValidOrientation, "isValidOrientation");
-// web/pages/palimpsest/node_modules/@radix-ui/react-slider/dist/index.mjs
+// node_modules/@radix-ui/react-slider/dist/index.mjs
 var dist_exports$23 = /* @__PURE__ */ __exportAll({
 	Range: () => SliderRange,
 	Root: () => Slider,
@@ -13276,7 +13276,7 @@ function isFunction$1(value) {
 	return typeof value === "function";
 }
 __name$7(isFunction$1, "isFunction");
-// web/pages/palimpsest/node_modules/@radix-ui/react-switch/dist/index.mjs
+// node_modules/@radix-ui/react-switch/dist/index.mjs
 var dist_exports$25 = /* @__PURE__ */ __exportAll({
 	Root: () => Switch,
 	Switch: () => Switch,
@@ -13476,7 +13476,7 @@ function getState(checked) {
 	return checked ? "checked" : "unchecked";
 }
 __name$6(getState, "getState");
-// web/pages/palimpsest/node_modules/@radix-ui/react-tabs/dist/index.mjs
+// node_modules/@radix-ui/react-tabs/dist/index.mjs
 var dist_exports$26 = /* @__PURE__ */ __exportAll({
 	Content: () => TabsContent,
 	List: () => TabsList,
@@ -13626,7 +13626,7 @@ function makeContentId(baseId, value) {
 	return `${baseId}-content-${value}`;
 }
 __name$5(makeContentId, "makeContentId");
-// web/pages/palimpsest/node_modules/@radix-ui/react-toast/dist/index.mjs
+// node_modules/@radix-ui/react-toast/dist/index.mjs
 var dist_exports$27 = /* @__PURE__ */ __exportAll({
 	Action: () => ToastAction,
 	Close: () => ToastClose,
@@ -14200,7 +14200,7 @@ function focusFirst(candidates) {
 	});
 }
 __name$4(focusFirst, "focusFirst");
-// web/pages/palimpsest/node_modules/@radix-ui/react-toggle/dist/index.mjs
+// node_modules/@radix-ui/react-toggle/dist/index.mjs
 var dist_exports$28 = /* @__PURE__ */ __exportAll({
 	Root: () => Toggle,
 	Toggle: () => Toggle
@@ -14231,7 +14231,7 @@ var Toggle = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ __name$3(fu
 		})
 	});
 }, "Toggle"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-toggle-group/dist/index.mjs
+// node_modules/@radix-ui/react-toggle-group/dist/index.mjs
 var dist_exports$29 = /* @__PURE__ */ __exportAll({
 	Item: () => ToggleGroupItem,
 	Root: () => ToggleGroup,
@@ -14384,7 +14384,7 @@ var ToggleGroupItemImpl = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ *
 		}
 	});
 }, "ToggleGroupItemImpl"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-toolbar/dist/index.mjs
+// node_modules/@radix-ui/react-toolbar/dist/index.mjs
 var dist_exports$30 = /* @__PURE__ */ __exportAll({
 	Button: () => ToolbarButton,
 	Link: () => ToolbarLink,
@@ -14503,7 +14503,7 @@ var ToolbarToggleItem = /* @__PURE__ */ import_react.forwardRef(/* @__PURE__ */ 
 		})
 	});
 }, "ToolbarToggleItem"));
-// web/pages/palimpsest/node_modules/@radix-ui/react-tooltip/dist/index.mjs
+// node_modules/@radix-ui/react-tooltip/dist/index.mjs
 var dist_exports$31 = /* @__PURE__ */ __exportAll({
 	Arrow: () => TooltipArrow,
 	Content: () => TooltipContent,

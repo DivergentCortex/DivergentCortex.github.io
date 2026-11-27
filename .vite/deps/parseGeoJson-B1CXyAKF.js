@@ -1,6 +1,6 @@
 import { n as __exportAll } from "./rolldown-runtime-SbdDWaPq.js";
-import { $n as map$1, A as subPixelOptimizeRect$1, Bn as isArrayLike, C as Group, Cn as assert, Ct as cubicSubdivide, D as Rect, Dn as createHashMap, En as concatArray, Et as quadraticSubdivide, F as windingLine, Gn as isNumber, Gt as add, H as Displayable, Hn as isFunction, In as hasOwn, It as parsePercent$1, Jn as isString, Kn as isObject$2, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, Mn as eqNaN, Nn as extend, Nt as calculateTextPosition, O as subPixelOptimize$1, On as curry, Ot as Transformable, P as Path, Pn as filter, Pt as getBoundingRect, Qt as distance, Rn as inherits, S as CompoundPath, Sn as env, Tn as clone$1, Tt as quadraticDerivativeAt, Ut as createIntersectContext, Vn as isDom, W as Eventful, Wt as Point, Xn as isTypedArray, Yn as isStringSafe, Zn as keys, ar as reduce, bn as LRU, bt as cubicAt, cr as retrieve3, d as registerSSRDataGetter, dn as create, dr as trim, er as merge, fn as identity, gr as setPlatformAPI, hn as mul, hr as platformApi, ht as modifyHSL, in as scale, ir as normalizeCssArray$1, j as ZRImage, jn as each$2, k as subPixelOptimizeLine$1, kn as defaults, kt as copyTransform, l as init$1, lr as setAsPrimitive, m as sort, nn as min, nr as mixin, pn as invert, pt as liftColor, qn as isRegExp, qt as clone, r as brushSingle, rn as normalize, rr as noop, sn as sub, sr as retrieve2, tn as max, u as registerPainter, un as copy, ur as slice, w as ZRText, wn as bind, wt as quadraticAt, xn as __extends$1, xt as cubicDerivativeAt, y as encodeHTML, z as PathProxy, zn as isArray } from "./graphic-P50KwJSA.js";
-// web/pages/palimpsest/node_modules/echarts/node_modules/tslib/tslib.es6.js
+import { $n as map$1, A as subPixelOptimizeRect$1, Bn as isArrayLike, C as Group, Cn as assert, Ct as cubicSubdivide, D as Rect, Dn as createHashMap, En as concatArray, Et as quadraticSubdivide, F as windingLine, Gn as isNumber, Gt as add, H as Displayable, Hn as isFunction, In as hasOwn, It as parsePercent$1, Jn as isString, Kn as isObject$2, Kt as applyTransform$1, Ln as indexOf, Lt as BoundingRect, Mn as eqNaN, Nn as extend, Nt as calculateTextPosition, O as subPixelOptimize$1, On as curry, Ot as Transformable, P as Path, Pn as filter, Pt as getBoundingRect, Qt as distance, Rn as inherits, S as CompoundPath, Sn as env, Tn as clone$1, Tt as quadraticDerivativeAt, Ut as createIntersectContext, Vn as isDom, W as Eventful, Wt as Point, Xn as isTypedArray, Yn as isStringSafe, Zn as keys, ar as reduce, bn as LRU, bt as cubicAt, cr as retrieve3, d as registerSSRDataGetter, dn as create, dr as trim, er as merge, fn as identity, gr as setPlatformAPI, hn as mul, hr as platformApi, ht as modifyHSL, in as scale, ir as normalizeCssArray$1, j as ZRImage, jn as each$2, k as subPixelOptimizeLine$1, kn as defaults, kt as copyTransform, l as init$1, lr as setAsPrimitive, m as sort, nn as min, nr as mixin, pn as invert, pt as liftColor, qn as isRegExp, qt as clone, r as brushSingle, rn as normalize, rr as noop, sn as sub, sr as retrieve2, tn as max, u as registerPainter, un as copy, ur as slice, w as ZRText, wn as bind, wt as quadraticAt, xn as __extends$1, xt as cubicDerivativeAt, y as encodeHTML, z as PathProxy, zn as isArray } from "./graphic-BMB1imhg.js";
+// node_modules/echarts/node_modules/tslib/tslib.es6.js
 /*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 
@@ -31,7 +31,7 @@ function __extends(d, b) {
 	}
 	d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/clazz.js
+// node_modules/echarts/lib/util/clazz.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -233,7 +233,7 @@ function enableClassManagement(target) {
 		return container;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/makeStyleMapper.js
+// node_modules/echarts/lib/model/mixin/makeStyleMapper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -266,7 +266,7 @@ var AreaStyleMixin = function() {
 	};
 	return AreaStyleMixin;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/util/number.js
+// node_modules/echarts/lib/util/number.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -739,7 +739,7 @@ function getLeastCommonMultiple(a, b) {
 function isNullableNumberFinite(val) {
 	return val != null && isFinite(val);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/log.js
+// node_modules/echarts/lib/util/log.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -810,7 +810,7 @@ function makePrintable() {
 function throwError(msg) {
 	throw new Error(msg);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/model.js
+// node_modules/echarts/lib/util/model.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1562,7 +1562,7 @@ function createSimpleOverallStageHandler(seriesType, overallReset) {
 function createSimpleOverallStageHandler2(overallReset) {
 	return { overallReset };
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/innerStore.js
+// node_modules/echarts/lib/util/innerStore.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1583,7 +1583,7 @@ var setCommonECData = function(seriesIndex, dataType, dataIdx, el) {
 		});
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/util/types.js
+// node_modules/echarts/lib/util/types.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1606,7 +1606,7 @@ var SOURCE_FORMAT_TYPED_ARRAY = "typedArray";
 var SOURCE_FORMAT_UNKNOWN = "unknown";
 var SERIES_LAYOUT_BY_COLUMN = "column";
 var ROAM_ACTION_TYPE_SUFFIX = "Roam";
-// web/pages/palimpsest/node_modules/echarts/lib/core/ExtensionAPI.js
+// node_modules/echarts/lib/core/ExtensionAPI.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -1638,7 +1638,7 @@ var ExtensionAPI = function() {
 function getViewOfComponentOrSeries(api, componentOrSeries) {
 	return componentOrSeries.mainType === "series" ? api.getViewOfSeriesModel(componentOrSeries) : api.getViewOfComponentModel(componentOrSeries);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/states.js
+// node_modules/echarts/lib/util/states.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -2134,7 +2134,7 @@ function savePathStates(el) {
 	store.selectFill = selectState.style && selectState.style.fill || null;
 	store.selectStroke = selectState.style && selectState.style.stroke || null;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/tool/transformPath.js
+// node_modules/zrender/lib/tool/transformPath.js
 var CMD = PathProxy.CMD;
 var points = [
 	[],
@@ -2216,7 +2216,7 @@ function transformPath(path, m) {
 	}
 	path.increaseVersion();
 }
-// web/pages/palimpsest/node_modules/zrender/lib/tool/path.js
+// node_modules/zrender/lib/tool/path.js
 var mathSqrt$1 = Math.sqrt;
 var mathSin$1 = Math.sin;
 var mathCos$1 = Math.cos;
@@ -2529,7 +2529,7 @@ function mergePath$1(pathEls, opts) {
 	};
 	return pathBundle;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Circle.js
+// node_modules/zrender/lib/graphic/shape/Circle.js
 var CircleShape = function() {
 	function CircleShape() {
 		this.cx = 0;
@@ -2553,7 +2553,7 @@ var Circle = function(_super) {
 	return Circle;
 }(Path);
 Circle.prototype.type = "circle";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Ellipse.js
+// node_modules/zrender/lib/graphic/shape/Ellipse.js
 var EllipseShape = function() {
 	function EllipseShape() {
 		this.cx = 0;
@@ -2589,7 +2589,7 @@ var Ellipse = function(_super) {
 	return Ellipse;
 }(Path);
 Ellipse.prototype.type = "ellipse";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/roundSector.js
+// node_modules/zrender/lib/graphic/helper/roundSector.js
 var PI$1 = Math.PI;
 var PI2 = PI$1 * 2;
 var mathSin = Math.sin;
@@ -2796,7 +2796,7 @@ function buildPath$1(ctx, shape) {
 	}
 	ctx.closePath();
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Sector.js
+// node_modules/zrender/lib/graphic/shape/Sector.js
 var SectorShape = function() {
 	function SectorShape() {
 		this.cx = 0;
@@ -2827,7 +2827,7 @@ var Sector = function(_super) {
 	return Sector;
 }(Path);
 Sector.prototype.type = "sector";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Ring.js
+// node_modules/zrender/lib/graphic/shape/Ring.js
 var RingShape = function() {
 	function RingShape() {
 		this.cx = 0;
@@ -2857,7 +2857,7 @@ var Ring = function(_super) {
 	return Ring;
 }(Path);
 Ring.prototype.type = "ring";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/smoothBezier.js
+// node_modules/zrender/lib/graphic/helper/smoothBezier.js
 function smoothBezier(points, smooth, isLoop, constraint) {
 	var cps = [];
 	var v = [];
@@ -2914,7 +2914,7 @@ function smoothBezier(points, smooth, isLoop, constraint) {
 	if (isLoop) cps.push(cps.shift());
 	return cps;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/poly.js
+// node_modules/zrender/lib/graphic/helper/poly.js
 function buildPath(ctx, shape, closePath) {
 	var smooth = shape.smooth;
 	var points = shape.points;
@@ -2936,7 +2936,7 @@ function buildPath(ctx, shape, closePath) {
 		closePath && ctx.closePath();
 	}
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Polygon.js
+// node_modules/zrender/lib/graphic/shape/Polygon.js
 var PolygonShape = function() {
 	function PolygonShape() {
 		this.points = null;
@@ -2959,7 +2959,7 @@ var Polygon = function(_super) {
 	return Polygon;
 }(Path);
 Polygon.prototype.type = "polygon";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Polyline.js
+// node_modules/zrender/lib/graphic/shape/Polyline.js
 var PolylineShape = function() {
 	function PolylineShape() {
 		this.points = null;
@@ -2989,7 +2989,7 @@ var Polyline = function(_super) {
 	return Polyline;
 }(Path);
 Polyline.prototype.type = "polyline";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Line.js
+// node_modules/zrender/lib/graphic/shape/Line.js
 var subPixelOptimizeOutputShape = {};
 var LineShape = function() {
 	function LineShape() {
@@ -3048,7 +3048,7 @@ var Line = function(_super) {
 	return Line;
 }(Path);
 Line.prototype.type = "line";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/BezierCurve.js
+// node_modules/zrender/lib/graphic/shape/BezierCurve.js
 var out = [];
 var BezierCurveShape = function() {
 	function BezierCurveShape() {
@@ -3128,7 +3128,7 @@ var BezierCurve = function(_super) {
 	return BezierCurve;
 }(Path);
 BezierCurve.prototype.type = "bezier-curve";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Arc.js
+// node_modules/zrender/lib/graphic/shape/Arc.js
 var ArcShape = function() {
 	function ArcShape() {
 		this.cx = 0;
@@ -3169,7 +3169,7 @@ var Arc = function(_super) {
 	return Arc;
 }(Path);
 Arc.prototype.type = "arc";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Gradient.js
+// node_modules/zrender/lib/graphic/Gradient.js
 var Gradient = function() {
 	function Gradient(colorStops) {
 		this.colorStops = colorStops || [];
@@ -3182,7 +3182,7 @@ var Gradient = function() {
 	};
 	return Gradient;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/LinearGradient.js
+// node_modules/zrender/lib/graphic/LinearGradient.js
 var LinearGradient = function(_super) {
 	__extends$1(LinearGradient, _super);
 	function LinearGradient(x, y, x2, y2, colorStops, globalCoord) {
@@ -3197,7 +3197,7 @@ var LinearGradient = function(_super) {
 	}
 	return LinearGradient;
 }(Gradient);
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/RadialGradient.js
+// node_modules/zrender/lib/graphic/RadialGradient.js
 var RadialGradient = function(_super) {
 	__extends$1(RadialGradient, _super);
 	function RadialGradient(x, y, r, colorStops, globalCoord) {
@@ -3211,7 +3211,7 @@ var RadialGradient = function(_super) {
 	}
 	return RadialGradient;
 }(Gradient);
-// web/pages/palimpsest/node_modules/zrender/lib/core/OrientedBoundingRect.js
+// node_modules/zrender/lib/core/OrientedBoundingRect.js
 var mathMin = Math.min;
 var mathMax = Math.max;
 var mathAbs = Math.abs;
@@ -3312,7 +3312,7 @@ var OrientedBoundingRect = function() {
 	};
 	return OrientedBoundingRect;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/IncrementalDisplayable.js
+// node_modules/zrender/lib/graphic/IncrementalDisplayable.js
 var m = [];
 var IncrementalDisplayable = function(_super) {
 	__extends$1(IncrementalDisplayable, _super);
@@ -3406,7 +3406,7 @@ var IncrementalDisplayable = function(_super) {
 	};
 	return IncrementalDisplayable;
 }(Displayable);
-// web/pages/palimpsest/node_modules/echarts/lib/animation/basicTransition.js
+// node_modules/echarts/lib/animation/basicTransition.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -3557,7 +3557,7 @@ function removeElementWithFadeOut(el, animatableModel, dataIndex) {
 function saveOldStyle(el) {
 	transitionStore(el).oldStyle = el.style;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/graphic.js
+// node_modules/echarts/lib/util/graphic.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4186,7 +4186,7 @@ registerShape("rect", Rect);
 registerShape("line", Line);
 registerShape("bezierCurve", BezierCurve);
 registerShape("arc", Arc);
-// web/pages/palimpsest/node_modules/echarts/lib/label/labelStyle.js
+// node_modules/echarts/lib/label/labelStyle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4524,7 +4524,7 @@ var LabelMarginType = {
 	minMargin: 1,
 	textMargin: 2
 };
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/textStyle.js
+// node_modules/echarts/lib/model/mixin/textStyle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4575,7 +4575,7 @@ var TextStyleMixin = function() {
 	};
 	return TextStyleMixin;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/lineStyle.js
+// node_modules/echarts/lib/model/mixin/lineStyle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4601,7 +4601,7 @@ var LineStyleMixin = function() {
 	};
 	return LineStyleMixin;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/itemStyle.js
+// node_modules/echarts/lib/model/mixin/itemStyle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4628,7 +4628,7 @@ var ItemStyleMixin = function() {
 	};
 	return ItemStyleMixin;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/model/Model.js
+// node_modules/echarts/lib/model/Model.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4711,7 +4711,7 @@ mixin(Model, LineStyleMixin);
 mixin(Model, ItemStyleMixin);
 mixin(Model, AreaStyleMixin);
 mixin(Model, TextStyleMixin);
-// web/pages/palimpsest/node_modules/echarts/lib/data/DataDiffer.js
+// node_modules/echarts/lib/data/DataDiffer.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -4885,7 +4885,7 @@ var DataDiffer = function() {
 	};
 	return DataDiffer;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/sourceHelper.js
+// node_modules/echarts/lib/data/helper/sourceHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5091,7 +5091,7 @@ function doGuessOrdinal(data, sourceFormat, seriesLayoutBy, dimensionsDefine, st
 	}
 	return BE_ORDINAL.Not;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/Source.js
+// node_modules/echarts/lib/data/Source.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5266,7 +5266,7 @@ function shouldRetrieveDataByName(source) {
 	var sourceFormat = source.sourceFormat;
 	return sourceFormat === "objectRows" || sourceFormat === "keyedColumns";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/dataProvider.js
+// node_modules/echarts/lib/data/helper/dataProvider.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5489,7 +5489,7 @@ function retrieveRawValue(data, dataIndex, dim) {
 		return result;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/dimensionHelper.js
+// node_modules/echarts/lib/data/helper/dimensionHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5576,7 +5576,7 @@ function getDimensionTypeByAxis(axisType) {
 function mayLabelDimType(dimType) {
 	return !(dimType === "ordinal" || dimType === "time");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/SeriesDimensionDefine.js
+// node_modules/echarts/lib/data/SeriesDimensionDefine.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5624,7 +5624,7 @@ var SeriesDimensionDefine = function() {
 	}
 	return SeriesDimensionDefine;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/dataValueHelper.js
+// node_modules/echarts/lib/data/helper/dataValueHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -5821,7 +5821,7 @@ function parseSanitizationFilter(filter) {
 function passesSanitizationFilter(filterParsed, value) {
 	return value > filterParsed.g && value >= filterParsed.ge && value < filterParsed.l && value <= filterParsed.le;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/DataStore.js
+// node_modules/echarts/lib/data/DataStore.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6542,7 +6542,7 @@ var DataStore = function() {
 	}();
 	return DataStore;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/SeriesDataSchema.js
+// node_modules/echarts/lib/data/helper/SeriesDataSchema.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -6687,7 +6687,7 @@ function ensureSourceDimNameMap(source) {
 function shouldOmitUnusedDimensions(dimCount) {
 	return dimCount > 30;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/SeriesData.js
+// node_modules/echarts/lib/data/SeriesData.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7436,7 +7436,7 @@ var SeriesData = function() {
 	}();
 	return SeriesData;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/createDimensions.js
+// node_modules/echarts/lib/data/helper/createDimensions.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7611,7 +7611,7 @@ function genCoordDimName(name, map, fromZero) {
 	map.set(name, true);
 	return name;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/core/CoordinateSystem.js
+// node_modules/echarts/lib/core/CoordinateSystem.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7813,7 +7813,7 @@ var simpleCoordSysInjectionProvider = function(coordSysType, injectTargetModel) 
 	var coordSysModel = injectTargetModel.getReferringComponents(coordSysType, SINGLE_REFERRING).models[0];
 	return coordSysModel && coordSysModel.coordinateSystem;
 };
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/dataStackHelper.js
+// node_modules/echarts/lib/data/helper/dataStackHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -7929,7 +7929,7 @@ function isDimensionStacked(data, stackedDim) {
 function getStackedDimension(data, targetDim) {
 	return isDimensionStacked(data, targetDim) ? data.getCalculationInfo("stackResultDimension") : targetDim;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/component.js
+// node_modules/echarts/lib/util/component.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8046,7 +8046,7 @@ function enableTopologicalTravel(entity, dependencyGetter) {
 function inheritDefaultOption(superOption, subOption) {
 	return merge(merge({}, superOption, true), subOption, true);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/i18n/langEN.js
+// node_modules/echarts/lib/i18n/langEN.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8198,7 +8198,7 @@ var langEN_default = {
 		}
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/i18n/langZH.js
+// node_modules/echarts/lib/i18n/langZH.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8347,7 +8347,7 @@ var langZH_default = {
 		}
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/core/locale.js
+// node_modules/echarts/lib/core/locale.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8379,7 +8379,7 @@ function getDefaultLocaleModel() {
 }
 registerLocale(LOCALE_EN, langEN_default);
 registerLocale(LOCALE_ZH, langZH_default);
-// web/pages/palimpsest/node_modules/echarts/lib/scale/break.js
+// node_modules/echarts/lib/scale/break.js
 var _impl = null;
 function getScaleBreakHelper() {
 	return _impl;
@@ -8399,7 +8399,7 @@ function hasBreaks(scale) {
 	var brk = scale.brk;
 	return brk ? brk.hasBreaks() : false;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/time.js
+// node_modules/echarts/lib/util/time.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8694,7 +8694,7 @@ function secondsSetterName(isUTC) {
 function millisecondsSetterName(isUTC) {
 	return isUTC ? "setUTCMilliseconds" : "setMilliseconds";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/format.js
+// node_modules/echarts/lib/util/format.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -8859,7 +8859,7 @@ function windowOpen(link, target) {
 		blank.location.href = link;
 	} else window.open(link, target);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/layout.js
+// node_modules/echarts/lib/util/layout.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9283,7 +9283,7 @@ function copyLayoutParams(target, source) {
 	});
 	return target;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/Component.js
+// node_modules/echarts/lib/model/Component.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9457,7 +9457,7 @@ function getDependencies(componentType) {
 	if (componentType !== "dataset" && indexOf(deps, "dataset") <= 0) deps.unshift("dataset");
 	return deps;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/palette.js
+// node_modules/echarts/lib/model/mixin/palette.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9511,7 +9511,7 @@ function clearPalette(that, inner) {
 	inner(that).paletteIdx = 0;
 	inner(that).paletteNameMap = {};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/mixin/dataFormat.js
+// node_modules/echarts/lib/model/mixin/dataFormat.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9627,7 +9627,7 @@ function normalizeTooltipFormatResult(result) {
 		frag: markupFragment
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/core/task.js
+// node_modules/echarts/lib/core/task.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -9802,7 +9802,7 @@ var iterator = function() {
 		return result;
 	}
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/transform.js
+// node_modules/echarts/lib/data/helper/transform.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10063,7 +10063,7 @@ function applySingleDataTransform(transOption, upSourceList, infoForPrint, pipeI
 function isSupportedSourceFormat(sourceFormat) {
 	return sourceFormat === "arrayRows" || sourceFormat === "objectRows";
 }
-// web/pages/palimpsest/node_modules/echarts/lib/data/helper/sourceManager.js
+// node_modules/echarts/lib/data/helper/sourceManager.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10373,7 +10373,7 @@ function isSeries(sourceHost) {
 function doThrow(errMsg) {
 	throw new Error(errMsg);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/tokens.js
+// node_modules/echarts/lib/visual/tokens.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10485,7 +10485,7 @@ tokens.size = {
 	xxl: 40,
 	xxxl: 50
 };
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/tooltipMarkup.js
+// node_modules/echarts/lib/component/tooltip/tooltipMarkup.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10727,7 +10727,7 @@ var TooltipMarkupStyleCreator = function() {
 	};
 	return TooltipMarkupStyleCreator;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/component/tooltip/seriesFormatTooltip.js
+// node_modules/echarts/lib/component/tooltip/seriesFormatTooltip.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -10808,7 +10808,7 @@ function formatTooltipArrayValue(value, series, dataIndex, tooltipDims, colorStr
 		blocks
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/Series.js
+// node_modules/echarts/lib/model/Series.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11196,7 +11196,7 @@ function getCurrentTask(seriesModel) {
 		return task;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/symbol.js
+// node_modules/echarts/lib/util/symbol.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11451,7 +11451,7 @@ function normalizeSymbolOffset(symbolOffset, symbolSize) {
 	if (!isArray(symbolOffset)) symbolOffset = [symbolOffset, symbolOffset];
 	return [parsePercent(symbolOffset[0], symbolSize[0]) || 0, parsePercent(retrieve2(symbolOffset[1], symbolOffset[0]), symbolSize[1]) || 0];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/helper/createRenderPlanner.js
+// node_modules/echarts/lib/chart/helper/createRenderPlanner.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11470,7 +11470,7 @@ function createRenderPlanner() {
 		return !!(originalLarge !== large || originalProgressive !== progressive) && "reset";
 	};
 }
-// web/pages/palimpsest/node_modules/echarts/lib/view/Chart.js
+// node_modules/echarts/lib/view/Chart.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11592,7 +11592,7 @@ var progressMethodMap = {
 		}
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/scale/Scale.js
+// node_modules/echarts/lib/scale/Scale.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11619,7 +11619,7 @@ var Scale = function() {
 	return Scale;
 }();
 enableClassManagement(Scale);
-// web/pages/palimpsest/node_modules/echarts/lib/data/OrdinalMeta.js
+// node_modules/echarts/lib/data/OrdinalMeta.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11820,7 +11820,7 @@ function writeExtent(extentList, kind, start, end) {
 		extentList[kind][1] = end;
 	} else if (start != null && end != null && start <= end) error("Invalid setExtent call - start: " + start + ", end: " + end);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/scale/helper.js
+// node_modules/echarts/lib/scale/helper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -11948,7 +11948,7 @@ function ordinalScaleCreateTicks(ordinalScale, categoryInterval, addItem) {
 		}, isExtentBoundary);
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/scale/Ordinal.js
+// node_modules/echarts/lib/scale/Ordinal.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12104,7 +12104,7 @@ var OrdinalScale = function(_super) {
 	return OrdinalScale;
 }(Scale);
 Scale.registerClass(OrdinalScale);
-// web/pages/palimpsest/node_modules/echarts/lib/scale/minorTicks.js
+// node_modules/echarts/lib/scale/minorTicks.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12133,7 +12133,7 @@ function getMinorTicks(scale, splitNumber, breaks, scaleInterval) {
 	}
 	return minorTicks;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/scale/Interval.js
+// node_modules/echarts/lib/scale/Interval.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12240,7 +12240,7 @@ var IntervalScale = function(_super) {
 	return IntervalScale;
 }(Scale);
 Scale.registerClass(IntervalScale);
-// web/pages/palimpsest/node_modules/echarts/lib/scale/Time.js
+// node_modules/echarts/lib/scale/Time.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12586,7 +12586,7 @@ var calcNiceForTimeScale = function(scale, opt) {
 	});
 };
 Scale.registerClass(TimeScale);
-// web/pages/palimpsest/node_modules/echarts/lib/scale/Log.js
+// node_modules/echarts/lib/scale/Log.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12718,7 +12718,7 @@ Scale.registerClass(LogScale);
 var tmpTransformOutOpt1 = {};
 var tmpTransformOutOpt2 = {};
 var tmpNotUsedArr = [];
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisCommonTypes.js
+// node_modules/echarts/lib/coord/axisCommonTypes.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12728,7 +12728,7 @@ var AXIS_TYPES = {
 	time: 1,
 	log: 1
 };
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisHelper.js
+// node_modules/echarts/lib/coord/axisHelper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -12882,7 +12882,7 @@ function getTickValueOutermost(scale, tick) {
 function isAxisOnBand(scale, axisModel) {
 	return isOrdinalScale(scale) && !!axisModel.get("boundaryGap");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisTickLabelBuilder.js
+// node_modules/echarts/lib/coord/axisTickLabelBuilder.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13128,7 +13128,7 @@ function makeTicksLabelsByCategoryIntervalNumOrCb(axis, categoryInterval, onlyTi
 	});
 	return result;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/cycleCache.js
+// node_modules/echarts/lib/util/cycleCache.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13184,7 +13184,7 @@ function getCachePerECPrepare(ecModel) {
 function getCachePerECFullUpdate(ecModel) {
 	return ecModelCacheInner(ecModel).fullUpdate;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisStatistics.js
+// node_modules/echarts/lib/coord/axisStatistics.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13378,7 +13378,7 @@ function requireAxisStatistics(registers, client) {
 }
 var clientsForCheckingStatKey = createHashMap();
 var clientsForLookup = createHashMap();
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisBand.js
+// node_modules/echarts/lib/coord/axisBand.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13448,7 +13448,7 @@ function calcBandWidthForNumericAxis(out, axis, scaleLinearSpan, pxSpan, fromSta
 		out.w2 = out.w * scaleLinearSpan / pxSpan;
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/Axis.js
+// node_modules/echarts/lib/coord/Axis.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -13648,7 +13648,7 @@ function fixOnBandTicksCoords(axis, preTicksCoords, alignWithLabel) {
 	});
 	return true;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/scaleRawExtentInfo.js
+// node_modules/echarts/lib/coord/scaleRawExtentInfo.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14023,7 +14023,7 @@ function adoptScaleExtentKindMapping(axis, scale, rawExtentResult, ecModel) {
 		if (scaleExtentExpanded[0] < scaleExtent[0] || scaleExtentExpanded[1] > scaleExtent[1]) scale.setExtent2(1, scaleExtentExpanded[0], scaleExtentExpanded[1]);
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/throttle.js
+// node_modules/echarts/lib/util/throttle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14133,7 +14133,7 @@ function clear(obj, fnAttr) {
 		obj[fnAttr] = fn[ORIGIN_METHOD];
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/legacy/dataSelectAction.js
+// node_modules/echarts/lib/legacy/dataSelectAction.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14203,7 +14203,7 @@ function handleLegacySelectEvents(messageCenter, ecIns, api) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/globalDefault.js
+// node_modules/echarts/lib/model/globalDefault.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14299,7 +14299,7 @@ var globalDefault_default = {
 	hoverLayerThreshold: 3e3,
 	useUTC: false
 };
-// web/pages/palimpsest/node_modules/echarts/lib/model/internalComponentCreator.js
+// node_modules/echarts/lib/model/internalComponentCreator.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14316,7 +14316,7 @@ function concatInternalOptions(ecModel, mainType, newCmptOptionList) {
 	for (var i = 0; i < internalOptions.length; i++) assert(isComponentIdInternal(internalOptions[i]));
 	return newCmptOptionList.concat(internalOptions);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/model/Global.js
+// node_modules/echarts/lib/model/Global.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -14873,7 +14873,7 @@ function normalizeSetOptionInput(opts) {
 	return { replaceMergeMainTypeMap };
 }
 mixin(GlobalModel, PaletteMixin);
-// web/pages/palimpsest/node_modules/echarts/lib/model/OptionManager.js
+// node_modules/echarts/lib/model/OptionManager.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15082,7 +15082,7 @@ function compare(real, expect, operator) {
 function indicesEquals(indices1, indices2) {
 	return indices1.join(",") === indices2.join(",");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/preprocessor/helper/compatStyle.js
+// node_modules/echarts/lib/preprocessor/helper/compatStyle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15310,7 +15310,7 @@ function globalCompatStyle(option, isTheme) {
 	compatTextStyle(toObj(option.axisPointer), "label");
 	compatTextStyle(toObj(option.tooltip).axisPointer, "label");
 }
-// web/pages/palimpsest/node_modules/echarts/lib/preprocessor/backwardCompat.js
+// node_modules/echarts/lib/preprocessor/backwardCompat.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15485,7 +15485,7 @@ function globalBackwardCompat(option, isTheme) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/processor/dataStack.js
+// node_modules/echarts/lib/processor/dataStack.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15553,7 +15553,7 @@ function calculateStack(stackInfoList) {
 		});
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/view/Component.js
+// node_modules/echarts/lib/view/Component.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15587,7 +15587,7 @@ var ComponentView = function() {
 }();
 enableClassExtend(ComponentView);
 enableClassManagement(ComponentView);
-// web/pages/palimpsest/node_modules/echarts/lib/visual/style.js
+// node_modules/echarts/lib/visual/style.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15713,7 +15713,7 @@ var dataColorPaletteTask = {
 		});
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/loading/default.js
+// node_modules/echarts/lib/loading/default.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -15817,7 +15817,7 @@ function defaultLoading(api, opts) {
 	group.resize();
 	return group;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/core/Scheduler.js
+// node_modules/echarts/lib/core/Scheduler.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16118,7 +16118,7 @@ ecModelMock.eachComponent = function(cond) {
 function mockMethods(target, Clz) {
 	for (var name_1 in Clz.prototype) target[name_1] = noop;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/theme/dark.js
+// node_modules/echarts/lib/theme/dark.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16283,7 +16283,7 @@ var theme = {
 	}
 };
 theme.categoryAxis.splitLine.show = false;
-// web/pages/palimpsest/node_modules/echarts/lib/util/ECEventProcessor.js
+// node_modules/echarts/lib/util/ECEventProcessor.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16372,7 +16372,7 @@ var ECEventProcessor = function() {
 	};
 	return ECEventProcessor;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/visual/symbol.js
+// node_modules/echarts/lib/visual/symbol.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16437,7 +16437,7 @@ var dataSymbolTask = {
 		return { dataEach: data.hasItemOption ? dataEach : null };
 	}
 };
-// web/pages/palimpsest/node_modules/echarts/lib/visual/helper.js
+// node_modules/echarts/lib/visual/helper.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16479,7 +16479,7 @@ function setItemVisualFromData(data, dataIndex, key, value) {
 		default: console.warn("Unknown visual type " + key);
 	}
 }
-// web/pages/palimpsest/node_modules/echarts/lib/util/event.js
+// node_modules/echarts/lib/util/event.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16494,12 +16494,12 @@ function findEventDispatcher(target, det, returnFirstMatch) {
 	}
 	return found;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/core/lifecycle.js
+// node_modules/echarts/lib/core/lifecycle.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
 var lifecycle = new Eventful();
-// web/pages/palimpsest/node_modules/echarts/lib/core/impl.js
+// node_modules/echarts/lib/core/impl.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16512,7 +16512,7 @@ function getImpl(name) {
 	if (!implsStore[name]) error("Implementation of " + name + " doesn't exists.");
 	return implsStore[name];
 }
-// web/pages/palimpsest/node_modules/echarts/lib/chart/custom/customSeriesRegister.js
+// node_modules/echarts/lib/chart/custom/customSeriesRegister.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16523,10 +16523,10 @@ function registerCustomSeries$1(type, renderItem) {
 function getCustomSeries(type) {
 	return customRenderers[type];
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/WeakMap.js
+// node_modules/zrender/lib/core/WeakMap.js
 var wmUniqueIndex = Math.round(Math.random() * 9);
 var supportDefineProperty = typeof Object.defineProperty === "function";
-// web/pages/palimpsest/node_modules/echarts/lib/util/decal.js
+// node_modules/echarts/lib/util/decal.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16833,7 +16833,7 @@ function getLineBlockLengthY(dash) {
 	if (dash.length % 2 === 1) return blockLength * 2;
 	return blockLength;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/visual/decal.js
+// node_modules/echarts/lib/visual/decal.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -16856,7 +16856,7 @@ function decalVisual(ecModel, api) {
 		}
 	});
 }
-// web/pages/palimpsest/node_modules/echarts/lib/core/echarts.js
+// node_modules/echarts/lib/core/echarts.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -18681,7 +18681,7 @@ function makeSelectChangedEvent(actionResultBatch, payload, ecModel, api) {
 registerTheme("default", {});
 registerTheme("dark", theme);
 var dataTool = {};
-// web/pages/palimpsest/node_modules/echarts/lib/extension.js
+// node_modules/echarts/lib/extension.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -18739,7 +18739,7 @@ function use(ext) {
 	if (isFunction(ext)) ext = { install: ext };
 	ext.install(extensionRegisters);
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisModelCommonMixin.js
+// node_modules/echarts/lib/coord/axisModelCommonMixin.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -18755,7 +18755,7 @@ var AxisModelCommonMixin = function() {
 	AxisModelCommonMixin.prototype.getCoordSysModel = function() {};
 	return AxisModelCommonMixin;
 }();
-// web/pages/palimpsest/node_modules/echarts/lib/coord/axisNiceTicks.js
+// node_modules/echarts/lib/coord/axisNiceTicks.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -18856,7 +18856,7 @@ var scaleCalcNiceMethods = {
 	time: calcNiceForTimeScale,
 	ordinal: noop
 };
-// web/pages/palimpsest/node_modules/zrender/lib/contain/polygon.js
+// node_modules/zrender/lib/contain/polygon.js
 var EPSILON = 1e-8;
 function isAroundEqual(a, b) {
 	return Math.abs(a - b) < EPSILON;
@@ -18874,7 +18874,7 @@ function contain(points, x, y) {
 	if (!isAroundEqual(p[0], p0[0]) || !isAroundEqual(p[1], p0[1])) w += windingLine(p[0], p[1], p0[0], p0[1], x, y);
 	return w !== 0;
 }
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/Region.js
+// node_modules/echarts/lib/coord/geo/Region.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
@@ -19071,7 +19071,7 @@ var GeoSVGRegion = function(_super) {
 	};
 	return GeoSVGRegion;
 }(Region);
-// web/pages/palimpsest/node_modules/echarts/lib/coord/geo/parseGeoJson.js
+// node_modules/echarts/lib/coord/geo/parseGeoJson.js
 /**
 * AUTO-GENERATED FILE. DO NOT MODIFY.
 */
