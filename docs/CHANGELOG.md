@@ -1,5 +1,61 @@
 # Changelog
 
+## [2026.11.27.930] - Retire the unused Foundation logger build proposal.
+Retire the unused Foundation logger build proposal.
+
+## [2026.11.27.929] - Retire the page-owned logger build configuration.
+Retire the page-owned logger build configuration.
+
+## [2026.11.27.928] - Retire the generated browser logger copy.
+Retire the generated browser logger copy.
+
+## [2026.11.27.927] - Restore the Palimpsest build to its page bundle.
+Restore the Palimpsest build to its page bundle.
+
+## [2026.11.27.926] - Keep launch button neutral when count is missing or zero and restore portal variable name
+### Keep launch button neutral when count is missing or zero and restore portal variable name
+- Updated `ReadyPanel.tsx` so a missing or zero `launchCount` labels the button `Launch` instead of `Launch agent`.
+- Restored `count` in `Portal.tsx` so carousel ring geometry is not masked by a variable rename.
+
+## [2026.11.27.925] - Define a Foundation-owned browser logger build configuration.
+Define a Foundation-owned browser logger build configuration.
+
+## [2026.11.27.924] - Log mockup sidebar preference operations and failures.
+Log mockup sidebar preference operations and failures.
+
+## [2026.11.27.923] - Reuse the configured Foundation URL in the mockup shell.
+Reuse the configured Foundation URL in the mockup shell.
+
+## [2026.11.27.922] - Log mockup site configuration reads and HTTP failures.
+Log mockup site configuration reads and HTTP failures.
+
+## [2026.11.27.921] - Reuse the Foundation mockup logger and report transport failures.
+Reuse the Foundation mockup logger and report transport failures.
+
+## [2026.11.27.920] - Show an unavailable archive total as not reported.
+Show an unavailable archive total as not reported.
+
+## [2026.11.27.919] - Avoid copying an unreported placeholder and retain mounted feedback only.
+Avoid copying an unreported placeholder and retain mounted feedback only.
+
+## [2026.11.27.918] - Tie copy feedback timeout to component lifecycle.
+Tie copy feedback timeout to component lifecycle.
+
+## [2026.11.27.917] - Record clipboard fallback intent and outcome.
+Record clipboard fallback intent and outcome.
+
+## [2026.11.27.916] - Record clipboard API write intent and outcome.
+Record clipboard API write intent and outcome.
+
+## [2026.11.27.915] - Record clipboard write intent and outcome.
+Record clipboard write intent and outcome.
+
+## [2026.11.27.914] - Record sidebar preference write intent and outcome.
+Record sidebar preference write intent and outcome.
+
+## [2026.11.27.913] - Record sidebar preference read intent and outcome.
+Record sidebar preference read intent and outcome.
+
 ## [2026.11.27.912] - Remove arithmetic operators on frontend display labels and rename portal ring slots
 ### Remove arithmetic operators on frontend display labels and rename portal ring slots
 - Replaced string concatenation with template literals for served prompt size labels in MyelinDrite `InstructionsPanel` and `ReadyPanel`.
