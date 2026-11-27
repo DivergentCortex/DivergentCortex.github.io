@@ -1,0 +1,12 @@
+﻿Role,Alignment,Type,Well,State shown as,Example column
+identity,Left,Text,Yes,Edge and icon in its well,"agent, provider, project"
+headline,Right,Tabular mono,Yes,Edge and icon in its well,first-pass rate
+count,Right,Tabular mono,No,Edge and icon beside the value,"completed, reviewed"
+rate,Right,Tabular mono,No,Edge and icon beside the value,share of reviewed
+duration,Right,Tabular mono,No,Edge and icon beside the value,average completion
+money,Right,Tabular mono,No,Edge and icon beside the value,cost_usd
+date,Right,Tabular mono,No,Edge and icon beside the value,last_local_date
+text,Left,Text,No,Not applicable,"status, notes"
+,,,,,
+"Headers align with their values: right over numbers, left over text.",,,,,
+Wells go on the identity cell and the headline column only.,,,,,

@@ -1,0 +1,18 @@
+﻿Prop,Required,Type,Meaning
+title,Yes,string,Table title
+source / rows,One of them,"route, or ChartRows<Row> envelope","The route it fetches, or a served response"
+identity,Yes,column name,Uniquely names a row: the row key and the drill target
+columns,Yes,LedgerColumn<Row>[],"One entry per column, in display order"
+columns[].column,Yes,SQL column name,Unchanged from the view (Rule 0)
+columns[].label,Yes,string,From the page strings JSON
+columns[].role,Yes,identity | headline | count | rate | duration | money | date | text,"Decides alignment, type and well (see Column roles)"
+columns[].units,No,string,As served
+columns[].state,No,column name,The served <column>_state column
+summary,No,MetricField<ChartRows<Row>>[],Served envelope fields only
+detail,No,same shape as RowDetailDrillChart detail,Fields shown when a row is opened
+drill,No,"{ source, params, title }",Child level requested from the view with mapped parameters
+filters,No,Coordinate,"Sent as request parameters, never applied in the browser"
+density,No,full | card,"card renders the rows the source returned, as served"
+help,Yes,SourceDialog entry,The ? dialog
+,,,
+Import: @/core/ledger/LedgerTable. Follows the chart harness conventions in charts/shared/chartTypes.ts.,,,

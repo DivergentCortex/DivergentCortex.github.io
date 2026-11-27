@@ -1,0 +1,15 @@
+﻿Owner,Rule
+Harness owns,"The grid built from roles, alignment, and header alignment"
+Harness owns,"Wells on identity and headline only; value states through RecessedWell valueState"
+Harness owns,"Row treatment: raised outer surface, project jamb from the served hue (--row-hue), dark inner face. MetricList.css becomes its own CSS"
+Harness owns,"Record-count well from the envelope (""100 of 108 records"")"
+Harness owns,"Loading, empty, error and stale states; the ? button; sticky header; internal scroll"
+Harness owns,"Keyboard: arrows move between rows, Enter opens, Escape closes, focus returns to the row"
+Harness owns,"Drill through ChartDrillModal with a visible scope trail and Back; the child level is requested from the view"
+Harness never,"Sorts, filters, slices or searches rows"
+Harness never,"Groups, does arithmetic, renames keys, or defaults a missing value"
+Harness never,Fakes a drill by filtering loaded rows
+Harness never,"Offers a sort the view doesn't serve; a chosen sort is a new request (order_by)"
+Page supplies,"source, identity, columns, labels, help; optionally drill, detail, summary, filters. Nothing else"
+Page never,"Inline style, Foundation class names (.cortex-metric-list included), formatting code"
+SQL view serves,"Every value, its <field>_state and <field>_threshold, row order, top-N (limit or rank), and the drill route"
