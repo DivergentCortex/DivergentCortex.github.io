@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026.11.27.1080] - Documentation finalization for Synapse Watch project status and Fleet filters (#3587)
+Documentation finalization for Synapse Watch project status and Fleet filters (#3587)
+
+- web/pages/synapse/config/README.md and data/NOT_SHOWN.md state which responses the Watch project buttons, Fleet roster selections, token line and agent detail read, and what each shows when a response is absent.
+- docs/ARCHITECTURE.md and docs/CONFIGURATION.md state the roster lookup boundary and point at src/data/postApi.ts for the post_api slices the page imports.
+- docs/DESIGN.md records which parts of the Watch project-status specification are implemented, implemented differently, or not implemented.
+- docs/INDEX.md maps the Watch and Fleet files this task added or changed, with entry points and callers.
+- The roster_views and agent_details slices the task authored are not in the current base files; the documents state the current source.
+
+## [2026.11.27.1079] - Map the Synapse Tasks surface in the documentation (#3588)
+Map the Synapse Tasks surface in the documentation (#3588)
+
+- docs/INDEX.md maps the Tasks components, hooks, readers, controls/RadioGroup.tsx and the page typecheck configuration with what each does, the entry point and the callers.
+- docs/ARCHITECTURE.md records that the Tasks list reader returns a supplied response or none and that task actions are session-only.
+- web/pages/synapse/config/README.md records that the current base files hold list_views but no ledger_views or project_name, and that source reading shows a ledger type selection failing to render. Not run in a browser.
+- docs/CONFIGURATION.md and the area guide point at the live tasks.json keys instead of listing them; data/NOT_SHOWN.md records that Task efficiency renders agents.performance.
+
 ## [2026.11.27.1078] - Documentation consolidation finalization (#3548): label the #3667 well counts as dated
 Documentation consolidation finalization (#3548): label the #3667 well counts as dated
 
