@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1007] - Record the CON-007 chart proof and its evidence artifact
+Record the CON-007 chart proof and its evidence artifact
+reports/con007-3827.json records the cb6902d scan, the 19 current rows with reasons, the three fixed chart rows and the mock-endpoint baseline gap; the capture, before-build and scan summary scripts served that evidence and are archived.
+
 ## [2026.11.27.1006] - Record the verification harness scripts under reports
 Record the verification harness scripts under reports
 The MyelinDrite ready-state and Corvex scripts and the chart capture, before-build and probe scripts stay under reports until their evidence lands; scratch scripts are archived after it does.
