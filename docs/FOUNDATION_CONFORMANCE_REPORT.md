@@ -46,7 +46,7 @@ These are paths with a connected implementation in the inspected source. Except 
 
 ## 3. What Foundation ships but this showcase does not use
 
-"No import" below means no direct or transitive **React value import** in the four inspected showcase source trees, not that the component is globally unused or its stylesheet is never loaded. The union includes all checked page source files, even unmounted files, so this list is conservative. The native Axon mockup explicitly uses `F/layout/app-shell.js` (`web/pages/axon/mockup/axon.dc.html:12`); do not call that shell unused. The root Portal and Axon link Foundation CSS, which is not a React component import.
+"No import" below means no direct or transitive **React value import** in the four inspected showcase source trees, not that the component is globally unused or its stylesheet is never loaded. The union includes all checked page source files, even unmounted files, so this list is conservative. The native Axon mockup uses `web/mockup/app-shell.js`, which is mockup support rather than a Foundation component. The root Portal and Axon link Foundation CSS, which is not a React component import.
 
 No showcase React surface uses any entry listed in this table.
 

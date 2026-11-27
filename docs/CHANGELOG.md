@@ -1,5 +1,38 @@
 # Changelog
 
+## [2026.11.27.941] - Describe the mockup shell in its new location.
+Describe the mockup shell in its new location.
+
+## [2026.11.27.940] - Update Foundation ownership inventory after the mockup shell move.
+Update Foundation ownership inventory after the mockup shell move.
+
+## [2026.11.27.939] - Update the conformance report for the mockup shell location.
+Update the conformance report for the mockup shell location.
+
+## [2026.11.27.938] - Point the alternate Palimpsest mockup to its shell support.
+Point the alternate Palimpsest mockup to its shell support.
+
+## [2026.11.27.937] - Point the Palimpsest mockup to its shell support.
+Point the Palimpsest mockup to its shell support.
+
+## [2026.11.27.936] - Point the MyelinDrite mockup to its shell support.
+Point the MyelinDrite mockup to its shell support.
+
+## [2026.11.27.935] - Point the Synapse Watch mockup to its shell support.
+Point the Synapse Watch mockup to its shell support.
+
+## [2026.11.27.934] - Point Synapse pop-outs to mockup shell support.
+Point Synapse pop-outs to mockup shell support.
+
+## [2026.11.27.933] - Point the Axon mockup to shared mockup shell support.
+Point the Axon mockup to shared mockup shell support.
+
+## [2026.11.27.932] - Move the mockup-only shell into mockup support.
+Move the mockup-only shell into mockup support.
+
+## [2026.11.27.931] - Load the canonical browser logger through the project module link.
+Load the canonical browser logger through the project module link.
+
 ## [2026.11.27.930] - Retire the unused Foundation logger build proposal.
 Retire the unused Foundation logger build proposal.
 
