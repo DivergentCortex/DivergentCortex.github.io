@@ -10747,49 +10747,53 @@ var Ue = ke.$well_tooltips ?? {}, We = {
 	antigravity: "#FFC93D"
 };
 function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
-	let [r, i] = (0, N.useState)(""), [a, o] = (0, N.useState)("all"), [s, c] = (0, N.useState)("all"), [l, u] = (0, N.useState)(null), [d, f] = (0, N.useState)("default"), [p, m] = (0, N.useState)(""), h = (0, N.useRef)(null);
-	(0, N.useEffect)(() => () => {
-		h.current !== null && window.clearTimeout(h.current);
+	let [r, i] = (0, N.useState)(""), [a, o] = (0, N.useState)("all"), [s, c] = (0, N.useState)("all"), [l, u] = (0, N.useState)(null), [d, f] = (0, N.useState)("default"), [p, m] = (0, N.useState)(""), h = (0, N.useRef)(null), g = (0, N.useRef)(null);
+	(0, N.useEffect)(() => {
+		let e = new AbortController();
+		return g.current = e, () => {
+			e.abort(), g.current = null, h.current !== null && window.clearTimeout(h.current), h.current = null;
+		};
 	}, []);
-	let g = e["corpus-cortex-sessions"], _ = (0, N.useMemo)(() => g && Array.isArray(g.rows) ? g.rows : [], [g]), v = e["corpus-coverage"], y = (0, N.useMemo)(() => v && Array.isArray(v.rows) ? v.rows : [], [v]), b = r.trim().toLowerCase(), x = (0, N.useMemo)(() => _.filter((e) => {
-		let t = (e.last_provider ?? "").toLowerCase(), n = a === "all" || t.includes(a), r = `${e.session_id ?? ""} ${e.cwd ?? ""} ${e.last_model ?? ""} ${e.last_provider ?? ""}`.toLowerCase(), i = !b || r.includes(b);
+	let _ = e["corpus-cortex-sessions"], v = (0, N.useMemo)(() => _ && Array.isArray(_.rows) ? _.rows : [], [_]), y = e["corpus-coverage"], b = (0, N.useMemo)(() => y && Array.isArray(y.rows) ? y.rows : [], [y]), x = r.trim().toLowerCase(), S = (0, N.useMemo)(() => v.filter((e) => {
+		let t = (e.last_provider ?? "").toLowerCase(), n = a === "all" || t.includes(a), r = `${e.session_id ?? ""} ${e.cwd ?? ""} ${e.last_model ?? ""} ${e.last_provider ?? ""}`.toLowerCase(), i = !x || r.includes(x);
 		return n && i;
 	}), [
-		_,
+		v,
 		a,
-		b
-	]), S = (0, N.useMemo)(() => {
+		x
+	]), C = (0, N.useMemo)(() => {
 		if (l) {
-			let e = _.find((e) => e.session_id === l);
+			let e = v.find((e) => e.session_id === l);
 			if (e) return e;
 		}
-		return x[0] ?? _[0] ?? null;
+		return S[0] ?? v[0] ?? null;
 	}, [
-		_,
-		x,
+		v,
+		S,
 		l
-	]), C = g?.returned == null ? L : `${z(g.returned)} of ${z(g.available ?? g.returned)}`, w = (e) => {
-		m(e), h.current !== null && window.clearTimeout(h.current), h.current = window.setTimeout(() => m(""), 1600);
-	}, T = [
+	]), w = _?.returned == null ? L : `${z(_.returned)} of ${z(_.available ?? _.returned)}`, T = async (e, t) => {
+		let n = g.current?.signal;
+		n && !n.aborted && (m(""), await Ve(e) && !n.aborted && (m(t), h.current !== null && window.clearTimeout(h.current), h.current = window.setTimeout(() => m(""), 1600)));
+	}, E = [
 		[
 			"default",
 			"default",
-			S?.messages == null ? L : z(S.messages)
+			C?.messages == null ? L : z(C.messages)
 		],
 		[
 			"all",
 			"all",
-			S?.events == null ? L : z(S.events)
+			C?.events == null ? L : z(C.events)
 		],
 		[
 			"user",
 			"user",
-			S?.user_messages == null ? L : z(S.user_messages)
+			C?.user_messages == null ? L : z(C.user_messages)
 		],
 		[
 			"assistant",
 			"assistant",
-			S?.assistant_messages == null ? L : z(S.assistant_messages)
+			C?.assistant_messages == null ? L : z(C.assistant_messages)
 		],
 		[
 			"thinking",
@@ -10804,7 +10808,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 		[
 			"tool result",
 			"tool result",
-			S?.tool_results == null ? L : z(S.tool_results)
+			C?.tool_results == null ? L : z(C.tool_results)
 		],
 		[
 			"hook fire",
@@ -10821,80 +10825,82 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 			"metadata",
 			L
 		]
-	], E = () => {
-		S && n({
+	], D = () => {
+		C && n({
 			kind: "fields",
-			sig: `prov:${S.session_id ?? "none"}`,
+			sig: `prov:${C.session_id ?? "none"}`,
 			title: "Provenance",
 			units: "",
-			range: S.session_id ?? "not reported",
+			range: C.session_id ?? "not reported",
 			help: "Where this conversation came from and how Palimpsest indexed it.",
 			harness: "row-detail-drill · detail",
 			fields: [
 				{
 					label: "session_id",
-					value: S.session_id ?? "not reported",
+					value: C.session_id ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "last_provider",
-					value: S.last_provider ?? "not reported",
+					value: C.last_provider ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "last_model",
-					value: S.last_model ?? "not reported",
+					value: C.last_model ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "cwd",
-					value: S.cwd ?? "not reported",
+					value: C.cwd ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "messages",
-					value: z(S.messages),
+					value: z(C.messages),
 					color: R.text
 				},
 				{
 					label: "events",
-					value: z(S.events),
+					value: z(C.events),
 					color: R.text
 				},
 				{
 					label: "total_tokens",
-					value: Ne(S.total_tokens),
+					value: Ne(C.total_tokens),
 					color: R.text
 				},
 				{
 					label: "source_cost_usd",
-					value: Pe(S.source_cost_usd),
+					value: Pe(C.source_cost_usd),
 					color: R.text
 				},
 				{
 					label: "first_ts",
-					value: S.first_ts ?? "not reported",
+					value: C.first_ts ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "last_ts",
-					value: S.last_ts ?? "not reported",
+					value: C.last_ts ?? "not reported",
 					color: R.text
 				},
 				{
 					label: "file_path",
-					value: S.file_path ?? "not reported",
+					value: C.file_path ?? "not reported",
 					color: R.steelBright
 				}
 			]
 		});
-	}, D = async () => {
-		S && (m(""), await Ve([
-			`# ${S.session_id ?? "not reported"}`,
-			`${S.last_provider ?? "not reported"} · ${S.last_model ?? "not reported"} · ${S.cwd ?? "not reported"}`,
-			`messages: ${z(S.messages)} · events: ${z(S.events)} · total_tokens: ${Ne(S.total_tokens)}`
-		].join("\n")) && w("all"));
-	}, O = S ? `${S.last_provider ?? "not reported"} · ${S.last_model ?? "not reported"} · ${S.messages == null ? L : z(S.messages) + " messages"} · ${S.first_local_date ?? "not reported"}` : L;
+	}, O = () => {
+		if (!C) return;
+		let e = [
+			`# ${C.session_id ?? "not reported"}`,
+			`${C.last_provider ?? "not reported"} · ${C.last_model ?? "not reported"} · ${C.cwd ?? "not reported"}`,
+			`messages: ${z(C.messages)} · events: ${z(C.events)} · total_tokens: ${Ne(C.total_tokens)}`
+		].join("\n");
+		T(e, "all");
+	}, k = C ? `${C.last_provider ?? "not reported"} · ${C.last_model ?? "not reported"} · ${C.messages == null ? L : z(C.messages) + " messages"} · ${C.first_local_date ?? "not reported"}` : L;
 	return /* @__PURE__ */ (0, P.jsxs)("main", {
 		style: {
 			padding: "24px 28px 48px",
@@ -10909,7 +10915,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 				title: I.screens.archive.title,
 				description: I.screens.archive.description
 			}),
-			y.length > 0 && /* @__PURE__ */ (0, P.jsxs)("section", {
+			b.length > 0 && /* @__PURE__ */ (0, P.jsxs)("section", {
 				"aria-label": "Corpus coverage",
 				style: {
 					display: "flex",
@@ -10929,7 +10935,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 							tooltip: Ue.corpus_coverage,
 							children: /* @__PURE__ */ (0, P.jsxs)("span", { children: [
 								"corpus coverage · ",
-								z(v?.returned),
+								z(y?.returned),
 								" lanes"
 							] })
 						}),
@@ -10954,7 +10960,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 						gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
 						gap: "var(--cortex-space-sm)"
 					},
-					children: y.map((e) => /* @__PURE__ */ (0, P.jsxs)("div", {
+					children: b.map((e) => /* @__PURE__ */ (0, P.jsxs)("div", {
 						className: "cortex-well",
 						style: {
 							display: "flex",
@@ -11159,7 +11165,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 								/* @__PURE__ */ (0, P.jsx)("span", { style: { flex: 1 } }),
 								/* @__PURE__ */ (0, P.jsx)(F, {
 									tone: "quiet",
-									children: /* @__PURE__ */ (0, P.jsx)("span", { children: C })
+									children: /* @__PURE__ */ (0, P.jsx)("span", { children: w })
 								})
 							]
 						}),
@@ -11171,8 +11177,8 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 								maxHeight: "620px",
 								overflowY: "auto"
 							},
-							children: [x.slice(0, 50).map((e, t) => {
-								let n = e.session_id ?? `session-${t}`, r = S?.session_id === e.session_id, i = We[e.last_provider ?? ""] ?? R.steelBright;
+							children: [S.slice(0, 50).map((e, t) => {
+								let n = e.session_id ?? `session-${t}`, r = C?.session_id === e.session_id, i = We[e.last_provider ?? ""] ?? R.steelBright;
 								return /* @__PURE__ */ (0, P.jsxs)("button", {
 									type: "button",
 									className: "palimpsest-conv-row",
@@ -11237,7 +11243,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										]
 									})]
 								}, n);
-							}), x.length === 0 && /* @__PURE__ */ (0, P.jsx)(F, {
+							}), S.length === 0 && /* @__PURE__ */ (0, P.jsx)(F, {
 								tone: "quiet",
 								children: /* @__PURE__ */ (0, P.jsx)("span", { children: "No conversation matches. Clear a filter or the search." })
 							})]
@@ -11280,12 +11286,12 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										lineHeight: 1.4,
 										color: "var(--cortex-panel-ink)"
 									},
-									children: S?.session_id ?? "not reported"
+									children: C?.session_id ?? "not reported"
 								}), /* @__PURE__ */ (0, P.jsx)(F, {
 									tone: "quiet",
 									utilityIcon: "evidence",
 									style: { alignSelf: "flex-start" },
-									children: /* @__PURE__ */ (0, P.jsx)("span", { children: O })
+									children: /* @__PURE__ */ (0, P.jsx)("span", { children: k })
 								})]
 							}), /* @__PURE__ */ (0, P.jsxs)("div", {
 								style: {
@@ -11299,7 +11305,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										"data-slot": "button",
 										"data-variant": "quiet",
 										"data-size": "small",
-										onClick: D,
+										onClick: O,
 										children: /* @__PURE__ */ (0, P.jsx)("span", {
 											className: "cortex-button__face",
 											children: p === "all" ? "copied ✓" : "copy summary"
@@ -11311,7 +11317,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										"data-slot": "button",
 										"data-variant": "quiet",
 										"data-size": "small",
-										onClick: E,
+										onClick: D,
 										children: /* @__PURE__ */ (0, P.jsx)("span", {
 											className: "cortex-button__face",
 											children: "provenance"
@@ -11339,7 +11345,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 								gap: "4px",
 								flexWrap: "wrap"
 							},
-							children: T.map(([e, t, n]) => /* @__PURE__ */ (0, P.jsxs)("button", {
+							children: E.map(([e, t, n]) => /* @__PURE__ */ (0, P.jsxs)("button", {
 								type: "button",
 								className: "cortex-chip-bar__chip",
 								"aria-pressed": d === e,
@@ -11392,7 +11398,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										/* @__PURE__ */ (0, P.jsx)(F, {
 											tone: "quiet",
 											utilityIcon: "session",
-											children: /* @__PURE__ */ (0, P.jsx)("span", { children: S?.last_ts ?? "not reported" })
+											children: /* @__PURE__ */ (0, P.jsx)("span", { children: C?.last_ts ?? "not reported" })
 										}),
 										/* @__PURE__ */ (0, P.jsx)("button", {
 											type: "button",
@@ -11400,9 +11406,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 											"data-slot": "button",
 											"data-variant": "quiet",
 											"data-size": "small",
-											onClick: async () => {
-												m(""), await Ve("not reported") && w("b0");
-											},
+											onClick: () => void T(L, "b0"),
 											children: /* @__PURE__ */ (0, P.jsx)("span", {
 												className: "cortex-button__face",
 												children: p === "b0" ? "copied ✓" : "copy"
@@ -11426,7 +11430,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										" (captured corpus-cortex-sessions carries session metadata and counts only)."
 									]
 								})]
-							}), S && /* @__PURE__ */ (0, P.jsxs)("article", {
+							}), C && /* @__PURE__ */ (0, P.jsxs)("article", {
 								style: {
 									display: "flex",
 									flexDirection: "column",
@@ -11456,13 +11460,13 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										}),
 										/* @__PURE__ */ (0, P.jsx)(F, {
 											tone: "quiet",
-											children: /* @__PURE__ */ (0, P.jsx)("span", { children: S.last_model ?? "not reported" })
+											children: /* @__PURE__ */ (0, P.jsx)("span", { children: C.last_model ?? "not reported" })
 										}),
 										/* @__PURE__ */ (0, P.jsx)("span", { style: { flex: 1 } }),
 										/* @__PURE__ */ (0, P.jsx)(F, {
 											tone: "quiet",
 											utilityIcon: "session",
-											children: /* @__PURE__ */ (0, P.jsx)("span", { children: S.first_ts ?? "not reported" })
+											children: /* @__PURE__ */ (0, P.jsx)("span", { children: C.first_ts ?? "not reported" })
 										})
 									]
 								}), /* @__PURE__ */ (0, P.jsx)("div", {
@@ -11476,7 +11480,7 @@ function Ge({ apiData: e, onOpenSource: t, onOpenModal: n }) {
 										whiteSpace: "pre-wrap",
 										overflowWrap: "anywhere"
 									},
-									children: `cwd: ${S.cwd ?? "not reported"}\nmessages: ${z(S.messages)} (user ${z(S.user_messages)}, assistant ${z(S.assistant_messages)}, tool_results ${z(S.tool_results)})\ntokens: ${Ne(S.total_tokens)} (input ${Ne(S.input_tokens)}, output ${Ne(S.output_tokens)}, cache_read ${Ne(S.cache_read_tokens)})\nsource_cost_usd: ${Pe(S.source_cost_usd)}`
+									children: `cwd: ${C.cwd ?? "not reported"}\nmessages: ${z(C.messages)} (user ${z(C.user_messages)}, assistant ${z(C.assistant_messages)}, tool_results ${z(C.tool_results)})\ntokens: ${Ne(C.total_tokens)} (input ${Ne(C.input_tokens)}, output ${Ne(C.output_tokens)}, cache_read ${Ne(C.cache_read_tokens)})\nsource_cost_usd: ${Pe(C.source_cost_usd)}`
 								})]
 							})]
 						})
