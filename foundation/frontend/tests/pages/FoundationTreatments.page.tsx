@@ -43,7 +43,10 @@ function FoundationTreatments() {
       </div>
       <MetricTile label="Example value" value="3" tone="frost" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <MetricTile label="Measured zero" value={0} valueState="info" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
-      <MetricTile label="Missing value" value={null} valueState="info" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Good value" value={95} valueState="good" valueThreshold="90" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Warning value" value={75} valueState="warning" valueThreshold="80" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Critical value" value={40} valueState="critical" valueThreshold="50" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Missing value" value={null} tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <RecessedWell tone="quiet"><span style={{ fontFamily: 'var(--cortex-font-display)', fontSize: 'var(--cortex-text-heading)' }}>Heading</span></RecessedWell>
       <RecessedWell tone="quiet"><span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-data)' }}>Data</span></RecessedWell>
       <ExampleChart />
