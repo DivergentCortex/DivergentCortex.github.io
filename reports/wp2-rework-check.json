@@ -1,0 +1,600 @@
+{
+  "task": 3811,
+  "captured_at": "2026-11-27T14:53:42.096827+00:00",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reduced_motion": "reduce",
+  "servers": {
+    "baseline": {
+      "base": "http://127.0.0.1:18789",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36"
+    },
+    "after": {
+      "base": "http://127.0.0.1:18788",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36"
+    }
+  },
+  "captures": {
+    "baseline": {
+      "sourceDialog": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-baseline-source-dialog-1440.png",
+        "labels": {
+          ".cortex-source__table thead th": [
+            {
+              "text": "field",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "meaning",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "served value",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ],
+          ".cortex-source__label": [
+            {
+              "text": "what it shows",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "how to read it",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "fields",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "request",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "sql view",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "filters",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "freshness",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "calculation",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "known issues",
+              "color": "rgb(255, 201, 61)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "myelindrite": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-baseline-myelindrite-1440.png",
+        "labels": {
+          ".cortex-field-label": [
+            {
+              "text": "agent launcher",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "model",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "effort",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "execution mode",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "options",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ],
+          ".cortex-step__label": [
+            {
+              "text": "Project",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "Agent",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "Provider",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "animations": {
+          "allRunningCount": 0,
+          "allRunning": [],
+          "svgRunning": [],
+          "nonIconSvgRunningCount": 0,
+          "nonIconSvgRunning": []
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "synapseTasks": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-baseline-synapse-tasks-1440.png",
+        "labels": {
+          ".cortex-task-action__eyebrow": [
+            {
+              "text": "Action",
+              "color": "rgb(196, 168, 255)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "eyebrowMatchCount": 1,
+        "eyebrowProbe": {
+          "text": "Task action",
+          "color": "rgb(196, 168, 255)",
+          "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "textTransform": "uppercase"
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "portal": {
+        "note": "The baseline copy has no portal dist; baseline source and images as previously recorded did not include Portal."
+      }
+    },
+    "after": {
+      "sourceDialog": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-after-source-dialog-1440.png",
+        "labels": {
+          ".cortex-source__table thead th": [
+            {
+              "text": "field",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "meaning",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "served value",
+              "color": "rgb(138, 138, 168)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ],
+          ".cortex-source__label": [
+            {
+              "text": "what it shows",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "how to read it",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "fields",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "request",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "sql view",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "filters",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "freshness",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "calculation",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "known issues",
+              "color": "rgb(255, 201, 61)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "myelindrite": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-after-myelindrite-1440.png",
+        "labels": {
+          ".cortex-field-label": [
+            {
+              "text": "agent launcher",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "model",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "effort",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "execution mode",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "options",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ],
+          ".cortex-step__label": [
+            {
+              "text": "Project",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "Agent",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            },
+            {
+              "text": "Provider",
+              "color": "rgb(173, 169, 196)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "16.8px",
+              "letterSpacing": "0.48px",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "animations": {
+          "allRunningCount": 0,
+          "allRunning": [],
+          "svgRunning": [],
+          "nonIconSvgRunningCount": 0,
+          "nonIconSvgRunning": []
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "synapseTasks": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-after-synapse-tasks-1440.png",
+        "labels": {
+          ".cortex-task-action__eyebrow": [
+            {
+              "text": "Action",
+              "color": "rgb(196, 168, 255)",
+              "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "textTransform": "uppercase"
+            }
+          ]
+        },
+        "eyebrowMatchCount": 1,
+        "eyebrowProbe": {
+          "text": "Task action",
+          "color": "rgb(196, 168, 255)",
+          "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "textTransform": "uppercase"
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      },
+      "portal": {
+        "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp2-rework-after-portal-1440.png",
+        "animations": {
+          "allRunningCount": 0,
+          "allRunning": [],
+          "svgRunning": [],
+          "nonIconSvgRunningCount": 0,
+          "nonIconSvgRunning": []
+        },
+        "record": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "httpErrors": []
+        }
+      }
+    }
+  },
+  "differences": [],
+  "errors": [],
+  "checks": {
+    "computedDifferenceCount": 0,
+    "serializationDifferenceCount": 0,
+    "myelindriteNonIconSvgRunning": 0,
+    "portalNonIconSvgRunning": 0,
+    "myelindriteAllRunningCount": 0,
+    "portalAllRunningCount": 0,
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "sameUserAgent": true
+  },
+  "pass": true
+}

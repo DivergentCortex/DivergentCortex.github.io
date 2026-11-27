@@ -1,0 +1,63 @@
+{
+  "chrome": "Chrome/157.0.8103.78",
+  "portal": {
+    "steps": [
+      {
+        "counter": "I / IV",
+        "title": "Palimpsest"
+      },
+      {
+        "counter": "II / IV",
+        "title": "Synapse"
+      },
+      {
+        "counter": "III / IV",
+        "title": "MyelinDrite"
+      },
+      {
+        "counter": "IV / IV",
+        "title": "Axon"
+      },
+      {
+        "counter": "I / IV",
+        "title": "Palimpsest"
+      },
+      {
+        "counter": "IV / IV",
+        "title": "Axon"
+      }
+    ],
+    "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3826-portal.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": []
+  },
+  "myelindrite": {
+    "state": {
+      "actionLabels": [
+        {
+          "text": "Launch",
+          "disabled": true
+        }
+      ],
+      "steps": [
+        "Projectnot chosen",
+        "Agentnot chosen",
+        "Providernot chosen",
+        "Instructionsafter the choices above",
+        "Identity enrolled with Synapse1 agent",
+        "Instructions composed49.5 KB",
+        "Terminal openedKittyWindow",
+        "Provider started",
+        "On the Synapse fleetlive"
+      ]
+    },
+    "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/3826-myelindrite.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": []
+  },
+  "server404": []
+}

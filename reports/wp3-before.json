@@ -1,0 +1,551 @@
+{
+  "task": 3812,
+  "captured_at": "2026-11-27T14:14:27.278134+00:00",
+  "base": "http://127.0.0.1:18784",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reduced_motion": "reduce",
+  "captures": {
+    "foundationTreatments": {
+      "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp3-before-foundation-treatments-1440.png",
+      "selectors": [
+        {
+          "selector": ".cortex-card__title",
+          "value": {
+            "text": "Foundation treatments",
+            "color": "rgb(236, 230, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "192px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-card__actions button",
+          "value": {
+            "text": "open",
+            "color": "rgb(228, 228, 231)",
+            "backgroundColor": "rgba(10, 12, 16, 0.7)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "17.29px",
+            "letterSpacing": "0.39px",
+            "textTransform": "none",
+            "width": "61.5625px",
+            "maxWidth": "100%"
+          }
+        },
+        {
+          "selector": ".cortex-chip-bar__chip",
+          "value": {
+            "text": "Example A",
+            "color": "rgb(196, 168, 255)",
+            "backgroundColor": "rgb(27, 15, 46)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "16.8px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "105.031px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-metric-tile__value",
+          "value": {
+            "text": "3",
+            "color": "rgb(94, 231, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "26px",
+            "fontWeight": "400",
+            "lineHeight": "32.5px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "1352px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-metric-tile__note",
+          "value": {
+            "text": "Example",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgb(31, 31, 43)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "66.5781px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-button",
+          "value": {
+            "text": "open",
+            "color": "rgb(228, 228, 231)",
+            "backgroundColor": "rgba(10, 12, 16, 0.7)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "17.29px",
+            "letterSpacing": "0.39px",
+            "textTransform": "none",
+            "width": "61.5625px",
+            "maxWidth": "100%"
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "Example range",
+          "value": {
+            "text": "Example range",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgb(31, 31, 43)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "19.5px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "max-content",
+            "maxWidth": "281.76px"
+          }
+        },
+        {
+          "text": "Heading",
+          "value": {
+            "text": "Heading",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "23.8px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "60px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "text": "Data",
+          "value": {
+            "text": "Data",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "18.2px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "31.3125px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "text": "Example",
+          "value": {
+            "text": "Example",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgb(31, 31, 43)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "66.5781px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "text": "Foundation treatments",
+          "value": {
+            "text": "Foundation treatments",
+            "color": "rgb(236, 230, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "192px",
+            "maxWidth": "none"
+          }
+        }
+      ],
+      "tokens": {
+        "--cortex-font-mono": "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
+        "--cortex-font-display": "'Almendra', 'Palatino Linotype', Palatino, Georgia, serif",
+        "--cortex-font-sans": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "--cortex-text-label": "0.75rem",
+        "--cortex-text-heading": "1.0625rem",
+        "--cortex-text-body": "0.9375rem",
+        "--cortex-tracking-label": "0.04em",
+        "--cortex-steel": "#8a8aa8",
+        "--cortex-steel-bright": "#ada9c4",
+        "--cortex-text-primary": "#d6d6e6"
+      },
+      "record": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      }
+    },
+    "synapseWatch": {
+      "selectors": [
+        {
+          "selector": ".app-shell__group-heading",
+          "value": {
+            "text": "Synapse",
+            "color": "color(srgb 0.678431 0.662745 0.768627 / 0.7)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "16.8px",
+            "letterSpacing": "2.16px",
+            "textTransform": "uppercase",
+            "width": "207px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".app-shell__link",
+          "value": {
+            "text": "Plexus",
+            "color": "color(srgb 0.67451 0.862549 0.936275)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "0.51px",
+            "textTransform": "none",
+            "width": "207px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-card__title",
+          "value": {
+            "text": "Threads",
+            "color": "rgb(236, 230, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "64px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-section-label",
+          "value": null
+        },
+        {
+          "selector": ".cortex-watch-project__name",
+          "value": {
+            "text": "myelindrite",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "79.4844px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-watch-stat__number",
+          "value": {
+            "text": "2",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "7.23438px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-watch-overview__scope-mark",
+          "value": {
+            "text": "",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgb(61, 255, 176)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "8px",
+            "maxWidth": "none"
+          }
+        }
+      ],
+      "tokens": {
+        "--cortex-font-mono": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+        "--cortex-font-display": "\"Almendra\", \"Palatino Linotype\", Palatino, Georgia, serif",
+        "--cortex-font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--cortex-text-label": ".75rem",
+        "--cortex-text-heading": "1.0625rem",
+        "--cortex-text-body": ".9375rem",
+        "--cortex-tracking-label": ".04em",
+        "--cortex-steel": "#8a8aa8",
+        "--cortex-steel-bright": "#ada9c4",
+        "--cortex-text-primary": "#d6d6e6"
+      },
+      "synapseTokens": {
+        "--synapse-text-caption": ".6875rem",
+        "--synapse-text-subhead": ".875rem",
+        "--synapse-text-advisor-title": "1.5rem",
+        "--synapse-advisor-width": "1320px",
+        "--synapse-ink-prose": "#c9c6dc",
+        "--synapse-stripe-slate": "#4a5470",
+        "--synapse-ink-quiet": "#e8e6f5",
+        "--synapse-tile-top": "#1c1d26",
+        "--synapse-tile-bottom": "#0e0f15",
+        "--synapse-tile-stuck-top": "#2e1019",
+        "--synapse-tile-stuck-bottom": "#160a10"
+      },
+      "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp3-before-synapse-watch-1440.png",
+      "record": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      }
+    },
+    "synapseAdvisor": {
+      "selectors": [
+        {
+          "selector": ".app-shell__group-heading",
+          "value": {
+            "text": "Synapse",
+            "color": "color(srgb 0.678431 0.662745 0.768627 / 0.7)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "16.8px",
+            "letterSpacing": "2.16px",
+            "textTransform": "uppercase",
+            "width": "207px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".app-shell__link",
+          "value": {
+            "text": "Plexus",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "0.51px",
+            "textTransform": "none",
+            "width": "207px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-card__title",
+          "value": {
+            "text": "Threads",
+            "color": "rgb(236, 230, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "64px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-section-label",
+          "value": null
+        },
+        {
+          "selector": ".cortex-watch-project__name",
+          "value": {
+            "text": "myelindrite",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "79.4844px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-watch-stat__number",
+          "value": {
+            "text": "2",
+            "color": "rgb(173, 169, 196)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "7.23438px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-watch-overview__scope-mark",
+          "value": {
+            "text": "",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgb(61, 255, 176)",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "8px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-overview[data-page-view=\"advisor\"]",
+          "value": {
+            "text": "AdvisoradvisorRole: advisorScope: global, no project?\u00d7Conversation?noCaptureUNSERVED: GET /api/synapse/advisor?view=conv",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "color(srgb 0.0862745 0.0862745 0.121569 / 0.92)",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "1320px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".cortex-overview__title",
+          "value": {
+            "text": "Advisor",
+            "color": "rgb(236, 230, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "Almendra, \"Palatino Linotype\", Palatino, Georgia, serif",
+            "fontSize": "24px",
+            "fontWeight": "400",
+            "lineHeight": "28.8px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "75px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".synapse-popouts__advisor",
+          "value": {
+            "text": "Conversation?noCaptureUNSERVED: GET /api/synapse/advisor?view=conversation reads one project's conversation and needs an",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "1272px",
+            "maxWidth": "none"
+          }
+        },
+        {
+          "selector": ".synapse-popouts__advisor-side",
+          "value": {
+            "text": "Live advisor seats?noCaptureUNSERVED in capture: GET /api/synapse/advisor?view=agents with no project_path lists every l",
+            "color": "rgb(214, 214, 230)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "fontFamily": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "width": "419px",
+            "maxWidth": "none"
+          }
+        }
+      ],
+      "tokens": {
+        "--cortex-font-mono": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+        "--cortex-font-display": "\"Almendra\", \"Palatino Linotype\", Palatino, Georgia, serif",
+        "--cortex-font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "--cortex-text-label": ".75rem",
+        "--cortex-text-heading": "1.0625rem",
+        "--cortex-text-body": ".9375rem",
+        "--cortex-tracking-label": ".04em",
+        "--cortex-steel": "#8a8aa8",
+        "--cortex-steel-bright": "#ada9c4",
+        "--cortex-text-primary": "#d6d6e6"
+      },
+      "synapseTokens": {
+        "--synapse-text-caption": ".6875rem",
+        "--synapse-text-subhead": ".875rem",
+        "--synapse-text-advisor-title": "1.5rem",
+        "--synapse-advisor-width": "1320px",
+        "--synapse-ink-prose": "#c9c6dc",
+        "--synapse-stripe-slate": "#4a5470",
+        "--synapse-ink-quiet": "#e8e6f5",
+        "--synapse-tile-top": "#1c1d26",
+        "--synapse-tile-bottom": "#0e0f15",
+        "--synapse-tile-stuck-top": "#2e1019",
+        "--synapse-tile-stuck-bottom": "#160a10"
+      },
+      "screenshot": "/home/savage-henry/projects/DivergentCortex.github.io/reports/screenshots/wp3-before-synapse-advisor-1440.png",
+      "record": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "errors": [],
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36"
+}
