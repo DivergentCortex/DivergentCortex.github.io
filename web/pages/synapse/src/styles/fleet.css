@@ -1,5 +1,3 @@
-@import './mockup-values.css';
-
 /* Fleet agent detail layout: asymmetric semantic groups with recessed wells and Visage tokens only. */
 .synapse-fleet-detail { display: flex; flex-direction: column; gap: var(--cortex-space-md); }
 .synapse-fleet-detail__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
@@ -22,7 +20,7 @@
   .synapse-fleet-detail__row { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Declarations of Synapse Watch.dc.html's Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow (lines 1111-1113), written with Foundation tokens and the tile values in mockup-values.css. */
+/* Declarations of Synapse Watch.dc.html's Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow (lines 1111-1113), written with Foundation tokens and the tile values in Foundation's theme tokens. */
 
 .synapse-fleet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px var(--cortex-space-md); }
 .synapse-fleet-toolbar .cortex-radio-group { flex-wrap: wrap; }

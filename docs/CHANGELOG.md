@@ -1,5 +1,21 @@
 # Changelog
 
+## [2026.11.27.1034] - Remove unused Threads stylesheet import
+Remove unused Threads stylesheet import
+The composer reads the shared Foundation tokens.
+
+## [2026.11.27.1033] - Correct Tasks stylesheet dependencies
+Correct Tasks stylesheet dependencies
+Typography and spacing use Foundation theme tokens.
+
+## [2026.11.27.1032] - Correct Fleet token documentation
+Correct Fleet token documentation
+The comment now names the shared theme owner.
+
+## [2026.11.27.1031] - Remove unused Fleet stylesheet import
+Remove unused Fleet stylesheet import
+Fleet tile colors use Foundation tokens.
+
 ## [2026.11.27.1030] - Consolidate the remaining mono label selectors.
 Consolidate the remaining mono label selectors.
 

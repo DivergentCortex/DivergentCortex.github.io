@@ -1,6 +1,4 @@
-@import './mockup-values.css';
-
-/* Tasks overlay of Synapse Watch.dc.html. Foundation's cortex-task-board, cortex-task-action and cortex-metric-list rules carry the rows, panels and dialog; the declarations below are the mockup's inline styles that Foundation does not have. Spacing is written with Foundation's space and stripe tokens, type with its text tokens and the mockup-only sizes in mockup-values.css. */
+/* Tasks overlay of Synapse Watch.dc.html. Foundation's cortex-task-board, cortex-task-action and cortex-metric-list rules carry the rows, panels and dialog; the declarations below are the mockup's inline styles that Foundation does not have. Spacing and type use Foundation's theme tokens. */
 
 .cortex-overview:has(.synapse-tasks) {
   --overview-accent: var(--cortex-series-3);
