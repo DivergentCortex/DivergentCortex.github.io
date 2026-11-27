@@ -1,5 +1,69 @@
 # Changelog
 
+## [2026.11.27.1053] - Render explicit metric tile value states
+Render explicit metric tile value states
+Existing tiles retain their current appearance.
+
+## [2026.11.27.1052] - Read metric tile value state
+Read metric tile value state
+The state and threshold pass through without classification.
+
+## [2026.11.27.1051] - Add metric tile state inputs
+Add metric tile state inputs
+Callers can supply the served state and threshold.
+
+## [2026.11.27.1050] - Connect metric tiles to value wells
+Connect metric tiles to value wells
+Explicit value treatments reuse the shared component.
+
+## [2026.11.27.1049] - Show five Foundation value states
+Show five Foundation value states
+The fixture includes a measured zero and a missing value.
+
+## [2026.11.27.1048] - Style Foundation value states
+Style Foundation value states
+Wells distinguish attention and missing data by depth and edge.
+
+## [2026.11.27.1047] - Render value state on static wells
+Render value state on static wells
+Missing values are shown as not reported.
+
+## [2026.11.27.1046] - Render value state on interactive wells
+Render value state on interactive wells
+The state and threshold are available to assistive technology.
+
+## [2026.11.27.1045] - Expose static well value state
+Expose static well value state
+Noninteractive wells use the same state treatment.
+
+## [2026.11.27.1044] - Expose button well value state
+Expose button well value state
+The state is available to Foundation styling.
+
+## [2026.11.27.1043] - Prepare value state labels and icons
+Prepare value state labels and icons
+Missing values use the explicit not-reported treatment.
+
+## [2026.11.27.1042] - Read value state options
+Read value state options
+The existing tone remains unchanged for ordinary wells.
+
+## [2026.11.27.1041] - Add value state well inputs
+Add value state well inputs
+Threshold text is supplied by the caller.
+
+## [2026.11.27.1040] - Define Foundation value state type
+Define Foundation value state type
+Well consumers can name the five supported treatments.
+
+## [2026.11.27.1039] - Name value state fields in card help
+Name value state fields in card help
+The dialog displays the view's state and threshold.
+
+## [2026.11.27.1038] - Define Foundation value states
+Define Foundation value states
+The view supplies each value's state and threshold.
+
 ## [2026.11.27.1037] - Ignore proof screenshots
 Ignore proof screenshots
 Keep generated screenshots out of version control.
