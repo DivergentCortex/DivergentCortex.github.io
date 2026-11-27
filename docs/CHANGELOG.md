@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.27.1011] - fix(charts): keep line and area clicks out of the point drill
+fix(charts): keep line and area clicks out of the point drill
+
+Line and area clicks log at info; a point that fails to resolve still logs at warning.
+The proof now clicks inside the anthropic fill and records its tooltip and log record.
+
 ## [2026.11.27.1010] - docs(reports): record the verified remote for the CON-007 candidate
 docs(reports): record the verified remote for the CON-007 candidate
 
