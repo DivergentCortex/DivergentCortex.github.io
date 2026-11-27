@@ -33,10 +33,16 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const [chip, setChip] = useState('default')
   const [copied, setCopied] = useState('')
   const timerRef = useRef<number | null>(null)
+  const lifecycleRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
+    const lifecycle = new AbortController()
+    lifecycleRef.current = lifecycle
     return () => {
+      lifecycle.abort()
+      lifecycleRef.current = null
       if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+      timerRef.current = null
     }
   }, [])
 
@@ -74,10 +80,15 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     ? `${formatCount(envelope.returned)} of ${formatCount(envelope.available ?? envelope.returned)}`
     : NOT_REPORTED
 
-  const setCopiedBriefly = (key: string) => {
-    setCopied(key)
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-    timerRef.current = window.setTimeout(() => setCopied(''), 1600)
+  const copyWithFeedback = async (text: string, key: string) => {
+    const signal = lifecycleRef.current?.signal
+    if (!signal || signal.aborted) return
+    setCopied('')
+    if (await copyPlainText(text) && !signal.aborted) {
+      setCopied(key)
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+      timerRef.current = window.setTimeout(() => setCopied(''), 1600)
+    }
   }
 
   const blockChips: Array<[string, string, string]> = [
@@ -119,15 +130,14 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     })
   }
 
-  const copySummary = async () => {
+  const copySummary = () => {
     if (!selected) return
-    setCopied('')
     const md = [
       `# ${selected.session_id ?? NOT_REPORTED}`,
       `${selected.last_provider ?? NOT_REPORTED} · ${selected.last_model ?? NOT_REPORTED} · ${selected.cwd ?? NOT_REPORTED}`,
       `messages: ${formatCount(selected.messages)} · events: ${formatCount(selected.events)} · total_tokens: ${formatTokens(selected.total_tokens)}`,
     ].join('\n')
-    if (await copyPlainText(md)) setCopiedBriefly('all')
+    void copyWithFeedback(md, 'all')
   }
 
   const readerMeta = selected
@@ -434,7 +444,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   data-slot="button"
                   data-variant="quiet"
                   data-size="small"
-                  onClick={async () => { setCopied(''); if (await copyPlainText(NOT_REPORTED)) setCopiedBriefly('b0') }}
+                  onClick={() => void copyWithFeedback(NOT_REPORTED, 'b0')}
                 >
                   <span className="cortex-button__face">{copied === 'b0' ? 'copied ✓' : 'copy'}</span>
                 </button>

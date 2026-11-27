@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.11.27.903] - Guard block copy completion against unmount.
+Guard block copy completion against unmount.
+
+## [2026.11.27.902] - Guard summary copy completion against unmount.
+Guard summary copy completion against unmount.
+
+## [2026.11.27.901] - Route summary copy feedback through the mounted view.
+Route summary copy feedback through the mounted view.
+
+## [2026.11.27.900] - Prevent late clipboard results from creating feedback timers.
+Prevent late clipboard results from creating feedback timers.
+
+## [2026.11.27.899] - Tie Archive clipboard feedback to the mounted view.
+Tie Archive clipboard feedback to the mounted view.
+
 ## [2026.11.26.898] - Pass the served block count through unchanged.
 Pass the served block count through unchanged.
 
