@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.27.1013] - chore(repo): archive the chart proof helper
+chore(repo): archive the chart proof helper
+
+The chart proof helper and its project path file are archived; the proof JSON keeps the source.
+The CON-007 artifact records the archived paths and the corrected before-build reference.
+
 ## [2026.11.27.1012] - docs(reports): record the verified CON-007 candidate
 docs(reports): record the verified CON-007 candidate
 
