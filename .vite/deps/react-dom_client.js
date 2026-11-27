@@ -1,7 +1,7 @@
 import { t as __commonJSMin } from "./rolldown-runtime-SbdDWaPq.js";
-import { t as require_react } from "./react-DE20Yk5X.js";
-import { t as require_react_dom } from "./react-dom-G8gK85Nl.js";
-// web/pages/palimpsest/node_modules/scheduler/cjs/scheduler.development.js
+import { t as require_react } from "./react-4hkZzRew.js";
+import { t as require_react_dom } from "./react-dom-CRx58tZq.js";
+// node_modules/scheduler/cjs/scheduler.development.js
 /**
 * @license React
 * scheduler.development.js
@@ -243,11 +243,11 @@ var require_scheduler_development = /* @__PURE__ */ __commonJSMin(((exports) => 
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
 }));
-// web/pages/palimpsest/node_modules/scheduler/index.js
+// node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_development();
 }));
-// web/pages/palimpsest/node_modules/react-dom/cjs/react-dom-client.development.js
+// node_modules/react-dom/cjs/react-dom-client.development.js
 /**
 * @license React
 * react-dom-client.development.js
@@ -15839,7 +15839,7 @@ var require_react_dom_client_development = /* @__PURE__ */ __commonJSMin(((expor
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
 }));
-// web/pages/palimpsest/node_modules/react-dom/client.js
+// node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_development();
 }));
