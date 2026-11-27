@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.973] - Keep mockup operation errors visible when the logger load fails
+Keep mockup operation errors visible when the logger load fails
+- Report each configuration or storage failure independently; the logger-load failure still reports once.
+
 ## [2026.11.27.972] - Complete the second-pass clipboard and mockup shell remedy
 Complete the second-pass clipboard and mockup shell remedy
 - Prove the real clipboard fallback in the Respond dialog and record the final builds and Corvex run.
