@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.11.27.1061] - Update shared treatment implementation status
+Update shared treatment implementation status
+
 ## [2026.11.27.1060] - Document the value-state data boundary
 Document the value-state data boundary
 Distinguish Foundation support from pending view and page work.
