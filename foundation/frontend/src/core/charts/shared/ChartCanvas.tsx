@@ -84,8 +84,8 @@ export function ChartCanvas<Row extends object>({ option, rows, columns, label, 
             const report = latest.current.onSelectPoint
             if (report) {
               const prepared = latest.current.prepared
-              const entry = prepared?.rows.find(row => String(row[prepared.id]) === String(click.seriesId ?? ''))
-                ?? prepared?.rows.find(row => String(row[prepared.id]) === String(click.seriesName ?? ''))
+              const seriesIndex = typeof click.seriesIndex === 'number' ? click.seriesIndex : -1
+              const entry = prepared && seriesIndex >= 0 ? prepared.rows[seriesIndex] : undefined
               const served = prepared?.rows[0]?.[prepared.category]
               const index = entry && Array.isArray(served) ? (served as unknown[]).indexOf(click.name) : -1
               if (entry && index >= 0) report({ row: entry, index, category: String(click.name), value: click.data }, element)

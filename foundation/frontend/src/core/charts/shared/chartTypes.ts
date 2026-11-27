@@ -34,6 +34,7 @@ export interface ChartClick {
   name?: unknown
   seriesName?: unknown
   seriesId?: unknown
+  seriesIndex?: number
   data?: unknown
 }
 export type ChartSizing = 'trend' | 'composition' | 'gauge' | 'gaugeRow' | 'ranked' | 'calendar' | 'flow'

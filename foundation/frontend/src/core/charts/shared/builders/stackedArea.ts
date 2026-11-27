@@ -21,18 +21,14 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
     id: String(row[prepared.id]),
     rawId: row[prepared.id],
     values: servedArray(row[prepared.values]),
+    label: labels.get(String(row[prepared.id])) ?? chartLabel(row[prepared.id], 'series', display?.missingText),
   }))
-  const identifierLabel = (id: string) => {
-    const entry = entries.find(candidate => candidate.id === id)
-    return labels.get(id) ?? chartLabel(entry?.rawId ?? id, 'series', display?.missingText)
-  }
   const categories = entries.length > 0 ? servedArray(entries[0].row[prepared.category]) : []
   const thumbnail = display?.density === 'thumbnail'
   const overlay = display?.areaMode === 'overlay'
   const legend = thumbnail ? { show: false } : {
     type: 'scroll' as const, bottom: 0, left: 0,
-    ...(overlay ? { data: entries.map(entry => identifierLabel(entry.id)) } : {}),
-    formatter: (id: string) => identifierLabel(id),
+    ...(overlay ? { data: entries.map(entry => entry.label) } : {}),
   }
   const tooltip = display?.tooltip === 'native' ? {
     trigger: 'axis' as const, triggerOn: 'mousemove' as const, confine: true,
@@ -55,7 +51,7 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
       } : {}),
     },
     series: entries.map((entry, index) => ({
-      type: 'line' as const, id: entry.id, name: identifierLabel(entry.id),
+      type: 'line' as const, id: entry.id, name: entry.label,
       data: entry.values as (number | null)[],
       ...(overlay ? { cortexColorIndex: index } : {}),
       stack: overlay ? undefined : 'observations',
