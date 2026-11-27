@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.11.27.1065] - Scope the chart selection evidence
+Scope the chart selection evidence
+
+## [2026.11.27.1064] - Document chart point selection
+Document chart point selection
+
+## [2026.11.27.1063] - Record Foundation typography and tile tokens
+Record Foundation typography and tile tokens
+
 ## [2026.11.27.1062] - Correct the inline icon motion status
 Correct the inline icon motion status
 
