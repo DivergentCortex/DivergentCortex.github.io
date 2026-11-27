@@ -58,7 +58,7 @@ var platformApi = {
 function setPlatformAPI(newPlatformApis) {
 	for (var key in platformApi) if (platformApi.hasOwnProperty(key) && newPlatformApis[key]) platformApi[key] = newPlatformApis[key];
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/util.js
+// node_modules/zrender/lib/core/util.js
 var util_exports = /* @__PURE__ */ __exportAll({
 	EPSILON: () => EPSILON$4,
 	HashMap: () => HashMap,
@@ -506,7 +506,7 @@ function hasOwn(own, prop) {
 function noop() {}
 var RADIAN_TO_DEGREE = 180 / Math.PI;
 var EPSILON$4 = Number.EPSILON || Math.pow(2, -52);
-// web/pages/palimpsest/node_modules/zrender/lib/core/env.js
+// node_modules/zrender/lib/core/env.js
 var Browser = function() {
 	function Browser() {
 		this.firefox = false;
@@ -570,7 +570,7 @@ function detect(ua, env) {
 		env.transformSupported = env.transform3dSupported || browser.ie && +browser.version >= 9;
 	}
 }
-// web/pages/palimpsest/node_modules/zrender/node_modules/tslib/tslib.es6.js
+// node_modules/zrender/node_modules/tslib/tslib.es6.js
 /*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 
@@ -601,7 +601,7 @@ function __extends(d, b) {
 	}
 	d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/LRU.js
+// node_modules/zrender/lib/core/LRU.js
 var Entry = function() {
 	function Entry(val) {
 		this.value = val;
@@ -695,7 +695,7 @@ var LRU = function() {
 	};
 	return LRU;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/image.js
+// node_modules/zrender/lib/graphic/helper/image.js
 var globalImageCache = new LRU(50);
 function findExistImage(newImageOrSrc) {
 	if (typeof newImageOrSrc === "string") {
@@ -741,7 +741,7 @@ function imageOnLoad() {
 function isImageReady(image) {
 	return image && image.width && image.height;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/matrix.js
+// node_modules/zrender/lib/core/matrix.js
 var matrix_exports = /* @__PURE__ */ __exportAll({
 	clone: () => clone$1,
 	copy: () => copy$1,
@@ -857,7 +857,7 @@ function clone$1(a) {
 	copy$1(b, a);
 	return b;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/vector.js
+// node_modules/zrender/lib/core/vector.js
 var vector_exports = /* @__PURE__ */ __exportAll({
 	add: () => add,
 	applyTransform: () => applyTransform,
@@ -990,7 +990,7 @@ function max$1(out, v1, v2) {
 	out[1] = Math.max(v1[1], v2[1]);
 	return out;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/Point.js
+// node_modules/zrender/lib/core/Point.js
 var Point = function() {
 	function Point(x, y) {
 		this.x = x || 0;
@@ -1117,7 +1117,7 @@ var Point = function() {
 	};
 	return Point;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/core/BoundingRect.js
+// node_modules/zrender/lib/core/BoundingRect.js
 var mathMin$2 = Math.min;
 var mathMax$2 = Math.max;
 var mathAbs$1 = Math.abs;
@@ -1391,7 +1391,7 @@ function createIntersectContext() {
 	}
 	return _ctx;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/text.js
+// node_modules/zrender/lib/contain/text.js
 function ensureFontMeasureInfo(font) {
 	if (!_fontMeasureInfoCache) _fontMeasureInfoCache = new LRU(100);
 	font = font || "12px sans-serif";
@@ -1569,7 +1569,7 @@ function calculateTextPosition(out, opts, rect) {
 	out.verticalAlign = textVerticalAlign;
 	return out;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/parseText.js
+// node_modules/zrender/lib/graphic/helper/parseText.js
 var STYLE_REG = /\{([a-zA-Z0-9_]+)\|([^}]*)\}/g;
 function truncateText(text, containerWidth, font, ellipsis, options) {
 	var out = {};
@@ -2039,7 +2039,7 @@ function tSpanHasStroke(style) {
 	var stroke = style.stroke;
 	return stroke != null && stroke !== "none" && style.lineWidth > 0;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/Transformable.js
+// node_modules/zrender/lib/core/Transformable.js
 var mIdentity = identity;
 var EPSILON$3 = 5e-5;
 function isNotAroundZero$1(val) {
@@ -2247,7 +2247,7 @@ var TRANSFORMABLE_PROPS = [
 function copyTransform(target, source) {
 	return assignProps(target, source, TRANSFORMABLE_PROPS);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/animation/easing.js
+// node_modules/zrender/lib/animation/easing.js
 var easingFuncs = {
 	linear: function(k) {
 		return k;
@@ -2387,7 +2387,7 @@ var easingFuncs = {
 		return easingFuncs.bounceOut(k * 2 - 1) * .5 + .5;
 	}
 };
-// web/pages/palimpsest/node_modules/zrender/lib/core/curve.js
+// node_modules/zrender/lib/core/curve.js
 var mathPow = Math.pow;
 var mathSqrt = Math.sqrt;
 var EPSILON$2 = 1e-8;
@@ -2668,7 +2668,7 @@ function quadraticLength(x0, y0, x1, y1, x2, y2, iteration) {
 	}
 	return d;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/animation/cubicEasing.js
+// node_modules/zrender/lib/animation/cubicEasing.js
 var regexp = /cubic-bezier\(([0-9,\.e ]+)\)/;
 function createCubicEasingFunc(cubicEasingStr) {
 	var cubic = cubicEasingStr && regexp.exec(cubicEasingStr);
@@ -2685,7 +2685,7 @@ function createCubicEasingFunc(cubicEasingStr) {
 		};
 	}
 }
-// web/pages/palimpsest/node_modules/zrender/lib/animation/Clip.js
+// node_modules/zrender/lib/animation/Clip.js
 var Clip = function() {
 	function Clip(opts) {
 		this._inited = false;
@@ -2739,7 +2739,7 @@ var Clip = function() {
 	};
 	return Clip;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/tool/color.js
+// node_modules/zrender/lib/tool/color.js
 var color_exports = /* @__PURE__ */ __exportAll({
 	fastLerp: () => fastLerp,
 	fastMapToColor: () => fastMapToColor,
@@ -3928,7 +3928,7 @@ function liftColor(color) {
 	}
 	return color;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/svg/helper.js
+// node_modules/zrender/lib/svg/helper.js
 var mathRound = Math.round;
 function normalizeColor(color) {
 	var opacity;
@@ -4037,7 +4037,7 @@ var encodeBase64 = (function() {
 		return null;
 	};
 })();
-// web/pages/palimpsest/node_modules/zrender/lib/animation/Animator.js
+// node_modules/zrender/lib/animation/Animator.js
 var arraySlice = Array.prototype.slice;
 function interpolateNumber(p0, p1, percent) {
 	return (p1 - p0) * percent + p0;
@@ -4576,7 +4576,7 @@ var Animator = function() {
 	};
 	return Animator;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/core/Eventful.js
+// node_modules/zrender/lib/core/Eventful.js
 var Eventful = function() {
 	function Eventful(eventProcessors) {
 		if (eventProcessors) this._$eventProcessor = eventProcessors;
@@ -4687,7 +4687,7 @@ var Eventful = function() {
 	};
 	return Eventful;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/config.js
+// node_modules/zrender/lib/config.js
 var dpr = 1;
 if (env.hasGlobalWindow) dpr = Math.max(window.devicePixelRatio || window.screen && window.screen.deviceXDPI / window.screen.logicalXDPI || 1, 1);
 var devicePixelRatio = dpr;
@@ -4695,7 +4695,7 @@ var DARK_MODE_THRESHOLD = .4;
 var DARK_LABEL_COLOR = "#333";
 var LIGHT_LABEL_COLOR = "#ccc";
 var LIGHTER_LABEL_COLOR = "#eee";
-// web/pages/palimpsest/node_modules/zrender/lib/Element.js
+// node_modules/zrender/lib/Element.js
 var PRESERVED_NORMAL_STATE = "__zr_normal__";
 var PRIMARY_STATES_KEYS$1 = TRANSFORMABLE_PROPS.concat(["ignore"]);
 var DEFAULT_ANIMATABLE_MAP = reduce(TRANSFORMABLE_PROPS, function(obj, key) {
@@ -5477,7 +5477,7 @@ function isTextRelatedEl(el) {
 function canTransition(el, noAnimation, animationCfg) {
 	return !noAnimation && !el.__inHover && animationCfg && animationCfg.duration > 0;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Displayable.js
+// node_modules/zrender/lib/graphic/Displayable.js
 var STYLE_MAGIC_KEY = "__zr_style_" + Math.round(Math.random() * 10);
 var DEFAULT_COMMON_STYLE = {
 	shadowBlur: 0,
@@ -5730,7 +5730,7 @@ function isDisplayableCulled(el, width, height) {
 	viewRect.height = height;
 	return !tmpRect$1.intersect(viewRect);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/bbox.js
+// node_modules/zrender/lib/core/bbox.js
 var mathMin$1 = Math.min;
 var mathMax$1 = Math.max;
 var mathSin$1 = Math.sin;
@@ -5841,7 +5841,7 @@ function fromArc(x, y, rx, ry, startAngle, endAngle, anticlockwise, min, max) {
 		vec2Max(max, extremity, max);
 	}
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/PathProxy.js
+// node_modules/zrender/lib/core/PathProxy.js
 var CMD$1 = {
 	M: 1,
 	L: 2,
@@ -6460,7 +6460,7 @@ var PathProxy = function() {
 	})();
 	return PathProxy;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/contain/line.js
+// node_modules/zrender/lib/contain/line.js
 function containStroke$4(x0, y0, x1, y1, lineWidth, x, y) {
 	if (lineWidth === 0) return false;
 	var _l = lineWidth;
@@ -6474,28 +6474,28 @@ function containStroke$4(x0, y0, x1, y1, lineWidth, x, y) {
 	var tmp = _a * x - y + _b;
 	return tmp * tmp / (_a * _a + 1) <= _l / 2 * _l / 2;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/cubic.js
+// node_modules/zrender/lib/contain/cubic.js
 function containStroke$3(x0, y0, x1, y1, x2, y2, x3, y3, lineWidth, x, y) {
 	if (lineWidth === 0) return false;
 	var _l = lineWidth;
 	if (y > y0 + _l && y > y1 + _l && y > y2 + _l && y > y3 + _l || y < y0 - _l && y < y1 - _l && y < y2 - _l && y < y3 - _l || x > x0 + _l && x > x1 + _l && x > x2 + _l && x > x3 + _l || x < x0 - _l && x < x1 - _l && x < x2 - _l && x < x3 - _l) return false;
 	return cubicProjectPoint(x0, y0, x1, y1, x2, y2, x3, y3, x, y, null) <= _l / 2;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/quadratic.js
+// node_modules/zrender/lib/contain/quadratic.js
 function containStroke$2(x0, y0, x1, y1, x2, y2, lineWidth, x, y) {
 	if (lineWidth === 0) return false;
 	var _l = lineWidth;
 	if (y > y0 + _l && y > y1 + _l && y > y2 + _l || y < y0 - _l && y < y1 - _l && y < y2 - _l || x > x0 + _l && x > x1 + _l && x > x2 + _l || x < x0 - _l && x < x1 - _l && x < x2 - _l) return false;
 	return quadraticProjectPoint(x0, y0, x1, y1, x2, y2, x, y, null) <= _l / 2;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/util.js
+// node_modules/zrender/lib/contain/util.js
 var PI2$2 = Math.PI * 2;
 function normalizeRadian(angle) {
 	angle %= PI2$2;
 	if (angle < 0) angle += PI2$2;
 	return angle;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/arc.js
+// node_modules/zrender/lib/contain/arc.js
 var PI2$1 = Math.PI * 2;
 function containStroke$1(cx, cy, r, startAngle, endAngle, anticlockwise, lineWidth, x, y) {
 	if (lineWidth === 0) return false;
@@ -6518,7 +6518,7 @@ function containStroke$1(cx, cy, r, startAngle, endAngle, anticlockwise, lineWid
 	if (angle < 0) angle += PI2$1;
 	return angle >= startAngle && angle <= endAngle || angle + PI2$1 >= startAngle && angle + PI2$1 <= endAngle;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/windingLine.js
+// node_modules/zrender/lib/contain/windingLine.js
 function windingLine(x0, y0, x1, y1, x, y) {
 	if (y > y0 && y > y1 || y < y0 && y < y1) return 0;
 	if (y1 === y0) return 0;
@@ -6528,7 +6528,7 @@ function windingLine(x0, y0, x1, y1, x, y) {
 	var x_ = t * (x1 - x0) + x0;
 	return x_ === x ? Infinity : x_ > x ? dir : 0;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/contain/path.js
+// node_modules/zrender/lib/contain/path.js
 var CMD = PathProxy.CMD;
 var PI2 = Math.PI * 2;
 var EPSILON = 1e-4;
@@ -6743,7 +6743,7 @@ function contain(pathProxy, x, y) {
 function containStroke(pathProxy, lineWidth, x, y) {
 	return containPath(pathProxy, lineWidth, true, x, y);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Path.js
+// node_modules/zrender/lib/graphic/Path.js
 var DEFAULT_PATH_STYLE = defaults({
 	fill: "#000",
 	stroke: null,
@@ -7053,7 +7053,7 @@ var Path = function(_super) {
 	})();
 	return Path;
 }(Displayable);
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/TSpan.js
+// node_modules/zrender/lib/graphic/TSpan.js
 var DEFAULT_TSPAN_STYLE = defaults({
 	strokeFirst: true,
 	font: DEFAULT_FONT,
@@ -7092,7 +7092,7 @@ var TSpan = function(_super) {
 	return TSpan;
 }(Displayable);
 TSpan.prototype.type = "tspan";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Image.js
+// node_modules/zrender/lib/graphic/Image.js
 var DEFAULT_IMAGE_STYLE = defaults({
 	x: 0,
 	y: 0
@@ -7146,7 +7146,7 @@ var ZRImage = function(_super) {
 	return ZRImage;
 }(Displayable);
 ZRImage.prototype.type = "image";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/roundRect.js
+// node_modules/zrender/lib/graphic/helper/roundRect.js
 function buildPath(ctx, shape) {
 	var x = shape.x;
 	var y = shape.y;
@@ -7214,7 +7214,7 @@ function buildPath(ctx, shape) {
 	r1 !== 0 && ctx.arc(x + r1, y + r1, r1, Math.PI, Math.PI * 1.5);
 	ctx.closePath();
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/helper/subPixelOptimize.js
+// node_modules/zrender/lib/graphic/helper/subPixelOptimize.js
 var round = Math.round;
 function subPixelOptimizeLine(outputShape, inputShape, style) {
 	if (!inputShape) return;
@@ -7255,7 +7255,7 @@ function subPixelOptimize(position, lineWidth, positiveOrNegative) {
 	var doubledPosition = round(position * 2);
 	return (doubledPosition + round(lineWidth)) % 2 === 0 ? doubledPosition / 2 : (doubledPosition + (positiveOrNegative ? 1 : -1)) / 2;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/shape/Rect.js
+// node_modules/zrender/lib/graphic/shape/Rect.js
 var RectShape = function() {
 	function RectShape() {
 		this.x = 0;
@@ -7302,7 +7302,7 @@ var Rect = function(_super) {
 	return Rect;
 }(Path);
 Rect.prototype.type = "rect";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Text.js
+// node_modules/zrender/lib/graphic/Text.js
 var DEFAULT_RICH_TEXT_COLOR = { fill: "#000" };
 var DEFAULT_STROKE_LINE_WIDTH = 2;
 var tmpCITOverflowAreaOut = {};
@@ -7757,7 +7757,7 @@ function getStyleText(style) {
 function needDrawBackground(style) {
 	return !!(style.backgroundColor || style.lineHeight || style.borderWidth && style.borderColor);
 }
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/Group.js
+// node_modules/zrender/lib/graphic/Group.js
 var Group = function(_super) {
 	__extends(Group, _super);
 	function Group(opts) {
@@ -7898,7 +7898,7 @@ var Group = function(_super) {
 	return Group;
 }(Element);
 Group.prototype.type = "group";
-// web/pages/palimpsest/node_modules/zrender/lib/graphic/CompoundPath.js
+// node_modules/zrender/lib/graphic/CompoundPath.js
 var CompoundPath = function(_super) {
 	__extends(CompoundPath, _super);
 	function CompoundPath() {
@@ -7935,7 +7935,7 @@ var CompoundPath = function(_super) {
 	};
 	return CompoundPath;
 }(Path);
-// web/pages/palimpsest/node_modules/zrender/lib/core/fourPointsTransform.js
+// node_modules/zrender/lib/core/fourPointsTransform.js
 var LN2 = Math.log(2);
 function determinant(rows, rank, rowStart, rowMask, colMask, detCache) {
 	var cacheKey = rowMask + "-" + colMask;
@@ -8056,7 +8056,7 @@ function buildTransformer(src, dest) {
 		out[1] = (srcPointX * vh[3] + srcPointY * vh[4] + vh[5]) / pk;
 	};
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/dom.js
+// node_modules/zrender/lib/core/dom.js
 var EVENT_SAVED_PROP = "___zrEVENTSAVED";
 var _calcOut$1 = [];
 function transformLocalCoord(out, elFrom, elTarget, inX, inY) {
@@ -8154,7 +8154,7 @@ function encodeHTML(source) {
 		return replaceMap[c];
 	});
 }
-// web/pages/palimpsest/node_modules/zrender/lib/mixin/Draggable.js
+// node_modules/zrender/lib/mixin/Draggable.js
 var Param = function() {
 	function Param(target, e) {
 		this.target = target;
@@ -8210,7 +8210,7 @@ var Draggable = function() {
 	};
 	return Draggable;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/core/event.js
+// node_modules/zrender/lib/core/event.js
 var MOUSE_EVENT_REG = /^(?:mouse|pointer|contextmenu|drag|drop)|click/;
 var _calcOut = [];
 var firefoxNotSupportOffsetXY = env.browser.firefox && +env.browser.version.split(".")[0] < 39;
@@ -8286,7 +8286,7 @@ var stop = function(e) {
 function isMiddleOrRightButtonOnMouseUpDown(e) {
 	return e.which === 2 || e.which === 3;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/GestureMgr.js
+// node_modules/zrender/lib/core/GestureMgr.js
 var GestureMgr = function() {
 	function GestureMgr() {
 		this._track = [];
@@ -8351,7 +8351,7 @@ var recognizers = { pinch: function(tracks, event) {
 		};
 	}
 } };
-// web/pages/palimpsest/node_modules/zrender/lib/Handler.js
+// node_modules/zrender/lib/Handler.js
 var SILENT = "silent";
 function makeEventPacket(eveType, targetInfo, event) {
 	return {
@@ -8603,7 +8603,7 @@ function isOutsideBoundary(handlerInstance, x, y) {
 	var painter = handlerInstance.painter;
 	return x < 0 || x > painter.getWidth() || y < 0 || y > painter.getHeight();
 }
-// web/pages/palimpsest/node_modules/zrender/lib/core/timsort.js
+// node_modules/zrender/lib/core/timsort.js
 var DEFAULT_MIN_MERGE = 32;
 var DEFAULT_MIN_GALLOPING = 7;
 function minRunLength(n) {
@@ -9006,7 +9006,7 @@ function sort(array, compare, lo, hi) {
 	} while (remaining !== 0);
 	ts.forceMergeRuns();
 }
-// web/pages/palimpsest/node_modules/zrender/lib/Storage.js
+// node_modules/zrender/lib/Storage.js
 var invalidZErrorLogged = false;
 function logInvalidZError() {
 	if (invalidZErrorLogged) return;
@@ -9124,11 +9124,11 @@ var Storage = function() {
 	};
 	return Storage;
 }();
-// web/pages/palimpsest/node_modules/zrender/lib/animation/requestAnimationFrame.js
+// node_modules/zrender/lib/animation/requestAnimationFrame.js
 var requestAnimationFrame = env.hasGlobalWindow && (window.requestAnimationFrame && window.requestAnimationFrame.bind(window) || window.msRequestAnimationFrame && window.msRequestAnimationFrame.bind(window) || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame) || function(func) {
 	return setTimeout(func, 16);
 };
-// web/pages/palimpsest/node_modules/zrender/lib/animation/Animation.js
+// node_modules/zrender/lib/animation/Animation.js
 function getTime() {
 	return (/* @__PURE__ */ new Date()).getTime();
 }
@@ -9247,7 +9247,7 @@ var Animation = function(_super) {
 	};
 	return Animation;
 }(Eventful);
-// web/pages/palimpsest/node_modules/zrender/lib/dom/HandlerProxy.js
+// node_modules/zrender/lib/dom/HandlerProxy.js
 var TOUCH_CLICK_DELAY = 300;
 var globalEventSupported = env.domSupported;
 var localNativeListenerNames = (function() {
@@ -9511,7 +9511,7 @@ var HandlerDomProxy = function(_super) {
 	};
 	return HandlerDomProxy;
 }(Eventful);
-// web/pages/palimpsest/node_modules/zrender/lib/zrender.js
+// node_modules/zrender/lib/zrender.js
 /*!
 * ZRender, a high performance 2d drawing library.
 *
@@ -9765,7 +9765,7 @@ function registerSSRDataGetter(getter) {
 	ssrDataGetter = getter;
 }
 var version = "6.1.0";
-// web/pages/palimpsest/node_modules/zrender/lib/canvas/helper.js
+// node_modules/zrender/lib/canvas/helper.js
 function isSafeNum(num) {
 	return isFinite(num);
 }
@@ -9827,7 +9827,7 @@ function getSize(root, whIdx, opts) {
 	var stl = document.defaultView.getComputedStyle(root);
 	return (root[cwh] || parseInt10(stl[wh]) || parseInt10(root.style[wh])) - (parseInt10(stl[plt]) || 0) - (parseInt10(stl[prb]) || 0) || 0;
 }
-// web/pages/palimpsest/node_modules/zrender/lib/canvas/dashStyle.js
+// node_modules/zrender/lib/canvas/dashStyle.js
 function normalizeLineDash(lineType, lineWidth) {
 	if (!lineType || lineType === "solid" || !(lineWidth > 0)) return null;
 	return lineType === "dashed" ? [4 * lineWidth, 2 * lineWidth] : lineType === "dotted" ? [lineWidth] : isNumber(lineType) ? [lineType] : isArray(lineType) ? lineType : null;
@@ -9847,7 +9847,7 @@ function getLineDash(el) {
 	}
 	return [lineDash, lineDashOffset];
 }
-// web/pages/palimpsest/node_modules/zrender/lib/canvas/graphic.js
+// node_modules/zrender/lib/canvas/graphic.js
 var pathProxyForDraw = new PathProxy(true);
 function styleHasStroke(style) {
 	var stroke = style.stroke;
