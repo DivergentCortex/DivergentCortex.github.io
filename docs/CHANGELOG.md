@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1060] - Document the value-state data boundary
+Document the value-state data boundary
+Distinguish Foundation support from pending view and page work.
+
 ## [2026.11.27.1059] - Ignore generated proof records
 Ignore generated proof records
 Keep report JSON files out of version control.

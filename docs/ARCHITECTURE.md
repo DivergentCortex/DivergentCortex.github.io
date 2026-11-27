@@ -27,6 +27,8 @@ The approved data workflow uses operational responses in local configuration to 
 
 The approved architecture forms reusable UI in this repository's Foundation, shaped around the working Palimpsest and Synapse pages, and promotes it to Visage Foundation, with area pages promoted to Visage web. Cortex Modules owns shared engineering behavior. SQL views provide computed values and their field names pass unchanged through the API and frontend. Page code must not calculate data values; existing exceptions require correction at their owning layer. These are requirements, not a claim that every current page conforms.
 
+For numerical value states, the SQL view supplies the value with `<field>_state` and, when defined, `<field>_threshold`. The view owns direction and thresholds; NULL means missing. The API transports those fields unchanged and the page passes them through without classifying values. Foundation's `RecessedWell` implements the treatments; the view additions and page adoption remain separate work and page migration is held.
+
 Before declaring the public cleanup complete, check forbidden identifying terms and paths across the tree, parse every JSON file, validate project and cross-reference integrity, and check local HTML and JavaScript references. Report counts and command output. The current privacy and data cleanup is unfinished.
 
 See [CONFIGURATION.md](CONFIGURATION.md) for data boundaries, [INDEX.md](INDEX.md) for documentation, and [CHANGELOG.md](CHANGELOG.md) for history.
