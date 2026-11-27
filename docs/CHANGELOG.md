@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.11.27.1058] - Clarify null value presentation
+Clarify null value presentation
+Foundation handles missing values without a page-side state decision.
+
+## [2026.11.27.1057] - Show metric tile zero and missing states
+Show metric tile zero and missing states
+The fixture exercises explicit state without page classification.
+
+## [2026.11.27.1056] - Render null tile values as missing
+Render null tile values as missing
+The Foundation component handles missing data without page-side classification.
+
+## [2026.11.27.1055] - Preserve metric tile value typography
+Preserve metric tile value typography
+Value wells keep the headline size and line height.
+
+## [2026.11.27.1054] - Handle missing values in Foundation wells
+Handle missing values in Foundation wells
+Null value content renders as missing without a page classification.
+
 ## [2026.11.27.1053] - Render explicit metric tile value states
 Render explicit metric tile value states
 Existing tiles retain their current appearance.
