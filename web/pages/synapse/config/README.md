@@ -4,10 +4,10 @@ The six consolidated files contain operational captures and must not be publishe
 
 | File | Captured slices |
 |---|---|
-| `tasks.json` | `list`, `list_views`, `attention`, `lanes`, `filter_options`, `matrix`, `detail` keyed by task ID |
+| `tasks.json` | Task responses, with `detail` keyed by task ID; the file's top-level keys are the inventory |
 | `projects.json` | `list`, `settings` |
 | `agents.json` | The file's top-level keys are the list. Watch and Fleet read `roster`, `roster_by_project`, `roster_working_by_project`, `tokens`, `tokens_by_project`, `readiness` and `readiness_by_project` |
-| `messages.json` | `messages`, `message_views`, `transcript`, `topics`, `read_state` |
+| `messages.json` | `messages`, `messages_all`, `messages_by_project`, `transcript`, `topics`, `read_state` and further keys listed in the file |
 | `sessions.json` | `list`, `active`, `summary`, `detail` keyed by session ID |
 | `fleet.json` | `health`, `services`, `locks`, `events`, `fleet_operations`, `token_burn`, `decisions`, `telemetry`; work status is currently at `events.work_status`, not a top-level slice |
 
@@ -23,6 +23,8 @@ The six consolidated files contain operational captures and must not be publishe
 
 `roster_views`, `agent_details`, `message_views` and `advisor_message_views` are not present in the current base files. `data/NOT_SHOWN.md` records capture gaps.
 
+`tasks.json` holds `list_views`. No `ledger_bundle` in it holds `ledger_views`, and neither its task rows nor the `agents.json` performance rows carry `project_name`, so Tasks shows `project_path`. `taskLedgerReader` indexes `ledger_views` without a presence check: from source, choosing a ledger type other than all on a task that has a `ledger_bundle` fails to render. This has not been run in a browser.
+
 ### Watch and Fleet responses
 
 | Surface | Response read | When absent |
@@ -35,7 +37,7 @@ The six consolidated files contain operational captures and must not be publishe
 
 `src/data/rosterViews.ts` uses a supplied `roster_views` object as it stands. The base files carry none, so the reader builds a project's `all` key from `roster_by_project` and its `working` key from `roster_working_by_project`, skipping a response without `returned`. No global `working`, `stalled`, `idle` or `attention` response, and no per-project `stalled`, `idle` or `attention` response, is built. The capture run recorded in `data/INDEX.md` shows the roster route refusing an `activity` parameter (HTTP 400 `parameter_not_accepted`), so live activity filtering has no served source in that record.
 
-Fleet does not filter or group roster rows in the browser and does not map one activity to another. A count line reads `N of M agents returned` when `available` is supplied and `N agents returned` when it is not; an incomplete response adds `more available` or `the total is not verified` respectively.
+Fleet does not filter or group roster rows in the browser and does not map one activity to another. A count line reads `N of M agents returned` when `available` is supplied and `N agents returned` when it is not; an incomplete response adds `more available` or `the total is not verified` respectively. A response without `returned` displays `0`.
 
 `legacy.popouts.json` carries one authored key for the Advisor pop-out, `advisor`: `{ messages: [{ sender, color, kind, tone, forYou?, hasShot?, time, body }], attention: [{ tone, meta, text }], authority: [{ key, label }] }`, copied from the data written in Synapse Pop-outs.dc.html. The starting state of each authority switch is `defaults['<key>']`. These are example values, as the mockup labels them.
 

@@ -1,6 +1,6 @@
 # Synapse capture coverage
 
-Source-level inventory of the captured sections in this folder. The capture scripts write `config/data/post_api/`; that capture was merged into the page's base files (`config/*.json`), and the page reads the base files unchanged through `src/data/showcaseData.ts`. Bound means a panel renders the section as served. NOT SHOWN means no existing panel matches the section's shape, controls and identities. The base files hold the run 20261123T211028Z capture; the rows below name what it does not hold and what the panel does instead. Captures contain private data and must not be published.
+Source-level inventory of the captured sections in this folder. The capture scripts write `config/data/post_api/`; that capture was merged into the page's base files (`config/*.json`), and the page reads the base files unchanged through `src/data/showcaseData.ts`. Bound means a panel renders the section as served. NOT SHOWN means no existing panel matches the section's shape, controls and identities. The rows below name what the capture does not hold and what the panel does instead. The Watch project button and Fleet rows describe base run 20261125T211603Z; other rows were recorded against run 20261123T211028Z. Captures contain private data and must not be published.
 
 | File | Captured section | Binding or disposition |
 |---|---|---|
@@ -11,14 +11,16 @@ Source-level inventory of the captured sections in this folder. The capture scri
 | tasks.json | detail.2844 | Task detail in `tasks/TaskDetailView.tsx` for task 2844; the captured list and list_views do not hold 2844, so the detail view does not render it. Another task id shows no served detail. |
 | tasks.json | list_views (project_path, status variants, query variants) | Supplied list responses selected by the filter controls; a selection the capture lacks shows its no-response state. |
 | tasks.json | matrix | NOT CAPTURED. The Tasks panel shows a quiet "Board lane totals · not reported" well and renders the rest of the captured board. |
-| agents.json | roster | Fleet in `src/boards/FleetBoard.tsx`: the captured roster (`view=roster&only_online=true`) supplies the online seats and its served group_counts. The capture was seeded with `q=palimpsest-v7-backend-architect-i4-claude`, so it holds one online seat; the full online roster was not captured. The project strip reads a supplied active-projects response, which the capture does not hold, so it shows the unavailable state. |
-| agents.json | agent_details | NOT CAPTURED. Fleet renders the roster card and shows "No detail response is supplied for this agent." |
-| agents.json | roster_views (activity-filtered and per-project) | NOT CAPTURED. Fleet renders only the captured online roster; every activity filter other than the online view and every project selection shows the unavailable state. |
+| agents.json | roster | Fleet in `src/boards/FleetBoard.tsx`, filter `all` with no project scope: the captured online roster as served. |
+| agents.json | roster_by_project, roster_working_by_project | Read by `src/data/rosterViews.ts` as each project's `all` and `working` Fleet responses. Project buttons show the served `roster_by_project` group_counts. |
+| agents.json | agent_details | NOT CAPTURED. The Fleet card token line reads `tokens` and `tokens_by_project`; the agent detail reads `data/post_api` through `src/data/fleetDetail.ts` and marks each missing response UNSERVED. |
+| agents.json | roster_views (activity-filtered) | NOT CAPTURED. Global `working`, `stalled`, `idle` and `attention`, and per-project `stalled`, `idle` and `attention`, show "No roster response is supplied for this selection." |
 | agents.json | readiness | NOT SHOWN |
-| agents.json | performance | NOT SHOWN |
+| agents.json | performance | Task efficiency in `tasks/TaskEfficiencyView.tsx`: items, returned, available and complete as served. Rows carry no project_name, so the agent chip names project_path. |
 | agents.json | scoreboard | Performance leaderboard in `boards/PerformanceBoard.tsx`: agent_persona, model_provider, output_tokens_per_resolved_task (grouped with `format/count.ts`), output_per_task_pct_of_max, tasks_resolved with tasks_measured, first_pass_pct with tasks_reviewed, first_pass_band, median_held_time_resolved, no_task_output_pct, no_task_band, rework_submissions; board_rank is not rendered. median_held_time_resolved is shown through `format/duration.ts`, which rewrites ISO 8601 duration units (PT7M3S as 7m 3s) and returns any other value unchanged. |
 | agents.json | tokens | NOT SHOWN |
-| projects.json | list | NOT SHOWN. The capture supplies no active-projects response, so the strip, lanes and composer show their unavailable state; the page does not filter or group the list. |
+| projects.json | list | `src/data/rosterViews.ts` reads each `display_name` for the Fleet group headings. The project buttons do not read this list. |
+| projects.json | list_active | Project buttons, lanes and composer, read by `src/data/activeProjects.ts` in served order. |
 | projects.json | settings | NOT SHOWN |
 | sessions.json | list | NOT SHOWN |
 | sessions.json | active | NOT SHOWN |
@@ -44,9 +46,9 @@ Source-level inventory of the captured sections in this folder. The capture scri
 
 | Panel | Needed response or fields |
 |---|---|
-| Project scope and lanes | Per-project per-status counts and project_color (the captured projects response serves display_name and active_agents only), with supplied lane views. |
+| Project scope and lanes | Project buttons show `list_active` projects and served `group_counts`; per-project `working`, `stalled` and `idle` counts and a served project_color are not supplied (`src/data/activeProjects.ts` takes the colour token from the served name). |
 | Thread stream, project lanes and composer | Parameterized message_views, advisor_message_views, copy_projection, topic selections and matching project identities; captured filtered views were refused. |
-| Fleet roster and agent detail | The captured online roster supplies the online seats; parameterized roster_views (activity-filtered and per project) and agent_details with corresponding token and task records are still needed; captured activity-filtered views were refused. |
+| Fleet roster and agent detail | The online roster and the per-project `all` and `working` rosters are bound. Activity-filtered `roster_views` for the other selections and `agent_details` are not supplied; captured activity-filtered views were refused. |
 | Task list, filters and details | Matching task identities across list and detail, project_name and the complete supplied list_views and ledger_views for the existing controls. |
 | Task efficiency | Agent performance rows including project_name for the existing project controls. |
 | Performance summary cards | Card label, value, state and detail for each existing summary card. |
@@ -113,9 +115,9 @@ The capture's own record lists these under `incomplete_files`; the page renders 
 | Slice | Panel state |
 |---|---|
 | tasks.matrix (with tasks.ok and tasks.project_path) | Board lane totals read not reported; the rest of the Tasks board renders from the captured list, attention, filter options, lanes and detail. |
-| agents.agent_details | Fleet card renders; the detail section reports that no detail response is supplied. |
-| agents.roster_views (activity=all, attention, working, each with and without the myelindrite project) | Fleet renders the single captured online roster; every filtered and per-project selection shows the unavailable state. The filtered views were refused by the running API. |
+| agents.agent_details | Fleet card renders; the agent detail reads `data/post_api` and marks each missing response UNSERVED. |
+| agents.roster_views (activity-filtered) | Fleet renders the unscoped online roster and the per-project `all` and `working` rosters; other selections show the no-response state. The filtered views were refused by the running API. |
 | messages.message_views (filtered and per-project) | Only the default `messages` response is served; other selections show the no-response state. |
 | messages.advisor_message_views (all, decisions, mine, response) | Advisor conversation counts read not reported; its actions stay disabled. |
 | fleet.terminal_frames | No panel renders it. |
-| Active-projects response (projects with online agents), per-project per-status counts, project_color | The strip shows the unavailable state; no project list, grouping or count is derived. |
+| Per-project `working`, `stalled` and `idle` counts, served project_color | Project buttons show the served `group_counts`; no count is derived. |
