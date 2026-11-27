@@ -856,6 +856,13 @@ The Fleet skill dialog offers canonical skill IDs and shows a per-seat delivery 
 
 The project bar selects one project or all projects for the thread view. A visible scope indicator names the current selection and notes when thread filters apply. Project indicators show unread new messages without representing them as a count of new threads. Each project card contains separate Foundation controls for its working or reviewing, stalled or stuck, and idle or no signal agents. Each opens the Fleet modal filtered to that project and status without changing the selected thread project. The thread scope is a glowing status indicator with a gentle pulse that respects reduced motion. The sidebar Fleet entry opens the full fleet. Status counts come from configured or provider-supplied summaries; the page does not calculate new counts for these controls. The operator-facing message indicator is separate from agent status.
 
+Implementation status in the React page (the paragraph above is the specification):
+
+- Implemented: project selection, the scope indicator (the selected project path, or "Viewing all threads"), and the sidebar Fleet entry opening the unscoped fleet.
+- Implemented differently: each project shows one control per `group_counts` entry its roster response serves, labeled with the served `activity_group` and count. Each opens Fleet scoped to that project with the filter on `all`.
+- Specified, not implemented: opening Fleet filtered to the chosen status from a project control, the unread-new-message project indicator, and the note that thread filters apply.
+- Fleet toolbar: an `all`, `working`, `stalled`, `idle`, `needs a look` radio group (one tab stop, arrow keys move the checked radio), Select all or Clear all over the agents shown (in the toolbar only, without the count and the command-bar control that A13 specifies), All projects when scoped, and Pause motion. Response lookups and missing-data states are in the [Synapse area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses).
+
 The Tasks filter calls the resolved status "resolved". Retired and superseded tasks remain distinct statuses and are available in All. Task details support a multi-revision ledger and a collapsed status-history disclosure. The configuration contains operational data and requires review before publication.
 
 ## Icons (operator direction, Nov 21)
