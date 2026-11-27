@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026.11.27.910] - Resolve the generated logger from the configured Foundation path.
+Resolve the generated logger from the configured Foundation path.
+
+## [2026.11.27.909] - Add site Corvex contract configuration
+### Add site Corvex contract configuration
+- Added `corvex.toml` at the repository root declaring `foundation/**` as no-compute with appearance ownership and `web/**` as no-compute with no page-owned appearance.
+- Omitted `[gate]` and kept the standard Foundation root classes, source exclusions, and empty adapter list.
+
+## [2026.11.27.908] - Load the generated browser logger and handle its failure.
+Load the generated browser logger and handle its failure.
+
+## [2026.11.27.907] - Build the Foundation browser logger with the Palimpsest bundle.
+Build the Foundation browser logger with the Palimpsest bundle.
+
+## [2026.11.27.906] - Add a Vite build configuration for the Foundation browser logger asset.
+Add a Vite build configuration for the Foundation browser logger asset.
+
 ## [2026.11.27.905] - Log mockup sidebar storage failures while preserving fallback.
 Log mockup sidebar storage failures while preserving fallback.
 
