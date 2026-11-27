@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.11.27.960] - Explain why unavailable message blocks cannot be copied.
+Explain why unavailable message blocks cannot be copied.
+
 ## [2026.11.27.959] - Ignore clipboard completion after the response closes.
 Ignore clipboard completion after the response closes.
 
