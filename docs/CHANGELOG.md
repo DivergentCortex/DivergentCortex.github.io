@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.1076] - Map the Synapse mockup stylesheets in the documentation (#3589)
+Map the Synapse mockup stylesheets in the documentation (#3589)
+
+docs/INDEX.md lists tasks.css, threads.css, fleet.css, popouts.css and mockup-values.css under web/pages/synapse/src/styles/ with what each styles, the page entry point and the callers, and names the Foundation theme tokens that hold the other mockup values. docs/ARCHITECTURE.md records the src/styles/ boundary and that these page stylesheets still set appearance the design contract assigns to Foundation. Side-by-side mockup parity for #3589 remains partial, as its review recorded; this entry adds no runtime claim.
+
 ## [2026.11.27.1075] - Link the ledger and value-state contract
 Link the ledger and value-state contract
 

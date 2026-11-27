@@ -26,6 +26,20 @@ Synapse status values come from the source data, and formula wording lives in pa
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): mock registry, projects and agents.
 - Axon is a standalone mockup. Its page has no separate configuration guide in this checkout.
 
+## Synapse mockup stylesheets
+
+The entry point is [`src/main.tsx`](../web/pages/synapse/src/main.tsx): it loads Foundation's `foundation.css` and renders `SynapseWorkspace`. Components import the page stylesheets below, and the Vite build emits `dist/synapse.css`. Paths in the last column are under `web/pages/synapse/src/`.
+
+| Stylesheet | What it styles | Callers |
+|---|---|---|
+| [`styles/tasks.css`](../web/pages/synapse/src/styles/tasks.css) | Tasks overlay: filter and search bar, status and severity tones, detail header and columns, facts, status steps, ledger, edit fields and reviews | Imported by `boards/TaskBoard.tsx` and by `TaskAccountability`, `TaskActionBar`, `TaskActionDialog`, `TaskDetailHeader`, `TaskDetails`, `TaskDetailView`, `TaskFilters`, `TaskLedger`, `TaskListRow`, `TaskSpecification` and `TaskStatusHistory` in `tasks/` |
+| [`styles/threads.css`](../web/pages/synapse/src/styles/threads.css) | Hand-off bar and legend, export panel, composer, project lanes, Threads footer and the Watch project-state labels | Imported by `boards/ProjectLanes.tsx`; its classes are also used by `ThreadHandoffBar`, `ThreadComposer` and `ThreadsPanel` in `threads/` |
+| [`styles/fleet.css`](../web/pages/synapse/src/styles/fleet.css) | Fleet toolbar, paused motion, group swatch glow, agent tile surface by activity and selection, and the agent detail layout | Imported by `boards/FleetBoard.tsx`; its classes are also used by `FleetToolbar` and `FleetAgentDetail` in `boards/` |
+| [`styles/popouts.css`](../web/pages/synapse/src/styles/popouts.css) | Pop-out layouts: facts grid, Performance scoreboard, System services, Advisor and Roadmap columns, Settings rows and footer line | Imported by `AdvisorView`, `PopoutFoot`, `RequestsView` and `RoadmapView` in `popouts/`, and `PerformanceBoard` and `SystemBoard` in `boards/` |
+| [`styles/mockup-values.css`](../web/pages/synapse/src/styles/mockup-values.css) | The Advisor title size (`--synapse-text-advisor-title`) and width (`--synapse-advisor-width`), mockup values with no Foundation token | Imported by `styles/popouts.css` |
+
+The mockup's prose and quiet inks, slate stripe, tile gradient stops and caption and subhead sizes are Foundation tokens in [`theme/tokens.css`](../foundation/frontend/src/core/theme/tokens.css); [Design](DESIGN.md) lists their values.
+
 ## Preserved originals
 
 The retired handoff sources are in the local `.archive/` directory and in Git history. The archive is ignored by Git and is not included in a fresh checkout. The historical Palimpsest screen inventory and area changelogs are in [CHANGELOG.md](CHANGELOG.md#historical-design-handoffs). The originals are retained as records, not evidence that unfinished work is complete.
