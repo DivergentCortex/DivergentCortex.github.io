@@ -34,13 +34,6 @@
   gap: var(--cortex-space-sm);
 }
 
-.status-card__label {
-  font-family: var(--cortex-font-mono);
-  font-size: var(--cortex-text-label);
-  letter-spacing: var(--cortex-tracking-label);
-  color: var(--cortex-steel);
-}
-
 .status-card__state {
   display: inline-flex;
   align-items: center;

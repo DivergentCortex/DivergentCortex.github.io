@@ -34,7 +34,7 @@
 .cortex-terminal__cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: var(--cortex-door-light-verdant); }
 
 /* Proposed Foundation addition (handoff): the uppercase mono field label DESIGN.md specifies (filter-label), for labelled control groups. */
-.cortex-field-label { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label, 0.04em); text-transform: uppercase; }
+
 .cortex-section-label { display: flex; white-space: nowrap; align-items: center; gap: var(--cortex-space-sm); margin: 0; color: var(--cortex-text-primary); font: 500 var(--cortex-text-heading) / var(--cortex-leading-heading) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-section, 0.08em); text-transform: uppercase; }
 .cortex-section-label::before { content: ''; flex: none; width: var(--cortex-stripe); height: 1em; background: var(--cortex-threshold-luminous); box-shadow: 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest); }
 
@@ -71,7 +71,6 @@
 .cortex-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--cortex-space-sm); margin: 0; padding: 0; list-style: none; }
 .cortex-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--cortex-stripe) var(--cortex-space-sm); align-items: center; width: 100%; min-height: calc(var(--cortex-control-height) * 2); padding: var(--cortex-space-sm) var(--cortex-space-md); border: var(--cortex-hairline) solid var(--cortex-control-edge); border-radius: var(--cortex-radius-md); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); color: var(--cortex-steel-bright); text-align: left; font: inherit; cursor: pointer; }
 .cortex-step__n { grid-row: span 3; display: grid; place-content: center; width: var(--cortex-space-lg); height: var(--cortex-space-lg); border-radius: var(--cortex-radius-pill); border: var(--cortex-hairline) solid var(--cortex-control-edge); font: var(--cortex-text-label) / 1 var(--cortex-font-mono); color: var(--cortex-steel); }
-.cortex-step__label { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label, 0.04em); text-transform: uppercase; }
 .cortex-step__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-weight-regular) var(--cortex-text-heading) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-steel); }
 .cortex-step__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-step:hover:not(:disabled) { background: var(--cortex-surface-elevated); border-color: var(--cortex-steel); }

@@ -50,7 +50,6 @@
 .cortex-task-action__dialog.cortex-dialog { background: linear-gradient(155deg, var(--cortex-surface-elevated), var(--cortex-background) 62%, var(--cortex-void)); box-shadow: var(--cortex-control-depth-hover), inset 0 var(--cortex-stripe) 0 var(--cortex-threshold-luminous), inset 0 0 var(--cortex-space-lg) color-mix(in srgb, var(--cortex-threshold-deep) 35%, transparent); }
 .cortex-task-action__heading { padding-bottom: var(--cortex-space-sm); box-shadow: 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 12%, transparent); }
 .cortex-task-action__heading h2 { margin: 0; font: var(--cortex-weight-regular) var(--cortex-text-heading) / var(--cortex-leading-heading) var(--cortex-font-display); }
-.cortex-task-action__eyebrow { color: var(--cortex-threshold-bloom); font: var(--cortex-text-label) var(--cortex-font-mono); text-transform: uppercase; }
 .cortex-task-action__context { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-background)); box-shadow: var(--cortex-panel-well); color: var(--cortex-text-primary); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-task-action__context-mark, .cortex-task-action__note-mark { color: var(--cortex-threshold-luminous); }
 .cortex-task-action__scope { margin-inline-start: auto; color: var(--cortex-steel-bright); }

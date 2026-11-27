@@ -16,7 +16,6 @@
 .cortex-workspace__section--wide { grid-column: 1 / -1; }
 .cortex-control-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-sm); }
 .cortex-field { display: grid; min-width: 0; gap: var(--cortex-space-sm); }
-.cortex-field > label { color: var(--cortex-steel-bright); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
 @media (min-width: 768px) { .cortex-workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
 @media (min-width: 768px) and (max-width: 1023px) { .cortex-workspace--data { grid-template-columns: minmax(0, 1fr); } }
 @container (min-width: 1024px) { .cortex-control-row { gap: var(--cortex-space-md); } }
