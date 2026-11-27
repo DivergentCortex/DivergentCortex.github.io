@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.27.1035] - WP3 R4 verification harness and captures
+WP3 R4 verification harness and captures
+Scratch Vite fixture config, capture and comparison scripts under .wp3-r4-check; no source or component change.
+Evidence in reports/wp3-r4-after.json and reports/screenshots/wp3-r4-after-*.png.
+
 ## [2026.11.27.1034] - Remove unused Threads stylesheet import
 Remove unused Threads stylesheet import
 The composer reads the shared Foundation tokens.
