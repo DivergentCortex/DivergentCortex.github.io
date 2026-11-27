@@ -19,6 +19,17 @@ Visage receives the working pages directly: [Architecture](ARCHITECTURE.md) carr
 
 Synapse status values come from the source data, and formula wording lives in page help configuration; the rules are in [Design](DESIGN.md) and [Configuration](CONFIGURATION.md).
 
+## Ledger contract
+
+The operator's normative contract for ledgers and value states is the CSV set in `contracts/ledger/`. Where a CSV and other text disagree, the CSV wins until the operator changes it. [Design](DESIGN.md#ledger-and-value-states) points here for the definitions. `RecessedWell` (`foundation/frontend/src/core/components/RecessedWell.tsx`) implements value states and `MetricTile` calls it with them. The `LedgerTable` component the contract specifies is not yet built.
+
+- [Value states](contracts/ledger/value-states.csv): each state's depth, edge, icon, text and trigger.
+- [Column roles](contracts/ledger/column-roles.csv): alignment, type, well and state display for each column role.
+- [Interface](contracts/ledger/interface.csv): the `LedgerTable` props.
+- [Ownership](contracts/ledger/ownership.csv): what the harness, the page and the SQL view each own.
+- [Build order](contracts/ledger/build-order.csv): build steps, dependencies and proof.
+- [Backend needs](contracts/ledger/backend-needs.csv): what the views must serve before a consumer moves.
+
 ## Area configuration
 
 - [Palimpsest](../web/pages/palimpsest/config/README.md): screens, sources, routes and captured samples.
