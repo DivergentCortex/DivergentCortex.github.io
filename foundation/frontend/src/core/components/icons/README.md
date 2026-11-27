@@ -5,7 +5,7 @@ The one home for Divergent Cortex icons. Every page and component imports them f
 | Path | Contents |
 |---|---|
 | `VisageIcons.tsx` | `StatusIcon`, `UtilityIcon` and `ProviderIcon` for React, with an optional size (default 16px) and an elapsed time on `StatusIcon` |
-| `visage-icons.css` | Sizing, the provider badge and the reduced-motion guard |
+| `visage-icons.css` | The inline icons' animations, sizing, the provider badge and the reduced-motion guard |
 | `status/` | 12 animated status icons (working, reviewing, idle, stalled, attention, queued, starting, offline, paused, completed, rework, blocked), each with a `.still.svg` variant that stops the animation |
 | `utility/` | 30 role and utility icons, plus still variants of `heartbeat`, `moving`, `dateRange` and `coverage` |
 | `providers/` | 16 provider symbols |
@@ -23,7 +23,7 @@ Each icon's colour is a Divergent Cortex token written as `var(--cortex-*, <toke
 ## Rules
 
 - Use an icon in place of a word wherever its meaning is clear. The tooltip and accessible name carry the word; colour is never the only signal.
-- Status motion is CSS inside each SVG and stops under `prefers-reduced-motion`. A page's motion control pauses it.
+- Inline icons take their animations from `visage-icons.css`; standalone SVG files carry their motion CSS inside each SVG. Status motion stops under `prefers-reduced-motion`. A page's motion control pauses it.
 - The provider symbols are derived from an operator-supplied sample and are not authenticated official marks. Replace them with verified, licensed artwork before presenting them as official branding.
 
 ## History

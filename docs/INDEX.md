@@ -30,12 +30,108 @@ The operator's normative contract for ledgers and value states is the CSV set in
 - [Build order](contracts/ledger/build-order.csv): build steps, dependencies and proof.
 - [Backend needs](contracts/ledger/backend-needs.csv): what the views must serve before a consumer moves.
 
+## Synapse Watch and Fleet code
+
+| File | What it does | Entry point | Callers |
+| --- | --- | --- | --- |
+| [`SynapseWorkspace.tsx`](../web/pages/synapse/src/SynapseWorkspace.tsx) | Watch page: project scope buttons with served group counts, and the Fleet modal's scope and opening agent. | `SynapseWorkspace` | The React entry, `src/main.tsx` |
+| [`boards/FleetBoard.tsx`](../web/pages/synapse/src/boards/FleetBoard.tsx) | Fleet roster cards under their project headings, selection, showcase command preview (no command is sent) and missing-response states. | `FleetBoard` | `SynapseWorkspace.tsx` |
+| [`boards/FleetToolbar.tsx`](../web/pages/synapse/src/boards/FleetToolbar.tsx) | Activity radio group with arrow-key movement, Select all, All projects and Pause motion. | `FleetToolbar` | `boards/FleetBoard.tsx` |
+| [`boards/fleetFilter.ts`](../web/pages/synapse/src/boards/fleetFilter.ts) | Filter and scope types, and the radio values and labels. | `fleetFilters`, `FleetFilter`, `FleetScope` | `boards/FleetBoard.tsx`, `boards/FleetToolbar.tsx`, `SynapseWorkspace.tsx` |
+| [`data/rosterViews.ts`](../web/pages/synapse/src/data/rosterViews.ts) | Roster readers keyed by request parameters, and per-agent token, readiness and detail records keyed by `agent_id`. Accepts `roster_views` and `agent_details` slices when a capture supplies them. | `rosterViewKey`, `readRosterViews`, `readOnlineRoster`, `readRosterByProject`, `readWorkingByProject`, `readAgentDetails` | `SynapseWorkspace.tsx`, `boards/FleetBoard.tsx`, `boards/ProjectLanes.tsx`, `data/activeProjects.ts`, `data/fleetDetail.ts`, `tasks/readers/agentRosterReader.ts` |
+| [`OverviewDialog.tsx`](../foundation/frontend/src/core/components/OverviewDialog.tsx) | Foundation non-modal overview dialog: focuses itself on open, closes on Escape or a pointer press outside it (the site sidebar and header excepted), and returns focus to the opener. | `OverviewDialog` | No importer under `web/pages/` |
+| [`boards/FleetAgentDetail.tsx`](../web/pages/synapse/src/boards/FleetAgentDetail.tsx) | One seat's identity, liveness, current work, version, tokens and owned tasks, naming each unserved read. | `FleetAgentDetail` | `boards/FleetBoard.tsx` |
+| [`boards/ProjectLanes.tsx`](../web/pages/synapse/src/boards/ProjectLanes.tsx) | One lane per served active project with its working agents and messages. | `ProjectLanes` | `SynapseWorkspace.tsx` |
+| [`boards/PlexusProjectCard.tsx`](../web/pages/synapse/src/boards/PlexusProjectCard.tsx) | Project card with a control per served activity group. Not rendered by the page. | `PlexusProjectCard` | No importer |
+| [`data/activeProjects.ts`](../web/pages/synapse/src/data/activeProjects.ts) | Served active projects with their roster group counts and a colour token. | `readActiveProjects`, `ProjectRow` | `SynapseWorkspace.tsx`; types in `boards/ProjectLanes.tsx`, `boards/PlexusProjectCard.tsx` |
+| [`data/fleetDetail.ts`](../web/pages/synapse/src/data/fleetDetail.ts) | One seat's captured roster row and its token, readiness and task records from `post_api`. | `readSeatRow`, `readSeatDetail` | `boards/FleetAgentDetail.tsx` |
+| [`data/postApi.ts`](../web/pages/synapse/src/data/postApi.ts) | The imported `config/data/post_api` slices, capture run stamps and project display names. | `postApiCaptures`, `postApiRuns`, `readProjectDisplayName` | `data/fleetDetail.ts`, `boards/FleetAgentDetail.tsx`, `boards/PerformanceBoard.tsx`, `popouts/RoadmapView.tsx`, `popouts/readers/fleetDecisionsReader.ts`, `help/CardHelp.tsx` |
+| [`data/showcaseData.ts`](../web/pages/synapse/src/data/showcaseData.ts) | The base capture files and page configuration. | `showcaseCaptures`, `showcasePageConfig` | `SynapseWorkspace.tsx`, `threads/`, `tasks/` and `popouts/readers/advisorReader.ts` |
+| [`data/messageViews.ts`](../web/pages/synapse/src/data/messageViews.ts) | Message responses keyed by request parameters, and the hand-off copy projection. | `messageViewKey`, `readMessageViews`, `readCopyProjection` | `SynapseWorkspace.tsx`, `boards/ProjectLanes.tsx`, `threads/` |
+| [`data/threadTopics.ts`](../web/pages/synapse/src/data/threadTopics.ts) | Captured topic responses, unchanged. | `readThreadTopics` | `SynapseWorkspace.tsx`, `threads/RespondDialog.tsx`; types in `threads/RespondForm.tsx` |
+| [`data/slices.ts`](../web/pages/synapse/src/data/slices.ts) | Capture types and a lookup that throws on a missing slice. | `capturedSlice`, `SynapseCaptures` | `data/`, `tasks/readers/`, `boards/PerformanceBoard.tsx`, `popouts/readers/fleetDecisionsReader.ts`, `tests/slices.test.ts` |
+| [`config/agents.json`](../web/pages/synapse/config/agents.json) | Agent captures. The [area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses) names the keys Watch and Fleet read. | Top-level keys | `data/showcaseData.ts` |
+
+## Synapse threads and Respond
+
+Paths in the Callers column are under `web/pages/synapse/src/`. Showcase actions change page state or the clipboard; nothing is sent.
+
+| File | What it does | Callers |
+|---|---|---|
+| [`threads/ThreadsPanel.tsx`](../web/pages/synapse/src/threads/ThreadsPanel.tsx) | Watch thread card with filters, help and hand-off bar | `SynapseWorkspace.tsx` |
+| [`threads/SynapseThreads.tsx`](../web/pages/synapse/src/threads/SynapseThreads.tsx) | Looks up the messages response for the selected request | `threads/ThreadsPanel.tsx`, `threads/SynapseShowcaseThreads.tsx` |
+| [`threads/SynapseShowcaseThreads.tsx`](../web/pages/synapse/src/threads/SynapseShowcaseThreads.tsx) | Standalone thread-row entry, not rendered by the page | No importer |
+| [`threads/ThreadMessages.tsx`](../web/pages/synapse/src/threads/ThreadMessages.tsx) | Message rows with staging, Respond, edit, rename and delete | `threads/SynapseThreads.tsx`; its types elsewhere |
+| [`threads/ThreadControls.tsx`](../web/pages/synapse/src/threads/ThreadControls.tsx) | Filter and order choices; "to you" is disabled | `threads/ThreadsPanel.tsx`; its types elsewhere |
+| [`threads/ThreadHandoffBar.tsx`](../web/pages/synapse/src/threads/ThreadHandoffBar.tsx) | Copy unsent, selected or last N, mark read and reset | `threads/ThreadsPanel.tsx` |
+| [`threads/ThreadComposer.tsx`](../web/pages/synapse/src/threads/ThreadComposer.tsx) | Advisor message composer | `popouts/AdvisorView.tsx` |
+| [`threads/RespondDialog.tsx`](../web/pages/synapse/src/threads/RespondDialog.tsx) | Reply and Steer dialog | `SynapseWorkspace.tsx` |
+| [`threads/RespondForm.tsx`](../web/pages/synapse/src/threads/RespondForm.tsx) | Destination, correlation, kind, topic and message fields | `threads/RespondDialog.tsx` |
+| [`threads/RespondResult.tsx`](../web/pages/synapse/src/threads/RespondResult.tsx) | The prepared payload with a copy control | `threads/RespondDialog.tsx` |
+| [`threads/respondDraft.ts`](../web/pages/synapse/src/threads/respondDraft.ts) | Draft defaults, relinking and blocking reasons | `threads/RespondForm.tsx`; types in `RespondDialog` and `useRespondDialog` |
+| [`threads/respondPayload.ts`](../web/pages/synapse/src/threads/respondPayload.ts) | Post payload shape and `@system` addressing | `threads/RespondForm.tsx`, `threads/respondDraft.ts`; types in `RespondDialog` and `RespondResult` |
+| [`threads/threadAppearance.ts`](../web/pages/synapse/src/threads/threadAppearance.ts) | Project and provider colour tokens | Thread rows, `boards/`, `tasks/`, `popouts/RoadmapView.tsx`, `data/activeProjects.ts` |
+| [`threads/useRespondDialog.ts`](../web/pages/synapse/src/threads/useRespondDialog.ts) | Dialog open state, return focus and kept draft | `SynapseWorkspace.tsx`; types in `RespondDialog` |
+| [`threads/useThreadSelection.ts`](../web/pages/synapse/src/threads/useThreadSelection.ts) | Filter, order, topic and hand-off selection state | `SynapseWorkspace.tsx`; types in `ThreadsPanel` and `ThreadHandoffBar` |
+
+## Synapse pop-out pieces and checks
+
+| File | What it does | Callers |
+|---|---|---|
+| [`boards/PerformanceBoard.tsx`](../web/pages/synapse/src/boards/PerformanceBoard.tsx) | Unserved summary cards and the captured scoreboard | `SynapseWorkspace.tsx` |
+| [`boards/SystemBoard.tsx`](../web/pages/synapse/src/boards/SystemBoard.tsx) | Service rows without service controls | `SynapseWorkspace.tsx` |
+| [`tasks/EfficiencyHelp.tsx`](../web/pages/synapse/src/tasks/EfficiencyHelp.tsx) | Efficiency help in the Foundation source dialog | `tasks/TaskEfficiencyView.tsx` |
+| [`popouts/readers/advisorReader.ts`](../web/pages/synapse/src/popouts/readers/advisorReader.ts) | Advisor pop-out title from page configuration | `SynapseWorkspace.tsx` |
+| [`popouts/readers/fleetDecisionsReader.ts`](../web/pages/synapse/src/popouts/readers/fleetDecisionsReader.ts) | Captured decisions response | `popouts/RoadmapView.tsx` |
+| [`controls/CapturedHealth.tsx`](../web/pages/synapse/src/controls/CapturedHealth.tsx) | Captured fleet-health pill, not rendered by the page | No importer |
+| [`tests/slices.test.ts`](../web/pages/synapse/tests/slices.test.ts) | Checks `capturedSlice` against the base capture files | Node test runner |
+
 ## Area configuration
 
 - [Palimpsest](../web/pages/palimpsest/config/README.md): screens, sources, routes and captured samples.
-- [Synapse](../web/pages/synapse/config/README.md): captured and authored showcase slices. The consolidated response keys are also listed in [configuration](CONFIGURATION.md#synapse-response-files).
+- [Synapse](../web/pages/synapse/config/README.md): captured responses and page configuration. See also [configuration](CONFIGURATION.md#synapse-response-files).
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): mock registry, projects and agents.
 - Axon is a standalone mockup. Its page has no separate configuration guide in this checkout.
+
+## Synapse Tasks surface
+
+The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/src/boards/TaskBoard.tsx), rendered by `SynapseWorkspace` as the Tasks pop-out. It holds the view, list request, selection and open task, steps between listed tasks with the left and right arrows, and opens the action dialog. Paths below are under `web/pages/synapse/src/`.
+
+| Component | What it does | Callers |
+|---|---|---|
+| `tasks/TaskFilters.tsx` | Status choice, search, tick shown, served lane and attention totals and the captured page line | `TaskBoard` |
+| `tasks/TaskListRow.tsx` | One list row: select box, status, project, owner, activity and context tags | `TaskBoard` |
+| `tasks/TaskEfficiencyView.tsx` | Served agent performance rows with a help dialog; a row's agent chip requests that project's task list | `TaskBoard` |
+| `tasks/TaskActionBar.tsx` | Actions for the selection and the result of the last one | `TaskBoard` |
+| `tasks/TaskActionDialog.tsx` | Status, reassign, release claim and remove dialog; a reason is required and remove takes a second click | `TaskBoard` |
+| `tasks/TaskDetailView.tsx` | One task's header, panels and ledger | `TaskBoard` |
+| `tasks/TaskDetailHeader.tsx` | Back, identity flags, title and previous or next task | `TaskDetailView` |
+| `tasks/TaskAccountability.tsx` | Builder, owner, review, documentation, sync, resolution and ownership transfers | `TaskDetailView` |
+| `tasks/TaskStatusHistory.tsx` | Served status transitions | `TaskDetailView` |
+| `tasks/TaskSpecification.tsx` | Specification text and fields; revising it is a session-only action | `TaskDetailView` |
+| `tasks/TaskDetails.tsx` | Served task fields; lane and milestone editing is session-only | `TaskDetailView` |
+| `tasks/TaskLedger.tsx` | Ledger entries by type selection, and reviews | `TaskDetailView` |
+| `tasks/useShowcaseTasks.ts` | Lays session-only action results over captured records; writes nothing | `TaskBoard`; its types by `TaskActionBar`, `TaskActionDialog`, `TaskDetailView` and `TaskSpecification` |
+| `tasks/useEscapeLayer.ts` | Escape leaves an open task before the pop-out sees the key | `TaskBoard` |
+| `tasks/taskPresentation.ts` | Labels, status wording and glyphs, ledger type names | `TaskBoard`, `TaskActionBar`, `TaskActionDialog`, `TaskDetailHeader`, `TaskFilters`, `TaskLedger`, `TaskListRow`, `TaskStatusHistory`, `useShowcaseTasks` |
+| `tasks/types.ts` | Task request, response and row types | `TaskBoard`, the `tasks/` components and readers, `data/rosterViews.ts` |
+| `controls/RadioGroup.tsx` | Radio group with one tab stop and arrow-key selection | `TaskBoard`, `tasks/TaskFilters.tsx`, `popouts/RequestsView.tsx` |
+
+Each reader in `tasks/readers/` returns captured data from `web/pages/synapse/config/`; [configuration](../web/pages/synapse/config/README.md#captured-views-the-page-reads) records which fields the current capture lacks.
+
+| Reader | Returns | Callers |
+|---|---|---|
+| `taskListReader.ts` | `tasks.list`, or the `tasks.list_views` response keyed by the request; null when none is supplied | `TaskBoard` |
+| `taskDetailReader.ts` | `tasks.detail` for a task ID, or null | `TaskBoard` |
+| `taskLedgerReader.ts` | The detail's `ledger_bundle.ledger`, or its `ledger_views` entry for a type | `TaskDetailView`; `TaskLedger` and `useShowcaseTasks` use its all-entries key |
+| `taskAttentionReader.ts` | `tasks.attention` | `TaskFilters` |
+| `taskFilterOptionsReader.ts` | `tasks.filter_options` | `TaskFilters` |
+| `taskMatrixReader.ts` | `tasks.matrix`, or null | `TaskFilters` |
+| `taskLanesReader.ts` | `tasks.lanes` | `TaskDetails` |
+| `agentPerformanceReader.ts` | `agents.performance` | `TaskEfficiencyView` |
+| `agentRosterReader.ts` | Seats in the roster view for the task's project | `TaskBoard` |
+
+[`web/pages/synapse/tsconfig.json`](../web/pages/synapse/tsconfig.json) configures the page typecheck; run `npm run typecheck` in `web/pages/synapse/`.
 
 ## Synapse mockup stylesheets
 
@@ -48,6 +144,9 @@ The entry point is [`src/main.tsx`](../web/pages/synapse/src/main.tsx): it loads
 | [`styles/fleet.css`](../web/pages/synapse/src/styles/fleet.css) | Fleet toolbar, paused motion, group swatch glow, agent tile surface by activity and selection, and the agent detail layout | Imported by `boards/FleetBoard.tsx`; its classes are also used by `FleetToolbar` and `FleetAgentDetail` in `boards/` |
 | [`styles/popouts.css`](../web/pages/synapse/src/styles/popouts.css) | Pop-out layouts: facts grid, Performance scoreboard, System services, Advisor and Roadmap columns, Settings rows and footer line | Imported by `AdvisorView`, `PopoutFoot`, `RequestsView` and `RoadmapView` in `popouts/`, and `PerformanceBoard` and `SystemBoard` in `boards/` |
 | [`styles/mockup-values.css`](../web/pages/synapse/src/styles/mockup-values.css) | The Advisor title size (`--synapse-text-advisor-title`) and width (`--synapse-advisor-width`), mockup values with no Foundation token | Imported by `styles/popouts.css` |
+| [`styles/respond.css`](../web/pages/synapse/src/styles/respond.css) | Respond dialog layout | Imported by `threads/RespondDialog.tsx` |
+| [`styles/unserved.css`](../web/pages/synapse/src/styles/unserved.css) | Wrapping for a named unserved read | Imported by `states/UnservedState.tsx` |
+| [`SynapseWorkspace.css`](../web/pages/synapse/src/SynapseWorkspace.css) | Watch page layout, backdrop, tray and detail facts | Imported by `SynapseWorkspace.tsx` |
 
 The mockup's prose and quiet inks, slate stripe, tile gradient stops and caption and subhead sizes are Foundation tokens in [`theme/tokens.css`](../foundation/frontend/src/core/theme/tokens.css); [Design](DESIGN.md) lists their values.
 
