@@ -1,0 +1,8 @@
+﻿Step,Work,Depends on,Proof
+1,Value-state contract: RecessedWell valueState (#3833),Nothing,"Fixture shows all five states at 1440, reduced motion and high contrast"
+2,Build LedgerTable in core/ledger/ with index.md shaped like the chart harness docs,Step 1,"index.md has the public import, minimal configuration and what SQL owns"
+3,FoundationTreatments fixture ledger,Step 2,"Every role, all five states, missing vs zero, empty, error, loading, keyboard drill, 1440 and narrow. Captures on the task receipt, not committed"
+4,First consumer: Synapse TaskEfficiencyView,Step 3 and the efficiency view backend,"Side-by-side capture against today's view; the drill opens the agent's tasks by request"
+5,PerformanceBoard and TaskListRow,Step 4,Their hand-built markup and grid code deleted
+6,"Palimpsest ledgers: Agent activity, Quotas intervals, four Pipeline ledgers","Migration hold lifted; views serve top-N",Each consumer moves and its hand-built code is deleted
+7,"DESIGN.md section for this contract; harness mapping marks G3 closed per consumer",Each consumer as it moves,Docs match the code

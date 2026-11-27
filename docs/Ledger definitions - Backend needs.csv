@@ -1,0 +1,8 @@
+﻿View,Serves,Why
+Synapse efficiency,project as a real column,Today it shows only as a swatch colour
+Synapse efficiency,first-pass and rework counted the same way,11 rows showed 100% first pass and rework
+Synapse efficiency,unattributed rows flagged as such,"They currently show as agents named ""unmapped"""
+Synapse efficiency,"rows with no activity ordered last, or omitted with an available count",Half the table was empty rows
+Synapse efficiency,<field>_state and <field>_threshold for first-pass rate and rework rounds,Value states need served states
+Synapse efficiency,"a drill route for an agent's tasks by owner, provider and project","The drill is a request, not a browser filter"
+Palimpsest ledgers,top-N by limit request parameter or served rank,Cards may not slice

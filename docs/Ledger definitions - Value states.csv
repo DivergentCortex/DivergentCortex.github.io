@@ -1,0 +1,11 @@
+﻿State,Depth,Edge,Icon,Shows,When
+info,Recessed,None,None,The value,"The default. The view serves info, or no threshold applies"
+good,Recessed,status-ok,ok,The value,"The view serves good. Good news asks nothing of the reader, so it stays down"
+warning,Raised,sodium (warning),warning,The value,The view serves warning
+critical,Raised,status-critical,critical,The value,The view serves critical. The one thing on screen asking for action
+missing,"Hollow (dashed, no fill)",None,None,not reported,"The value column is NULL. Never zero, never blank"
+,,,,,
+"All five keep the same size, type, radius and spacing. Only depth, edge and icon change.",,,,,
+"A served zero is a real value: dim steel digits, no tint unless its state says so.",,,,,
+"Tokens only: the existing well recess, the existing lifted depth, --cortex-metric-tile-edge with the status colours.",,,,,
+"Screen-reader name: ""<state>: threshold <threshold>"". Colour is never the only signal.",,,,,
