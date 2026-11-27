@@ -11,7 +11,8 @@ function launchLabel(l: Launcher): string {
   if (!l.ready) return 'Launch'
   if (l.advisor) return 'Launch the fleet advisor'
   if (l.sel.resume) return 'Resume session'
-  return l.launchCount != null && l.launchCount > 1 ? `Launch ${l.launchCount} agents` : 'Launch agent'
+  if (l.launchCount == null || l.launchCount < 1) return 'Launch'
+  return l.launchCount > 1 ? `Launch ${l.launchCount} agents` : 'Launch agent'
 }
 
 /** Ready to launch: the four readiness steps and the one launch control. */
