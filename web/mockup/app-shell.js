@@ -25,9 +25,9 @@ class CortexAppShell extends HTMLElement {
     void this.loggerLoad.then((logger) => {
       if (!logger.log(message, level) && error) globalThis.reportError(error);
     }).catch((loggerError) => {
+      if (error) globalThis.reportError(error);
       if (this.loggerFailureReported) return;
       this.loggerFailureReported = true;
-      if (error) globalThis.reportError(error);
       globalThis.reportError(loggerError);
     });
   }
