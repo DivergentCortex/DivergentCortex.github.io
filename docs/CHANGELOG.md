@@ -1,5 +1,41 @@
 # Changelog
 
+## [2026.11.27.1030] - Consolidate the remaining mono label selectors.
+Consolidate the remaining mono label selectors.
+
+## [2026.11.27.1029] - Preserve the task action eyebrow variant.
+Preserve the task action eyebrow variant.
+
+## [2026.11.27.1028] - Preserve the source table header color.
+Preserve the source table header color.
+
+## [2026.11.27.1027] - Retain only the page-owned Synapse layout values.
+Retain only the page-owned Synapse layout values.
+
+## [2026.11.27.1026] - Use shared caption sizing for task references and fields.
+Use shared caption sizing for task references and fields.
+
+## [2026.11.27.1025] - Use shared typography tokens in ledger headings.
+Use shared typography tokens in ledger headings.
+
+## [2026.11.27.1024] - Use the shared caption token for ledger codes.
+Use the shared caption token for ledger codes.
+
+## [2026.11.27.1023] - Use the shared caption token for task steps.
+Use the shared caption token for task steps.
+
+## [2026.11.27.1022] - Use the shared caption token for task facts.
+Use the shared caption token for task facts.
+
+## [2026.11.27.1021] - Use the shared prose ink token.
+Use the shared prose ink token.
+
+## [2026.11.27.1020] - Use the shared superseded stripe token.
+Use the shared superseded stripe token.
+
+## [2026.11.27.1019] - Use the shared documentation stripe token.
+Use the shared documentation stripe token.
+
 ## [2026.11.27.1018] - Use shared stalled tile surface tokens.
 Use shared stalled tile surface tokens.
 

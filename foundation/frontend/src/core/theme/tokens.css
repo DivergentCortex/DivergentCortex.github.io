@@ -141,6 +141,14 @@
   --cortex-text-body: 0.9375rem;
   --cortex-text-data: 0.8125rem;
   --cortex-text-subhead: 0.875rem;
+  --cortex-text-caption: 0.6875rem;
+  --cortex-ink-prose: #c9c6dc;
+  --cortex-ink-quiet: #e8e6f5;
+  --cortex-stripe-slate: #4a5470;
+  --cortex-tile-top: #1c1d26;
+  --cortex-tile-bottom: #0e0f15;
+  --cortex-tile-stuck-top: #2e1019;
+  --cortex-tile-stuck-bottom: #160a10;
   --cortex-text-label: 0.75rem;
   --cortex-weight-regular: 400;
   --cortex-weight-medium: 500;
