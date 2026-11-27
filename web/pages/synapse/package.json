@@ -1,6 +1,6 @@
 {
   "name": "synapse-showcase",
-  "version": "2026.11.27-1076",
+  "version": "2026.11.27-1080",
   "private": true,
   "type": "module",
   "scripts": { "build": "vite build", "dev": "vite", "typecheck": "tsc --noEmit" },
