@@ -11,20 +11,20 @@ const ENTER_MS = 1400
 const ENTER_MS_REDUCED = 200
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-function offsetOf(index: number, position: number, count: number): number {
-  let offset = (((index - position) % count) + count) % count
-  if (offset >= count / 2) offset -= count
+function offsetOf(index: number, position: number, doorSlots: number): number {
+  let offset = (((index - position) % doorSlots) + doorSlots) % doorSlots
+  if (offset >= doorSlots / 2) offset -= doorSlots
   return offset
 }
 
 export function Portal() {
-  const count = doors.length
+  const doorSlots = doors.length
   const [position, setPosition] = useState(0)
   const [entering, setEntering] = useState(false)
   const dwell = useRef<number | undefined>(undefined)
   const departure = useRef<number | undefined>(undefined)
   const lastWheel = useRef(0)
-  const active = ((position % count) + count) % count
+  const active = ((position % doorSlots) + doorSlots) % doorSlots
   const current = doors[active]
 
   const step = useCallback((delta: number) => {
@@ -34,8 +34,8 @@ export function Portal() {
 
   const goTo = useCallback((index: number) => {
     window.clearTimeout(dwell.current)
-    setPosition((p) => p + offsetOf(index, p, count))
-  }, [count])
+    setPosition((p) => p + offsetOf(index, p, doorSlots))
+  }, [doorSlots])
 
   const enter = useCallback(() => {
     if (entering || !current.href) return
@@ -79,7 +79,7 @@ export function Portal() {
       <div className="portal__pillars portal__pillars--right" style={{ backgroundImage: `url(${artwork})` }} aria-hidden="true" />
       <div className="portal__stage">
         {doors.map((door, index) => {
-          const offset = offsetOf(index, position, count)
+          const offset = offsetOf(index, position, doorSlots)
           const isActive = offset === 0
           const hidden = Math.abs(offset) >= 2
           return (
@@ -95,7 +95,7 @@ export function Portal() {
         })}
       </div>
       <div className="portal__caption">
-        <span className="portal__counter">{ROMAN[active]} / {ROMAN[count - 1]}</span>
+        <span className="portal__counter">{ROMAN[active]} / {ROMAN[doorSlots - 1]}</span>
         <h1 className="portal__title">{current.display_name}</h1>
         <Button variant="ghost" disabled={!current.href} onClick={enter}>
           {current.href ? current.action : 'Not yet open'}
