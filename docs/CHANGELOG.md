@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1059] - Ignore generated proof records
+Ignore generated proof records
+Keep report JSON files out of version control.
+
 ## [2026.11.27.1058] - Clarify null value presentation
 Clarify null value presentation
 Foundation handles missing values without a page-side state decision.
