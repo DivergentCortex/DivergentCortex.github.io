@@ -26,7 +26,7 @@
 .cortex-source__body { display: grid; flex: 1; gap: var(--cortex-space-lg); min-height: 0; padding: var(--cortex-space-sm) var(--cortex-space-lg) var(--cortex-space-lg); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; align-content: start; }
 
 /* A group heading: a mono label with a hairline running to the edge. */
-.cortex-source__label { display: flex; align-items: center; gap: var(--cortex-space-sm); margin: 0 0 var(--cortex-space-sm); color: var(--cortex-steel-bright); font: var(--cortex-weight-regular) var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label); text-transform: uppercase; white-space: nowrap; }
+.cortex-source__label { display: flex; align-items: center; gap: var(--cortex-space-sm); margin: 0 0 var(--cortex-space-sm); font-weight: var(--cortex-weight-regular); white-space: nowrap; }
 .cortex-source__label::after { content: ''; flex: 1; height: var(--cortex-hairline); background: color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
 .cortex-source__label[data-tone='warning'] { color: var(--cortex-status-warning); }
 
@@ -41,7 +41,7 @@
 
 /* Fields: a table of field, meaning and served value. */
 .cortex-source__table { font-family: var(--cortex-font-sans); }
-.cortex-source__table thead th { font: var(--cortex-weight-regular) var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label); text-transform: uppercase; color: var(--cortex-steel); white-space: nowrap; }
+.cortex-source__table thead th { white-space: nowrap; }
 .cortex-source__table td { color: var(--cortex-steel-bright); font-size: var(--cortex-text-data); line-height: var(--cortex-leading-data); }
 .cortex-source__name { max-width: 100%; white-space: nowrap; }
 .cortex-source__meaning { min-width: 8rem; text-wrap: pretty; }
