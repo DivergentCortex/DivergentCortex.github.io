@@ -565,6 +565,13 @@ Rendered check, headless Chromium at 1440px on `/`, `/synapse` and `/examples/co
 | `font-display` | `'Almendra', 'Palatino Linotype', Palatino, Georgia, serif` (`tokens.css:60`) | Titles, buttons, shell navigation, portal |
 | `font-sans` | `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif` (`tokens.css:56`) | Document default, running prose |
 | `font-mono` | `ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace` (`tokens.css:57`) | Data, labels, captions, tooltips |
+| `text-subhead` | 0.875rem | Subheading size |
+| `text-caption` | 0.6875rem | Caption size |
+| `ink-prose` | #c9c6dc | Prose ink |
+| `ink-quiet` | #e8e6f5 | Quiet ink |
+| `stripe-slate` | #4a5470 | Slate stripe |
+| `tile-top` / `tile-bottom` | #1c1d26 / #0e0f15 | Tile surface stops |
+| `tile-stuck-top` / `tile-stuck-bottom` | #2e1019 / #160a10 | Stuck tile surface stops |
 | `tracking-section` | 0.08em | Uppercase mono section labels |
 | `tracking-label` | 0.04em | Uppercase mono filter labels |
 
@@ -858,7 +865,7 @@ All icons live in one Foundation folder, `foundation/frontend/src/core/component
 - `VisageIcons.tsx` exports `StatusIcon` (working, reviewing, idle, stalled, attention, queued, starting, offline, paused, completed, rework, blocked), `UtilityIcon` (28 role and utility icons) and `ProviderIcon` (16 provider symbols). `status/`, `utility/` and `providers/` hold the same artwork as standalone SVG files. Every status icon and the `heartbeat` and `moving` utility icons also have a `.still.svg` variant with the animation stopped. `config/paths.json` points the static mockups at these files.
 - Icon colour is a Divergent Cortex token. Each icon writes `var(--cortex-*, <token hex>)`: inline it follows `theme/tokens.css`, and loaded as `<img src>` it falls back to the token's hex. Status icons use the status family (`status-ok`, `status-warning`, `status-critical`, `status-critical-bright`), with reviewing and starting in `data-frost`, queued and paused in the threshold violets, idle in `steel` and offline in `control-edge`. Rework and for-you take `far-sodium` because they mark what needs the operator. Role and reference icons take the threshold violets, `data-frost` or `steel-bright`. Claude, Codex, Gemini and Grok take their seat tokens; the other provider symbols keep their own colours until tokens exist for them. The full mapping is in the folder's README.
 - Use an icon in place of a word wherever its meaning is clear. The tooltip and accessible name carry the word, and colour is never the only signal. Identity text (task IDs, agent and project names), descriptions, error details and action names stay as text.
-- Status motion stops under `prefers-reduced-motion` and pauses under the page's motion control. A standalone SVG file carries its own motion CSS, because an `<img>` cannot read the page's stylesheet. Icons rendered inline from `VisageIcons.tsx` are required to take their motion from one shared stylesheet in the icons folder, `visage-icons.css`, not from a `<style>` block inside each icon (see One definition per treatment). This is not built yet: `visage-icons.css` holds only icon layout and the reduced-motion rule, `VisageIcons.tsx:9,14` still embeds `@keyframes` in the icon markup, and moving them is owned by #3811.
+- Status motion stops under `prefers-reduced-motion` and pauses under the page's motion control. A standalone SVG file carries its own motion CSS, because an `<img>` cannot read the page's stylesheet. Icons rendered inline from `VisageIcons.tsx` are required to take their motion from one shared stylesheet in the icons folder, `visage-icons.css`, not from a `<style>` block inside each icon (see One definition per treatment). `visage-icons.css` contains the shared animation rules and keyframes, and `VisageIcons.tsx` imports it.
 - The provider symbols are derived from an operator-supplied sample and are not authenticated official marks. Replace them with verified, licensed artwork before presenting them as official branding.
 
 The folder was consolidated from `animated-icons/visage-icon-set-attempt-4`, which already contained every icon from attempts 0 to 3. The earlier attempts and their zips are archived in `.archive/`.
