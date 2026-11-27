@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.11.27.1062] - Correct the inline icon motion status
+Correct the inline icon motion status
+
 ## [2026.11.27.1061] - Update shared treatment implementation status
 Update shared treatment implementation status
 
