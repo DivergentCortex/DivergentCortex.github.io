@@ -1,5 +1,36 @@
 # Changelog
 
+## [2026.11.27.1075] - Link the ledger and value-state contract
+Link the ledger and value-state contract
+
+## [2026.11.27.1074] - Record the value-state contract move
+Record the value-state contract move
+
+## [2026.11.27.1073] - Relocate ledger backend-needs contract
+Relocate ledger backend-needs contract
+
+## [2026.11.27.1072] - Relocate ledger build-order contract
+Relocate ledger build-order contract
+
+## [2026.11.27.1071] - Relocate ledger ownership contract
+Relocate ledger ownership contract
+
+## [2026.11.27.1070] - Relocate ledger interface contract
+Relocate ledger interface contract
+
+## [2026.11.27.1069] - Relocate ledger column-roles contract
+Relocate ledger column-roles contract
+
+## [2026.11.27.1068] - Relocate the value-state contract
+Relocate the value-state contract
+
+## [2026.11.27.1067] - Create the ledger contract directory
+Create the ledger contract directory
+
+## [2026.11.27.1066] - Show metric tile state treatments
+Show metric tile state treatments
+The fixture includes a null value without a supplied state.
+
 ## [2026.11.27.1065] - Scope the chart selection evidence
 Scope the chart selection evidence
 
