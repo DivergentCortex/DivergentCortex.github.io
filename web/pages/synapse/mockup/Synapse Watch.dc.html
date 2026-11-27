@@ -10,7 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="../../../../foundation/frontend/src/core/foundation.css">
 </helmet>
-<x-import component-from-global-scope="cortex-app-shell" from="../../../../foundation/frontend/src/core/layout/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="synapse" page="watch" hint-size="100%,100vh">
+<x-import component-from-global-scope="cortex-app-shell" from="../../../mockup/app-shell.js" root="../../../../" site-config="../../../config/site.json" current="synapse" page="watch" hint-size="100%,100vh">
 <div slot="tray" style="display:flex;align-items:center;gap:var(--cortex-space-sm);flex-wrap:nowrap;">
   <span class="cortex-badge cortex-tone--ok" style="white-space:nowrap;" title="Service health: database, wake bridge, MCP and web server">● services healthy</span>
   <div role="radiogroup" aria-label="Board view" data-segmented="true" class="cortex-radio-group" style="flex-wrap:nowrap;white-space:nowrap;" title="One list: every message in time order. By project: one column per project.">

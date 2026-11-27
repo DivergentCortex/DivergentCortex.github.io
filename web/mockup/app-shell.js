@@ -1,6 +1,6 @@
-// Foundation AppShell for static mockups: the same markup and classes as layout/AppShell.tsx, so every page
-// references one navigation. The site supplies its doors and pages (site-config attribute); Foundation never
-// looks for a site directory. Page content is slotted into <main>; global page controls go in slot="tray" at the
+// Static mockup shell: the same markup and classes as Foundation AppShell.tsx, so every mockup
+// references one navigation. The site supplies its doors and pages (site-config attribute). Page content is
+// slotted into <main>; global page controls go in slot="tray" at the
 // right of the top bar. The sidebar holds the whole site's navigation (current area first, then Portal and every
 // other area); the brand shows and hides it. The choice is remembered across pages.
 
@@ -9,15 +9,23 @@ class CortexAppShell extends HTMLElement {
   constructor() { super(); this.attachShadow({ mode: 'open' }); }
   connectedCallback() { this.load(); }
   attributeChangedCallback() { if (this.isConnected) this.load(); }
-  reportStorageError(operation, error) {
+  coreUrl() {
     const root = new URL(this.getAttribute('root') || './', document.baseURI);
-    const core = new URL((this.site.foundation && this.site.foundation.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root));
-    const logger = new URL('layout/generated/jslogger.browser.js', core);
-    void import(logger.href).then(() => {
-      globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'foundation.app-shell' });
-      globalThis.JsLogger.log(`Sidebar preference ${operation} failed: ${String(error)}`, 'warning');
+    return new URL((this.site?.foundation?.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root));
+  }
+  logEvent(message, level, error) {
+    if (!this.loggerLoad) {
+      const root = new URL(this.getAttribute('root') || './', document.baseURI);
+      const logger = new URL('_modules/js/jslogger/browser.js', root);
+      this.loggerLoad = import(logger.href).then(() => {
+        globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'foundation.app-shell' });
+        return globalThis.JsLogger;
+      });
+    }
+    void this.loggerLoad.then((logger) => {
+      if (!logger.log(message, level) && error) globalThis.reportError(error);
     }).catch((loggerError) => {
-      globalThis.reportError(error);
+      if (error) globalThis.reportError(error);
       globalThis.reportError(loggerError);
     });
   }
@@ -27,14 +35,20 @@ class CortexAppShell extends HTMLElement {
     this.loadedFrom = cfgUrl;
     if (!cfgUrl) return;
     try {
+      this.logEvent('Reading site configuration', 'verbose');
       const res = await fetch(new URL(cfgUrl, document.baseURI));
+      if (!res.ok) throw new Error(`Site configuration request failed: ${res.status}`);
       this.site = await res.json();
-    } catch (e) { this.site = { site: { name: 'Divergent Cortex' }, portal: { doors: [] }, pages: [] }; }
+      this.logEvent('Site configuration read', 'verbose');
+    } catch (e) {
+      this.logEvent(`Site configuration read failed: ${String(e)}`, 'warning', e);
+      this.site = { site: { name: 'Divergent Cortex' }, portal: { doors: [] }, pages: [] };
+    }
     this.render();
   }
   render() {
     const root = new URL(this.getAttribute('root') || './', document.baseURI).href;
-    const CORE = new URL((this.site.foundation && this.site.foundation.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root)).href;
+    const CORE = this.coreUrl().href;
     const HERE = CORE + 'layout/';
     const pageBase = /\/mockup\//.test(new URL(document.baseURI).pathname) ? new URL('../', document.baseURI).href : new URL('./', document.baseURI).href;
     const at = (p) => new URL(p, pageBase).href;
@@ -76,8 +90,21 @@ class CortexAppShell extends HTMLElement {
     const nav = this.shadowRoot.getElementById('site-nav');
     const toggle = this.shadowRoot.querySelector('[data-site-toggle]');
     const KEY = 'cortex-shell.sidebar';
-    const setOpen = (open) => { nav.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); try { localStorage.setItem(KEY, open ? 'shown' : 'hidden'); } catch (e) { this.reportStorageError('write', e); } };
-    let start = true; try { start = localStorage.getItem(KEY) !== 'hidden'; } catch (e) { this.reportStorageError('read', e); }
+    const setOpen = (open) => {
+      nav.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      try {
+        this.logEvent('Writing sidebar preference', 'info');
+        localStorage.setItem(KEY, open ? 'shown' : 'hidden');
+        this.logEvent('Sidebar preference written', 'success');
+      } catch (e) { this.logEvent(`Sidebar preference write failed: ${String(e)}`, 'warning', e); }
+    };
+    let start = true;
+    try {
+      this.logEvent('Reading sidebar preference', 'verbose');
+      start = localStorage.getItem(KEY) !== 'hidden';
+      this.logEvent('Sidebar preference read', 'verbose');
+    } catch (e) { this.logEvent(`Sidebar preference read failed: ${String(e)}`, 'warning', e); }
     nav.hidden = !start; toggle.setAttribute('aria-expanded', String(start));
     toggle.addEventListener('click', () => setOpen(nav.hidden));
   }
