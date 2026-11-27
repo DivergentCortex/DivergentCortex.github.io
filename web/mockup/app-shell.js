@@ -9,22 +9,24 @@ class CortexAppShell extends HTMLElement {
   constructor() { super(); this.attachShadow({ mode: 'open' }); }
   connectedCallback() { this.load(); }
   attributeChangedCallback() { if (this.isConnected) this.load(); }
+  rootUrl() { return new URL(this.getAttribute('root') || './', document.baseURI); }
   coreUrl() {
-    const root = new URL(this.getAttribute('root') || './', document.baseURI);
+    const root = this.rootUrl();
     return new URL((this.site?.foundation?.dir || '../foundation') + '/frontend/src/core/', new URL('web/', root));
   }
   logEvent(message, level, error) {
     if (!this.loggerLoad) {
-      const root = new URL(this.getAttribute('root') || './', document.baseURI);
-      const logger = new URL('_modules/js/jslogger/browser.js', root);
+      const logger = new URL('_modules/js/jslogger/browser.js', this.rootUrl());
       this.loggerLoad = import(logger.href).then(() => {
-        globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'foundation.app-shell' });
+        globalThis.JsLogger.initBrowserLog({ endpoint: '/api/client-log', context: 'mockup.app-shell' });
         return globalThis.JsLogger;
       });
     }
     void this.loggerLoad.then((logger) => {
       if (!logger.log(message, level) && error) globalThis.reportError(error);
     }).catch((loggerError) => {
+      if (this.loggerFailureReported) return;
+      this.loggerFailureReported = true;
       if (error) globalThis.reportError(error);
       globalThis.reportError(loggerError);
     });
@@ -35,19 +37,19 @@ class CortexAppShell extends HTMLElement {
     this.loadedFrom = cfgUrl;
     if (!cfgUrl) return;
     try {
-      this.logEvent('Reading site configuration', 'verbose');
+      this.logEvent(`Reading site configuration ${cfgUrl}`, 'verbose');
       const res = await fetch(new URL(cfgUrl, document.baseURI));
       if (!res.ok) throw new Error(`Site configuration request failed: ${res.status}`);
       this.site = await res.json();
-      this.logEvent('Site configuration read', 'verbose');
+      this.logEvent(`Site configuration read ${cfgUrl}`, 'verbose');
     } catch (e) {
-      this.logEvent(`Site configuration read failed: ${String(e)}`, 'warning', e);
+      this.logEvent(`Site configuration read failed ${cfgUrl}: ${String(e)}`, 'warning', e);
       this.site = { site: { name: 'Divergent Cortex' }, portal: { doors: [] }, pages: [] };
     }
     this.render();
   }
   render() {
-    const root = new URL(this.getAttribute('root') || './', document.baseURI).href;
+    const root = this.rootUrl().href;
     const CORE = this.coreUrl().href;
     const HERE = CORE + 'layout/';
     const pageBase = /\/mockup\//.test(new URL(document.baseURI).pathname) ? new URL('../', document.baseURI).href : new URL('./', document.baseURI).href;
@@ -93,10 +95,11 @@ class CortexAppShell extends HTMLElement {
     const setOpen = (open) => {
       nav.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
+      const value = open ? 'shown' : 'hidden';
       try {
-        this.logEvent('Writing sidebar preference', 'info');
-        localStorage.setItem(KEY, open ? 'shown' : 'hidden');
-        this.logEvent('Sidebar preference written', 'success');
+        this.logEvent(`Writing sidebar preference ${value}`, 'info');
+        localStorage.setItem(KEY, value);
+        this.logEvent(`Sidebar preference written ${value}`, 'success');
       } catch (e) { this.logEvent(`Sidebar preference write failed: ${String(e)}`, 'warning', e); }
     };
     let start = true;

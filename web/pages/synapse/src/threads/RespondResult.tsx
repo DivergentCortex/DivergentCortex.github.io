@@ -28,6 +28,7 @@ export function RespondResult({ payload, onEdit, onClose }: { payload: RespondPa
     const copied = await copyText(text)
     if (signal.aborted) return
     setCopy({ text, copied })
+    // The shared helper records the clipboard outcome; this record names the payload that was copied.
     if (copied) log(`Respond payload copied to the clipboard (project_path=${payload.project_path})`, 'info')
   }
 

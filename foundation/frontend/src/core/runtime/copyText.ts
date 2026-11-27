@@ -15,13 +15,20 @@ export async function copyText(text: string): Promise<boolean> {
 
   let area: HTMLTextAreaElement | undefined
   try {
+    const dialog = document.activeElement instanceof Element ? document.activeElement.closest('[role="dialog"]') : null
     area = document.createElement('textarea')
     area.value = text
-    area.style.cssText = 'position:fixed;opacity:0;'
-    document.body.appendChild(area)
+    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none;'
+    ;(dialog ?? document.body).appendChild(area)
+    area.focus()
     area.select()
+    area.setSelectionRange(0, text.length)
     log('Writing to clipboard with fallback', 'info')
-    if (document.execCommand('copy')) {
+    if (document.activeElement !== area) {
+      log('Clipboard fallback could not take focus', 'warning')
+      return false
+    }
+    if (document.execCommand('copy') && document.activeElement === area) {
       log('Clipboard fallback succeeded', 'success')
       return true
     }
