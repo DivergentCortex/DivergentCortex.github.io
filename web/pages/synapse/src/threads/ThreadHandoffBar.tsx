@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Pill } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
 import { Well } from '../../../../../foundation/frontend/src/core/components/Surface'
+import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
 import type { ThreadMessage } from './ThreadMessages'
 import type { HandoffCounts } from './useThreadSelection'
 
@@ -28,17 +29,26 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, count
   const [resetArmed, setResetArmed] = useState(false)
   const [exportText, setExportText] = useState('')
   const [note, setNote] = useState('')
+  const lifecycle = useRef<AbortController | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    lifecycle.current = controller
+    return () => { controller.abort(); lifecycle.current = null }
+  }, [])
   const rowById = useMemo(() => new Map(messages.map(m => [m.message_id, m] as const)), [messages])
   const rowsOf = (ids: ReadonlySet<number>) => [...ids].flatMap(id => rowById.get(id) ?? [])
   async function copy(batch: readonly ThreadMessage[], label: string) {
     if (!batch.length) return
     const text = 'Source: Synapse shared thread\n\n' + batch.map(m => `#${m.message_id} [${m.created_at ?? ''}] ${m.sender_id ?? ''} ${m.kind ?? ''}${m.topic ? ` [${m.topic}]` : ''}\nProject: ${m.project_name ?? ''} (${m.project_path})\n${m.body ?? ''}`).join('\n\n')
+    const signal = lifecycle.current?.signal
+    if (!signal || signal.aborted) return
     setExportText(text)
-    try {
-      await navigator.clipboard.writeText(text)
+    const copied = await copyText(text)
+    if (signal.aborted) return
+    if (copied) {
       onCopied(batch.map(m => m.message_id))
       setNote(`${label}: copied and marked sent. Read state unchanged. ${SHOWCASE_NOTE}`)
-    } catch {
+    } else {
       setNote('Clipboard unavailable. Select and copy the text below; sent state has not changed.')
     }
   }

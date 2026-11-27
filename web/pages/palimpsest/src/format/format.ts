@@ -1,5 +1,3 @@
-import { log } from '@modules/tslogger/browser'
-
 export const NOT_REPORTED = 'not reported'
 
 export const MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
@@ -79,29 +77,4 @@ export function formatSharePercent(v: number | null | undefined): string {
   return `${v}%`
 }
 
-export async function copyPlainText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text)
-      return true
-    }
-  } catch (error) {
-    log(`Clipboard write failed, trying fallback: ${String(error)}`, 'warning')
-  }
 
-  let area: HTMLTextAreaElement | undefined
-  try {
-    area = document.createElement('textarea')
-    area.value = text
-    area.style.cssText = 'position:fixed;opacity:0;'
-    document.body.appendChild(area)
-    area.select()
-    if (document.execCommand('copy')) return true
-    log('Clipboard fallback returned failure', 'warning')
-  } catch (error) {
-    log(`Clipboard fallback failed: ${String(error)}`, 'warning')
-  } finally {
-    area?.remove()
-  }
-  return false
-}

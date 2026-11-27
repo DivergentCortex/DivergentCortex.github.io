@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
-import { copyPlainText, formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
+import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
+import { formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
 
@@ -32,7 +33,6 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [chip, setChip] = useState('default')
   const [copied, setCopied] = useState('')
-  const timerRef = useRef<number | null>(null)
   const lifecycleRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
@@ -41,10 +41,14 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     return () => {
       lifecycle.abort()
       lifecycleRef.current = null
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-      timerRef.current = null
     }
   }, [])
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(''), 1600)
+    return () => window.clearTimeout(timer)
+  }, [copied])
 
   const envelope = apiData['corpus-cortex-sessions'] as CaptureEnvelope<CortexSessionRow> | undefined
   const sessions = useMemo(
@@ -77,17 +81,15 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   }, [sessions, visibleSessions, selectedId])
 
   const resultLine = envelope?.returned != null
-    ? `${formatCount(envelope.returned)} of ${formatCount(envelope.available ?? envelope.returned)}`
+    ? `${formatCount(envelope.returned)} of ${formatCount(envelope.available)}`
     : NOT_REPORTED
 
   const copyWithFeedback = async (text: string, key: string) => {
     const signal = lifecycleRef.current?.signal
-    if (!signal || signal.aborted) return
+    if (!signal || signal.aborted || text === NOT_REPORTED) return
     setCopied('')
-    if (await copyPlainText(text) && !signal.aborted) {
+    if (await copyText(text) && !signal.aborted) {
       setCopied(key)
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-      timerRef.current = window.setTimeout(() => setCopied(''), 1600)
     }
   }
 
