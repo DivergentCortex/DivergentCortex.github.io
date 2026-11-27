@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.27.975] - Record the browser checks behind the clipboard and shell remedies
+Record the browser checks behind the clipboard and shell remedies
+- The R8 logger-failure proof, the R3 fallback proof and the ready-panel state fixture are kept under reports/.
+
+## [2026.11.27.974] - Read the ready panel launch label from the served count
+Read the ready panel launch label from the served count
+- Missing and zero counts read Launch; one reads Launch agent; above one reads the count.
+
 ## [2026.11.27.973] - Keep mockup operation errors visible when the logger load fails
 Keep mockup operation errors visible when the logger load fails
 - Report each configuration or storage failure independently; the logger-load failure still reports once.
