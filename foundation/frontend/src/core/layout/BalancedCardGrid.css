@@ -1,0 +1,28 @@
+.cortex-balanced-card-frame { container: balanced-cards / inline-size; min-inline-size: 0; }
+.cortex-balanced-card-grid {
+  --card-gap: var(--cortex-space-sm);
+  --card-track: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--card-gap);
+}
+.cortex-balanced-card-grid > * {
+  box-sizing: border-box;
+  flex: 1 1 var(--card-track);
+  min-inline-size: 0;
+}
+@container balanced-cards (min-width: 37rem) {
+  .cortex-balanced-card-grid { --card-track: calc((100% - var(--card-gap)) / 2); }
+}
+@container balanced-cards (min-width: 55.875rem) {
+  .cortex-balanced-card-grid { --card-track: calc((100% - 2 * var(--card-gap)) / 3); }
+}
+@container balanced-cards (min-width: 74.75rem) {
+  .cortex-balanced-card-grid { --card-track: calc((100% - 3 * var(--card-gap)) / 4); }
+}
+@container balanced-cards (min-width: 93.625rem) {
+  .cortex-balanced-card-grid { --card-track: calc((100% - 4 * var(--card-gap)) / 5); }
+  .cortex-balanced-card-grid > [data-wide]:not([data-wide='false']) {
+    flex: 2 1 calc(2 * var(--card-track) + var(--card-gap));
+  }
+}
