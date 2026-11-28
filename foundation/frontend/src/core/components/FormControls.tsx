@@ -11,14 +11,15 @@ export function Input({ pending = false, compact = false, className = '', ...pro
     readOnly={props.readOnly} className={`cortex-input ${className}`} />
 }
 
-export function Textarea({ toolbar, pending = false, compact = false, className = '', ...props }: ComponentProps<'textarea'> & PendingField & { toolbar?: ReactNode }) {
+export function Textarea({ toolbar, inline = false, pending = false, compact = false, className = '', ...props }: ComponentProps<'textarea'> & PendingField & { toolbar?: ReactNode; inline?: boolean }) {
+  const Wrapper = inline ? 'span' : 'div'
   return (
-    <div className="cortex-composer" data-disabled={props.disabled || undefined} data-compact={compact || undefined}
+    <Wrapper className="cortex-composer" data-disabled={props.disabled || undefined} data-compact={compact || undefined}
       data-invalid={props['aria-invalid'] || undefined} aria-busy={pending || undefined}>
       <textarea {...props} data-slot="textarea" aria-busy={pending || props['aria-busy']}
         readOnly={pending || props.readOnly} className={`cortex-textarea ${className}`} />
-      {toolbar && <div className="cortex-composer__toolbar">{toolbar}</div>}
-    </div>
+      {toolbar && <Wrapper className="cortex-composer__toolbar">{toolbar}</Wrapper>}
+    </Wrapper>
   )
 }
 
