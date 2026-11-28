@@ -27,6 +27,9 @@
   .cortex-balanced-card-probe {
     grid-template-columns: repeat(auto-fill, minmax(18.125rem, 1fr));
   }
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-probe {
+    grid-template-columns: repeat(auto-fill, minmax(13.125rem, 1fr));
+  }
 }
 @container balanced-cards (min-width: 74rem) {
   .cortex-balanced-card-grid[data-wide-enabled='true'] > [data-size='wide'] {
