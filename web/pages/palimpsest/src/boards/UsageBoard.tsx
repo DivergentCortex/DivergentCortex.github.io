@@ -838,6 +838,7 @@ export function UsageArea({
         onDeckInfo={() => onOpenSource('deck_usage')}
         tiles={tiles}
         balanced
+        usageDataCards
       />
     </>
   )
