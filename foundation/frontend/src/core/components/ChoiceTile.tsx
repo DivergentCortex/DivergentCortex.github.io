@@ -2,6 +2,10 @@ import type { ComponentProps, CSSProperties, ReactNode } from 'react'
 import { Pill } from './DataSurfaces'
 import './ChoiceTile.css'
 
+export function ChoiceTileArtwork({ image }: { image: string }) {
+  return <span className="cortex-choice-tile__icon" style={{ background: 'center / cover no-repeat ' + image }} />
+}
+
 interface ChoiceTilesProps {
   label: string
   children: ReactNode

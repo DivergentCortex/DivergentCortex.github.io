@@ -4,6 +4,7 @@ import { FORMAT } from '../format/format'
 import { providerByName, type Launcher } from '../launcher/useLauncher'
 import type { DialogStep } from '../data/types'
 import { Dialog } from '@/core/components/Dialog'
+import { ChoiceTileArtwork } from '@/core/components/ChoiceTile'
 
 interface Tile { key: string; label: string; meta: string; on: boolean; icon?: string; swatch?: string; plain?: boolean }
 
@@ -51,7 +52,7 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
       <div className="cortex-choice-tiles md-tiles" role="group" aria-label={title} style={{ '--tile-min': step === 'provider' ? '9rem' : '11rem' } as React.CSSProperties}>
         {tiles.map(tile => (
           <button key={tile.key} type="button" className="cortex-choice-tile" data-plain={tile.plain ? '' : undefined} aria-pressed={tile.on} onClick={() => l.pick(step, tile.key)}>
-            {tile.icon && <span className="cortex-choice-tile__icon" style={{ background: 'center / cover no-repeat ' + tile.icon }} />}
+            {tile.icon && <ChoiceTileArtwork image={tile.icon} />}
             {tile.swatch && <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': tile.swatch } as React.CSSProperties} />}
             <span className="cortex-choice-tile__name">{tile.label}</span>
             <span className="cortex-choice-tile__meta">{tile.meta}</span>
