@@ -146,7 +146,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
 
   return (
     <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '1560px', width: '100%' }}>
+      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <PageHeader title={strings.screens.system.title} description={strings.screens.system.description} />
         <div className="cortex-health-grid">
           {sysHealth.map(h => (

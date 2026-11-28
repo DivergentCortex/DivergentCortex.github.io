@@ -589,7 +589,7 @@ export function UsageArea({
 
   return (
     <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '1560px', width: '100%' }}>
+      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>
         <PageHeader title={strings.screens.usage.title} description={strings.screens.usage.description} />
         <div
           className="cortex-panel"

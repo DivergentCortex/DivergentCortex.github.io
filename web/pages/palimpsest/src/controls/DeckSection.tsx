@@ -47,8 +47,6 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false }
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
-        maxWidth: '1560px',
-        width: '100%',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>

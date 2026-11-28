@@ -68,6 +68,7 @@ button.app-shell__link { width: 100%; border: 0; background: transparent; text-a
   flex: 1;
   min-width: 0;
   min-height: 0;
+  max-inline-size: var(--cortex-shell-content-width);
   overflow-y: auto;
   padding: var(--cortex-space-md);
 }
