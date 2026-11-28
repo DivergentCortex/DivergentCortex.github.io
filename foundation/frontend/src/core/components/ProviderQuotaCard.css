@@ -14,3 +14,4 @@
 .cortex-provider-quota__reading { display: inline-flex; align-items: baseline; gap: 6px; flex-shrink: 0; margin-left: auto; white-space: nowrap; }
 .cortex-provider-quota__value { font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--provider-reading); }
 .cortex-provider-quota__unit { color: var(--cortex-steel); }
+.cortex-provider-quota:hover { filter: brightness(1.08); }

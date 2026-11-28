@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.28.1264] - Remove dead page CSS and move a shared hook into Foundation
+Remove dead page CSS and move a shared hook into Foundation
+
+The portal's Portal.css, which nothing imported, and MyelinDrite's copy of useModalLayer, which nothing used, are deleted. Synapse's useEscapeLayer moves into Foundation. The Quotas provider card's hover now comes from Foundation ProviderQuotaCard, and the archive row hover takes a token instead of a hex value
+
 ## [2026.11.28.1263] - Frame the Palimpsest detail dialog with the Foundation overview dialog
 Frame the Palimpsest detail dialog with the Foundation overview dialog
 
