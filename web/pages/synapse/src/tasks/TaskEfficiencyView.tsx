@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { showcasePageConfig } from '../data/showcaseData'
 import { projectColor } from '../threads/threadAppearance'
@@ -42,7 +43,7 @@ export function TaskEfficiencyView({ onShowProject }: { onShowProject: (project_
       <RecessedWell tone="quiet">Task outcomes by agent and provider</RecessedWell>
       <RecessedWell tone="quiet">Compare review outcomes and completion times. Select an agent to see its project's tasks.</RecessedWell>
       <RecessedWell tone="quiet">{performance.returned} of {performance.available} records{performance.complete ? '' : ' · more available'}</RecessedWell>
-      <button type="button" className="cortex-button" data-variant="secondary" data-size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}><span className="cortex-button__face">?</span></button>
+      <Button variant="secondary" size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}>?</Button>
     </div>
     <div className="cortex-metric-list__columns" style={gridColumns} aria-hidden="true">{columns.map(column => <span key={column}>{column}</span>)}</div>
     {performance.items.map((row, index) => <EfficiencyRow key={`${row.project_path}-${row.agent_persona}-${row.model_provider}-${index}`} row={row} onShowProject={onShowProject} />)}
