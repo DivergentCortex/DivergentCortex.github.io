@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Button } from '@/core/components/Button'
+import { Meter } from '@/core/components/Meter'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -452,7 +453,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
               const edge = sv.f === '#7B3FE0' ? 'rgba(155,107,255,0.25)' : sv.f
               const isOk = row.state === 'open' && !row.is_observation_stale
               const seal = row.state ?? NOT_REPORTED
-              const barWidth = row.used_percent != null ? `${row.used_percent}%` : '0%'
               return (
                 <div
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
@@ -504,9 +504,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                         <span style={{ color: 'var(--cortex-steel)' }}>used</span>
                       </span>
                     </span>
-                    <span className="cortex-meter">
-                      <span className="cortex-meter__fill" style={{ inlineSize: barWidth, background: sv.f }} />
-                    </span>
+                    <Meter percent={row.used_percent} fillColor={sv.f}
+                      label={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED} />
                     <RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
                       <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
                     </RecessedWell>
