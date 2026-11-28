@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FactStrip } from '@/core/layout/FactStrip'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Input, Textarea } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import '../styles/tasks.css'
@@ -35,11 +36,11 @@ export function TaskSpecification({ revision, specification, onRevise }: TaskSpe
     </div>
     {!draft && <>
       <p className="synapse-tasks__prose">{specification.description ?? 'Not reported'}</p>
-      <div className="synapse-tasks__facts" data-wide="">
+      <FactStrip size="wide">
         <SpecificationFact label="artifact" value={specification.artifact_path || null} />
         <SpecificationFact label="change kind" value={specification.change_kind || null} />
         <SpecificationFact label="test evidence" value={specification.test_evidence || null} />
-      </div>
+      </FactStrip>
     </>}
     {draft && <>
       <EditField label="title"><Input compact value={draft.title} onChange={event => edit('title')(event.target.value)} /></EditField>

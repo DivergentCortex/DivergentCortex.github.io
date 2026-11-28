@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { FactStrip } from '@/core/layout/FactStrip'
 import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
@@ -412,7 +413,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         </div>
       </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+      <FactStrip size="roomy">
         {counts.map(c => (
           <div
             key={c.id}
@@ -441,7 +442,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             </RecessedWell>
           </div>
         ))}
-      </div>
+      </FactStrip>
 
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
         <h2 style={{ margin: '4px 0 0', fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: 'var(--cortex-panel-ink)' }}>
@@ -532,10 +533,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           ?
         </Button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
+      <BalancedCardGrid>
         {AUDIT_CARDS.map(card => (
+          <BalancedCardGridItem key={card.id}>
           <div
-            key={card.id}
             className="cortex-panel"
             style={{
               display: 'flex',
@@ -588,8 +589,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               <span>No post_api audit route provides this breakdown yet.</span>
             </RecessedWell>
           </div>
+          </BalancedCardGridItem>
         ))}
-      </div>
+      </BalancedCardGrid>
     </main>
   )
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FactStrip } from '@/core/layout/FactStrip'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import '../styles/tasks.css'
@@ -56,8 +57,8 @@ export function TaskDetails({ task, onSaveMeta }: TaskDetailsProps) {
       <Button variant="quiet" size="small" onClick={() => setDraft(null)}>Cancel</Button>
       <Button variant="primary" size="small" onClick={() => { onSaveMeta(draft.lane, draft.milestone.trim()); setDraft(null) }} title="Saves without creating a revision">Save</Button>
     </div>}
-    <div className="synapse-tasks__facts">
+    <FactStrip size="compact">
       {facts(task).map(([label, value]) => <div className="cortex-task-board__fact" key={label}><span className="synapse-tasks__fact-label">{label}</span><span className="synapse-tasks__fact-value" data-missing={value ? undefined : ''}>{value ?? notRecorded}</span></div>)}
-    </div>
+    </FactStrip>
   </section>
 }

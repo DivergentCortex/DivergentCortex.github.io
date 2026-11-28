@@ -4,6 +4,7 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { ChartCanvas } from './ChartCanvas'
+import { DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { UsageDataCard } from './UsageDataCard'
 import type { TileItem } from '../data/types'
 
@@ -75,21 +76,19 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, usageDataCards = f
         )}
       </div>
       <BalancedCardGrid>
-          {tiles.map((t, index) => {
+          {tiles.map(t => {
             const dateLike = isDateSpan(t.range)
             const rangeTip = dateLike ? wellTips.range : wellTips.window_range
             if (usageDataCards) {
               return <BalancedCardGridItem key={t.id} size={t.wide ? 'wide' : 'normal'}>
                 <UsageDataCard tile={t} dateLike={dateLike} rangeTip={rangeTip}
-                  coverageTip={wellTips.coverage} noteTip={wellTips.note} last={index === tiles.length - 1} />
+                  coverageTip={wellTips.coverage} noteTip={wellTips.note} />
               </BalancedCardGridItem>
             }
             return (
               <BalancedCardGridItem key={t.id} size={t.wide ? 'wide' : 'normal'}>
               <div
                 className="cortex-panel"
-                data-wide={t.wide ? 'true' : undefined}
-                data-last={index === tiles.length - 1 ? 'true' : undefined}
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -205,7 +204,7 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, usageDataCards = f
                   </RecessedWell>
                 )}
                 {t.hasNums && (
-                  <div style={{ minHeight: '108px', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--cortex-space-xs)' }}>
+                  <DataCardStatsGrid>
                     {t.nums.map(n => (
                       <RecessedWell
                         key={n.label}
@@ -218,7 +217,7 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, usageDataCards = f
                         <span tabIndex={0} style={{ minWidth: 0, maxHeight: '6em', overflow: 'auto', overflowWrap: 'anywhere', fontSize: 'var(--cortex-text-body)', fontVariantNumeric: 'tabular-nums', color: n.color }}>{n.value}</span>
                       </RecessedWell>
                     ))}
-                  </div>
+                  </DataCardStatsGrid>
                 )}
               </div>
               </BalancedCardGridItem>

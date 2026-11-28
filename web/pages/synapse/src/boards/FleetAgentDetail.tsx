@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { ProviderIcon, UtilityIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import type { SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
 import { readSeatDetail, readSeatRow } from '../data/fleetDetail'
@@ -156,7 +157,8 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
         </div>
       </Card>
 
-      <div className="synapse-fleet-detail__groups">
+      <BalancedCardGrid>
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="agent" title="Identity" />}
           actions={<CardHelpButton entryKey="fleet_detail_identity" served={agentRecord} />}
@@ -174,7 +176,9 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <FactRow label="Advisor reach" tone={agent.advisor_reachable ? 'ok' : 'quiet'} utilityIcon="advisor">{reach}</FactRow>
           </div>
         </Card>
+        </BalancedCardGridItem>
 
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="heartbeat" title="Liveness" />}
           actions={<CardHelpButton entryKey="fleet_detail_liveness" served={readiness ? { ...agentRecord, ...toRecord(readiness) } : agentRecord} />}
@@ -199,7 +203,9 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             )}
           </div>
         </Card>
+        </BalancedCardGridItem>
 
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="task" title="Current work" />}
           actions={<CardHelpButton entryKey="fleet_detail_work" served={agentRecord} />}
@@ -215,7 +221,9 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <ValueRow label="Held tasks" value={heldTasks} kind="violet" utilityIcon="ownership" />
           </div>
         </Card>
+        </BalancedCardGridItem>
 
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="docs" title="Version" />}
           actions={<CardHelpButton entryKey="fleet_detail_version" served={agentRecord} />}
@@ -227,7 +235,8 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <ValueRow label="Diverged count" value={agent.diverged_count} kind="violet" utilityIcon="evidence" />
           </div>
         </Card>
-      </div>
+        </BalancedCardGridItem>
+      </BalancedCardGrid>
 
       <Card
         title={<GroupHead icon="tokens" title="Observed work and tokens" />}
@@ -241,22 +250,23 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
         }
       >
         {tokens ? (
-          <div className="synapse-fleet-detail__metrics">
-            <ValueRow label="Assigned total tokens" value={formatCount(tokens.assigned_total_tokens_observed_sum)} kind="frost" utilityIcon="tokens" />
-            <ValueRow label="Assigned output tokens" value={formatCount(tokens.assigned_output_tokens_observed_sum)} kind="frost" utilityIcon="tokens" />
-            <ValueRow label="Tasks worked" value={tokens.tasks_worked} kind="violet" utilityIcon="task" />
-            <ValueRow label="Tasks resolved" value={tokens.tasks_resolved} kind="violet" utilityIcon="complete" />
-            <ValueRow label="Tasks reviewed" value={tokens.tasks_reviewed} kind="violet" utilityIcon="reviewer" />
-            <ValueRow label="Rework submissions" value={tokens.rework_submissions} kind="violet" utilityIcon="reviewAttempts" />
-            <ValueRow label="Work submissions" value={tokens.work_submissions} kind="violet" utilityIcon="evidence" />
-            <ValueRow label="Active work seconds" value={formatCount(tokens.active_work_seconds ?? null)} kind="violet" utilityIcon="history" />
-          </div>
+          <BalancedCardGrid>
+            <BalancedCardGridItem><ValueRow label="Assigned total tokens" value={formatCount(tokens.assigned_total_tokens_observed_sum)} kind="frost" utilityIcon="tokens" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Assigned output tokens" value={formatCount(tokens.assigned_output_tokens_observed_sum)} kind="frost" utilityIcon="tokens" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Tasks worked" value={tokens.tasks_worked} kind="violet" utilityIcon="task" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Tasks resolved" value={tokens.tasks_resolved} kind="violet" utilityIcon="complete" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Tasks reviewed" value={tokens.tasks_reviewed} kind="violet" utilityIcon="reviewer" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Rework submissions" value={tokens.rework_submissions} kind="violet" utilityIcon="reviewAttempts" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Work submissions" value={tokens.work_submissions} kind="violet" utilityIcon="evidence" /></BalancedCardGridItem>
+            <BalancedCardGridItem><ValueRow label="Active work seconds" value={formatCount(tokens.active_work_seconds ?? null)} kind="violet" utilityIcon="history" /></BalancedCardGridItem>
+          </BalancedCardGrid>
         ) : (
           <UnservedState>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</UnservedState>
         )}
       </Card>
 
-      <div className="synapse-fleet-detail__groups">
+      <BalancedCardGrid>
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="task" title="Owned tasks" />}
           actions={
@@ -287,14 +297,17 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <UnservedState>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</UnservedState>
           )}
         </Card>
+        </BalancedCardGridItem>
 
+        <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="thread" title="Recent thread activity" />}
           actions={<CardHelpButton entryKey="fleet_detail_thread" />}
         >
           <UnservedState>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</UnservedState>
         </Card>
-      </div>
+        </BalancedCardGridItem>
+      </BalancedCardGrid>
     </div>
   )
 }

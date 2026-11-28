@@ -4,6 +4,7 @@ import { FORMAT } from '../format/format'
 import type { Launcher } from '../launcher/useLauncher'
 import type { CardId, Selection } from '../data/types'
 import { CardHelpButton } from './CardHelpButton'
+import { FactStrip } from '@/core/layout/FactStrip'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -89,7 +90,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
             ))}
           </ol>
         )}
-        <div className="md-selects">
+        <FactStrip size="compact">
           {selects.map(select => (
             <label key={select.key} className="md-field">
               <span className="cortex-field-label">{select.label}</span>
@@ -100,10 +101,10 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
               </select>
             </label>
           ))}
-        </div>
+        </FactStrip>
         <div className="md-field">
           <span className="cortex-field-label">options</span>
-          <div className="md-toggles">
+          <FactStrip size="roomy">
             {TOGGLES.map(toggle => {
               const on = toggle.key !== 'wsl' && sel[toggle.key]
               const disabled = running || toggle.key === 'wsl' || (!!toggle.claudeOnly && !claude)
@@ -117,7 +118,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
                 </label>
               )
             })}
-          </div>
+          </FactStrip>
         </div>
       </div>
     </section>

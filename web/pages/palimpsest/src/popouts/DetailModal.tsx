@@ -3,6 +3,7 @@ import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { useModalLayer } from '../../../../../foundation/frontend/src/core/components/useModalLayer'
+import { FactStrip } from '@/core/layout/FactStrip'
 import helpConfig from '@palimpsest/help'
 import { CHART_KINDS } from '../controls/chartOptions'
 import { ChartCanvas } from '../controls/ChartCanvas'
@@ -238,14 +239,14 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
             />
           ))}
           {spec.servedNotes && spec.servedNotes.length > 0 && (
-            <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+            <FactStrip size="roomy">
               {spec.servedNotes.map(note => (
                 <RecessedWell key={note.label} tone="frost" utilityIcon="evidence" stacked style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)' }}>
                   <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>{note.label}</span>
                   <span style={{ fontSize: 'var(--cortex-text-body)', color: note.color, overflowWrap: 'anywhere' }}>{note.value}</span>
                 </RecessedWell>
               ))}
-            </div>
+            </FactStrip>
           )}
           {isTable && (
             <div role="table" style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.8125rem' }}>
@@ -319,7 +320,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
             </section>
           ))}
           {isFields && (spec.fields ?? []).length > 0 && (
-            <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+            <FactStrip size="roomy">
               {(spec.fields ?? []).map(field => (
                 <RecessedWell key={field.label} tone="quiet" stacked style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)' }}>
                   <span style={{ fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>{field.label}</span>
@@ -328,7 +329,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
                   </span>
                 </RecessedWell>
               ))}
-            </div>
+            </FactStrip>
           )}
         </div>
         <div

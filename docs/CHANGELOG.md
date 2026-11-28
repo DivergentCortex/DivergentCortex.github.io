@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.28.1261] - Balance every card, tile and fact group through Foundation
+Balance every card, tile and fact group through Foundation
+
+The balancing engine moves out of BalancedCardGrid into balancedColumns.ts, and FactStrip now uses it too, so a row never ends with one lone item. Palimpsest, Synapse and MyelinDrite drop their own grid columns for card, tile, fact, select and toggle groups and use BalancedCardGrid or FactStrip instead.
+
 ## [2026.11.28.1260] - Use shared page header typography and spacing tokens.
 Use shared page header typography and spacing tokens.
 

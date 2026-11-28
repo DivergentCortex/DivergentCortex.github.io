@@ -1,13 +1,27 @@
+.cortex-fact-strip-frame {
+  flex: none;
+  min-inline-size: 0;
+}
+
+.cortex-fact-strip-probe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--cortex-space-sm);
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.cortex-fact-strip-frame[data-size='wide'] > .cortex-fact-strip-probe {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.cortex-fact-strip-frame[data-size='roomy'] > .cortex-fact-strip-probe {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
 .cortex-fact-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(var(--balanced-columns, 1), minmax(0, 1fr));
   gap: var(--cortex-space-sm);
-}
-
-.cortex-fact-strip[data-size='wide'] {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-}
-
-.cortex-fact-strip[data-size='roomy'] {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }

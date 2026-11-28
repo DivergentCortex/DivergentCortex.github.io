@@ -6,6 +6,7 @@ import strings from '@palimpsest/strings'
 import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
 import { formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -162,10 +163,10 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               ?
             </Button>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
+          <BalancedCardGrid>
             {coverageRows.map(lane => (
+              <BalancedCardGridItem key={lane.source} size="compact">
               <div
-                key={lane.source}
                 className="cortex-well"
                 style={{
                   display: 'flex',
@@ -186,8 +187,9 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   <span>{formatCount(lane.files)} files{lane.first_local_date && lane.last_local_date ? ` · ${lane.first_local_date} → ${lane.last_local_date}` : ''}</span>
                 </RecessedWell>
               </div>
+              </BalancedCardGridItem>
             ))}
-          </div>
+          </BalancedCardGrid>
         </section>
       )}
       <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-start' }}>

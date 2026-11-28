@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FORMAT } from '../format/format'
 import { capturedAgents, launcher } from '../data/launcherData'
 import type { Launcher } from '../launcher/useLauncher'
@@ -20,20 +21,21 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>
-      <div className="md-fleet">
-        <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning') + ' md-fleet__advisor'} data-size="mini" data-attention={advisor ? undefined : ''}>
-          <div className="md-fleet__advisor-row">
-            <div className="md-fleet__advisor-id">
-              <span className="cortex-tag" data-tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</span>
-              <span className="cortex-agent-tile__light md-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
-              <span className="status-card__value md-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
-              <span className="status-card__detail">{advisor ? advisor.provider_name + ' · since ' + advisor.session_started_at : ''}</span>
-            </div>
-            {!advisor && <Button variant="consequential" size="small" disabled={running} onClick={launchAdvisor}>Launch the advisor</Button>}
+      <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning')} data-size="mini" data-attention={advisor ? undefined : ''}>
+        <div className="md-fleet__advisor-row">
+          <div className="md-fleet__advisor-id">
+            <span className="cortex-tag" data-tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</span>
+            <span className="cortex-agent-tile__light md-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
+            <span className="status-card__value md-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
+            <span className="status-card__detail">{advisor ? advisor.provider_name + ' · since ' + advisor.session_started_at : ''}</span>
           </div>
+          {!advisor && <Button variant="consequential" size="small" disabled={running} onClick={launchAdvisor}>Launch the advisor</Button>}
         </div>
+      </div>
+      <BalancedCardGrid>
         {capturedAgents.agents.map(agent => (
-          <div key={agent.agent_id} className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
+          <BalancedCardGridItem key={agent.agent_id} size="compact">
+          <div className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
             <span className="cortex-agent-tile__name">{agent.persona}</span>
             <span className="cortex-agent-tile__status"><span className="cortex-agent-tile__light" />{agent.activity}</span>
             <div className="cortex-agent-tile__meta md-fleet__tile-meta">
@@ -41,8 +43,9 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
               <span>{agent.status} · {agent.first_tool_at ?? 'not reported'}</span>
             </div>
           </div>
+          </BalancedCardGridItem>
         ))}
-      </div>
+      </BalancedCardGrid>
     </section>
   )
 }

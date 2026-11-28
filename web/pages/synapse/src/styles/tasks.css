@@ -50,13 +50,12 @@
 .synapse-tasks__section-label { color: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .synapse-tasks__section-note { color: var(--cortex-steel); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
 .synapse-tasks__prose { margin: 0; max-width: 80ch; color: var(--cortex-ink-prose); font-size: var(--cortex-text-body); line-height: 1.65; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
-.synapse-tasks__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--facts-min, 130px), 1fr)); gap: var(--cortex-space-sm); }
-.synapse-tasks__facts[data-wide] { --facts-min: 160px; }
 .synapse-tasks__fact-label { color: var(--cortex-steel); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-caption); }
 .synapse-tasks__fact-value { color: var(--cortex-text-primary); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-data); overflow-wrap: anywhere; }
 .synapse-tasks__fact-value[data-missing] { color: var(--cortex-mist); }
 
-.synapse-tasks__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--cortex-stripe); }
+/* The step rails read as one line, so the strip keeps its columns and only narrows the gap. */
+.cortex-fact-strip.synapse-tasks__steps { gap: var(--cortex-stripe); }
 .synapse-tasks__step { display: flex; flex-direction: column; min-width: 0; gap: var(--cortex-space-xs); }
 .synapse-tasks__step-track { display: flex; align-items: center; }
 .synapse-tasks__step-dot { flex: none; width: 10px; height: 10px; border-radius: var(--cortex-radius-pill); background: transparent; box-shadow: inset 0 0 0 1.5px var(--cortex-blue-ash); }

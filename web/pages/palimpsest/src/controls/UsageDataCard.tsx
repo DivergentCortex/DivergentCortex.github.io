@@ -10,13 +10,11 @@ interface UsageDataCardProps {
   rangeTip?: string
   coverageTip?: string
   noteTip?: string
-  last: boolean
 }
 
-export function UsageDataCard({ tile, dateLike, rangeTip, coverageTip, noteTip, last }: UsageDataCardProps) {
+export function UsageDataCard({ tile, dateLike, rangeTip, coverageTip, noteTip }: UsageDataCardProps) {
   return (
-    <DataCard title={tile.title} onInfo={tile.onInfo} onOpen={tile.onOpen}
-      data-wide={tile.wide ? 'true' : undefined} data-last={last ? 'true' : undefined}>
+    <DataCard title={tile.title} onInfo={tile.onInfo} onOpen={tile.onOpen}>
       <DataCardEvidenceRow>
         <RecessedWell tone="frost" utilityIcon={dateLike ? 'dateRange' : 'session'}
           tooltip={rangeTip} ariaLabel={`${tile.range}. ${rangeTip ?? ''}`} onClick={tile.onInfo}>

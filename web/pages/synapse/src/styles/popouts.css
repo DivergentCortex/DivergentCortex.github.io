@@ -8,7 +8,6 @@
 .synapse-popouts__spacer { flex: 1; }
 
 /* Facts grid above Roadmap and System. */
-.synapse-popouts__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cortex-space-sm); flex: none; }
 
 /* Performance scoreboard: every card and column carries its name beside its icon; the meter cell holds the bar and its value. */
 .synapse-perf__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); min-width: 0; }
