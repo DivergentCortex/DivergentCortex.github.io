@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -390,23 +391,15 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               </RecessedWell>
             </div>
             <div style={{ display: 'flex', gap: '6px' }}>
-              <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={copySummary}>
-                <span className="cortex-button__face">{copied ? 'copied ✓' : 'copy summary'}</span>
-              </button>
-              <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={openProvenance}>
-                <span className="cortex-button__face">provenance</span>
-              </button>
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={() => onOpenSource('reader')}
-                aria-label="Where the reader text comes from"
-              >
-                <span className="cortex-button__face">?</span>
-              </button>
+              <Button variant="quiet" size="small" onClick={copySummary}>
+                {copied ? 'copied ✓' : 'copy summary'}
+              </Button>
+              <Button variant="quiet" size="small" onClick={openProvenance}>
+                provenance
+              </Button>
+              <Button variant="quiet" size="small" onClick={() => onOpenSource('reader')} aria-label="Where the reader text comes from">
+                ?
+              </Button>
             </div>
           </div>
           <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
