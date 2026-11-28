@@ -1,0 +1,13 @@
+.cortex-fact-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--cortex-space-sm);
+}
+
+.cortex-fact-strip[data-size='wide'] {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.cortex-fact-strip[data-size='roomy'] {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
