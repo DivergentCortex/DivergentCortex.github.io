@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -418,26 +419,17 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           <div style={{ flex: '1 1 420px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description} />
           </div>
-          <button type="button" className="cortex-button" data-slot="button" data-variant="secondary" data-size="small">
-            <span className="cortex-button__face">Sync now</span>
-          </button>
+          <Button variant="secondary" size="small">Sync now</Button>
         </header>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.quota_buckets} ariaLabel={`provider quota buckets · latest reading. ${wellTips.quota_buckets ?? ''}`}>
             <span>provider quota buckets · latest reading</span>
           </RecessedWell>
           <span style={{ flex: 1 }} />
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="quiet"
-            data-size="small"
-            onClick={() => onOpenSource('providers')}
-            aria-label="What this section shows and where it comes from"
-          >
-            <span className="cortex-button__face">?</span>
-          </button>
+          <Button variant="quiet" size="small" onClick={() => onOpenSource('providers')}
+            aria-label="What this section shows and where it comes from">
+            ?
+          </Button>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
           {providerRows.length === 0 ? (
@@ -488,27 +480,14 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                     >
                       <span>{seal}</span>
                     </RecessedWell>
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
+                    <Button variant="quiet" size="small"
                       onClick={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
-                      aria-label="What this provider card shows"
-                    >
-                      <span className="cortex-button__face">?</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
-                      onClick={() => openProviderTable(row)}
-                    >
-                      <span className="cortex-button__face">open</span>
-                    </button>
+                      aria-label="What this provider card shows">
+                      ?
+                    </Button>
+                    <Button variant="quiet" size="small" onClick={() => openProviderTable(row)}>
+                      open
+                    </Button>
                   </span>
                   <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: 'var(--cortex-steel)' }}>
                     {row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}
@@ -558,17 +537,10 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.sevenReset}</span></RecessedWell>
           <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {live.age}</span></RecessedWell>
           <span style={{ flex: 1 }} />
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="quiet"
-            data-size="small"
-            onClick={() => onOpenSource('live')}
-            aria-label="What these limits are and where they come from"
-          >
-            <span className="cortex-button__face">?</span>
-          </button>
+          <Button variant="quiet" size="small" onClick={() => onOpenSource('live')}
+            aria-label="What these limits are and where they come from">
+            ?
+          </Button>
         </div>
         <div
           className="cortex-well"
@@ -591,17 +563,10 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.secondaryReset}</span></RecessedWell>
           <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {codexLive.age}</span></RecessedWell>
           <span style={{ flex: 1 }} />
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="quiet"
-            data-size="small"
-            onClick={() => onOpenSource('codexLive')}
-            aria-label="What Codex live limits show and where they come from"
-          >
-            <span className="cortex-button__face">?</span>
-          </button>
+          <Button variant="quiet" size="small" onClick={() => onOpenSource('codexLive')}
+            aria-label="What Codex live limits show and where they come from">
+            ?
+          </Button>
         </div>
       </main>
       <DeckSection
