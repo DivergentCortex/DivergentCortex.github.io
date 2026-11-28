@@ -1,5 +1,6 @@
 .cortex-metric-tile { display: flex; flex-direction: column; gap: var(--cortex-space-xs); padding: var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-md); min-width: 0; border-radius: var(--cortex-radius-sm); box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--tone); }
 .cortex-metric-tile__header { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-metric-tile__spacer { flex: 1; }
-.cortex-metric-tile__value { font: var(--cortex-metric-tile-value) / var(--cortex-metric-tile-leading) var(--cortex-font-mono); font-variant-numeric: tabular-nums; color: var(--tone); }
+.cortex-metric-tile .cortex-metric-tile__value { font: var(--cortex-metric-tile-value) / var(--cortex-metric-tile-leading) var(--cortex-font-mono); font-variant-numeric: tabular-nums; }
+.cortex-metric-tile__value { color: var(--tone); }
 .cortex-metric-tile__note { align-self: flex-start; }
