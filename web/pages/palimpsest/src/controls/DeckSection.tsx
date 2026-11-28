@@ -2,6 +2,7 @@ import helpConfig from '@palimpsest/help'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { ChartCanvas } from './ChartCanvas'
+import { UsageDataCard } from './UsageDataCard'
 import type { TileItem } from '../data/types'
 
 interface DeckSectionProps {
@@ -14,6 +15,7 @@ interface DeckSectionProps {
   tiles: readonly TileItem[]
   /** Fill whole rows: a wide tile spans two columns and the last tile takes the rest of its row. */
   balanced?: boolean
+  usageDataCards?: boolean
 }
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -37,7 +39,7 @@ function asWellTone(tone: string): WellTone {
   return 'quiet'
 }
 
-export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false }: DeckSectionProps) {
+export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, usageDataCards = false }: DeckSectionProps) {
   if (tiles.length === 0) return null
   return (
     <section
@@ -86,6 +88,10 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false }
           {tiles.map((t, index) => {
             const dateLike = isDateSpan(t.range)
             const rangeTip = dateLike ? wellTips.range : wellTips.window_range
+            if (usageDataCards && ['daily', 'cost', 'models', 'flow', 'calendar', 'blocks'].includes(t.id)) {
+              return <UsageDataCard key={t.id} tile={t} dateLike={dateLike} rangeTip={rangeTip}
+                coverageTip={wellTips.coverage} noteTip={wellTips.note} last={index === tiles.length - 1} />
+            }
             return (
               <div
                 key={t.id}
