@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -390,22 +391,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               <span>{pipeNote}</span>
             </RecessedWell>
           )}
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="primary"
-            data-size="small"
-            onClick={() => { setPipeNote('Index pass was not sent.'); setRebuildArmed(false) }}
-          >
-            <span className="cortex-button__face">Trigger index pass</span>
-          </button>
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="consequential"
-            data-size="small"
+          <Button variant="primary" size="small"
+            onClick={() => { setPipeNote('Index pass was not sent.'); setRebuildArmed(false) }}>
+            Trigger index pass
+          </Button>
+          <Button variant="consequential" size="small"
             onClick={() => {
               if (rebuildArmed) {
                 setRebuildArmed(false)
@@ -414,10 +404,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                 setRebuildArmed(true)
                 setPipeNote('')
               }
-            }}
-          >
-            <span className="cortex-button__face">{rebuildArmed ? 'Confirm full rebuild' : 'Full rebuild'}</span>
-          </button>
+            }}>
+            {rebuildArmed ? 'Confirm full rebuild' : 'Full rebuild'}
+          </Button>
         </div>
       </section>
 
@@ -437,17 +426,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               <span style={{ flex: 1, fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: 'var(--cortex-steel-bright)' }}>
                 {c.label}
               </span>
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={() => onOpenSource(c.id)}
-                aria-label="Where this count comes from"
-              >
-                <span className="cortex-button__face">?</span>
-              </button>
+              <Button variant="quiet" size="small" onClick={() => onOpenSource(c.id)}
+                aria-label="Where this count comes from">
+                ?
+              </Button>
             </span>
             <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '1.5rem', lineHeight: 1.25, fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-data-frost)' }}>
               {c.value}
@@ -465,17 +447,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         </h2>
         <span className="cortex-row-bar__line">{adapterLine}</span>
         <span style={{ flex: 1 }} />
-        <button
-          type="button"
-          className="cortex-button"
-          data-slot="button"
-          data-variant="quiet"
-          data-size="small"
-          onClick={() => onOpenSource('adapters')}
-          aria-label="What this section shows and where it comes from"
-        >
-          <span className="cortex-button__face">?</span>
-        </button>
+        <Button variant="quiet" size="small" onClick={() => onOpenSource('adapters')}
+          aria-label="What this section shows and where it comes from">
+          ?
+        </Button>
       </div>
 
       <section className="cortex-row-list" aria-label="Source adapters">
@@ -498,17 +473,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   <span className="cortex-health__light" aria-hidden="true" />
                   <span className="cortex-health__label">{r.source}</span>
                   <span style={{ flex: 1 }} />
-                  <button
-                    type="button"
-                    className="cortex-button"
-                    data-slot="button"
-                    data-variant="quiet"
-                    data-size="small"
+                  <Button variant="quiet" size="small"
                     onClick={() => onOpenSource('adapterTile', { field: 'source', value: r.source })}
-                    aria-label="What this adapter tile shows"
-                  >
-                    <span className="cortex-button__face">?</span>
-                  </button>
+                    aria-label="What this adapter tile shows">
+                    ?
+                  </Button>
                 </span>
                 <span className="cortex-health__value" style={{ fontSize: '1.125rem' }}>{pctText}</span>
                 <span className="cortex-meter" role="meter" aria-label={`${r.source} sweep progress`}>
@@ -536,17 +505,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     </RecessedWell>
                   )}
                   <span style={{ flex: 1 }} />
-                  <button
-                    type="button"
-                    className="cortex-button"
-                    data-slot="button"
-                    data-variant="quiet"
-                    data-size="small"
-                    onClick={() => openAdapterDetail(r)}
-                    title={`${r.source}: open details`}
-                  >
-                    <span className="cortex-button__face">open</span>
-                  </button>
+                  <Button variant="quiet" size="small" onClick={() => openAdapterDetail(r)}
+                    title={`${r.source}: open details`}>
+                    open
+                  </Button>
                 </span>
               </div>
             )
@@ -565,17 +527,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           {strings.showcase.sections.audit}
         </h2>
         <span style={{ flex: 1 }} />
-        <button
-          type="button"
-          className="cortex-button"
-          data-slot="button"
-          data-variant="quiet"
-          data-size="small"
-          onClick={() => onOpenSource('audit')}
-          aria-label="What this section shows and where it comes from"
-        >
-          <span className="cortex-button__face">?</span>
-        </button>
+        <Button variant="quiet" size="small" onClick={() => onOpenSource('audit')}
+          aria-label="What this section shows and where it comes from">
+          ?
+        </Button>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
         {AUDIT_CARDS.map(card => (
