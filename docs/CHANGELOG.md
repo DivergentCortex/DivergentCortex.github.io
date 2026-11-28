@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1086] - Add the Panel and Tile fixture specimens
+Add the Panel and Tile fixture specimens
+Transcribe the operator's captured readings and reuse Foundation controls in the test-only prototype.
+
 ## [2026.11.27.1085] - Align task list treatment with the ledger
 Align task list treatment with the ledger
 
