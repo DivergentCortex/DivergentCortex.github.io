@@ -1,5 +1,21 @@
 # Changelog
 
+## [2026.11.28.1166] - Treat an omitted meter reading as missing while preserving measured zero.
+Treat an omitted meter reading as missing while preserving measured zero.
+
+## [2026.11.28.1165] - Use the Foundation segmented buttons for the Synapse Fleet filter
+Use the Foundation segmented buttons for the Synapse Fleet filter
+
+Keep the existing options, focus and quick arrow wrapping.
+
+## [2026.11.28.1164] - Use the Foundation segmented buttons for Synapse task views
+Use the Foundation segmented buttons for Synapse task views
+
+Keep null selection, Enter activation and immediate keyboard wrapping.
+
+## [2026.11.28.1163] - Add opt-in segmented radio buttons with synchronous keyboard selection.
+Add opt-in segmented radio buttons with synchronous keyboard selection.
+
 ## [2026.11.28.1162] - Wire Pipeline audit section help to Foundation Button.
 Wire Pipeline audit section help to Foundation Button.
 
