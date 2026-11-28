@@ -1,3 +1,13 @@
+.cortex-data-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cortex-space-xs);
+  min-block-size: 108px;
+}
+[data-card-treatment='data'] > .cortex-card__body { container-type: inline-size; }
+@container (max-width: 18rem) {
+  .cortex-data-card-stats { grid-template-columns: minmax(0, 1fr); }
+}
 .cortex-data-card-evidence-row {
   display: flex;
   align-items: center;
@@ -14,7 +24,14 @@
 .cortex-data-card-reading-row > :not([data-label='card-reading']) { flex: 1 1 140px; }
 
 /* The hairline inset keeps the reading aligned without drawing a perimeter border. */
-[data-card-treatment='data'] { padding: var(--cortex-hairline); }
+[data-card-treatment='data'] {
+  padding: var(--cortex-hairline);
+}
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .cortex-card[data-card-treatment='data'] {
+    background: linear-gradient(color-mix(in srgb, white 8%, transparent), color-mix(in srgb, white 8%, transparent)), var(--cortex-panel-surface);
+  }
+}
 @media (prefers-contrast: more), (forced-colors: active) {
   [data-card-treatment='data'] { padding: 0; }
 }
