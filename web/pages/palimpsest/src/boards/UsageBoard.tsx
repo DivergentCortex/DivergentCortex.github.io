@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -691,10 +692,10 @@ export function UsageArea({
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+        <BalancedCardGrid>
           {heads.map(h => (
+            <BalancedCardGridItem key={h.id} size="compact">
             <div
-              key={h.id}
               className={`cortex-tone--${h.tone} cortex-panel`}
               style={{
                 display: 'flex',
@@ -760,8 +761,9 @@ export function UsageArea({
                 <span>{h.note}</span>
               </RecessedWell>
             </div>
+            </BalancedCardGridItem>
           ))}
-        </div>
+        </BalancedCardGrid>
 
         <section
           aria-label="Token usage"
