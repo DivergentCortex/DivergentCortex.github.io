@@ -11,6 +11,7 @@ import { UnservedState } from '../states/UnservedState'
 import { projectColor } from '../threads/threadAppearance'
 import { readFleetDecisions } from './readers/fleetDecisionsReader'
 import type { FleetDecision } from './types'
+import { FactStrip } from '@/core/layout/FactStrip'
 
 const ROADMAP_FACTS = ['progress', 'blockers', 'in review', 'roadmap approval']
 
@@ -65,9 +66,9 @@ export function RoadmapView() {
   return (
     <>
       <Card title="Progress and approval" actions={<CardHelpButton entryKey="roadmap_facts" />}>
-        <div className="synapse-popouts__facts">
+        <FactStrip size="roomy">
           {ROADMAP_FACTS.map(label => <FactWell key={label} label={label}><UnservedState>not served</UnservedState></FactWell>)}
-        </div>
+        </FactStrip>
         <UnservedState>UNSERVED: GET /api/synapse/projects?view=roadmap&project_path=&lt;project_path&gt; serves these per project. The running service refuses the view (400), so none is captured.</UnservedState>
       </Card>
       <div className="synapse-popouts__roadmap">

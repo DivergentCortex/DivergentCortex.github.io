@@ -7,12 +7,10 @@
 .synapse-fleet-detail__provider { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
 .synapse-fleet-detail__path { overflow-wrap: anywhere; }
 .synapse-fleet-detail__group-title { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
-.synapse-fleet-detail__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--cortex-space-md); }
 .synapse-fleet-detail__facts { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
 .synapse-fleet-detail__row { display: grid; grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr); gap: var(--cortex-space-xs); align-items: center; }
 .synapse-fleet-detail__label { justify-content: flex-start; color: var(--cortex-steel-bright); }
 .synapse-fleet-detail__value { justify-content: flex-start; overflow-wrap: anywhere; }
-.synapse-fleet-detail__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--cortex-space-xs) var(--cortex-space-md); }
 .synapse-fleet-detail__list { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
 .synapse-fleet-detail__task-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .synapse-fleet-detail__task-title { flex: 1 1 12rem; text-align: left; }

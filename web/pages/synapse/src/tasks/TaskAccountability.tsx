@@ -1,3 +1,4 @@
+import { FactStrip } from '@/core/layout/FactStrip'
 import '../styles/tasks.css'
 import type { TaskAccountability as Accountability, TaskRow } from './types'
 
@@ -24,13 +25,13 @@ export function TaskAccountability({ task, accountability }: { task: TaskRow; ac
   const transfers = accountability?.ownership_transfers ?? []
   return <section aria-label="Accountability" className="cortex-task-board__panel">
     <span className="synapse-tasks__section-label">Accountability</span>
-    <div className="synapse-tasks__steps">
+    <FactStrip size="compact" className="synapse-tasks__steps">
       {steps(task, accountability).map(step => <div className="synapse-tasks__step" key={step.label} data-kind={step.kind} data-set={step.value ? '' : undefined}>
         <span className="synapse-tasks__step-track"><span className="synapse-tasks__step-dot" /><span className="synapse-tasks__step-rail" /></span>
         <span className="synapse-tasks__step-label">{step.label}</span>
         <span className="synapse-tasks__step-value">{step.value ?? step.absent}</span>
       </div>)}
-    </div>
+    </FactStrip>
     {accountability && <>
       {accountability.resolved_by_id && <span className="synapse-tasks__fact-label">resolved by · <span className="synapse-tasks__fact-value">{accountability.resolved_by_id}</span></span>}
       {transfers.length === 0
