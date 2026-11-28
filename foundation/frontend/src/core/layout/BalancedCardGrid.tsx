@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 're
 import './BalancedCardGrid.css'
 
 interface BalancedCardGridItemProps extends ComponentProps<'div'> {
-  size?: 'normal' | 'wide'
+  size?: 'normal' | 'wide' | 'compact'
 }
 
 export function BalancedCardGridItem({ size = 'normal', ...props }: BalancedCardGridItemProps) {
