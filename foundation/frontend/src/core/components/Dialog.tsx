@@ -5,6 +5,8 @@ import './Dialog.css'
 
 export interface DialogProps {
   layout?: 'standard' | 'custom'
+  onEscapeDismiss?: () => void
+  wrapFromPanel?: boolean
   dismissOnBackdrop?: boolean
   dismissOnEscape?: boolean
   overlayClassName?: string
@@ -20,7 +22,7 @@ export interface DialogProps {
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, className, closeLabel = 'Close', children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, className, closeLabel = 'Close', children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   if (layout === 'custom') {
@@ -37,8 +39,15 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
           const target = returnFocus?.current ?? opener.current
           if (target?.isConnected) target.focus({ preventScroll: true })
         }}
+        onKeyDownCapture={event => {
+          if (!wrapFromPanel || event.key !== 'Tab' || !event.shiftKey || event.target !== event.currentTarget) return
+          const stops = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button, select, textarea, input, a[href], [tabindex]'))
+            .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0)
+          const last = stops[stops.length - 1]
+          if (last) { event.preventDefault(); last.focus() }
+        }}
         onPointerDownOutside={event => event.preventDefault()}
-        onEscapeKeyDown={event => { event.preventDefault(); if (dismissOnEscape) onClose() }}>
+        onEscapeKeyDown={event => { event.preventDefault(); if (dismissOnEscape) (onEscapeDismiss ?? onClose)() }}>
         <Primitive.Title hidden>{title}</Primitive.Title>
         {children}
       </Primitive.Content>
