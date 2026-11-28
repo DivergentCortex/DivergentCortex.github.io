@@ -28,7 +28,7 @@ function isTextEntry(target: EventTarget): boolean {
 }
 
 /** The Tasks overlay: list, filters, selection, efficiency, task detail and the showcase task actions. */
-export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
+export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | null; onClose: () => void }) {
   const [view, setView] = useState<View>('tasks')
   const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
   const [request, setRequest] = useState<TaskListRequest>(everyTask)
@@ -114,6 +114,6 @@ export function TaskBoard({ initialTask }: { initialTask: TaskRow | null }) {
       </div>
     </>}
     {showingTasks && <TaskActionBar selectionLine={selectionLine} selectionCount={selection.length} detail={selected !== null} result={action === null ? result : ''} onAction={setAction} onClear={() => { setTicked(new Set()); setResult('') }} />}
-    {action !== null && <TaskActionDialog mode={action} ids={selection} selectionLine={selectionLine} assignees={assignees} onApply={perform} onClose={() => setAction(null)} />}
+    {action !== null && <TaskActionDialog mode={action} ids={selection} selectionLine={selectionLine} assignees={assignees} onApply={perform} onClose={() => setAction(null)} onEscapeDismiss={onClose} />}
   </div>
 }
