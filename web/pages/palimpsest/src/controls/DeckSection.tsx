@@ -1,5 +1,6 @@
 import helpConfig from '@palimpsest/help'
 import { Button } from '@/core/components/Button'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { ChartCanvas } from './ChartCanvas'
@@ -40,7 +41,7 @@ function asWellTone(tone: string): WellTone {
   return 'quiet'
 }
 
-export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, usageDataCards = false }: DeckSectionProps) {
+export function DeckSection({ title, meta, onDeckInfo, tiles, usageDataCards = false }: DeckSectionProps) {
   if (tiles.length === 0) return null
   return (
     <section
@@ -73,22 +74,19 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, 
           </Button>
         )}
       </div>
-      <div className="palimpsest-deck-frame">
-        <div
-          className="palimpsest-deck-grid"
-          data-balanced={balanced ? 'true' : undefined}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 'var(--cortex-space-sm)' }}
-        >
+      <BalancedCardGrid>
           {tiles.map((t, index) => {
             const dateLike = isDateSpan(t.range)
             const rangeTip = dateLike ? wellTips.range : wellTips.window_range
             if (usageDataCards && ['daily', 'cost', 'models', 'flow', 'calendar', 'blocks'].includes(t.id)) {
-              return <UsageDataCard key={t.id} tile={t} dateLike={dateLike} rangeTip={rangeTip}
-                coverageTip={wellTips.coverage} noteTip={wellTips.note} last={index === tiles.length - 1} />
+              return <BalancedCardGridItem key={t.id} size={t.wide ? 'wide' : 'normal'}>
+                <UsageDataCard tile={t} dateLike={dateLike} rangeTip={rangeTip}
+                  coverageTip={wellTips.coverage} noteTip={wellTips.note} last={index === tiles.length - 1} />
+              </BalancedCardGridItem>
             }
             return (
+              <BalancedCardGridItem key={t.id} size={t.wide ? 'wide' : 'normal'}>
               <div
-                key={t.id}
                 className="cortex-panel"
                 data-wide={t.wide ? 'true' : undefined}
                 data-last={index === tiles.length - 1 ? 'true' : undefined}
@@ -223,10 +221,10 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, 
                   </div>
                 )}
               </div>
+              </BalancedCardGridItem>
             )
           })}
-        </div>
-      </div>
+      </BalancedCardGrid>
     </section>
   )
 }
