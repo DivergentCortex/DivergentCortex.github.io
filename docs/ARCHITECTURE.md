@@ -17,6 +17,12 @@ Synapse's `src/styles/` holds page stylesheets, including the mockup declaration
 
 The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. That snapshot began as a copy of Visage Foundation (`~/projects/visage/sites/foundation/frontend/src/core`) and is not a link: this public repository builds on its own. Foundation is formed here now. Nothing is copied from Visage into this repository, and the snapshot changes only through work done in this repository. Promotion runs the other way: when this repository's Foundation and pages go to Visage, a file present in both trees takes this repository's version, and a Visage file with no counterpart here stays in Visage. Pages reach the shared code through the `@/core` alias configured in each page build, or by relative import. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
 
+## Foundation layout
+
+Portal passes its configured doors, artwork and navigation callback to `ArtworkDoorScene` in `foundation/frontend/src/core/layout/`. The scene handles focusable artwork links, selection, hover dwell and the departure animation. The page callback adds the selected light to the destination URL and navigates.
+
+Card collections have one layout requirement: Foundation chooses the tracks from the container width and the sizes of the items. Pages supply the items, not column counts or grid templates. At widths that support multiple cards per row, nine ordinary cards should form three rows of three or two rows of five and four, not six and three. A wide card consumes two tracks. At phone widths the cards can stack. Usage, Quotas, the adapters grid and Synapse Fleet are the first consumers to verify; this rule does not establish that they already use it.
+
 ## Publishing
 
 The GitHub Pages workflow assembles the site from the repository and deploys only when started manually. A push to `main` does not start it. The operator controls deployment. Source inspection establishes the workflow configuration, not the state of a deployed site.
