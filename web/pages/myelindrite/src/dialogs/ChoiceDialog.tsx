@@ -3,7 +3,7 @@ import { agentPersona, agentPlugin, launcher } from '../data/launcherData'
 import { FORMAT } from '../format/format'
 import { providerByName, type Launcher } from '../launcher/useLauncher'
 import type { DialogStep } from '../data/types'
-import { useModalLayer } from './useModalLayer'
+import { Dialog } from '@/core/components/Dialog'
 
 interface Tile { key: string; label: string; meta: string; on: boolean; icon?: string; swatch?: string; plain?: boolean }
 
@@ -36,14 +36,11 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
 
 /** One launch step as a dialog of choice tiles; picking a tile closes it and opens the next unchosen step. */
 export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogProps) {
-  const panel = useModalLayer(onClose)
   const title = titleFor(step, l.advisor)
   const tiles = tilesFor(step, l)
   const stepNo = l.advisor ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
   const stepOf = l.advisor ? (l.fromCard ? '2' : '1') : '3'
-  return <>
-    <div className="cortex-dialog-overlay" onClick={onClose} />
-    <div ref={panel} className="cortex-dialog md-dialog md-dialog--choice" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
+  return <Dialog open layout="custom" title={title} className="md-dialog md-dialog--choice" onClose={onClose}>
       <div className="cortex-dialog-heading">
         <div className="md-dialog__title md-dialog__title--stack">
           <span className="cortex-field-label">step {stepNo} of {stepOf}</span>
@@ -62,6 +59,5 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
           </button>
         ))}
       </div>
-    </div>
-  </>
+  </Dialog>
 }
