@@ -1,5 +1,23 @@
 # Changelog
 
+## [2026.11.28.1190] - Wire unavailable block copy to Foundation Button.
+Wire unavailable block copy to Foundation Button.
+
+## [2026.11.28.1189] - Wire archive provider controls to Foundation Button.
+Wire archive provider controls to Foundation Button.
+
+## [2026.11.28.1188] - Wire conversation list help to Foundation Button.
+Wire conversation list help to Foundation Button.
+
+## [2026.11.28.1187] - Wire archive search clearing to Foundation Button.
+Wire archive search clearing to Foundation Button.
+
+## [2026.11.28.1186] - Wire corpus coverage help to Foundation Button.
+Wire corpus coverage help to Foundation Button.
+
+## [2026.11.28.1185] - Abort the doorway scene keyboard listener when its effect ends.
+Abort the doorway scene keyboard listener when its effect ends.
+
 ## [2026.11.28.1184] - Wire Portal to the Foundation artwork doorway scene
 Wire Portal to the Foundation artwork doorway scene
 Portal supplies the configured doorways, artwork and destination navigation. Foundation renders the scene and handles selection and departure.
