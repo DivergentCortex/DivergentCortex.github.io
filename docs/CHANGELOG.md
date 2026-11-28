@@ -1,5 +1,36 @@
 # Changelog
 
+## [2026.11.28.1260] - Use shared page header typography and spacing tokens.
+Use shared page header typography and spacing tokens.
+
+## [2026.11.28.1259] - Render chooser artwork through Foundation
+Render chooser artwork through Foundation
+
+## [2026.11.28.1258] - Wire chooser artwork to Foundation
+Wire chooser artwork to Foundation
+
+## [2026.11.28.1257] - Add shared choice tile artwork treatment
+Add shared choice tile artwork treatment
+
+## [2026.11.28.1256] - Use Foundation page header in Archive.
+Use Foundation page header in Archive.
+
+## [2026.11.28.1255] - Define shared page header treatment.
+Define shared page header treatment.
+
+## [2026.11.28.1254] - Add shared page header structure.
+Add shared page header structure.
+
+## [2026.11.28.1253] - Expose the Foundation fact strip component
+Expose the Foundation fact strip component
+
+Render fact items with the matching responsive layout.
+
+## [2026.11.28.1252] - Add Foundation fact strip layout
+Add Foundation fact strip layout
+
+Provide the existing compact, wide and roomy fact track treatments.
+
 ## [2026.11.28.1251] - Remove the unused Synapse workspace detail grid
 Remove the unused Synapse workspace detail grid
 
