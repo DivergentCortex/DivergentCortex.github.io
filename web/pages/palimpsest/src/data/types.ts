@@ -709,7 +709,6 @@ export interface TileItem {
   status?: { label: string; tone: string }
   value: string
   note: string
-  valueColor: string
   help: string
   example: boolean
   exampleWhy: string
