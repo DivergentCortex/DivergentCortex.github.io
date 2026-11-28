@@ -1,5 +1,49 @@
 # Changelog
 
+## [2026.11.28.1214] - Wire Synapse Fleet groups to the Foundation balanced card grid
+Wire Synapse Fleet groups to the Foundation balanced card grid
+
+Preserve roster order, the agent card controls, and the existing detail views.
+
+## [2026.11.28.1213] - Align wide spans with four-track container capacity.
+Align wide spans with four-track container capacity.
+
+## [2026.11.28.1212] - Handle empty and single-card layout groups directly.
+Handle empty and single-card layout groups directly.
+
+## [2026.11.28.1211] - Prefer filled tracks when a lone remainder is unavoidable.
+Prefer filled tracks when a lone remainder is unavoidable.
+
+## [2026.11.28.1210] - Prepare balanced-grid fallback scoring.
+Prepare balanced-grid fallback scoring.
+
+## [2026.11.28.1209] - Record Quotas provider card wiring and four-width detail checks
+Record Quotas provider card wiring and four-width detail checks
+
+## [2026.11.28.1208] - Stretch balanced grid cards to their row height.
+Stretch balanced grid cards to their row height.
+
+## [2026.11.28.1207] - Render serialized numeric meter readings without treating empty strings as zero.
+Render serialized numeric meter readings without treating empty strings as zero.
+
+## [2026.11.28.1206] - Wire provider quota cards to the shared Foundation layout
+Wire provider quota cards to the shared Foundation layout
+Use the shared balanced grid and provider card, retaining the raw nullable meter reading and existing source and detail actions.
+
+## [2026.11.28.1205] - Keep short card groups from allocating unused tracks.
+Keep short card groups from allocating unused tracks.
+
+## [2026.11.28.1204] - Use Foundation Meter for unavailable Fleet context
+Use Foundation Meter for unavailable Fleet context
+
+Keep the empty track and not-reported copy without supplying a measured percentage.
+
+## [2026.11.28.1203] - Avoid uneven card-row populations when balancing tracks.
+Avoid uneven card-row populations when balancing tracks.
+
+## [2026.11.28.1202] - Align the Usage deck description with Foundation row balancing
+Align the Usage deck description with Foundation row balancing
+
 ## [2026.11.28.1201] - Wire Pipeline adapter cards to the Foundation balanced grid and served-value meter.
 Wire Pipeline adapter cards to the Foundation balanced grid and served-value meter.
 
