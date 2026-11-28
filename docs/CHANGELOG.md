@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1091] - Restore the CH1 Usage preview chart layout
+Restore the CH1 Usage preview chart layout
+Leave the experimental chart-fit work out of the surface-only approval candidate.
+
 ## [2026.11.27.1090] - Use the shared raised surface on CH1 Usage cards
 Use the shared raised surface on CH1 Usage cards
 Remove fixture fill and frame overrides without moving the card contents.
