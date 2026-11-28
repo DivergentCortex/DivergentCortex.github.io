@@ -32,6 +32,7 @@
   cursor: pointer;
   transform-style: preserve-3d;
 }
+.cortex-button[data-align='end'] { margin-inline-start: auto; }
 .cortex-button::before {
   content: '';
   position: absolute;

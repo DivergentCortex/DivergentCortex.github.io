@@ -215,6 +215,7 @@ export function PalimpsestWorkspace() {
               data-slot="button"
               data-variant="consequential"
               data-size="small"
+              data-align="end"
               onClick={() => selectArea('system')}
             >
               <span className="cortex-button__face">▲ {openAlertsText} open alerts</span>
