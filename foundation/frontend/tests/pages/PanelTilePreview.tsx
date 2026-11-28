@@ -82,7 +82,7 @@ function UsageTiles() {
 
 function AdapterTiles() {
   return <div className={scope + '__tiles'} data-layout="adapters">
-    {adapters.map(([name, percent, value, files, kind, activity = 'idle', alert]) => <Tile key={name} size="compact">
+    {adapters.map(([name, percent, value, files, kind, activity, alert]) => <Tile key={name} size="compact">
       <div className={scope + '__status'} data-preview-state="good">
         <span className={scope + '__dot'} aria-hidden="true" /><h3>{name}</h3>
       </div>
