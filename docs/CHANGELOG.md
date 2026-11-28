@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1089] - Compare CH1 cards in the Palimpsest Usage fixture
+Compare CH1 cards in the Palimpsest Usage fixture
+The direct fixture renders current Usage or the Card preview with the same shell, charts and captured data.
+
 ## [2026.11.27.1088] - Keep captured adapter activity explicit
 Keep captured adapter activity explicit
 The fixture renders each captured activity without a display fallback.
