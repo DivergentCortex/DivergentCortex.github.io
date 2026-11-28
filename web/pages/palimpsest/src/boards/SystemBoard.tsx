@@ -131,7 +131,6 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
         range: health?.database ?? NOT_REPORTED,
         value: NOT_REPORTED,
         note: 'db-tables view not in capture',
-        valueColor: '#ECE6FF',
         help: panelHelp.dbTables ?? '',
         example: true,
         exampleWhy: 'No db-tables capture route exists yet.',

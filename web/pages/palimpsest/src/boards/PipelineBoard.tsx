@@ -3,6 +3,8 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { FactStrip } from '@/core/layout/FactStrip'
 import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
+import { DataCard, DataCardReading } from '@/core/components/DataCard'
+import { DataCardEvidenceRow, DataCardExample, DataCardReadingRow } from '@/core/components/DataCardRows'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -213,7 +215,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         range: collectorEnvelope?.returned != null ? `${formatCount(collectorEnvelope.returned)} collectors` : NOT_REPORTED,
         value: collectorEnvelope?.available != null ? formatCount(collectorEnvelope.available) : NOT_REPORTED,
         note: collectorRows[0] ? `latest ${collectorRows[0].collector} · ${collectorRows[0].collector_state ?? NOT_REPORTED}` : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: collectorSpec.help,
         example: false,
         exampleWhy: '',
@@ -235,7 +236,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         range: sweepsSpec.range ?? NOT_REPORTED,
         value: sweepsEnvelope?.available != null ? formatCount(sweepsEnvelope.available) : NOT_REPORTED,
         note: sweepRows[0] ? `latest ${sweepRows[0].source ?? NOT_REPORTED} · ${sweepRows[0].sweep_state ?? NOT_REPORTED}` : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: sweepsSpec.help,
         example: false,
         exampleWhy: '',
@@ -257,7 +257,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         range: commandsSpec.range ?? NOT_REPORTED,
         value: commandEnvelope?.available != null ? formatCount(commandEnvelope.available) : NOT_REPORTED,
         note: commandRows[0] ? `latest ${commandRows[0].command ?? NOT_REPORTED} · ${commandRows[0].command_state ?? NOT_REPORTED}` : 'no queued commands',
-        valueColor: '#ECE6FF',
         help: commandsSpec.help,
         example: false,
         exampleWhy: '',
@@ -279,7 +278,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         range: failuresSpec.range ?? NOT_REPORTED,
         value: failureEnvelope?.available != null ? formatCount(failureEnvelope.available) : NOT_REPORTED,
         note: failureRows[0] ? `latest ${failureRows[0].source ?? NOT_REPORTED} · ${failureRows[0].failed_at ?? NOT_REPORTED}` : 'no failures recorded',
-        valueColor: '#ECE6FF',
         help: failuresSpec.help,
         example: false,
         exampleWhy: '',
@@ -536,59 +534,37 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       <BalancedCardGrid>
         {AUDIT_CARDS.map(card => (
           <BalancedCardGridItem key={card.id}>
-          <div
-            className="cortex-panel"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              padding: '12px 14px 14px 16px',
-              borderRadius: '3px',
-              boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-            }}
-          >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
-              <span style={{ flex: 1, fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#ADA9C4' }}>
-                {card.title}
-              </span>
-              <RecessedWell tone="warning" statusIcon="attention"><span>example</span></RecessedWell>
-              <Button variant="quiet" size="small" onClick={() => onOpenSource(`audit_${card.id}`)}
-                aria-label="What this audit shows and how it is counted">
-                ?
-              </Button>
-              <Button variant="quiet" size="small"
-                onClick={() =>
-                  onOpenModal({
-                    kind: 'fields',
-                    sig: `au:${card.id}`,
-                    title: `${card.title} · issue queue`,
-                    units: 'conversations',
-                    range: NOT_REPORTED,
-                    help: 'No audit route exists in the captured post_api set.',
-                    harness: '+ ledger-table',
-                    fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
-                    action: {
-                      label: card.action,
-                      confirm: 'This action is unavailable and will not be sent.',
-                      done: `${card.action} was not sent.`,
-                      unavailable: true,
-                    },
-                  })
-                }>
-                open
-              </Button>
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '1.75rem', lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', color: card.color }}>
-                {NOT_REPORTED}
-              </span>
-              <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
-            </span>
-            <span className="cortex-meter" />
-            <RecessedWell tone="quiet" utilityIcon="evidence" style={{ alignSelf: 'flex-start' }}>
-              <span>No post_api audit route provides this breakdown yet.</span>
-            </RecessedWell>
-          </div>
+            <DataCard
+              title={card.title}
+              onInfo={() => onOpenSource(`audit_${card.id}`)}
+              onOpen={() =>
+                onOpenModal({
+                  kind: 'fields',
+                  sig: `au:${card.id}`,
+                  title: `${card.title} · issue queue`,
+                  units: 'conversations',
+                  range: NOT_REPORTED,
+                  help: 'No audit route exists in the captured post_api set.',
+                  harness: '+ ledger-table',
+                  fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
+                  action: {
+                    label: card.action,
+                    confirm: 'This action is unavailable and will not be sent.',
+                    done: `${card.action} was not sent.`,
+                    unavailable: true,
+                  },
+                })
+              }
+            >
+              <DataCardEvidenceRow><DataCardExample why="No post_api audit route provides this breakdown yet." /></DataCardEvidenceRow>
+              <DataCardReadingRow>
+                <DataCardReading>{NOT_REPORTED}</DataCardReading>
+                <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
+              </DataCardReadingRow>
+              <DataCardEvidenceRow>
+                <RecessedWell tone="quiet" utilityIcon="evidence"><span>No post_api audit route provides this breakdown yet.</span></RecessedWell>
+              </DataCardEvidenceRow>
+            </DataCard>
           </BalancedCardGridItem>
         ))}
       </BalancedCardGrid>

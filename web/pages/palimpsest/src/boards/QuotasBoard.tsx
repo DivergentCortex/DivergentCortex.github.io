@@ -324,7 +324,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         range: dailyRange,
         value: latestDaily?.anthropic_week_percent_end != null ? formatPercent(latestDaily.anthropic_week_percent_end) : NOT_REPORTED,
         note: latestDaily ? `week used at end of day ${latestDaily.local_date} · ${coverageLabel(latestDaily.coverage_state)} · ${dailyCompleteNote}` : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: panelHelp.capTrend ?? '',
         example: false,
         exampleWhy: '',
@@ -344,7 +343,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         note: latestComparable
           ? `gain that day ${latestComparable.local_date} vs same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
           : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: panelHelp.weeks ?? '',
         example: false,
         exampleWhy: '',
@@ -363,7 +361,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         note: latestWeek
           ? `${latestWeek.week_start_local_date} (${formatLabel(latestWeek.week_state)}) · ${weeklyCompleteness}`
           : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: panelHelp.capacity ?? '',
         example: false,
         exampleWhy: '',
@@ -382,7 +379,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         note: latestInterval
           ? `of ${formatCount(intervalEnvelope?.available)} intervals · latest ${latestInterval.end_ts_local ?? NOT_REPORTED}`
           : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: panelHelp.windows ?? '',
         example: false,
         exampleWhy: '',
@@ -401,7 +397,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         note: cliLatest
           ? `week all models · session ${formatPercent(cliLatest.percent_used_session)} · ${formatLabel(cliLatest.capture_health_status)}`
           : NOT_REPORTED,
-        valueColor: '#ECE6FF',
         help: panelHelp.cliUsage ?? '',
         example: false,
         exampleWhy: '',

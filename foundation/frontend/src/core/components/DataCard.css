@@ -8,6 +8,13 @@
 @container (max-width: 18rem) {
   .cortex-data-card-stats { grid-template-columns: minmax(0, 1fr); }
 }
+.cortex-data-card-stat__label { color: var(--cortex-steel); font-size: var(--cortex-text-label); overflow-wrap: anywhere; }
+.cortex-data-card-stat__value { min-width: 0; max-height: 6em; overflow: auto; overflow-wrap: anywhere; color: var(--cortex-data-card-stat-ink, var(--cortex-text-primary)); font-size: var(--cortex-text-body); font-variant-numeric: tabular-nums; }
+.cortex-data-card-note { inline-size: 100%; }
+.cortex-data-card-note__label { color: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); overflow-wrap: anywhere; }
+.cortex-data-card-note__text { color: var(--cortex-text-primary); font-size: var(--cortex-text-label); line-height: 1.5; overflow-wrap: anywhere; }
+.cortex-data-card-chart { block-size: 108px; min-inline-size: 0; pointer-events: none; }
+.cortex-data-card-chart > * { block-size: 100%; }
 .cortex-data-card-evidence-row {
   display: flex;
   align-items: center;

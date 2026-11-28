@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.28.1262] - Draw every Palimpsest deck, headline and audit card on DataCard
+Draw every Palimpsest deck, headline and audit card on DataCard
+
+Foundation adds DataCardStat, DataCardNote, DataCardExample and DataCardChart, so a card's figures, served note, example mark and mini chart need no inline styles. Usage, Pipeline, Quotas and System decks, the Usage headline figures and the Pipeline audit cards all use DataCard, with no accent stripe.
+
 ## [2026.11.28.1261] - Balance every card, tile and fact group through Foundation
 Balance every card, tile and fact group through Foundation
 

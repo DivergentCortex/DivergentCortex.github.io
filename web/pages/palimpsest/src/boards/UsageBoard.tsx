@@ -11,6 +11,8 @@ import { flowGraphFromRows } from '../controls/usageChartGrouping'
 import { dayModelsByDate, projectDaily } from '../controls/usageDrills'
 import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, T } from '../format/format'
 import { PageHeader } from '../PageHeader'
+import { DataCard, DataCardReading } from '@/core/components/DataCard'
+import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
 import type {
   AgentActivityByAgentRow,
   BlockCompositionRow,
@@ -518,7 +520,6 @@ export function UsageArea({
         coverage: id === 'models' ? formatPricedCoverage(summaryRow?.priced_models, summaryRow?.unpriced_models) : undefined,
         value: v[0],
         note: v[1],
-        valueColor: v[2] ?? '#ECE6FF',
         help: s.help,
         example: isExampleCard(sourceId),
         exampleWhy: exampleReason(sourceId),
@@ -542,47 +543,39 @@ export function UsageArea({
   const heads = [
     {
       id: 'cost',
-      tone: summaryRow?.cost_usd != null ? 'sodium' : 'quiet',
       example: isExampleCard('cost'),
       label: strings.showcase.headings.cost,
       value: summaryRow?.cost_usd != null ? formatUsd(summaryRow.cost_usd) : NOT_REPORTED,
       note: !summaryRow ? NOT_REPORTED : summaryRow.cost_usd == null ? 'needs a price table' : formatPricedCoverage(summaryRow.priced_models, summaryRow.unpriced_models),
-      help: strings.showcase.head_help.cost,
       onInfo: () => onOpenSource('cost'),
       onOpen: () => onOpenModal(specs.models),
     },
     {
       id: 'tokens',
-      tone: 'frost',
       example: isExampleCard('tokens'),
       label: strings.showcase.headings.tokens,
       value: summaryRow?.tracked_tokens != null ? formatTokens(summaryRow.tracked_tokens) : NOT_REPORTED,
       note: summaryRow
         ? `${summaryRow.sources ?? NOT_REPORTED} sources · ${summaryRow.projects ?? NOT_REPORTED} projects`
         : NOT_REPORTED,
-      help: strings.showcase.head_help.tokens,
       onInfo: () => onOpenSource('tokens'),
       onOpen: () => onOpenModal(heroSpec),
     },
     {
       id: 'events',
-      tone: 'violet',
       example: isExampleCard('events'),
       label: strings.showcase.headings.events,
       value: summaryRow?.events != null ? formatCount(summaryRow.events) : NOT_REPORTED,
       note: 'token-usage entries',
-      help: strings.showcase.head_help.events,
       onInfo: () => onOpenSource('events'),
       onOpen: () => onOpenModal(specs.blocks),
     },
     {
       id: 'cache',
-      tone: summaryRow?.cache_savings_usd != null ? 'ok' : 'quiet',
       example: isExampleCard('cache'),
       label: strings.showcase.headings.cache,
       value: summaryRow?.cache_savings_usd != null ? formatUsd(summaryRow.cache_savings_usd) : NOT_REPORTED,
       note: !summaryRow ? NOT_REPORTED : summaryRow.cache_savings_usd == null ? 'needs a price table' : `vs uncached input price · ${formatPricedCoverage(summaryRow.priced_models, summaryRow.unpriced_models)}`,
-      help: strings.showcase.head_help.cache,
       onInfo: () => onOpenSource('cache'),
       onOpen: () => onOpenModal(specs.cache),
     },
@@ -695,72 +688,20 @@ export function UsageArea({
         <BalancedCardGrid>
           {heads.map(h => (
             <BalancedCardGridItem key={h.id} size="compact">
-            <div
-              className={`cortex-tone--${h.tone} cortex-panel`}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--cortex-space-xs)',
-                padding: 'var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-sm) var(--cortex-space-md)',
-                minWidth: 0,
-                borderRadius: 'var(--cortex-radius-sm)',
-                boxShadow: 'inset 3px 0 0 var(--tone)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', minWidth: 0 }}>
-                <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: 'var(--cortex-steel-bright)' }}>
-                  {h.label}
-                </span>
-                <span style={{ flex: 1 }} />
-                {h.example && (
-                  <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.kpi_example} ariaLabel="example">
-                    <span>example</span>
+              <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
+                {h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
+                <DataCardReading>{h.value}</DataCardReading>
+                <DataCardEvidenceRow>
+                  <RecessedWell
+                    tone="quiet"
+                    utilityIcon={h.id === 'cost' || h.id === 'cache' ? 'coverage' : h.id === 'tokens' ? 'tokens' : 'evidence'}
+                    tooltip={wellTips.kpi_caption}
+                    ariaLabel={`${h.note}. ${wellTips.kpi_caption ?? ''}`}
+                  >
+                    <span>{h.note}</span>
                   </RecessedWell>
-                )}
-                <button
-                  type="button"
-                  className="cortex-button"
-                  data-slot="button"
-                  data-variant="quiet"
-                  data-size="small"
-                  onClick={h.onInfo}
-                  aria-label="How this number is calculated"
-                >
-                  <span className="cortex-button__face">?</span>
-                </button>
-                <button
-                  type="button"
-                  className="cortex-button"
-                  data-slot="button"
-                  data-variant="quiet"
-                  data-size="small"
-                  onClick={h.onOpen}
-                  title={h.help}
-                >
-                  <span className="cortex-button__face">open</span>
-                </button>
-              </div>
-              <span
-                style={{
-                  fontFamily: 'var(--cortex-font-mono)',
-                  fontSize: '1.625rem',
-                  lineHeight: 1.25,
-                  fontVariantNumeric: 'tabular-nums',
-                  color: 'var(--tone)',
-                }}
-              >
-                {h.value}
-              </span>
-              <RecessedWell
-                tone="quiet"
-                utilityIcon={h.id === 'cost' || h.id === 'cache' ? 'coverage' : h.id === 'tokens' ? 'tokens' : 'evidence'}
-                tooltip={wellTips.kpi_caption}
-                ariaLabel={`${h.note}. ${wellTips.kpi_caption ?? ''}`}
-                style={{ alignSelf: 'flex-start' }}
-              >
-                <span>{h.note}</span>
-              </RecessedWell>
-            </div>
+                </DataCardEvidenceRow>
+              </DataCard>
             </BalancedCardGridItem>
           ))}
         </BalancedCardGrid>
@@ -839,8 +780,6 @@ export function UsageArea({
         title={strings.showcase.deck.usage.title}
         onDeckInfo={() => onOpenSource('deck_usage')}
         tiles={tiles}
-        balanced
-        usageDataCards
       />
     </>
   )
