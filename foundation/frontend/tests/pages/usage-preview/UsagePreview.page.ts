@@ -22,7 +22,7 @@ function usePreviewDeck() {
   map.type = 'importmap'
   map.textContent = JSON.stringify({
     imports: {
-      [new URL(deckAsset, location.href).pathname]: new URL('./UsagePreviewDeck.tsx', location.href).pathname,
+      [new URL(deckAsset, location.href).href]: new URL('./UsagePreviewDeck.tsx', location.href).pathname,
     },
   })
   document.head.append(map)
@@ -31,7 +31,8 @@ function usePreviewDeck() {
 async function showUsage() {
   const entry = new URL(entryAsset, location.href)
   await prepareAssets(entry)
-  if (new URLSearchParams(location.search).get('view') === 'ch1') usePreviewDeck()
+  const view = new URLSearchParams(location.search).get('view')
+  if (view === 'ch1' || view === 'foundation') usePreviewDeck()
   await import(/* @vite-ignore */ entry.href)
 }
 

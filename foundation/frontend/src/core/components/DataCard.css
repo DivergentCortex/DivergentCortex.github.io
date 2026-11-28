@@ -1,0 +1,30 @@
+/* The hairline inset keeps the reading aligned without drawing a perimeter border. */
+[data-card-treatment='data'] { padding: var(--cortex-hairline); }
+@media (prefers-contrast: more), (forced-colors: active) {
+  [data-card-treatment='data'] { padding: 0; }
+}
+[data-card-treatment='data'] > .cortex-card__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--cortex-space-xs);
+  border-block-end: var(--cortex-hairline) solid color-mix(in oklch, var(--cortex-control-edge), transparent 72%);
+  padding-block: var(--cortex-space-sm);
+}
+[data-card-treatment='data'] .cortex-card__title {
+  overflow-wrap: anywhere;
+  font-size: var(--cortex-text-heading);
+}
+[data-card-treatment='data'] .cortex-card__actions { gap: var(--cortex-space-xs); }
+[data-card-treatment='data'] .cortex-card__actions .cortex-button__face { padding: var(--cortex-space-xs); }
+[data-card-treatment='data'] > .cortex-card__body {
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  gap: var(--cortex-space-xs);
+}
+:where([data-card-treatment='data']) [data-label='card-reading'] {
+  color: var(--cortex-panel-ink);
+  font-size: var(--cortex-text-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
