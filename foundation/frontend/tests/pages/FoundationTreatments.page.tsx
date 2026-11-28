@@ -33,7 +33,7 @@ function FoundationTreatments() {
         <RecessedWell valueState="good" valueThreshold="90">95</RecessedWell>
         <RecessedWell valueState="warning" valueThreshold="80">75</RecessedWell>
         <RecessedWell valueState="critical" valueThreshold="50">40</RecessedWell>
-        <RecessedWell valueState="missing" />
+        <RecessedWell>{null}</RecessedWell>
       </div>
       <RecessedWell tone="frost" tooltip="Example range">Example range</RecessedWell>
       <ChipFilterBar aria-label="Example sources" chips={chips} selected={selected} onChange={setSelected} />
@@ -43,7 +43,7 @@ function FoundationTreatments() {
         <Button variant="consequential">consequential</Button><Button variant="destructive">destructive</Button>
       </div>
       <MetricTile label="Example value" value="3" tone="frost" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
-      <MetricTile label="Measured zero" value={0} valueState="info" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
+      <MetricTile label="Measured zero" value={0} tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <MetricTile label="Good value" value={95} valueState="good" valueThreshold="90" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <MetricTile label="Warning value" value={75} valueState="warning" valueThreshold="80" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />
       <MetricTile label="Critical value" value={40} valueState="critical" valueThreshold="50" tone="quiet" note="Example" onInfo={() => setOpen(true)} onOpen={() => setOpen(true)} openHelp="Open example" />

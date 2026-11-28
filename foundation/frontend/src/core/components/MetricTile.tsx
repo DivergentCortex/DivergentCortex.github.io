@@ -32,7 +32,9 @@ export function MetricTile({ label, value, valueState, valueThreshold, tone, not
         <InfoButton onClick={onInfo} label="How this number is calculated" />
         <Button variant="quiet" compact onClick={onOpen} title={openHelp}>open</Button>
       </div>
-      {valueState || value == null ? <RecessedWell className="cortex-metric-tile__value" valueState={valueState ?? 'info'} valueThreshold={valueThreshold}>{value}</RecessedWell> : <span className="cortex-metric-tile__value">{value}</span>}
+      <RecessedWell className="cortex-metric-tile__value" valueState={valueState ?? 'info'} valueThreshold={valueThreshold}>
+        {value}
+      </RecessedWell>
       <span className="cortex-badge cortex-tone--quiet cortex-metric-tile__note">{note}</span>
       {children}
     </div>
