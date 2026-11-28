@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.28.1251] - Remove the unused Synapse workspace detail grid
+Remove the unused Synapse workspace detail grid
+
+The task detail view does not mount this selector. Other workspace and pop-out styles remain unchanged.
+
 ## [2026.11.28.1250] - Use shared data cards for every Usage panel.
 Use shared data cards for every Usage panel.
 
