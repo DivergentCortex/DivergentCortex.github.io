@@ -78,7 +78,7 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, usageDataCards = f
           {tiles.map((t, index) => {
             const dateLike = isDateSpan(t.range)
             const rangeTip = dateLike ? wellTips.range : wellTips.window_range
-            if (usageDataCards && ['daily', 'cost', 'models', 'flow', 'calendar', 'blocks'].includes(t.id)) {
+            if (usageDataCards) {
               return <BalancedCardGridItem key={t.id} size={t.wide ? 'wide' : 'normal'}>
                 <UsageDataCard tile={t} dateLike={dateLike} rangeTip={rangeTip}
                   coverageTip={wellTips.coverage} noteTip={wellTips.note} last={index === tiles.length - 1} />
