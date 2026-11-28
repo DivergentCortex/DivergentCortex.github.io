@@ -5,7 +5,7 @@ import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
 import { formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { PageHeader } from '@/core/components/PageHeader'
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
