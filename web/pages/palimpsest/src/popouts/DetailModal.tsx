@@ -8,7 +8,7 @@ import helpConfig from '@palimpsest/help'
 import { CHART_KINDS } from '../controls/chartOptions'
 import { ChartCanvas } from '../controls/ChartCanvas'
 import { CostProviderChart } from '../controls/CostProviderChart'
-import { formatCount, formatLabel, formatSharePercent, NOT_REPORTED, T } from '../format/format'
+import { formatCount, formatLabel, formatSharePercent, NOT_REPORTED } from '../format/format'
 import type { BreakdownRow, ChartOrModalSpec } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -109,7 +109,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
   const backLabel = canBack ? chain[chain.length - 2].title : ''
   const isNew = spec.harness.startsWith('+')
   const harnessText = `${isNew ? '' : '● '}${spec.harness}${isNew ? ' (new harness)' : ''}`
-  const harnessColor = isNew ? '#C4A8FF' : '#8A8AA8'
+  const harnessTone = isNew ? 'new' : undefined
   const returnedPart = spec.returned != null
     ? spec.available != null
       ? `returned ${formatCount(spec.returned)} of ${formatCount(spec.available)}`
@@ -131,7 +131,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
   const actionVariant = action && action.confirm ? 'consequential' : 'primary'
   const hasNote = Boolean(note || (armed && action?.confirm))
   const noteText = note || (action?.confirm ?? '')
-  const noteColor = note ? (action?.unavailable ? T.warn : T.ok) : 'var(--cortex-status-critical-bright)'
+  const noteTone = note ? (action?.unavailable ? 'warning' : 'ok') : 'critical'
 
   const handleAction = () => {
     if (!action) return
@@ -144,48 +144,25 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
   }
 
   return (
-    <div
-      onClick={closeOrBack}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 50,
-        display: 'grid',
-        placeItems: 'center',
-        padding: '20px',
-        background: 'rgba(6,6,12,0.76)',
-        backdropFilter: 'blur(4px)',
-      }}
-    >
+    <div className="cortex-overview-backdrop" onClick={closeOrBack}>
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={spec.title}
         tabIndex={-1}
+        className="cortex-overview"
+        data-view="detail"
         onClick={event => event.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: '1120px',
-          maxHeight: 'calc(100vh - 40px)',
-          display: 'flex',
-          flexDirection: 'column',
-          borderRadius: '3px',
-          background: 'linear-gradient(160deg, #16161F, #09090E)',
-          boxShadow: '0 24px 60px rgba(6,6,12,0.8), inset 0 2px 0 #9B6BFF, inset 0 1px 0 rgba(214,214,230,0.05)',
-        }}
       >
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px 20px 16px' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        <div className="cortex-overview__head">
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
               {canBack && (
                 <Button variant="quiet" size="small" onClick={onBack}>
                   ‹ {backLabel}
                 </Button>
               )}
-              <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', lineHeight: 1.25, color: '#ECE6FF', overflowWrap: 'anywhere' }}>
-                {spec.title}
-              </h2>
+              <h2 className="cortex-overview__title">{spec.title}</h2>
               {meta && (
                 <RecessedWell
                   tone="frost"
@@ -203,20 +180,8 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
               Close
             </Button>
           </div>
-          <p
-            className="cortex-well"
-            style={{
-              flex: 'none',
-              margin: 0,
-              padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-              fontSize: 'var(--cortex-text-data)',
-              lineHeight: 1.55,
-              color: 'var(--cortex-steel-bright)',
-              maxWidth: '90ch',
-            }}
-          >
-            {spec.help}
-          </p>
+        <div className="cortex-overview__body">
+          <p className="cortex-well cortex-overview__help">{spec.help}</p>
           {isChart && (spec.harnessChart ? (
             <div style={{ flex: 'none', minWidth: 0 }}>
               <CostProviderChart
@@ -250,7 +215,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           )}
           {isTable && (
             <div role="table" style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.8125rem' }}>
-              <div role="row" style={{ display: 'grid', gridTemplateColumns: spec.grid ?? '1fr', gap: '12px', padding: '4px 10px', fontSize: '0.75rem', color: '#8A8AA8' }}>
+              <div role="row" style={{ display: 'grid', gridTemplateColumns: spec.grid ?? '1fr', gap: '12px', padding: '4px 10px', fontSize: '0.75rem', color: 'var(--cortex-steel)' }}>
                 {(spec.cols ?? []).map(col => (
                   <span key={col.label || 'action'} role="columnheader" style={{ textAlign: col.align }}>
                     {col.label}
@@ -332,24 +297,11 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
             </FactStrip>
           )}
         </div>
-        <div
-          style={{
-            flex: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px 14px',
-            flexWrap: 'wrap',
-            padding: '12px 20px 14px',
-            boxShadow: 'inset 0 1px 0 rgba(214,214,230,0.08)',
-            background: 'rgba(6,6,12,0.35)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: '0.75rem',
-          }}
-        >
-          {showHarness && <span style={{ color: harnessColor }}>{harnessText}</span>}
-          <span style={{ color: 'var(--cortex-steel)' }}>{hint}</span>
-          <span style={{ flex: 1 }} />
-          {hasNote && <span style={{ color: noteColor }}>{noteText}</span>}
+        <div className="cortex-overview__foot cortex-overview__bar">
+          {showHarness && <span data-tone={harnessTone}>{harnessText}</span>}
+          <span>{hint}</span>
+          <span className="cortex-overview__spacer" />
+          {hasNote && <span data-tone={noteTone}>{noteText}</span>}
           {action && (
             <Button variant={actionVariant} size="small" onClick={handleAction}>
               {actionLabel}
