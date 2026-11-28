@@ -1,5 +1,41 @@
 # Changelog
 
+## [2026.11.28.1201] - Wire Pipeline adapter cards to the Foundation balanced grid and served-value meter.
+Wire Pipeline adapter cards to the Foundation balanced grid and served-value meter.
+
+## [2026.11.28.1200] - Apply wide card spans only when selected tracks support them.
+Apply wide card spans only when selected tracks support them.
+
+## [2026.11.28.1199] - Keep wide card spans aligned with selected track count.
+Keep wide card spans aligned with selected track count.
+
+## [2026.11.28.1198] - Document current Synapse Foundation wiring and Fleet layout ownership
+Document current Synapse Foundation wiring and Fleet layout ownership
+
+Separate verified page wiring and outstanding parity from the historical mapping baseline.
+
+## [2026.11.28.1197] - Document how Foundation balances card rows
+Document how Foundation balances card rows
+Define container width, wide-card sizing, first consumers and checks separately from implementation evidence.
+
+## [2026.11.28.1196] - Apply balanced card tracks using Foundation container queries.
+Apply balanced card tracks using Foundation container queries.
+
+## [2026.11.28.1195] - Balance Foundation card rows by available container tracks.
+Balance Foundation card rows by available container tracks.
+
+## [2026.11.28.1194] - Document Portal scene ownership and the shared card balancing requirement separately from consumer adoption.
+Document Portal scene ownership and the shared card balancing requirement separately from consumer adoption.
+
+## [2026.11.28.1193] - Support separate nested Escape dismissal and reverse tabbing from a focused dialog panel.
+Support separate nested Escape dismissal and reverse tabbing from a focused dialog panel.
+
+## [2026.11.28.1192] - Expose the shared balanced layout for card collections.
+Expose the shared balanced layout for card collections.
+
+## [2026.11.28.1191] - Balance card rows by container width, with a five-track ceiling and optional wide cards.
+Balance card rows by container width, with a five-track ceiling and optional wide cards.
+
 ## [2026.11.28.1190] - Wire unavailable block copy to Foundation Button.
 Wire unavailable block copy to Foundation Button.
 
