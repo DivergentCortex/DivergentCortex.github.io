@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1088] - Keep captured adapter activity explicit
+Keep captured adapter activity explicit
+The fixture renders each captured activity without a display fallback.
+
 ## [2026.11.27.1087] - Mount the Panel and Tile preview in Foundation treatments
 Mount the Panel and Tile preview in Foundation treatments
 Keep the existing value-state gallery and its controls intact.
