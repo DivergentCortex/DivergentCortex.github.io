@@ -17,21 +17,22 @@ function columnsFor(items: Element[], capacity: number): number {
   for (let columns = capacity; columns > 1; columns -= 1) {
     let occupied = 0
     let cards = 0
-    const rows: number[] = []
+    const rows: { cards: number; occupied: number }[] = []
     for (const item of items) {
-      const span = columns >= 4 && item.getAttribute('data-size') === 'wide' ? 2 : 1
+      const span = item.getAttribute('data-size') === 'wide' ? 2 : 1
       if (occupied + span > columns) {
-        rows.push(cards)
+        rows.push({ cards, occupied })
         occupied = 0
         cards = 0
       }
       occupied += span
       cards += 1
     }
-    if (cards) rows.push(cards)
+    if (cards) rows.push({ cards, occupied })
     if (rows.length === 1 && occupied < columns) continue
-    const singletons = rows.filter(count => count === 1).length
-    const spread = Math.max(...rows) - Math.min(...rows)
+    const singletons = rows.filter(row => row.cards === 1 && row.occupied < columns).length
+    const widths = rows.map(row => row.occupied)
+    const spread = Math.max(...widths) - Math.min(...widths)
     if (singletons === 0 && spread <= 1) return columns
     if (singletons < bestSingletons || (singletons === bestSingletons && spread < bestSpread)) {
       best = columns
@@ -56,7 +57,7 @@ export function BalancedCardGrid({ children }: { children: ReactNode }) {
       const tracks = getComputedStyle(measure).gridTemplateColumns.trim().split(/\s+/).length
       const columns = columnsFor(Array.from(surface.children), tracks)
       surface.style.setProperty('--balanced-columns', String(columns))
-      surface.dataset.wideEnabled = columns >= 4 ? 'true' : 'false'
+      surface.dataset.wideEnabled = columns >= 2 ? 'true' : 'false'
     }
     const observer = new ResizeObserver(update)
     observer.observe(container)
