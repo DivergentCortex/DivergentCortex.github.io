@@ -23,6 +23,8 @@ Portal passes its configured doors, artwork and navigation callback to `ArtworkD
 
 Card collections have one layout requirement: Foundation chooses the tracks from the container width and the sizes of the items. Pages supply the items, not column counts or grid templates. At widths that support multiple cards per row, nine ordinary cards should form three rows of three or two rows of five and four, not six and three. A wide card consumes two tracks. At phone widths the cards can stack. Usage, Quotas, the adapters grid and Synapse Fleet are the first consumers to verify; this rule does not establish that they already use it.
 
+The Quotas provider group calls `BalancedCardGrid` and `ProviderQuotaCard`. The page passes each captured `used_percent` directly to Foundation `Meter`; an absent reading is not zero. The provider help and detail buttons retain their original callbacks. On the local build, all nine provider cards and all five Cap forensics panels opened their details at 1920, 1440, 1024 and 375 pixels. This check does not establish that the separate Cap forensics deck uses the shared grid.
+
 ## Publishing
 
 The GitHub Pages workflow assembles the site from the repository and deploys only when started manually. A push to `main` does not start it. The operator controls deployment. Source inspection establishes the workflow configuration, not the state of a deployed site.
