@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations | Axon</title>
+<link rel="stylesheet" href="../../../foundation/frontend/src/core/foundation.css">
+<script src="../../../support.js"></script>
+</head>
+<body class="cortex-links-plain">
+<x-dc>
+<x-import component-from-global-scope="cortex-app-shell" from="../../mockup/app-shell.js" root="../../../" site-config="../../config/site.json" current="axon" page="operations" hint-size="100%,100vh">
+<main style="max-width:1440px;margin:auto;padding:clamp(12px,2vw,28px);font-family:var(--cortex-font-sans)">
+<header class="cortex-panel"><h1>Axon</h1><p>Operations, policy checks and change records.</p><p class="cortex-well">No operations capture is available.</p></header>
+<section aria-label="Operation totals" style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{ metrics }}" as="metric"><div class="cortex-panel" style="flex:1 1 12rem"><strong>{{ metric }}</strong><p>Unavailable</p></div></sc-for>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Operations" class="cortex-panel" style="flex:2 1 32rem;min-width:0">
+<h2>Operations</h2><fieldset class="cortex-radio-group"><legend>Filter operations</legend>
+<sc-for list="{{ filters }}" as="filter"><label class="cortex-choice"><input type="radio" name="operations-filter" checked="{{ filter.selected }}" onChange="{{ filter.select }}"><span>{{ filter.label }}</span></label></sc-for>
+</fieldset><p class="cortex-well" role="status">{{ status }}</p>
+</section>
+<div style="flex:1 1 19rem;min-width:0">
+<section aria-label="Checks" class="cortex-panel"><h2>Checks</h2><ol><li>Identity</li><li>Task</li><li>Policy</li><li>Execution</li><li>Evidence</li></ol><p class="cortex-well">Per-operation checks and refusal counts require a capture.</p></section>
+<section aria-label="Change record" class="cortex-panel"><h2>Change record</h2><p class="cortex-well">No change record is available.</p></section>
+</div></div></main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'All' };
+  renderVals() {
+    const filter = this.state.filter;
+    return {
+      metrics: ['Operations today', 'Refused', 'Reported to Synapse', 'Files under reservation'],
+      filters: ['All', 'Allowed', 'Refused'].map(label => ({ label, selected: label === filter, select: () => this.setState({ filter: label }) })),
+      status: filter === 'All' ? 'No operations capture is available.' : 'No capture is available for ' + filter.toLowerCase() + ' operations.'
+    };
+  }
+}
+</script>
+</body>
+</html>
