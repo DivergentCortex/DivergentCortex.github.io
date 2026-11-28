@@ -1,4 +1,5 @@
 import helpConfig from '@palimpsest/help'
+import { Button } from '@/core/components/Button'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { ChartCanvas } from './ChartCanvas'
@@ -66,17 +67,10 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, 
           </RecessedWell>
         )}
         {onDeckInfo && (
-          <button
-            type="button"
-            className="cortex-button"
-            data-slot="button"
-            data-variant="quiet"
-            data-size="small"
-            onClick={onDeckInfo}
-            aria-label={`What ${title} shows and where it comes from`}
-          >
-            <span className="cortex-button__face">?</span>
-          </button>
+          <Button variant="quiet" size="small" onClick={onDeckInfo}
+            aria-label={`What ${title} shows and where it comes from`}>
+            ?
+          </Button>
         )}
       </div>
       <div className="palimpsest-deck-frame">
@@ -132,28 +126,13 @@ export function DeckSection({ title, meta, onDeckInfo, tiles, balanced = false, 
                         <span>example</span>
                       </RecessedWell>
                     )}
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
-                      onClick={t.onInfo}
-                      aria-label="What this card shows and how it is calculated"
-                    >
-                      <span className="cortex-button__face">?</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
-                      onClick={t.onOpen}
-                      title={t.help}
-                    >
-                      <span className="cortex-button__face">open</span>
-                    </button>
+                    <Button variant="quiet" size="small" onClick={t.onInfo}
+                      aria-label="What this card shows and how it is calculated">
+                      ?
+                    </Button>
+                    <Button variant="quiet" size="small" onClick={t.onOpen} title={t.help}>
+                      open
+                    </Button>
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
