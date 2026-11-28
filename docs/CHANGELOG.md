@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.28.1263] - Frame the Palimpsest detail dialog with the Foundation overview dialog
+Frame the Palimpsest detail dialog with the Foundation overview dialog
+
+The detail dialog's backdrop, panel, heading, help line and footer now use the Foundation overview dialog classes, with a new 1120px `detail` view, so its hand-set colours, gradient and shadow are gone. The heading stays in view while the body scrolls. Focus, Esc and Back still run through Foundation useModalLayer. The charts, ledger table and usage sections inside it are unchanged
+
 ## [2026.11.28.1262] - Draw every Palimpsest deck, headline and audit card on DataCard
 Draw every Palimpsest deck, headline and audit card on DataCard
 
