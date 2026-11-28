@@ -273,42 +273,18 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     </div>
                   )}
                   <div className="cortex-row__actions">
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
-                      onClick={toggle}
-                      title="Show the alert record details"
-                    >
-                      <span className="cortex-button__face">{isOpen ? 'Hide journal' : 'Show journal'}</span>
-                    </button>
+                    <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
+                      {isOpen ? 'Hide journal' : 'Show journal'}
+                    </Button>
                     <span style={{ flex: 1 }} />
                     {st !== 'resolved' && (
                       <>
-                        <button
-                          type="button"
-                          className="cortex-button"
-                          data-slot="button"
-                          data-variant="secondary"
-                          data-size="small"
-                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))}
-                          title="Mark as seen; it stays open"
-                        >
-                          <span className="cortex-button__face">Acknowledge</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="cortex-button"
-                          data-slot="button"
-                          data-variant="primary"
-                          data-size="small"
-                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'resolved' }))}
-                          title="Close this alert"
-                        >
-                          <span className="cortex-button__face">Resolve</span>
-                        </button>
+                        <Button variant="secondary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))} title="Mark as seen; it stays open">
+                          Acknowledge
+                        </Button>
+                        <Button variant="primary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'resolved' }))} title="Close this alert">
+                          Resolve
+                        </Button>
                       </>
                     )}
                   </div>
@@ -382,42 +358,18 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     </div>
                   )}
                   <div className="cortex-row__actions">
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
-                      onClick={toggle}
-                      title="Show the alert record details"
-                    >
-                      <span className="cortex-button__face">{isOpen ? 'Hide journal' : 'Show journal'}</span>
-                    </button>
+                    <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
+                      {isOpen ? 'Hide journal' : 'Show journal'}
+                    </Button>
                     <span style={{ flex: 1 }} />
                     {st !== 'resolved' && (
                       <>
-                        <button
-                          type="button"
-                          className="cortex-button"
-                          data-slot="button"
-                          data-variant="secondary"
-                          data-size="small"
-                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))}
-                          title="Mark as seen; it stays open"
-                        >
-                          <span className="cortex-button__face">Acknowledge</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="cortex-button"
-                          data-slot="button"
-                          data-variant="primary"
-                          data-size="small"
-                          onClick={() => setAlertState(prev => ({ ...prev, [id]: 'resolved' }))}
-                          title="Close this alert"
-                        >
-                          <span className="cortex-button__face">Resolve</span>
-                        </button>
+                        <Button variant="secondary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))} title="Mark as seen; it stays open">
+                          Acknowledge
+                        </Button>
+                        <Button variant="primary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'resolved' }))} title="Close this alert">
+                          Resolve
+                        </Button>
                       </>
                     )}
                   </div>
