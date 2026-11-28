@@ -551,23 +551,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                 {card.title}
               </span>
               <RecessedWell tone="warning" statusIcon="attention"><span>example</span></RecessedWell>
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={() => onOpenSource(`audit_${card.id}`)}
-                aria-label="What this audit shows and how it is counted"
-              >
-                <span className="cortex-button__face">?</span>
-              </button>
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
+              <Button variant="quiet" size="small" onClick={() => onOpenSource(`audit_${card.id}`)}
+                aria-label="What this audit shows and how it is counted">
+                ?
+              </Button>
+              <Button variant="quiet" size="small"
                 onClick={() =>
                   onOpenModal({
                     kind: 'fields',
@@ -585,10 +573,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                       unavailable: true,
                     },
                   })
-                }
-              >
-                <span className="cortex-button__face">open</span>
-              </button>
+                }>
+                open
+              </Button>
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
               <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '1.75rem', lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', color: card.color }}>
