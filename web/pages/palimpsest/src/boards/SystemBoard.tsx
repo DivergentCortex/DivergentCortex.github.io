@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Button } from '@/core/components/Button'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import helpConfig from '@palimpsest/help'
@@ -155,17 +156,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                 <span className="cortex-health__light" aria-hidden="true" />
                 <span className="cortex-health__label">{h.label}</span>
                 <span style={{ flex: 1 }} />
-                <button
-                  type="button"
-                  className="cortex-button"
-                  data-slot="button"
-                  data-variant="quiet"
-                  data-size="small"
-                  onClick={() => onOpenSource(h.id)}
-                  aria-label="What this health light measures"
-                >
-                  <span className="cortex-button__face">?</span>
-                </button>
+                <Button variant="quiet" size="small" onClick={() => onOpenSource(h.id)}
+                  aria-label="What this health light measures">
+                  ?
+                </Button>
               </div>
               <span className="cortex-health__value">{h.value}</span>
               <span className="cortex-health__note">{h.note}</span>
@@ -178,17 +172,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
             <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: 'var(--cortex-panel-ink)' }}>
               {strings.showcase.sections.alerts}
             </h2>
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('alerts')}
-              aria-label="What this section shows and where it comes from"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
+            <Button variant="quiet" size="small" onClick={() => onOpenSource('alerts')}
+              aria-label="What this section shows and where it comes from">
+              ?
+            </Button>
             <div role="radiogroup" aria-label="Alert status" data-segmented="true" className="cortex-radio-group">
               {(['open', 'resolved'] as const).map(tab => (
                 <label key={tab} className="cortex-choice">
@@ -446,17 +433,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
               {strings.showcase.sections.services}
             </h2>
             <span style={{ flex: 1 }} />
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('services')}
-              aria-label="What this section shows and where it comes from"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
+            <Button variant="quiet" size="small" onClick={() => onOpenSource('services')}
+              aria-label="What this section shows and where it comes from">
+              ?
+            </Button>
           </div>
           {componentRows.map((v, idx) => {
             const tone = toneForState(v.state)
