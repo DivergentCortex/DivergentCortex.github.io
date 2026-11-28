@@ -1,5 +1,43 @@
 # Changelog
 
+## [2026.11.28.1184] - Wire Portal to the Foundation artwork doorway scene
+Wire Portal to the Foundation artwork doorway scene
+Portal supplies the configured doorways, artwork and destination navigation. Foundation renders the scene and handles selection and departure.
+
+## [2026.11.28.1183] - Wire legacy deck card actions to Foundation Button.
+Wire legacy deck card actions to Foundation Button.
+
+## [2026.11.28.1182] - Wire deck help to Foundation Button.
+Wire deck help to Foundation Button.
+
+## [2026.11.28.1181] - Prepare Foundation buttons for Palimpsest deck controls.
+Prepare Foundation buttons for Palimpsest deck controls.
+
+## [2026.11.28.1180] - Keep the thread export conditional around Foundation Textarea
+Keep the thread export conditional around Foundation Textarea
+
+Close the export condition after the existing panel.
+
+## [2026.11.28.1179] - Wire the Synapse thread copy fallback to Foundation Textarea
+Wire the Synapse thread copy fallback to Foundation Textarea
+
+Keep the inline wrapper, readonly copy text, fallback message, and dismiss action.
+
+## [2026.11.28.1178] - Support an inline composer wrapper for readonly text exports.
+Support an inline composer wrapper for readonly text exports.
+
+## [2026.11.28.1177] - Extract the artwork doorway scene while leaving destinations and navigation with the consumer.
+Extract the artwork doorway scene while leaving destinations and navigation with the consumer.
+
+## [2026.11.28.1176] - Add the approved doorway scene styles to Foundation.
+Add the approved doorway scene styles to Foundation.
+
+## [2026.11.28.1175] - Wire token alert actions to Foundation Button.
+Wire token alert actions to Foundation Button.
+
+## [2026.11.28.1174] - Wire Claude alert actions to Foundation Button.
+Wire Claude alert actions to Foundation Button.
+
 ## [2026.11.28.1173] - Use Foundation buttons for System service actions.
 Use Foundation buttons for System service actions.
 
