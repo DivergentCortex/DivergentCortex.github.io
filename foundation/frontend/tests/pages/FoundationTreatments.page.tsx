@@ -8,6 +8,7 @@ import { MetricTile } from '../../src/core/components/MetricTile'
 import { Dialog } from '../../src/core/components/Dialog'
 import { AreaTrendDrillChart } from '../../src/core/charts/area-trend-drill/AreaTrendDrillChart'
 import '../../src/core/foundation.css'
+import { PanelTilePreview } from './PanelTilePreview'
 
 const rows = [
   { provider: 'Example A', local_dates: ['Day 1', 'Day 2', 'Day 3'], cost_usd_series: [1, 3, 2] },
@@ -55,6 +56,7 @@ function FoundationTreatments() {
       <RecessedWell tone="quiet">Example dialog content</RecessedWell>
       <ExampleChart />
     </Dialog>
+    <PanelTilePreview />
   </main>
 }
 
