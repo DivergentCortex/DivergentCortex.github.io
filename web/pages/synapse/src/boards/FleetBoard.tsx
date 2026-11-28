@@ -3,6 +3,7 @@ import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
+import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
 import '../styles/fleet.css'
@@ -103,7 +104,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
           <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
           {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
-          <span className="cortex-fleet-card__context" aria-label="Context reading unavailable"><span className="cortex-meter" aria-hidden="true" /><span>{NOT_REPORTED_TEXT}</span></span>
+          <span className="cortex-fleet-card__context"><Meter label="Context reading unavailable" /><span>{NOT_REPORTED_TEXT}</span></span>
         </button>
       </article>})}
     </div>
