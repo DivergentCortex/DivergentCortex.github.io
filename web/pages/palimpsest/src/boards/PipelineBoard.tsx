@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
@@ -460,7 +462,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           <span className="cortex-row__title">Documents</span>
           <span className="cortex-row-bar__line">whole files, captured by content hash</span>
         </div>
-        <div className="cortex-health-grid">
+        <BalancedCardGrid>
           {adapterRows.map(r => {
             const tone = r.adapter_state === 'failing' ? 'critical' : r.freshness !== 'current' ? 'warning' : 'ok'
             const pctText = r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED
@@ -468,7 +470,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               ? `${formatCount(r.files_done)} / ${formatCount(r.files_discovered)} files`
               : NOT_REPORTED
             return (
-              <div key={r.source} className="cortex-health" data-tone={tone}>
+              <BalancedCardGridItem key={r.source} className="cortex-health" data-tone={tone}>
                 <span className="cortex-health__top">
                   <span className="cortex-health__light" aria-hidden="true" />
                   <span className="cortex-health__label">{r.source}</span>
@@ -480,9 +482,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   </Button>
                 </span>
                 <span className="cortex-health__value" style={{ fontSize: '1.125rem' }}>{pctText}</span>
-                <span className="cortex-meter" role="meter" aria-label={`${r.source} sweep progress`}>
-                  <span className="cortex-meter__fill" style={{ inlineSize: r.percent_done != null ? `${r.percent_done}%` : '0%' }} />
-                </span>
+                <Meter percent={r.percent_done} label={`${r.source} sweep progress`} />
                 <span className="cortex-health__note">{filesText}</span>
                 <span style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
                   <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
@@ -510,10 +510,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     open
                   </Button>
                 </span>
-              </div>
+              </BalancedCardGridItem>
             )
           })}
-        </div>
+        </BalancedCardGrid>
       </section>
 
       <DeckSection
