@@ -413,7 +413,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
 
   return (
     <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '1560px', width: '100%' }}>
+      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>
         <header style={{ display: 'flex', alignItems: 'flex-end', gap: '12px 20px', flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 420px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description} />

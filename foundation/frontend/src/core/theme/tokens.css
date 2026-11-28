@@ -222,6 +222,7 @@
   --cortex-chart-flow-height: clamp(calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)), 40cqi, calc(var(--cortex-gauge-height) * 2));
   --cortex-card-loading-height: 180px;
   --cortex-shell-header-height: 64px;
+  --cortex-shell-content-width: 100%;
   --cortex-textarea-height: 128px;
   --cortex-motion-fast: 160ms;
   --cortex-motion-control: 260ms;

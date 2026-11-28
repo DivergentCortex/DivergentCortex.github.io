@@ -35,6 +35,7 @@
 .cortex-metric-pill[data-value-state='warning'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
 .cortex-metric-pill[data-value-state='critical'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-critical); }
 .cortex-metric-pill[data-value-state='missing'] { background: transparent; box-shadow: none; outline: var(--cortex-hairline) dashed var(--cortex-steel-bright); outline-offset: calc(-1 * var(--cortex-hairline)); }
+.cortex-metric-pill > :not([aria-hidden='true']):not(.cortex-metric-pill__tip) { min-inline-size: 0; overflow-wrap: anywhere; }
 .cortex-metric-pill .cv-icon,
 .cortex-metric-pill .cv-status { pointer-events: none; flex: none; }
 .cortex-metric-pill[data-icon-only] { justify-content: center; flex: none; cursor: help; }
