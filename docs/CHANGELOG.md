@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1087] - Mount the Panel and Tile preview in Foundation treatments
+Mount the Panel and Tile preview in Foundation treatments
+Keep the existing value-state gallery and its controls intact.
+
 ## [2026.11.27.1086] - Add the Panel and Tile fixture specimens
 Add the Panel and Tile fixture specimens
 Transcribe the operator's captured readings and reuse Foundation controls in the test-only prototype.
