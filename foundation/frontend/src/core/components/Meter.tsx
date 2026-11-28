@@ -4,7 +4,7 @@ import './Meter.css'
 
 interface MeterProps {
   /** A served percentage, 0 to 100. */
-  percent: number | null
+  percent?: number | null
   fillColor?: string
   /** A second served percentage drawn as a tick on the track, e.g. the highest the value has been. */
   mark?: number | null
@@ -15,7 +15,7 @@ interface MeterProps {
 }
 
 /** A served percentage as a filled track. The track only draws the number; it sets no thresholds of its own. */
-export function Meter({ percent, mark = null, label, tone, fillColor }: MeterProps) {
+export function Meter({ percent = null, mark = null, label, tone, fillColor }: MeterProps) {
   return (
     <span className="cortex-meter" role={percent === null ? 'img' : 'meter'} aria-label={label} aria-valuemin={percent === null ? undefined : 0} aria-valuemax={percent === null ? undefined : 100} aria-valuenow={percent ?? undefined}>
       <span className="cortex-meter__fill" data-tone={tone} style={{ '--meter': `${percent ?? 0}%`, background: fillColor } as CSSProperties} />
