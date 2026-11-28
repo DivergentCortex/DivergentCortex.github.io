@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Button } from '@/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { useModalLayer } from '../../../../../foundation/frontend/src/core/components/useModalLayer'
@@ -177,9 +178,9 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {canBack && (
-                <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={onBack}>
-                  <span className="cortex-button__face">‹ {backLabel}</span>
-                </button>
+                <Button variant="quiet" size="small" onClick={onBack}>
+                  ‹ {backLabel}
+                </Button>
               )}
               <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', lineHeight: 1.25, color: '#ECE6FF', overflowWrap: 'anywhere' }}>
                 {spec.title}
@@ -197,18 +198,9 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
                 </RecessedWell>
               )}
             </div>
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={closeOrBack}
-              aria-label="Close"
-              title="Close (Esc)"
-            >
-              <span className="cortex-button__face">Close</span>
-            </button>
+            <Button variant="quiet" size="small" onClick={closeOrBack} aria-label="Close" title="Close (Esc)">
+              Close
+            </Button>
           </div>
           <p
             className="cortex-well"
@@ -279,7 +271,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
                     boxShadow: row.stripe,
                   }}
                 >
-                  {row.detail && <button type="button" className="cortex-button" data-variant="quiet" data-size="small" onClick={() => row.detail && onDrill(row.detail)}><span className="cortex-button__face">open detail</span></button>}
+                  {row.detail && <Button variant="quiet" size="small" onClick={() => row.detail && onDrill(row.detail)}>open detail</Button>}
                   {row.cells.map((cell, cellIdx) => (
                     <span
                       key={`${spec.sig}-cell-${rowIdx}-${cellIdx}`}
@@ -358,9 +350,9 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           <span style={{ flex: 1 }} />
           {hasNote && <span style={{ color: noteColor }}>{noteText}</span>}
           {action && (
-            <button type="button" className="cortex-button" data-slot="button" data-variant={actionVariant} data-size="small" onClick={handleAction}>
-              <span className="cortex-button__face">{actionLabel}</span>
-            </button>
+            <Button variant={actionVariant} size="small" onClick={handleAction}>
+              {actionLabel}
+            </Button>
           )}
         </div>
       </div>
