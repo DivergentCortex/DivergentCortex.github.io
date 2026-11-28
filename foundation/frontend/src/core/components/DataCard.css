@@ -1,3 +1,18 @@
+.cortex-data-card-evidence-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cortex-space-xs);
+}
+.cortex-data-card-reading-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--cortex-stripe) var(--cortex-space-sm);
+  min-width: 0;
+}
+.cortex-data-card-reading-row > :not([data-label='card-reading']) { flex: 1 1 140px; }
+
 /* The hairline inset keeps the reading aligned without drawing a perimeter border. */
 [data-card-treatment='data'] { padding: var(--cortex-hairline); }
 @media (prefers-contrast: more), (forced-colors: active) {
