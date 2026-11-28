@@ -1,5 +1,70 @@
 # Changelog
 
+## [2026.11.28.1250] - Use shared data cards for every Usage panel.
+Use shared data cards for every Usage panel.
+
+## [2026.11.28.1249] - Preserve Usage card notes and statistics in shared card slots.
+Preserve Usage card notes and statistics in shared card slots.
+
+## [2026.11.28.1248] - Prepare Usage cards to render shared statistic rows.
+Prepare Usage cards to render shared statistic rows.
+
+## [2026.11.28.1247] - Limit dense wide-card sizing to intermediate containers.
+Limit dense wide-card sizing to intermediate containers.
+
+## [2026.11.28.1246] - Balance wide-card groups with responsive track sizing.
+Balance wide-card groups with responsive track sizing.
+
+## [2026.11.28.1245] - Enable wide card spans at two-column container widths.
+Enable wide card spans at two-column container widths.
+
+## [2026.11.28.1244] - Allow wide cards to fill two-column groups.
+Allow wide cards to fill two-column groups.
+
+## [2026.11.28.1243] - Keep the contrast-specific zero-padding rule at matching specificity.
+Keep the contrast-specific zero-padding rule at matching specificity.
+
+## [2026.11.28.1242] - Count intentional wide cards as filled grid rows.
+Count intentional wide cards as filled grid rows.
+
+## [2026.11.28.1241] - Document the Axon Operations entry and the controls that depend on captured records.
+Document the Axon Operations entry and the controls that depend on captured records.
+
+## [2026.11.28.1240] - Lighten the shared DataCard surface without changing bare panels or high-contrast backgrounds.
+Lighten the shared DataCard surface without changing bare panels or high-contrast backgrounds.
+
+## [2026.11.28.1239] - Expose DataCardStatsGrid for ordered stats wells inside DataCard.
+Expose DataCardStatsGrid for ordered stats wells inside DataCard.
+
+## [2026.11.28.1238] - Stack DataCard stats wells when the card body is narrow.
+Stack DataCard stats wells when the card body is narrow.
+
+## [2026.11.28.1237] - Add the static Axon Operations entry with selectable filters and explicit unavailable states for uncaptured data.
+Add the static Axon Operations entry with selectable filters and explicit unavailable states for uncaptured data.
+
+## [2026.11.28.1236] - Use compact Foundation grid items for Usage headlines.
+Use compact Foundation grid items for Usage headlines.
+
+## [2026.11.28.1235] - Size compact grid groups for compact card contents.
+Size compact grid groups for compact card contents.
+
+## [2026.11.28.1234] - Add a compact size to shared balanced grid items.
+Add a compact size to shared balanced grid items.
+
+## [2026.11.28.1233] - Record the release of the Foundation wiring steps
+Record the release of the Foundation wiring steps
+
+The build-order table distinguishes authorization from implementation. The live-mode runtime step remains optional, and all prerequisites and proof requirements stay in place.
+
+## [2026.11.28.1232] - Complete the shared Usage headline grid composition.
+Complete the shared Usage headline grid composition.
+
+## [2026.11.28.1231] - Connect the Usage headline cards to the Foundation grid.
+Connect the Usage headline cards to the Foundation grid.
+
+## [2026.11.28.1230] - Prepare the Usage headline grid to use the shared Foundation layout.
+Prepare the Usage headline grid to use the shared Foundation layout.
+
 ## [2026.11.28.1229] - Record the shared textarea used by Synapse task specification drafts
 Record the shared textarea used by Synapse task specification drafts
 
