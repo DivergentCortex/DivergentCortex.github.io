@@ -1,7 +1,9 @@
 import { useMemo } from 'react'
 import { Button } from '@/core/components/Button'
 import { Meter } from '@/core/components/Meter'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
+import { BalancedCardGrid } from '@/core/layout/BalancedCardGrid'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
@@ -432,7 +434,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
             ?
           </Button>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+        <BalancedCardGrid>
           {providerRows.length === 0 ? (
             <div
               className="cortex-panel"
@@ -454,68 +456,33 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
               const isOk = row.state === 'open' && !row.is_observation_stale
               const seal = row.state ?? NOT_REPORTED
               return (
-                <div
+                <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
-                  className="palimpsest-provider-card cortex-panel"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
-                    padding: '12px 14px 14px 16px',
-                    borderRadius: '3px',
-                    color: 'inherit',
-                    boxShadow: `0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06), inset 0 2px 0 ${edge}`,
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--cortex-space-xs)' }}>
-                    <span style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere', fontFamily: 'var(--cortex-font-display)', fontSize: 'var(--cortex-text-heading)', lineHeight: 1.2, color: '#ECE6FF' }}>
-                      {row.provider ?? NOT_REPORTED}
-                    </span>
-                    <RecessedWell
-                      tone={isOk ? 'ok' : 'warning'}
-                      statusIcon={isOk ? 'working' : 'attention'}
-                      iconSize={12}
-                      tooltip={wellTips.status}
-                      ariaLabel={`${seal}. ${wellTips.status ?? ''}`}
-                    >
-                      <span>{seal}</span>
-                    </RecessedWell>
-                    <Button variant="quiet" size="small"
-                      onClick={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
-                      aria-label="What this provider card shows">
-                      ?
-                    </Button>
-                    <Button variant="quiet" size="small" onClick={() => openProviderTable(row)}>
-                      open
-                    </Button>
-                  </span>
-                  <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: 'var(--cortex-steel)' }}>
-                    {row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}
-                  </span>
-                  <span style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <span style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 8px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem' }}>
-                      <span style={{ flex: '1 1 130px', minWidth: 0, overflowWrap: 'anywhere', color: '#ADA9C4' }}>
-                        {row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '6px', flexShrink: 0, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
-                        <span style={{ fontSize: '1rem', fontVariantNumeric: 'tabular-nums', color: sv.c }}>
-                          {formatPercent(row.used_percent)}
-                        </span>
-                        <span style={{ color: 'var(--cortex-steel)' }}>used</span>
-                      </span>
-                    </span>
-                    <Meter percent={row.used_percent} fillColor={sv.f}
-                      label={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED} />
-                    <RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
-                      <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
-                    </RecessedWell>
-                  </span>
-                  <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.6875rem', color: '#C4A8FF' }}>detail ›</span>
-                </div>
+                  className="palimpsest-provider-card"
+                  identity={row.provider ?? NOT_REPORTED}
+                  status={<RecessedWell tone={isOk ? 'ok' : 'warning'} statusIcon={isOk ? 'working' : 'attention'}
+                    iconSize={12} tooltip={wellTips.status} ariaLabel={`${seal}. ${wellTips.status ?? ''}`}>
+                    <span>{seal}</span>
+                  </RecessedWell>}
+                  actions={<>
+                    <Button variant="quiet" size="small" onClick={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
+                      aria-label="What this provider card shows">?</Button>
+                    <Button variant="quiet" size="small" onClick={() => openProviderTable(row)}>open</Button>
+                  </>}
+                  source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
+                  bucket={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}
+                  value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} readingColor={sv.c}
+                  meter={<Meter percent={row.used_percent} fillColor={sv.f}
+                    label={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED} />}
+                  reset={<RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
+                    <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
+                  </RecessedWell>}
+                  footer="detail ›"
+                />
               )
             })
           )}
-        </div>
+        </BalancedCardGrid>
         <div
           className="cortex-well"
           style={{
