@@ -1,9 +1,14 @@
-import type { ReactNode, RefObject } from 'react'
+import { useRef, type ReactNode, type RefObject } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
 import { Button } from './Button'
 import './Dialog.css'
 
 export interface DialogProps {
+  layout?: 'standard' | 'custom'
+  dismissOnBackdrop?: boolean
+  dismissOnEscape?: boolean
+  overlayClassName?: string
+  contentInOverlay?: boolean
   open: boolean
   onClose: () => void
   title: string
@@ -15,7 +20,37 @@ export interface DialogProps {
   children: ReactNode
 }
 
-export function Dialog({ open, onClose, title, titleAccessory, description, returnFocus, className, closeLabel = 'Close', children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, className, closeLabel = 'Close', children }: DialogProps) {
+  const opener = useRef<HTMLElement | null>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  if (layout === 'custom') {
+    const content = (
+      <Primitive.Content ref={panel} className={['cortex-dialog', className].filter(Boolean).join(' ')}
+        aria-label={title} aria-labelledby={undefined} aria-describedby={undefined} tabIndex={-1}
+        onOpenAutoFocus={event => {
+          event.preventDefault()
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+          panel.current?.focus({ preventScroll: true })
+        }}
+        onCloseAutoFocus={event => {
+          event.preventDefault()
+          const target = returnFocus?.current ?? opener.current
+          if (target?.isConnected) target.focus({ preventScroll: true })
+        }}
+        onPointerDownOutside={event => event.preventDefault()}
+        onEscapeKeyDown={event => { event.preventDefault(); if (dismissOnEscape) onClose() }}>
+        <Primitive.Title hidden>{title}</Primitive.Title>
+        {children}
+      </Primitive.Content>
+    )
+    return <Primitive.Root open={open}>
+      <Primitive.Overlay className={['cortex-dialog-overlay', overlayClassName].filter(Boolean).join(' ')}
+        onClick={event => { if (dismissOnBackdrop && event.target === event.currentTarget) onClose() }}>
+        {contentInOverlay && content}
+      </Primitive.Overlay>
+      {!contentInOverlay && content}
+    </Primitive.Root>
+  }
   return (
     <Primitive.Root open={open} onOpenChange={value => { if (!value) onClose() }}>
       <Primitive.Portal>

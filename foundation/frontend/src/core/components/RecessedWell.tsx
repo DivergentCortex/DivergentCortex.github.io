@@ -49,7 +49,8 @@ export function RecessedWell({
   style,
   children,
 }: RecessedWellProps) {
-  const valueState = suppliedValueState && children == null ? 'missing' : suppliedValueState
+  const missingValue = (!iconOnly && children === null) || (suppliedValueState !== undefined && children == null)
+  const valueState = missingValue ? 'missing' : suppliedValueState
   const tipId = useId()
   const classes = ['cortex-metric-pill', `cortex-tone--${tone}`, className].filter(Boolean).join(' ')
   const stateIcons: Partial<Record<ValueState, StatusKey>> = { good: 'completed', warning: 'attention', critical: 'blocked' }
