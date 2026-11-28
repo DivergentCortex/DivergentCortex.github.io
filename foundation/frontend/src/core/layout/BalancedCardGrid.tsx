@@ -10,24 +10,36 @@ export function BalancedCardGridItem({ size = 'normal', ...props }: BalancedCard
 }
 
 function columnsFor(items: Element[], capacity: number): number {
+  if (items.length < 2) return 1
+  let best = 1
+  let bestSingletons = Infinity
+  let bestSpread = Infinity
   for (let columns = capacity; columns > 1; columns -= 1) {
     let occupied = 0
     let cards = 0
-    let valid = true
+    const rows: number[] = []
     for (const item of items) {
       const span = columns >= 4 && item.getAttribute('data-size') === 'wide' ? 2 : 1
       if (occupied + span > columns) {
-        if (cards === 1) valid = false
+        rows.push(cards)
         occupied = 0
         cards = 0
       }
       occupied += span
       cards += 1
     }
-    if (cards === 1 && items.length > 1) valid = false
-    if (valid) return columns
+    if (cards) rows.push(cards)
+    if (rows.length === 1 && occupied < columns) continue
+    const singletons = rows.filter(count => count === 1).length
+    const spread = Math.max(...rows) - Math.min(...rows)
+    if (singletons === 0 && spread <= 1) return columns
+    if (singletons < bestSingletons || (singletons === bestSingletons && spread < bestSpread)) {
+      best = columns
+      bestSingletons = singletons
+      bestSpread = spread
+    }
   }
-  return 1
+  return best
 }
 
 export function BalancedCardGrid({ children }: { children: ReactNode }) {

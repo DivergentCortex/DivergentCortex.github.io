@@ -16,6 +16,11 @@
   gap: var(--cortex-space-sm);
 }
 .cortex-balanced-card-grid > * {
+  display: flex;
+  min-inline-size: 0;
+}
+.cortex-balanced-card-grid > * > * {
+  flex: 1 1 auto;
   min-inline-size: 0;
 }
 @container balanced-cards (min-width: 37rem) {
@@ -23,7 +28,7 @@
     grid-template-columns: repeat(auto-fill, minmax(18.125rem, 1fr));
   }
 }
-@container balanced-cards (min-width: 74.75rem) {
+@container balanced-cards (min-width: 74rem) {
   .cortex-balanced-card-grid[data-wide-enabled='true'] > [data-size='wide'] {
     grid-column: span 2;
   }
