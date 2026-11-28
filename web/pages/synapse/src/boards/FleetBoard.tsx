@@ -4,6 +4,7 @@ import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
 import '../styles/fleet.css'
@@ -92,10 +93,11 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
     {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
-    <div className="cortex-overview__grid">
+    <BalancedCardGrid>
       {group.items.map(item => {
         const providerKey = providerIconKey(item.model_provider)
-        return <article className="cortex-fleet-card" key={item.agent_id} data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
+        return <BalancedCardGridItem key={item.agent_id} size="normal">
+        <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
@@ -106,8 +108,9 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
           {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
           <span className="cortex-fleet-card__context"><Meter label="Context reading unavailable" /><span>{NOT_REPORTED_TEXT}</span></span>
         </button>
-      </article>})}
-    </div>
+        </article>
+      </BalancedCardGridItem>})}
+    </BalancedCardGrid>
     </section>)}
     </div>
     {!online && view === undefined && <p className="cortex-overview__empty">No roster response is supplied for this selection.</p>}
