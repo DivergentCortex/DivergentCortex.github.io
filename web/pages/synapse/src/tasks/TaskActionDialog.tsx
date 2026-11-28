@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Dialog } from '../../../../../foundation/frontend/src/core/components/Dialog'
 import '../styles/tasks.css'
 import type { RosterAgent } from './types'
 import { statusText, taskLabels } from './taskPresentation'
@@ -7,7 +8,6 @@ import type { TaskActionInput, TaskActionMode } from './useShowcaseTasks'
 
 const dialogTitles: Record<TaskActionMode, string> = { reconcile: 'Status', reassign: 'Reassign', release: 'Release claim', remove: 'Remove' }
 const modeNotes: Record<TaskActionMode, string> = { reconcile: taskLabels.status_note, reassign: taskLabels.reassign_note, release: taskLabels.release_note, remove: taskLabels.remove_note }
-const focusable = 'button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex="0"]'
 
 interface TaskActionDialogProps {
   mode: TaskActionMode
@@ -16,25 +16,19 @@ interface TaskActionDialogProps {
   assignees: readonly RosterAgent[]
   onApply: (input: TaskActionInput) => void
   onClose: () => void
+  onEscapeDismiss: () => void
 }
 
 /** The mockup's status, reassign, release and remove dialog; its result is a showcase action. */
-export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply, onClose }: TaskActionDialogProps) {
+export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply, onClose, onEscapeDismiss }: TaskActionDialogProps) {
   const [reason, setReason] = useState('')
   const [status, setStatus] = useState(taskLabels.status_options[0].id)
   const [owner_id, setOwnerId] = useState('')
   const [armed, setArmed] = useState(false)
   const [note, setNote] = useState('')
-  const dialog = useRef<HTMLDivElement>(null)
   const reasonField = useRef<HTMLTextAreaElement>(null)
   const idLabel = ids.map(id => `#${id}`).join(', ')
   const subject = ids.length === 1 ? `#${ids[0]}` : String(ids.length)
-
-  useEffect(() => {
-    const opener = document.activeElement
-    dialog.current?.focus()
-    return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus() }
-  }, [])
 
   function apply() {
     const trimmed = reason.trim()
@@ -44,22 +38,13 @@ export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply,
     onApply({ mode, ids, reason: trimmed, status, owner_id })
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); return }
-    if (event.key !== 'Tab') return
-    const items = [...event.currentTarget.querySelectorAll<HTMLElement>(focusable)]
-    const first = items[0]
-    const last = items[items.length - 1]
-    if (event.shiftKey && (document.activeElement === first || document.activeElement === event.currentTarget)) { event.preventDefault(); last?.focus() }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
-  }
-
   const isError = note === taskLabels.reason_required || note === taskLabels.choose_owner
   const noteTone = armed ? 'var(--cortex-status-critical-bright)' : isError ? 'var(--cortex-status-warning)' : 'var(--cortex-steel)'
   const sendLabel = { reconcile: `Set ${subject} to ${statusText(status)}`, reassign: `Reassign ${subject}`, release: `Release ${subject}`, remove: armed ? `Confirm remove ${subject}` : `Remove ${subject}` }[mode]
 
-  return <div className="cortex-dialog-overlay cortex-task-action__overlay" onClick={onClose}>
-    <div ref={dialog} className="cortex-dialog cortex-task-action__dialog" role="dialog" aria-modal="true" aria-labelledby="task-action-title" tabIndex={-1} onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
+  return <Dialog open layout="custom" contentInOverlay wrapFromPanel title={dialogTitles[mode]}
+    className="cortex-task-action__dialog" overlayClassName="cortex-task-action__overlay"
+    onClose={onClose} onEscapeDismiss={onEscapeDismiss}>
       <div className="cortex-dialog-heading cortex-task-action__heading">
         <div><span className="cortex-task-action__eyebrow">{taskLabels.action_impact}</span><h2 id="task-action-title">{dialogTitles[mode]}</h2></div>
         <Button variant="quiet" size="small" onClick={onClose} aria-label={taskLabels.action_close}>×</Button>
@@ -86,6 +71,5 @@ export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply,
         <Button variant="quiet" size="small" onClick={onClose}>{taskLabels.action_cancel}</Button>
         <Button variant={mode === 'remove' ? 'consequential' : 'primary'} size="small" onClick={apply}>{sendLabel}</Button>
       </div>
-    </div>
-  </div>
+  </Dialog>
 }

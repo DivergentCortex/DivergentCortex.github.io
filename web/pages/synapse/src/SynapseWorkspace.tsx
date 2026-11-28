@@ -69,6 +69,7 @@ export function SynapseWorkspace() {
   const threads = useThreadSelection(copyProjection)
   const dialog = useRespondDialog()
   const shown = threadViews[messageViewKey(threads.filter, threads.order, project_path, threads.topic)]
+  function closeOverview() { setModal(null); setTask(null) }
   function openPage(id: string) {
     if (id === 'watch') { setModal(null); return }
     if (id === 'fleet') { setFleetScope(null); setFleetAgent(null) }
@@ -122,14 +123,14 @@ export function SynapseWorkspace() {
           dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.synapse-threads__topic-chip'))
         }} />}
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
-        onClose={() => { setModal(null); setTask(null) }}
+        onClose={closeOverview}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
         subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
-        {modal === 'tasks' && <TaskBoard initialTask={task} />}
+        {modal === 'tasks' && <TaskBoard initialTask={task} onClose={closeOverview} />}
         {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
         {modal === 'performance' && <PerformanceBoard />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
