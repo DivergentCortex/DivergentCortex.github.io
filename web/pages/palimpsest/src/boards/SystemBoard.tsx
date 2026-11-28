@@ -468,12 +468,9 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                       </RecessedWell>
                     ))}
                     <span style={{ flex: 1 }} />
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="quiet"
-                      data-size="small"
+                    <Button
+                      variant="quiet"
+                      size="small"
                       onClick={() =>
                         onOpenModal({
                           kind: 'fields',
@@ -493,30 +490,24 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                       }
                       title="Open the last 100 events from this service"
                     >
-                      <span className="cortex-button__face">Log</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="consequential"
-                      data-size="small"
+                      Log
+                    </Button>
+                    <Button
+                      variant="consequential"
+                      size="small"
                       onClick={() => setSvcArm(restartArmed ? null : { name: key, act: 'restart' })}
                       title="Restart. Click again to confirm."
                     >
-                      <span className="cortex-button__face">{restartArmed ? 'Confirm restart' : 'Restart'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cortex-button"
-                      data-slot="button"
-                      data-variant="destructive"
-                      data-size="small"
+                      {restartArmed ? 'Confirm restart' : 'Restart'}
+                    </Button>
+                    <Button
+                      variant="destructive"
+                      size="small"
                       onClick={() => setSvcArm(stopArmed ? null : { name: key, act: 'stop' })}
                       title="Stop. Click again to confirm."
                     >
-                      <span className="cortex-button__face">{stopArmed ? 'Confirm stop' : 'Stop'}</span>
-                    </button>
+                      {stopArmed ? 'Confirm stop' : 'Stop'}
+                    </Button>
                   </div>
                 </div>
               </article>
