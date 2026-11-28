@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Well } from '../../../../../foundation/frontend/src/core/components/Surface'
 import '../styles/tasks.css'
@@ -38,7 +39,7 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
       <Well className="synapse-tasks__search" style={{ padding: '0 var(--cortex-space-sm)' }}>
         <span aria-hidden="true" className="synapse-tasks__search-mark">⌕</span>
-        <input id="synapse-task-search" className="cortex-input" data-slot="input" data-compact="true" value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
+        <Input id="synapse-task-search" compact value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
       </Well>
       <Button variant="quiet" size="small" onClick={onTickShown} title="Tick every task in this view">{allShownTicked ? 'untick shown' : 'tick shown'}</Button>
     </div>

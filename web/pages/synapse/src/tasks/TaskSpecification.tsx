@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import '../styles/tasks.css'
 import type { SpecificationEdit } from './useShowcaseTasks'
 
@@ -41,12 +42,12 @@ export function TaskSpecification({ revision, specification, onRevise }: TaskSpe
       </div>
     </>}
     {draft && <>
-      <EditField label="title"><input className="cortex-input" data-slot="input" data-compact="true" value={draft.title} onChange={event => edit('title')(event.target.value)} /></EditField>
+      <EditField label="title"><Input compact value={draft.title} onChange={event => edit('title')(event.target.value)} /></EditField>
       <EditField label="description and acceptance criteria"><span className="cortex-composer" data-compact="true"><textarea className="cortex-textarea" data-slot="textarea" rows={7} value={draft.description} onChange={event => edit('description')(event.target.value)} /></span></EditField>
       <div className="synapse-tasks__edit-grid">
-        <EditField label="artifact path"><input className="cortex-input" data-slot="input" data-compact="true" value={draft.artifact_path} onChange={event => edit('artifact_path')(event.target.value)} /></EditField>
+        <EditField label="artifact path"><Input compact value={draft.artifact_path} onChange={event => edit('artifact_path')(event.target.value)} /></EditField>
         <EditField label="change kind"><select className="cortex-select" data-compact="true" value={draft.change_kind} onChange={event => edit('change_kind')(event.target.value)}>{kinds.map(kind => <option key={kind} value={kind}>{kind}</option>)}</select></EditField>
-        <EditField label="test evidence"><input className="cortex-input" data-slot="input" data-compact="true" value={draft.test_evidence} onChange={event => edit('test_evidence')(event.target.value)} /></EditField>
+        <EditField label="test evidence"><Input compact value={draft.test_evidence} onChange={event => edit('test_evidence')(event.target.value)} /></EditField>
       </div>
       <div className="synapse-tasks__edit-actions">
         <span className="synapse-tasks__section-note">{revision} stays in the ledger unchanged.</span>

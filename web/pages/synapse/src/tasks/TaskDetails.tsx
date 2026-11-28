@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import '../styles/tasks.css'
 import { readTaskLanes } from './readers/taskLanesReader'
 import type { TaskRow } from './types'
@@ -51,7 +52,7 @@ export function TaskDetails({ task, onSaveMeta }: TaskDetailsProps) {
     </div>
     {draft && <div className="synapse-tasks__edit-grid">
       <label className="synapse-tasks__edit-field">lane<select className="cortex-select" data-compact="true" value={draft.lane} onChange={event => setDraft({ ...draft, lane: event.target.value })}><option value="">none</option>{laneChoices.map(lane => <option key={lane} value={lane}>{lane}</option>)}</select></label>
-      <label className="synapse-tasks__edit-field">milestone<input className="cortex-input" data-slot="input" data-compact="true" value={draft.milestone} onChange={event => setDraft({ ...draft, milestone: event.target.value })} /></label>
+      <label className="synapse-tasks__edit-field">milestone<Input compact value={draft.milestone} onChange={event => setDraft({ ...draft, milestone: event.target.value })} /></label>
       <Button variant="quiet" size="small" onClick={() => setDraft(null)}>Cancel</Button>
       <Button variant="primary" size="small" onClick={() => { onSaveMeta(draft.lane, draft.milestone.trim()); setDraft(null) }} title="Saves without creating a revision">Save</Button>
     </div>}
