@@ -63,8 +63,9 @@ export function ArtworkDoorScene({ doors, artwork, onNavigate }: ArtworkDoorScen
       if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const controller = new AbortController()
+    window.addEventListener('keydown', onKey, { signal: controller.signal })
+    return () => controller.abort()
   }, [entering, step])
 
   useEffect(() => () => {
