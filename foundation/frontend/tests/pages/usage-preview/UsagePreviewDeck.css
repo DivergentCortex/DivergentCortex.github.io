@@ -1,6 +1,7 @@
-.usage-preview-card {
-  border: var(--cortex-hairline) solid color-mix(in oklch, var(--cortex-control-edge), transparent 65%);
-  background-color: var(--cortex-surface);
+/* Keep the card contents in place without a resting perimeter border. */
+.usage-preview-card { padding: var(--cortex-hairline); }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .usage-preview-card { padding: 0; }
 }
 .usage-preview-card > .cortex-card__head {
   display: grid;
