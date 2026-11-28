@@ -157,17 +157,10 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               <span>corpus coverage · {formatCount(coverageEnvelope?.returned)} lanes</span>
             </RecessedWell>
             <span style={{ flex: 1 }} />
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('count_conversations')}
-              aria-label="What corpus coverage shows and where it comes from"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
+            <Button variant="quiet" size="small" onClick={() => onOpenSource('count_conversations')}
+              aria-label="What corpus coverage shows and where it comes from">
+              ?
+            </Button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 'var(--cortex-space-sm)' }}>
             {coverageRows.map(lane => (
@@ -241,48 +234,24 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               }}
             />
             {query.length > 0 && (
-              <button
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                onClick={() => setQuery('')}
-                aria-label="Clear search"
-                data-icon-only=""
-              >
-                <span className="cortex-button__face">✕</span>
-              </button>
+              <Button variant="quiet" size="small" iconOnly onClick={() => setQuery('')} aria-label="Clear search">
+                ✕
+              </Button>
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
             <span className="cortex-row__title" style={{ flex: 1, fontSize: '0.8125rem' }}>Conversations</span>
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('convs')}
-              aria-label="Where the conversation list comes from"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
+            <Button variant="quiet" size="small" onClick={() => onOpenSource('convs')}
+              aria-label="Where the conversation list comes from">
+              ?
+            </Button>
           </div>
           <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
             {['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => (
-              <button
-                key={src}
-                type="button"
-                className="cortex-button"
-                data-slot="button"
-                data-variant="quiet"
-                data-size="small"
-                aria-pressed={srcFilter === src}
-                onClick={() => setSrcFilter(src)}
-              >
-                <span className="cortex-button__face">{src}</span>
-              </button>
+              <Button key={src} variant="quiet" size="small" aria-pressed={srcFilter === src}
+                onClick={() => setSrcFilter(src)}>
+                {src}
+              </Button>
             ))}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: '#8A8AA8' }}>
@@ -433,18 +402,11 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 <RecessedWell tone="quiet"><span>{NOT_REPORTED}</span></RecessedWell>
                 <span style={{ flex: 1 }} />
                 <RecessedWell tone="quiet" utilityIcon="session"><span>{selected?.last_ts ?? NOT_REPORTED}</span></RecessedWell>
-                <button
-                  type="button"
-                  className="cortex-button"
-                  data-slot="button"
-                  data-variant="quiet"
-                  data-size="small"
-                  aria-disabled="true"
+                <Button variant="quiet" size="small" aria-disabled="true"
                   aria-label="Copy unavailable: message block bodies are not reported"
-                  title="Copy unavailable: message block bodies are not reported"
-                >
-                  <span className="cortex-button__face">copy</span>
-                </button>
+                  title="Copy unavailable: message block bodies are not reported">
+                  copy
+                </Button>
               </div>
               <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: SANS, fontSize: 'var(--cortex-text-body)', lineHeight: 1.6, color: 'var(--cortex-steel-bright)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                 Message block bodies: {NOT_REPORTED} (captured corpus-cortex-sessions carries session metadata and counts only).
