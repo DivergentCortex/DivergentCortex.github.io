@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.11.27.1090] - Use the shared raised surface on CH1 Usage cards
+Use the shared raised surface on CH1 Usage cards
+Remove fixture fill and frame overrides without moving the card contents.
+
 ## [2026.11.27.1089] - Compare CH1 cards in the Palimpsest Usage fixture
 Compare CH1 cards in the Palimpsest Usage fixture
 The direct fixture renders current Usage or the Card preview with the same shell, charts and captured data.
