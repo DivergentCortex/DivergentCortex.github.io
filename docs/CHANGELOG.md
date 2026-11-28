@@ -1,5 +1,237 @@
 # Changelog
 
+## [2026.11.28.1162] - Wire Pipeline audit section help to Foundation Button.
+Wire Pipeline audit section help to Foundation Button.
+
+## [2026.11.28.1161] - Wire Pipeline adapters section help to Foundation Button.
+Wire Pipeline adapters section help to Foundation Button.
+
+## [2026.11.28.1160] - Wire Pipeline adapter details to Foundation Button.
+Wire Pipeline adapter details to Foundation Button.
+
+## [2026.11.28.1159] - Wire Pipeline adapter help to Foundation Button.
+Wire Pipeline adapter help to Foundation Button.
+
+## [2026.11.28.1158] - Preserve Synapse segmented keyboard activation
+Preserve Synapse segmented keyboard activation
+
+Retain the existing controls because the shared implementation defers selection past a quick arrow release.
+
+## [2026.11.28.1157] - Wire Pipeline count help to Foundation Button.
+Wire Pipeline count help to Foundation Button.
+
+## [2026.11.28.1156] - Preserve Synapse segmented keyboard activation
+Preserve Synapse segmented keyboard activation
+
+Retain the existing controls because the shared implementation defers selection past a quick arrow release.
+
+## [2026.11.28.1155] - Wire Pipeline index and rebuild controls to Foundation Button.
+Wire Pipeline index and rebuild controls to Foundation Button.
+
+## [2026.11.28.1154] - Import Foundation Button for Pipeline controls.
+Import Foundation Button for Pipeline controls.
+
+## [2026.11.28.1153] - Wire the Synapse Fleet segmented filter to Foundation
+Wire the Synapse Fleet segmented filter to Foundation
+
+Keep the existing filter choices, selection and keyboard wrapping.
+
+## [2026.11.28.1152] - Expose provider-card slots without changing Quotas page markup.
+Expose provider-card slots without changing Quotas page markup.
+
+## [2026.11.28.1151] - Wire Synapse task segmented controls to Foundation
+Wire Synapse task segmented controls to Foundation
+
+Keep the nullable all-status selection, names and keyboard navigation.
+
+## [2026.11.28.1150] - Define Foundation layout for the Quotas provider card.
+Define Foundation layout for the Quotas provider card.
+
+## [2026.11.28.1149] - Wire System services help to Foundation Button.
+Wire System services help to Foundation Button.
+
+## [2026.11.28.1148] - Wire System alerts help to Foundation Button.
+Wire System alerts help to Foundation Button.
+
+## [2026.11.28.1147] - Wire System health help to Foundation Button.
+Wire System health help to Foundation Button.
+
+## [2026.11.28.1146] - Allow a served meter fill color and distinguish missing percentages from zero.
+Allow a served meter fill color and distinguish missing percentages from zero.
+
+## [2026.11.28.1145] - Import Foundation Button for System controls.
+Import Foundation Button for System controls.
+
+## [2026.11.28.1144] - Wire Codex live-limit help to Foundation Button.
+Wire Codex live-limit help to Foundation Button.
+
+## [2026.11.28.1143] - Wire Claude live-limit help to Foundation Button.
+Wire Claude live-limit help to Foundation Button.
+
+## [2026.11.28.1142] - Wire Quotas provider help and open controls to Foundation Button.
+Wire Quotas provider help and open controls to Foundation Button.
+
+## [2026.11.28.1141] - Wire Quotas section help to Foundation Button.
+Wire Quotas section help to Foundation Button.
+
+## [2026.11.28.1140] - Wire the Quotas sync control to Foundation Button.
+Wire the Quotas sync control to Foundation Button.
+
+## [2026.11.28.1139] - Import Foundation Button for Quotas controls.
+Import Foundation Button for Quotas controls.
+
+## [2026.11.28.1138] - Use the Foundation button for Synapse task efficiency help
+Use the Foundation button for Synapse task efficiency help
+
+Preserve the existing help label, appearance and dialog action.
+
+## [2026.11.28.1137] - Wire the Usage panels to the Foundation data-card treatment.
+Wire the Usage panels to the Foundation data-card treatment.
+
+## [2026.11.28.1136] - Render the six Usage panels with the shared DataCard.
+Render the six Usage panels with the shared DataCard.
+
+## [2026.11.28.1135] - Select the Usage card treatment explicitly.
+Select the Usage card treatment explicitly.
+
+## [2026.11.28.1134] - Expose Usage card wiring on the deck.
+Expose Usage card wiring on the deck.
+
+## [2026.11.28.1133] - Connect the Usage deck to the Foundation data-card composition.
+Connect the Usage deck to the Foundation data-card composition.
+
+## [2026.11.28.1132] - Compose Usage data cards from Foundation slots.
+Compose Usage data cards from Foundation slots.
+
+## [2026.11.28.1131] - Allow a custom dialog to sit inside its positioning overlay
+Allow a custom dialog to sit inside its positioning overlay
+Keep sibling placement as the default.
+
+## [2026.11.28.1130] - Wire Synapse Tasks text fields to the existing Foundation Input.
+Wire Synapse Tasks text fields to the existing Foundation Input.
+
+## [2026.11.28.1129] - Wire Archive reader actions to Foundation Button.
+Wire Archive reader actions to Foundation Button.
+
+## [2026.11.28.1128] - Expose evidence and reading rows for Foundation DataCard consumers
+Expose evidence and reading rows for Foundation DataCard consumers
+
+## [2026.11.28.1127] - Define Foundation DataCard evidence and reading row layouts
+Define Foundation DataCard evidence and reading row layouts
+
+## [2026.11.28.1126] - Import Foundation Button for Archive controls.
+Import Foundation Button for Archive controls.
+
+## [2026.11.28.1125] - Resolve shared dialogs against MyelinDrite's installed Radix dependency
+Resolve shared dialogs against MyelinDrite's installed Radix dependency
+
+## [2026.11.28.1124] - Wire the MyelinDrite run panel to Foundation Dialog
+Wire the MyelinDrite run panel to Foundation Dialog
+Keep its footer actions and prevent backdrop dismissal or Escape while running.
+
+## [2026.11.28.1123] - Wire the MyelinDrite choice picker to Foundation Dialog
+Wire the MyelinDrite choice picker to Foundation Dialog
+Keep its existing heading, close action and captured choices.
+
+## [2026.11.28.1122] - Support caller-composed Foundation dialogs
+Support caller-composed Foundation dialogs
+Keep the standard header unchanged; custom dialogs own their controls and dismissal policy.
+
+## [2026.11.28.1121] - Use the Foundation button for detail dialog actions.
+Use the Foundation button for detail dialog actions.
+
+## [2026.11.28.1120] - Use the Foundation button for detail row drill controls.
+Use the Foundation button for detail row drill controls.
+
+## [2026.11.28.1119] - Use the Foundation button for the detail dialog back control.
+Use the Foundation button for the detail dialog back control.
+
+## [2026.11.28.1118] - Use the Foundation button for the Palimpsest detail dialog close control.
+Use the Foundation button for the Palimpsest detail dialog close control.
+
+## [2026.11.28.1117] - Import the shared Foundation button for Palimpsest detail controls.
+Import the shared Foundation button for Palimpsest detail controls.
+
+## [2026.11.28.1116] - Keep Usage preview card modes stable across Vite hot updates.
+Keep Usage preview card modes stable across Vite hot updates.
+
+## [2026.11.28.1115] - Align the Alerts control with the content edge when the status row wraps.
+Align the Alerts control with the content edge when the status row wraps.
+
+## [2026.11.28.1114] - Add end alignment for Foundation buttons in wrapping layouts.
+Add end alignment for Foundation buttons in wrapping layouts.
+
+## [2026.11.28.1113] - Default MetricTile values to info and show explicitly null well values as not reported.
+Default MetricTile values to info and show explicitly null well values as not reported.
+
+## [2026.11.28.1112] - Keep value-state MetricTiles at the large-number size.
+Keep value-state MetricTiles at the large-number size.
+
+## [2026.11.28.1111] - Document the shared shell content width.
+Document the shared shell content width.
+
+## [2026.11.28.1110] - Wrap long recessed-well text within narrow layouts.
+Wrap long recessed-well text within narrow layouts.
+
+## [2026.11.28.1109] - Allow native selects to shrink within narrow layouts.
+Allow native selects to shrink within narrow layouts.
+
+## [2026.11.28.1108] - Keep the Usage fixture import map matched to the served module URL
+Keep the Usage fixture import map matched to the served module URL
+
+Retain Vite's existing module version query so both comparison modes continue to render after a live source update.
+
+## [2026.11.28.1107] - Apply the shared content width in the site shell.
+Apply the shared content width in the site shell.
+
+## [2026.11.28.1106] - Define the shared shell content-width token.
+Define the shared shell content-width token.
+
+## [2026.11.28.1105] - Remove the System board's redundant width.
+Remove the System board's redundant width.
+
+## [2026.11.28.1104] - Promote the approved CH1 Card into the local Foundation
+Promote the approved CH1 Card into the local Foundation
+
+Add the borderless Data Card and recessed reading by composing existing Foundation surfaces and controls. Compare it against the approved CH1 fixture in the same Usage grid without migrating any showcase page.
+
+## [2026.11.28.1103] - Remove the Pipeline board's redundant width.
+Remove the Pipeline board's redundant width.
+
+## [2026.11.28.1102] - Remove the Archive board's redundant width.
+Remove the Archive board's redundant width.
+
+## [2026.11.28.1101] - Remove the Quotas board's redundant width.
+Remove the Quotas board's redundant width.
+
+## [2026.11.28.1100] - Remove the Usage board's redundant width.
+Remove the Usage board's redundant width.
+
+## [2026.11.28.1099] - Remove the deck's redundant page-owned width.
+Remove the deck's redundant page-owned width.
+
+## [2026.11.28.1098] - Let the Quotas board follow the shell width.
+Let the Quotas board follow the shell width.
+
+## [2026.11.28.1097] - Let the Pipeline board follow the shell width.
+Let the Pipeline board follow the shell width.
+
+## [2026.11.28.1096] - Let the Archive board follow the shell width.
+Let the Archive board follow the shell width.
+
+## [2026.11.28.1095] - Let the System board follow the shell width.
+Let the System board follow the shell width.
+
+## [2026.11.28.1094] - Let the Usage board follow the shell width.
+Let the Usage board follow the shell width.
+
+## [2026.11.28.1093] - Allow the Palimpsest deck to use the shell width.
+Allow the Palimpsest deck to use the shell width.
+
+## [2026.11.28.1092] - Restrict manual Pages packaging to reviewed file digests
+Restrict manual Pages packaging to reviewed file digests
+Require a pinned manifest, verify each staged file, and stop before upload when a required doorway or bundle is absent.
+
 ## [2026.11.27.1091] - Restore the CH1 Usage preview chart layout
 Restore the CH1 Usage preview chart layout
 Leave the experimental chart-fit work out of the surface-only approval candidate.
