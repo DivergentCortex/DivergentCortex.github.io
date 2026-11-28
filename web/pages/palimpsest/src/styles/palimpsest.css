@@ -1,9 +1,4 @@
-/* Palimpsest.dc.html carries no <style> blocks; it links foundation.css and uses inline styles plus two style-hover rules. */
-
-.palimpsest-provider-card:hover {
-  filter: brightness(1.08);
-}
-
+/* The archive session list's hover. The row's own background is set inline, so the hover needs !important. */
 .palimpsest-conv-row:hover {
-  background: #1F1F2B !important;
+  background: var(--cortex-surface-elevated) !important;
 }

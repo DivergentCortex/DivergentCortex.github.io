@@ -1,6 +1,6 @@
 import site from '../../../config/site.json'
 
-/** One doorway on the front-page portal. `light` selects a token in Portal.css: threshold, frost, verdant or sodium. `action` is the door's verb on the button. */
+/** One doorway on the front-page portal. `light` selects a light in ArtworkDoorScene.css: threshold, frost, verdant or sodium. `action` is the door's verb on the button. */
 export interface PortalDoor {
   id: string
   display_name: string

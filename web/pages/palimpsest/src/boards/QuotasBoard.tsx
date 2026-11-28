@@ -453,7 +453,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
               return (
                 <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
-                  className="palimpsest-provider-card"
                   identity={row.provider ?? NOT_REPORTED}
                   status={<RecessedWell tone={isOk ? 'ok' : 'warning'} statusIcon={isOk ? 'working' : 'attention'}
                     iconSize={12} tooltip={wellTips.status} ariaLabel={`${seal}. ${wellTips.status ?? ''}`}>

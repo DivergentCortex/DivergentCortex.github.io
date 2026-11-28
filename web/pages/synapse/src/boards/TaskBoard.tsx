@@ -13,7 +13,7 @@ import { readTaskDetail } from '../tasks/readers/taskDetailReader'
 import { readFullTaskList, readTaskList } from '../tasks/readers/taskListReader'
 import { taskLabels } from '../tasks/taskPresentation'
 import type { TaskListRequest, TaskRow } from '../tasks/types'
-import { useEscapeLayer } from '../tasks/useEscapeLayer'
+import { useEscapeLayer } from '@/core/components/useEscapeLayer'
 import { useShowcaseTasks, type TaskActionInput, type TaskActionMode } from '../tasks/useShowcaseTasks'
 
 export type { TaskRow } from '../tasks/types'
