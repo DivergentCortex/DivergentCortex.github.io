@@ -1,5 +1,54 @@
 # Changelog
 
+## [2026.11.28.1229] - Record the shared textarea used by Synapse task specification drafts
+Record the shared textarea used by Synapse task specification drafts
+
+## [2026.11.28.1228] - Use the compact inline Foundation Textarea for task specification drafts
+Use the compact inline Foundation Textarea for task specification drafts
+
+## [2026.11.28.1227] - Document the Synapse Tasks Foundation dialog and its keyboard behavior
+Document the Synapse Tasks Foundation dialog and its keyboard behavior
+
+## [2026.11.28.1226] - Reuse the overview close handler for the Tasks dismissal path
+Reuse the overview close handler for the Tasks dismissal path
+
+## [2026.11.28.1225] - Preserve whole-overview Escape dismissal for nested Synapse task actions
+Preserve whole-overview Escape dismissal for nested Synapse task actions
+
+## [2026.11.28.1224] - Keep Tasks overview dismissal distinct from canceling a task action
+Keep Tasks overview dismissal distinct from canceling a task action
+
+## [2026.11.28.1223] - Wire the Synapse task action frame to Foundation Dialog
+Wire the Synapse task action frame to Foundation Dialog
+
+Keep the existing action content and controls. Use the shared custom frame and its opt-in keyboard handling.
+
+## [2026.11.28.1222] - Let Foundation determine deck balancing automatically.
+Let Foundation determine deck balancing automatically.
+
+## [2026.11.28.1221] - Complete balanced deck item wrapping.
+Complete balanced deck item wrapping.
+
+## [2026.11.28.1220] - Pass legacy deck card sizes to the Foundation grid.
+Pass legacy deck card sizes to the Foundation grid.
+
+## [2026.11.28.1219] - Pass Usage card sizes to the Foundation grid.
+Pass Usage card sizes to the Foundation grid.
+
+## [2026.11.28.1218] - Document the verified Synapse Fleet Foundation calls
+Document the verified Synapse Fleet Foundation calls
+
+Record layout ownership, card widths, absent context values, and retained controls.
+
+## [2026.11.28.1217] - Close the shared balanced deck layout.
+Close the shared balanced deck layout.
+
+## [2026.11.28.1216] - Use Foundation balanced layout for Palimpsest decks.
+Use Foundation balanced layout for Palimpsest decks.
+
+## [2026.11.28.1215] - Prepare shared balanced layout for Palimpsest decks.
+Prepare shared balanced layout for Palimpsest decks.
+
 ## [2026.11.28.1214] - Wire Synapse Fleet groups to the Foundation balanced card grid
 Wire Synapse Fleet groups to the Foundation balanced card grid
 
