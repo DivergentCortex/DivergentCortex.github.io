@@ -23,6 +23,7 @@ export default defineConfig({
       '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
       react: new URL('./node_modules/react', import.meta.url).pathname,
       'react-dom': new URL('./node_modules/react-dom', import.meta.url).pathname,
+      'lucide-react': new URL('./node_modules/lucide-react', import.meta.url).pathname,
       '@modules': new URL('../../../_modules/ts', import.meta.url).pathname,
     },
   },

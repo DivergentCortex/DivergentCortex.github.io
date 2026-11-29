@@ -6,6 +6,11 @@ export function ChoiceTileArtwork({ image }: { image: string }) {
   return <span className="cortex-choice-tile__icon" style={{ background: 'center / cover no-repeat ' + image }} />
 }
 
+/** The mark for an item with no artwork: the first letter of its name in a recessed well. Pass it as a tile's mark. */
+export function ChoiceTileMonogram({ label }: { label: string }) {
+  return <span className="cortex-choice-tile__monogram" aria-hidden="true">{label.trim().charAt(0)}</span>
+}
+
 interface ChoiceTilesProps {
   label: string
   children: ReactNode
@@ -13,8 +18,13 @@ interface ChoiceTilesProps {
   className?: string
 }
 
+/** A scrolling set of choice tiles. The scroller takes the overflow, so the grid keeps its natural height and every row is as tall as its tallest tile. */
 export function ChoiceTiles({ label, children, style, className }: ChoiceTilesProps) {
-  return <div className={['cortex-choice-tiles', className].filter(Boolean).join(' ')} role="group" aria-label={label} style={style}>{children}</div>
+  return (
+    <div className={['cortex-choice-tiles-scroll', className].filter(Boolean).join(' ')} style={style}>
+      <div className="cortex-choice-tiles" role="group" aria-label={label}>{children}</div>
+    </div>
+  )
 }
 
 interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'aria-pressed'> {
@@ -26,25 +36,26 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
   icon?: string
   /** A CSS background image value, such as url(...), drawn as artwork. */
   artwork?: string
-  swatch?: string
-  /** Marks the tile as an example; the text is the reason, shown on hover. */
-  example?: string
+  /** Any other mark, such as a provider icon or a ChoiceTileMonogram. */
+  mark?: ReactNode
+  /** An identity colour for the name, such as a provider's seat colour. Identity only, never state. */
+  accent?: string
 }
 
-/** A large pressable key: artwork or swatch, the name in full, and its meta and example marker in recessed wells. */
-export function ChoiceTile({ label, meta, metaTone = 'quiet', selected, icon, artwork, swatch, example, ...props }: ChoiceTileProps) {
-  const plain = icon === undefined && artwork === undefined && swatch === undefined
+/** A large pressable key: a mark, the name in full, and its meta in a recessed well. */
+export function ChoiceTile({ label, meta, metaTone = 'quiet', selected, icon, artwork, mark, accent, style, ...props }: ChoiceTileProps) {
+  const plain = icon === undefined && artwork === undefined && mark === undefined
+  const ink = accent === undefined ? style : { ...style, '--choice-tile-ink': accent } as CSSProperties
   return (
-    <button {...props} type="button" className="cortex-choice-tile" data-plain={plain || undefined} aria-pressed={selected}>
+    <button {...props} type="button" className="cortex-choice-tile" data-plain={plain || undefined} aria-pressed={selected} style={ink}>
       {icon !== undefined && <img className="cortex-choice-tile__icon" src={icon} alt="" />}
       {artwork !== undefined && <ChoiceTileArtwork image={artwork} />}
-      {swatch !== undefined && <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': swatch } as CSSProperties} />}
+      {mark !== undefined && <span className="cortex-choice-tile__mark">{mark}</span>}
       <span className="cortex-choice-tile__body">
         <span className="cortex-choice-tile__name">{label}</span>
-        {(meta !== undefined || example !== undefined) && (
+        {meta !== undefined && (
           <span className="cortex-choice-tile__wells">
-            {meta !== undefined && <RecessedWell tone={metaTone}>{meta}</RecessedWell>}
-            {example !== undefined && <RecessedWell tone="warning" statusIcon="attention" title={example}>example</RecessedWell>}
+            <RecessedWell tone={metaTone}>{meta}</RecessedWell>
           </span>
         )}
       </span>
