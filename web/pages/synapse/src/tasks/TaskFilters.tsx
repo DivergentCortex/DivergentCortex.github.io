@@ -36,7 +36,7 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
   return <>
     <div className="cortex-task-view__filters">
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
-      <Well className="cortex-task-view__search" style={{ padding: '0 var(--cortex-space-sm)' }}>
+      <Well className="cortex-task-view__search">
         <span aria-hidden="true" className="cortex-task-view__search-mark">⌕</span>
         <Input id="synapse-task-search" compact value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
       </Well>

@@ -3,7 +3,7 @@ import { Button } from '../../../../../foundation/frontend/src/core/components/B
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
-import { ProviderIcon, UtilityIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { UtilityIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import type { SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
 import { readSeatDetail, readSeatRow } from '../data/fleetDetail'
 import { readProjectDisplayName } from '../data/postApi'
@@ -11,7 +11,6 @@ import { formatCount } from '../format/count'
 import {
   NOT_REPORTED_TEXT,
   activityTone,
-  providerIconKey,
   roleUtilityIcon,
   stateTone,
   statusIconKey,
@@ -19,7 +18,8 @@ import {
 } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { UnservedState } from '../states/UnservedState'
-import { projectColor, providerColor } from '../threads/threadAppearance'
+import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { TaskRow } from './TaskBoard'
 
 interface FactRowProps {
@@ -105,8 +105,6 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
   }
 
   const detail = readSeatDetail(agent_id)
-  const providerAccent = providerColor(agent.model_provider)
-  const providerKey = providerIconKey(agent.model_provider)
   const agentRecord = toRecord(agent)
   const tokens = detail?.tokens ?? null
   const readiness = detail?.readiness ?? null
@@ -126,7 +124,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
 
       <Card
         title={agent.display_name ?? agent.agent_id}
-        accent={providerAccent}
+        provider={agent.model_provider}
         actions={
           <>
             <RecessedWell tone={activityTone(agent.activity)} statusIcon={statusIconKey(agent.activity)}>
@@ -140,15 +138,14 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
         }
       >
         <div className="cortex-agent-detail__hero-strip">
-          <RecessedWell tone="quiet" className="cortex-agent-detail__provider" style={{ color: providerAccent }}>
-            {providerKey && <ProviderIcon provider={providerKey} size={16} />}
-            <span>Provider: {agent.model_provider ?? NOT_REPORTED_TEXT}</span>
+          <RecessedWell tone="quiet" className="cortex-agent-detail__provider">
+            <ProviderName provider={agent.model_provider} size={16}>Provider: {agent.model_provider ?? NOT_REPORTED_TEXT}</ProviderName>
           </RecessedWell>
           <RecessedWell tone="violet" utilityIcon={roleUtilityIcon(agent.role)}>
             <span>Role: {agent.role ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
           <RecessedWell tone="quiet">
-            <span className="cortex-overview__swatch" style={{ '--swatch': projectColor(readProjectDisplayName(agent.project_path)) } as CSSProperties} />
+            <ProjectSwatch project={readProjectDisplayName(agent.project_path)} />
             <span className="cortex-agent-detail__path">Project: {agent.project_path ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
           <RecessedWell tone={surfaceTone(agent.surface)} utilityIcon="terminal">
@@ -166,10 +163,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           <div className="cortex-agent-detail__facts">
             <FactRow label="Agent ID" utilityIcon="agent">{agent.agent_id}</FactRow>
             <FactRow label="Provider" utilityIcon="skill">
-              <span className="cortex-agent-detail__provider" style={{ color: providerAccent }}>
-                {providerKey && <ProviderIcon provider={providerKey} size={14} />}
-                <span>{agent.model_provider ?? NOT_REPORTED_TEXT}</span>
-              </span>
+              <ProviderName provider={agent.model_provider}>{agent.model_provider ?? NOT_REPORTED_TEXT}</ProviderName>
             </FactRow>
             <ValueRow label="Role" value={agent.role} kind="violet" utilityIcon={roleUtilityIcon(agent.role)} />
             <FactRow label="Surface" tone={surfaceTone(agent.surface)} utilityIcon="terminal">{surface}</FactRow>

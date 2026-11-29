@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
-import { projectColor, providerColor } from '../threads/threadAppearance'
+import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
@@ -12,8 +13,8 @@ import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
 import { formatCount } from '../format/count'
-import { NOT_REPORTED_TEXT, providerIconKey, statusIconKey } from '../format/stateTone'
-import { ProviderIcon, StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { NOT_REPORTED_TEXT, statusIconKey } from '../format/stateTone'
+import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 
 const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
 const commandOptions = readCommandOptions(showcaseCaptures)
@@ -101,17 +102,16 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     <div className="cortex-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
     {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
     {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
-      <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
+      <div className="cortex-overview__group-head"><ProjectSwatch project={group.display_name} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <BalancedCardGrid>
       {group.items.map(item => {
-        const providerKey = providerIconKey(item.model_provider)
         return <BalancedCardGridItem key={item.agent_id} size="normal">
-        <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
+        <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined}>
         <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
-          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
+          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name"><ProviderName provider={item.model_provider}>{item.display_name ?? item.agent_id}</ProviderName></span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
           {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
-          <span className="cortex-fleet-card__identity-icons">{providerKey && <ProviderIcon provider={providerKey} />}<span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? NOT_REPORTED_TEXT}</span></span>
+          <span className="cortex-fleet-card__identity-icons"><span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? NOT_REPORTED_TEXT}</span></span>
           <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
           {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}

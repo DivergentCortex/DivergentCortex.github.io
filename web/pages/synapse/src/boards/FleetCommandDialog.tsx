@@ -8,8 +8,8 @@ import { RecessedWell } from '../../../../../foundation/frontend/src/core/compon
 import { SelectionList, type SelectionListItem } from '../../../../../foundation/frontend/src/core/components/SelectionList'
 import { ProviderIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import type { CommandOptionList, CommandOptions } from '../data/commandOptions'
-import { NOT_REPORTED_TEXT, providerIconKey } from '../format/stateTone'
-import { providerColor } from '../threads/threadAppearance'
+import { NOT_REPORTED_TEXT } from '../format/stateTone'
+import { providerColor, resolveProvider } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { AgentRow } from './FleetBoard'
 
 export type FleetCommandId = 'skill' | 'command' | 'mcp' | 'whisper' | 'relieve'
@@ -49,12 +49,12 @@ export function FleetCommandDialog({ action, agents, options, onRemove, onClose,
   const subject = count === 1 ? (agents[0].display_name ?? agents[0].agent_id) : `${count} agents`
 
   const items: SelectionListItem[] = agents.map(agent => {
-    const provider = providerIconKey(agent.model_provider)
+    const provider = resolveProvider(agent.model_provider)
     return {
       id: agent.agent_id,
       name: agent.display_name ?? agent.agent_id,
       mark: provider ? <ProviderIcon provider={provider} size={24} /> : undefined,
-      accent: providerColor(agent.model_provider),
+      accent: providerColor(agent.model_provider) ?? undefined,
       detail: agent.role ?? NOT_REPORTED_TEXT,
       ...(action.id === 'relieve' ? reliefNote(agent) : { note: agent.activity ?? undefined }),
     }
@@ -104,7 +104,7 @@ export function FleetCommandDialog({ action, agents, options, onRemove, onClose,
         <span className="cortex-field-label">{action.id === 'relieve' ? 'Reason' : 'Message'}</span>
         <Textarea rows={3} value={text} aria-required="true" onChange={event => { setText(event.target.value); setArmed(false) }} />
       </label>}
-      {armed && <p className="cortex-task-action__note" role="status" style={{ '--task-note-tone': 'var(--cortex-status-critical-bright)' } as CSSProperties}>Press again to relieve {subject}.</p>}
+      {armed && <p className="cortex-task-action__note" role="status" data-tone="critical">Press again to relieve {subject}.</p>}
       <div className="cortex-task-action__buttons">
         <Button variant="quiet" size="small" onClick={onClose}>Cancel</Button>
         <Button variant={action.id === 'relieve' ? 'consequential' : 'primary'} size="small" disabled={!ready} onClick={send}>{sendLabel}</Button>

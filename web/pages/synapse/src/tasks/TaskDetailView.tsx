@@ -1,4 +1,4 @@
-import { projectColor } from '../threads/threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { TaskAccountability } from './TaskAccountability'
 import { TaskDetailHeader } from './TaskDetailHeader'
 import { TaskDetails } from './TaskDetails'

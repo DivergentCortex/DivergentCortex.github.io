@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1281] - Synapse takes provider and project identity from Foundation
+
+Synapse takes provider and project identity from Foundation
+
+Synapse's own provider colour table, provider icon lookup and project colour helper are gone. Agent names on the fleet cards, agent detail, project lanes, performance leaderboard, thread messages and the task owner cell now render through Foundation's ProviderName, in the provider's colour with its animated mark, and the agent detail card takes the provider key instead of an accent stripe. Project dots come from a new Foundation ProjectSwatch. The critical flags, task action notes, status choices, search well, hand-off well and chevron take their tone and spacing from Foundation classes, and the leaderboard meter is Foundation's Meter. Synapse goes from 34 inline styles to 14, all of them served identity colours or metric-list column templates.
+
 ## [2026.11.29.1280] - Provider names carry their colour and animated mark from Foundation
 
 Provider names carry their colour and animated mark from Foundation

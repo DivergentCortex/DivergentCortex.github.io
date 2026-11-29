@@ -38,7 +38,7 @@ export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply,
   }
 
   const isError = note === taskLabels.reason_required || note === taskLabels.choose_owner
-  const noteTone = armed ? 'var(--cortex-status-critical-bright)' : isError ? 'var(--cortex-status-warning)' : 'var(--cortex-steel)'
+  const noteTone = armed ? 'critical' : isError ? 'warning' : 'quiet'
   const sendLabel = { reconcile: `Set ${subject} to ${statusText(status)}`, reassign: `Reassign ${subject}`, release: `Release ${subject}`, remove: armed ? `Confirm remove ${subject}` : `Remove ${subject}` }[mode]
 
   return <Dialog open layout="custom" contentInOverlay wrapFromPanel title={dialogTitles[mode]}
@@ -56,7 +56,7 @@ export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply,
       {mode === 'reconcile' && <div className="cortex-task-action__choices">
         <span className="cortex-field-label">{taskLabels.action_choose_status}</span>
         <div className="cortex-choice-tiles cortex-task-action__choice-grid" role="group" aria-label={taskLabels.action_choose_status}>
-          {taskLabels.status_options.map(option => <button key={option.id} type="button" className="cortex-choice-tile cortex-task-action__choice" data-status={option.id} aria-pressed={status === option.id} style={{ '--choice-tone': 'var(--status-tone)' } as CSSProperties} onClick={() => { setStatus(option.id); setNote('') }}>
+          {taskLabels.status_options.map(option => <button key={option.id} type="button" className="cortex-choice-tile cortex-task-action__choice" data-status={option.id} aria-pressed={status === option.id} onClick={() => { setStatus(option.id); setNote('') }}>
             <span className="cortex-task-action__choice-icon" aria-hidden="true">{option.icon}</span><span className="cortex-choice-tile__name">{option.label}</span><span className="cortex-choice-tile__meta">{option.description}</span>
           </button>)}
         </div>
@@ -65,7 +65,7 @@ export function TaskActionDialog({ mode, ids, selectionLine, assignees, onApply,
         <span className="cortex-composer cortex-task-action__well" data-compact="true"><textarea ref={reasonField} className="cortex-textarea" data-slot="textarea" rows={3} value={reason} aria-required="true" placeholder={taskLabels.action_reason_hint}
           onChange={event => { setReason(event.target.value); setArmed(false); setNote('') }}
           onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); apply() } }} /></span></label>
-      <p className="cortex-task-action__note" role="status" data-attention={isError} style={{ '--task-note-tone': noteTone } as CSSProperties}><span className="cortex-task-action__note-mark" aria-hidden="true">◆</span>{note || modeNotes[mode]}</p>
+      <p className="cortex-task-action__note" role="status" data-attention={isError} data-tone={noteTone}><span className="cortex-task-action__note-mark" aria-hidden="true">◆</span>{note || modeNotes[mode]}</p>
       <div className="cortex-task-action__buttons">
         <Button variant="quiet" size="small" onClick={onClose}>{taskLabels.action_cancel}</Button>
         <Button variant={mode === 'remove' ? 'consequential' : 'primary'} size="small" onClick={apply}>{sendLabel}</Button>

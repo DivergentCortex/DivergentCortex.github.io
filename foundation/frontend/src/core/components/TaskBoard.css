@@ -186,3 +186,11 @@
 .cortex-task-view__history-note { grid-column: 1 / -1; }
 .cortex-task-view__reviews { display: flex; flex-direction: column; gap: var(--cortex-space-sm); margin-block-start: var(--cortex-space-sm); }
 .cortex-task-view__review-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
+
+.cortex-task-board__flag[data-tone='critical'] { --cell-tone: var(--cortex-status-critical-bright); }
+.cortex-task-action__note[data-tone='critical'] { --task-note-tone: var(--cortex-status-critical-bright); }
+.cortex-task-action__note[data-tone='warning'] { --task-note-tone: var(--cortex-status-warning); }
+.cortex-task-action__note[data-tone='quiet'] { --task-note-tone: var(--cortex-steel); }
+.cortex-task-action__choice { --choice-tone: var(--status-tone); }
+.cortex-task-view__chevron { flex: none; }
+.cortex-well.cortex-task-view__search { padding: 0 var(--cortex-space-sm); }
