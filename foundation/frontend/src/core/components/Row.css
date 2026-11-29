@@ -10,7 +10,7 @@
   border-radius: var(--cortex-radius-md);
   background: linear-gradient(90deg, color-mix(in srgb, var(--row-hue) 11%, transparent) 0%, color-mix(in srgb, var(--cortex-surface) 92%, transparent) 32%, color-mix(in srgb, var(--cortex-background) 94%, transparent) 100%);
   box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.05);
-  transition: box-shadow var(--cortex-motion-fast, 120ms) ease, background var(--cortex-motion-fast, 120ms) ease;
+  transition: box-shadow var(--cortex-motion-fast, 120ms) var(--cortex-ease-out), background var(--cortex-motion-fast, 120ms) var(--cortex-ease-out);
 }
 .cortex-row[data-plain] { grid-template-columns: minmax(0, 1fr); }
 .cortex-row:hover { box-shadow: inset 3px 0 0 var(--row-hue), 0 10px 22px -8px rgb(0 0 0 / 0.9), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.08), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--row-hue) 22%, transparent); }
@@ -87,7 +87,7 @@
 .cortex-health[data-tone="quiet"] { --health-hue: var(--cortex-steel); }
 .cortex-health__top { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); min-height: 0; }
 .cortex-health__light { flex: none; width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; background: var(--health-hue); box-shadow: 0 0 10px var(--health-hue), 0 0 2px var(--health-hue); }
-.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s ease-in-out infinite; }
+.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s var(--cortex-ease-breathe) infinite; }
 .cortex-health__label { display: block; flex: 1 1 auto; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel-bright); }
 .cortex-health__value { display: block; font-family: var(--cortex-font-display); font-size: 1.5rem; line-height: 1.25; color: var(--health-hue); }
 .cortex-health__note { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel); }

@@ -105,7 +105,7 @@
 .status-card[data-attention] { --attention: var(--status-chip-fg); box-shadow: inset var(--cortex-stripe) 0 0 var(--attention), 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--attention) 40%, transparent), var(--cortex-panel-depth); }
 .status-card[data-attention] .status-card__detail { white-space: normal; overflow: visible; text-overflow: clip; color: var(--cortex-text-primary); }
 @media (prefers-reduced-motion: no-preference) {
-  .status-card[data-attention] { animation: cortex-attention 2.4s ease-in-out infinite; }
+  .status-card[data-attention] { animation: cortex-attention 2.4s var(--cortex-ease-breathe) infinite; }
   @keyframes cortex-attention {
     0%, 100% { box-shadow: inset var(--cortex-stripe) 0 0 var(--attention), 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--attention) 30%, transparent), var(--cortex-panel-depth); }
     50% { box-shadow: inset var(--cortex-stripe) 0 0 var(--attention), 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--attention) 70%, transparent), 0 0 var(--cortex-glow-size) color-mix(in srgb, var(--attention) 40%, transparent), var(--cortex-panel-depth); }

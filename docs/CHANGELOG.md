@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1284] - Foundation's buttons, easings and backdrop fog follow the tokens
+
+Foundation's buttons, easings and backdrop fog follow the tokens
+
+Button labels take their size from the type scale instead of pixel values: subhead for the default size, data for small and heading for large. Every stock easing keyword left in Foundation's stylesheets, 32 of them, now names a motion token, with a new ease-in token for the few entrances that accelerate. The backdrop fog no longer animates its colour change when the reader asks for reduced motion.
+
 ## [2026.11.29.1283] - The portal and Axon pages use Foundation layout
 
 The portal and Axon pages use Foundation layout
