@@ -344,6 +344,85 @@ export interface IngestFailureRow {
   reason?: string | null
 }
 
+/** One row of api.sweeps_summary: one source and sweep kind, with its last 24 hours. */
+export interface SweepSummaryRow {
+  source?: string | null
+  kind?: string | null
+  sweeps_total?: number | null
+  sweeps_24h?: number | null
+  completed_24h?: number | null
+  completed_with_failures_24h?: number | null
+  failed_24h?: number | null
+  active_now?: number | null
+  stalled_now?: number | null
+  rows_inserted_24h?: number | null
+  files_failed_24h?: number | null
+  last_started_at?: string | null
+  last_outcome?: string | null
+  last_sweep_state?: string | null
+  last_trigger?: string | null
+  last_progress_age_seconds?: number | null
+}
+
+/** One row of api.ingest_failures_summary: one source and failure reason, with the path removed from the reason. */
+export interface IngestFailureSummaryRow {
+  source?: string | null
+  reason_kind?: string | null
+  failures_total?: number | null
+  failures_24h?: number | null
+  files_affected?: number | null
+  first_failed_at?: string | null
+  last_failed_at?: string | null
+  reason_pattern?: string | null
+}
+
+/** One row of api.audit_session_agent_binding: sessions for one provider, binding state and method. */
+export interface AuditBindingRow {
+  provider?: string | null
+  binding_state?: string | null
+  binding_method?: string | null
+  is_linked?: boolean | null
+  sessions?: number | null
+  sessions_with_disagreement?: number | null
+  newest_observed_at?: string | null
+}
+
+/** The one row of api.audit_session_agent_binding_totals. */
+export interface AuditBindingTotalsRow {
+  sessions_total?: number | null
+  linked_sessions?: number | null
+  bound_sessions?: number | null
+  reconstructed_sessions?: number | null
+  unresolved_sessions?: number | null
+  sessions_with_disagreement?: number | null
+  linked_share?: string | null
+  newest_observed_at?: string | null
+}
+
+/** One row of api.audit_title_coverage: one corpus source. */
+export interface AuditTitleCoverageRow {
+  source?: string | null
+  source_supplies_titles?: boolean | null
+  conversations?: number | null
+  titled_conversations?: number | null
+  untitled_conversations?: number | null
+  titled_share?: string | null
+  newest_observed_at?: string | null
+}
+
+/** The one row of api.audit_subagent_metadata. */
+export interface AuditSubagentRow {
+  cohort_sessions?: number | null
+  subagent_sessions?: number | null
+  named_subagent_sessions?: number | null
+  unnamed_subagent_sessions?: number | null
+  excluded_non_subagent_sessions?: number | null
+  unclassified_sessions?: number | null
+  is_classification_complete?: boolean | null
+  uncovered_subagent_sessions?: number | null
+  newest_sampled_at?: string | null
+}
+
 export interface EngineCommandRow {
   command_id?: number | null
   command?: string | null

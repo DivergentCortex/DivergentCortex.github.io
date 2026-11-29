@@ -14,13 +14,18 @@ import { formatAge, formatCount, formatLabel, NOT_REPORTED, PAL, ROW_STRIPE, T }
 import { PageHeader } from '@/core/components/PageHeader'
 import type {
   AdapterStatusRow,
+  AuditBindingRow,
+  AuditBindingTotalsRow,
+  AuditSubagentRow,
+  AuditTitleCoverageRow,
   CaptureEnvelope,
   ChartOrModalSpec,
   CollectorStatusRow,
   EngineCommandRow,
   HealthCapture,
-  IngestFailureRow,
+  IngestFailureSummaryRow,
   SweepRow,
+  SweepSummaryRow,
   TileItem,
   UsageDailyStateRow,
 } from '../data/types'
@@ -36,21 +41,33 @@ interface PipelineAreaProps {
 interface AuditCard {
   id: string
   title: string
-  color: string
-  /** What the missing view must serve, when the card's definition is settled. */
-  needs?: string
-  action?: string
+  /** The served reading, or NOT_REPORTED when no captured slice serves this card. */
+  reading: string
+  /** The well beside the reading. */
+  note: string
+  /** Served facts under the reading, one well each. */
+  facts: Array<{ text: string; tone: 'quiet' | 'ok' | 'warning' }>
+  /** Why the card shows no served value, when it has none. */
+  missing?: string
+  spec: ChartOrModalSpec
 }
 
-const AUDIT_CARDS: readonly AuditCard[] = [
-  { id: 'attr', title: 'Session-to-agent binding', color: T.ok, needs: 'sessions linked to an agent, how each was linked, and how many remain unresolved' },
-  { id: 'titles', title: 'Title coverage', color: T.warn, needs: 'titled and untitled sessions for each corpus source, and which sources supply no titles' },
-  { id: 'subagent', title: 'Subagent metadata', color: T.warn, action: 'Backfill subagent names' },
-  { id: 'fresh', title: 'Index freshness', color: T.steelBright, action: 'Reindex older sessions' },
-]
-
 const NO_AUDIT_ROUTE = 'No post_api audit route provides this breakdown yet.'
-const auditMissing = (card: AuditCard) => (card.needs ? `Needs a view serving ${card.needs}.` : NO_AUDIT_ROUTE)
+const MAX_AUDIT_FACTS = 3
+
+/** An envelope's rows, or none when the slice was not captured. */
+function envelopeRows<R>(envelope: CaptureEnvelope<R> | undefined): R[] {
+  return envelope && Array.isArray(envelope.rows) ? envelope.rows : []
+}
+
+/** The returned-of-available line for a served envelope. */
+function envelopeRange<R>(envelope: CaptureEnvelope<R> | undefined, fallback: string): string {
+  return envelope?.returned != null && envelope?.available != null
+    ? `${formatCount(envelope.returned)} of ${formatCount(envelope.available)}${envelope.complete === false ? ' · incomplete' : ''}`
+    : fallback
+}
+
+const servedFlag = (v: boolean | null | undefined, yes: string, no: string) => (v == null ? NOT_REPORTED : v ? yes : no)
 
 export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAreaProps) {
   const [rebuildArmed, setRebuildArmed] = useState(false)
@@ -65,10 +82,8 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     [adapterEnvelope],
   )
   const sweepsEnvelope = apiData.sweeps as CaptureEnvelope<SweepRow> | undefined
-  const sweepRows = useMemo(
-    () => (sweepsEnvelope && Array.isArray(sweepsEnvelope.rows) ? sweepsEnvelope.rows : []),
-    [sweepsEnvelope],
-  )
+  const sweepSummaryEnvelope = apiData['sweeps-summary'] as CaptureEnvelope<SweepSummaryRow> | undefined
+  const sweepSummaryRows = useMemo(() => envelopeRows(sweepSummaryEnvelope), [sweepSummaryEnvelope])
   const collectorEnvelope = apiData['collector-status'] as CaptureEnvelope<CollectorStatusRow> | undefined
   const collectorRows = useMemo(
     () => (collectorEnvelope && Array.isArray(collectorEnvelope.rows) ? collectorEnvelope.rows : []),
@@ -79,11 +94,12 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     () => (commandEnvelope && Array.isArray(commandEnvelope.rows) ? commandEnvelope.rows : []),
     [commandEnvelope],
   )
-  const failureEnvelope = apiData['ingest-failures'] as CaptureEnvelope<IngestFailureRow> | undefined
-  const failureRows = useMemo(
-    () => (failureEnvelope && Array.isArray(failureEnvelope.rows) ? failureEnvelope.rows : []),
-    [failureEnvelope],
-  )
+  const failureEnvelope = apiData['ingest-failures-summary'] as CaptureEnvelope<IngestFailureSummaryRow> | undefined
+  const failureRows = useMemo(() => envelopeRows(failureEnvelope), [failureEnvelope])
+  const bindingEnvelope = apiData['audit-session-agent-binding'] as CaptureEnvelope<AuditBindingRow> | undefined
+  const bindingTotalsEnvelope = apiData['audit-session-agent-binding-totals'] as CaptureEnvelope<AuditBindingTotalsRow> | undefined
+  const titleEnvelope = apiData['audit-title-coverage'] as CaptureEnvelope<AuditTitleCoverageRow> | undefined
+  const subagentEnvelope = apiData['audit-subagent-metadata'] as CaptureEnvelope<AuditSubagentRow> | undefined
   const adapterEngine = adapterRows[0]
 
   const opsTiles = useMemo<TileItem[]>(() => {
@@ -123,36 +139,36 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
 
     const sweepsSpec: ChartOrModalSpec = {
       kind: 'table',
-      sig: `sweeps:${sweepRows.length}`,
+      sig: `sweeps-summary:${sweepSummaryRows.length}`,
       title: 'Sweeps',
-      units: 'sweeps',
-      range: sweepsEnvelope?.returned != null && sweepsEnvelope?.available != null
-        ? `${formatCount(sweepsEnvelope.returned)} of ${formatCount(sweepsEnvelope.available)}${sweepsEnvelope.complete === false ? ' · incomplete' : ''}`
-        : 'recent',
-      help: 'Served rows from api.sweeps (operations.json: sweeps).',
+      units: 'sources',
+      range: envelopeRange(sweepSummaryEnvelope, 'last 24 hours'),
+      help: 'Served rows from api.sweeps_summary (operations.json: sweeps-summary), one row per source and sweep kind, counted over the last 24 hours.',
       harness: '+ ledger-table',
-      returned: sweepsEnvelope?.returned ?? null,
-      available: sweepsEnvelope?.available ?? null,
-      complete: sweepsEnvelope?.complete ?? null,
-      grid: 'minmax(120px,1.2fr) 95px 90px 80px 80px 80px',
+      returned: sweepSummaryEnvelope?.returned ?? null,
+      available: sweepSummaryEnvelope?.available ?? null,
+      complete: sweepSummaryEnvelope?.complete ?? null,
+      grid: 'minmax(120px,1.2fr) 80px 95px 80px 80px 80px 80px',
       cols: [
         { label: 'source', align: 'left' },
-        { label: 'trigger', align: 'left' },
-        { label: 'state', align: 'left' },
-        { label: 'files', align: 'right' },
-        { label: 'rows', align: 'right' },
-        { label: 'failed', align: 'right' },
+        { label: 'kind', align: 'left' },
+        { label: 'last_sweep_state', align: 'left' },
+        { label: 'sweeps_24h', align: 'right' },
+        { label: 'failed_24h', align: 'right' },
+        { label: 'stalled_now', align: 'right' },
+        { label: 'rows_inserted_24h', align: 'right' },
       ],
-      rows: sweepRows.map((r, idx) => ({
+      rows: sweepSummaryRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
-        stripe: r.sweep_state === 'failed' ? `inset 2px 0 0 ${T.crit}` : 'none',
+        stripe: r.last_sweep_state === 'failed' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
           { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.trigger ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.sweep_state ?? NOT_REPORTED, color: r.sweep_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
-          { t: formatCount(r.files_done), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
-          { t: formatCount(r.rows_inserted), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
-          { t: formatCount(r.files_failed), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.last_sweep_state ?? NOT_REPORTED, color: r.last_sweep_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.sweeps_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.failed_24h), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.stalled_now), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.rows_inserted_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
         ],
       })),
     }
@@ -193,30 +209,36 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
 
     const failuresSpec: ChartOrModalSpec = {
       kind: 'table',
-      sig: `failures:${failureRows.length}`,
+      sig: `failures-summary:${failureRows.length}`,
       title: 'Ingest failures',
-      units: 'failures',
-      range: failureEnvelope?.returned != null && failureEnvelope?.available != null
-        ? `${formatCount(failureEnvelope.returned)} of ${formatCount(failureEnvelope.available)}${failureEnvelope.complete === false ? ' · incomplete' : ''}`
-        : 'recent',
-      help: 'Served rows from api.ingest_failures (operations.json: ingest-failures).',
+      units: 'reasons',
+      range: envelopeRange(failureEnvelope, 'by source and reason'),
+      help: 'Served rows from api.ingest_failures_summary (operations.json: ingest-failures-summary), one row per source and failure reason, with file paths removed from the reason.',
       harness: '+ ledger-table',
       returned: failureEnvelope?.returned ?? null,
       available: failureEnvelope?.available ?? null,
       complete: failureEnvelope?.complete ?? null,
-      grid: '95px minmax(140px,1fr) minmax(200px,2fr)',
+      grid: '95px 90px 80px 80px 80px minmax(140px,1fr) minmax(200px,2fr)',
       cols: [
         { label: 'source', align: 'left' },
-        { label: 'failed_at', align: 'left' },
-        { label: 'reason', align: 'left' },
+        { label: 'reason_kind', align: 'left' },
+        { label: 'failures_total', align: 'right' },
+        { label: 'failures_24h', align: 'right' },
+        { label: 'files_affected', align: 'right' },
+        { label: 'last_failed_at', align: 'left' },
+        { label: 'reason_pattern', align: 'left' },
       ],
       rows: failureRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: `inset 2px 0 0 ${T.warn}`,
         cells: [
           { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.failed_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.reason ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.reason_kind ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.failures_total), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.failures_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
+          { t: formatCount(r.files_affected), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
+          { t: r.last_failed_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.reason_pattern ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
         ],
       })),
     }
@@ -248,18 +270,18 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'sweeps',
         title: 'Sweeps',
         range: sweepsSpec.range ?? NOT_REPORTED,
-        value: sweepsEnvelope?.available != null ? formatCount(sweepsEnvelope.available) : NOT_REPORTED,
-        note: sweepRows[0] ? `latest ${sweepRows[0].source ?? NOT_REPORTED} · ${sweepRows[0].sweep_state ?? NOT_REPORTED}` : NOT_REPORTED,
+        value: sweepSummaryEnvelope?.available != null ? formatCount(sweepSummaryEnvelope.available) : NOT_REPORTED,
+        note: 'source and kind rows · last 24 hours',
         help: sweepsSpec.help,
         example: false,
         exampleWhy: '',
         hasMini: false,
-        hasNums: sweepRows.length > 0,
-        nums: sweepRows.slice(0, 4).map((r, idx) => ({
-          label: `${r.source ?? NOT_REPORTED} · ${r.trigger ?? NOT_REPORTED}`,
+        hasNums: sweepSummaryRows.length > 0,
+        nums: sweepSummaryRows.slice(0, 4).map((r, idx) => ({
+          label: `${r.source ?? NOT_REPORTED} · ${formatLabel(r.kind)}`,
           provider: r.source,
-          value: `${r.sweep_state ?? NOT_REPORTED} · ${formatCount(r.rows_inserted)} rows`,
-          color: r.sweep_state === 'completed' ? T.ok : T.warn,
+          value: `${r.last_sweep_state ?? NOT_REPORTED} · ${formatCount(r.sweeps_24h)} sweeps 24h`,
+          color: r.last_sweep_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
         spec: sweepsSpec,
@@ -293,16 +315,16 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         title: 'Ingest failures',
         range: failuresSpec.range ?? NOT_REPORTED,
         value: failureEnvelope?.available != null ? formatCount(failureEnvelope.available) : NOT_REPORTED,
-        note: failureRows[0] ? `latest ${failureRows[0].source ?? NOT_REPORTED} · ${failureRows[0].failed_at ?? NOT_REPORTED}` : 'no failures recorded',
+        note: failureEnvelope ? 'source and reason rows' : 'failure summary not captured',
         help: failuresSpec.help,
         example: false,
         exampleWhy: '',
         hasMini: false,
         hasNums: failureRows.length > 0,
         nums: failureRows.slice(0, 4).map((r) => ({
-          label: `${r.source ?? NOT_REPORTED} · ${r.failed_at ?? NOT_REPORTED}`,
+          label: `${r.source ?? NOT_REPORTED} · ${r.reason_kind ?? NOT_REPORTED}`,
           provider: r.source,
-          value: r.reason ?? NOT_REPORTED,
+          value: `${formatCount(r.failures_total)} total · ${formatCount(r.failures_24h)} in 24h`,
           color: T.warn,
           stripe: T.warn,
         })),
@@ -311,7 +333,179 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         onOpen: () => onOpenModal(failuresSpec),
       },
     ]
-  }, [collectorRows, collectorEnvelope, sweepRows, sweepsEnvelope, commandRows, commandEnvelope, failureRows, failureEnvelope, onOpenSource, onOpenModal])
+  }, [collectorRows, collectorEnvelope, sweepSummaryRows, sweepSummaryEnvelope, commandRows, commandEnvelope, failureRows, failureEnvelope, onOpenSource, onOpenModal])
+
+  const auditCards = useMemo<AuditCard[]>(() => {
+    const bindingRows = envelopeRows(bindingEnvelope)
+    const bindingTotals = envelopeRows(bindingTotalsEnvelope)[0]
+    const titleRows = envelopeRows(titleEnvelope)
+    const subagent = envelopeRows(subagentEnvelope)[0]
+    const left = (t: string | null | undefined, color: string = T.text) => ({ t: t ?? NOT_REPORTED, color, align: 'left' as const, bg: 'transparent', pad: '0' })
+    const right = (v: number | null | undefined, color: string = T.text) => ({ t: formatCount(v), color, align: 'right' as const, bg: 'transparent', pad: '0' })
+
+    const bindingSpec: ChartOrModalSpec = {
+      kind: 'table',
+      sig: `audit-binding:${bindingRows.length}`,
+      title: 'Session-to-agent binding',
+      units: 'sessions',
+      range: envelopeRange(bindingEnvelope, NOT_REPORTED),
+      help: 'Served rows from api.audit_session_agent_binding (operations.json: audit-session-agent-binding), one row per provider, binding state and binding method.',
+      harness: '+ ledger-table',
+      returned: bindingEnvelope?.returned ?? null,
+      available: bindingEnvelope?.available ?? null,
+      complete: bindingEnvelope?.complete ?? null,
+      grid: '90px 100px minmax(160px,1.6fr) 80px 90px',
+      cols: [
+        { label: 'provider', align: 'left' },
+        { label: 'binding_state', align: 'left' },
+        { label: 'binding_method', align: 'left' },
+        { label: 'sessions', align: 'right' },
+        { label: 'sessions_with_disagreement', align: 'right' },
+      ],
+      rows: bindingRows.map((r, idx) => ({
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
+        stripe: r.is_linked === false ? `inset 2px 0 0 ${T.warn}` : 'none',
+        cells: [
+          { ...left(r.provider), provider: r.provider ?? undefined },
+          left(r.binding_state, r.is_linked ? T.ok : T.warn),
+          left(formatLabel(r.binding_method), T.steelBright),
+          right(r.sessions),
+          right(r.sessions_with_disagreement, T.steelBright),
+        ],
+      })),
+    }
+
+    const titleSpec: ChartOrModalSpec = {
+      kind: 'table',
+      sig: `audit-titles:${titleRows.length}`,
+      title: 'Title coverage',
+      units: 'conversations',
+      range: envelopeRange(titleEnvelope, NOT_REPORTED),
+      help: 'Served rows from api.audit_title_coverage (operations.json: audit-title-coverage), one row per corpus source.',
+      harness: '+ ledger-table',
+      returned: titleEnvelope?.returned ?? null,
+      available: titleEnvelope?.available ?? null,
+      complete: titleEnvelope?.complete ?? null,
+      grid: 'minmax(120px,1.2fr) 110px 90px 90px 90px 80px',
+      cols: [
+        { label: 'source', align: 'left' },
+        { label: 'source_supplies_titles', align: 'left' },
+        { label: 'conversations', align: 'right' },
+        { label: 'titled_conversations', align: 'right' },
+        { label: 'untitled_conversations', align: 'right' },
+        { label: 'titled_share', align: 'right' },
+      ],
+      rows: titleRows.map((r, idx) => ({
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
+        stripe: r.source_supplies_titles === false ? `inset 2px 0 0 ${T.warn}` : 'none',
+        cells: [
+          { ...left(r.source), provider: r.source ?? undefined },
+          left(servedFlag(r.source_supplies_titles, 'supplies titles', 'no titles'), r.source_supplies_titles ? T.ok : T.warn),
+          right(r.conversations),
+          right(r.titled_conversations),
+          right(r.untitled_conversations, T.steelBright),
+          { t: r.titled_share ?? NOT_REPORTED, color: T.steelBright, align: 'right' as const, bg: 'transparent', pad: '0' },
+        ],
+      })),
+    }
+
+    const subagentSpec: ChartOrModalSpec = {
+      kind: 'fields',
+      sig: 'audit-subagent',
+      title: 'Subagent metadata',
+      units: 'sessions',
+      range: subagent?.newest_sampled_at ? `sampled ${subagent.newest_sampled_at}` : NOT_REPORTED,
+      help: 'Served row from api.audit_subagent_metadata (operations.json: audit-subagent-metadata).',
+      harness: 'row-detail-drill',
+      fields: [
+        { label: 'cohort_sessions', value: formatCount(subagent?.cohort_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'subagent_sessions', value: formatCount(subagent?.subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'named_subagent_sessions', value: formatCount(subagent?.named_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'unnamed_subagent_sessions', value: formatCount(subagent?.unnamed_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'excluded_non_subagent_sessions', value: formatCount(subagent?.excluded_non_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'unclassified_sessions', value: formatCount(subagent?.unclassified_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'is_classification_complete', value: servedFlag(subagent?.is_classification_complete, 'yes', 'no'), color: 'var(--cortex-text-primary)' },
+        { label: 'uncovered_subagent_sessions', value: formatCount(subagent?.uncovered_subagent_sessions), color: 'var(--cortex-text-primary)' },
+      ],
+      action: {
+        label: 'Backfill subagent names',
+        confirm: 'This action is unavailable and will not be sent.',
+        done: 'Backfill subagent names was not sent.',
+        unavailable: true,
+      },
+    }
+
+    const freshSpec: ChartOrModalSpec = {
+      kind: 'fields',
+      sig: 'audit-fresh',
+      title: 'Index freshness · issue queue',
+      units: 'conversations',
+      range: NOT_REPORTED,
+      help: 'No audit route exists in the captured post_api set.',
+      harness: '+ ledger-table',
+      fields: [{ label: 'Index freshness', value: NOT_REPORTED, color: T.steelBright }],
+      action: {
+        label: 'Reindex older sessions',
+        confirm: 'This action is unavailable and will not be sent.',
+        done: 'Reindex older sessions was not sent.',
+        unavailable: true,
+      },
+    }
+
+    return [
+      {
+        id: 'attr',
+        title: 'Session-to-agent binding',
+        reading: bindingTotals ? `${formatCount(bindingTotals.linked_sessions)} of ${formatCount(bindingTotals.sessions_total)}` : NOT_REPORTED,
+        note: bindingTotals ? `sessions linked · share ${bindingTotals.linked_share ?? NOT_REPORTED}` : 'binding totals not captured',
+        facts: bindingTotals
+          ? [
+              { text: `${formatCount(bindingTotals.unresolved_sessions)} unresolved`, tone: 'warning' as const },
+              { text: `${formatCount(bindingTotals.bound_sessions)} bound · ${formatCount(bindingTotals.reconstructed_sessions)} reconstructed`, tone: 'quiet' as const },
+              { text: `${formatCount(bindingTotals.sessions_with_disagreement)} with disagreement`, tone: 'quiet' as const },
+            ]
+          : [],
+        missing: bindingTotals ? undefined : NO_AUDIT_ROUTE,
+        spec: bindingSpec,
+      },
+      {
+        id: 'titles',
+        title: 'Title coverage',
+        reading: titleEnvelope?.available != null ? formatCount(titleEnvelope.available) : NOT_REPORTED,
+        note: titleEnvelope ? 'corpus sources' : 'title coverage not captured',
+        facts: titleRows.slice(0, MAX_AUDIT_FACTS).map(r => ({
+          text: `${r.source ?? NOT_REPORTED} · ${formatCount(r.untitled_conversations)} untitled of ${formatCount(r.conversations)}`,
+          tone: r.source_supplies_titles === false ? 'warning' as const : 'quiet' as const,
+        })),
+        missing: titleEnvelope ? undefined : NO_AUDIT_ROUTE,
+        spec: titleSpec,
+      },
+      {
+        id: 'subagent',
+        title: 'Subagent metadata',
+        reading: subagent ? formatCount(subagent.subagent_sessions) : NOT_REPORTED,
+        note: subagent ? `subagent sessions of ${formatCount(subagent.cohort_sessions)} sampled` : 'subagent audit not captured',
+        facts: subagent
+          ? [
+              { text: `${formatCount(subagent.unclassified_sessions)} unclassified`, tone: 'warning' as const },
+              { text: `classification ${servedFlag(subagent.is_classification_complete, 'complete', 'incomplete')}`, tone: subagent.is_classification_complete ? 'ok' as const : 'warning' as const },
+              { text: `${formatCount(subagent.uncovered_subagent_sessions)} outside the sample`, tone: 'quiet' as const },
+            ]
+          : [],
+        missing: subagent ? undefined : NO_AUDIT_ROUTE,
+        spec: subagentSpec,
+      },
+      {
+        id: 'fresh',
+        title: 'Index freshness',
+        reading: NOT_REPORTED,
+        note: 'audit view not captured',
+        facts: [],
+        missing: NO_AUDIT_ROUTE,
+        spec: freshSpec,
+      },
+    ]
+  }, [bindingEnvelope, bindingTotalsEnvelope, titleEnvelope, subagentEnvelope])
 
   const counts = [
     {
@@ -489,42 +683,25 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
 
       <PageSection title={strings.showcase.sections.audit} onInfo={() => onOpenSource('audit')}>
         <BalancedCardGrid>
-          {AUDIT_CARDS.map(card => (
+          {auditCards.map(card => (
             <BalancedCardGridItem key={card.id}>
               <DataCard
                 title={card.title}
                 onInfo={() => onOpenSource(`audit_${card.id}`)}
-                onOpen={() =>
-                  onOpenModal({
-                    kind: 'fields',
-                    sig: `au:${card.id}`,
-                    title: card.needs ? card.title : `${card.title} · issue queue`,
-                    units: card.needs ? 'sessions' : 'conversations',
-                    range: NOT_REPORTED,
-                    help: card.needs ? `No captured route serves ${card.needs} yet.` : 'No audit route exists in the captured post_api set.',
-                    harness: '+ ledger-table',
-                    fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
-                    ...(card.action
-                      ? {
-                          action: {
-                            label: card.action,
-                            confirm: 'This action is unavailable and will not be sent.',
-                            done: `${card.action} was not sent.`,
-                            unavailable: true,
-                          },
-                        }
-                      : {}),
-                  })
-                }
+                onOpen={() => onOpenModal(card.spec)}
               >
-                <DataCardEvidenceRow><DataCardExample why={auditMissing(card)} /></DataCardEvidenceRow>
+                {card.missing && <DataCardEvidenceRow><DataCardExample why={card.missing} /></DataCardEvidenceRow>}
                 <DataCardReadingRow>
-                  <DataCardReading>{NOT_REPORTED}</DataCardReading>
-                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
+                  <DataCardReading>{card.reading}</DataCardReading>
+                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>{card.note}</span></RecessedWell>
                 </DataCardReadingRow>
-                <DataCardEvidenceRow>
-                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>{auditMissing(card)}</span></RecessedWell>
-                </DataCardEvidenceRow>
+                {card.facts.length > 0 && (
+                  <DataCardEvidenceRow>
+                    {card.facts.map(f => (
+                      <RecessedWell key={f.text} tone={f.tone}><span>{f.text}</span></RecessedWell>
+                    ))}
+                  </DataCardEvidenceRow>
+                )}
               </DataCard>
             </BalancedCardGridItem>
           ))}

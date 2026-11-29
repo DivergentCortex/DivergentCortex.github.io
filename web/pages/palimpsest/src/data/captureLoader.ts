@@ -62,6 +62,12 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'ingest-failures',
     'source-file-changes',
     'source-keys',
+    'sweeps-summary',
+    'ingest-failures-summary',
+    'audit-session-agent-binding',
+    'audit-session-agent-binding-totals',
+    'audit-title-coverage',
+    'audit-subagent-metadata',
     'claude-token-check-alerts',
   ],
   system: [

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.11.29.1289] - Palimpsest reads the newer capture, with no home paths
+
+Palimpsest reads the newer capture, with no home paths
+
+The Palimpsest pages still read web/pages/palimpsest/config/*.json. The newer capture in config/data/post_api was merged into those files slice by slice. A complete slice replaced the old one. Where both copies were partial, the one with more rows was kept. Slices the capture does not publish (ingest-failures, ingest-file-state, sweeps) were kept as they were, and no keys were removed. Every /home path in those files is now ~ (operator) or ~user, URL-encoded copies included. Archive's session list goes from 100 rows to all 1,384.
+
+Six new served slices are registered in config/paths.json and wired to cards. Sweeps reads sweeps-summary, one row per source and sweep kind over the last 24 hours. Ingest failures reads ingest-failures-summary, one row per source and reason with file paths removed. Session-to-agent binding, Title coverage and Subagent metadata now show served counts from their audit slices instead of not reported. Their help entries name the new routes and views. Index freshness still has no view.
+
+The Foundation fixture server finds the shared modules through the repository's _modules link instead of a home path. The reboot contract test takes the Synapse capture folder from config/paths.json.
+
 ## [2026.11.29.1288] - Pipeline audit cards say what they will measure
 
 Pipeline audit cards say what they will measure

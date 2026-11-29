@@ -2,15 +2,25 @@
   "capture": {
     "stage": "post_api",
     "complete": false,
-    "service_version": "2026.11.24.816",
-    "run": "20261125T065604Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T201732Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-26",
-    "to": "2026-11-24"
+    "from": "2026-10-31",
+    "to": "2026-11-29"
+  },
+  "requests": {
+    "conversation-bounds": {
+      "claude": "/api/synapse?view=conversation-bounds&source=claude&conversation_id=58395911-a1cd-4ae2-aa44-604097e12f9f",
+      "codex": "/api/synapse?view=conversation-bounds&source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78"
+    },
+    "tool-calls": {
+      "claude": "/api/synapse?view=tool-calls&limit=100&source=claude",
+      "codex": "/api/synapse?view=tool-calls&limit=100&source=codex"
+    }
   },
   "conversation-bounds": {
     "claude": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -27,7 +37,7 @@
       "next_offset": null
     },
     "codex": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -46,7 +56,7 @@
   },
   "tool-calls": {
     "claude": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -1659,7 +1669,7 @@
       }
     },
     "codex": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [],
       "returned": 0,
