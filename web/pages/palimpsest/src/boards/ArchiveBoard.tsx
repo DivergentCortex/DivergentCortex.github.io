@@ -65,11 +65,17 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     [coverageEnvelope],
   )
 
+  // The source chips are the providers the capture serves, so every chip can match a row.
+  const providerOptions = useMemo(
+    () => [...new Set(sessions.map(s => s.last_provider).filter((p): p is string => typeof p === 'string' && p.length > 0))],
+    [sessions],
+  )
+  // A capture that failed to load says so in the list instead of looking like an empty filter.
+  const loadError = envelope?.error ? `${envelope.error.code ?? 'error'}: ${envelope.error.message ?? NOT_REPORTED}` : null
   const trimmedQuery = query.trim().toLowerCase()
   const visibleSessions = useMemo(() => {
     return sessions.filter(s => {
-      const provider = (s.last_provider ?? '').toLowerCase()
-      const matchesSrc = srcFilter === 'all' || provider.includes(srcFilter)
+      const matchesSrc = srcFilter === 'all' || s.last_provider === srcFilter
       const haystack = `${s.session_id ?? ''} ${s.cwd ?? ''} ${s.last_model ?? ''} ${s.last_provider ?? ''}`.toLowerCase()
       const matchesQuery = !trimmedQuery || haystack.includes(trimmedQuery)
       return matchesSrc && matchesQuery
@@ -186,7 +192,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 <Input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search every block" aria-label="Search" />
               </InputGroup>
               <SegmentedButtons label="Source" value={srcFilter} onChange={setSrcFilter}
-                options={['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => ({ id: src, label: src, provider: src === 'all' ? null : src }))} />
+                options={['all', ...providerOptions].map(src => ({ id: src, label: src, provider: src === 'all' ? null : src }))} />
               <DataCardEvidenceRow>
                 <SegmentedButtons label="Scope" value={scope} onChange={setScope}
                   options={[{ id: 'all', label: 'main + subagents' }, { id: 'top', label: 'top-level only' }] as const} />
@@ -209,8 +215,8 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 />
               ))}
               {visibleSessions.length === 0 && (
-                <RecessedWell tone="quiet">
-                  <span>No conversation matches. Clear a filter or the search.</span>
+                <RecessedWell tone={loadError ? 'critical' : 'quiet'}>
+                  <span>{loadError ? `Conversations did not load. ${loadError}` : 'No conversation matches. Clear a filter or the search.'}</span>
                 </RecessedWell>
               )}
             </PickList>

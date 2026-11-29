@@ -2112,13 +2112,13 @@
       "wired": true
     },
     "audit_attr": {
-      "title": "Project attribution",
+      "title": "Session-to-agent binding",
       "status": "live",
       "wired": false,
       "route": "agent-sessions",
       "sql_view": "api.agent_sessions",
-      "shows": "How many conversations are filed under the wrong project, and how each conversation's project was decided.",
-      "read": "The big number is the problem count (green when 0). The bar splits conversations by how their project was found: agreed with the folder they ran in, ran from a git worktree, or fell back to the session's working directory.",
+      "shows": "How many sessions are linked to an agent, how each was linked, and how many remain unresolved.",
+      "read": "The big number is the unresolved count. The breakdown splits linked sessions by how they were linked: bound from Synapse's own record, or reconstructed from the transcript.",
       "fields": [
         {
           "name": "provider_session_id",
@@ -2168,29 +2168,25 @@
       "formula": "One row per provider session: Synapse's record first (bound), then the transcript backfill (reconstructed, provider_only) with confidence and method.",
       "filters": "None. Whole corpus.",
       "freshness": "Newest observed_at / sampled_at in the route.",
-      "caveats": [
-        "Rows are served (available 31,125). A count by attribution_state is not served; that still needs a view. Don't page through the rows to count."
-      ],
+      "caveats": ["Rows are served (available 31,125). A count by attribution_state and attribution_method is not served; that still needs a view. Don't page through the rows to count.", "The Usage page's project totals are a separate measure and are unchanged."],
       "sql_file": "views/agents/10_agent_sessions.sql"
     },
     "audit_titles": {
-      "title": "Title quality",
+      "title": "Title coverage",
       "status": "proposed",
       "wired": false,
       "route": "audit-session-titles",
       "sql_view": null,
-      "shows": "How many sessions have a weak title the Archive would show badly.",
-      "read": "Amber number = weak fallback titles. The bar splits sessions by where their title came from: a strong title, the first command, or a fallback.",
+      "shows": "How many sessions have a title and how many do not, for each corpus source. A source that supplies no titles is named as such.",
+      "read": "One row per corpus source: titled sessions, untitled sessions, and whether that source supplies titles at all.",
       "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "formula": "No view exists for this card. It needs one row per corpus source with titled and untitled session counts.",
       "filters": "None. Whole corpus.",
       "freshness": "Newest observed_at / sampled_at in the route.",
-      "caveats": [
-        "What v7 serves today: nothing in v7 serves title quality. Open decision for the operator: Drop the card, or ask the v7 owner."
-      ],
+      "caveats": ["What v7 serves today: the captured cortex-sessions rows carry no title column, so Archive cannot show titles yet. Whether titles need a quality check or a generated fallback is decided after they show in Archive."],
       "sql_file": null,
       "reads_today": null,
-      "needs": "title_source (strong / command / fallback); sessions (count per title_source)"
+      "needs": "source; source_supplies_titles; titled_sessions; untitled_sessions"
     },
     "audit_subagent": {
       "title": "Subagent metadata",

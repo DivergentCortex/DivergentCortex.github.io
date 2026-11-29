@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1288] - Pipeline audit cards say what they will measure
+
+Pipeline audit cards say what they will measure
+
+Project attribution is now Session-to-agent binding: it will count sessions linked to an agent, how each was linked, and how many stay unresolved. The folder, worktree and working-directory wording is gone, and the Usage page's project totals are untouched. Title quality is now Title coverage: titled and untitled sessions per corpus source, naming sources that supply no titles. Both still read not reported and name the view they need; the recompute buttons that could never run are gone. On Archive, the source chips are the providers the capture actually serves, so Anthropic and xAI sessions can be filtered (the old claude and grok chips matched nothing), and a capture that fails to load says so in the list instead of looking like an empty filter.
+
 ## [2026.11.29.1287] - Card readings are large again
 
 Card readings are large again
