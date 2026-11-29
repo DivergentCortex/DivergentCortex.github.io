@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Telemetry | Divergent Cortex</title>
+    <script type="module">
+      try {
+        const response = await fetch('./dist/version.json', { cache: 'no-store' })
+        if (!response.ok) throw new Error('Telemetry asset versions are unavailable')
+        const version = await response.json()
+        const style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = './dist/telemetry.css?v=' + encodeURIComponent(version.css)
+        document.head.append(style)
+        await import('./dist/telemetry.js?v=' + encodeURIComponent(version.js))
+      } catch (error) {
+        const root = document.getElementById('root')
+        if (root) root.textContent = 'Telemetry could not load. Reload the page to try again.'
+        throw error
+      }
+    </script>
+  </head>
+  <body class="cortex-links-plain">
+    <div id="root"></div>
+  </body>
+</html>
