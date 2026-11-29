@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1296] - Pressable cards, rows and chips use Foundation
+
+Pressable cards, rows and chips use Foundation
+
+Foundation gains Pressable, a button for a card, row or chip that is itself the control; the caller's class keeps its look. The fleet card, agent task rows, lane agents, Plexus and watch-project picks, project state counts, the efficiency project chip and the ledger body in Synapse, and the launch steps in MyelinDrite, use it. No page now renders a raw button, select or radio.
+
 ## [2026.11.29.1295] - Quotas live limits take their served state
 
 Quotas live limits take their served state

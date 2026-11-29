@@ -29,6 +29,7 @@ import { RoadmapView } from './popouts/RoadmapView'
 import { CardHelpButton } from './help/CardHelp'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
+import { Pressable } from '../../../../foundation/frontend/src/core/components/Pressable'
 
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
@@ -98,12 +99,12 @@ export function SynapseWorkspace() {
             {projects.map(project => <div key={project.project_path} className="cortex-watch-project"
               data-selected={project_path === project.project_path}
               style={{ '--project-color': project.project_color } as CSSProperties}>
-              <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path} title={project.project_path}
+              <Pressable className="cortex-watch-project__select" aria-pressed={project_path === project.project_path} title={project.project_path}
                 onClick={() => setProjectPath(project.project_path)}>
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name}</span>
-              </button>
-              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
+              </Pressable>
+              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <Pressable key={activity_group} className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></Pressable>)}</span>
             </div>)}
           </nav>
           {servedProjects === null && <p className="cortex-overview__empty" role="status">The active-project list is not supplied by this capture, so no project buttons can be shown.</p>}

@@ -8,6 +8,7 @@ import { FactStrip } from '@/core/layout/FactStrip'
 import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { Select, Toggle } from '@/core/components/FormControls'
+import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -79,12 +80,12 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
           <ol className="cortex-steps" aria-label="Choose what to launch">
             {steps.map(step => (
               <li key={step.n}>
-                <button type="button" className="cortex-step" data-state={step.state} disabled={step.disabled} aria-haspopup="dialog" onClick={step.open}>
+                <Pressable className="cortex-step" data-state={step.state} disabled={step.disabled} aria-haspopup="dialog" onClick={step.open}>
                   <span className="cortex-step__n">{step.n}</span>
                   <span className="cortex-step__label">{step.label}</span>
                   <span className="cortex-step__value">{step.value}</span>
                   <span className="cortex-step__meta">{step.meta}</span>
-                </button>
+                </Pressable>
               </li>
             ))}
           </ol>
