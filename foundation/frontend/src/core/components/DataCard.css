@@ -14,8 +14,9 @@
 .cortex-data-card-note__label { color: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); overflow-wrap: anywhere; }
 .cortex-data-card-note__text { color: var(--cortex-text-primary); font-size: var(--cortex-text-label); line-height: 1.5; overflow-wrap: anywhere; }
 /* The chart takes the card's spare height, never less than 108px, so a card stretched by its row
-   draws a full chart instead of a strip with empty space beneath it. */
-.cortex-data-card-chart { flex: 1 1 108px; min-block-size: 108px; min-inline-size: 0; pointer-events: none; }
+   draws a full chart instead of a strip with empty space beneath it. It takes the pointer, so its
+   hover tooltip gives each mark's full name and served value. */
+.cortex-data-card-chart { flex: 1 1 108px; min-block-size: 108px; min-inline-size: 0; }
 .cortex-data-card-chart > * { block-size: 100%; }
 .cortex-data-card-evidence-row {
   display: flex;
