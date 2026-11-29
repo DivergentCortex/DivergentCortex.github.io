@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1287] - Card readings are large again
+
+Card readings are large again
+
+The headline figure on every data card (the total on Usage's top cards, 150 daily lane records, the $18,969.32 cost, the busiest project) prints at heading size again. Since the Usage page moved to Foundation, the well's own label-size font loaded after the reading's rule and shrank those figures. The well now loads its stylesheet itself, so the reading wins on every page whatever order the components load in.
+
 ## [2026.11.29.1286] - The remaining agent names take their provider identity
 
 The remaining agent names take their provider identity
