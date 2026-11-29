@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/core/components/Button'
 import { HelpButton } from '@/core/components/CardButtons'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { servedValueState } from '@/core/components/StateValue'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
 import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
@@ -62,6 +63,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
   const sysHealth = [
     {
       id: 'sys_services',
+      valueState: servedValueState(health?.engine_value_state),
       label: 'engine',
       value: health?.engine_state ?? NOT_REPORTED,
       tone: toneForState(health?.engine_state),
@@ -71,6 +73,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
     },
     {
       id: 'sys_open_alerts',
+      valueState: servedValueState(health?.open_alerts_value_state),
       label: 'open alerts',
       value: claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : NOT_REPORTED,
       tone: 'quiet',
@@ -80,6 +83,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
     },
     {
       id: 'sys_database',
+      valueState: servedValueState(health?.database_value_state),
       label: 'database',
       value: health?.database ?? NOT_REPORTED,
       tone: health ? (health.ok ? 'ok' : 'warning') : 'quiet',
@@ -89,6 +93,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
     },
     {
       id: 'sys_node',
+      valueState: servedValueState(health?.adapters_value_state),
       label: 'adapters',
       value: health?.adapters_failing != null ? `${health.adapters_failing} failing` : NOT_REPORTED,
       tone: 'quiet',
@@ -152,7 +157,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
         <PageHeader title={strings.screens.system.title} description={strings.screens.system.description} />
         <div className="cortex-health-grid">
           {sysHealth.map(h => (
-            <div key={h.id} className="cortex-health" data-tone={h.tone}>
+            <div key={h.id} className="cortex-health" data-tone={h.tone} data-value-state={h.valueState}>
               <div className="cortex-health__top">
                 <span className="cortex-health__light" aria-hidden="true" />
                 <span className="cortex-health__label">{h.label}</span>

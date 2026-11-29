@@ -35,10 +35,14 @@
     "source_changes_24h": 7,
     "commands_pending": 0,
     "commands_orphaned": 0,
-    "degraded": true
+    "degraded": true,
+    "engine_value_state": "good",
+    "open_alerts_value_state": "critical",
+    "database_value_state": "good",
+    "adapters_value_state": "critical"
   },
   "illustrative": {
-    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data.",
+    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states, and the System summary *_value_state bands are not served by api.health yet. Not live data.",
     "slices": [
       "health"
     ]
