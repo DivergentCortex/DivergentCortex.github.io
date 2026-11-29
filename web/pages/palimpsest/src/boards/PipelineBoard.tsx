@@ -33,12 +33,24 @@ interface PipelineAreaProps {
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
 
-const AUDIT_CARDS = [
-  { id: 'attr', title: 'Project attribution', color: T.ok, action: 'Recompute all attribution' },
-  { id: 'titles', title: 'Title quality', color: T.warn, action: 'Recompute command titles' },
+interface AuditCard {
+  id: string
+  title: string
+  color: string
+  /** What the missing view must serve, when the card's definition is settled. */
+  needs?: string
+  action?: string
+}
+
+const AUDIT_CARDS: readonly AuditCard[] = [
+  { id: 'attr', title: 'Session-to-agent binding', color: T.ok, needs: 'sessions linked to an agent, how each was linked, and how many remain unresolved' },
+  { id: 'titles', title: 'Title coverage', color: T.warn, needs: 'titled and untitled sessions for each corpus source, and which sources supply no titles' },
   { id: 'subagent', title: 'Subagent metadata', color: T.warn, action: 'Backfill subagent names' },
   { id: 'fresh', title: 'Index freshness', color: T.steelBright, action: 'Reindex older sessions' },
-] as const
+]
+
+const NO_AUDIT_ROUTE = 'No post_api audit route provides this breakdown yet.'
+const auditMissing = (card: AuditCard) => (card.needs ? `Needs a view serving ${card.needs}.` : NO_AUDIT_ROUTE)
 
 export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAreaProps) {
   const [rebuildArmed, setRebuildArmed] = useState(false)
@@ -486,28 +498,32 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   onOpenModal({
                     kind: 'fields',
                     sig: `au:${card.id}`,
-                    title: `${card.title} · issue queue`,
-                    units: 'conversations',
+                    title: card.needs ? card.title : `${card.title} · issue queue`,
+                    units: card.needs ? 'sessions' : 'conversations',
                     range: NOT_REPORTED,
-                    help: 'No audit route exists in the captured post_api set.',
+                    help: card.needs ? `No captured route serves ${card.needs} yet.` : 'No audit route exists in the captured post_api set.',
                     harness: '+ ledger-table',
                     fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
-                    action: {
-                      label: card.action,
-                      confirm: 'This action is unavailable and will not be sent.',
-                      done: `${card.action} was not sent.`,
-                      unavailable: true,
-                    },
+                    ...(card.action
+                      ? {
+                          action: {
+                            label: card.action,
+                            confirm: 'This action is unavailable and will not be sent.',
+                            done: `${card.action} was not sent.`,
+                            unavailable: true,
+                          },
+                        }
+                      : {}),
                   })
                 }
               >
-                <DataCardEvidenceRow><DataCardExample why="No post_api audit route provides this breakdown yet." /></DataCardEvidenceRow>
+                <DataCardEvidenceRow><DataCardExample why={auditMissing(card)} /></DataCardEvidenceRow>
                 <DataCardReadingRow>
                   <DataCardReading>{NOT_REPORTED}</DataCardReading>
                   <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
                 </DataCardReadingRow>
                 <DataCardEvidenceRow>
-                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>No post_api audit route provides this breakdown yet.</span></RecessedWell>
+                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>{auditMissing(card)}</span></RecessedWell>
                 </DataCardEvidenceRow>
               </DataCard>
             </BalancedCardGridItem>
