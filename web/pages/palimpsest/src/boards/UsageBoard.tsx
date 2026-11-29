@@ -3,7 +3,7 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
-import { ChartCanvas } from '../controls/ChartCanvas'
+import { SpecChart } from '@/core/charts/spec/SpecChart'
 import { CostProviderChart } from '../controls/CostProviderChart'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageNums, claudeUsageSections, claudeUsageTop } from '../controls/claudeUsageBreakdown'
@@ -768,7 +768,7 @@ export function UsageArea({
               <span className="cortex-button__face">open</span>
             </button>
           </div>
-          <ChartCanvas spec={heroSpec} style={{ height: '300px', minWidth: 0 }} onPointClick={point => onOpenModal(dayModelsSpec(point))} />
+          <SpecChart spec={heroSpec} size="hero" onPointClick={point => onOpenModal(dayModelsSpec(point))} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>
             <RecessedWell tone="quiet" utilityIcon="evidence">
               <span>click a day to see its models</span>

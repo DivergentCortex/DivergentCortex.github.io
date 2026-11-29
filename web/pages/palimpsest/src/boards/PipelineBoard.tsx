@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
-import { FactStrip } from '@/core/layout/FactStrip'
+import { Page, PageSection } from '@/core/layout/Page'
+import { Card } from '@/core/components/Surface'
 import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
@@ -354,44 +355,12 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   }
 
   return (
-    <main style={{ padding: '24px 28px 48px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <Page>
       <PageHeader title={strings.screens.pipeline.title} description={strings.screens.pipeline.description} />
-      <section
+      <Card
         aria-label="Indexer daemon"
-        className="cortex-panel"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px 20px',
-          flexWrap: 'wrap',
-          padding: '14px 18px',
-          borderRadius: '3px',
-          boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-        }}
-      >
-        <div style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--cortex-font-display)', fontSize: 'var(--cortex-text-heading)', color: 'var(--cortex-panel-ink)' }}>Indexer daemon</span>
-            <RecessedWell tone={health?.engine_state === 'running' ? 'ok' : 'quiet'} statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}>
-              <span>{health?.engine_state ?? NOT_REPORTED}</span>
-            </RecessedWell>
-          </span>
-          <RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
-            <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {health?.last_tick_at ?? NOT_REPORTED} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
-          </RecessedWell>
-          <span className="cortex-meter" style={{ marginTop: 'var(--cortex-space-xs)' }} />
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
-          {rebuildArmed && (
-            <RecessedWell tone="critical" statusIcon="attention" role="alert">
-              <span>Rebuilds every table from source. Click again to start.</span>
-            </RecessedWell>
-          )}
-          {pipeNote && (
-            <RecessedWell tone="warning" statusIcon="attention" role="status">
-              <span>{pipeNote}</span>
-            </RecessedWell>
-          )}
+        title="Indexer daemon"
+        actions={<>
           <Button variant="primary" size="small"
             onClick={() => { setPipeNote('Index pass was not sent.'); setRebuildArmed(false) }}>
             Trigger index pass
@@ -408,59 +377,52 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             }}>
             {rebuildArmed ? 'Confirm full rebuild' : 'Full rebuild'}
           </Button>
-        </div>
-      </section>
-
-      <FactStrip size="roomy">
-        {counts.map(c => (
-          <div
-            key={c.id}
-            className="cortex-well"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 'var(--cortex-space-xs)',
-              padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            }}
-          >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
-              <span style={{ flex: 1, fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: 'var(--cortex-steel-bright)' }}>
-                {c.label}
-              </span>
-              <Button variant="quiet" size="small" onClick={() => onOpenSource(c.id)}
-                aria-label="Where this count comes from">
-                ?
-              </Button>
-            </span>
-            <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '1.5rem', lineHeight: 1.25, fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-data-frost)' }}>
-              {c.value}
-            </span>
-            <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.kpi_caption} style={{ alignSelf: 'flex-start' }}>
-              <span>{c.note}</span>
+        </>}
+      >
+        <DataCardEvidenceRow>
+          <RecessedWell tone={health?.engine_state === 'running' ? 'ok' : 'quiet'} statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}>
+            <span>{health?.engine_state ?? NOT_REPORTED}</span>
+          </RecessedWell>
+          <RecessedWell tone="quiet" utilityIcon="session">
+            <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {health?.last_tick_at ?? NOT_REPORTED} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
+          </RecessedWell>
+          {rebuildArmed && (
+            <RecessedWell tone="critical" statusIcon="attention" role="alert">
+              <span>Rebuilds every table from source. Click again to start.</span>
             </RecessedWell>
-          </div>
+          )}
+          {pipeNote && (
+            <RecessedWell tone="warning" statusIcon="attention" role="status">
+              <span>{pipeNote}</span>
+            </RecessedWell>
+          )}
+        </DataCardEvidenceRow>
+      </Card>
+
+      <BalancedCardGrid>
+        {counts.map(c => (
+          <BalancedCardGridItem key={c.id} size="compact">
+            <DataCard title={c.label} onInfo={() => onOpenSource(c.id)}>
+              <DataCardReadingRow>
+                <DataCardReading>{c.value}</DataCardReading>
+                <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.kpi_caption}>
+                  <span>{c.note}</span>
+                </RecessedWell>
+              </DataCardReadingRow>
+            </DataCard>
+          </BalancedCardGridItem>
         ))}
-      </FactStrip>
+      </BalancedCardGrid>
 
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
-        <h2 style={{ margin: '4px 0 0', fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: 'var(--cortex-panel-ink)' }}>
-          {strings.showcase.sections.adapters}
-        </h2>
-        <span className="cortex-row-bar__line">{adapterLine}</span>
-        <span style={{ flex: 1 }} />
-        <Button variant="quiet" size="small" onClick={() => onOpenSource('adapters')}
-          aria-label="What this section shows and where it comes from">
-          ?
-        </Button>
-      </div>
-
-      <section className="cortex-row-list" aria-label="Source adapters">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span className="cortex-row__title">Tails</span>
-          <span className="cortex-row-bar__line">files read as they grow</span>
-          <span className="cortex-row__title">Documents</span>
-          <span className="cortex-row-bar__line">whole files, captured by content hash</span>
-        </div>
+      <PageSection
+        title={strings.showcase.sections.adapters}
+        onInfo={() => onOpenSource('adapters')}
+        meta={<>
+          <RecessedWell tone="frost" utilityIcon="evidence"><span>{adapterLine}</span></RecessedWell>
+          <RecessedWell tone="quiet"><span>tails · files read as they grow</span></RecessedWell>
+          <RecessedWell tone="quiet"><span>documents · whole files, captured by content hash</span></RecessedWell>
+        </>}
+      >
         <BalancedCardGrid>
           {adapterRows.map(r => {
             const tone = r.adapter_state === 'failing' ? 'critical' : r.freshness !== 'current' ? 'warning' : 'ok'
@@ -469,51 +431,38 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               ? `${formatCount(r.files_done)} / ${formatCount(r.files_discovered)} files`
               : NOT_REPORTED
             return (
-              <BalancedCardGridItem key={r.source} className="cortex-health" data-tone={tone}>
-                <span className="cortex-health__top">
-                  <span className="cortex-health__light" aria-hidden="true" />
-                  <span className="cortex-health__label">{r.source}</span>
-                  <span style={{ flex: 1 }} />
-                  <Button variant="quiet" size="small"
-                    onClick={() => onOpenSource('adapterTile', { field: 'source', value: r.source })}
-                    aria-label="What this adapter tile shows">
-                    ?
-                  </Button>
-                </span>
-                <span className="cortex-health__value" style={{ fontSize: '1.125rem' }}>{pctText}</span>
-                <Meter percent={r.percent_done} label={`${r.source} sweep progress`} />
-                <span className="cortex-health__note">{filesText}</span>
-                <span style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
-                  <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
-                  <RecessedWell tone={r.adapter_state === 'processing' ? 'violet' : 'quiet'}>
-                    <span>{r.adapter_state ?? NOT_REPORTED}</span>
-                  </RecessedWell>
-                  <RecessedWell tone={r.freshness == null ? 'quiet' : r.freshness === 'current' ? 'ok' : 'warning'}>
-                    <span>{r.freshness ?? NOT_REPORTED}</span>
-                  </RecessedWell>
-                  {r.last_error && (
-                    <RecessedWell
-                      tone="sodium"
-                      statusIcon="attention"
-                      tooltip={`last error ${r.last_failure_at ?? NOT_REPORTED}: ${r.last_error}`}
-                      style={{ minWidth: 0, maxWidth: '100%' }}
-                    >
-                      <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        last error {r.last_failure_at ?? NOT_REPORTED}
-                      </span>
+              <BalancedCardGridItem key={r.source}>
+                <DataCard
+                  title={r.source}
+                  onInfo={() => onOpenSource('adapterTile', { field: 'source', value: r.source })}
+                  onOpen={() => openAdapterDetail(r)}
+                >
+                  <DataCardEvidenceRow>
+                    <RecessedWell tone={tone} statusIcon={tone === 'ok' ? 'completed' : tone === 'critical' ? 'blocked' : 'attention'}>
+                      <span>{r.freshness ?? NOT_REPORTED}</span>
                     </RecessedWell>
-                  )}
-                  <span style={{ flex: 1 }} />
-                  <Button variant="quiet" size="small" onClick={() => openAdapterDetail(r)}
-                    title={`${r.source}: open details`}>
-                    open
-                  </Button>
-                </span>
+                    <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
+                    <RecessedWell tone={r.adapter_state === 'processing' ? 'violet' : 'quiet'}>
+                      <span>{r.adapter_state ?? NOT_REPORTED}</span>
+                    </RecessedWell>
+                    {r.last_error && (
+                      <RecessedWell tone="sodium" statusIcon="attention"
+                        tooltip={`last error ${r.last_failure_at ?? NOT_REPORTED}: ${r.last_error}`}>
+                        <span>last error {r.last_failure_at ?? NOT_REPORTED}</span>
+                      </RecessedWell>
+                    )}
+                  </DataCardEvidenceRow>
+                  <DataCardReadingRow>
+                    <DataCardReading>{pctText}</DataCardReading>
+                    <RecessedWell tone="quiet" utilityIcon="coverage"><span>{filesText}</span></RecessedWell>
+                  </DataCardReadingRow>
+                  <Meter percent={r.percent_done} label={`${r.source} sweep progress`} />
+                </DataCard>
               </BalancedCardGridItem>
             )
           })}
         </BalancedCardGrid>
-      </section>
+      </PageSection>
 
       <DeckSection
         title="Operations evidence"
@@ -521,53 +470,45 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         tiles={opsTiles}
       />
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <h2 style={{ margin: '4px 0 0', fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: '#ECE6FF' }}>
-          {strings.showcase.sections.audit}
-        </h2>
-        <span style={{ flex: 1 }} />
-        <Button variant="quiet" size="small" onClick={() => onOpenSource('audit')}
-          aria-label="What this section shows and where it comes from">
-          ?
-        </Button>
-      </div>
-      <BalancedCardGrid>
-        {AUDIT_CARDS.map(card => (
-          <BalancedCardGridItem key={card.id}>
-            <DataCard
-              title={card.title}
-              onInfo={() => onOpenSource(`audit_${card.id}`)}
-              onOpen={() =>
-                onOpenModal({
-                  kind: 'fields',
-                  sig: `au:${card.id}`,
-                  title: `${card.title} · issue queue`,
-                  units: 'conversations',
-                  range: NOT_REPORTED,
-                  help: 'No audit route exists in the captured post_api set.',
-                  harness: '+ ledger-table',
-                  fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
-                  action: {
-                    label: card.action,
-                    confirm: 'This action is unavailable and will not be sent.',
-                    done: `${card.action} was not sent.`,
-                    unavailable: true,
-                  },
-                })
-              }
-            >
-              <DataCardEvidenceRow><DataCardExample why="No post_api audit route provides this breakdown yet." /></DataCardEvidenceRow>
-              <DataCardReadingRow>
-                <DataCardReading>{NOT_REPORTED}</DataCardReading>
-                <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
-              </DataCardReadingRow>
-              <DataCardEvidenceRow>
-                <RecessedWell tone="quiet" utilityIcon="evidence"><span>No post_api audit route provides this breakdown yet.</span></RecessedWell>
-              </DataCardEvidenceRow>
-            </DataCard>
-          </BalancedCardGridItem>
-        ))}
-      </BalancedCardGrid>
-    </main>
+      <PageSection title={strings.showcase.sections.audit} onInfo={() => onOpenSource('audit')}>
+        <BalancedCardGrid>
+          {AUDIT_CARDS.map(card => (
+            <BalancedCardGridItem key={card.id}>
+              <DataCard
+                title={card.title}
+                onInfo={() => onOpenSource(`audit_${card.id}`)}
+                onOpen={() =>
+                  onOpenModal({
+                    kind: 'fields',
+                    sig: `au:${card.id}`,
+                    title: `${card.title} · issue queue`,
+                    units: 'conversations',
+                    range: NOT_REPORTED,
+                    help: 'No audit route exists in the captured post_api set.',
+                    harness: '+ ledger-table',
+                    fields: [{ label: card.title, value: NOT_REPORTED, color: card.color }],
+                    action: {
+                      label: card.action,
+                      confirm: 'This action is unavailable and will not be sent.',
+                      done: `${card.action} was not sent.`,
+                      unavailable: true,
+                    },
+                  })
+                }
+              >
+                <DataCardEvidenceRow><DataCardExample why="No post_api audit route provides this breakdown yet." /></DataCardEvidenceRow>
+                <DataCardReadingRow>
+                  <DataCardReading>{NOT_REPORTED}</DataCardReading>
+                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>audit view not captured</span></RecessedWell>
+                </DataCardReadingRow>
+                <DataCardEvidenceRow>
+                  <RecessedWell tone="quiet" utilityIcon="evidence"><span>No post_api audit route provides this breakdown yet.</span></RecessedWell>
+                </DataCardEvidenceRow>
+              </DataCard>
+            </BalancedCardGridItem>
+          ))}
+        </BalancedCardGrid>
+      </PageSection>
+    </Page>
   )
 }

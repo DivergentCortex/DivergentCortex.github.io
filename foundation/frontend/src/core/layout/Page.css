@@ -1,0 +1,2 @@
+.cortex-page { display: flex; flex-direction: column; gap: var(--cortex-space-lg); min-width: 0; padding: var(--cortex-space-lg) 28px var(--cortex-space-xl); }
+.cortex-page-section { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; }

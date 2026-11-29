@@ -1,5 +1,5 @@
 import helpConfig from '@palimpsest/help'
-import { Button } from '@/core/components/Button'
+import { PageSection } from '@/core/layout/Page'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { DeckDataCard } from './DeckDataCard'
@@ -24,36 +24,15 @@ function isDateSpan(text: string): boolean {
 export function DeckSection({ title, meta, onDeckInfo, tiles }: DeckSectionProps) {
   if (tiles.length === 0) return null
   return (
-    <section
-      aria-label={title}
-      style={{
-        padding: '20px 28px 72px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '12px',
-      }}
+    <PageSection
+      title={title}
+      onInfo={onDeckInfo}
+      meta={meta && (
+        <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.system_db} ariaLabel={`${title}: ${meta}`}>
+          <span>{meta}</span>
+        </RecessedWell>
+      )}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
-        <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: 'var(--cortex-text-heading)', color: 'var(--cortex-panel-ink)' }}>
-          {title}
-        </h2>
-        {meta && (
-          <RecessedWell
-            tone="frost"
-            utilityIcon="evidence"
-            tooltip={wellTips.system_db}
-            ariaLabel={`${title}: ${meta}`}
-          >
-            <span>{meta}</span>
-          </RecessedWell>
-        )}
-        {onDeckInfo && (
-          <Button variant="quiet" size="small" onClick={onDeckInfo}
-            aria-label={`What ${title} shows and where it comes from`}>
-            ?
-          </Button>
-        )}
-      </div>
       <BalancedCardGrid>
         {tiles.map(t => {
           const dateLike = isDateSpan(t.range)
@@ -63,6 +42,6 @@ export function DeckSection({ title, meta, onDeckInfo, tiles }: DeckSectionProps
           </BalancedCardGridItem>
         })}
       </BalancedCardGrid>
-    </section>
+    </PageSection>
   )
 }
