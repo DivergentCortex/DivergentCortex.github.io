@@ -13,8 +13,9 @@ import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
-import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
+import { formatAge, formatAgeMinutes, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
+import { displayLabel, rawNameTip, type LabelMap } from '@/core/format/labels'
 import type {
   CapForensicsDailyRow,
   CapForensicsIntervalRow,
@@ -62,6 +63,8 @@ interface QuotasAreaProps {
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
+
+const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 
 export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaProps) {
   const providerEnvelope = apiData['provider-usage-latest'] as ProviderUsageEnvelope | undefined
@@ -116,13 +119,14 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       range: 'latest capture',
       help: `Every captured quota bucket for ${providerName}, with used percentage, reset and observation age.`,
       harness: 'ledger-table',
-      grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 90px minmax(140px,1fr) minmax(110px,0.8fr)',
+      grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 70px 90px minmax(140px,1fr) minmax(110px,0.8fr)',
       cols: [
         { label: 'window', align: 'left' },
         { label: 'source', align: 'left' },
+        { label: 'on card', align: 'left' },
         { label: 'used', align: 'right' },
         { label: 'reset', align: 'left' },
-        { label: 'observed', align: 'left' },
+        { label: 'sampled', align: 'left' },
       ],
       rows: providerRows.filter(r => r.provider === row.provider).map(r => {
         const sv = severityOf(r)
@@ -131,12 +135,13 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           bg: ROW_STRIPE,
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
-            { t: `${r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED}${r.is_primary_bucket === true ? ' · primary' : ''}`, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-            { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), tip: rawNameTip(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.source), tip: rawNameTip(LABELS, r.source), provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: r.is_primary_bucket === true ? 'primary' : r.is_primary_bucket === false ? 'in this list' : NOT_REPORTED, color: r.is_primary_bucket === true ? T.text : T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
             {
-              t: r.observation_age_minutes != null ? `${formatCount(r.observation_age_minutes)}m ago` : NOT_REPORTED,
+              t: formatAgeMinutes(r.observation_age_minutes),
               color: ok ? T.ok : T.warn,
               align: 'left',
               bg: 'transparent',
@@ -436,7 +441,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
               const sv = severityOf(row)
               const edge = sv.f === UNREAD_FILL ? 'color-mix(in srgb, var(--cortex-threshold-luminous) 25%, transparent)' : sv.f
               const seal = row.state ?? NOT_REPORTED
-              const bucket = row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED
+              const bucket = displayLabel(LABELS, row.bucket_display_name ?? row.bucket_name ?? row.bucket_key)
               return (
                 <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
@@ -449,7 +454,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                   value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} valueState={servedValueState(row.value_state)}
                   meter={<Meter percent={row.used_percent} valueState={servedValueState(row.value_state)} fillColor={sv.f} label={bucket} />}
                   reset={<RecessedWell tone="quiet" utilityIcon="session">
-                    <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
+                    <span>{row.resets_at_local ?? NOT_REPORTED} · sampled {formatAgeMinutes(row.observation_age_minutes)}</span>
                   </RecessedWell>}
                 />
               )
@@ -476,9 +481,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
             <LimitGauges>
               <LimitGauge label="primary" percent={codexLiveRow?.rate_limit_primary_used_percent} display={codexLive.primary}
                 valueState={servedValueState(codexLiveRow?.rate_limit_primary_value_state)} notes={[`resets ${codexLive.primaryReset}`, `sampled ${codexLive.age}`]} />
-              <LimitGauge label="wham usage" percent={codexWhamRow?.used_percent} display={formatPercent(codexWhamRow?.used_percent)}
+              <LimitGauge label={displayLabel(LABELS, codexWhamRow?.source ?? 'codex_wham_usage')} percent={codexWhamRow?.used_percent} display={formatPercent(codexWhamRow?.used_percent)}
                 valueState={servedValueState(codexWhamRow?.value_state)}
-                notes={[`resets ${codexWhamRow?.resets_at_local ?? NOT_REPORTED}`, `observed ${codexWhamRow?.observation_age_minutes != null ? `${formatCount(codexWhamRow.observation_age_minutes)}m ago` : NOT_REPORTED}`]} />
+                notes={[`resets ${codexWhamRow?.resets_at_local ?? NOT_REPORTED}`, `sampled ${formatAgeMinutes(codexWhamRow?.observation_age_minutes)}`]} />
             </LimitGauges>
           </DataCard>
         </BalancedCardGridItem>
