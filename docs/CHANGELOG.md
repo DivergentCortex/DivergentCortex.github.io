@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1283] - The portal and Axon pages use Foundation layout
+
+The portal and Axon pages use Foundation layout
+
+The portal's own entry stylesheet is gone. Its full-viewport root is Foundation's ViewportRoot.css, switched on by marking the portal's html element with data-viewport-root. The Axon page's six inline styles become Foundation's Page layout: a wide page with a centred width token, and a page row whose children take a tile, main or aside share. Page.css joins the Foundation aggregate stylesheet so plain HTML pages can use it. Axon's row gaps move to the Foundation spacing scale.
+
 ## [2026.11.29.1282] - MyelinDrite's launcher styles move into Foundation
 
 MyelinDrite's launcher styles move into Foundation

@@ -1,0 +1,20 @@
+/* A page that fills the viewport and scrolls inside its own panes: mark the html element with data-viewport-root. */
+html[data-viewport-root],
+html[data-viewport-root] body,
+html[data-viewport-root] #root {
+  margin: 0;
+  height: 100dvh;
+  background: var(--cortex-void);
+  overflow: hidden;
+}
+
+html[data-viewport-root] #root {
+  box-sizing: border-box;
+  padding: var(--cortex-space-md);
+}
+
+@media (min-width: 768px) {
+  html[data-viewport-root] #root {
+    padding: var(--cortex-space-lg);
+  }
+}
