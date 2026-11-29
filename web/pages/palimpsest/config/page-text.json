@@ -36,13 +36,19 @@
       "cache": "Opens cache savings."
     },
     "deck": {
-      "usage": { "title": "Panels" },
-      "quotas": { "title": "Cap forensics" },
-      "system": { "title": "Database" }
+      "usage": {
+        "title": "Panels"
+      },
+      "quotas": {
+        "title": "Cap forensics"
+      },
+      "system": {
+        "title": "Database"
+      }
     },
     "hero_meta": "tracked tokens by source",
     "panels": {
-      "trend": "Token usage \u00b7 {days} days",
+      "trend": "Token usage · {days} days",
       "daily": "Daily breakdown",
       "cost": "Cost by provider",
       "models": "Top models by cost",
@@ -68,5 +74,11 @@
     "flow_records": "source-to-model records",
     "daily_records": "daily lane records",
     "cost_unavailable": "daily costs not reported"
+  },
+  "labels": {
+    "USAGE_PERIOD_TYPE_WEEKLY": "Weekly credits",
+    "codex_wham_usage": "ChatGPT account usage",
+    "codex_app_server": "Codex app server",
+    "codex_sessions_jsonl": "Codex session logs"
   }
 }

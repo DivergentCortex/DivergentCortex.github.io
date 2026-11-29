@@ -953,8 +953,7 @@
     "view_file": "views/usage/60_claude_monitoring.sql",
     "checked_against": null,
     "caveats": [
-      "claude-alerts times out (EXPLAIN plan in scripts/palimpsest-explain/), so only token-check alerts have a sample.",
-      "Field list for claude-alerts is from INDEX.md, not a sample."
+      "The claude-alerts sample is the capture in config/cli.json under alerts.claude."
     ]
   },
   "tokenAlerts": {
@@ -1709,34 +1708,54 @@
       "title": "Provider quota buckets",
       "status": "live",
       "route": "provider-usage-latest",
-      "sql_view": "api.provider_usage_latest_buckets, api.claude_usage_latest, api.provider_quota_limits",
-      "shows": "The latest quota reading for each provider bucket: how much is used and when it resets.",
-      "read": "Fill = used_percent. Red = is_capped. A stale seal = captured_age_seconds above the cadence.",
+      "sql_view": "api.provider_quota_limits",
+      "shows": "Each provider's primary quota bucket: how much is used, its served state and when it resets. The other buckets open from the card.",
+      "read": "Fill = used_percent. Colour = value_state, the band the view serves. A stale seal = is_observation_stale.",
       "fields": [
         {
           "name": "provider",
           "meaning": ""
         },
         {
-          "name": "bucket_name",
-          "meaning": "quota bucket"
+          "name": "source",
+          "meaning": "collector that read it"
+        },
+        {
+          "name": "bucket_key",
+          "meaning": "bucket"
+        },
+        {
+          "name": "bucket_display_name",
+          "meaning": "bucket shown on the card"
         },
         {
           "name": "used_percent",
           "meaning": "percent used"
         },
         {
+          "name": "value_state",
+          "meaning": "served band"
+        },
+        {
+          "name": "state",
+          "meaning": ""
+        },
+        {
           "name": "resets_at_local",
           "meaning": "when it resets"
         },
         {
-          "name": "captured_age_seconds",
+          "name": "observation_age_minutes",
           "meaning": "age of the reading"
+        },
+        {
+          "name": "is_primary_bucket",
+          "meaning": "the bucket the card shows"
         }
       ],
       "formula": "used_percent and is_capped are derived in SQL (usage.quota_latest).",
       "filters": "None.",
-      "freshness": "captured_age_seconds on each row.",
+      "freshness": "observation_age_minutes on each row.",
       "caveats": [
         "Codex plan type disagrees between sources (API.md).",
         "Claude session row not reported since Oct 31."
@@ -2508,7 +2527,7 @@
     },
     "sys_open_alerts": {
       "status": "live",
-      "wired": false,
+      "wired": true,
       "filters": "None. Whole corpus.",
       "title": "Open alerts",
       "route": "claude-alerts",

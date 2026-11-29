@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1302] - One age format, display labels and the card's own row in quota help
+
+One age format, display labels and the card's own row in quota help
+
+Foundation gains formatAge and formatAgeMinutes, which show a served age in seconds under a minute and in minutes, hours and days after that, and a display label map (displayLabel, rawNameTip) so a page maps served names to screen labels in its config while code, fixtures and help dialogs keep the raw name. Quotas uses one word, sampled, and one age format across both live-limit panels, the wham dial, the provider cards and the bucket table. Grok's USAGE_PERIOD_TYPE_WEEKLY bucket reads Weekly credits and the codex_wham_usage dial reads ChatGPT account usage, with the served name on hover. The bucket table moves the primary marker into its own column, which ends the doubled primary label on Codex rows. A provider card's help dialog now reads the same served primary bucket row the card draws.
+
 ## [2026.11.29.1301] - DeepSeek gets its own seat colour token
 
 DeepSeek gets its own seat colour token
