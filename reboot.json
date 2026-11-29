@@ -104,28 +104,32 @@
       "path": "/web/pages/portal/dist/version.json",
       "expect": "file",
       "file": "web/pages/portal/dist/version.json",
-      "endpoint": "site"
+      "endpoint": "site",
+      "parse": "json"
     },
     {
       "label": "palimpsest_build",
       "path": "/web/pages/palimpsest/dist/version.json",
       "expect": "file",
       "file": "web/pages/palimpsest/dist/version.json",
-      "endpoint": "site"
+      "endpoint": "site",
+      "parse": "json"
     },
     {
       "label": "synapse_build",
       "path": "/web/pages/synapse/dist/version.json",
       "expect": "file",
       "file": "web/pages/synapse/dist/version.json",
-      "endpoint": "site"
+      "endpoint": "site",
+      "parse": "json"
     },
     {
       "label": "myelindrite_build",
       "path": "/web/pages/myelindrite/dist/version.json",
       "expect": "file",
       "file": "web/pages/myelindrite/dist/version.json",
-      "endpoint": "site"
+      "endpoint": "site",
+      "parse": "json"
     },
     {
       "label": "synapse_tasks_data",

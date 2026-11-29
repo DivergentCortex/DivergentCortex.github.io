@@ -14,7 +14,9 @@ declare -a SERVICE_UNITS=()
 # Every wait is bounded. A unit must be active with a new main PID within the settle bound; each probe must
 # answer within the readiness bound; each build step and the announcement process are cut off at their bounds.
 UNIT_SETTLE_SECONDS=30
-READY_TIMEOUT_SECONDS=90
+# REBOOT_READY_TIMEOUT_SECONDS shortens the readiness bound, as the contract test does; anything but a whole number keeps 90.
+READY_TIMEOUT_SECONDS="$(get_env REBOOT_READY_TIMEOUT_SECONDS 90)"
+[[ "$READY_TIMEOUT_SECONDS" =~ ^[0-9]+$ ]] || READY_TIMEOUT_SECONDS=90
 READY_REQUEST_SECONDS=5
 INSTALL_TIMEOUT_SECONDS=600
 BUILD_TIMEOUT_SECONDS=600
@@ -26,6 +28,7 @@ BUILD_RECORD="$(join_path "$REBOOT_RUNTIME_DIR" build-record.json)"
 RECEIPT_DIR="$(join_path "$REBOOT_RUNTIME_DIR" receipts)"
 STAGE_SUFFIX=".next"
 PREVIOUS_SUFFIX=".previous"
+FAILED_SUFFIX=".failed"
 
 # The canonical version readers. The changelog slot comes from pyversion on the repository root;
 # a page's finalized manifest version comes from jsversion's manifest reader.
@@ -49,7 +52,8 @@ ANNOUNCE_IMPORT_PATH="$SYNAPSE_DIR:$(join_path "$SYNAPSE_DIR" src):$(join_path "
 DECLARATION_SHAPE='
   def probe: type == "object" and (.label | type == "string")
     and ((.expect // "status") as $e | ["answers", "status", "json", "file", "version"] | any(. == $e))
-    and (((.expect // "status") != "file") or (.file | type == "string"));
+    and (((.expect // "status") != "file") or (.file | type == "string"))
+    and ((.parse // "json") == "json");
   def build: type == "object" and (.id | type == "string") and (.dir | type == "string")
     and ((.output_dir // "dist") | type == "string")
     and (.outputs | type == "array" and length > 0 and all(.[]; type == "string"))

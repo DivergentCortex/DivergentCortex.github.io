@@ -23,7 +23,9 @@ From the repository root:
 
 It checks every page build against the last successful one, rebuilds what is stale, restarts the services listed in `reboot.json` in order, checks that the site and its data answer, and posts the outcome to Synapse. No page folder needs to be entered.
 
-A build is rebuilt when there is no record of it, a declared output is missing, the changelog slot moved, or its source, build configuration, dependencies or the shared Foundation and logger inputs changed. Dependencies are reinstalled when `node_modules` is missing or `package.json` or `package-lock.json` changed. New output is built into `dist.next` and replaces `dist` only after every build succeeded; the output it replaced stays in `dist.previous`. A failed build leaves the running site exactly as it was. The reboot reads the changelog slot, each page's manifest version and the Git SHA; it never allocates a slot or writes a version.
+A build is rebuilt when there is no record of it, a declared output is missing, the changelog slot moved, a file it compiled changed, or its build configuration, dependencies or the shared Foundation and logger inputs changed. The files a build compiled are the ones Vite bundled into it (page source, Foundation and module sources, imported data, CSS and assets): every page's `vite.config.ts` includes `rebootBuildInputs()` from `ops/reboot/buildInputs.ts`, which writes that list when the reboot runs the build, and the build record keeps it. A data file a page serves but never imports, such as most of `config/data/post_api`, is not build input, so refreshing it rebuilds nothing. A type-only import is erased before bundling, so it is not on the list either. Dependencies are reinstalled when `node_modules` is missing or `package.json` or `package-lock.json` changed. New output is built into `dist.next` and replaces `dist` only after every build succeeded; the output it replaced stays in `dist.previous`. A failed build leaves the running site exactly as it was.
+
+When a check fails after the restart, the reboot puts back the `dist.previous` of every page it rebuilt, with that page's earlier build record entry, keeps the output that failed in `dist.failed`, restarts on the earlier output and runs every check again. The run still exits 1; its message and Synapse post say which pages were rolled back and whether the site is healthy on them. A page with no earlier output stays on its new build. The reboot reads the changelog slot, each page's manifest version and the Git SHA; it never allocates a slot or writes a version.
 
 | Exit | Meaning |
 |---|---|
@@ -36,7 +38,7 @@ Other runs:
 
 ```bash
 ./reboot.sh --build-only              # check and rebuild only: no restart, no check, no post
-ops/reboot/tests/contract.sh          # stand-in systemd and Synapse: five reboot cases, nothing reaches either
+ops/reboot/tests/contract.sh          # stand-in systemd and Synapse: nine reboot cases, nothing reaches either
 ```
 
 The demo is served by the `divergentcortex-site.service` user unit on 127.0.0.1:4180. Install it once:

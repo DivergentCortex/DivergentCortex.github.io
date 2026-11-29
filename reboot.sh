@@ -7,6 +7,8 @@
 # --declaration runs these same modules against another deployment's reboot.json (Visage keeps its own).
 # Exit 0: builds current or rebuilt, every unit restarted with a new main PID, every check passed, announcement delivered.
 # Exit 1: a build, preflight, restart or check failed; the step, the unit states and the served output are reported.
+#   A check that fails after the restart puts back the output each rebuilt page replaced, restarts on it and checks
+#   again; the run still exits 1 and says whether the site is healthy on the previous build.
 # Exit 2: unknown argument or unreadable declaration.
 # Exit 3: the site is healthy but the announcement was not delivered completely; the receipt says what happened.
 set -euo pipefail
@@ -72,7 +74,9 @@ served_output_report() {
   local id served
   for id in "${BUILD_IDS[@]}"; do
     served="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"
-    if [[ " ${BUILDS_SWAPPED[*]} " == *" $id "* ]]; then
+    if [[ " ${ROLLED_BACK[*]} " == *" $id "* ]]; then
+      printf '  %s: earlier build put back at %s; the build that failed the check is at %s%s\n' "$id" "$served" "$served" "$FAILED_SUFFIX" >&2
+    elif [[ " ${BUILDS_SWAPPED[*]} " == *" $id "* ]]; then
       printf '  %s: new build served from %s; the one it replaced is at %s%s\n' "$id" "$served" "$served" "$PREVIOUS_SUFFIX" >&2
     elif directory_exists "$served"; then
       printf '  %s: previous build still served from %s\n' "$id" "$served" >&2
@@ -100,6 +104,34 @@ reboot_fail() {
   fi
   printf 'Log: %s\n' "$CMLOG_PATH" >&2
   exit 1
+}
+
+# health_failed REASON - a check failed after the restart. Every build this run swapped in is put back to the output
+# it replaced, the units are restarted on that output and every check runs again. The run still fails, and its
+# message and post say which builds were rolled back and whether the site is healthy on them.
+health_failed() {
+  local reason="$1" rolled kept="" unit
+  if (( ${#BUILDS_SWAPPED[@]} == 0 )); then
+    reboot_fail "$reason; this run swapped in no new build, so there was nothing to roll back"
+  fi
+  if ! restore_previous_outputs; then
+    reboot_fail "$reason; no build could be rolled back, so $(IFS=,; printf '%s' "${NOT_ROLLED_BACK[*]}") stays on the new build"
+  fi
+  rolled="$(IFS=,; printf '%s' "${ROLLED_BACK[*]}")"
+  (( ${#NOT_ROLLED_BACK[@]} > 0 )) && kept=" ($(IFS=,; printf '%s' "${NOT_ROLLED_BACK[*]}") had no earlier output and stays on the new build)"
+  log "run=$RUN_ID Check failed after the restart; rolled back builds=$rolled and restarting on the earlier output" warning
+  for unit in "${SERVICE_UNITS[@]}"; do
+    UNIT_PID_BEFORE["$unit"]="${UNIT_PID_AFTER[$unit]:-${UNIT_PID_BEFORE[$unit]}}"
+  done
+  UNITS_RESTARTED=()
+  if ! restart_units; then
+    reboot_fail "$reason; rolled back $rolled to the earlier build$kept, but $FAILED_UNIT did not restart on it"
+  fi
+  if check_service_probes && check_ready; then
+    log "run=$RUN_ID Site healthy on the earlier build after the rollback builds=$rolled" warning
+    reboot_fail "$reason; rolled back $rolled to the earlier build$kept and the site is healthy on it"
+  fi
+  reboot_fail "$reason; rolled back $rolled to the earlier build$kept, but the site still fails check $FAILED_PROBE: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 }
 
 # reboot_on_exit - an exit that no step reported is still named, with what is served and running.
@@ -187,8 +219,8 @@ write_build_record || reboot_fail "the build record could not be written"
 # 3. Restart in declared order, then prove each service and the site as a whole.
 UNITS_TOUCHED=1
 restart_units || reboot_fail "$FAILED_UNIT did not restart with a new main PID"
-check_service_probes || reboot_fail "service check $FAILED_PROBE of $FAILED_SERVICE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
-check_ready || reboot_fail "ready check $FAILED_PROBE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
+check_service_probes || health_failed "service check $FAILED_PROBE of $FAILED_SERVICE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
+check_ready || health_failed "ready check $FAILED_PROBE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 record_loaded_build
 
 log "run=$RUN_ID Site healthy deployment=$DEPLOYMENT_ID url=$PRIMARY_URL loaded_version=${LOADED_VERSION:-unknown} slot=$CHANGELOG_SLOT sha=${GIT_HEAD_SHA:-unknown} rebuilt=$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-none}") restarted=$(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}")" success

@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
+import { rebootBuildInputs } from '../../../ops/reboot/buildInputs'
 
 const portalArtwork = new URL('../../../brand-media/site/portal-master.png', import.meta.url).pathname
 
 export default defineConfig({
   base: './',
   plugins: [
+    rebootBuildInputs(),
     {
       name: 'portal-artwork-alias',
       resolveId(source) {

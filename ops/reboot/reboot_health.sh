@@ -92,8 +92,14 @@ probe_once() {
       fi
       local_hash="$(sha256sum "$local_file" | cut -c1-64)"
       served_hash="$(sha256sum "$body" | cut -c1-64)"
-      [[ "$local_hash" == "$served_hash" ]] && return 0
-      PROBE_REASON="served bytes differ from $local_file (served ${served_hash:0:12}, local ${local_hash:0:12})"; return 1 ;;
+      if [[ "$local_hash" != "$served_hash" ]]; then
+        PROBE_REASON="served bytes differ from $local_file (served ${served_hash:0:12}, local ${local_hash:0:12})"; return 1
+      fi
+      # "parse": "json" also requires the served file to be JSON, as a version.json the page loads must be.
+      if [[ "$(jq -r '.parse // empty' <<<"$spec")" == json ]] && ! jq -e . "$body" >/dev/null 2>&1; then
+        PROBE_REASON="served bytes match $local_file but are not JSON"; return 1
+      fi
+      return 0 ;;
     version)
       field="$(jq -r '.field // ".version"' <<<"$spec")"
       value="$(jq -r "$field // empty" "$body" 2>/dev/null)" || value=""
