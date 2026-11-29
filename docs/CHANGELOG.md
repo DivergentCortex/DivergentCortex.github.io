@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.29.1290] - Archive names sessions instead of showing their UUIDs
+
+Archive names sessions instead of showing their UUIDs
+
+The captured session list (config/corpus.json, cortex-sessions) has no title column, and the served title audit says the cortex_session source supplies none. Archive's list rows and the reader header now show a session's served title when one exists, and otherwise a readable name for its provider, such as Untitled Gemini session. The session UUID moves to the first line of the session metadata block and stays in provenance and the copied summary.
+
+Title coverage lists every served source, not the first three. Sources that supply no titles say titles not served, with their conversation count where the view reports one. Its counts come only from the audit view, so Archive's fallback names never count as titles. Index freshness drops the example badge and shows not reported with its note.
+
 ## [2026.11.29.1289] - Palimpsest reads the newer capture, with no home paths
 
 Palimpsest reads the newer capture, with no home paths

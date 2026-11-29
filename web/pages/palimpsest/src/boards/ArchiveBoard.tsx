@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react'
 import { HelpButton } from '@/core/components/CardButtons'
 import { ChipFilterBar } from '@/core/components/ChipFilterBar'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
-import { ProviderName } from '@/core/components/ProviderName'
+import { ProviderName, resolveProvider } from '@/core/components/ProviderName'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { Input, InputGroup } from '@/core/components/FormControls'
 import { PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
@@ -23,6 +23,15 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
+
+/** Display label for a session: the served title, or a readable fallback named for its provider. The UUID stays in session metadata. */
+function sessionTitle(row: CortexSessionRow | null | undefined): string {
+  if (!row) return NOT_REPORTED
+  const served = row.title?.trim()
+  if (served) return served
+  const provider = resolveProvider(row.last_provider)
+  return provider ? `Untitled ${provider.charAt(0).toUpperCase()}${provider.slice(1)} session` : 'Untitled session'
+}
 
 interface ArchiveAreaProps {
   apiData: Record<string, unknown>
@@ -76,7 +85,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const visibleSessions = useMemo(() => {
     return sessions.filter(s => {
       const matchesSrc = srcFilter === 'all' || s.last_provider === srcFilter
-      const haystack = `${s.session_id ?? ''} ${s.cwd ?? ''} ${s.last_model ?? ''} ${s.last_provider ?? ''}`.toLowerCase()
+      const haystack = `${s.title ?? ''} ${s.session_id ?? ''} ${s.cwd ?? ''} ${s.last_model ?? ''} ${s.last_provider ?? ''}`.toLowerCase()
       const matchesQuery = !trimmedQuery || haystack.includes(trimmedQuery)
       return matchesSrc && matchesQuery
     })
@@ -145,7 +154,8 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
   const copySummary = () => {
     if (!selected) return
     const md = [
-      `# ${selected.session_id ?? NOT_REPORTED}`,
+      `# ${sessionTitle(selected)}`,
+      `session_id: ${selected.session_id ?? NOT_REPORTED}`,
       `${selected.last_provider ?? NOT_REPORTED} · ${selected.last_model ?? NOT_REPORTED} · ${selected.cwd ?? NOT_REPORTED}`,
       `messages: ${formatCount(selected.messages)} · events: ${formatCount(selected.events)} · total_tokens: ${formatTokens(selected.total_tokens)}`,
     ].join('\n')
@@ -203,7 +213,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               {visibleSessions.slice(0, 50).map((c, idx) => (
                 <PickRow
                   key={c.session_id ?? `session-${idx}`}
-                  title={c.session_id ?? NOT_REPORTED}
+                  title={sessionTitle(c)}
                   current={selected?.session_id === c.session_id}
                   onPick={() => { setSelectedId(c.session_id ?? null); setChip('default') }}
                   meta={<>
@@ -223,7 +233,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
           </Card>
         }
         detail={
-          <Card aria-label="Reader" title={selected?.session_id ?? NOT_REPORTED}
+          <Card aria-label="Reader" title={selected ? sessionTitle(selected) : NOT_REPORTED}
             actions={<>
               <Button variant="quiet" size="small" onClick={copySummary}>{copied ? 'copied ✓' : 'copy summary'}</Button>
               <Button variant="quiet" size="small" onClick={openProvenance}>provenance</Button>
@@ -254,7 +264,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
               <RecordBlock label="session metadata" tone="frost" body="mono"
                 meta={<RecessedWell tone="quiet"><span>{selected.last_model ?? NOT_REPORTED}</span></RecessedWell>}
                 end={<RecessedWell tone="quiet" utilityIcon="session"><span>{selected.first_ts ?? NOT_REPORTED}</span></RecessedWell>}>
-                {`cwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
+                {`session_id: ${selected.session_id ?? NOT_REPORTED}\ncwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
               </RecordBlock>
             )}
           </Card>
