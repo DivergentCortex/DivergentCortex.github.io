@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/core/components/Button'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
-import { useModalLayer } from '../../../../../foundation/frontend/src/core/components/useModalLayer'
+import { BreakdownRow as BreakdownRowView, BreakdownSection } from '@/core/components/Breakdown'
+import { FactWell } from '@/core/components/OverviewModal'
+import { InkText } from '@/core/components/PickList'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { ServedTable } from '@/core/components/ServedTable'
+import { useModalLayer } from '@/core/components/useModalLayer'
 import { FactStrip } from '@/core/layout/FactStrip'
 import helpConfig from '@palimpsest/help'
 import { CHART_KINDS } from '@/core/charts/spec/specChartOptions'
@@ -156,7 +159,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
         onClick={event => event.stopPropagation()}
       >
         <div className="cortex-overview__head">
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
+            <div className="cortex-overview__heading">
               {canBack && (
                 <Button variant="quiet" size="small" onClick={onBack}>
                   ‹ {backLabel}
@@ -170,7 +173,6 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
                   tooltip={wellTips.modal_meta}
                   tipPos="below"
                   ariaLabel={`${meta}. ${wellTips.modal_meta ?? ''}`}
-                  style={{ alignSelf: 'flex-start' }}
                 >
                   <span>{meta}</span>
                 </RecessedWell>
@@ -183,7 +185,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
         <div className="cortex-overview__body">
           <p className="cortex-well cortex-overview__help">{spec.help}</p>
           {isChart && (spec.harnessChart ? (
-            <div style={{ flex: 'none', minWidth: 0 }}>
+            <div className="cortex-overview__chart">
               <CostProviderChart
                 title={spec.title}
                 units={spec.units}
@@ -206,93 +208,32 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           {spec.servedNotes && spec.servedNotes.length > 0 && (
             <FactStrip size="roomy">
               {spec.servedNotes.map(note => (
-                <RecessedWell key={note.label} tone="frost" utilityIcon="evidence" stacked style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)' }}>
-                  <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>{note.label}</span>
-                  <span style={{ fontSize: 'var(--cortex-text-body)', color: note.color, overflowWrap: 'anywhere' }}>{note.value}</span>
-                </RecessedWell>
+                <FactWell key={note.label} label={note.label}><InkText ink={note.color}>{note.value}</InkText></FactWell>
               ))}
             </FactStrip>
           )}
           {isTable && (
-            <div role="table" style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.8125rem' }}>
-              <div role="row" style={{ display: 'grid', gridTemplateColumns: spec.grid ?? '1fr', gap: '12px', padding: '4px 10px', fontSize: '0.75rem', color: 'var(--cortex-steel)' }}>
-                {(spec.cols ?? []).map(col => (
-                  <span key={col.label || 'action'} role="columnheader" style={{ textAlign: col.align }}>
-                    {col.label}
-                  </span>
-                ))}
-              </div>
-              {(spec.rows ?? []).map((row, rowIdx) => (
-                <div
-                  key={`${spec.sig}-row-${rowIdx}`}
-                  role="row"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: spec.grid ?? '1fr',
-                    gap: '12px',
-                    alignItems: 'start',
-                    padding: '8px 10px',
-                    borderRadius: '2px',
-                    background: row.bg,
-                    boxShadow: row.stripe,
-                  }}
-                >
-                  {row.detail && <Button variant="quiet" size="small" onClick={() => row.detail && onDrill(row.detail)}>open detail</Button>}
-                  {row.cells.map((cell, cellIdx) => (
-                    <span
-                      key={`${spec.sig}-cell-${rowIdx}-${cellIdx}`}
-                      role="cell"
-                      style={{ minWidth: 0, textAlign: cell.align, color: cell.color, overflowWrap: 'anywhere' }}
-                    >
-                      <span style={{ padding: cell.pad, borderRadius: 'var(--cortex-radius-sm)', background: cell.bg }}>{cell.t}</span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
+            <ServedTable
+              label={spec.title}
+              columns={spec.cols ?? []}
+              rows={spec.rows ?? []}
+              grid={spec.grid}
+              rowKey={rowIdx => `${spec.sig}-row-${rowIdx}`}
+              onOpenDetail={onDrill}
+            />
           )}
           {spec.sections && spec.sections.map(section => (
-            <section key={section.title} style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
-              <h3 style={{ margin: 0, fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', letterSpacing: 'var(--cortex-tracking-label)', textTransform: 'uppercase', color: 'var(--cortex-steel-bright)' }}>
-                {section.title}
-              </h3>
-              {section.note && (
-                <p style={{ margin: 0, fontSize: 'var(--cortex-text-label)', lineHeight: 1.5, color: 'var(--cortex-steel)' }}>{section.note}</p>
-              )}
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
-                {section.rows.map(row => {
-                  const view = sectionRowView(row)
-                  return (
-                    <li key={view.key}>
-                      <RecessedWell
-                        style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'baseline', gap: 'var(--cortex-space-xs) var(--cortex-space-sm)', width: '100%' }}
-                      >
-                        <span style={{ minWidth: 0, color: 'var(--cortex-text-primary)', overflowWrap: 'anywhere' }}>{view.label}</span>
-                        <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-threshold-bloom)', textAlign: 'right' }}>{view.value}</span>
-                        {view.detail && (
-                          <span style={{ gridColumn: '1 / -1', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)', overflowWrap: 'anywhere' }}>{view.detail}</span>
-                        )}
-                        {view.percent != null && (
-                          <span style={{ gridColumn: '1 / -1' }}>
-                            <Meter percent={view.percent} label={`${view.label} share`} />
-                          </span>
-                        )}
-                      </RecessedWell>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
+            <BreakdownSection key={section.title} title={section.title} note={section.note}>
+              {section.rows.map(row => {
+                const view = sectionRowView(row)
+                return <BreakdownRowView key={view.key} label={view.label} value={view.value} detail={view.detail} percent={view.percent} />
+              })}
+            </BreakdownSection>
           ))}
           {isFields && (spec.fields ?? []).length > 0 && (
             <FactStrip size="roomy">
               {(spec.fields ?? []).map(field => (
-                <RecessedWell key={field.label} tone="quiet" stacked style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)' }}>
-                  <span style={{ fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>{field.label}</span>
-                  <span style={{ fontSize: 'var(--cortex-text-body)', fontVariantNumeric: 'tabular-nums', color: field.color, overflowWrap: 'anywhere' }}>
-                    {field.value}
-                  </span>
-                </RecessedWell>
+                <FactWell key={field.label} label={field.label}><InkText ink={field.color}>{field.value}</InkText></FactWell>
               ))}
             </FactStrip>
           )}

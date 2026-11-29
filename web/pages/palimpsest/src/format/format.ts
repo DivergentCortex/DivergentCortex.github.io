@@ -1,4 +1,6 @@
 export const NOT_REPORTED = 'not reported'
+/** The quiet fill on every other row of a served table; a token, never a raw colour. */
+export const ROW_STRIPE = 'color-mix(in srgb, var(--cortex-surface-elevated) 35%, transparent)'
 
 export { MONO, PAL, T } from '@/core/charts/spec/specPalette'
 export const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"

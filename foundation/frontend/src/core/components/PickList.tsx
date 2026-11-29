@@ -25,9 +25,9 @@ export function PickRow({ title, meta, current = false, onPick }: PickRowProps) 
   )
 }
 
-/** A name drawn in its identity colour, such as a provider or an agent. */
-export function IdentityText({ color, children }: { color: string; children: ReactNode }) {
-  return <span className="cortex-identity-text" style={{ '--identity-color': color } as CSSProperties}>{children}</span>
+/** Text drawn in a colour it was given: a provider's or agent's identity colour, or a reading's served state colour. */
+export function InkText({ ink, children }: { ink: string; children: ReactNode }) {
+  return <span className="cortex-ink-text" style={{ '--ink': ink } as CSSProperties}>{children}</span>
 }
 
 /** Pushes the PickRow meta pieces after it to the row's end. */

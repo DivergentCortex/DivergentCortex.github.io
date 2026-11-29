@@ -1,0 +1,8 @@
+.cortex-served-table { display: flex; flex: none; flex-direction: column; gap: var(--cortex-hairline); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-data); }
+.cortex-served-table__head, .cortex-served-table__row { display: grid; grid-template-columns: var(--served-grid); gap: var(--cortex-space-sm); }
+.cortex-served-table__head { padding: var(--cortex-space-xs) var(--cortex-space-sm); font-size: var(--cortex-text-label); color: var(--cortex-steel); }
+.cortex-served-table__row { align-items: start; padding: var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); background: var(--served-row-bg, transparent); box-shadow: var(--served-row-stripe, none); }
+.cortex-served-table__cell { min-width: 0; color: var(--served-ink, var(--cortex-text-primary)); overflow-wrap: anywhere; }
+.cortex-served-table__cell > span { padding: var(--served-cell-pad, 0); border-radius: var(--cortex-radius-sm); background: var(--served-cell-bg, transparent); }
+.cortex-served-table [data-align='right'] { text-align: end; }
+.cortex-served-table [data-align='center'] { text-align: center; }

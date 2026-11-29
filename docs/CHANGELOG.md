@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1278] - Palimpsest's dialogs and workspace frame use Foundation pieces
+
+Palimpsest's dialogs and workspace frame use Foundation pieces
+
+Foundation gains ServedTable for a table drawn from served cells, BreakdownSection and BreakdownRow for a labelled share list with its meter, WorkspaceFrame and StatusStrip for a workspace's full-height column and its status wells, and ChartPlaceholder and ChartThumbnail for a chart waiting on data or shown inside a card that opens it. IdentityText is now InkText, since it also draws a reading in its served state colour. The detail dialog builds its table, sections, notes and fields from these and FactWell, the missing-entry source dialog is the shared Dialog, the header strip is a StatusStrip with the shared Button, and every Foundation import goes through the one alias. Served table stripes and the Antigravity identity colour are tokens. Palimpsest has no inline style left.
+
 ## [2026.11.29.1277] - Usage, System and Archive pages use Foundation pieces
 
 Usage, System and Archive pages use Foundation pieces

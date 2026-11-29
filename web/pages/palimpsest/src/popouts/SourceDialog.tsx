@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
 import helpConfig from '@palimpsest/help'
-import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
+import { Dialog } from '@/core/components/Dialog'
+import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue } from '@/core/components/SourceDialog'
 import { formatRequestLine } from '../data/captureLoader'
 import { NOT_REPORTED } from '../format/format'
 import type { CaptureEnvelope } from '../data/types'
@@ -33,43 +33,12 @@ interface SourceDialogProps {
 }
 
 function MissingEntryDialog({ sourceId, onClose }: { sourceId: string; onClose: () => void }) {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
-
   return (
-    <>
-      <div className="cortex-dialog-overlay" onClick={onClose} />
-      <div
-        className="cortex-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Where this number comes from"
-        style={{
-          inset: 'auto',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 'min(760px, calc(100vw - 32px))',
-          maxHeight: 'calc(100dvh - 48px)',
-        }}
-      >
-        <div className="cortex-dialog-heading">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap', minWidth: 0 }}>
-            <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400 }}>{sourceId}</h2>
-            <span className="cortex-tag" data-tone="critical">no source entry</span>
-          </div>
-          <button type="button" className="cortex-button" data-slot="button" data-variant="quiet" data-size="small" onClick={onClose} aria-label="Close">
-            <span className="cortex-button__face">close</span>
-          </button>
-        </div>
-        <p style={{ margin: 0, color: 'var(--cortex-text-primary)' }}>Help is not configured for this card.</p>
-      </div>
-    </>
+    <Dialog open onClose={onClose} title={sourceId}
+      titleAccessory={<span className="cortex-tag" data-tone="critical">no source entry</span>}
+      description="Help is not configured for this card.">
+      {null}
+    </Dialog>
   )
 }
 

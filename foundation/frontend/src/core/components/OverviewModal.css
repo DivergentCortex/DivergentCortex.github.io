@@ -18,6 +18,8 @@
 .cortex-overview__bar [data-tone='critical'] { color: var(--cortex-status-critical-bright); }
 
 .cortex-overview__head { display: flex; flex: none; flex-wrap: wrap; align-items: baseline; gap: var(--cortex-space-sm) var(--cortex-space-md); padding: var(--cortex-space-md) var(--cortex-space-lg) var(--cortex-space-sm); }
+.cortex-overview__heading { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
+.cortex-overview__chart { flex: none; min-width: 0; }
 .cortex-overview__title { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) var(--cortex-text-heading) / var(--cortex-leading-heading) var(--cortex-font-display); }
 .cortex-overview__title[data-hidden] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cortex-overview__subtitle, .cortex-overview__position, .cortex-overview__group-head, .cortex-overview__empty { color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
