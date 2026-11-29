@@ -2997,27 +2997,388 @@
         "codex_execution": {
           "state": "unknown"
         }
+      },
+      {
+        "agent_id": "github-demo-the-scenographer-i3-claude",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-25 13:15:58",
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "model_provider": "anthropic/claude",
+        "display_name": "github-demo-the-scenographer-i3-claude",
+        "last_woken_at": null,
+        "last_woken_for_message_id": null,
+        "last_activity_at": null,
+        "last_activity_tool": null,
+        "lifecycle": "active",
+        "role": "builder",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "github-demo-the-scenographer-i3-claude",
+        "seat_key": "github-demo-the-scenographer-claude",
+        "instance_no": 3,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.25.9482",
+        "diverged_count": 0,
+        "persona": null,
+        "model": null,
+        "first_tool_at": null,
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Process",
+        "runtime_presence": "live",
+        "activity": "reviewing",
+        "activity_reason": {
+          "code": "showcase_sample",
+          "summary": "Sample state: reviewing its own change before hand-off.",
+          "task_id": 3784
+        },
+        "activity_group": "active",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-25 13:15:58",
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "role": "builder",
+          "model": "unavailable",
+          "surface": "Process",
+          "provider": "anthropic/claude",
+          "specialty": "unknown",
+          "display_name": "github-demo-the-scenographer-i3-claude",
+          "runtime_client": "claude",
+          "canonical_agent_id": "github-demo-the-scenographer-i3-claude"
+        },
+        "relief": {
+          "eligible": false,
+          "refused_reason": "The seat holds a review in progress.",
+          "holds_work": true,
+          "task_ids": [
+            3784
+          ]
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
+        }
+      },
+      {
+        "agent_id": "github-demo-the-horologist-i9-codex",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-25 13:13:40",
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "model_provider": "openai/codex",
+        "display_name": "github-demo-the-horologist-i9-codex",
+        "last_woken_at": null,
+        "last_woken_for_message_id": null,
+        "last_activity_at": null,
+        "last_activity_tool": null,
+        "lifecycle": "active",
+        "role": "builder",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "github-demo-the-horologist-i9-codex",
+        "seat_key": "github-demo-the-horologist-codex",
+        "instance_no": 9,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.25.9482",
+        "diverged_count": 0,
+        "persona": null,
+        "model": null,
+        "first_tool_at": null,
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Process",
+        "runtime_presence": "live",
+        "activity": "stuck",
+        "activity_reason": {
+          "code": "showcase_sample",
+          "summary": "Sample state: no terminal movement for two minutes.",
+          "task_id": 3781
+        },
+        "activity_group": "attention",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-25 13:13:40",
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "role": "builder",
+          "model": "unavailable",
+          "surface": "Process",
+          "provider": "openai/codex",
+          "specialty": "unknown",
+          "display_name": "github-demo-the-horologist-i9-codex",
+          "runtime_client": "codex",
+          "canonical_agent_id": "github-demo-the-horologist-i9-codex"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3781
+          ]
+        },
+        "codex_controls": {
+          "eligible": true,
+          "reason": null,
+          "reload_eligible": true,
+          "reload_reason": null
+        }
+      },
+      {
+        "agent_id": "cortex-visage-frontend-architect-i5-gemini",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-25 13:14:12",
+        "project_path": "/home/savage-henry/projects/visage",
+        "model_provider": "google/gemini",
+        "display_name": "cortex-visage-frontend-architect-i5-gemini",
+        "last_woken_at": null,
+        "last_woken_for_message_id": null,
+        "last_activity_at": null,
+        "last_activity_tool": null,
+        "lifecycle": "active",
+        "role": "builder",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "cortex-visage-frontend-architect-i5-gemini",
+        "seat_key": "cortex-visage-frontend-architect-gemini",
+        "instance_no": 5,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.25.9482",
+        "diverged_count": 0,
+        "persona": null,
+        "model": null,
+        "first_tool_at": null,
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Process",
+        "runtime_presence": "live",
+        "activity": "stalling",
+        "activity_reason": {
+          "code": "showcase_sample",
+          "summary": "Sample state: the same tool call repeated three times.",
+          "task_id": 3786
+        },
+        "activity_group": "attention",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-25 13:14:12",
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "role": "builder",
+          "model": "unavailable",
+          "surface": "Process",
+          "provider": "google/gemini",
+          "specialty": "unknown",
+          "display_name": "cortex-visage-frontend-architect-i5-gemini",
+          "runtime_client": "gemini",
+          "canonical_agent_id": "cortex-visage-frontend-architect-i5-gemini"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": true,
+          "task_ids": [
+            3786
+          ]
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
+        }
+      },
+      {
+        "agent_id": "github-demo-heimdall-i2-claude",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-25 13:02:07",
+        "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+        "model_provider": "anthropic/claude",
+        "display_name": "github-demo-heimdall-i2-claude",
+        "last_woken_at": null,
+        "last_woken_for_message_id": null,
+        "last_activity_at": null,
+        "last_activity_tool": null,
+        "lifecycle": "active",
+        "role": "engineering",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "github-demo-heimdall-i2-claude",
+        "seat_key": "github-demo-heimdall-claude",
+        "instance_no": 2,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.25.9482",
+        "diverged_count": 0,
+        "persona": null,
+        "model": null,
+        "first_tool_at": null,
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Process",
+        "runtime_presence": "live",
+        "activity": "idle",
+        "activity_reason": {
+          "code": "showcase_sample",
+          "summary": "Sample state: turn ended, waiting for work.",
+          "task_id": null
+        },
+        "activity_group": "idle",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-25 13:02:07",
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "role": "engineering",
+          "model": "unavailable",
+          "surface": "Process",
+          "provider": "anthropic/claude",
+          "specialty": "unknown",
+          "display_name": "github-demo-heimdall-i2-claude",
+          "runtime_client": "claude",
+          "canonical_agent_id": "github-demo-heimdall-i2-claude"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": false,
+          "task_ids": []
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
+        }
+      },
+      {
+        "agent_id": "cortex-visage-testwright-maestro-i4-grok",
+        "wake_command": null,
+        "status": "online",
+        "last_seen_at": "2026-11-25 12:48:31",
+        "project_path": "/home/savage-henry/projects/visage",
+        "model_provider": "xai/grok",
+        "display_name": "cortex-visage-testwright-maestro-i4-grok",
+        "last_woken_at": null,
+        "last_woken_for_message_id": null,
+        "last_activity_at": null,
+        "last_activity_tool": null,
+        "lifecycle": "active",
+        "role": "engineering",
+        "coordinator_expires_at": null,
+        "session_pid": null,
+        "session_pgid": null,
+        "tmux_session": "cortex-visage-testwright-maestro-i4-grok",
+        "seat_key": "cortex-visage-testwright-maestro-grok",
+        "instance_no": 4,
+        "coordinator_epoch": 0,
+        "managed_by": null,
+        "transport": null,
+        "awaiting_operator_since": null,
+        "awaiting_operator_context": null,
+        "spawned_by": null,
+        "last_turn_started_at": null,
+        "last_turn_ended_at": null,
+        "running_version": "2026.11.25.9482",
+        "diverged_count": 0,
+        "persona": null,
+        "model": null,
+        "first_tool_at": null,
+        "last_meaningful_activity_at": null,
+        "has_live_process_binding": true,
+        "surface": "Process",
+        "runtime_presence": "live",
+        "activity": "idle",
+        "activity_reason": {
+          "code": "showcase_sample",
+          "summary": "Sample state: turn ended, waiting for work.",
+          "task_id": null
+        },
+        "activity_group": "idle",
+        "last_seen_age_minutes": 0.1,
+        "last_seen_display": "2026-11-25 12:48:31",
+        "routing_suppressed": false,
+        "advisor_reachable": false,
+        "presentation": {
+          "role": "engineering",
+          "model": "unavailable",
+          "surface": "Process",
+          "provider": "xai/grok",
+          "specialty": "unknown",
+          "display_name": "cortex-visage-testwright-maestro-i4-grok",
+          "runtime_client": "grok",
+          "canonical_agent_id": "cortex-visage-testwright-maestro-i4-grok"
+        },
+        "relief": {
+          "eligible": true,
+          "refused_reason": null,
+          "holds_work": false,
+          "task_ids": []
+        },
+        "codex_controls": {
+          "eligible": false,
+          "reason": "The selected seat is not a Codex seat.",
+          "reload_eligible": false,
+          "reload_reason": "The selected seat is not a Codex seat."
+        }
       }
     ],
     "page": 1,
     "page_size": 25,
-    "total": 6,
-    "available": 6,
-    "returned": 6,
+    "total": 11,
+    "available": 11,
+    "returned": 11,
     "complete": true,
     "continuation": null,
     "group_counts": [
       {
         "activity_group": "attention",
-        "count": 2
-      },
-      {
-        "activity_group": "active",
         "count": 4
       },
       {
+        "activity_group": "active",
+        "count": 5
+      },
+      {
         "activity_group": "idle",
-        "count": 0
+        "count": 2
       },
       {
         "activity_group": "offline",
@@ -3025,8 +3386,8 @@
       }
     ],
     "idle_agent_ids": [
-      "myelindrite-marauder-i4-codex",
-      "myelindrite-vscode-i22-claude"
+      "github-demo-heimdall-i2-claude",
+      "cortex-visage-testwright-maestro-i4-grok"
     ],
     "service_version": null
   },
@@ -24339,6 +24700,1192 @@
       "request": null,
       "status": null,
       "error": "assembled by the old consolidator for each agent from its tokens and task reads; no route serves one detail section per agent"
+    }
+  },
+  "roster_views": {
+    "activity=working": {
+      "ok": true,
+      "groups": [
+        {
+          "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+          "display_name": "myelindrite",
+          "items": [
+            {
+              "agent_id": "myelindrite-myelind-maestro-i34-codex",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:16:22",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "openai/codex",
+              "display_name": "myelindrite-myelind-maestro-i34-codex",
+              "last_woken_at": "2026-11-25 13:16:18",
+              "last_woken_for_message_id": null,
+              "last_activity_at": "2026-11-25 13:16:22",
+              "last_activity_tool": "catch_up_thread",
+              "lifecycle": "active",
+              "role": "platform",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-myelind-maestro-i34-codex",
+              "seat_key": "myelindrite-myelind-maestro-codex",
+              "instance_no": 34,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9560",
+              "diverged_count": 0,
+              "persona": "myelind-maestro",
+              "model": null,
+              "first_tool_at": "2026-11-25 12:20:01",
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Kitty",
+              "runtime_presence": "live",
+              "activity": "working",
+              "activity_reason": null,
+              "activity_group": "active",
+              "last_seen_age_minutes": 0.0,
+              "last_seen_display": "2026-11-25 13:16:22",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "platform",
+                "model": "unavailable",
+                "surface": "Kitty",
+                "provider": "openai/codex",
+                "specialty": "myelind-maestro",
+                "display_name": "myelindrite-myelind-maestro-i34-codex",
+                "runtime_client": "codex",
+                "canonical_agent_id": "myelindrite-myelind-maestro-i34-codex"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3779
+                ]
+              },
+              "codex_controls": {
+                "eligible": true,
+                "reason": null,
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is working; reload it when it is idle."
+              },
+              "codex_execution": {
+                "state": "unknown"
+              }
+            },
+            {
+              "agent_id": "myelindrite-synapse-advisor-i28-claude",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:16:17",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "anthropic/claude",
+              "display_name": "myelindrite-synapse-advisor-i28-claude",
+              "last_woken_at": "2026-11-25 13:14:30",
+              "last_woken_for_message_id": null,
+              "last_activity_at": "2026-11-25 13:16:17",
+              "last_activity_tool": "send_message",
+              "lifecycle": "active",
+              "role": "advisor",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-synapse-advisor-i28-claude",
+              "seat_key": "myelindrite-synapse-advisor-claude",
+              "instance_no": 28,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9557",
+              "diverged_count": 0,
+              "persona": "synapse-advisor",
+              "model": null,
+              "first_tool_at": "2026-11-25 12:15:29",
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Kitty",
+              "runtime_presence": "live",
+              "activity": "working",
+              "activity_reason": null,
+              "activity_group": "active",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:16:17",
+              "routing_suppressed": false,
+              "advisor_reachable": true,
+              "presentation": {
+                "role": "advisor",
+                "model": "unavailable",
+                "surface": "Kitty",
+                "provider": "anthropic/claude",
+                "specialty": "synapse-advisor",
+                "display_name": "myelindrite-synapse-advisor-i28-claude",
+                "runtime_client": "claude",
+                "canonical_agent_id": "myelindrite-synapse-advisor-i28-claude"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": []
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            },
+            {
+              "agent_id": "myelindrite-api-engineer-deepseek",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:16:13",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "deepseek/deepseek-flash[1m]",
+              "display_name": "myelindrite-api-engineer-deepseek",
+              "last_woken_at": "2026-11-25 13:14:38",
+              "last_woken_for_message_id": null,
+              "last_activity_at": "2026-11-25 13:13:53",
+              "last_activity_tool": "record_task_work",
+              "lifecycle": "active",
+              "role": "transformation",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-api-engineer-deepseek",
+              "seat_key": "myelindrite-api-engineer-deepseek",
+              "instance_no": 1,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9514",
+              "diverged_count": 2,
+              "persona": "api-engineer",
+              "model": null,
+              "first_tool_at": "2026-11-25 10:40:29",
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Kitty",
+              "runtime_presence": "live",
+              "activity": "working",
+              "activity_reason": null,
+              "activity_group": "active",
+              "last_seen_age_minutes": 0.2,
+              "last_seen_display": "2026-11-25 13:16:13",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "transformation",
+                "model": "unavailable",
+                "surface": "Kitty",
+                "provider": "deepseek/deepseek-flash[1m]",
+                "specialty": "api-engineer",
+                "display_name": "myelindrite-api-engineer-deepseek",
+                "runtime_client": "deepseek-flash[1m]",
+                "canonical_agent_id": "myelindrite-api-engineer-deepseek"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3756,
+                  3775
+                ]
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            },
+            {
+              "agent_id": "myelindrite-backend-architect-i10-codex",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:15:57",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "openai/codex",
+              "display_name": "myelindrite-backend-architect-i10-codex",
+              "last_woken_at": "2026-11-25 13:14:29",
+              "last_woken_for_message_id": null,
+              "last_activity_at": "2026-11-25 13:14:28",
+              "last_activity_tool": "send_message",
+              "lifecycle": "active",
+              "role": "aggregation",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-backend-architect-i10-codex",
+              "seat_key": "myelindrite-backend-architect-codex",
+              "instance_no": 10,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9357",
+              "diverged_count": 12,
+              "persona": "backend-architect",
+              "model": null,
+              "first_tool_at": "2026-11-25 06:55:31",
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Kitty",
+              "runtime_presence": "live",
+              "activity": "working",
+              "activity_reason": null,
+              "activity_group": "active",
+              "last_seen_age_minutes": 0.5,
+              "last_seen_display": "2026-11-25 13:15:57",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "aggregation",
+                "model": "unavailable",
+                "surface": "Kitty",
+                "provider": "openai/codex",
+                "specialty": "backend-architect",
+                "display_name": "myelindrite-backend-architect-i10-codex",
+                "runtime_client": "codex",
+                "canonical_agent_id": "myelindrite-backend-architect-i10-codex"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3765,
+                  3778,
+                  3780
+                ]
+              },
+              "codex_controls": {
+                "eligible": true,
+                "reason": null,
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is working; reload it when it is idle."
+              },
+              "codex_execution": {
+                "state": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+          "display_name": "github-demo",
+          "items": [
+            {
+              "agent_id": "github-demo-the-scenographer-i3-claude",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:15:58",
+              "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+              "model_provider": "anthropic/claude",
+              "display_name": "github-demo-the-scenographer-i3-claude",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "builder",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "github-demo-the-scenographer-i3-claude",
+              "seat_key": "github-demo-the-scenographer-claude",
+              "instance_no": 3,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "reviewing",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: reviewing its own change before hand-off.",
+                "task_id": 3784
+              },
+              "activity_group": "active",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:15:58",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "builder",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "anthropic/claude",
+                "specialty": "unknown",
+                "display_name": "github-demo-the-scenographer-i3-claude",
+                "runtime_client": "claude",
+                "canonical_agent_id": "github-demo-the-scenographer-i3-claude"
+              },
+              "relief": {
+                "eligible": false,
+                "refused_reason": "The seat holds a review in progress.",
+                "holds_work": true,
+                "task_ids": [
+                  3784
+                ]
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            }
+          ]
+        }
+      ],
+      "returned": 5,
+      "available": 5,
+      "complete": true,
+      "continuation": null
+    },
+    "activity=stalled": {
+      "ok": true,
+      "groups": [
+        {
+          "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+          "display_name": "github-demo",
+          "items": [
+            {
+              "agent_id": "github-demo-the-horologist-i9-codex",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:13:40",
+              "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+              "model_provider": "openai/codex",
+              "display_name": "github-demo-the-horologist-i9-codex",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "builder",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "github-demo-the-horologist-i9-codex",
+              "seat_key": "github-demo-the-horologist-codex",
+              "instance_no": 9,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "stuck",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: no terminal movement for two minutes.",
+                "task_id": 3781
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:13:40",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "builder",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "openai/codex",
+                "specialty": "unknown",
+                "display_name": "github-demo-the-horologist-i9-codex",
+                "runtime_client": "codex",
+                "canonical_agent_id": "github-demo-the-horologist-i9-codex"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3781
+                ]
+              },
+              "codex_controls": {
+                "eligible": true,
+                "reason": null,
+                "reload_eligible": true,
+                "reload_reason": null
+              }
+            }
+          ]
+        },
+        {
+          "project_path": "/home/savage-henry/projects/visage",
+          "display_name": "Cortex Visage",
+          "items": [
+            {
+              "agent_id": "cortex-visage-frontend-architect-i5-gemini",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:14:12",
+              "project_path": "/home/savage-henry/projects/visage",
+              "model_provider": "google/gemini",
+              "display_name": "cortex-visage-frontend-architect-i5-gemini",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "builder",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "cortex-visage-frontend-architect-i5-gemini",
+              "seat_key": "cortex-visage-frontend-architect-gemini",
+              "instance_no": 5,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "stalling",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: the same tool call repeated three times.",
+                "task_id": 3786
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:14:12",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "builder",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "google/gemini",
+                "specialty": "unknown",
+                "display_name": "cortex-visage-frontend-architect-i5-gemini",
+                "runtime_client": "gemini",
+                "canonical_agent_id": "cortex-visage-frontend-architect-i5-gemini"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3786
+                ]
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            }
+          ]
+        }
+      ],
+      "returned": 2,
+      "available": 2,
+      "complete": true,
+      "continuation": null
+    },
+    "activity=idle": {
+      "ok": true,
+      "groups": [
+        {
+          "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+          "display_name": "github-demo",
+          "items": [
+            {
+              "agent_id": "github-demo-heimdall-i2-claude",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:02:07",
+              "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+              "model_provider": "anthropic/claude",
+              "display_name": "github-demo-heimdall-i2-claude",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "engineering",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "github-demo-heimdall-i2-claude",
+              "seat_key": "github-demo-heimdall-claude",
+              "instance_no": 2,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "idle",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: turn ended, waiting for work.",
+                "task_id": null
+              },
+              "activity_group": "idle",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:02:07",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "engineering",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "anthropic/claude",
+                "specialty": "unknown",
+                "display_name": "github-demo-heimdall-i2-claude",
+                "runtime_client": "claude",
+                "canonical_agent_id": "github-demo-heimdall-i2-claude"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": false,
+                "task_ids": []
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            }
+          ]
+        },
+        {
+          "project_path": "/home/savage-henry/projects/visage",
+          "display_name": "Cortex Visage",
+          "items": [
+            {
+              "agent_id": "cortex-visage-testwright-maestro-i4-grok",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 12:48:31",
+              "project_path": "/home/savage-henry/projects/visage",
+              "model_provider": "xai/grok",
+              "display_name": "cortex-visage-testwright-maestro-i4-grok",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "engineering",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "cortex-visage-testwright-maestro-i4-grok",
+              "seat_key": "cortex-visage-testwright-maestro-grok",
+              "instance_no": 4,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "idle",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: turn ended, waiting for work.",
+                "task_id": null
+              },
+              "activity_group": "idle",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 12:48:31",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "engineering",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "xai/grok",
+                "specialty": "unknown",
+                "display_name": "cortex-visage-testwright-maestro-i4-grok",
+                "runtime_client": "grok",
+                "canonical_agent_id": "cortex-visage-testwright-maestro-i4-grok"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": false,
+                "task_ids": []
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            }
+          ]
+        }
+      ],
+      "returned": 2,
+      "available": 2,
+      "complete": true,
+      "continuation": null
+    },
+    "activity=attention": {
+      "ok": true,
+      "groups": [
+        {
+          "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+          "display_name": "myelindrite",
+          "items": [
+            {
+              "agent_id": "myelindrite-vscode-i22-claude",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:16:21",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "anthropic/claude",
+              "display_name": "myelindrite-vscode-i22-claude",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "engineering",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-vscode-i22-claude",
+              "seat_key": "myelindrite-vscode-claude",
+              "instance_no": 22,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 6,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "unknown",
+              "activity_reason": {
+                "code": "terminal_frame_unavailable",
+                "summary": "Terminal observation unavailable.",
+                "task_id": null
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:16:21",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "engineering",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "anthropic/claude",
+                "specialty": "unknown",
+                "display_name": "myelindrite-vscode-i22-claude",
+                "runtime_client": "claude",
+                "canonical_agent_id": "myelindrite-vscode-i22-claude"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": false,
+                "task_ids": []
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            },
+            {
+              "agent_id": "myelindrite-marauder-i4-codex",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:16:19",
+              "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+              "model_provider": "openai/codex",
+              "display_name": "myelindrite-marauder-i4-codex",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": "2026-11-25 13:12:39",
+              "last_activity_tool": "fetch_messages",
+              "lifecycle": "active",
+              "role": "engineering",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "myelindrite-marauder-i4-codex",
+              "seat_key": "myelindrite-marauder-codex",
+              "instance_no": 4,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9379",
+              "diverged_count": 12,
+              "persona": null,
+              "model": null,
+              "first_tool_at": "2026-11-25 07:10:29",
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "unknown",
+              "activity_reason": {
+                "code": "terminal_frame_unavailable",
+                "summary": "Terminal observation unavailable.",
+                "task_id": null
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:16:19",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "engineering",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "openai/codex",
+                "specialty": "unknown",
+                "display_name": "myelindrite-marauder-i4-codex",
+                "runtime_client": "codex",
+                "canonical_agent_id": "myelindrite-marauder-i4-codex"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": false,
+                "task_ids": []
+              },
+              "codex_controls": {
+                "eligible": true,
+                "reason": null,
+                "reload_eligible": true,
+                "reload_reason": null
+              },
+              "codex_execution": {
+                "state": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+          "display_name": "github-demo",
+          "items": [
+            {
+              "agent_id": "github-demo-the-horologist-i9-codex",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:13:40",
+              "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
+              "model_provider": "openai/codex",
+              "display_name": "github-demo-the-horologist-i9-codex",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "builder",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "github-demo-the-horologist-i9-codex",
+              "seat_key": "github-demo-the-horologist-codex",
+              "instance_no": 9,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "stuck",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: no terminal movement for two minutes.",
+                "task_id": 3781
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:13:40",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "builder",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "openai/codex",
+                "specialty": "unknown",
+                "display_name": "github-demo-the-horologist-i9-codex",
+                "runtime_client": "codex",
+                "canonical_agent_id": "github-demo-the-horologist-i9-codex"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3781
+                ]
+              },
+              "codex_controls": {
+                "eligible": true,
+                "reason": null,
+                "reload_eligible": true,
+                "reload_reason": null
+              }
+            }
+          ]
+        },
+        {
+          "project_path": "/home/savage-henry/projects/visage",
+          "display_name": "Cortex Visage",
+          "items": [
+            {
+              "agent_id": "cortex-visage-frontend-architect-i5-gemini",
+              "wake_command": null,
+              "status": "online",
+              "last_seen_at": "2026-11-25 13:14:12",
+              "project_path": "/home/savage-henry/projects/visage",
+              "model_provider": "google/gemini",
+              "display_name": "cortex-visage-frontend-architect-i5-gemini",
+              "last_woken_at": null,
+              "last_woken_for_message_id": null,
+              "last_activity_at": null,
+              "last_activity_tool": null,
+              "lifecycle": "active",
+              "role": "builder",
+              "coordinator_expires_at": null,
+              "session_pid": null,
+              "session_pgid": null,
+              "tmux_session": "cortex-visage-frontend-architect-i5-gemini",
+              "seat_key": "cortex-visage-frontend-architect-gemini",
+              "instance_no": 5,
+              "coordinator_epoch": 0,
+              "managed_by": null,
+              "transport": null,
+              "awaiting_operator_since": null,
+              "awaiting_operator_context": null,
+              "spawned_by": null,
+              "last_turn_started_at": null,
+              "last_turn_ended_at": null,
+              "running_version": "2026.11.25.9482",
+              "diverged_count": 0,
+              "persona": null,
+              "model": null,
+              "first_tool_at": null,
+              "last_meaningful_activity_at": null,
+              "has_live_process_binding": true,
+              "surface": "Process",
+              "runtime_presence": "live",
+              "activity": "stalling",
+              "activity_reason": {
+                "code": "showcase_sample",
+                "summary": "Sample state: the same tool call repeated three times.",
+                "task_id": 3786
+              },
+              "activity_group": "attention",
+              "last_seen_age_minutes": 0.1,
+              "last_seen_display": "2026-11-25 13:14:12",
+              "routing_suppressed": false,
+              "advisor_reachable": false,
+              "presentation": {
+                "role": "builder",
+                "model": "unavailable",
+                "surface": "Process",
+                "provider": "google/gemini",
+                "specialty": "unknown",
+                "display_name": "cortex-visage-frontend-architect-i5-gemini",
+                "runtime_client": "gemini",
+                "canonical_agent_id": "cortex-visage-frontend-architect-i5-gemini"
+              },
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": true,
+                "task_ids": [
+                  3786
+                ]
+              },
+              "codex_controls": {
+                "eligible": false,
+                "reason": "The selected seat is not a Codex seat.",
+                "reload_eligible": false,
+                "reload_reason": "The selected seat is not a Codex seat."
+              }
+            }
+          ]
+        }
+      ],
+      "returned": 4,
+      "available": 4,
+      "complete": true,
+      "continuation": null
+    }
+  },
+  "command_options": {
+    "activity_reason": {
+      "code": "showcase_sample",
+      "summary": "Sample options: no command catalog is captured yet."
+    },
+    "skill": {
+      "ok": true,
+      "items": [
+        {
+          "option_name": "logging-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "Fleet logging: file layout, the canonical logger and what every operation records.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "versioning-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "Changelog slots and manifest versions at task finalization.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "mcp-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "MCP servers, tool families, discovery and protocol compliance.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "frontend-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "Colour, type, layout, motion and components for the fleet pages.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "modularization-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "Thin entry points and one responsibility per file.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "documentation-standards",
+          "option_detail": "cortex-toolbox",
+          "option_description": "READMEs, architecture notes and changelog entries.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "anti-slop-code",
+          "option_detail": "cortex-toolbox",
+          "option_description": "Code review against padding, wrappers and code that should not exist.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "lyrebird",
+          "option_detail": "liber-aerie",
+          "option_description": "Writing that sounds like the person it is for.",
+          "takes_argument": false
+        }
+      ],
+      "returned": 8,
+      "available": 8,
+      "complete": true,
+      "continuation": null
+    },
+    "command": {
+      "ok": true,
+      "items": [
+        {
+          "option_name": "/compact",
+          "option_detail": "Claude Code",
+          "option_description": "Summarize the conversation to free context, with optional focus instructions.",
+          "takes_argument": true
+        },
+        {
+          "option_name": "/clear",
+          "option_detail": "Claude Code",
+          "option_description": "Start a fresh conversation in the same session.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "/context",
+          "option_detail": "Claude Code",
+          "option_description": "Show how the context window is being used.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "/mcp",
+          "option_detail": "Claude Code",
+          "option_description": "List MCP servers and their connection state.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "/memory",
+          "option_detail": "Claude Code",
+          "option_description": "Open the memory files the session loads.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "/review",
+          "option_detail": "Claude Code",
+          "option_description": "Review the current change.",
+          "takes_argument": true
+        }
+      ],
+      "returned": 6,
+      "available": 6,
+      "complete": true,
+      "continuation": null
+    },
+    "mcp": {
+      "ok": true,
+      "items": [
+        {
+          "option_name": "axon-filetools",
+          "option_detail": "cortex-axon",
+          "option_description": "Governed file, search and process tools.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "memexon",
+          "option_detail": "myelindrite",
+          "option_description": "Git operations.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "connexon",
+          "option_detail": "myelindrite",
+          "option_description": "",
+          "takes_argument": false
+        },
+        {
+          "option_name": "conduxon",
+          "option_detail": "myelindrite",
+          "option_description": "",
+          "takes_argument": false
+        },
+        {
+          "option_name": "caledon",
+          "option_detail": "caledon",
+          "option_description": "Repository custody and release tools.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "cortex-pg",
+          "option_detail": "cortex-mcp",
+          "option_description": "PostgreSQL migrations, DDL and audits.",
+          "takes_argument": false
+        },
+        {
+          "option_name": "palimpsest",
+          "option_detail": "palimpsest-v7",
+          "option_description": "Read-only access to the transcript corpus.",
+          "takes_argument": false
+        }
+      ],
+      "returned": 7,
+      "available": 7,
+      "complete": true,
+      "continuation": null
     }
   }
 }
