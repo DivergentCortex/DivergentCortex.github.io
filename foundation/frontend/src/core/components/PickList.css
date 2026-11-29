@@ -8,5 +8,5 @@
 .cortex-pick-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); }
 .cortex-pick-row__clip { overflow: hidden; max-inline-size: 200px; text-overflow: ellipsis; white-space: nowrap; }
 .cortex-pick-row__spacer { flex: 1; }
-.cortex-identity-text { color: var(--identity-color); }
+.cortex-ink-text { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .cortex-pick-row { transition: none; } }

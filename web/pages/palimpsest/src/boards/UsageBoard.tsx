@@ -14,7 +14,7 @@ import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageNums, claudeUsageSections, claudeUsageTop } from '../controls/claudeUsageBreakdown'
 import { flowGraphFromRows } from '../controls/usageChartGrouping'
 import { dayModelsByDate, projectDaily } from '../controls/usageDrills'
-import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, T } from '../format/format'
+import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
@@ -72,7 +72,7 @@ function captureRangeText(capture?: CaptureEnvelope<UsageLaneSeriesRow>): string
 function makeCell(text: string, opts: { color?: string; align?: 'left' | 'right' | 'center'; bg?: string } = {}): ModalCell {
   return {
     t: text,
-    color: opts.color ?? '#D6D6E6',
+    color: opts.color ?? 'var(--cortex-text-primary)',
     align: opts.align ?? 'left',
     bg: opts.bg ?? 'transparent',
     pad: opts.bg ? '0 8px' : '0',
@@ -343,7 +343,7 @@ export function UsageArea({
           { label: 'last_activity_local', align: 'left' },
         ],
         rows: activityRows.map((r, idx) => ({
-          bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+          bg: idx % 2 ? 'transparent' : ROW_STRIPE,
           stripe: 'none',
           detail: {
             kind: 'fields',

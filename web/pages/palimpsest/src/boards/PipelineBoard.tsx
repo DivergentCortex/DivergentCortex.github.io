@@ -6,11 +6,11 @@ import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow, DataCardExample, DataCardReadingRow } from '@/core/components/DataCardRows'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
-import { formatAge, formatCount, formatLabel, NOT_REPORTED, PAL, T } from '../format/format'
+import { formatAge, formatCount, formatLabel, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import type {
   AdapterStatusRow,
@@ -96,7 +96,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'failures', align: 'right' },
       ],
       rows: collectorRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.collector_state === 'failing' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
           { t: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
@@ -132,7 +132,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'failed', align: 'right' },
       ],
       rows: sweepRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.sweep_state === 'failed' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
           { t: r.source ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
@@ -167,7 +167,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'rows', align: 'right' },
       ],
       rows: commandRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: 'none',
         cells: [
           { t: r.command ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
@@ -199,7 +199,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'reason', align: 'left' },
       ],
       rows: failureRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: `inset 2px 0 0 ${T.warn}`,
         cells: [
           { t: r.source ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },

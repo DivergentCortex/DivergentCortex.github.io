@@ -6,7 +6,7 @@ import { ChipFilterBar } from '@/core/components/ChipFilterBar'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { Input, InputGroup } from '@/core/components/FormControls'
-import { IdentityText, PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
+import { InkText, PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { RecordBlock } from '@/core/components/RecordBlock'
 import { SegmentedButtons } from '@/core/components/SegmentedButtons'
@@ -31,7 +31,7 @@ const SRC_COLOR: Record<string, string> = {
   'google-gemini-cli': T.s3,
   gemini: T.s3,
   grok: T.s4,
-  antigravity: '#FFC93D',
+  antigravity: 'var(--cortex-status-warning)',
 }
 
 interface ArchiveAreaProps {
@@ -211,7 +211,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   current={selected?.session_id === c.session_id}
                   onPick={() => { setSelectedId(c.session_id ?? null); setChip('default') }}
                   meta={<>
-                    <RecessedWell tone="violet"><IdentityText color={SRC_COLOR[c.last_provider ?? ''] ?? T.steelBright}>{c.last_provider ?? NOT_REPORTED}</IdentityText></RecessedWell>
+                    <RecessedWell tone="violet"><InkText ink={SRC_COLOR[c.last_provider ?? ''] ?? T.steelBright}>{c.last_provider ?? NOT_REPORTED}</InkText></RecessedWell>
                     <PickRowClip>{c.cwd ?? NOT_REPORTED}</PickRowClip>
                     <PickRowSpacer />
                     <RecessedWell tone="quiet"><span>{c.first_local_date ?? NOT_REPORTED}</span></RecessedWell>

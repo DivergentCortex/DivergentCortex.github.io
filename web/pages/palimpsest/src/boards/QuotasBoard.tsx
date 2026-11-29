@@ -11,7 +11,7 @@ import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
-import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, T } from '../format/format'
+import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import type {
   CapForensicsDailyRow,
@@ -126,7 +126,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         const sv = severityOf(r)
         const ok = r.state === 'open' && !r.is_observation_stale
         return {
-          bg: 'rgba(31,31,43,0.35)',
+          bg: ROW_STRIPE,
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
             { t: r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
@@ -262,7 +262,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         { label: 'state', align: 'left' },
       ],
       rows: intervalRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.capture_gap ? `inset 2px 0 0 ${T.warn}` : 'none',
         detail: {
           kind: 'fields',
