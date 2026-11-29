@@ -10,7 +10,7 @@ import { claudeUsageNums, claudeUsageSections, claudeUsageTop } from '../control
 import { flowGraphFromRows } from '../controls/usageChartGrouping'
 import { dayModelsByDate, projectDaily } from '../controls/usageDrills'
 import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { PageHeader } from '@/core/components/PageHeader'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
 import type {
