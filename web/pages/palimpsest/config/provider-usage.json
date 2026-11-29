@@ -378,7 +378,7 @@
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "missing"
+          "value_state": "good"
         },
         {
           "provider": "claude",
@@ -488,7 +488,7 @@
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "missing"
+          "value_state": "good"
         },
         {
           "provider": "deepseek",
@@ -538,7 +538,7 @@
     }
   },
   "illustrative": {
-    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet (ready unused, good, warning nearly capped, critical capped, missing stale or unread).",
+    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet (ready unused, good, warning nearly capped, critical capped, missing unread).",
     "slices": [
       "latest"
     ]

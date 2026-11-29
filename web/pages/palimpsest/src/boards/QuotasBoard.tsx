@@ -89,6 +89,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     [intervalEnvelope],
   )
   const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
+  const codexWhamRow = providerRows.find(row => row.source === 'codex_wham_usage') ?? null
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
   const live = {
@@ -102,8 +103,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     plan: codexLiveRow?.rate_limit_plan_type ?? NOT_REPORTED,
     primary: codexLiveRow?.rate_limit_primary_used_percent != null ? `${codexLiveRow.rate_limit_primary_used_percent}%` : NOT_REPORTED,
     primaryReset: codexLiveRow?.rate_limit_primary_resets_at_local ?? NOT_REPORTED,
-    secondary: codexLiveRow?.rate_limit_secondary_used_percent != null ? `${codexLiveRow.rate_limit_secondary_used_percent}%` : NOT_REPORTED,
-    secondaryReset: codexLiveRow?.rate_limit_secondary_resets_at_local ?? NOT_REPORTED,
     age: codexLiveRow?.sampled_age_seconds != null ? formatAge(codexLiveRow.sampled_age_seconds) : NOT_REPORTED,
   }
 
@@ -477,8 +476,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
             <LimitGauges>
               <LimitGauge label="primary" percent={codexLiveRow?.rate_limit_primary_used_percent} display={codexLive.primary}
                 valueState={servedValueState(codexLiveRow?.rate_limit_primary_value_state)} notes={[`resets ${codexLive.primaryReset}`, `sampled ${codexLive.age}`]} />
-              <LimitGauge label="secondary" percent={codexLiveRow?.rate_limit_secondary_used_percent} display={codexLive.secondary}
-                valueState={servedValueState(codexLiveRow?.rate_limit_secondary_value_state)} notes={[`resets ${codexLive.secondaryReset}`, `sampled ${codexLive.age}`]} />
+              <LimitGauge label="wham usage" percent={codexWhamRow?.used_percent} display={formatPercent(codexWhamRow?.used_percent)}
+                valueState={servedValueState(codexWhamRow?.value_state)}
+                notes={[`resets ${codexWhamRow?.resets_at_local ?? NOT_REPORTED}`, `observed ${codexWhamRow?.observation_age_minutes != null ? `${formatCount(codexWhamRow.observation_age_minutes)}m ago` : NOT_REPORTED}`]} />
             </LimitGauges>
           </DataCard>
         </BalancedCardGridItem>

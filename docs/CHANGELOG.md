@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1300] - Codex live limits show the wham usage reading
+
+Codex live limits show the wham usage reading
+
+The Codex live limits panel drops the empty secondary dial, which read as a broken session, and shows the served codex_wham_usage quota reading beside the primary one, on the same Foundation gauge and value_state colouring. The two stale quota rows in the illustrative fixture go back to the good band, since stale is not unread.
+
 ## [2026.11.29.1299] - Live limits show dial gauges
 
 Live limits show dial gauges
