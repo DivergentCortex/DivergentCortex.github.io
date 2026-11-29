@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1277] - Usage, System and Archive pages use Foundation pieces
+
+Usage, System and Archive pages use Foundation pieces
+
+Foundation gains PageToolbar for a page's sticky control bar, ListDetail for a list beside its chosen item, PickList and PickRow for a selectable list, IdentityText for a name in its identity colour, and RecordBlock for one labelled block of a record. Rows gain shared classes for a prose name, its facts, its journal and a spacer, card toolbars stack their pieces, and segmented options take a hover title. The Usage page's filters sit in PageToolbar with the shared chips and segmented range, and its token chart is a DataCard. System's sections use PageSection and the shared help button. Archive's coverage lanes are DataCards and its conversation list and reader are Cards built from the new pieces. None of the three pages keeps an inline style, and the Palimpsest stylesheet that only patched the old conversation row is gone.
+
 ## [2026.11.29.1276] - Quota cards sit on the shared Card and the Quotas page uses Foundation pieces
 
 Quota cards sit on the shared Card and the Quotas page uses Foundation pieces

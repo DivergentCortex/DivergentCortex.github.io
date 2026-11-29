@@ -5,6 +5,8 @@ export interface SegmentedOption<Id extends string | null> {
   id: Id
   label: string
   disabled?: boolean
+  /** Why the option is as it is, shown on hover (for example why it is disabled). */
+  title?: string
 }
 
 interface SegmentedButtonsProps<Id extends string | null> {
@@ -28,7 +30,7 @@ export function SegmentedButtons<Id extends string | null>({ label, options, val
     next.click()
   }
   return <div role="radiogroup" aria-label={label} data-segmented="true" className="cortex-radio-group" onKeyDown={move}>
-    {options.map(option => <label key={option.id === null ? 'null:' : 'id:' + option.id} className="cortex-choice">
+    {options.map(option => <label key={option.id === null ? 'null:' : 'id:' + option.id} className="cortex-choice" title={option.title}>
       <button type="button" role="radio" aria-label={option.label} aria-checked={option.id === value} disabled={option.disabled}
         tabIndex={tabStop === option ? 0 : -1} className="cortex-radio" data-state={option.id === value ? 'checked' : 'unchecked'}
         onClick={() => onChange(option.id)}><span className="cortex-radio__indicator" /></button>

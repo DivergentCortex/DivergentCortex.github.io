@@ -254,6 +254,7 @@
   --cortex-button-padding: 10px;
   --cortex-chart-hero-height: 300px;
   --cortex-chart-modal-height: 440px;
+  --cortex-pick-list-height: 620px;
   --cortex-gauge-height: 180px;
 
   /* Family proportions, bounded by the existing gauge and spacing scales. */

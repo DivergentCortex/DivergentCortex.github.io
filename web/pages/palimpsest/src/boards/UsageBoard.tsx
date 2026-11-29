@@ -1,6 +1,11 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo } from 'react'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { ChipFilterBar } from '@/core/components/ChipFilterBar'
+import { SegmentedButtons } from '@/core/components/SegmentedButtons'
+import { HelpButton } from '@/core/components/CardButtons'
+import { Page } from '@/core/layout/Page'
+import { PageToolbar, ToolbarField, ToolbarSpacer } from '@/core/layout/PageToolbar'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { SpecChart } from '@/core/charts/spec/SpecChart'
@@ -582,205 +587,106 @@ export function UsageArea({
   ]
 
   return (
-    <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-        <PageHeader title={strings.screens.usage.title} description={strings.screens.usage.description} />
-        <div
-          className="cortex-panel"
-          style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 5,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px 18px',
-            flexWrap: 'wrap',
-            padding: '10px 14px',
-            borderRadius: '3px',
-            boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: '0.75rem',
-            color: '#8A8AA8',
-          }}
-        >
-          <span>range</span>
-          <div role="radiogroup" aria-label="Range" data-segmented="true" className="cortex-radio-group">
-            {[7, 14, 30, 90].map(r => (
-              <label key={r} className="cortex-choice">
-                <button
-                  type="button"
-                  role="radio"
-                  className="cortex-radio"
-                  data-state={r === summaryRow?.calendar_days ? 'checked' : 'unchecked'}
-                  aria-checked={r === summaryRow?.calendar_days}
-                  disabled={r !== summaryRow?.calendar_days}
-                  title={r !== summaryRow?.calendar_days ? 'not in this capture' : undefined}
-                  onClick={() => onRange(r)}
-                >
-                  <span className="cortex-radio__indicator" />
-                </button>
-                <span>{r}D</span>
-              </label>
+    <Page>
+      <PageHeader title={strings.screens.usage.title} description={strings.screens.usage.description} />
+      <PageToolbar aria-label="Usage filters">
+        <ToolbarField label="range">
+          <SegmentedButtons
+            label="Range"
+            value={String(summaryRow?.calendar_days ?? '')}
+            onChange={id => onRange(Number(id))}
+            options={[7, 14, 30, 90].map(r => ({
+              id: String(r),
+              label: `${r}D`,
+              disabled: r !== summaryRow?.calendar_days,
+              title: r !== summaryRow?.calendar_days ? 'not in this capture' : undefined,
+            }))}
+          />
+        </ToolbarField>
+        <ToolbarField label="sources">
+          <ChipFilterBar
+            aria-label="Sources"
+            minSelected={0}
+            chips={seriesEntries.map((entry, idx) => ({ id: entry.usage_lane, label: entry.usage_lane, swatch: PAL[idx % PAL.length] }))}
+            selected={seriesEntries.filter(entry => !srcOff[entry.usage_lane]).map(entry => entry.usage_lane)}
+            onChange={next => {
+              for (const entry of seriesEntries) {
+                if (next.includes(entry.usage_lane) === Boolean(srcOff[entry.usage_lane])) onToggleSource(entry.usage_lane)
+              }
+            }}
+          />
+        </ToolbarField>
+        <ToolbarField label="project" htmlFor="usage-project">
+          <select
+            id="usage-project"
+            name="project"
+            className="cortex-select"
+            data-compact="true"
+            value={project}
+            onChange={event => onProject(event.target.value)}
+          >
+            {projectOptions.map(o => (
+              <option key={o.value} value={o.value}>{o.label}</option>
             ))}
-          </div>
-          <span>sources</span>
-          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-            {seriesEntries.map((entry, idx) => {
-              const isOn = !srcOff[entry.usage_lane]
-              const swatch = isOn ? PAL[idx % PAL.length] : 'var(--cortex-slate)'
-              return (
-                <button
-                  key={entry.usage_lane}
-                  type="button"
-                  className="cortex-chip-bar__chip"
-                  aria-pressed={isOn}
-                  onClick={() => onToggleSource(entry.usage_lane)}
-                  style={{ '--chip-swatch': swatch } as CSSProperties}
-                >
-                  <span className="cortex-chip-bar__swatch" />
-                  {entry.usage_lane}
-                </button>
-              )
-            })}
-          </div>
-          <label htmlFor="usage-project" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', maxWidth: '100%', minWidth: 0 }}>
-            <span>project</span>
-            <select
-              id="usage-project"
-              name="project"
-              className="cortex-select"
-              data-compact="true"
-              style={{ width: '20rem', maxWidth: '100%', minWidth: 0 }}
-              value={project}
-              onChange={event => onProject(event.target.value)}
-            >
-              {projectOptions.map(o => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </label>
-          <span style={{ flex: 1 }} />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
-            <RecessedWell
-              tone="frost"
-              utilityIcon="dateRange"
-              tooltip={wellTips.usage_range}
-              tipPos="below"
-              ariaLabel={`${captureRangeText(dailyCapture)}. ${wellTips.usage_range ?? ''}`}
-              onClick={() => onOpenSource('range')}
-            >
-              <span>{captureRangeText(dailyCapture)}</span>
-            </RecessedWell>
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('range')}
-              aria-label="Where the range comes from"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
-          </div>
-        </div>
-
-        <BalancedCardGrid>
-          {heads.map(h => (
-            <BalancedCardGridItem key={h.id} size="compact">
-              <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
-                {h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
-                <DataCardReading>{h.value}</DataCardReading>
-                <DataCardEvidenceRow>
-                  <RecessedWell
-                    tone="quiet"
-                    utilityIcon={h.id === 'cost' || h.id === 'cache' ? 'coverage' : h.id === 'tokens' ? 'tokens' : 'evidence'}
-                    tooltip={wellTips.kpi_caption}
-                    ariaLabel={`${h.note}. ${wellTips.kpi_caption ?? ''}`}
-                  >
-                    <span>{h.note}</span>
-                  </RecessedWell>
-                </DataCardEvidenceRow>
-              </DataCard>
-            </BalancedCardGridItem>
-          ))}
-        </BalancedCardGrid>
-
-        <section
-          aria-label="Token usage"
-          className="cortex-panel"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '8px',
-            padding: '16px 18px 12px',
-            borderRadius: '3px',
-            boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-          }}
+          </select>
+        </ToolbarField>
+        <ToolbarSpacer />
+        <RecessedWell
+          tone="frost"
+          utilityIcon="dateRange"
+          tooltip={wellTips.usage_range}
+          tipPos="below"
+          ariaLabel={`${captureRangeText(dailyCapture)}. ${wellTips.usage_range ?? ''}`}
+          onClick={() => onOpenSource('range')}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', flexWrap: 'wrap' }}>
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: 'var(--cortex-font-mono)',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                color: '#D6D6E6',
-              }}
-            >
-              {heroTitle}
-            </h2>
-            <RecessedWell
-              tone="quiet"
-              utilityIcon="tokens"
-              tooltip={wellTips.hero_meta}
-              ariaLabel={`${strings.showcase.hero_meta}. ${wellTips.hero_meta ?? ''}`}
-            >
-              <span>{strings.showcase.hero_meta}</span>
-            </RecessedWell>
-            <span style={{ flex: 1 }} />
-            {isExampleCard('trend') && (
-              <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.hero_example} ariaLabel="example">
-                <span>example</span>
-              </RecessedWell>
-            )}
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenSource('trend')}
-              aria-label="How this chart is calculated"
-            >
-              <span className="cortex-button__face">?</span>
-            </button>
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="quiet"
-              data-size="small"
-              onClick={() => onOpenModal(heroSpec)}
-            >
-              <span className="cortex-button__face">open</span>
-            </button>
-          </div>
-          <SpecChart spec={heroSpec} size="hero" onPointClick={point => onOpenModal(dayModelsSpec(point))} />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-sm)', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>
-            <RecessedWell tone="quiet" utilityIcon="evidence">
-              <span>click a day to see its models</span>
-            </RecessedWell>
-          </div>
-        </section>
-        <DeckSection
-          title={strings.showcase.deck.usage.title}
-          onDeckInfo={() => onOpenSource('deck_usage')}
-          tiles={tiles}
-        />
-      </main>
-    </>
+          <span>{captureRangeText(dailyCapture)}</span>
+        </RecessedWell>
+        <HelpButton subject="the range" onClick={() => onOpenSource('range')} />
+      </PageToolbar>
+      <BalancedCardGrid>
+        {heads.map(h => (
+          <BalancedCardGridItem key={h.id} size="compact">
+            <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
+              {h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
+              <DataCardReading>{h.value}</DataCardReading>
+              <DataCardEvidenceRow>
+                <RecessedWell
+                  tone="quiet"
+                  utilityIcon={h.id === 'cost' || h.id === 'cache' ? 'coverage' : h.id === 'tokens' ? 'tokens' : 'evidence'}
+                  tooltip={wellTips.kpi_caption}
+                  ariaLabel={`${h.note}. ${wellTips.kpi_caption ?? ''}`}
+                >
+                  <span>{h.note}</span>
+                </RecessedWell>
+              </DataCardEvidenceRow>
+            </DataCard>
+          </BalancedCardGridItem>
+        ))}
+      </BalancedCardGrid>
+      <DataCard title={heroTitle} onInfo={() => onOpenSource('trend')} onOpen={() => onOpenModal(heroSpec)}>
+        <DataCardEvidenceRow>
+          <RecessedWell
+            tone="quiet"
+            utilityIcon="tokens"
+            tooltip={wellTips.hero_meta}
+            ariaLabel={`${strings.showcase.hero_meta}. ${wellTips.hero_meta ?? ''}`}
+          >
+            <span>{strings.showcase.hero_meta}</span>
+          </RecessedWell>
+          {isExampleCard('trend') && <DataCardExample why={wellTips.hero_example} />}
+        </DataCardEvidenceRow>
+        <SpecChart spec={heroSpec} size="hero" label={heroTitle} onPointClick={point => onOpenModal(dayModelsSpec(point))} />
+        <DataCardEvidenceRow>
+          <RecessedWell tone="quiet" utilityIcon="evidence">
+            <span>click a day to see its models</span>
+          </RecessedWell>
+        </DataCardEvidenceRow>
+      </DataCard>
+      <DeckSection
+        title={strings.showcase.deck.usage.title}
+        onDeckInfo={() => onOpenSource('deck_usage')}
+        tiles={tiles}
+      />
+    </Page>
   )
 }
