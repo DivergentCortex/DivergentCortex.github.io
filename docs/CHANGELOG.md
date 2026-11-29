@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.29.1266] - Add one root reboot script that checks builds, restarts the site and announces it
+Add one root reboot script that checks builds, restarts the site and announces it
+
+./reboot.sh reads the deployment from reboot.json, compares each page build with the last successful build (changelog slot, page source, build configuration, dependencies and the shared Foundation and logger inputs), checks the deployment's units and dependencies before any build work, rebuilds only what is stale into a staging folder (a dependency refresh installs into its own folder too, so a failed install keeps the working node_modules) and swaps it in only after every build succeeded, so a failed build leaves the served output untouched. It then restarts the deployment's own systemd user units in declared order with a new-main-PID proof, checks services and the site with bounded probes, and only after every check passes posts the outcome through MyelinDrite Synapse's announcement entry. Failures are posted too, and every post leaves a receipt under .runtime/reboot/receipts. The whole run is one correlated log, logs/divergentcortex.reboot, documented in logs/README.md. The reboot reads the changelog slot, manifest versions and Git SHA and never writes any of them
+
 ## [2026.11.29.1265] - Show picker names in full and put their details in recessed wells
 Show picker names in full and put their details in recessed wells
 

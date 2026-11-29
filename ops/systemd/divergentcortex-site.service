@@ -1,0 +1,18 @@
+# Serves this checkout as a static site on 127.0.0.1:4180, the address reboot.json probes.
+# Proposed unit: nothing serves the demo under systemd yet. If the checkout is not at
+# ~/projects/DivergentCortex.github.io, change WorkingDirectory before linking it.
+#   systemctl --user link "$PWD/ops/systemd/divergentcortex-site.service"
+#   systemctl --user enable --now divergentcortex-site.service
+[Unit]
+Description=DivergentCortex.github.io demo (static, 127.0.0.1:4180)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/DivergentCortex.github.io
+# exec -a names the process for the process table: divergentcortex-site, not python3.
+ExecStart=/bin/bash -c 'exec -a divergentcortex-site /usr/bin/python3 -m http.server 4180 --bind 127.0.0.1'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
