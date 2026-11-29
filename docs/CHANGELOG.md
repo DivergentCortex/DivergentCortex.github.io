@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.29.1268] - Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
+Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
+
+./reboot.sh now fingerprints the files Vite actually compiled into each page build, recorded by rebootBuildInputs() from ops/reboot/buildInputs.ts and kept in the build record, in place of the whole page folder. A served data snapshot that a page never imports, such as Synapse's post_api sessions.json, no longer rebuilds anything. When a service or site check fails after the restart, the reboot puts back the dist.previous of every page it rebuilt with its earlier record entry, keeps the failed output in dist.failed, restarts and checks again, and its exit-1 Synapse post says what was rolled back and whether the site is healthy on it. The version.json probes also require the file to be JSON. The contract test covers nine cases
+
 ## [2026.11.29.1267] - Raise picker tiles and mark example data once per dialog
 Raise picker tiles and mark example data once per dialog
 
