@@ -3,6 +3,7 @@ import { RadioGroup } from '../../../../../foundation/frontend/src/core/componen
 import type { LedgerEntry, TaskReview } from './types'
 import { ledgerTypes } from './taskPresentation'
 import { allLedgerEntries } from './readers/taskLedgerReader'
+import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 
 const typeNames = new Map(ledgerTypes)
 
@@ -14,12 +15,12 @@ function LedgerRecord({ entry, expanded, onToggle }: { entry: LedgerEntry; expan
   const references = [entry.change_kind && `change kind: ${entry.change_kind}`, entry.artifact_path, entry.test_evidence, entry.candidate_sha && `candidate ${entry.candidate_sha}`].filter(Boolean)
   return <div className="cortex-task-view__ledger-entry" data-type={entry.type}>
     <div className="cortex-task-view__ledger-gutter"><span className="cortex-task-view__ledger-code">{entry.label}</span><span className="cortex-task-view__ledger-rail" /></div>
-    <button type="button" className="cortex-task-view__ledger-body" aria-expanded={expanded} title={expanded ? 'Click to collapse' : 'Click to read all'} onClick={onToggle}>
+    <Pressable className="cortex-task-view__ledger-body" aria-expanded={expanded} title={expanded ? 'Click to collapse' : 'Click to read all'} onClick={onToggle}>
       <span className="cortex-task-view__ledger-head"><span className="cortex-task-view__ledger-title">{entryTitle(entry)}</span><span className="cortex-task-view__ledger-time">{entry.created_at}</span></span>
       <span className="cortex-task-view__ledger-by">by <b>{entry.author_id ?? entry.reviewer_id ?? 'not reported'}</b></span>
       {entry.summary && <span className="cortex-task-view__ledger-text">{entry.summary}</span>}
       {references.map(reference => <span className="cortex-task-view__ledger-ref" key={String(reference)}>{reference}</span>)}
-    </button>
+    </Pressable>
   </div>
 }
 

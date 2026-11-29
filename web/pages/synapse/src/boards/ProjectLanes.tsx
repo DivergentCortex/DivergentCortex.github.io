@@ -6,6 +6,7 @@ import { messageViewKey, type MessageViews } from '../data/messageViews'
 import type { ProjectRow } from '../data/activeProjects'
 import { rosterViewKey, type RosterViews } from '../data/rosterViews'
 import type { AgentRow } from './FleetBoard'
+import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 
 /** One lane per served active project, each reading the supplied roster and messages responses for that project. */
 export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOpenAgent, onRespond }: { projects: readonly ProjectRow[]; rosterViews: RosterViews; messageViews: MessageViews; onOpen: (path: string) => void; onOpenAgent: (path: string, agent: AgentRow) => void; onRespond: (message: ThreadMessage, opener: HTMLElement) => void }) {
@@ -18,7 +19,7 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
         <header className="cortex-lane__header"><div><h2 title={project.project_path}>{project.display_name}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>seats: {project.seats}</span></header>
         <div className="cortex-lane__agents">
           {roster === undefined && <p>No working-agent response is supplied for this project.</p>}
-          {roster?.groups.map(group => group.items.map(agent => <button key={agent.agent_id} type="button" className="cortex-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><ProviderName provider={agent.model_provider}>{agent.display_name ?? agent.agent_id}</ProviderName><span>{agent.activity ?? 'Not reported'}</span></button>))}
+          {roster?.groups.map(group => group.items.map(agent => <Pressable key={agent.agent_id} className="cortex-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><ProviderName provider={agent.model_provider}>{agent.display_name ?? agent.agent_id}</ProviderName><span>{agent.activity ?? 'Not reported'}</span></Pressable>))}
         </div>
         <div className="cortex-lane__messages">
           {messages === undefined && <p>No messages response is supplied for this project.</p>}

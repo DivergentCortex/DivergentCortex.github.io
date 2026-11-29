@@ -21,6 +21,7 @@ import { UnservedState } from '../states/UnservedState'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { TaskRow } from './TaskBoard'
+import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 
 interface FactRowProps {
   label: string
@@ -277,11 +278,11 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           {tasks ? (
             <div className="cortex-agent-detail__list">
               {tasks.items.map(task => (
-                <button key={task.task_id} type="button" className="cortex-row cortex-row--button cortex-agent-detail__task-row" data-plain="" onClick={() => onOpenTask(task)}>
+                <Pressable key={task.task_id} className="cortex-row cortex-row--button cortex-agent-detail__task-row" data-plain="" onClick={() => onOpenTask(task)}>
                   <RecessedWell tone="violet" utilityIcon="task">#{task.task_id}</RecessedWell>
                   <span className="cortex-agent-detail__task-title">{task.title}</span>
                   <RecessedWell tone={stateTone(task.status)} statusIcon={statusIconKey(task.status)}>{task.status}</RecessedWell>
-                </button>
+                </Pressable>
               ))}
               {tasks.returned === 0 && (
                 <RecessedWell tone="quiet" utilityIcon="task">0 tasks returned ({tasks.complete ? 'complete' : 'partial'})</RecessedWell>
