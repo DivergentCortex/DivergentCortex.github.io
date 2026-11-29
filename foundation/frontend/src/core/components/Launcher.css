@@ -18,7 +18,7 @@
 .cortex-launcher-column { display: flex; flex-direction: column; gap: var(--cortex-space-lg); min-width: 0; }
 .cortex-launcher-form { display: flex; flex-direction: column; gap: var(--cortex-space-lg); padding: 0 var(--cortex-space-md) var(--cortex-space-md); }
 .cortex-launcher-field { display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
-.cortex-launcher-select { inline-size: 100%; }
+.cortex-launcher-field .cortex-select { inline-size: 100%; }
 .cortex-launcher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-md); }
 .cortex-launcher-actions--end { justify-content: flex-end; }
 .cortex-launcher-share-bar { block-size: var(--cortex-space-md); }

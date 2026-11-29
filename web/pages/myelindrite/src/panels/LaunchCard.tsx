@@ -7,6 +7,7 @@ import { CardHelpButton } from './CardHelpButton'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { Select, Toggle } from '@/core/components/FormControls'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -92,11 +93,8 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
           {selects.map(select => (
             <label key={select.key} className="cortex-launcher-field">
               <span className="cortex-field-label">{select.label}</span>
-              <select className="cortex-select cortex-launcher-select" data-compact="true" name={select.key} value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
-                onChange={event => update({ [select.key]: event.target.value } as Partial<Selection>)}>
-                {select.options.length === 0 && <option value="">choose a provider first</option>}
-                {select.options.map(option => <option key={option} value={option}>{option}</option>)}
-              </select>
+              <Select compact label={select.label} name={select.key} value={sel[select.key]} disabled={select.disabled} placeholder="choose a provider first"
+                onValueChange={value => update({ [select.key]: value } as Partial<Selection>)} options={select.options.map(option => ({ value: option, label: option }))} />
             </label>
           ))}
         </FactStrip>
@@ -107,13 +105,10 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
               const on = toggle.key !== 'wsl' && sel[toggle.key]
               const disabled = running || toggle.key === 'wsl' || (!!toggle.claudeOnly && !claude)
               return (
-                <label key={toggle.key} className="cortex-toggle-label cortex-nowrap" title={toggle.title}>
-                  <button type="button" role="switch" className="cortex-toggle" data-state={on ? 'checked' : 'unchecked'} aria-checked={on} aria-label={toggle.label} disabled={disabled}
-                    onClick={() => toggle.key !== 'wsl' && update({ [toggle.key]: !sel[toggle.key] } as Partial<Selection>)}>
-                    <span className="cortex-toggle__thumb" />
-                  </button>
-                  <span>{toggle.label}</span>
-                </label>
+                <span key={toggle.key} className="cortex-nowrap" title={toggle.title}>
+                  <Toggle label={toggle.label} checked={on} disabled={disabled}
+                    onCheckedChange={checked => toggle.key !== 'wsl' && update({ [toggle.key]: checked } as Partial<Selection>)} />
+                </span>
               )
             })}
           </FactStrip>
