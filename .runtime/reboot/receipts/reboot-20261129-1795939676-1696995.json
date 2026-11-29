@@ -1,0 +1,13 @@
+{
+  "run": "reboot-20261129-1795939676-1696995",
+  "deployment": "divergentcortex.github.io",
+  "outcome": "healthy",
+  "topic": "DivergentCortex.github.io reboot",
+  "delivered": true,
+  "entry_exit": 0,
+  "attempted_at": "2026-11-29 00:08:07",
+  "entry": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/scripts/announce_launch.py",
+  "entry_output": [
+    "Announcement delivered: posted=16 failed=0 failures=none"
+  ]
+}
