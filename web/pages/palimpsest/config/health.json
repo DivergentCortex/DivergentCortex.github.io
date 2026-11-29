@@ -28,13 +28,19 @@
     "engine_state": "running",
     "engine_heartbeat_age_seconds": 8,
     "engine_started_at": "2026-11-29T20:14:21.471Z",
-    "adapters_processing": 0,
-    "adapters_failing": 0,
+    "adapters_processing": 2,
+    "adapters_failing": 1,
     "adapters_unavailable": 0,
-    "collectors_failing": 0,
+    "collectors_failing": 1,
     "source_changes_24h": 7,
     "commands_pending": 0,
     "commands_orphaned": 0,
-    "degraded": false
+    "degraded": true
+  },
+  "illustrative": {
+    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data.",
+    "slices": [
+      "health"
+    ]
   }
 }

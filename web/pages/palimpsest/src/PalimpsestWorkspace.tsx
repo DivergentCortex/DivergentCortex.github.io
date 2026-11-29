@@ -9,7 +9,7 @@ import { PipelineArea } from './boards/PipelineBoard'
 import { QuotasArea } from './boards/QuotasBoard'
 import { SystemArea } from './boards/SystemBoard'
 import { UsageArea } from './boards/UsageBoard'
-import { AREA_ROUTES, loadCaptureRoute } from './data/captureLoader'
+import { AREA_ROUTES, illustrativeNote, loadCaptureRoute } from './data/captureLoader'
 import { DetailModal } from './popouts/DetailModal'
 import { formatCount, NOT_REPORTED } from './format/format'
 import { SiteShell } from '@/core/layout/SiteShell'
@@ -126,7 +126,8 @@ export function PalimpsestWorkspace() {
   const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
   const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
   const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
-  const headerStatus = health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED
+  const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null
+  const headerStatus = `${health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED}${illustrative ? ' · illustrative data' : ''}`
   const openAlertsText = tokenAlertEnvelope?.available != null ? String(tokenAlertEnvelope.available) : NOT_REPORTED
 
   return (
@@ -182,7 +183,7 @@ export function PalimpsestWorkspace() {
             <RecessedWell
               tone={health?.degraded ? 'warning' : 'ok'}
               statusIcon={health?.degraded ? 'attention' : 'completed'}
-              tooltip={wellTips.header_capture}
+              tooltip={illustrative ?? wellTips.header_capture}
               tipPos="below"
               ariaLabel={`${headerStatus}. ${wellTips.header_capture ?? ''}`}
             >
