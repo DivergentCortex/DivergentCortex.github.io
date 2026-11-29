@@ -18,7 +18,7 @@ stub="$repo/ops/reboot/tests/stub"
 # The cases serve this checkout's page data and expect it to be the committed data: a data file left edited (or
 # broken, as a hand-run rollback proof can leave tasks.json) would fail healthy cases for a reason that is not the
 # reboot's. Refuse to start until the data matches the commit.
-mapfile -t dirty_data < <(git -C "$repo" diff --name-only HEAD -- 'web/pages/*/config/data')
+mapfile -t dirty_data < <(git -C "$repo" diff --name-only HEAD -- ':(glob)web/pages/*/config/data/**')
 if (( ${#dirty_data[@]} > 0 )); then
   echo "contract: these page data files differ from the commit, so the cases would test them instead of the reboot:" >&2
   printf '  %s\n' "${dirty_data[@]}" >&2
