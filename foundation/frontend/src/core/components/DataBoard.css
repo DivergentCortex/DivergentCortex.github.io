@@ -110,7 +110,7 @@
 .cortex-watch-stat__icon { inline-size: 18px; block-size: 18px; flex: none; }
 .cortex-watch-stat__number { font-variant-numeric: tabular-nums; }
 .cortex-watch-overview__scope { display: inline-flex; align-items: center; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-sm); color: var(--cortex-text-primary); background: var(--cortex-void); box-shadow: var(--cortex-panel-well), 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--cortex-threshold-luminous) 22%, transparent); font: var(--cortex-text-label) var(--cortex-font-mono); }
-.cortex-watch-overview__scope-mark { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--cortex-status-ok); box-shadow: 0 0 8px var(--cortex-status-ok); animation: cortex-watch-scope-pulse 2.4s ease-in-out infinite; }
+.cortex-watch-overview__scope-mark { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--cortex-status-ok); box-shadow: 0 0 8px var(--cortex-status-ok); animation: cortex-watch-scope-pulse 2.4s var(--cortex-ease-breathe) infinite; }
 .cortex-watch-project__new { display: inline-block; inline-size: 7px; block-size: 7px; flex: none; border-radius: 50%; background: var(--cortex-far-sodium); box-shadow: 0 0 6px var(--cortex-far-sodium); }
 @keyframes cortex-watch-scope-pulse { 50% { opacity: .55; box-shadow: 0 0 3px var(--cortex-status-ok); } }
 @media (prefers-reduced-motion: reduce) { .cortex-watch-overview__scope-mark { animation: none; } }
