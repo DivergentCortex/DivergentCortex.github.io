@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1305] - DeepSeek reads as a quota with no dollar figure
+
+DeepSeek reads as a quota with no dollar figure
+
+The DeepSeek provider card shows its quota like every other provider: the illustrative fixture names the bucket API quota in place of the served dollar reference, and the card's source line reads DeepSeek API through the display label map. The served capture still carries the dollar reference in its bucket name, which goes to the backend owner to drop.
+
 ## [2026.11.29.1304] - Card bar charts show their numbers and full names
 
 Card bar charts show their numbers and full names

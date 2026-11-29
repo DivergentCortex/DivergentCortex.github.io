@@ -79,6 +79,7 @@
     "USAGE_PERIOD_TYPE_WEEKLY": "Weekly credits",
     "codex_wham_usage": "ChatGPT account usage",
     "codex_app_server": "Codex app server",
-    "codex_sessions_jsonl": "Codex session logs"
+    "codex_sessions_jsonl": "Codex session logs",
+    "deepseek_balance_api": "DeepSeek API"
   }
 }

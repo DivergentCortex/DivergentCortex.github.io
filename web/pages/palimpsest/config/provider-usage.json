@@ -229,7 +229,7 @@
         "group_name": "DeepSeek API",
         "group_description": null,
         "bucket_key": "balance_usd",
-        "bucket_name": "USD balance ($10 reference)",
+        "bucket_name": "API quota",
         "window_minutes": null,
         "remaining_fraction": 0.33,
         "source_percent_used": null,
@@ -496,8 +496,8 @@
           "group_key": "api",
           "group_name": "DeepSeek API",
           "bucket_key": "balance_usd",
-          "bucket_name": "USD balance ($10 reference)",
-          "bucket_display_name": "USD balance ($10 reference)",
+          "bucket_name": "API quota",
+          "bucket_display_name": "API quota",
           "used_percent": 67,
           "remaining_fraction": 0.33,
           "resets_at_epoch": null,
@@ -538,7 +538,7 @@
     }
   },
   "illustrative": {
-    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet (ready unused, good, warning nearly capped, critical capped, missing unread).",
+    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet (ready unused, good, warning nearly capped, critical capped, missing unread). DeepSeek reads as a quota named API quota with no dollar figure; the served name carries a dollar reference the backend must drop.",
     "slices": [
       "latest"
     ]

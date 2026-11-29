@@ -449,7 +449,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                   statusLabel={`${seal}${row.is_observation_stale && seal !== 'stale' ? ' · stale' : ''}`}
                   onInfo={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
                   onOpen={() => openProviderTable(row)}
-                  source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
+                  source={<>{displayLabel(LABELS, row.source)}{row.group_name ? ` · ${row.group_name}` : ''}</>}
                   bucket={bucket}
                   value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} valueState={servedValueState(row.value_state)}
                   meter={<Meter percent={row.used_percent} valueState={servedValueState(row.value_state)} fillColor={sv.f} label={bucket} />}
