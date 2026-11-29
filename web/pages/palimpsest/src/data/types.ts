@@ -438,6 +438,9 @@ export interface ClaudeLiveLimitRow {
   sampled_at_local?: string | null
   sampled_age_seconds?: number | null
   five_hour_used_percentage?: number | null
+  /** Served bands of the two used percentages. */
+  five_hour_value_state?: string | null
+  seven_day_value_state?: string | null
   five_hour_resets_at_local?: string | null
   seven_day_used_percentage?: number | null
   seven_day_resets_at_local?: string | null
@@ -677,6 +680,9 @@ export interface CodexLiveLimitRow {
   sampled_age_seconds?: number | null
   rate_limit_plan_type?: string | null
   rate_limit_primary_used_percent?: number | null
+  /** Served bands of the two used percentages. */
+  rate_limit_primary_value_state?: string | null
+  rate_limit_secondary_value_state?: string | null
   rate_limit_primary_resets_at_local?: string | null
   rate_limit_secondary_used_percent?: number | null
   rate_limit_secondary_resets_at_local?: string | null
