@@ -35,3 +35,7 @@
 @import "./components/MetricList.css";
 @import "./components/TaskBoard.css";
 @import "./components/DataBoard.css";
+@import "./components/Lanes.css";
+@import "./components/Fleet.css";
+@import "./components/Respond.css";
+@import "./components/Popouts.css";

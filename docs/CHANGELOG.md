@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1279] - Synapse's stylesheets move into Foundation
+
+Synapse's stylesheets move into Foundation
+
+Synapse kept 276 lines of its own CSS across eight files. Every rule now lives in Foundation under a shared class name: the task view joins TaskBoard.css, the project lanes, hand-off bar and composer panel are Lanes.css, the agent detail, fleet toolbar and fleet command dialog are Fleet.css, the respond dialog is Respond.css, the pop-out layouts and performance table are Popouts.css, the unserved note joins ContentState.css, and the site workspace frame joins Workspace.css. The advisor title size and width are Foundation tokens. Synapse has no stylesheet of its own left, and its pages read the same as before.
+
 ## [2026.11.29.1278] - Palimpsest's dialogs and workspace frame use Foundation pieces
 
 Palimpsest's dialogs and workspace frame use Foundation pieces

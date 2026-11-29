@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import '../styles/tasks.css'
 import type { TaskRow } from './types'
 import { statusText } from './taskPresentation'
 
@@ -16,11 +15,11 @@ const chevron = (path: string) => <svg aria-hidden="true" width="12" height="12"
 
 /** The mockup's task header: back, identity flags, title and previous or next task. */
 export function TaskDetailHeader({ task, project_tone, revision, onBack, onStep }: TaskDetailHeaderProps) {
-  return <div className="synapse-tasks__detail-head">
-    <div className="synapse-tasks__detail-main">
+  return <div className="cortex-task-view__detail-head">
+    <div className="cortex-task-view__detail-main">
       <Button variant="quiet" size="small" onClick={onBack} title="Back to all tasks (Esc)">All tasks</Button>
-      <div className="synapse-tasks__meta">
-        <span className="synapse-tasks__meta-id">#{task.task_id}</span>
+      <div className="cortex-task-view__meta">
+        <span className="cortex-task-view__meta-id">#{task.task_id}</span>
         <span className="cortex-task-board__flag" data-status={task.status} style={{ '--cell-tone': 'var(--status-tone)' } as CSSProperties}>{statusText(task.status)}</span>
         <span className="cortex-task-board__flag" title={task.project_path} style={{ '--cell-tone': project_tone } as CSSProperties}>{task.project_name ?? task.project_path}</span>
         <span className="cortex-tag">lane {task.lane ?? 'none'}</span>
@@ -29,9 +28,9 @@ export function TaskDetailHeader({ task, project_tone, revision, onBack, onStep 
         {task.needs_operator && <span className="cortex-task-board__flag" style={{ '--cell-tone': 'var(--cortex-status-critical-bright)' } as CSSProperties}>operator action</span>}
         {task.age_severity_label && <span className="cortex-task-board__flag" data-severity={task.age_severity} title={`Age severity: ${task.age_severity_label}`}>{task.age_severity_label}</span>}
       </div>
-      <h2 className="synapse-tasks__title">{task.title}</h2>
+      <h2 className="cortex-task-view__title">{task.title}</h2>
     </div>
-    <div className="synapse-tasks__nav">
+    <div className="cortex-task-view__nav">
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('previous')} title="Previous task (left arrow)" aria-label="Previous task">{chevron('M15 6l-6 6 6 6')}</Button>
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('next')} title="Next task (right arrow)" aria-label="Next task">{chevron('M9 6l6 6-6 6')}</Button>
     </div>

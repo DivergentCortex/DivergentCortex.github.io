@@ -9,7 +9,6 @@ import { FleetAgentDetail } from './FleetAgentDetail'
 import { FleetCommandDialog, type FleetCommandAction } from './FleetCommandDialog'
 import { readCommandOptions } from '../data/commandOptions'
 import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
-import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
 import { formatCount } from '../format/count'
@@ -99,7 +98,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     <FleetToolbar filter={filter} onFilter={setFilter} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(previous => !previous)}
       allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
-    <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
+    <div className="cortex-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
     {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
     {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>

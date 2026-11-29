@@ -8,7 +8,6 @@ import { RespondResult } from './RespondResult'
 import type { RespondDraft } from './respondDraft'
 import type { RespondPayload } from './respondPayload'
 import type { RespondRequest } from './useRespondDialog'
-import '../styles/respond.css'
 
 const threadTopics = readThreadTopics(showcaseCaptures)
 
@@ -35,7 +34,7 @@ export function RespondDialog({ request, returnFocus, projects, onClose, canShow
     log(`Respond payload prepared, not delivered (project_path=${payload.project_path}, kind=${payload.kind}, ref_message_id=${payload.ref_message_id})`, 'info')
   }
 
-  return <Dialog open={request.open} onClose={onClose} title={title} returnFocus={returnFocus} className="synapse-respond">
+  return <Dialog open={request.open} onClose={onClose} title={title} returnFocus={returnFocus} className="cortex-respond">
     <RespondForm hidden={!editing} source={source} initialProject={request.project_path} keptDraft={request.draft} projects={projects} threadTopics={threadTopics}
       onPrepare={prepare} onCancel={onClose} canShowTopic={canShowTopic} onShowTopic={onShowTopic} />
     {!editing && prepared !== null && <RespondResult payload={prepared} onEdit={() => setEditing(true)} onClose={onClose} />}

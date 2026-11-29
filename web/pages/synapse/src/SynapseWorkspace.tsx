@@ -29,7 +29,6 @@ import { RoadmapView } from './popouts/RoadmapView'
 import { CardHelpButton } from './help/CardHelp'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
-import './SynapseWorkspace.css'
 
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
@@ -82,7 +81,7 @@ export function SynapseWorkspace() {
     setModal('fleet')
   }
   const health = (showcaseCaptures.fleet.health as { health_status?: { overall?: string } }).health_status?.overall
-  const tray = <div className="synapse-tray">
+  const tray = <div className="cortex-tray">
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
@@ -92,7 +91,7 @@ export function SynapseWorkspace() {
   </div>
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} tray={tray} onPage={openPage}>
-      <div className="synapse-workspace">
+      <div className="cortex-site-workspace">
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
             <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
@@ -120,7 +119,7 @@ export function SynapseWorkspace() {
         onShowTopic={(path, topic, draft) => {
           // The topic chip must exist before the dialog closes, because focus moves to it.
           flushSync(() => { setProjectPath(path); threads.setFilter('all'); threads.setTopic(topic); setView('stream') })
-          dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.synapse-threads__topic-chip'))
+          dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.cortex-threads__topic-chip'))
         }} />}
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={closeOverview}

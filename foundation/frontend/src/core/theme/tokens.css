@@ -252,6 +252,8 @@
   --cortex-control-disabled-opacity: 0.6;
   --cortex-input-padding: 9px;
   --cortex-button-padding: 10px;
+  --cortex-text-advisor-title: 1.5rem;
+  --cortex-advisor-width: 1320px;
   --cortex-chart-hero-height: 300px;
   --cortex-chart-modal-height: 440px;
   --cortex-pick-list-height: 620px;

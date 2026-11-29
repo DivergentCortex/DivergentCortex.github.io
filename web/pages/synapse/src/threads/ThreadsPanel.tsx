@@ -46,13 +46,13 @@ export function ThreadsPanel({ title, label, views, selection, project_path = nu
       </>}
       toolbar={(
         <>
-          {selection.topic && <RecessedWell tone="violet" className="synapse-threads__topic-chip" ariaLabel={`Remove the topic filter ${selection.topic}`}
+          {selection.topic && <RecessedWell tone="violet" className="cortex-threads__topic-chip" ariaLabel={`Remove the topic filter ${selection.topic}`}
             onClick={() => selection.setTopic(null)}>topic · {selection.topic} ×</RecessedWell>}
           <ThreadHandoffBar messages={handoffMessages} staged={selection.staged} sent={selection.sent} unsent={selection.unsent} unread={selection.unread} counts={selection.counts} clearStaged={selection.clearStaged}
             onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
         </>
       )}
-      footer={<div className="synapse-threads__foot"><Button variant="quiet" size="small" aria-label="Agent commands" onClick={openFleet}>Agent commands</Button></div>}>
+      footer={<div className="cortex-threads__foot"><Button variant="quiet" size="small" aria-label="Agent commands" onClick={openFleet}>Agent commands</Button></div>}>
       <SynapseThreads views={views} project_path={project_path} topic={selection.topic} filter={selection.filter} order={selection.order} staged={selection.staged} sent={selection.sent} read={selection.read} onStage={selection.stage}
         onRespond={onRespond} />
     </Card>
