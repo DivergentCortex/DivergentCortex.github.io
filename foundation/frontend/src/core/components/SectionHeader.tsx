@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
-import { CircleHelp } from 'lucide-react'
-import { Button } from './Button'
-import { Tooltip } from './Tooltip'
+import { HelpButton } from './CardButtons'
 import './SectionHeader.css'
 
 export interface SectionHeaderProps {
@@ -21,11 +19,7 @@ export function SectionHeader({ title, meta, onInfo, actions }: SectionHeaderPro
       <span className="cortex-section-header__spacer" />
       {actions && <div className="cortex-section-header__actions">{actions}</div>}
       {onInfo && (
-        <Tooltip text={`About ${title}`}>
-          <Button compact iconOnly variant="quiet" aria-label={`About ${title}`} onClick={onInfo}>
-            <CircleHelp aria-hidden="true" />
-          </Button>
-        </Tooltip>
+        <HelpButton subject={title} onClick={onInfo} />
       )}
     </div>
   )

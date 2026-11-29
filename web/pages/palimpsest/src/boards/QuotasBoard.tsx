@@ -2,8 +2,11 @@ import { useMemo } from 'react'
 import { Button } from '@/core/components/Button'
 import { Meter } from '@/core/components/Meter'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { DataCard } from '@/core/components/DataCard'
+import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
-import { BalancedCardGrid } from '@/core/layout/BalancedCardGrid'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
@@ -27,11 +30,14 @@ import type {
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
+/** The meter fill for an open bucket and for one with no reading. */
+const UNREAD_FILL = 'var(--cortex-threshold-intense)'
+
 function severityOf(row: QuotaLimitRow): { c: string; f: string } {
-  if (row.used_percent == null) return { c: T.steelBright, f: '#7B3FE0' }
+  if (row.used_percent == null) return { c: T.steelBright, f: UNREAD_FILL }
   if (row.state === 'capped') return { c: T.critBright, f: T.crit }
   if (row.is_observation_stale || row.state === 'stale' || row.state === 'unknown') return { c: T.warn, f: T.warn }
-  return { c: T.text, f: '#7B3FE0' }
+  return { c: T.text, f: UNREAD_FILL }
 }
 
 function comparisonBadge(direction: string | null | undefined): { label: string; tone: string } | undefined {
@@ -411,129 +417,78 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
   }, [dailyRows, dailyEnvelope, weeklyRows, weeklyEnvelope, intervalRows, intervalEnvelope, cliUsageCapture, onOpenSource, onOpenModal])
 
   return (
-    <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-        <header style={{ display: 'flex', alignItems: 'flex-end', gap: '12px 20px', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1 1 420px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description} />
-          </div>
-          <Button variant="secondary" size="small">Sync now</Button>
-        </header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.quota_buckets} ariaLabel={`provider quota buckets · latest reading. ${wellTips.quota_buckets ?? ''}`}>
-            <span>provider quota buckets · latest reading</span>
-          </RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('providers')}
-            aria-label="What this section shows and where it comes from">
-            ?
-          </Button>
-        </div>
+    <Page>
+      <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description}
+        actions={<Button variant="secondary" size="small">Sync now</Button>} />
+      <PageSection title="Provider quota buckets" onInfo={() => onOpenSource('providers')}
+        meta={<RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.quota_buckets} ariaLabel={`latest reading. ${wellTips.quota_buckets ?? ''}`}>
+          <span>latest reading</span>
+        </RecessedWell>}>
         <BalancedCardGrid>
           {providerRows.length === 0 ? (
-            <div
-              className="cortex-panel"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                padding: '12px 14px 14px 16px',
-                borderRadius: '3px',
-                boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-              }}
-            >
-              <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: '#8A8AA8' }}>{NOT_REPORTED}</span>
-            </div>
+            <DataCard title="Provider quota buckets" onInfo={() => onOpenSource('providers')}>
+              <DataCardEvidenceRow><RecessedWell tone="quiet" utilityIcon="evidence"><span>{NOT_REPORTED}</span></RecessedWell></DataCardEvidenceRow>
+            </DataCard>
           ) : (
             providerRows.map((row, idx) => {
               const sv = severityOf(row)
-              const edge = sv.f === '#7B3FE0' ? 'rgba(155,107,255,0.25)' : sv.f
+              const edge = sv.f === UNREAD_FILL ? 'color-mix(in srgb, var(--cortex-threshold-luminous) 25%, transparent)' : sv.f
               const isOk = row.state === 'open' && !row.is_observation_stale
               const seal = row.state ?? NOT_REPORTED
+              const bucket = row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED
               return (
                 <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
-                  identity={row.provider ?? NOT_REPORTED}
+                  title={row.provider ?? NOT_REPORTED}
                   status={<RecessedWell tone={isOk ? 'ok' : 'warning'} statusIcon={isOk ? 'working' : 'attention'}
                     iconSize={12} tooltip={wellTips.status} ariaLabel={`${seal}. ${wellTips.status ?? ''}`}>
                     <span>{seal}</span>
                   </RecessedWell>}
-                  actions={<>
-                    <Button variant="quiet" size="small" onClick={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
-                      aria-label="What this provider card shows">?</Button>
-                    <Button variant="quiet" size="small" onClick={() => openProviderTable(row)}>open</Button>
-                  </>}
+                  onInfo={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
+                  onOpen={() => openProviderTable(row)}
                   source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
-                  bucket={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}
+                  bucket={bucket}
                   value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} readingColor={sv.c}
-                  meter={<Meter percent={row.used_percent} fillColor={sv.f}
-                    label={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED} />}
-                  reset={<RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
+                  meter={<Meter percent={row.used_percent} fillColor={sv.f} label={bucket} />}
+                  reset={<RecessedWell tone="quiet" utilityIcon="session">
                     <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
                   </RecessedWell>}
-                  footer="detail ›"
                 />
               )
             })
           )}
         </BalancedCardGrid>
-        <div
-          className="cortex-well"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            flexWrap: 'wrap',
-            padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: 'var(--cortex-text-label)',
-            color: 'var(--cortex-steel)',
-          }}
-        >
-          <span className="cortex-row__title" style={{ fontSize: '0.8125rem' }}>Claude live limits</span>
-          <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>5-hour {live.five}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.fiveReset}</span></RecessedWell>
-          <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>7-day {live.seven}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.sevenReset}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {live.age}</span></RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('live')}
-            aria-label="What these limits are and where they come from">
-            ?
-          </Button>
-        </div>
-        <div
-          className="cortex-well"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            flexWrap: 'wrap',
-            padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: 'var(--cortex-text-label)',
-            color: 'var(--cortex-steel)',
-          }}
-        >
-          <span className="cortex-row__title" style={{ fontSize: '0.8125rem' }}>Codex live limits</span>
-          <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>primary {codexLive.primary}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.primaryReset}</span></RecessedWell>
-          <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>secondary {codexLive.secondary}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.secondaryReset}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {codexLive.age}</span></RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('codexLive')}
-            aria-label="What Codex live limits show and where they come from">
-            ?
-          </Button>
-        </div>
-      </main>
+      </PageSection>
+      <BalancedCardGrid>
+        <BalancedCardGridItem size="wide">
+          <DataCard title="Claude live limits" onInfo={() => onOpenSource('live')}>
+            <DataCardEvidenceRow>
+              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>5-hour {live.five}</span></RecessedWell>
+              <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.fiveReset}</span></RecessedWell>
+              <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>7-day {live.seven}</span></RecessedWell>
+              <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.sevenReset}</span></RecessedWell>
+              <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {live.age}</span></RecessedWell>
+            </DataCardEvidenceRow>
+          </DataCard>
+        </BalancedCardGridItem>
+        <BalancedCardGridItem size="wide">
+          <DataCard title="Codex live limits" onInfo={() => onOpenSource('codexLive')}>
+            <DataCardEvidenceRow>
+              <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
+              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>primary {codexLive.primary}</span></RecessedWell>
+              <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.primaryReset}</span></RecessedWell>
+              <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>secondary {codexLive.secondary}</span></RecessedWell>
+              <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.secondaryReset}</span></RecessedWell>
+              <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {codexLive.age}</span></RecessedWell>
+            </DataCardEvidenceRow>
+          </DataCard>
+        </BalancedCardGridItem>
+      </BalancedCardGrid>
       <DeckSection
         title={strings.showcase.deck.quotas.title}
         onDeckInfo={() => onOpenSource('deck_quotas')}
         tiles={tiles}
       />
-    </>
+    </Page>
   )
 }
