@@ -5,6 +5,7 @@ import type { Launcher } from '../launcher/useLauncher'
 import type { CardId, Selection } from '../data/types'
 import { CardHelpButton } from './CardHelpButton'
 import { FactStrip } from '@/core/layout/FactStrip'
+import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -63,17 +64,12 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
         {advisor && (
           <div className="md-field">
             <span className="cortex-field-label">provider</span>
-            <div className="cortex-choice-tiles" role="group" aria-label="Advisor provider" style={{ '--tile-min': '8rem' } as React.CSSProperties}>
+            <ChoiceTiles label="Advisor provider" style={{ '--tile-min': '8rem' } as React.CSSProperties}>
               {providerOptions.map(p => (
-                <button key={p.provider_name} type="button" className="cortex-choice-tile" aria-pressed={sel.provider === p.provider_name} disabled={running}
-                  onClick={() => pickProvider(p.provider_name)}>
-                  <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': FORMAT.seat(p.provider_name) } as React.CSSProperties} />
-                  <span className="cortex-choice-tile__name">{p.provider_name}</span>
-                  <span className="cortex-choice-tile__meta">{p.provider_vendor}</span>
-                  <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
-                </button>
+                <ChoiceTile key={p.provider_name} label={p.provider_name} meta={p.provider_vendor} selected={sel.provider === p.provider_name} disabled={running}
+                  swatch={FORMAT.seat(p.provider_name)} example="Example inputs, not live" onClick={() => pickProvider(p.provider_name)} />
               ))}
-            </div>
+            </ChoiceTiles>
           </div>
         )}
         {!advisor && (

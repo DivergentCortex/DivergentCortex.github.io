@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.29.1265] - Show picker names in full and put their details in recessed wells
+Show picker names in full and put their details in recessed wells
+
+Foundation's choice tile, step button, agent tile, fleet card, fleet detail, skill delivery row, watch project row and the compact and mini status card labels drop their ellipsis and wrap instead, so a long project name such as divergentcortex-marketplace reads in full. Foundation ChoiceTile now draws its meta line and example marker as recessed wells sized to their words, with artwork or a swatch beside them. The MyelinDrite project, agent, model and provider pickers and the advisor provider tiles use it in place of hand-built tiles and oval tags. DESIGN.md records the rule under A14 and A5
+
 ## [2026.11.28.1264] - Remove dead page CSS and move a shared hook into Foundation
 Remove dead page CSS and move a shared hook into Foundation
 
