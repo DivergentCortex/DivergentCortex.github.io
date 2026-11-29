@@ -33,7 +33,7 @@ export function ChoiceTileSections({ label, children, className }: { label: stri
 export function ChoiceTileGroup({ label, count, children }: { label: string; count?: ReactNode; children: ReactNode }) {
   return (
     <section className="cortex-choice-group" aria-label={label}>
-      <h3 className="cortex-choice-group__label">
+      <h3 className="cortex-section-label cortex-choice-group__label">
         <span>{label}</span>
         {count !== undefined && <span className="cortex-choice-group__count">{count}</span>}
       </h3>
@@ -83,7 +83,7 @@ export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, descriptio
             <RecessedWell tone={metaTone}>{meta}</RecessedWell>
           </span>
         )}
-        {description !== undefined && description !== '' && <RecessedWell className="cortex-choice-tile__description">{description}</RecessedWell>}
+        {description !== undefined && description !== '' && <RecessedWell className="cortex-choice-tile__description"><span className="cortex-choice-tile__description-text">{description}</span></RecessedWell>}
       </span>
     </button>
   )

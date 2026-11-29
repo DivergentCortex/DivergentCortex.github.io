@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.29.1270] - Give picker tiles their identity colour and section headers
+Give picker tiles their identity colour and section headers
+
+Agent tiles in the MyelinDrite picker now show the provider icon and take the provider's seat colour, as provider and model tiles already did, and project tiles take their project hue. The example launcher data serves both, as agent_provider and project_identity. Foundation ChoiceTileGroup heads each group with the section label (violet stripe, primary ink) in place of plain grey caps, and the description well clamps its text rather than itself, so a third line no longer shows cut in half in the well's padding. DESIGN.md A5 records the rule
+
 ## [2026.11.29.1269] - Group picker tiles under served headers and give each a two-line description
 Group picker tiles under served headers and give each a two-line description
 

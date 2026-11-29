@@ -20,6 +20,8 @@ export interface ProjectRow {
   project_section: string
   project_description: string
   project_detail: string
+  /** The project identity hue token's name: --cortex-project-<project_identity>. */
+  project_identity: string
   icon: string | null
   team: string[] | null
   agents: string[] | null
@@ -47,7 +49,7 @@ export interface ProjectGroup extends ChoiceGroup { group_projects: string[] }
 export interface AgentChoiceGroup extends ChoiceGroup { group_choices: string[] }
 
 /** One agent as the picker describes it, served once for every plan. */
-export interface AgentCatalogEntry { agent_label: string; agent_name?: string; agent_plugin?: string; agent_description: string }
+export interface AgentCatalogEntry { agent_label: string; agent_name?: string; agent_plugin?: string; agent_provider?: string | null; agent_description: string }
 
 export interface StageRow { stage_name: string; stage_value: string; stage_state: string }
 export interface PromptPart { part_name: string; part_bytes: number; part_slot: number; part_size: string }

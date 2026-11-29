@@ -76,6 +76,17 @@ def kb(n):
     return f"{n / 1024:.1f} KB"
 
 
+# Project identity hues (DESIGN.md, project identity table): the project folder that takes each hue token. Every other project takes the fallback.
+PROJECT_IDENTITY = {"myelindrite": "myelindrite", "cortex-axon": "cortex-axon", "sample-tracker": "sample-tracker",
+                    "cortex-pg": "cortex-pg-mcp", "cortex-toolbox": "cortex-toolbox", "Dowser": "dowser-vscode"}
+
+
+def agent_provider(key):
+    """The provider the agent runs on: the first one its definition lists, or none."""
+    providers = (AGENTS.get(key) or {}).get("providers") or {}
+    return next(iter(providers), None)
+
+
 def plural(n, word):
     return f"{n} {word}" + ("" if n == 1 else "s")
 
@@ -101,7 +112,7 @@ def project_row(slug, cfg):
     icon = cfg.get("icon")
     append_bytes = 4000 + (sum(ord(c) * 31 for c in slug) % 12000)
     return {"project_slug": slug, "name": cfg.get("name"), "project_label": cfg.get("name") or slug, "project_section": cfg.get("section") or "Other",
-            "project_description": cfg.get("description") or "", "project_detail": plural(len(roster), "agent") if roster else "any agent",
+            "project_description": cfg.get("description") or "", "project_identity": PROJECT_IDENTITY.get(slug, "fallback"), "project_detail": plural(len(roster), "agent") if roster else "any agent",
             "icon": icon, "team": cfg.get("team"), "agents": cfg.get("agents"),
             "project_icon_present": bool(icon) and Path(icon).stem in ICONS,
             "roster_agent_keys": roster, "roster_count": len(roster), "project_append_bytes": append_bytes}
@@ -195,7 +206,7 @@ def main():
     providers = [provider_row(p) for p in PROVIDERS]
     catalog = {"roster": {"agent_label": agent_label("roster"), "agent_description": "Launches every agent on this project's roster together."}}
     catalog.update({k: {"agent_label": agent_label(k), "agent_name": (AGENTS.get(k) or {}).get("name") or agent_label(k),
-                        "agent_plugin": plugin_of(k), "agent_description": (AGENTS.get(k) or {}).get("description") or ""} for k in AGENT_KEYS})
+                        "agent_plugin": plugin_of(k), "agent_provider": agent_provider(k), "agent_description": (AGENTS.get(k) or {}).get("description") or ""} for k in AGENT_KEYS})
     plans = {r["project_slug"]: plan_for(r) for r in rows}
     seats = [seat_row(a) for a in CAPTURE["agents"]]
     online = [s for s in seats if s["session_state"] == "running"]

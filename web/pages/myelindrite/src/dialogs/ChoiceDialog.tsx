@@ -18,7 +18,7 @@ function titleFor(step: Step, advisor: boolean): string {
   return advisor ? 'Choose the advisor provider' : 'Choose a provider'
 }
 
-/** The served groups for this step, each tile drawn from served fields only: label, detail line, description and provider identity. */
+/** The served groups for this step, each tile drawn from served fields only: label, detail line, description, and identity (provider seat or project hue). */
 function Groups({ step, l }: { step: Step; l: Launcher }) {
   const { sel, plan } = l
   const pick = (key: string) => l.pick(step, key)
@@ -27,6 +27,7 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
       <ChoiceTileGroup key={g.group_label} label={g.group_label} count={g.group_count}>
         {g.group_projects.map(slug => launcher.projects.find(p => p.project_slug === slug)).filter(p => p !== undefined).map(p => (
           <ChoiceTile key={p.project_slug} label={p.project_label} detail={p.project_detail} description={p.project_description} tooltip={p.project_description || undefined}
+            accent={`var(--cortex-project-${p.project_identity})`}
             selected={sel.project === p.project_slug} artwork={p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined} onClick={() => pick(p.project_slug)} />
         ))}
       </ChoiceTileGroup>
@@ -37,8 +38,11 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
     return plan.agent_choice_groups.map(g => (
       <ChoiceTileGroup key={g.group_label} label={g.group_label} count={g.group_count}>
         {g.group_choices.map(key => plan.agent_choices.find(c => c.agent_choice === key)).filter(c => c !== undefined).map(c => {
-          const about = launcher.agent_catalog[c.agent_choice]?.agent_description ?? ''
+          const entry = launcher.agent_catalog[c.agent_choice]
+          const about = entry?.agent_description ?? ''
+          const provider = entry?.agent_provider ?? undefined
           return <ChoiceTile key={c.agent_choice} label={c.agent_choice_label} detail={c.agent_choice_detail} description={about} tooltip={about || undefined}
+            mark={provider ? <ProviderIcon provider={provider} size={28} /> : undefined} accent={provider ? FORMAT.seat(provider) : undefined}
             selected={sel.agent === c.agent_choice} onClick={() => pick(c.agent_choice)} />
         })}
       </ChoiceTileGroup>
