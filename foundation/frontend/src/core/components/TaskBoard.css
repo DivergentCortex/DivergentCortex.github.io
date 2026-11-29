@@ -56,9 +56,9 @@
 .cortex-task-action__scope { margin-inline-start: auto; color: var(--cortex-steel-bright); }
 .cortex-task-action__choices { display: flex; flex-direction: column; gap: var(--cortex-space-sm); }
 .cortex-task-action__choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cortex-task-action__choice.cortex-choice-tile { grid-template-columns: var(--cortex-space-lg) minmax(0, 1fr); min-height: 0; }
-.cortex-task-action__choice-icon { grid-row: span 2; display: grid; place-items: center; align-self: stretch; border-radius: var(--cortex-radius-sm); color: var(--choice-tone); background: color-mix(in srgb, var(--choice-tone) 12%, var(--cortex-void)); box-shadow: var(--cortex-panel-well); }
-.cortex-task-action__choice .cortex-choice-tile__name, .cortex-task-action__choice .cortex-choice-tile__meta { white-space: normal; overflow-wrap: anywhere; }
+.cortex-task-action__choice-grid .cortex-choice-tile { grid-template-columns: var(--cortex-space-lg) minmax(0, 1fr); min-height: 0; }
+.cortex-task-action__choice-grid .cortex-choice-tile__mark { width: auto; aspect-ratio: auto; display: grid; place-items: center; align-self: stretch; border-radius: var(--cortex-radius-sm); color: var(--choice-tone); background: color-mix(in srgb, var(--choice-tone) 12%, var(--cortex-void)); box-shadow: var(--cortex-panel-well); }
+.cortex-task-action__choice-grid .cortex-choice-tile__name, .cortex-task-action__choice-grid .cortex-choice-tile__meta { white-space: normal; overflow-wrap: anywhere; }
 .cortex-task-action__well.cortex-composer { display: flex; min-width: 0; box-shadow: var(--cortex-panel-well), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 18%, transparent); }
 .cortex-task-action__well .cortex-textarea { flex: 1; }
 .cortex-task-action__note { display: flex; gap: var(--cortex-space-sm); align-items: flex-start; padding: var(--cortex-space-sm); background: color-mix(in srgb, var(--task-note-tone) 8%, var(--cortex-void)); box-shadow: var(--cortex-panel-well); }
@@ -191,6 +191,6 @@
 .cortex-task-action__note[data-tone='critical'] { --task-note-tone: var(--cortex-status-critical-bright); }
 .cortex-task-action__note[data-tone='warning'] { --task-note-tone: var(--cortex-status-warning); }
 .cortex-task-action__note[data-tone='quiet'] { --task-note-tone: var(--cortex-steel); }
-.cortex-task-action__choice { --choice-tone: var(--status-tone); }
+.cortex-task-action__choice-grid .cortex-choice-tile { --choice-tone: var(--status-tone); }
 .cortex-task-view__chevron { flex: none; }
 .cortex-well.cortex-task-view__search { padding: 0 var(--cortex-space-sm); }

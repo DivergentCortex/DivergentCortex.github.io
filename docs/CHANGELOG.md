@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1292] - Synapse task controls use Foundation components
+
+Synapse task controls use Foundation components
+
+The reassign, change kind and lane pickers are Foundation Select. The reconcile status choices are Foundation ChoiceTile, the ledger filter is Foundation RadioGroup, and the task-list and fleet-card checkboxes are Foundation SelectBox. Their TaskBoard.css and DataBoard.css rules now target the Foundation markup, so the look stays the same. The lane picker's "none" choice carries its own key because Radix Select reserves the empty value.
+
 ## [2026.11.29.1291] - Pipeline fixtures show mixed adapter states
 
 Pipeline fixtures show mixed adapter states
