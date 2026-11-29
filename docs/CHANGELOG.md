@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.29.1267] - Raise picker tiles and mark example data once per dialog
+Raise picker tiles and mark example data once per dialog
+
+Foundation ChoiceTile draws as a small Panels card: no border, a lighter surface lit from above, a mark, the name in full and its meta in a recessed well. ChoiceTiles moves the scroll onto a wrapper so the grid keeps its natural height, which stops rows being squeezed to the tile's minimum and cutting off names and wells, and every row takes the height of its tallest tile. A tile with no artwork can take ChoiceTileMonogram, and provider tiles take the provider icon with the name in the provider's seat colour in place of the swatch stripe. The per-tile example marker is gone: the MyelinDrite pickers and the advisor provider field show one example well instead.
+
+Foundation Dialog takes the overview modal's panel material and depth, adds DialogHeading for custom-layout dialogs, and closes with a quiet icon key and tooltip in place of the text button. MyelinDrite's vite config aliases lucide-react, as Palimpsest's and Synapse's already do, so Foundation's close icon resolves.
+
 ## [2026.11.29.1265] - Show picker names in full and put their details in recessed wells
 Show picker names in full and put their details in recessed wells
 
