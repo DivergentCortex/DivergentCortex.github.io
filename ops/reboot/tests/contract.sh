@@ -4,6 +4,7 @@
 # checkout on 127.0.0.1:4180, an npm that can fail a build or break its version.json, and an announcement entry
 # that records the post instead of sending it. Nothing here reaches systemd or Synapse, so its receipts are moved out of
 # .runtime/reboot/receipts into the test folder and are never Synapse receipts.
+# It refuses to start (exit 2) while a page data file under web/pages/*/config/data differs from the commit.
 # Cases: 1 full reboot with an unchanged build; 2 a failed health check posts no success; 3 a failed build
 # leaves every served output byte-identical and touches no unit; 4 a healthy site whose announcement fails exits
 # 3, never 0; 5 a unit that does not come back is named and reported as not running; 6 a change to a data file a
@@ -13,6 +14,18 @@
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 stub="$repo/ops/reboot/tests/stub"
+
+# The cases serve this checkout's page data and expect it to be the committed data: a data file left edited (or
+# broken, as a hand-run rollback proof can leave tasks.json) would fail healthy cases for a reason that is not the
+# reboot's. Refuse to start until the data matches the commit.
+mapfile -t dirty_data < <(git -C "$repo" diff --name-only HEAD -- 'web/pages/*/config/data')
+if (( ${#dirty_data[@]} > 0 )); then
+  echo "contract: these page data files differ from the commit, so the cases would test them instead of the reboot:" >&2
+  printf '  %s\n' "${dirty_data[@]}" >&2
+  echo "contract: restore them with: git restore -- ${dirty_data[*]}" >&2
+  exit 2
+fi
+
 work="$(mktemp -d)"
 port=4180
 failures=0
