@@ -3,20 +3,13 @@
   "display_name": "DivergentCortex.github.io demo",
   "project_root": ".",
   "log_name": "divergentcortex.reboot",
-  "shared_inputs": [
-    "foundation/frontend/src",
-    "_modules/ts/tslogger/browser.ts",
-    "_modules/ts/tslogger/src",
-    "_modules/ts/tslogger/dist",
-    "config/paths.json",
-    "web/config",
-    "brand-media/site/portal-master.png"
-  ],
+  "paths_config": "config/paths.json",
+  "shared_inputs_ref": "build_inputs",
   "builds": [
     {
       "id": "portal",
-      "dir": "web/pages/portal",
-      "output_dir": "dist",
+      "dir_ref": "builds.portal.dir",
+      "output_dir_ref": "builds.portal.output_dir",
       "build_args": [],
       "outputs": [
         "portal.js",
@@ -27,8 +20,8 @@
     },
     {
       "id": "palimpsest",
-      "dir": "web/pages/palimpsest",
-      "output_dir": "dist",
+      "dir_ref": "builds.palimpsest.dir",
+      "output_dir_ref": "builds.palimpsest.output_dir",
       "build_args": [],
       "outputs": [
         "palimpsest.js",
@@ -38,8 +31,8 @@
     },
     {
       "id": "synapse",
-      "dir": "web/pages/synapse",
-      "output_dir": "dist",
+      "dir_ref": "builds.synapse.dir",
+      "output_dir_ref": "builds.synapse.output_dir",
       "build_args": [],
       "outputs": [
         "synapse.js",
@@ -49,8 +42,8 @@
     },
     {
       "id": "myelindrite",
-      "dir": "web/pages/myelindrite",
-      "output_dir": "dist",
+      "dir_ref": "builds.myelindrite.dir",
+      "output_dir_ref": "builds.myelindrite.output_dir",
       "build_args": [],
       "outputs": [
         "myelindrite.js",
@@ -62,90 +55,90 @@
   ],
   "endpoints": {
     "site": {
-      "url": "http://127.0.0.1:4180",
+      "url": "http://127.0.0.1:8000",
       "primary": true
     }
   },
   "dependencies": [],
-  "services": [
-    {
-      "unit": "divergentcortex-site.service",
-      "probes": [
-        {
-          "label": "site_root",
-          "path": "/",
-          "expect": "status",
-          "endpoint": "site"
-        }
-      ]
-    }
-  ],
+  "static_server": {
+    "port": 8000,
+    "process_title": "divergentcortex-site",
+    "log_name": "divergentcortex.site.server",
+    "root_ref": "serve_root"
+  },
+  "services": [],
   "ready": [
     {
+      "label": "site_root",
+      "path": "/",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
       "label": "palimpsest_page",
-      "path": "/web/pages/palimpsest/",
+      "path_ref": "pages.palimpsest.dir",
       "expect": "status",
       "endpoint": "site"
     },
     {
       "label": "synapse_page",
-      "path": "/web/pages/synapse/",
+      "path_ref": "pages.synapse.dir",
       "expect": "status",
       "endpoint": "site"
     },
     {
       "label": "myelindrite_page",
-      "path": "/web/pages/myelindrite/",
+      "path_ref": "pages.myelindrite.dir",
       "expect": "status",
       "endpoint": "site"
     },
     {
       "label": "portal_build",
-      "path": "/web/pages/portal/dist/version.json",
+      "path_ref": "builds.portal.version",
       "expect": "file",
-      "file": "web/pages/portal/dist/version.json",
+      "file_ref": "builds.portal.version",
       "endpoint": "site",
       "parse": "json"
     },
     {
       "label": "palimpsest_build",
-      "path": "/web/pages/palimpsest/dist/version.json",
+      "path_ref": "builds.palimpsest.version",
       "expect": "file",
-      "file": "web/pages/palimpsest/dist/version.json",
+      "file_ref": "builds.palimpsest.version",
       "endpoint": "site",
       "parse": "json"
     },
     {
       "label": "synapse_build",
-      "path": "/web/pages/synapse/dist/version.json",
+      "path_ref": "builds.synapse.version",
       "expect": "file",
-      "file": "web/pages/synapse/dist/version.json",
+      "file_ref": "builds.synapse.version",
       "endpoint": "site",
       "parse": "json"
     },
     {
       "label": "myelindrite_build",
-      "path": "/web/pages/myelindrite/dist/version.json",
+      "path_ref": "builds.myelindrite.version",
       "expect": "file",
-      "file": "web/pages/myelindrite/dist/version.json",
+      "file_ref": "builds.myelindrite.version",
       "endpoint": "site",
       "parse": "json"
     },
     {
       "label": "synapse_tasks_data",
-      "path": "/web/pages/synapse/config/data/post_api/tasks.json",
+      "path_ref": "pages.synapse.data.tasks",
       "expect": "json",
       "endpoint": "site"
     },
     {
       "label": "palimpsest_operations_data",
-      "path": "/web/pages/palimpsest/config/data/post_api/operations.json",
+      "path_ref": "pages.palimpsest.data.operations",
       "expect": "json",
       "endpoint": "site"
     },
     {
       "label": "myelindrite_agents_data",
-      "path": "/web/pages/myelindrite/config/data/post_api/agents.json",
+      "path_ref": "pages.myelindrite.data.agents",
       "expect": "json",
       "endpoint": "site"
     }

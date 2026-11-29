@@ -41,6 +41,7 @@ compose_announcement_body() {
     fi
   done
   printf '\nServices:\n'
+  [[ -n "$SERVER_PORT" ]] && printf -- '- site server on port %s: %s\n' "$SERVER_PORT" "${SERVER_RESULT:-not started}"
   for unit in "${SERVICE_UNITS[@]}"; do
     before="${UNIT_PID_BEFORE[$unit]:-unknown}"
     after="${UNIT_PID_AFTER[$unit]:-}"
