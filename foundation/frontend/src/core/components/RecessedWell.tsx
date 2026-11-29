@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { StatusIcon, UtilityIcon, type StatusKey } from './icons/VisageIcons'
+import './DataSurfaces.css'
 
 export type WellTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
 export type ValueState = 'info' | 'good' | 'warning' | 'critical' | 'missing'
