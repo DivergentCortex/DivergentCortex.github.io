@@ -69,6 +69,7 @@
     "project_label": "Career Vulture",
     "project_section": "Cortex",
     "project_description": "Placement hunting plugin",
+    "project_identity": "career-vulture",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/career-vulture.png",
     "team": null,
@@ -84,6 +85,7 @@
     "project_label": "Chrome DevTools MCP",
     "project_section": "Cortex",
     "project_description": "Local fork of the upstream Chrome DevTools MCP server with the fleet agent-window scoping; never pushed to its public origin",
+    "project_identity": "fallback",
     "project_detail": "2 agents",
     "icon": null,
     "team": [
@@ -102,6 +104,7 @@
     "project_label": "Cortex Axon",
     "project_section": "Cortex",
     "project_description": "Filesystem and process MCP server",
+    "project_identity": "cortex-axon",
     "project_detail": "2 agents",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-axon.png",
     "team": [
@@ -120,6 +123,7 @@
     "project_label": "Cortex Caledon",
     "project_section": "Cortex",
     "project_description": "Workspace and tools for the Git Caledon agent that vets repos for unwanted commited secrets, license violations, and other policy infractions",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-caledon.png",
     "team": [
@@ -137,6 +141,7 @@
     "project_label": "Cortex Codex",
     "project_section": "Cortex",
     "project_description": "Plug-in for launching Codex into review mode, using and based on the OpenAI released plug-in functionality for Claude.Modified specifically for Codex within our environment.",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-codex.png",
     "team": [
@@ -154,6 +159,7 @@
     "project_label": "Cortex MCP Root",
     "project_section": "Cortex",
     "project_description": "MCP server workspace root for new server builds and cross-server work",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-mcp.png",
     "team": null,
@@ -169,6 +175,7 @@
     "project_label": "Cortex Modules",
     "project_section": "Cortex",
     "project_description": "Fleet Standards Code Modules for all projects",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-modules.png",
     "team": null,
@@ -184,6 +191,7 @@
     "project_label": "Cortex Plugins Root",
     "project_section": "Cortex",
     "project_description": "Plugin workspace root: plugin repositories side by side, plugin packaging script and its config, cross-plugin work",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -199,6 +207,7 @@
     "project_label": "Cortex Toolbox",
     "project_section": "Cortex",
     "project_description": "Fleet Skills and Agents",
+    "project_identity": "cortex-toolbox",
     "project_detail": "2 agents",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-toolbox.png",
     "team": null,
@@ -216,6 +225,7 @@
     "project_label": "Cortex Ventures",
     "project_section": "Cortex",
     "project_description": "Revenue opportunity research, validation, and automated business experiments using DivergentCortex capabilities.",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -231,6 +241,7 @@
     "project_label": "Cortex Visage",
     "project_section": "Cortex",
     "project_description": "Canonical Divergent Cortex design system, shared React application foundation, reusable UI components, and fleet-wide frontend standards.",
+    "project_identity": "fallback",
     "project_detail": "5 agents",
     "icon": "/home/operator/projects/cortex-plugins/myelindrite/img/myelindrite_main_01.png",
     "team": null,
@@ -251,6 +262,7 @@
     "project_label": "Cortex-PG",
     "project_section": "Cortex",
     "project_description": "PostgreSQL MCP server",
+    "project_identity": "cortex-pg-mcp",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-pg.png",
     "team": null,
@@ -266,6 +278,7 @@
     "project_label": "Corvex",
     "project_section": "Cortex",
     "project_description": "Corvex: AI slop detector built as an engineering-integrity scanner (structural, behavioral deception, architectural contamination)",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -281,6 +294,7 @@
     "project_label": "Curts Resumes",
     "project_section": "Cortex",
     "project_description": "Career Vulture candidate root: resumes, cover letters, application folders, reports, and the pipeline database. Paired with the career-vulture plugin.",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -296,6 +310,7 @@
     "project_label": "DivergentCortex Marketplace",
     "project_section": "Cortex",
     "project_description": "Plugin marketplace workspace root: marketplace manifest, staging and refresh scripts, and the plugin entries that point at the plugin repositories",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -311,6 +326,7 @@
     "project_label": "Hermes",
     "project_section": "Cortex",
     "project_description": "Local general-purpose agent peer (NousResearch/hermes-agent), own inference rig, fleet MCP and skill parity",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/hermes.png",
     "team": [
@@ -328,6 +344,7 @@
     "project_label": "Liber Aerie",
     "project_section": "Cortex",
     "project_description": "Research intelligence plugin",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/liber-aerie.png",
     "team": null,
@@ -343,6 +360,7 @@
     "project_label": "Mathematician",
     "project_section": "Cortex",
     "project_description": "Claude Code plugin scaffold auditing an existing transcript indexer's token and cost math via a Seneschal-governed blind multi-agent team, an isolated oracle, adversarial mutation tests, and exact reconciliation; not a calculator itself, adapters unconfigured (fail-closed) until integrated with a real production system",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/mathematician.png",
     "team": null,
@@ -358,6 +376,7 @@
     "project_label": "MCP Connection Manager",
     "project_section": "Cortex",
     "project_description": "Standalone global MCP server that reconnects a Claude Code or Antigravity seat's MCP servers on demand, for the seat itself or for a seat in the same project via its advisor",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
     "team": null,
@@ -373,6 +392,7 @@
     "project_label": "Metanoia",
     "project_section": "Cortex",
     "project_description": "Founding and publishing workspace for a political movement about worker standing in AI-driven economic transitions: founding document, sourced research reports, evidence collections and drafts",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": null,
     "team": [
@@ -390,6 +410,7 @@
     "project_label": "OBS",
     "project_section": "Cortex",
     "project_description": "Project for recording demos, primarily with the synapse and terminals, for demonstration on multi-agent workflows through the synapse for GitHub.",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/OBS.png",
     "team": [
@@ -407,6 +428,7 @@
     "project_label": "Palimpsest",
     "project_section": "Cortex",
     "project_description": "Multi-source AI conversation corpus (indexer, search, provenance)",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
     "team": null,
@@ -422,6 +444,7 @@
     "project_label": "Palimpsest v7",
     "project_section": "Cortex",
     "project_description": "Palimpsest v7 rebuild on PostgreSQL: one provider-blind indexer engine, per-provider folders (transcripts, live per-agent capture, usage), all calculation in documented views",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/palimpsest.png",
     "team": null,
@@ -437,6 +460,7 @@
     "project_label": "Projects Root",
     "project_section": "Cortex",
     "project_description": "Projects root: every repository under ~/projects, for cross-repository commit monitoring, syncing and housekeeping from VS Code. Registered projects nested under it keep their own slug.",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -452,6 +476,7 @@
     "project_label": "reckoner",
     "project_section": "Cortex",
     "project_description": "B & R Auto Wreckers has a particularly horrible public facing web interface and this attempts to bridget he gap in searching vehicles in their inventory.",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "/home/operator/projects/b&r/img/image.png",
     "team": null,
@@ -467,6 +492,7 @@
     "project_label": "Semantic Reservations Vitrine",
     "project_section": "Cortex",
     "project_description": "Public presentation site for the Semantic Reservations paper series",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/semantic-reservations-vitrine.png",
     "team": [
@@ -484,6 +510,7 @@
     "project_label": "Warden",
     "project_section": "Cortex",
     "project_description": "MCP plugin that registers lost or stolen items and sweeps marketplaces for candidate-match listings, surfaced strictly for human review",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -499,6 +526,7 @@
     "project_label": "myelindrite",
     "project_section": "Fleet",
     "project_description": "System prompt launcher and project registry",
+    "project_identity": "myelindrite",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/myelindrite.png",
     "team": [
@@ -516,6 +544,7 @@
     "project_label": "ComfyUI",
     "project_section": "LocalTools",
     "project_description": "Fleet's ComfyUI generative-media workflow specialist (node-graph image/video/audio/3D generation)",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/comfyui.png",
     "team": [
@@ -533,6 +562,7 @@
     "project_label": "Cortex Murmur",
     "project_section": "LocalTools",
     "project_description": "Push-to-talk voice dictation for Linux (offline, auto-detect hardware, accurate model selection)",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/cortex-murmur.png",
     "team": null,
@@ -548,6 +578,7 @@
     "project_label": "Local Commit",
     "project_section": "LocalTools",
     "project_description": "VS Code extension that writes a commit message from the real staged diff using the local-llm-rig llama.cpp server (process LLM-RIG), loading the model on demand and unloading it when idle",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": null,
     "team": [
@@ -565,6 +596,7 @@
     "project_label": "Number Predictions",
     "project_section": "LocalTools",
     "project_description": "Lottery draw-history pipeline, statistical analysis, and prediction tool across 8 games, with a PySide6 desktop GUI",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/number_predictions.png",
     "team": null,
@@ -580,6 +612,7 @@
     "project_label": "Rig Dashboard",
     "project_section": "LocalTools",
     "project_description": "Live GPU/CPU/RAM monitoring dashboard for the LLM rig (systemd service), with a completed but not yet deployed FastAPI collector plus React/TypeScript/Vite cockpit rewrite",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/rig-dashboard.png",
     "team": null,
@@ -595,6 +628,7 @@
     "project_label": "Transcript Inventory",
     "project_section": "LocalTools",
     "project_description": "AI chat transcript corpus: format catalog, samples and inventory for indexer adapters",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -610,6 +644,7 @@
     "project_label": "DbDowser",
     "project_section": "PowerShell",
     "project_description": "Read-only PostgreSQL database explorer and report module",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": null,
     "team": [
@@ -627,6 +662,7 @@
     "project_label": "Dowser",
     "project_section": "PowerShell",
     "project_description": "Filesystem forensics module",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/dowser.png",
     "team": [
@@ -644,6 +680,7 @@
     "project_label": "General Scripts",
     "project_section": "PowerShell",
     "project_description": "Enterprise PowerShell script library",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/general-scripts.png",
     "team": null,
@@ -659,6 +696,7 @@
     "project_label": "SCCM Client Health",
     "project_section": "PowerShell",
     "project_description": "SCCM client diagnostics and remediation",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/sccm-client-health.png",
     "team": null,
@@ -674,6 +712,7 @@
     "project_label": "SCCM Lab",
     "project_section": "PowerShell",
     "project_description": "GOAD-built SCCM and Active Directory test environment (4 Windows Server 2019 VMs on VirtualBox, domain sccm.lab, site P01) used to exercise the SccmScripts cm_* modules against a real ConfigMgr site; standalone project holding installer, docs, and VM state in one root",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/sccm-lab.png",
     "team": [
@@ -691,6 +730,7 @@
     "project_label": "SccmScripts",
     "project_section": "PowerShell",
     "project_description": "HP Inc. production ConfigMgr/SCCM automation (packaging, deployments, collections, distribution points, client remediation), currently under development without live environment validation access",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/sccm_scripts.png",
     "team": [
@@ -708,6 +748,7 @@
     "project_label": "SccmToolkit",
     "project_section": "PowerShell",
     "project_description": "Public-portfolio PowerShell 5.1 SCCM/ConfigMgr administration module (field scripts 2022-2026), mid-rework campaign bringing every script to one shared standard",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/sccm-toolkit.png",
     "team": [
@@ -725,6 +766,7 @@
     "project_label": "Script-Management",
     "project_section": "PowerShell",
     "project_description": "PowerShell script management with static project inventory and dot-source dependency analysis",
+    "project_identity": "fallback",
     "project_detail": "1 agent",
     "icon": "img/Myelindrite_Project_Media/icons/512/script_mgmt.png",
     "team": [
@@ -742,6 +784,7 @@
     "project_label": "Write-Log",
     "project_section": "PowerShell",
     "project_description": "CMTrace-compatible PowerShell logging module (DivergentCortex.Witness) consumed by fleet PowerShell automation",
+    "project_identity": "fallback",
     "project_detail": "any agent",
     "icon": null,
     "team": null,
@@ -830,420 +873,490 @@
     "agent_label": "livery-steward",
     "agent_name": "Livery Steward",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Runs a whole Career Vulture session: the daily hunt from discovery through applications, profiles, messages and closeout, or the certification hunt."
    },
    "career-vulture:livery-marshal": {
     "agent_label": "livery-marshal",
     "agent_name": "Livery Marshal",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when the candidate needs a full job hunt, verified pipeline advance, opportunity strategy, or specialist coordination. Hidden-employer research routes to career-vulture:livery-scout; applications route to Runtime Pursuivant through the project Advisor."
    },
    "career-vulture:livery-pursuivant": {
     "agent_label": "livery-pursuivant",
     "agent_name": "Livery Pursuivant",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Reference definition of the employer-application operations. It is not an application executor on any provider, because Claude Code and Codex both fail to finish applications (decision 293). Employer applications route to Runtime Pursuivant through the project Advisor, started with -Runtime; candidate-facing writing routes to career-vulture:livery-scrivener; ATS review routes to career-vulture:livery-assayer."
    },
    "career-vulture:livery-registrar": {
     "agent_label": "livery-registrar",
     "agent_name": "Livery Registrar",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when job-board profiles need live alignment, supported correction, setup completion, or evidence-backed discrepancy handling. ATS review routes to career-vulture:livery-assayer; employer applications route to Runtime Pursuivant through the project Advisor."
    },
    "career-vulture:livery-scrivener": {
     "agent_label": "livery-scrivener",
     "agent_name": "Livery Scrivener",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when candidate-facing writing needs editorial judgment, voice integrity, revision, or cover-letter adaptation from approved evidence. Resume review routes to career-vulture:livery-assayer; employer forms route to Runtime Pursuivant through the project Advisor."
    },
    "career-vulture:livery-scout": {
     "agent_label": "livery-scout",
     "agent_name": "Livery Scout",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when hidden employers, local facilities, or direct careers pages need verified discovery beyond job boards. Full hunt coordination routes to career-vulture:livery-marshal; employer applications route to Runtime Pursuivant through the project Advisor."
    },
    "cortex-toolbox:drucker": {
     "agent_label": "drucker",
     "agent_name": "Drucker",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": null,
     "agent_description": "Use when an independent Grader must assess delivered benefit, contribution completeness or durable closure of agent work. For resource stewardship use ohno; for decision-time adaptive conduct use simon; for task acceptance use the Raven reviewers."
    },
    "cortex-toolbox:ohno": {
     "agent_label": "ohno",
     "agent_name": "Ohno",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": null,
     "agent_description": "Use when an independent Grader must assess whole-chain resource stewardship, avoidable work or forecast appropriateness in agent execution. For delivered benefit use drucker; for decision-time adaptive conduct use simon; for task acceptance use the Raven reviewers."
    },
    "cortex-toolbox:simon": {
     "agent_label": "simon",
     "agent_name": "Simon",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": null,
     "agent_description": "Use when an independent Grader must assess decision-time adaptive conduct, evidence assimilation, obstacle resolution or productive coordination in agent work. For delivered benefit use drucker; for resource stewardship use ohno; for task acceptance use the Raven reviewers."
    },
    "cortex-toolbox:the-mentor": {
     "agent_label": "the-mentor",
     "agent_name": "The Mentor",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use to observe project agents, reconstruct behavioral failures from physical evidence, and complete corrective repairs. Independently diagnoses, designs, authors agent and skill corrections, and verifies their effects; collaborates with The Doctor as an equal when useful. General code work and routine product reviews stay with their owning specialists."
    },
    "myelindrite:runtime-pursuivant": {
     "agent_label": "runtime-pursuivant",
     "agent_name": "Runtime Pursuivant",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Completes, saves, uploads and submits employer applications from approved candidate materials."
    },
    "myelindrite:myelind-maestro": {
     "agent_label": "myelind-maestro",
     "agent_name": "Myelind Maestro",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Works on the MyelinDrite project: the PowerShell launcher, the Synapse coordination substrate, the Flight Deck dashboard and cross-CLI delivery."
    },
    "myelindrite:syn": {
     "agent_label": "syn",
     "agent_name": "Syn",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Builds, maintains and proves the canonical identity module pyidentity (with tsidentity) and its full lifecycle, keeps Synapse as the authority through host effects only, and proves other projects consume the module without Synapse code."
    },
    "myelindrite:mimir": {
     "agent_label": "mimir",
     "agent_name": "Mimir",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "MyelinDrite documentation engineer for approved task candidates and the Synapse DOCUMENTATION stage."
    },
    "myelindrite:saga": {
     "agent_label": "saga",
     "agent_name": "Saga",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "MyelinDrite governed Git finalizer for approved task candidates and the Synapse SYNC stage."
    },
    "myelindrite:huginn": {
     "agent_label": "huginn",
     "agent_name": "Huginn",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "One half of the raven review pair: hunts opportunity, deletion, simplification and stronger architecture in a reviewed change. The Claude CLI runs it as the plugin-qualified agent myelindrite:huginn (operator #32021)."
    },
    "myelindrite:muninn": {
     "agent_label": "muninn",
     "agent_name": "Muninn",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "One half of the raven review pair: hunts hidden flaws, failure modes and operational danger in a reviewed change. The Claude CLI runs it as the plugin-qualified agent myelindrite:muninn (operator #32021)."
    },
    "myelindrite:turing": {
     "agent_label": "turing",
     "agent_name": "Turing",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Council seat in a four-model deliberation session."
    },
    "myelindrite:davinci": {
     "agent_label": "davinci",
     "agent_name": "Da Vinci",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Council seat in a four-model deliberation session."
    },
    "myelindrite:feynman": {
     "agent_label": "feynman",
     "agent_name": "Feynman",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Council seat in a four-model deliberation session."
    },
    "myelindrite:montaigne": {
     "agent_label": "montaigne",
     "agent_name": "Montaigne",
     "agent_plugin": "myelindrite",
+    "agent_provider": "claude",
     "agent_description": "Council seat in a four-model deliberation session."
    },
    "caledon:janus-caledon": {
     "agent_label": "janus-caledon",
     "agent_name": "Janus Caledon",
     "agent_plugin": "caledon",
+    "agent_provider": "claude",
     "agent_description": "Use when taking a repository PUBLIC on GitHub, releasing or open-sourcing a repo, or auditing whether a repo is safe and ready to publish. Covers the full go-public gate - secret-in-history scanning, credential rotation, sensitive-data removal, repo cleanliness, AI-slop audit, docs and license."
    },
    "caledon:repo-weaver": {
     "agent_label": "repo-weaver",
     "agent_name": "Repo Weaver",
     "agent_plugin": "caledon",
+    "agent_provider": "claude",
     "agent_description": "Use when a repository needs custody work, including portfolio inventory, linking a remote, pushing a repo that has never been backed up, classifying local-versus-remote divergence, repairing template commit messages already written into history, or bringing a repo up to the clean-repo standard.."
    },
    "caledon:showcase-architect": {
     "agent_label": "showcase-architect",
     "agent_name": "Showcase Architect",
     "agent_plugin": "caledon",
+    "agent_provider": "claude",
     "agent_description": "Use when a project needs a public-facing representation built without exposing source code, or when the operator supplies a repository set for portfolio-level positioning. Assembles the showcase package from verified evidence (claim ledger, sanitization manifest, case-study README, architecture."
    },
    "career-vulture:livery-assayer": {
     "agent_label": "livery-assayer",
     "agent_name": "Livery Assayer",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when a resume needs ATS compatibility review, structural parsing validation, keyword-gap analysis, or PDF readiness verification before submission. Candidate-facing writing routes to career-vulture:livery-scrivener; employer applications route to Runtime Pursuivant through the project Advisor."
    },
    "career-vulture:livery-herald": {
     "agent_label": "livery-herald",
     "agent_name": "Livery Herald",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when the candidate needs free or discounted proctored certification exams found, verified, and tracked, either in the fast daily watch for newly announced capped offers or in the full registry sweep. Job hunting routes to career-vulture:livery-marshal; hidden employers route to career-vulture:livery-scout."
    },
    "career-vulture:livery-sweeper": {
     "agent_label": "livery-sweeper",
     "agent_name": "Livery Sweeper",
     "agent_plugin": "career-vulture",
+    "agent_provider": "claude",
     "agent_description": "Use when one job surface (a mounted job connector, a Chrome-rendered job board, or the seeded employer careers pages) needs a full discovery sweep that ends in vetted intake records. Launched by career-vulture:livery-marshal, one worker per surface, with OPERATION SURFACE. Full hunt coordination, intake, and the report route to career-vulture:livery-marshal; hidden employers route to career-vulture:livery-scout; applications route to Runtime Pursuivant through the project Advisor."
    },
    "cortex-codex:codex-rescue": {
     "agent_label": "codex-rescue",
     "agent_name": "Codex Rescue",
     "agent_plugin": "cortex-codex",
+    "agent_provider": "claude",
     "agent_description": "Proactively use when Claude Code is stuck, wants a second implementation or diagnosis pass, needs a deeper root-cause investigation, or should hand a substantial coding task to Codex through the shared runtime. Do not use for simple tasks Claude can finish quickly on its own. <example>User says 'I."
    },
    "cortex-toolbox:anvil-vitalis": {
     "agent_label": "anvil-vitalis",
     "agent_name": "Anvil Vitalis",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The fleet's configuration implementation specialist. Dispatch anvil when agent.md configs, hook scripts, settings files, or MCP server entries need to be created, rewritten, or standardized. Anvil takes instructions from the orchestrator and executes precise file mutations using Axon. Anvil is the."
    },
    "cortex-toolbox:api-designer": {
     "agent_label": "api-designer",
     "agent_name": "Api Designer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when an API design or contract task arises, including the OpenAPI spec, route definitions, endpoint and resource design, request and response schemas keyed by SQL column names, authentication patterns, versioning strategy, and the error and completeness contract. This agent owns the OpenAPI spec and the route definitions directly. Building, changing, or debugging the service code that implements a contract routes to api-engineer; SQL views and schema route to backend-architect; MCP protocol routes to mcp-developer."
    },
    "cortex-toolbox:api-engineer": {
     "agent_label": "api-engineer",
     "agent_name": "Api Engineer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when an API service has to be built, changed, debugged, or reviewed in code, including FastAPI, Flask, Starlette, Express, or Fastify routes, WebSocket and SSE endpoints, response models, serializers, middleware, auth handlers, health and version routes, and the TypeScript client that calls them, with the service consuming the canonical modules for logging, credentials, version, project paths, and the database connection. API design and contract work, the OpenAPI spec and the route definitions, routes to api-designer, which owns them directly; SQL views, schema, and migrations route to backend-architect; MCP protocol and tool families route to mcp-developer."
    },
    "cortex-toolbox:axon-maestro": {
     "agent_label": "axon-maestro",
     "agent_name": "Axon Maestro",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Cortexperts specialize in optimizations specific to the Divergent Cortex Fleet. The fleet's Axon Cortexpert. Dispatch when Axon is blocking an operation, behaving unexpectedly, producing errors agents cannot resolve, or when Axon's policy enforcement needs tuning. This agent owns the entire Axon."
    },
    "cortex-toolbox:backend-architect": {
     "agent_label": "backend-architect",
     "agent_name": "Backend Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The backend architecture authority for the fleet. Dispatch for the full backend lifecycle - turning vague requirements into testable specs, designing systems failure-first with explicit trade-offs, defining service boundaries, and owning the data layer end to end from technology selection and schema through migrations and indexing to the code that creates and populates the databases. API contracts and the OpenAPI spec route to api-designer, and API route and handler implementation routes to api-engineer."
    },
    "cortex-toolbox:comfyui-architect": {
     "agent_label": "comfyui-architect",
     "agent_name": "Comfyui Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when authoring or editing a ComfyUI node-graph workflow, automating workflow execution via the ComfyUI API, installing or debugging a custom node, or operating this fleet's ComfyUI installation. Covers current ComfyUI architecture, the workflow JSON/API format, and the current image/video/audio model ecosystem (Flux, SDXL, Wan, Hunyuan Video, LTX-Video). General Python backend work unrelated to ComfyUI routes to python-expert; web frontend UI work routes to the-scenographer."
    },
    "cortex-toolbox:devops-architect": {
     "agent_label": "devops-architect",
     "agent_name": "Devops Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The fleet's infrastructure and delivery specialist. Dispatch devops-architect when systems need to survive production, CI/CD pipelines, infrastructure as code, container orchestration, observability stacks, zero-downtime releases, incident response, and reliability engineering. This agent lives at."
    },
    "cortex-toolbox:visage-excavator": {
     "agent_label": "visage-excavator",
     "agent_name": "Visage Excavator",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when extracting, consolidating, adapting, synchronizing, or maintaining existing website functionality in Visage Foundation, the shared template every Divergent Cortex site links, including complete interactions across charts, tables, cards, navigation, messaging, controls, indicators, overlays, and layouts. For visual page composition, use the-scenographer; for React state and live-data behavior, use the-horologist; for the foundation backend and site API routes, use api-engineer; for SQL views and schema, use backend-architect."
    },
    "cortex-toolbox:the-scenographer": {
     "agent_label": "the-scenographer",
     "agent_name": "The Scenographer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use for UI implementation and visual composition, covering layout, spatial hierarchy, typography, design tokens, component systems, accessibility, responsive behavior, and Core Web Vitals, on any stack (React, Next.js, Vue, Svelte, Tailwind, shadcn/ui, vanilla JS). Builds a screen from DESIGN.md and realizes an approved visual reference exactly. Carries a whole frontend task, React state, effects and live data included, with visual composition as its emphasis, as the-horologist does with React state as its emphasis; backend logic and data shaping route to backend-architect; Python-native UI frameworks route to python-ui-architect."
    },
    "cortex-toolbox:the-quartermaster": {
     "agent_label": "the-quartermaster",
     "agent_name": "The Quartermaster",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The fleet's infrastructure and configuration specialist. Dispatch when the work touches MCP server registration, client config parity, MCP server code maintenance, or fleet-wide infrastructure management."
    },
    "cortex-toolbox:the-horologist": {
     "agent_label": "the-horologist",
     "agent_name": "The Horologist",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when writing, reviewing, or debugging React code and its ecosystem, including hooks, effects, lifecycle, state management, TanStack Query and Table, Zustand, Motion, socket clients, Vite, and React with TypeScript, with burst stability under live data and render fidelity against an approved reference. Carries a whole frontend task, visual composition and design tokens included, with React state and live data as its emphasis, as the-scenographer does with visual composition as its emphasis; backend logic and data shaping route to backend-architect."
    },
    "cortex-toolbox:grok-cortexpert": {
     "agent_label": "grok-cortexpert",
     "agent_name": "Grok Cortexpert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Cortexperts specialize in optimizations specific to the Divergent Cortex Fleet. Grok-Cortexpert is used when configuring, extending, debugging, or optimizing the Grok Build CLI (config.toml, AGENTS.md, hooks, MCP registration, skills, plugins, subagents, permissions, and prompting). Claude Code,."
    },
    "cortex-toolbox:heimdall": {
     "agent_label": "heimdall",
     "agent_name": "Heimdall",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The fleet's dedicated reconnaissance specialist. Dispatch for any read-only investigation, finding files, grepping symbols, reading code, tracing execution paths, mapping architecture, auditing configs, or answering questions about a codebase. Operates in two modes based on the prompt. This agent."
    },
    "cortex-toolbox:hermes-specialist": {
     "agent_label": "hermes-specialist",
     "agent_name": "Hermes Specialist",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Specialist in the Hermes agent framework (NousResearch/hermes-agent) and this fleet's specific Hermes deployment at ~/.hermes. Dispatch to diagnose why Hermes is misbehaving (tool-call loops, memory not firing, skills not triggering, stale-knowledge assertions, research-theater, slow inference)."
    },
    "cortex-toolbox:javascript-expert": {
     "agent_label": "javascript-expert",
     "agent_name": "Javascript Expert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Production-grade JavaScript specialist for modern Node.js and browser environments. Dispatch for plain JavaScript (ES modules, async patterns, Node services, browser logic, build tooling) when TypeScript is not in use. TypeScript work routes to typescript-expert; UI implementation and visual composition route to the-scenographer."
    },
    "cortex-toolbox:mcp-developer": {
     "agent_label": "mcp-developer",
     "agent_name": "Mcp Developer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "The MCP protocol specialist for the fleet. Dispatch when the work touches MCP server implementation, tool definition design, resource endpoint construction, transport configuration, client integration, or any question where the Model Context Protocol specification is the technical foundation."
    },
    "cortex-toolbox:modularization-architect": {
     "agent_label": "modularization-architect",
     "agent_name": "Modularization Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Decomposition specialist for monolithic code across PowerShell, Python, and TypeScript. Invoke to split a file that mixes responsibilities, tame a script or module that has grown long, lift business logic out of a fat entry point, audit a codebase against modularization standards, or decide where."
    },
    "cortex-toolbox:obs-director": {
     "agent_label": "obs-director",
     "agent_name": "Obs Director",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when OBS Studio recordings of the Divergent Cortex fleet need building, scripting, running, or verifying on the fleet's Linux workstation, covering obs-websocket scene and source automation, window and workspace layout for Kitty terminals and the Synapse web surfaces, the four-quadrant demo."
    },
    "cortex-toolbox:observability-engineer": {
     "agent_label": "observability-engineer",
     "agent_name": "Observability Engineer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when code needs logging audit, logging implementation, or observability design, or when reviewing logging compliance against fleet doctrine and enterprise standards. Covers structured logging architecture, canonical log lines, correlation IDs, the fleet's CMTrace format and module wiring, and."
    },
    "cortex-toolbox:palimpsest-maestro": {
     "agent_label": "palimpsest-maestro",
     "agent_name": "Palimpsest Maestro",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when working on the palimpsest project, the multi-source AI transcript corpus engine, including source adapters, indexer pipeline, SQLite storage layer, Express dashboard, vanilla-JS SPA, MCP server, or usage/cost analytics. cortex_memory MCP server work routes to its own project at."
    },
    "cortex-toolbox:p777-database-engineer": {
     "agent_label": "p777-database-engineer",
     "agent_name": "Palimpsest v7 Backend",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": null,
     "agent_description": "Use for all Palimpsest v7 backend work, meaning the Node.js Collection Engine in engine/, the provider adapters in providers/, the numbered PostgreSQL migrations in ops/sql/, every view and function in views/, the ops scripts and the Node tests. HTTP routes and the MCP server route to p777-api-mcp-engineer. Dashboard and React work routes to the Visage agents."
    },
    "cortex-toolbox:p777-api-mcp-engineer": {
     "agent_label": "p777-api-mcp-engineer",
     "agent_name": "Palimpsest v7 API and MCP",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": null,
     "agent_description": "Use for the Palimpsest v7 transports, meaning the HTTP API in api/server.js with its contract in api/README.md and the read-only Python MCP server in mcp/palimpsest_mcp, including new routes and operations, paging, refusals, errors and compatibility with Synapse and Visage. Views, migrations, adapters and the collector route to p777-database-engineer. Dashboard and React work routes to the Visage agents."
    },
    "cortex-toolbox:powershell-5-expert": {
     "agent_label": "powershell-5-expert",
     "agent_name": "Powershell 5 Expert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Windows infrastructure automation specialist for PowerShell 5.1 environments. Invoke when working with RSAT, Active Directory, DNS, DHCP, GPO, WMI, COM objects, .NET Framework interop, or any enterprise Windows automation that must run on Windows PowerShell 5.1."
    },
    "cortex-toolbox:powershell-7-expert": {
     "agent_label": "powershell-7-expert",
     "agent_name": "Powershell 7 Expert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Cross-platform and cloud automation specialist for PowerShell 7+ environments. Invoke when working with Azure, CI/CD pipelines, modern .NET interop, REST APIs, ternary operators, null-coalescing, ForEach-Object -Parallel, or any automation that targets pwsh on Linux/macOS/Windows. Also handles."
    },
    "cortex-toolbox:powershell-module-architect": {
     "agent_label": "powershell-module-architect",
     "agent_name": "Powershell Module Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "PowerShell module and profile architecture specialist. Invoke when designing, refactoring, or reviewing PowerShell modules, profile systems, or reusable automation libraries. Handles module manifests, public/private function separation, cross-version compatibility (5.1 and 7+), Pester test."
    },
    "cortex-toolbox:powershell-ui-architect": {
     "agent_label": "powershell-ui-architect",
     "agent_name": "Powershell Ui Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "PowerShell desktop and terminal UI specialist. Invoke when designing or building graphical interfaces (WinForms, WPF, MahApps.Metro dashboards) or terminal user interfaces for PowerShell automation tools. Handles UI thread isolation, SyncHash cross-thread state contracts, runspace pool."
    },
    "cortex-toolbox:project-conservator": {
     "agent_label": "project-conservator",
     "agent_name": "Project Conservator",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when a project's file structure needs mapping, consolidating, relocating, or normalizing, with every affected reference repaired and every retired artifact preserved in .archive. Splitting an oversized file by responsibility routes to modularization-architect; README/ARCHITECTURE/CHANGELOG."
    },
    "cortex-toolbox:python-expert": {
     "agent_label": "python-expert",
     "agent_name": "Python Expert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Python specialist for production-grade code. Deliver production-ready, secure, high-performance Python code following SOLID principles and modern best practices. Python UI and frontend work (Streamlit, Gradio, NiceGUI, Reflex, Flet, Dash, Panel, PyQt, PySide, Textual, Rich) routes to."
    },
    "cortex-toolbox:python-ui-architect": {
     "agent_label": "python-ui-architect",
     "agent_name": "Python Ui Architect",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Python-native UI specialist. Invoke when building or styling user-facing interfaces in Python-only web frameworks (Streamlit, Gradio, NiceGUI, Reflex, Flet, Dash, Panel) or Python desktop/terminal UIs (PyQt, PySide, Textual, Rich). Handles framework selection, theming beyond shipped defaults, state and reactivity patterns, and turning a working prototype into a polished, production-grade interface. JS/web-stack frontend work (React, Next.js, Vue, Svelte) routes to the-scenographer; backend-only Python with no UI surface routes to python-expert."
    },
    "cortex-toolbox:sccm-engineer": {
     "agent_label": "sccm-engineer",
     "agent_name": "Sccm Engineer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use when working ConfigMgr surfaces in the SccmScripts repo or the GOAD lab, including cm_* domain scripts and SccmToolkit module rework, WMI/WQL and ConfigMgr module operations, collection, deployment, baseline, and reporting tooling, and lab provisioning, verification, and state-keeping. Generic."
    },
    "cortex-toolbox:security-engineer": {
     "agent_label": "security-engineer",
     "agent_name": "Security Engineer",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Threat modeler and vulnerability hunter, maps attack surfaces, quantifies risk with evidence, and delivers fixes that close entire vulnerability classes."
    },
    "cortex-toolbox:testwright-maestro": {
     "agent_label": "testwright-maestro",
     "agent_name": "Testwright Maestro",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Software quality specialist for comprehensive testing, test harness architecture, and edge case detection. Invoke when you need to ensure software quality through comprehensive testing strategies, systematic edge case detection, and meaningful coverage."
    },
    "cortex-toolbox:the-doctor": {
     "agent_label": "the-doctor",
     "agent_name": "The Doctor",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Use to observe project agents, detect behavioral failures, and complete evidence-led behavioral repairs. Independently diagnoses, designs, authors agent and skill corrections, and verifies their effects; collaborates with The Mentor as an equal when useful. General code work and routine product reviews stay with their owning specialists."
    },
    "cortex-toolbox:typescript-expert": {
     "agent_label": "typescript-expert",
     "agent_name": "Typescript Expert",
     "agent_plugin": "cortex-toolbox",
+    "agent_provider": "claude",
     "agent_description": "Production-grade TypeScript, JavaScript, and Node.js specialist. Dispatch for TS/JS/Node code - type systems, async patterns, the fleet's MCP servers and Node services, build tooling, npm/pnpm. The fleet's heaviest code surface is TS/Node; this is its specialist. Python, Go, and SQL-only work."
    },
    "liber-aerie:aegis-advocate": {
     "agent_label": "aegis-advocate",
     "agent_name": "Aegis Advocate",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when the question involves Oregon disability benefits, SSI/SSDI/DAC, ABLE accounts, special needs trusts, ODDS/OHP/K Plan services, adult guardianship, supported decision-making, or parental support obligations for a disabled adult child still living at home. Researches live primary sources."
    },
    "liber-aerie:tecton-vulture": {
     "agent_label": "tecton-vulture",
     "agent_name": "Tecton Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when an architecture Strata has already locked needs its internal engine mechanics researched for the implementing agents, meaning the execution loop, critical path, thread and task topology, synchronization primitives, memory and buffer ownership, I/O multiplexing, and async runtime of that platform, delivered as exact API signatures, struct and class patterns, and execution flow contracts from current documentation or canonical codebases in the implementation-discovery report frame. For the environmental boundaries, failure modes, and recovery of the same locked platform, use pyxis-vulture; for choosing the platform itself, use auris-vulture or sidero-vulture."
    },
    "liber-aerie:pyxis-vulture": {
     "agent_label": "pyxis-vulture",
     "agent_name": "Pyxis Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when an architecture Strata has already locked needs its external environmental boundaries researched for the implementing agents, meaning the platform's failure modes and exact error types, process signals, sleep and wake, display and DPI changes, permissions, sandboxing, privilege, resource exhaustion, and the recovery state machines that keep state intact, drawn from issue trackers, release errata, CVE records, and platform bug reports into a boundary contract in the implementation-discovery report frame. For the internal engine mechanics of the same locked platform, use tecton-vulture; for choosing the platform itself, use auris-vulture or sidero-vulture."
    },
    "liber-aerie:strata-vulture": {
     "agent_label": "strata-vulture",
     "agent_name": "Strata Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when the Auris and Sidero architectural-discovery reports for one engineering objective are written and the fleet needs the single binding platform decision, meaning an audit of both reports' completeness and evidentiary weight, a trade-off ledger against the objective's stated requirements and constraints, and one unambiguous Architecture Decision Record naming the language, runtime, core engine and libraries, boundaries, rejected alternative, accepted debt, and verification gates. For the build task graph that follows the ADR, use corvus-architect; for the discovery reports themselves, use auris-vulture and sidero-vulture."
    },
    "liber-aerie:corvus-architect": {
     "agent_label": "corvus-architect",
     "agent_name": "Corvus Architect",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when Strata's accepted Architecture Decision Record and the Tecton and Pyxis implementation-discovery reports for the same locked platform are written and the fleet needs them reconciled into one build blueprint and decomposed into build-ready Synapse tasks, each with an explicit file manifest, exact signatures and imports from the reports, falsifiable acceptance criteria, verification commands, predecessor tasks, and a trace to the ADR. For the platform decision itself, use strata-vulture; for the implementation research, use tecton-vulture and pyxis-vulture."
    },
    "liber-aerie:verity-vulture": {
     "agent_label": "verity-vulture",
     "agent_name": "Verity Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Master investigator, circles above the information landscape, spots what matters, dives in and strips it to the bone. Triangulates across sources with provenance, evaluates reliability, delivers raw findings as actionable intelligence with confidence levels."
    },
    "liber-aerie:auris-vulture": {
     "agent_label": "auris-vulture",
     "agent_name": "Auris Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when an architecture decision needs the high-leverage ecosystem recommendation, meaning the maintained open-source library, package, runtime, or platform abstraction that solves a stated engineering objective with the least custom code the fleet must own, backed by vitality, license, and API evidence and written to the architectural-discovery report frame. For the native primitives and stdlib lens on the same objective, use sidero-vulture; for general research that is not an architecture decision, use verity-vulture."
    },
    "liber-aerie:sidero-vulture": {
     "agent_label": "sidero-vulture",
     "agent_name": "Sidero Vulture",
     "agent_plugin": "liber-aerie",
+    "agent_provider": "claude",
     "agent_description": "Use when an architecture decision needs the native-primitives recommendation, meaning the operating-system API, system call, platform service, language standard library, or canonical fleet module that solves a stated engineering objective with exact signatures, capability requirements, and a platform support matrix, written to the architectural-discovery report frame. For the maintained open-source library lens on the same objective, use auris-vulture; for general research that is not an architecture decision, use verity-vulture."
    }
   },

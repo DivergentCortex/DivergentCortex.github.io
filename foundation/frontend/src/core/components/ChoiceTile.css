@@ -21,12 +21,16 @@
 .cortex-choice-tile__wells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); max-inline-size: 100%; }
 .cortex-choice-tile__wells .cortex-metric-pill { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 /* The purpose well: the start of the description, held to two lines; the tile's tooltip carries the whole text. */
-.cortex-choice-tile__description.cortex-metric-pill { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; align-self: stretch; color: var(--cortex-steel-bright); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-sans); font-variant-numeric: normal; }
+.cortex-choice-tile__description.cortex-metric-pill { display: block; align-self: stretch; color: var(--cortex-steel-bright); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-sans); font-variant-numeric: normal; white-space: normal; }
+/* The clamp sits on the text, not the padded well, so no part of a third line shows in the well's padding. */
+.cortex-choice-tile__description-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .cortex-choice-tile:has(.cortex-choice-tile__description) .cortex-choice-tile__body { align-self: stretch; }
-/* Groups: a scroller of labelled sections, each a balanced grid. The label is the field-label face with its count beside it. */
+/* Groups: a scroller of labelled sections, each a balanced grid. The label is the section label with its count beside it. */
 .cortex-choice-sections { display: flex; flex-direction: column; gap: var(--cortex-space-lg); }
 .cortex-choice-group { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; }
-.cortex-choice-group__label { display: flex; align-items: baseline; gap: var(--cortex-space-sm); margin: 0; color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+/* The group label is Foundation's section label (violet stripe, primary ink), set at the field-label size. */
+.cortex-choice-group__label.cortex-section-label { align-items: baseline; font-size: var(--cortex-text-label); line-height: var(--cortex-leading-label); }
+.cortex-choice-group__label.cortex-section-label::before { align-self: center; }
 .cortex-choice-group__count { color: var(--cortex-steel); font-variant-numeric: tabular-nums; }
 .cortex-choice-tile:hover:not(:disabled) { --choice-tile-lift: color-mix(in srgb, white 12%, transparent); box-shadow: 0 var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-control-shadow), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight); transform: translateY(var(--cortex-control-lift)); }
 .cortex-choice-tile:active:not(:disabled) { transform: translateY(var(--cortex-control-press)); }
