@@ -4,6 +4,6 @@
 .cortex-provider-quota__metric { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--cortex-space-xs) var(--cortex-space-sm); }
 .cortex-provider-quota__bucket { flex: 1 1 130px; min-width: 0; overflow-wrap: anywhere; color: var(--cortex-steel-bright); }
 .cortex-provider-quota__reading { display: inline-flex; align-items: baseline; gap: var(--cortex-space-xs); flex-shrink: 0; margin-left: auto; white-space: nowrap; }
-.cortex-provider-quota__value { font-size: var(--cortex-text-heading); font-variant-numeric: tabular-nums; color: var(--provider-reading); }
+.cortex-provider-quota__value { font-size: var(--cortex-text-heading); font-variant-numeric: tabular-nums; color: var(--cortex-text-primary); }
 .cortex-provider-quota__unit { color: var(--cortex-steel); }
 .cortex-provider-quota__reset { display: flex; }

@@ -296,6 +296,8 @@ export interface QuotaLimitRow {
   observation_age_minutes?: number | null
   is_observation_stale?: boolean | null
   state?: string | null
+  /** The served band of used_percent: good, warning, critical or missing. */
+  value_state?: string | null
 }
 
 export interface ProviderUsageEnvelope extends CaptureEnvelope<ProviderUsageRow> {
@@ -471,6 +473,8 @@ export interface CortexSessionRow {
 
 export interface AdapterStatusRow {
   source: string
+  /** The served band of percent_done: good, warning, critical or missing. */
+  value_state?: string | null
   kind: string
   engine_state?: string | null
   engine_run_id?: number | null

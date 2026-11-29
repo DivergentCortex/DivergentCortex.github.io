@@ -1,3 +1,4 @@
+import { StateValue, type ValueState } from './StateValue'
 import type { ComponentProps, ReactNode } from 'react'
 import { HelpButton, OpenButton } from './CardButtons'
 import { RecessedWell } from './RecessedWell'
@@ -24,6 +25,6 @@ export function DataCard({ title, provider, onInfo, onOpen, children, 'aria-labe
   )
 }
 
-export function DataCardReading({ children }: { children: ReactNode }) {
-  return <RecessedWell dataLabel="card-reading">{children}</RecessedWell>
+export function DataCardReading({ children, valueState }: { children: ReactNode; valueState?: ValueState }) {
+  return <RecessedWell dataLabel="card-reading">{valueState ? <StateValue state={valueState}>{children}</StateValue> : children}</RecessedWell>
 }

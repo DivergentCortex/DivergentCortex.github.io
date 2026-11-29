@@ -5,6 +5,7 @@ import { Card } from '@/core/components/Surface'
 import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
+import { servedValueState, valueStateInk } from '@/core/components/StateValue'
 import { DataCardEvidenceRow, DataCardReadingRow } from '@/core/components/DataCardRows'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
@@ -552,7 +553,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'freshness', value: r.freshness ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
-        { label: 'done', value: r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
+        { label: 'done', value: r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED, color: valueStateInk[servedValueState(r.value_state) ?? 'info'] },
         { label: 'files', value: `${r.files_done ?? NOT_REPORTED} of ${r.files_discovered ?? NOT_REPORTED}`, color: 'var(--cortex-text-primary)' },
         { label: 'indexed lines', value: r.indexed_lines == null ? NOT_REPORTED : formatCount(r.indexed_lines), color: 'var(--cortex-text-primary)' },
         { label: 'changes, 24h', value: r.changes_24h != null ? String(r.changes_24h) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
@@ -666,10 +667,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     )}
                   </DataCardEvidenceRow>
                   <DataCardReadingRow>
-                    <DataCardReading>{pctText}</DataCardReading>
+                    <DataCardReading valueState={servedValueState(r.value_state)}>{pctText}</DataCardReading>
                     <RecessedWell tone="quiet" utilityIcon="coverage"><span>{filesText}</span></RecessedWell>
                   </DataCardReadingRow>
-                  <Meter percent={r.percent_done} label={`${r.source} sweep progress`} />
+                  <Meter percent={r.percent_done} valueState={servedValueState(r.value_state)} label={`${r.source} sweep progress`} />
                 </DataCard>
               </BalancedCardGridItem>
             )

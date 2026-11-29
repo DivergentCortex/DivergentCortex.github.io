@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.29.1294] - Percentages and their bars take their served state
+
+Percentages and their bars take their served state
+
+Foundation gains StateValue: a number in its served state's colour from the theme's status tokens, where warning and critical values pulse and good values stay still. The pulse stops under prefers-reduced-motion. Meter takes the same valueState, so a bar matches the number beside it, and DataCardReading and ProviderQuotaCard pass it through. The state comes from a served value_state column; the front end never compares a value against a threshold.
+
+No view serves value_state yet, so the Quotas buckets (config/provider-usage.json, latest) and Pipeline adapters (config/operations.json, adapter-status) carry it as illustrative fixture data: 28 rows in all. Quotas shows antigravity weekly at 99.6% and claude 5-hour at 100% as critical. Pipeline shows gemini at 87.0% as critical and codex at 59.7% and grok_session_docs at 0.0% as warning.
+
 ## [2026.11.29.1293] - MyelinDrite launch controls use Foundation components
 
 MyelinDrite launch controls use Foundation components
