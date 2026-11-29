@@ -6,8 +6,12 @@ const COLORS: Record<string,string> = {"status:working":"var(--cortex-status-ok,
 const ALIASES: Record<string,string> = {"anthropic": "claude", "openai": "codex", "google": "gemini", "xai": "grok", "meta": "llama", "moonshot": "kimi", "zhipu": "glm"};
 ICONS['utility:dateRange'] = `<svg color="var(--cortex-data-frost, #5ee7ff)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><title>dateRange</title><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><g class="cv-nudge"><path d="M7 15h10M14 12.5l3 2.5-3 2.5"/></g></svg>`;
 ICONS['utility:coverage'] = `<svg color="var(--cortex-far-sodium, #ff9e1b)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><title>coverage</title><path d="M4 12l8-8h8v8l-8 8-8-8z"/><g class="cv-pulse"><circle cx="15.5" cy="8.5" r="1.5"/></g></svg>`;
+ICONS['utility:exhibition'] = `<svg color="var(--cortex-data-frost, #5ee7ff)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><title>exhibition</title><path d="M4 4h16v11H4zM7 12l3-3 2 2 2-2 3 3M12 15v3M8 21l4-3 4 3"/></svg>`;
+ICONS['utility:behavior'] = `<svg color="var(--cortex-threshold-luminous, #9b6bff)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><title>behavior</title><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/></svg>`;
 COLORS['utility:dateRange'] = 'var(--cortex-data-frost, #5ee7ff)';
 COLORS['utility:coverage'] = 'var(--cortex-far-sodium, #ff9e1b)';
+COLORS['utility:exhibition'] = 'var(--cortex-data-frost, #5ee7ff)';
+COLORS['utility:behavior'] = 'var(--cortex-threshold-luminous, #9b6bff)';
 export type StatusKey = 'working' | 'reviewing' | 'idle' | 'stalled' | 'attention' | 'queued' | 'starting' | 'offline' | 'paused' | 'completed' | 'rework' | 'blocked';
 function Glyph({id,label,size=16}:{id:string,label:string,size?:number}) {
   return <span className="cv-icon" role="img" aria-label={label} title={label}

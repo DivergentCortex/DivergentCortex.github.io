@@ -98,6 +98,8 @@ const ROLE_UTILITY_ICONS: Readonly<Record<string, string>> = {
   documentation: 'docs',
   transformation: 'skill',
   aggregation: 'queue',
+  exhibition: 'exhibition',
+  behavior: 'behavior',
 }
 
 const BAND_TONES: Readonly<Record<string, WellTone>> = {
