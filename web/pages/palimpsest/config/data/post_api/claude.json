@@ -2,8 +2,8 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.29.1191",
-    "run": "20261129T174033Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T201732Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-31",
     "to": "2026-11-29"
@@ -39,7 +39,7 @@
   "truncated": {},
   "not_captured": {},
   "weekly-trend": {
-    "service_version": "2026.11.29.1191",
+    "service_version": "2026.11.29.1212",
     "ok": true,
     "rows": [
       {
@@ -1656,22 +1656,22 @@
         "has_sessions": true,
         "first_local_date": "2026-11-23",
         "last_local_date": "2026-11-29",
-        "sessions": 136,
+        "sessions": 137,
         "sessions_with_subagents": 18,
-        "messages": 47918,
+        "messages": 48774,
         "subagent_messages": 1215,
         "subagents": 42,
-        "total_tokens": 13222950230,
+        "total_tokens": 13450321049,
         "subagent_total_tokens": 256005825,
-        "cache_read_tokens": 13050008249,
-        "subagent_session_share_pct": "13.2",
+        "cache_read_tokens": 13275137081,
+        "subagent_session_share_pct": "13.1",
         "subagent_token_share_pct": "1.9",
-        "tokens_per_message": "275949.5",
-        "cache_read_tokens_per_message": "272340.4",
-        "context_sampled_sessions": 125,
-        "context_samples": 69502,
-        "context_used_percentage_avg": "28.3",
-        "context_session_peak_avg_percentage": "38.4",
+        "tokens_per_message": "275768.3",
+        "cache_read_tokens_per_message": "272176.5",
+        "context_sampled_sessions": 126,
+        "context_samples": 70872,
+        "context_used_percentage_avg": "28.4",
+        "context_session_peak_avg_percentage": "38.5",
         "context_used_percentage_peak": "57"
       }
     ],
