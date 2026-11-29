@@ -4,9 +4,10 @@ import { Search, X } from 'lucide-react'
 import { HelpButton } from '@/core/components/CardButtons'
 import { ChipFilterBar } from '@/core/components/ChipFilterBar'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
+import { ProviderName } from '@/core/components/ProviderName'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { Input, InputGroup } from '@/core/components/FormControls'
-import { InkText, PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
+import { PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { RecordBlock } from '@/core/components/RecordBlock'
 import { SegmentedButtons } from '@/core/components/SegmentedButtons'
@@ -22,17 +23,6 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
-
-const SRC_COLOR: Record<string, string> = {
-  anthropic: T.s1,
-  claude: T.s1,
-  openai: T.bloom,
-  codex: T.bloom,
-  'google-gemini-cli': T.s3,
-  gemini: T.s3,
-  grok: T.s4,
-  antigravity: 'var(--cortex-status-warning)',
-}
 
 interface ArchiveAreaProps {
   apiData: Record<string, unknown>
@@ -171,7 +161,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
           <BalancedCardGrid>
             {coverageRows.map(lane => (
               <BalancedCardGridItem key={lane.source} size="compact">
-                <DataCard title={lane.source ?? NOT_REPORTED} onInfo={() => onOpenSource('count_conversations')}>
+                <DataCard title={lane.source ?? NOT_REPORTED} provider={lane.source} onInfo={() => onOpenSource('count_conversations')}>
                   <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{formatLabel(lane.kind)}</span></RecessedWell></DataCardEvidenceRow>
                   <DataCardReading>{formatCount(lane.records)} records</DataCardReading>
                   <DataCardEvidenceRow>
@@ -196,7 +186,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 <Input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search every block" aria-label="Search" />
               </InputGroup>
               <SegmentedButtons label="Source" value={srcFilter} onChange={setSrcFilter}
-                options={['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => ({ id: src, label: src }))} />
+                options={['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => ({ id: src, label: src, provider: src === 'all' ? null : src }))} />
               <DataCardEvidenceRow>
                 <SegmentedButtons label="Scope" value={scope} onChange={setScope}
                   options={[{ id: 'all', label: 'main + subagents' }, { id: 'top', label: 'top-level only' }] as const} />
@@ -211,7 +201,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   current={selected?.session_id === c.session_id}
                   onPick={() => { setSelectedId(c.session_id ?? null); setChip('default') }}
                   meta={<>
-                    <RecessedWell tone="violet"><InkText ink={SRC_COLOR[c.last_provider ?? ''] ?? T.steelBright}>{c.last_provider ?? NOT_REPORTED}</InkText></RecessedWell>
+                    <RecessedWell tone="violet"><ProviderName provider={c.last_provider}>{c.last_provider ?? NOT_REPORTED}</ProviderName></RecessedWell>
                     <PickRowClip>{c.cwd ?? NOT_REPORTED}</PickRowClip>
                     <PickRowSpacer />
                     <RecessedWell tone="quiet"><span>{c.first_local_date ?? NOT_REPORTED}</span></RecessedWell>

@@ -1,8 +1,11 @@
+import { ProviderName } from './ProviderName'
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react'
 import './Surface.css'
 
 interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   title?: ReactNode
+  /** A served provider, agent or collector name: the title then prints in that provider's colour beside its animated mark. */
+  provider?: string | null
   actions?: ReactNode
   /** Stays under the body when the body scrolls, e.g. a selection summary or a composer. */
   footer?: ReactNode
@@ -17,13 +20,13 @@ interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
 }
 
 /** The raised panel, for content that is not a workspace section: columns, lanes and other free-standing cards. */
-export function Card({ title, actions, footer, scroll = false, accent, toolbar, bodyRef, children, className = '', style, ...props }: CardProps) {
+export function Card({ title, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, children, className = '', style, ...props }: CardProps) {
   const accentStyle = accent ? { ...style, '--card-accent': accent } as CSSProperties : style
   return (
     <section {...props} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
       {(title || actions) && (
         <div className="cortex-card__head">
-          {title && <h2 className="cortex-card__title">{title}</h2>}
+          {title && <h2 className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</h2>}
           {actions && <div className="cortex-card__actions">{actions}</div>}
         </div>
       )}

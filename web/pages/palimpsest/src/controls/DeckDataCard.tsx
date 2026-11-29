@@ -65,7 +65,7 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
       {tile.servedNote && <DataCardNote label={tile.servedNote.label}>{tile.servedNote.value}</DataCardNote>}
       {tile.hasNums && (
         <DataCardStatsGrid>
-          {tile.nums.map(n => <DataCardStat key={n.label} label={n.label} value={n.value} ink={n.color} />)}
+          {tile.nums.map(n => <DataCardStat key={n.label} label={n.label} value={n.value} ink={n.color} provider={n.provider} />)}
         </DataCardStatsGrid>
       )}
     </DataCard>

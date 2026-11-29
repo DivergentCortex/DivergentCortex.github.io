@@ -607,7 +607,7 @@ export function UsageArea({
           <ChipFilterBar
             aria-label="Sources"
             minSelected={0}
-            chips={seriesEntries.map((entry, idx) => ({ id: entry.usage_lane, label: entry.usage_lane, swatch: PAL[idx % PAL.length] }))}
+            chips={seriesEntries.map((entry, idx) => ({ id: entry.usage_lane, label: entry.usage_lane, provider: entry.usage_lane, swatch: PAL[idx % PAL.length] }))}
             selected={seriesEntries.filter(entry => !srcOff[entry.usage_lane]).map(entry => entry.usage_lane)}
             onChange={next => {
               for (const entry of seriesEntries) {

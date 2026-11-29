@@ -613,6 +613,8 @@ export interface PreparedSeriesCapture {
 
 export interface ModalCell {
   t: string
+  /** A served provider or collector name: the cell prints in its identity colour beside its animated mark. */
+  provider?: string | null
   color: string
   align: 'left' | 'right' | 'center'
   bg: string
@@ -718,7 +720,7 @@ export interface TileItem {
   wide?: boolean
   /** A Foundation chart harness plot, replacing the page canvas for this tile. */
   plot?: ReactNode
-  nums: Array<{ label: string; value: string; color: string; stripe: string }>
+  nums: Array<{ label: string; value: string; color: string; stripe: string; provider?: string | null }>
   /** The served explanation of a tile's row, drawn as a Foundation well under its chart. */
   servedNote?: { label: string; value: string }
   spec: ChartOrModalSpec
