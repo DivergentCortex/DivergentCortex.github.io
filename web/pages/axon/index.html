@@ -10,18 +10,18 @@
 <body class="cortex-links-plain">
 <x-dc>
 <x-import component-from-global-scope="cortex-app-shell" from="../../mockup/app-shell.js" root="../../../" site-config="../../config/site.json" current="axon" page="operations" hint-size="100%,100vh">
-<main style="max-width:1440px;margin:auto;padding:clamp(12px,2vw,28px);font-family:var(--cortex-font-sans)">
+<main class="cortex-page" data-width="wide">
 <header class="cortex-panel"><h1>Axon</h1><p>Operations, policy checks and change records.</p><p class="cortex-well">No operations capture is available.</p></header>
-<section aria-label="Operation totals" style="display:flex;flex-wrap:wrap;gap:12px">
-<sc-for list="{{ metrics }}" as="metric"><div class="cortex-panel" style="flex:1 1 12rem"><strong>{{ metric }}</strong><p>Unavailable</p></div></sc-for>
+<section aria-label="Operation totals" class="cortex-page-row">
+<sc-for list="{{ metrics }}" as="metric"><div class="cortex-panel" data-flex="tile"><strong>{{ metric }}</strong><p>Unavailable</p></div></sc-for>
 </section>
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
-<section aria-label="Operations" class="cortex-panel" style="flex:2 1 32rem;min-width:0">
+<div class="cortex-page-row">
+<section aria-label="Operations" class="cortex-panel" data-flex="main">
 <h2>Operations</h2><fieldset class="cortex-radio-group"><legend>Filter operations</legend>
 <sc-for list="{{ filters }}" as="filter"><label class="cortex-choice"><input type="radio" name="operations-filter" checked="{{ filter.selected }}" onChange="{{ filter.select }}"><span>{{ filter.label }}</span></label></sc-for>
 </fieldset><p class="cortex-well" role="status">{{ status }}</p>
 </section>
-<div style="flex:1 1 19rem;min-width:0">
+<div data-flex="aside">
 <section aria-label="Checks" class="cortex-panel"><h2>Checks</h2><ol><li>Identity</li><li>Task</li><li>Policy</li><li>Execution</li><li>Evidence</li></ol><p class="cortex-well">Per-operation checks and refusal counts require a capture.</p></section>
 <section aria-label="Change record" class="cortex-panel"><h2>Change record</h2><p class="cortex-well">No change record is available.</p></section>
 </div></div></main>
