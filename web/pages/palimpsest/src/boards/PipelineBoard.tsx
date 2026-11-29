@@ -5,7 +5,7 @@ import { Card } from '@/core/components/Surface'
 import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
-import { DataCardEvidenceRow, DataCardExample, DataCardReadingRow } from '@/core/components/DataCardRows'
+import { DataCardEvidenceRow, DataCardReadingRow } from '@/core/components/DataCardRows'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -53,7 +53,6 @@ interface AuditCard {
 }
 
 const NO_AUDIT_ROUTE = 'No post_api audit route provides this breakdown yet.'
-const MAX_AUDIT_FACTS = 3
 
 /** An envelope's rows, or none when the slice was not captured. */
 function envelopeRows<R>(envelope: CaptureEnvelope<R> | undefined): R[] {
@@ -473,8 +472,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         title: 'Title coverage',
         reading: titleEnvelope?.available != null ? formatCount(titleEnvelope.available) : NOT_REPORTED,
         note: titleEnvelope ? 'corpus sources' : 'title coverage not captured',
-        facts: titleRows.slice(0, MAX_AUDIT_FACTS).map(r => ({
-          text: `${r.source ?? NOT_REPORTED} · ${formatCount(r.untitled_conversations)} untitled of ${formatCount(r.conversations)}`,
+        // Every served source, so sources with no titles are flagged too. Counts are api.audit_title_coverage's own; Archive fallback names never enter them.
+        facts: titleRows.map(r => ({
+          text: r.source_supplies_titles === false
+            ? `${r.source ?? NOT_REPORTED} · titles not served${r.conversations != null ? ` · ${formatCount(r.conversations)} conversations` : ''}`
+            : `${r.source ?? NOT_REPORTED} · ${formatCount(r.untitled_conversations)} untitled of ${formatCount(r.conversations)}`,
           tone: r.source_supplies_titles === false ? 'warning' as const : 'quiet' as const,
         })),
         missing: titleEnvelope ? undefined : NO_AUDIT_ROUTE,
@@ -690,7 +692,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                 onInfo={() => onOpenSource(`audit_${card.id}`)}
                 onOpen={() => onOpenModal(card.spec)}
               >
-                {card.missing && <DataCardEvidenceRow><DataCardExample why={card.missing} /></DataCardEvidenceRow>}
                 <DataCardReadingRow>
                   <DataCardReading>{card.reading}</DataCardReading>
                   <RecessedWell tone="quiet" utilityIcon="evidence"><span>{card.note}</span></RecessedWell>

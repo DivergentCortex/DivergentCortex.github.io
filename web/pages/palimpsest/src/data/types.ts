@@ -442,6 +442,8 @@ export interface ClaudeLiveLimitRow {
 }
 
 export interface CortexSessionRow {
+  /** Served by api.corpus_cortex_sessions once the backend adds it; absent today. */
+  title?: string | null
   file_path?: string | null
   file_generation_id?: number | null
   file_session_id?: string | null
