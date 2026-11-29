@@ -2,17 +2,22 @@ import { useState, type CSSProperties } from 'react'
 import { projectColor, providerColor } from '../threads/threadAppearance'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
+import { FleetCommandDialog, type FleetCommandAction } from './FleetCommandDialog'
+import { readCommandOptions } from '../data/commandOptions'
+import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
 import '../styles/fleet.css'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
 import { formatCount } from '../format/count'
 import { NOT_REPORTED_TEXT, providerIconKey, statusIconKey } from '../format/stateTone'
 import { ProviderIcon, StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+
+const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
+const commandOptions = readCommandOptions(showcaseCaptures)
 
 function statusIcon(agent: AgentRow) {
   const status = statusIconKey(agent.activity) ?? statusIconKey(agent.status)
@@ -54,10 +59,10 @@ export interface AgentTokens {
   measured_sessions?: number | null
   measured_segments?: number | null
 }
-interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void; onClose: () => void }
 
 /** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. A drill-down from a project lane opens on that agent's detail. */
-export function FleetBoard({ roster, rosterViews, details, scope, initialAgent = null, onClearScope, onOpenTask }: FleetBoardProps) {
+export function FleetBoard({ roster, rosterViews, details, scope, initialAgent = null, onClearScope, onOpenTask, onClose }: FleetBoardProps) {
   const [agent, setAgent] = useState<AgentRow | null>(initialAgent)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [motionPaused, setMotionPaused] = useState(false)
@@ -67,20 +72,25 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     ? [{ project_path: '', display_name: 'Online agents', items: online.items }]
     : view?.groups ?? []
   const displayedView = online ?? view
-  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set())
-  const [command, setCommand] = useState<string | null>(null)
-  const [commandText, setCommandText] = useState('')
-  const [commandNote, setCommandNote] = useState('')
-  const suppliedIds = displayGroups.flatMap(group => group.items.map(item => item.agent_id))
-  const allSelected = suppliedIds.length > 0 && suppliedIds.every(id => selected.has(id))
+  const [selected, setSelected] = useState<ReadonlyMap<string, AgentRow>>(() => new Map())
+  const [command, setCommand] = useState<FleetCommandAction | null>(null)
+  const suppliedRows = displayGroups.flatMap(group => group.items)
+  const allSelected = suppliedRows.length > 0 && suppliedRows.every(item => selected.has(item.agent_id))
   function toggleAll() {
-    setSelected(allSelected ? new Set() : new Set(suppliedIds))
+    setSelected(allSelected ? new Map() : new Map(suppliedRows.map(item => [item.agent_id, item] as const)))
   }
-  function toggle(agent_id: string) {
+  function toggle(item: AgentRow) {
     setSelected(previous => {
-      const next = new Set(previous)
-      if (next.has(agent_id)) next.delete(agent_id)
-      else next.add(agent_id)
+      const next = new Map(previous)
+      if (next.has(item.agent_id)) next.delete(item.agent_id)
+      else next.set(item.agent_id, item)
+      return next
+    })
+  }
+  function remove(agent_id: string) {
+    setSelected(previous => {
+      const next = new Map(previous)
+      next.delete(agent_id)
       return next
     })
   }
@@ -98,7 +108,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
         const providerKey = providerIconKey(item.model_provider)
         return <BalancedCardGridItem key={item.agent_id} size="normal">
         <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
-        <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
+        <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item)} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
           {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
@@ -117,14 +127,8 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     {!online && view !== undefined && displayGroups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents{view.complete ? '' : ', and does not verify that there are none'}.</p>}
     {online && online.items.length === 0 && <p className="cortex-overview__empty">The roster response returned no agents{online.complete ? '' : ', and does not verify that there are none'}.</p>}
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
-      {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
+      {selected.size > 0 && <>{commandActions.map(action => <Button key={action.id} variant="secondary" size="small" onClick={() => setCommand(action)}>{action.label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Map())}>Clear selection</Button></>}
     </div>
-    {command && <section className="cortex-task-board__panel" aria-label={command}>
-      <h3>{command}</h3><p>Selected: {[...selected].join(', ')}</p>
-      <label className="cortex-field-label" htmlFor="agent-command">{command === 'Relieve' ? 'Reason' : command}</label>
-      <Input id="agent-command" value={commandText} onChange={event => setCommandText(event.target.value)} />
-      <div><Button variant="primary" size="small" disabled={!commandText.trim()} onClick={() => { setCommandNote(`Showcase: ${command} prepared for the selected agents; no command was sent.`); setCommand(null) }}>Confirm</Button> <Button variant="quiet" size="small" onClick={() => setCommand(null)}>Cancel</Button></div>
-    </section>}
-    {commandNote && <p role="status">{commandNote}</p>}
+    {command && <FleetCommandDialog key={command.id} action={command} agents={[...selected.values()]} options={commandOptions} onRemove={remove} onClose={() => setCommand(null)} onEscapeDismiss={onClose} />}
   </>
 }

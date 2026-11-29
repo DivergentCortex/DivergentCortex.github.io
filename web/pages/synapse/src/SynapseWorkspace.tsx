@@ -131,7 +131,7 @@ export function SynapseWorkspace() {
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
         {modal === 'tasks' && <TaskBoard initialTask={task} onClose={closeOverview} />}
-        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
+        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} onClose={closeOverview} />}
         {modal === 'performance' && <PerformanceBoard />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}

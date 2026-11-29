@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1271] - Fleet command dialogs and sample fleet states
+
+Fleet command dialogs and sample fleet states
+
+Each Fleet command (Skill, Slash command, MCP reload, Whisper, Relieve) now opens its own dialog instead of an inline text box. The agents it goes to show in a new Foundation `SelectionList` with provider icon, seat colour, role and a served note, and can be removed one by one. Skill, Slash command and MCP reload pick from a served `command_options` list as choice tiles; Relieve shows each agent's relief note and asks for a reason and a second press. The Synapse fixture `agents.json` gains five sample seats (reviewing, stuck, stalling, two idle) and a served `roster_views` for the working, stalled, idle and needs-a-look filters, so every Fleet filter shows agents from the JSON alone. Supplied `roster_views` entries now sit over the per-project views built from the captures.
+
 ## [2026.11.29.1270] - Give picker tiles their identity colour and section headers
 Give picker tiles their identity colour and section headers
 

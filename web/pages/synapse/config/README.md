@@ -21,7 +21,7 @@ The six consolidated files contain operational captures and must not be publishe
 
 ### Captured views the page reads
 
-`roster_views`, `agent_details`, `message_views` and `advisor_message_views` are not present in the current base files. `data/NOT_SHOWN.md` records capture gaps.
+`agents.json` carries a sample `roster_views` (see Fleet sample states below). `agent_details`, `message_views` and `advisor_message_views` are not present in the current base files. `data/NOT_SHOWN.md` records capture gaps.
 
 `tasks.json` holds `list_views`. No `ledger_bundle` in it holds `ledger_views`, and neither its task rows nor the `agents.json` performance rows carry `project_name`, so Tasks shows `project_path`. `taskLedgerReader` indexes `ledger_views` without a presence check: from source, choosing a ledger type other than all on a task that has a `ledger_bundle` fails to render. This has not been run in a browser.
 
@@ -35,13 +35,19 @@ The six consolidated files contain operational captures and must not be publishe
 | Fleet card token line | `agents.tokens` and `agents.tokens_by_project`, indexed by `agent_id` | The line is omitted |
 | Fleet agent detail | `data/post_api/agents.json` through `src/data/fleetDetail.ts` | Each missing response is marked `UNSERVED` |
 
-`src/data/rosterViews.ts` uses a supplied `roster_views` object as it stands. The base files carry none, so the reader builds a project's `all` key from `roster_by_project` and its `working` key from `roster_working_by_project`, skipping a response without `returned`. No global `working`, `stalled`, `idle` or `attention` response, and no per-project `stalled`, `idle` or `attention` response, is built. The capture run recorded in `data/INDEX.md` shows the roster route refusing an `activity` parameter (HTTP 400 `parameter_not_accepted`), so live activity filtering has no served source in that record.
+`src/data/rosterViews.ts` builds a project's `all` key from `roster_by_project` and its `working` key from `roster_working_by_project`, skipping a response without `returned`, then lays each supplied `roster_views` entry over them as it stands, so a supplied key wins. No per-project `stalled`, `idle` or `attention` response is built. The capture run recorded in `data/INDEX.md` shows the roster route refusing an `activity` parameter (HTTP 400 `parameter_not_accepted`), so live activity filtering has no served source in that record.
 
 Fleet does not filter or group roster rows in the browser and does not map one activity to another. A count line reads `N of M agents returned` when `available` is supplied and `N agents returned` when it is not; an incomplete response adds `more available` or `the total is not verified` respectively. A response without `returned` displays `0`.
 
 `legacy.popouts.json` carries one authored key for the Advisor pop-out, `advisor`: `{ messages: [{ sender, color, kind, tone, forYou?, hasShot?, time, body }], attention: [{ tone, meta, text }], authority: [{ key, label }] }`, copied from the data written in Synapse Pop-outs.dc.html. The starting state of each authority switch is `defaults['<key>']`. These are example values, as the mockup labels them.
 
-A roster row whose `activity_reason.code` is `showcase_sample` is sample state, not live fleet state, and its Fleet card shows `activity_reason.summary`. The current base `agents.json` holds no such row.
+A roster row whose `activity_reason.code` is `showcase_sample` is sample state, not live fleet state, and its Fleet card shows `activity_reason.summary`.
+
+### Fleet sample states
+
+The captures held no stalled or idle seat, so `agents.json` carries five sample rows in `roster.items` (one reviewing, one stuck, one stalling, two idle), each marked `showcase_sample`. `roster.total`, `available`, `returned`, `group_counts` and `idle_agent_ids` count them. `roster_views` serves the four unscoped filters, `activity=working`, `activity=stalled`, `activity=idle` and `activity=attention`, in the response shape the roster route returns, so each Fleet filter shows agents. To change what a filter shows, edit its `roster_views` entry; the page does not filter rows. A merge of a new capture into `agents.json` replaces these, so re-add them after a merge. Sample seats have no detail capture, so their Fleet detail shows the unserved state.
+
+`agents.json` `command_options` holds the option lists the Fleet command dialogs pick from, keyed by the action ids in `legacy.strings.json` `fleet.actions`: `skill`, `command` and `mcp`, each `{ ok, items: [{ option_name, option_detail, option_description, takes_argument }], returned, available, complete }`. Its `activity_reason.code` is `showcase_sample` because no command catalog is captured yet, and the dialog marks the options as sample. A command whose list is absent shows the unserved state and cannot be sent.
 
 ## Historical configuration guide
 
