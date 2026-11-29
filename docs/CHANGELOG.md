@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1285] - Foundation keeps one display-label map for served columns
+
+Foundation keeps one display-label map for served columns
+
+Foundation now holds the one map from a served column name to the words a reader sees, built from the 78 fields whose label already agreed across the Palimpsest, Synapse and MyelinDrite help sources. Column names stay the same in SQL, the views, the API and the pages; only this map relabels them. The source dialog shows the label above the raw column name wherever the two differ. Four fields carry different labels on different cards (engine_state, source, total_tokens, first_local_date) and stay out of the map until one label is chosen for each.
+
 ## [2026.11.29.1284] - Foundation's buttons, easings and backdrop fog follow the tokens
 
 Foundation's buttons, easings and backdrop fog follow the tokens
