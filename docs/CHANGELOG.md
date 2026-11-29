@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1291] - Pipeline fixtures show mixed adapter states
+
+Pipeline fixtures show mixed adapter states
+
+operations.json and health.json carry hand-edited illustrative rows so Pipeline shows more than 100% everywhere: codex catching up at 59.7%, grok_session_docs just started at 0 of 56, gemini failing with a permission error, grok_updates never reported, and the codex_quota collector failing. Matching sweeps, ingest failures, component health and health counts were edited to agree. Each file names its edited slices under an illustrative key, and the status strip reads "illustrative data" when a page shows one.
+
 ## [2026.11.29.1290] - Archive names sessions instead of showing their UUIDs
 
 Archive names sessions instead of showing their UUIDs
