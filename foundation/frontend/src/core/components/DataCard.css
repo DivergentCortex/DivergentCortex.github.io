@@ -13,7 +13,9 @@
 .cortex-data-card-note { inline-size: 100%; }
 .cortex-data-card-note__label { color: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); overflow-wrap: anywhere; }
 .cortex-data-card-note__text { color: var(--cortex-text-primary); font-size: var(--cortex-text-label); line-height: 1.5; overflow-wrap: anywhere; }
-.cortex-data-card-chart { block-size: 108px; min-inline-size: 0; pointer-events: none; }
+/* The chart takes the card's spare height, never less than 108px, so a card stretched by its row
+   draws a full chart instead of a strip with empty space beneath it. */
+.cortex-data-card-chart { flex: 1 1 108px; min-block-size: 108px; min-inline-size: 0; pointer-events: none; }
 .cortex-data-card-chart > * { block-size: 100%; }
 .cortex-data-card-evidence-row {
   display: flex;
@@ -34,11 +36,6 @@
 [data-card-treatment='data'] {
   padding: var(--cortex-hairline);
 }
-@media (forced-colors: none) and (prefers-contrast: no-preference) {
-  .cortex-card[data-card-treatment='data'] {
-    background: linear-gradient(color-mix(in srgb, white 8%, transparent), color-mix(in srgb, white 8%, transparent)), var(--cortex-panel-surface);
-  }
-}
 @media (prefers-contrast: more), (forced-colors: active) {
   [data-card-treatment='data'] { padding: 0; }
 }
@@ -57,6 +54,7 @@
 [data-card-treatment='data'] .cortex-card__actions { gap: var(--cortex-space-xs); }
 [data-card-treatment='data'] .cortex-card__actions .cortex-button__face { padding: var(--cortex-space-xs); }
 [data-card-treatment='data'] > .cortex-card__body {
+  flex: 1 1 auto;
   padding: var(--cortex-space-sm) var(--cortex-space-md);
   gap: var(--cortex-space-xs);
 }

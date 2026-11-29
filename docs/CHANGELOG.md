@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1273] - Take the white film off data cards and let their charts fill the card
+
+Take the white film off data cards and let their charts fill the card
+
+Foundation `DataCard` no longer lays an 8% white film over the panel surface (added in f9230e2), so every data card on Usage, Pipeline, Quotas Cap forensics and System is back on the same transparent, blurred panel surface as the Quotas provider cards. A data card's body now fills the card, and its chart takes the spare height (never less than 108px), so a card stretched by its row draws a full chart, Block composition included, instead of a small chart over empty space.
+
 ## [2026.11.29.1272] - A shade for every project and icons for every agent role
 
 A shade for every project and icons for every agent role
