@@ -2,11 +2,11 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.24.816",
-    "run": "20261125T065604Z",
+    "service_version": "2026.11.29.1191",
+    "run": "20261129T174033Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-26",
-    "to": "2026-11-24"
+    "from": "2026-10-31",
+    "to": "2026-11-29"
   },
   "requests": {
     "routes": "/api/routes"
@@ -39,7 +39,7 @@
   "truncated": {},
   "not_captured": {},
   "routes": {
-    "service_version": "2026.11.24.816",
+    "service_version": "2026.11.29.1191",
     "ok": true,
     "rows": [
       {
@@ -562,6 +562,12 @@
       },
       {
         "method": "GET",
+        "path": "/api/ingest/failures/summary",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/ingest/file-state",
         "required": [],
         "variants": []
@@ -589,6 +595,11 @@
             "required": []
           },
           {
+            "query": "view=sweeps-summary",
+            "serves": "/api/sweeps/summary",
+            "required": []
+          },
+          {
             "query": "view=collector-runs",
             "serves": "/api/collector/runs",
             "required": []
@@ -601,6 +612,11 @@
           {
             "query": "view=ingest-failures",
             "serves": "/api/ingest/failures",
+            "required": []
+          },
+          {
+            "query": "view=ingest-failures-summary",
+            "serves": "/api/ingest/failures/summary",
             "required": []
           },
           {
@@ -673,6 +689,12 @@
       {
         "method": "GET",
         "path": "/api/sweeps",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/sweeps/summary",
         "required": [],
         "variants": []
       },
@@ -767,6 +789,14 @@
           },
           {
             "query": "view=flow",
+            "serves": "/api/usage/flow",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
+            "query": "view=flow-nodes",
             "serves": "/api/usage/flow",
             "required": [
               "from",
@@ -1065,8 +1095,8 @@
         "variants": []
       }
     ],
-    "returned": 85,
-    "available": 85,
+    "returned": 87,
+    "available": 87,
     "offset": 0,
     "complete": true,
     "next_offset": null

@@ -2,11 +2,11 @@
   "capture": {
     "stage": "post_api",
     "complete": false,
-    "service_version": "2026.11.24.816",
-    "run": "20261125T065604Z",
+    "service_version": "2026.11.29.1191",
+    "run": "20261129T174033Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-26",
-    "to": "2026-11-24"
+    "from": "2026-10-31",
+    "to": "2026-11-29"
   },
   "requests": {
     "conversation-bounds": {
@@ -148,7 +148,12 @@
       "returned": 100,
       "available": null,
       "complete": false,
-      "next_offset": null
+      "next_offset": null,
+      "continuation": {
+        "after_generation": 65940,
+        "after_line": 965,
+        "after_block": 0
+      }
     }
   },
   "not_captured": {
@@ -160,7 +165,7 @@
   },
   "conversation-bounds": {
     "claude": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1191",
       "ok": true,
       "rows": [
         {
@@ -177,7 +182,7 @@
       "next_offset": null
     },
     "codex": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1191",
       "ok": true,
       "rows": [
         {
@@ -196,7 +201,7 @@
   },
   "tool-calls": {
     "claude": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1191",
       "ok": true,
       "rows": [
         {
@@ -1809,7 +1814,7 @@
       }
     },
     "codex": {
-      "service_version": "2026.11.24.816",
+      "service_version": "2026.11.29.1191",
       "ok": true,
       "rows": [],
       "returned": 0,
