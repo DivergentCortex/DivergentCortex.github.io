@@ -17,18 +17,18 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const title = run ? run.launch_title : 'Launch'
   const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
   const goLabel = kind === 'advisor' ? 'Go to the fleet in Synapse' : 'Go to ' + (run?.launch_project_slug ?? 'the project') + ' in Synapse'
-  return <Dialog open layout="custom" title={title} className="md-dialog md-dialog--run" onClose={onClose}
+  return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run" onClose={onClose}
     dismissOnBackdrop={false} dismissOnEscape={!l.running}>
       <div className="cortex-dialog-heading">
-        <div className="md-dialog__title md-dialog__title--stack">
+        <div className="cortex-launcher-dialog__title cortex-launcher-dialog__title--stack">
           <span className="cortex-field-label">{kicker}</span>
-          <h2 className="md-display">{title}</h2>
+          <h2 className="cortex-launcher__display">{title}</h2>
         </div>
         <span className={'cortex-badge cortex-tone--' + termTone(run)}>{termState(run)}</span>
       </div>
       <StageList stages={run ? run.stages : []} provider={sel.provider} live />
       <LaunchLog run={run} height="14rem" label="Launch log" />
-      <div className="md-actions md-actions--end">
+      <div className="cortex-launcher-actions cortex-launcher-actions--end">
         {(done || !run) && <Button variant="quiet" size="small" onClick={onClose}>Close · log stays on the page</Button>}
         {ok && <a className="cortex-button" data-slot="button" data-variant="primary" data-size="large" href="../synapse/"><span className="cortex-button__face">{goLabel}</span></a>}
         {failed && <Button variant="consequential" size="small" onClick={onClose}>Back to settings</Button>}

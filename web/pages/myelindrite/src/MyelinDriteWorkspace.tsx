@@ -14,7 +14,6 @@ import { ProgressPanel } from './panels/ProgressPanel'
 import { ReadyPanel } from './panels/ReadyPanel'
 import { SessionHistory } from './panels/SessionHistory'
 import type { CardId } from './data/types'
-import './MyelinDriteWorkspace.css'
 
 const pages = site.pages.filter(page => page.door === 'myelindrite')
 
@@ -25,18 +24,18 @@ export function MyelinDriteWorkspace() {
   const { dlg, setDlg, runOpen, setRunOpen } = launcherState
   return (
     <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={pages} sitePages={site.pages} currentDoor="myelindrite" currentPage="launch" homeHref={site.home} onPage={() => undefined}>
-      <div className="md-workspace" data-screen-label="MyelinDrite">
-        <header className="md-header">
-          <h1 className="md-title">MyelinDrite</h1>
+      <div className="cortex-launcher" data-screen-label="MyelinDrite">
+        <header className="cortex-launcher__header">
+          <h1 className="cortex-launcher__title">MyelinDrite</h1>
           <span className="cortex-field-label">agent launcher</span>
         </header>
         <FleetNow launcherState={launcherState} onHelp={setHelp} />
-        <div className="md-columns">
-          <div className="md-column">
+        <div className="cortex-launcher-columns">
+          <div className="cortex-launcher-column">
             <LaunchCard launcherState={launcherState} onHelp={setHelp} />
             <LaunchLog run={launcherState.run} height="20rem" label="Launch log on the page" showEmpty action={<CardHelpButton card="log" onOpen={setHelp} />} />
           </div>
-          <div className="md-column">
+          <div className="cortex-launcher-column">
             <ReadyPanel launcherState={launcherState} onHelp={setHelp} />
             <InstructionsPanel launcherState={launcherState} onHelp={setHelp} />
             <ProgressPanel launcherState={launcherState} onHelp={setHelp} />

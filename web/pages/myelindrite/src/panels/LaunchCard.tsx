@@ -6,7 +6,6 @@ import type { CardId, Selection } from '../data/types'
 import { CardHelpButton } from './CardHelpButton'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
-import { ProviderIcon } from '@/core/components/icons/VisageIcons'
 import { RecessedWell } from '@/core/components/RecessedWell'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
@@ -62,15 +61,15 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
           <CardHelpButton card="launch" onOpen={onHelp} />
         </div>
       </div>
-      <div className="cortex-card__body md-launch">
+      <div className="cortex-card__body cortex-launcher-form">
         {advisor && (
-          <div className="md-field">
+          <div className="cortex-launcher-field">
             <span className="cortex-field-label">provider</span>
             <span><RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell></span>
-            <ChoiceTiles label="Advisor provider" style={{ '--tile-min': '8rem' } as React.CSSProperties}>
+            <ChoiceTiles label="Advisor provider" density="compact">
               {providerOptions.map(p => (
                 <ChoiceTile key={p.provider_name} label={p.provider_name} meta={p.provider_vendor} selected={sel.provider === p.provider_name} disabled={running}
-                  mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pickProvider(p.provider_name)} />
+                  provider={p.provider_name} onClick={() => pickProvider(p.provider_name)} />
               ))}
             </ChoiceTiles>
           </div>
@@ -91,9 +90,9 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
         )}
         <FactStrip size="compact">
           {selects.map(select => (
-            <label key={select.key} className="md-field">
+            <label key={select.key} className="cortex-launcher-field">
               <span className="cortex-field-label">{select.label}</span>
-              <select className="cortex-select md-select" data-compact="true" name={select.key} value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
+              <select className="cortex-select cortex-launcher-select" data-compact="true" name={select.key} value={sel[select.key]} disabled={select.disabled} aria-label={select.label}
                 onChange={event => update({ [select.key]: event.target.value } as Partial<Selection>)}>
                 {select.options.length === 0 && <option value="">choose a provider first</option>}
                 {select.options.map(option => <option key={option} value={option}>{option}</option>)}
@@ -101,14 +100,14 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
             </label>
           ))}
         </FactStrip>
-        <div className="md-field">
+        <div className="cortex-launcher-field">
           <span className="cortex-field-label">options</span>
           <FactStrip size="roomy">
             {TOGGLES.map(toggle => {
               const on = toggle.key !== 'wsl' && sel[toggle.key]
               const disabled = running || toggle.key === 'wsl' || (!!toggle.claudeOnly && !claude)
               return (
-                <label key={toggle.key} className="cortex-toggle-label md-nowrap" title={toggle.title}>
+                <label key={toggle.key} className="cortex-toggle-label cortex-nowrap" title={toggle.title}>
                   <button type="button" role="switch" className="cortex-toggle" data-state={on ? 'checked' : 'unchecked'} aria-checked={on} aria-label={toggle.label} disabled={disabled}
                     onClick={() => toggle.key !== 'wsl' && update({ [toggle.key]: !sel[toggle.key] } as Partial<Selection>)}>
                     <span className="cortex-toggle__thumb" />

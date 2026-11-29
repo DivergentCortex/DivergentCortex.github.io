@@ -13,20 +13,20 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
   const advisor = launcher.fleet_advisor
   const { running, launchAdvisor } = launcherState
   return (
-    <section aria-label="Fleet now" className="md-section">
-      <div className="md-section__head">
+    <section aria-label="Fleet now" className="cortex-launcher-section">
+      <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Fleet now</h2>
-        <div className="md-section__tags">
+        <div className="cortex-launcher-section__tags">
           <span className="cortex-badge cortex-tone--ok">{FORMAT.count(capturedAgents.returned, 'agent')} captured</span>
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>
       <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning')} data-size="mini" data-attention={advisor ? undefined : ''}>
-        <div className="md-fleet__advisor-row">
-          <div className="md-fleet__advisor-id">
+        <div className="cortex-launcher-fleet__advisor-row">
+          <div className="cortex-launcher-fleet__advisor-id">
             <span className="cortex-tag" data-tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</span>
-            <span className="cortex-agent-tile__light md-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
-            <span className="status-card__value md-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
+            <span className="cortex-agent-tile__light cortex-launcher-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
+            <span className="status-card__value cortex-launcher-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
             <span className="status-card__detail">{advisor ? advisor.provider_name + ' · since ' + advisor.session_started_at : ''}</span>
           </div>
           {!advisor && <Button variant="consequential" size="small" disabled={running} onClick={launchAdvisor}>Launch the advisor</Button>}
@@ -38,7 +38,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
           <div className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
             <span className="cortex-agent-tile__name">{agent.persona}</span>
             <span className="cortex-agent-tile__status"><span className="cortex-agent-tile__light" />{agent.activity}</span>
-            <div className="cortex-agent-tile__meta md-fleet__tile-meta">
+            <div className="cortex-agent-tile__meta cortex-launcher-fleet__tile-meta">
               <span>{agent.model_provider}</span>
               <span>{agent.status} · {agent.first_tool_at ?? 'not reported'}</span>
             </div>

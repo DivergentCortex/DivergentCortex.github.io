@@ -11,16 +11,16 @@ export function InstructionsPanel({ launcherState: { plan }, onHelp }: Instructi
   const parts = activePlan.prompt_parts
   const label = activePlan.prompt_total_size + (activePlan.prompt_over_warning ? ' · over ' : ' · under ') + activePlan.prompt_warning_label
   return (
-    <section aria-label="Composed instructions" className="md-section">
-      <div className="md-section__head">
+    <section aria-label="Composed instructions" className="cortex-launcher-section">
+      <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Instructions</h2>
-        <div className="md-section__tags">
+        <div className="cortex-launcher-section__tags">
           <span className={'cortex-badge cortex-tone--' + (activePlan.prompt_over_warning ? 'warning' : 'ok')}>{label}</span>
           <CardHelpButton card="instructions" onOpen={onHelp} />
         </div>
       </div>
       <div className="cortex-share">
-        <div className="cortex-share__bar md-share-bar" role="img" aria-label={activePlan.prompt_share_label}>
+        <div className="cortex-share__bar cortex-launcher-share-bar" role="img" aria-label={activePlan.prompt_share_label}>
           {parts.map(part => <span key={part.part_slot} className="cortex-share__part" data-slot={part.part_slot} style={{ flexGrow: part.part_bytes }} />)}
         </div>
         <div className="cortex-share__key">
