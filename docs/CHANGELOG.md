@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1303] - System lights take the served band and the header counts the real alerts
+
+System lights take the served band and the header counts the real alerts
+
+A Foundation health light now takes a served value_state ahead of its tone, so the System summary lights show the band the view serves; open alerts and adapters read critical in the illustrative health fixture, flagged as not yet served by api.health. The header alert chip on every page now reads the same claude-alerts and token-check slices the System page lists and shows the two served counts side by side.
+
 ## [2026.11.29.1302] - One age format, display labels and the card's own row in quota help
 
 One age format, display labels and the card's own row in quota help

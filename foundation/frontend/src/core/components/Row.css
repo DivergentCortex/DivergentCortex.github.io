@@ -85,9 +85,15 @@
 .cortex-health[data-tone="warning"] { --health-hue: var(--cortex-status-warning); }
 .cortex-health[data-tone="critical"] { --health-hue: var(--cortex-status-critical); }
 .cortex-health[data-tone="quiet"] { --health-hue: var(--cortex-steel); }
+/* A served ValueState outranks the tone, so the light always shows the band the view served. */
+.cortex-health[data-value-state="ready"], .cortex-health[data-value-state="good"] { --health-hue: var(--cortex-status-ok); }
+.cortex-health[data-value-state="warning"] { --health-hue: var(--cortex-status-warning); }
+.cortex-health[data-value-state="critical"] { --health-hue: var(--cortex-status-critical); }
+.cortex-health[data-value-state="info"], .cortex-health[data-value-state="missing"] { --health-hue: var(--cortex-steel); }
 .cortex-health__top { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); min-height: 0; }
 .cortex-health__light { flex: none; width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; background: var(--health-hue); box-shadow: 0 0 10px var(--health-hue), 0 0 2px var(--health-hue); }
-.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s var(--cortex-ease-breathe) infinite; }
+.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light,
+.cortex-health[data-value-state="warning"] .cortex-health__light, .cortex-health[data-value-state="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s var(--cortex-ease-breathe) infinite; }
 .cortex-health__label { display: block; flex: 1 1 auto; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel-bright); }
 .cortex-health__value { display: block; font-family: var(--cortex-font-display); font-size: 1.5rem; line-height: 1.25; color: var(--health-hue); }
 .cortex-health__note { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel); }

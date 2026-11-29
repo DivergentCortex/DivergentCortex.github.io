@@ -128,7 +128,12 @@ export function PalimpsestWorkspace() {
   const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
   const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null
   const headerStatus = `${health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED}${illustrative ? ' · illustrative data' : ''}`
-  const openAlertsText = tokenAlertEnvelope?.available != null ? String(tokenAlertEnvelope.available) : NOT_REPORTED
+  const claudeAlertEnvelope = apiData['claude-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
+  // The same two served counts the System page lists, side by side; nothing is added up here.
+  const openAlertsText = [
+    claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : `${NOT_REPORTED} claude`,
+    tokenAlertEnvelope?.available != null ? `${formatCount(tokenAlertEnvelope.available)} token-check` : `${NOT_REPORTED} token-check`,
+  ].join(' · ')
 
   return (
     <SiteShell siteName={site.site.name} doors={siteDoors} pages={palimpsestPages} sitePages={site.pages}
@@ -141,7 +146,7 @@ export function PalimpsestWorkspace() {
           )}
           <StatusStrip actions={
             <Button variant="consequential" size="small" data-align="end" onClick={() => selectArea('system')}>
-              ▲ {openAlertsText} open alerts
+              ▲ open alerts {openAlertsText}
             </Button>
           }>
             <RecessedWell
