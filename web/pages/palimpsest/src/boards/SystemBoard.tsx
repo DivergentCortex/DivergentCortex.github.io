@@ -6,7 +6,7 @@ import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { formatAge, formatCount, formatLabel, NOT_REPORTED, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { PageHeader } from '@/core/components/PageHeader'
 import type { CaptureEnvelope, ChartOrModalSpec, ClaudeAlertRow, ComponentHealthRow, HealthCapture, TileItem, TokenCheckAlertRow } from '../data/types'
 
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}

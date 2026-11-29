@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1274] - Palimpsest pages use the Foundation page header
+
+Palimpsest pages use the Foundation page header
+
+Usage, Quotas, Pipeline and System now draw their title and intro with Foundation `PageHeader`, as Archive already did, and Palimpsest's own `PageHeader.tsx` (inline styles matching Foundation's) is removed. No visual change.
+
 ## [2026.11.29.1273] - Take the white film off data cards and let their charts fill the card
 
 Take the white film off data cards and let their charts fill the card

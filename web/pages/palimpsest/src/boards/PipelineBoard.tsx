@@ -10,7 +10,7 @@ import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { formatAge, formatCount, formatLabel, NOT_REPORTED, PAL, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { PageHeader } from '@/core/components/PageHeader'
 import type {
   AdapterStatusRow,
   CaptureEnvelope,

@@ -9,7 +9,7 @@ import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
 import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { PageHeader } from '@/core/components/PageHeader'
 import type {
   CapForensicsDailyRow,
   CapForensicsIntervalRow,
