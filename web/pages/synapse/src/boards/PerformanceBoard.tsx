@@ -1,15 +1,16 @@
 import type { CSSProperties } from 'react'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { ProviderIcon, StatusIcon, UtilityIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { StatusIcon, UtilityIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { postApiCaptures } from '../data/postApi'
 import { capturedSlice } from '../data/slices'
 import { formatCount } from '../format/count'
 import { formatDuration } from '../format/duration'
-import { NOT_REPORTED_TEXT, bandTone, providerIconKey } from '../format/stateTone'
+import { NOT_REPORTED_TEXT, bandTone } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { leaderboardColumns, performanceCards } from '../icons/glyphs'
 import { UnservedState } from '../states/UnservedState'
-import { providerColor } from '../threads/threadAppearance'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 
 interface Score {
   agent_persona: string | null
@@ -62,15 +63,13 @@ function ColumnHeader({ column }: { column: (typeof leaderboardColumns)[number] 
 }
 
 function LeaderboardRow({ row }: { row: Score }) {
-  const providerKey = providerIconKey(row.model_provider)
   return <article className="cortex-row cortex-metric-list__row cortex-perf__row" role="row" data-plain="">
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-metric-list__values" style={columns}>
       <RecessedWell tone="quiet" className="cortex-popout__nowrap" role="cell" dataLabel={agentColumn.label}>
-        <span style={{ color: providerColor(row.model_provider) }}>{row.agent_persona ?? NOT_REPORTED_TEXT}</span>
-        {providerKey && <ProviderIcon provider={providerKey} />}
+        <ProviderName provider={row.model_provider}>{row.agent_persona ?? NOT_REPORTED_TEXT}</ProviderName>
       </RecessedWell>
       <RecessedWell tone={row.output_tokens_per_resolved_task === null ? 'quiet' : 'frost'} className="cortex-perf__meter-cell" role="cell" dataLabel={outputColumn.label}>
-        {row.output_per_task_pct_of_max !== null && <span className="cortex-meter" role="meter" aria-label="Output tokens per resolved task" aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.output_per_task_pct_of_max}><span className="cortex-meter__fill" style={{ inlineSize: `${row.output_per_task_pct_of_max}%` }} /></span>}
+        {row.output_per_task_pct_of_max !== null && <Meter percent={row.output_per_task_pct_of_max} label="Output tokens per resolved task" />}
         <span className="cortex-popout__score-value">{formatCount(row.output_tokens_per_resolved_task) ?? NOT_REPORTED_TEXT}</span>
       </RecessedWell>
       <ValueCell column={resolvedColumn} value={partOfTotal(row.tasks_resolved, row.tasks_measured)} tone="violet" />

@@ -35,7 +35,7 @@ function ReviewRecord({ review }: { review: TaskReview }) {
 }
 
 function LedgerFilter({ type, onType }: { type: string; onType: (type: string) => void }) {
-  return <div role="radiogroup" aria-label="Ledger filter" data-segmented="true" className="cortex-radio-group" style={{ flexWrap: 'wrap' }}>
+  return <div role="radiogroup" aria-label="Ledger filter" data-segmented="true" className="cortex-radio-group">
     {[[allLedgerEntries, 'all'], ...ledgerTypes].map(([id, name]) => <label className="cortex-choice" key={id}>
       <button type="button" role="radio" className="cortex-radio" data-state={type === id ? 'checked' : 'unchecked'} aria-checked={type === id} onClick={() => onType(id)}><span className="cortex-radio__indicator" /></button><span>{name}</span>
     </label>)}

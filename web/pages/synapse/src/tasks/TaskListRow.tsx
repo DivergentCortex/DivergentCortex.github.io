@@ -1,6 +1,7 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
 import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import { projectColor, providerColor } from '../threads/threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { TaskRow } from './types'
 import { statusGlyph, statusText, taskLabels } from './taskPresentation'
 
@@ -32,15 +33,14 @@ export function TaskListRow({ task, selected, onToggle, onOpen }: TaskListRowPro
         <span className="cortex-task-board__identity"><span className="cortex-task-board__id">{idLabel}</span><span className="cortex-task-board__title">{task.title}</span></span>
         <span className="cortex-task-board__cell cortex-task-view__status" data-label={taskLabels.status} aria-label={statusText(task.status)} title={statusText(task.status)}>{glyph ? <StatusIcon status={glyph} /> : statusText(task.status)}</span>
         <span className="cortex-task-board__cell" data-label={taskLabels.project} title={task.project_path} style={{ '--cell-tone': projectTone } as CSSProperties}>{task.project_name ?? task.project_path}</span>
-        <span className="cortex-task-board__cell cortex-task-view__owner" data-label={taskLabels.owner} data-unassigned={owner ? undefined : ''}
-          style={task.owner_presentation ? { '--cell-tone': providerColor(task.owner_presentation.provider) } as CSSProperties : undefined}>{owner ?? 'unassigned'}</span>
+        <span className="cortex-task-board__cell cortex-task-view__owner" data-label={taskLabels.owner} data-unassigned={owner ? undefined : ''}>{owner ? <ProviderName provider={task.owner_presentation?.provider}>{owner}</ProviderName> : 'unassigned'}</span>
         <span className="cortex-task-board__cell cortex-task-board__activity" data-label={taskLabels.activity}>{task.last_activity_age}<span className="cortex-task-board__chevron" aria-hidden="true">›</span></span>
       </div>
       <div className="cortex-task-board__context" role="button" tabIndex={0} aria-label={`Open task ${idLabel} context`} onClick={onOpen} onKeyDown={onKey}>
         <span className="cortex-tag" data-tone="violet">Priority {task.priority}</span>
         {task.lane && <span className="cortex-tag" data-tone="frost">{task.lane}</span>}
         {task.milestone && <span className="cortex-tag">{task.milestone}</span>}
-        {task.needs_operator && <span className="cortex-task-board__flag" style={{ '--cell-tone': 'var(--cortex-status-critical-bright)' } as CSSProperties}>operator action</span>}
+        {task.needs_operator && <span className="cortex-task-board__flag" data-tone="critical">operator action</span>}
         {task.age_severity_label && <span className="cortex-task-board__flag" data-severity={task.age_severity} title={`Age severity: ${task.age_severity_label}`}>{task.age_severity_label}</span>}
         {task.review_attempts !== 0 && <span className="cortex-task-board__flag">review attempts {task.review_attempts}</span>}
       </div>

@@ -7,7 +7,7 @@ import { readProjectDisplayName } from '../data/postApi'
 import { NOT_REPORTED_TEXT } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { UnservedState } from '../states/UnservedState'
-import { projectColor } from '../threads/threadAppearance'
+import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readFleetDecisions } from './readers/fleetDecisionsReader'
 import type { FleetDecision } from './types'
 import { FactStrip } from '@/core/layout/FactStrip'
@@ -43,7 +43,7 @@ function DecisionRow({ decision, open, onToggle }: { decision: FleetDecision; op
         <RecessedWell tone="quiet" utilityIcon="agent">{decision.author_id ?? NOT_REPORTED_TEXT}</RecessedWell>
         <RecessedWell tone="quiet" utilityIcon="history">{decision.created_at ?? NOT_REPORTED_TEXT}</RecessedWell>
         <RecessedWell tone="quiet">
-          <span className="cortex-overview__swatch" style={{ '--swatch': projectColor(display_name) } as CSSProperties} />
+          <ProjectSwatch project={display_name} />
           <span>{display_name ?? decision.project_path ?? NOT_REPORTED_TEXT}</span>
         </RecessedWell>
       </div>

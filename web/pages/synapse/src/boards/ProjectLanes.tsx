@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import type { ThreadMessage } from '../threads/ThreadMessages'
-import { providerColor } from '../threads/threadAppearance'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import { messageViewKey, type MessageViews } from '../data/messageViews'
 import type { ProjectRow } from '../data/activeProjects'
 import { rosterViewKey, type RosterViews } from '../data/rosterViews'
@@ -18,7 +18,7 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
         <header className="cortex-lane__header"><div><h2 title={project.project_path}>{project.display_name}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>seats: {project.seats}</span></header>
         <div className="cortex-lane__agents">
           {roster === undefined && <p>No working-agent response is supplied for this project.</p>}
-          {roster?.groups.map(group => group.items.map(agent => <button key={agent.agent_id} type="button" className="cortex-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><span style={{ color: providerColor(agent.model_provider) }}>{agent.display_name ?? agent.agent_id}</span><span>{agent.activity ?? 'Not reported'}</span></button>))}
+          {roster?.groups.map(group => group.items.map(agent => <button key={agent.agent_id} type="button" className="cortex-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><ProviderName provider={agent.model_provider}>{agent.display_name ?? agent.agent_id}</ProviderName><span>{agent.activity ?? 'Not reported'}</span></button>))}
         </div>
         <div className="cortex-lane__messages">
           {messages === undefined && <p>No messages response is supplied for this project.</p>}

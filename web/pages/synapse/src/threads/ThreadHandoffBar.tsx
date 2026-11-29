@@ -54,7 +54,7 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, count
     }
   }
   return <>
-    <Well className="cortex-handoff" style={{ padding: 'var(--cortex-space-sm)' }} aria-label="Hand-off to advisor">
+    <Well className="cortex-handoff" aria-label="Hand-off to advisor">
       <div className="cortex-handoff__actions">
         <Button variant="quiet" size="small" disabled={!unsent.size} onClick={() => void copy(rowsOf(unsent), 'Copy unsent')}>Copy unsent · {counts.unsent ?? NOT_REPORTED}</Button>
         <Button variant="quiet" size="small" disabled={!staged.size} onClick={() => void copy(rowsOf(staged), 'Copy selected')}>Copy selected · {staged.size}</Button>
