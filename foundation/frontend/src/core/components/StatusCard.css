@@ -94,14 +94,14 @@
    --status-accent paints a 2px identity edge (seat or project colour), never status. */
 .status-card[data-size='compact'] .status-card__value { font-size: var(--cortex-text-heading); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-card[data-size='compact'] { box-shadow: inset var(--cortex-stripe) 0 0 var(--status-accent, transparent), var(--cortex-panel-depth); }
-.status-card[data-size='compact'] .status-card__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-card[data-size='compact'] .status-card__label { overflow-wrap: break-word; min-width: 0; }
 
 /* Proposed (handoff): a mini status card for an at-a-glance overview (agents online). Name in the body size, one detail line, identity
    edge from --status-accent. A card that needs the operator (no fleet advisor) takes data-attention: it pulses in its own status light and
    carries the action that resolves it. The pulse stops under reduced motion and leaves a static glow. */
 .status-card[data-size='mini'] { padding: var(--cortex-space-sm) var(--cortex-space-md); gap: var(--cortex-stripe); box-shadow: inset var(--cortex-stripe) 0 0 var(--status-accent, transparent), var(--cortex-panel-depth); }
 .status-card[data-size='mini'] .status-card__value { font-size: var(--cortex-text-body); line-height: 1.3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.status-card[data-size='mini'] .status-card__detail { min-width: 0; font-size: var(--cortex-text-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-card[data-size='mini'] .status-card__detail { overflow-wrap: break-word; min-width: 0; font-size: var(--cortex-text-label); }
 .status-card[data-attention] { --attention: var(--status-chip-fg); box-shadow: inset var(--cortex-stripe) 0 0 var(--attention), 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--attention) 40%, transparent), var(--cortex-panel-depth); }
 .status-card[data-attention] .status-card__detail { white-space: normal; overflow: visible; text-overflow: clip; color: var(--cortex-text-primary); }
 @media (prefers-reduced-motion: no-preference) {
@@ -117,8 +117,8 @@
    idle amber filled, stalling amber triangle, stuck red diamond, offline open ring. */
 .cortex-agent-tile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'seat name status' 'seat meta badge'; align-items: center; gap: var(--cortex-stripe) var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-sm) var(--cortex-space-sm); border: var(--cortex-hairline) solid var(--cortex-cold-slate); border-radius: var(--cortex-radius-md); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); min-width: 0; }
 .cortex-agent-tile__seat { grid-area: seat; display: grid; place-content: center; width: calc(var(--cortex-space-lg) + var(--cortex-space-xs)); height: calc(var(--cortex-space-lg) + var(--cortex-space-xs)); border-radius: var(--cortex-radius-sm); background: color-mix(in srgb, var(--seat, var(--cortex-steel-bright)) 22%, var(--cortex-void)); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--seat, var(--cortex-steel-bright)) 60%, transparent); color: var(--seat, var(--cortex-steel-bright)); font: 500 var(--cortex-text-data) / 1 var(--cortex-font-mono); }
-.cortex-agent-tile__name { grid-area: name; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
-.cortex-agent-tile__meta { grid-area: meta; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-agent-tile__name { overflow-wrap: break-word; grid-area: name; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
+.cortex-agent-tile__meta { overflow-wrap: break-word; grid-area: meta; min-width: 0; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-agent-tile__status { grid-area: status; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); justify-self: end; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--light, var(--cortex-steel)); white-space: nowrap; }
 .cortex-agent-tile .cortex-badge { grid-area: badge; }
 .cortex-agent-tile__light { --light: var(--cortex-steel); display: inline-block; flex: none; width: var(--cortex-space-sm); height: var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); background: var(--light); box-shadow: 0 0 var(--cortex-glow-compact) color-mix(in srgb, var(--light) 70%, transparent); }

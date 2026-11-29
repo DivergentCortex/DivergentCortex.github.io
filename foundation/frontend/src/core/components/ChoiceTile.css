@@ -5,8 +5,8 @@
 .cortex-choice-tile[data-plain] { grid-template-columns: minmax(0, 1fr); padding-inline-start: var(--cortex-space-md); }
 .cortex-choice-tile__icon { grid-row: span 2; width: calc(var(--cortex-space-lg) + var(--cortex-space-sm)); height: calc(var(--cortex-space-lg) + var(--cortex-space-sm)); border-radius: var(--cortex-radius-sm); object-fit: cover; }
 .cortex-choice-tile__swatch { grid-row: span 2; width: var(--cortex-space-sm); height: 100%; min-height: var(--cortex-space-lg); border-radius: var(--cortex-radius-sm); background: var(--tile-swatch, var(--cortex-steel-bright)); box-shadow: 0 0 var(--cortex-glow-compact) var(--tile-swatch, transparent); }
-.cortex-choice-tile__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
-.cortex-choice-tile__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel); }
+.cortex-choice-tile__name { overflow-wrap: break-word; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
+.cortex-choice-tile__meta { overflow-wrap: break-word; min-width: 0; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel); }
 .cortex-choice-tile:hover:not(:disabled) { background: var(--cortex-surface-elevated); border-color: var(--cortex-steel); }
 .cortex-choice-tile[aria-pressed='true'] { background: var(--cortex-threshold-deep); border-color: var(--cortex-threshold-luminous); box-shadow: var(--cortex-control-bevel), 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest); }
 .cortex-choice-tile[aria-pressed='true'] .cortex-choice-tile__meta { color: var(--cortex-threshold-bloom); }
@@ -71,8 +71,8 @@
 .cortex-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--cortex-space-sm); margin: 0; padding: 0; list-style: none; }
 .cortex-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--cortex-stripe) var(--cortex-space-sm); align-items: center; width: 100%; min-height: calc(var(--cortex-control-height) * 2); padding: var(--cortex-space-sm) var(--cortex-space-md); border: var(--cortex-hairline) solid var(--cortex-control-edge); border-radius: var(--cortex-radius-md); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); color: var(--cortex-steel-bright); text-align: left; font: inherit; cursor: pointer; }
 .cortex-step__n { grid-row: span 3; display: grid; place-content: center; width: var(--cortex-space-lg); height: var(--cortex-space-lg); border-radius: var(--cortex-radius-pill); border: var(--cortex-hairline) solid var(--cortex-control-edge); font: var(--cortex-text-label) / 1 var(--cortex-font-mono); color: var(--cortex-steel); }
-.cortex-step__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-weight-regular) var(--cortex-text-heading) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-steel); }
-.cortex-step__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-step__value { overflow-wrap: break-word; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-heading) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-steel); }
+.cortex-step__meta { overflow-wrap: break-word; min-width: 0; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-step:hover:not(:disabled) { background: var(--cortex-surface-elevated); border-color: var(--cortex-steel); }
 .cortex-step[data-state='done'] .cortex-step__value { color: var(--cortex-text-primary); }
 .cortex-step[data-state='done'] .cortex-step__n { border-color: var(--cortex-status-ok); background: var(--cortex-status-ok-deep); color: var(--cortex-status-ok); }
@@ -102,3 +102,10 @@
 /* Proposed (handoff): a stepper holds its steps on one row. Steps share the width equally; the row scrolls sideways only when it truly cannot fit. */
 .cortex-readiness { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); overflow-x: auto; }
 .cortex-readiness__name { font-size: var(--cortex-text-data); line-height: 1.25; }
+/* The tile body holds the name in full, then its meta and example marker as recessed wells, each as wide as its words.
+   Artwork and swatch sit beside the body at its top, so a tile with artwork and one without line their wells up the same way. */
+.cortex-choice-tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
+.cortex-choice-tile__wells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); }
+.cortex-choice-tile:has(.cortex-choice-tile__body) > :is(.cortex-choice-tile__icon, .cortex-choice-tile__swatch) { grid-row: auto; }
+.cortex-choice-tile:has(.cortex-choice-tile__body) > .cortex-choice-tile__icon { align-self: start; }
+.cortex-choice-tile:has(.cortex-choice-tile__body) { align-items: stretch; }

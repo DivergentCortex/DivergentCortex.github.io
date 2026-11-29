@@ -641,7 +641,7 @@ Chart sections expose the shared environment; dialogs, menus and other focused t
 
 **Controls are never bare text.** (A2.) Unchosen segmented options and off chips sit on the control face with a bevel; chosen and on are raised into Deep Cortex with a violet underline. Native selects show a caret and open a dark list (`color-scheme: dark`, A4). Tick boxes are 16px with a Control Edge. A link styled as a button keeps the button look with no underline.
 
-**Choice tiles.** (A5.) A large pressable key for choosing one of a set: optional icon or identity swatch, a display-face name and a mono meta line. Off is the control face; on is Deep Cortex with a Luminous edge and compact glow.
+**Choice tiles.** (A5.) A large pressable key for choosing one of a set: optional icon or identity swatch, a display-face name and a mono meta line. The name wraps and is never cut short. The meta line and the example marker are recessed wells under the name, each as wide as its words: a count takes the violet tone, other meta the quiet tone, and the example marker the warning tone with the attention icon. Artwork or a swatch sits beside them, so tiles with and without artwork line up the same way. Pages use Foundation `ChoiceTile` and `ChoiceTiles` rather than writing the tile markup. Off is the control face; on is Deep Cortex with a Luminous edge and compact glow.
 
 **Choosing in steps.** (A5b.) Related choices are numbered step buttons showing the current choice; each opens a dialog of choice tiles and picking one closes it. On first use the next unchosen step opens by itself; any step can be changed later without resetting the others, and Launch stays available whenever nothing is blocked.
 
@@ -801,6 +801,8 @@ Every piece of text on a screen is one of two things:
 2. **An indicator** — carries state through colour, icon, light or shape: StatusPill, HealthLight, coloured metric value, range chip.
 
 Not allowed: free-floating labels, dates, counts or values in plain body colour with no affordance. Examples fixed by this rule: the range readout ("Oct 30 – Nov 12, 2026 · 14 days") becomes a range indicator chip; metric tile values take the semantic colour of what they measure (cost, tokens, events, savings) from `foundation/frontend/src/core/theme/tokens.css`, following the core value-tone mapping above. Page titles and one-line page descriptions are the only exempt prose.
+
+**Text shows in full (operator, Nov 29).** A name, label or meta line on a tile, card or picker is never cut short with an ellipsis. It wraps inside its tile, breaking a long unbroken word only when it has to. The Foundation choice tile, step button, agent tile, fleet card, fleet detail, skill delivery row, watch project row and the compact and mini status card labels follow this rule. The specified exceptions stand: a message row's marked meta items, and a body clamped to a set number of lines with a control that opens it in full.
 
 ## A15 — Every data card explains its numbers (operator rule, Nov 18)
 

@@ -4,9 +4,10 @@ import { FORMAT } from '../format/format'
 import { providerByName, type Launcher } from '../launcher/useLauncher'
 import type { DialogStep } from '../data/types'
 import { Dialog } from '@/core/components/Dialog'
-import { ChoiceTileArtwork } from '@/core/components/ChoiceTile'
+import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
+import type { WellTone } from '@/core/components/RecessedWell'
 
-interface Tile { key: string; label: string; meta: string; on: boolean; icon?: string; swatch?: string; plain?: boolean }
+interface Tile { key: string; label: string; meta: string; metaTone?: WellTone; on: boolean; icon?: string; swatch?: string }
 
 interface ChoiceDialogProps { step: Exclude<DialogStep, null>; launcherState: Launcher; onClose: () => void }
 
@@ -21,16 +22,16 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
   const { sel, plan } = l
   if (step === 'project') {
     return launcher.projects.map(p => ({ key: p.project_slug, label: p.project_slug, meta: p.roster_count ? FORMAT.count(p.roster_count, 'agent') : 'any agent',
-      on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined, plain: !p.project_icon_present }))
+      metaTone: p.roster_count ? 'violet' : 'quiet', on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined }))
   }
   if (step === 'agent') {
     const choices = plan && 'agent_choices' in plan ? plan.agent_choices : []
     return choices.map(c => ({ key: c.agent_choice, label: c.agent_choice_kind === 'roster' ? 'All project agents' : agentPersona(c.agent_choice),
-      meta: c.agent_choice_kind === 'roster' ? (c.agent_choice_meta_count != null ? FORMAT.count(c.agent_choice_meta_count, 'agent') : 'not reported') : agentPlugin(c.agent_choice), on: sel.agent === c.agent_choice, plain: true }))
+      meta: c.agent_choice_kind === 'roster' ? (c.agent_choice_meta_count != null ? FORMAT.count(c.agent_choice_meta_count, 'agent') : 'not reported') : agentPlugin(c.agent_choice), metaTone: c.agent_choice_kind === 'roster' && c.agent_choice_meta_count != null ? 'violet' : 'quiet', on: sel.agent === c.agent_choice }))
   }
   if (step === 'model') {
     const p = providerByName(sel.provider)
-    return (p ? p.models : []).map(m => ({ key: m, label: m, meta: m === p?.advisor_default_model ? 'advisor default · top model' : m === p?.agent_default_model ? 'agent default' : p?.provider_name ?? '', on: sel.model === m, plain: true }))
+    return (p ? p.models : []).map(m => ({ key: m, label: m, meta: m === p?.advisor_default_model ? 'advisor default · top model' : m === p?.agent_default_model ? 'agent default' : p?.provider_name ?? '', on: sel.model === m }))
   }
   return launcher.providers.map(p => ({ key: p.provider_name, label: p.provider_name, meta: p.provider_vendor, on: sel.provider === p.provider_name, swatch: FORMAT.seat(p.provider_name) }))
 }
@@ -49,16 +50,11 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
         </div>
         <Button variant="quiet" size="small" onClick={() => { l.setFromCard(false); onClose() }}>Close</Button>
       </div>
-      <div className="cortex-choice-tiles md-tiles" role="group" aria-label={title} style={{ '--tile-min': step === 'provider' ? '9rem' : '11rem' } as React.CSSProperties}>
+      <ChoiceTiles label={title} className="md-tiles" style={{ '--tile-min': step === 'provider' ? '9rem' : '11rem' } as React.CSSProperties}>
         {tiles.map(tile => (
-          <button key={tile.key} type="button" className="cortex-choice-tile" data-plain={tile.plain ? '' : undefined} aria-pressed={tile.on} onClick={() => l.pick(step, tile.key)}>
-            {tile.icon && <ChoiceTileArtwork image={tile.icon} />}
-            {tile.swatch && <span className="cortex-choice-tile__swatch" style={{ '--tile-swatch': tile.swatch } as React.CSSProperties} />}
-            <span className="cortex-choice-tile__name">{tile.label}</span>
-            <span className="cortex-choice-tile__meta">{tile.meta}</span>
-            <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
-          </button>
+          <ChoiceTile key={tile.key} label={tile.label} meta={tile.meta} metaTone={tile.metaTone} selected={tile.on} artwork={tile.icon} swatch={tile.swatch}
+            example="Example inputs, not live" onClick={() => l.pick(step, tile.key)} />
         ))}
-      </div>
+      </ChoiceTiles>
   </Dialog>
 }
