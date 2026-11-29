@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1293] - MyelinDrite launch controls use Foundation components
+
+MyelinDrite launch controls use Foundation components
+
+The model, effort and execution mode pickers on the launch card are Foundation Select, and the launch options are Foundation Toggle, each keeping its hover note. Launcher.css sizes the Foundation select inside a launcher field.
+
 ## [2026.11.29.1292] - Synapse task controls use Foundation components
 
 Synapse task controls use Foundation components
