@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { fieldLabel, isRelabelled } from '../data/fieldLabels'
 import { Button } from './Button'
 import { useModalLayer } from './useModalLayer'
 import './SourceDialog.css'
@@ -202,7 +203,7 @@ export function SourceDialog(props: SourceDialogProps) {
                   <tbody>
                     {fields.map(field => (
                       <tr key={field.name}>
-                        <td data-cell="field"><span className="cortex-badge cortex-tone--violet cortex-source__name">{field.name}</span></td>
+                        <td data-cell="field">{isRelabelled(field.name) && <span className="cortex-source__label-name">{fieldLabel(field.name)}</span>}<span className="cortex-badge cortex-tone--violet cortex-source__name">{field.name}</span></td>
                         <td data-cell="meaning" className="cortex-source__meaning">{field.meaning}</td>
                         {served && (
                           <td data-cell="value">
