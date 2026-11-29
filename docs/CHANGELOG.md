@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1304] - Card bar charts show their numbers and full names
+
+Card bar charts show their numbers and full names
+
+Small bar charts on Foundation data cards print each bar's served value beside it, and card charts take the pointer again, so hovering a bar shows its full name and value. This fixes the unlabelled MCP server bars on the Claude /usage report card.
+
 ## [2026.11.29.1303] - System lights take the served band and the header counts the real alerts
 
 System lights take the served band and the header counts the real alerts
