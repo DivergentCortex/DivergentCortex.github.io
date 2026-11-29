@@ -15,7 +15,8 @@
     "portal": { "dir": "web/pages/portal", "output_dir": "dist", "version": "web/pages/portal/dist/version.json" },
     "palimpsest": { "dir": "web/pages/palimpsest", "output_dir": "dist", "version": "web/pages/palimpsest/dist/version.json" },
     "synapse": { "dir": "web/pages/synapse", "output_dir": "dist", "version": "web/pages/synapse/dist/version.json" },
-    "myelindrite": { "dir": "web/pages/myelindrite", "output_dir": "dist", "version": "web/pages/myelindrite/dist/version.json" }
+    "myelindrite": { "dir": "web/pages/myelindrite", "output_dir": "dist", "version": "web/pages/myelindrite/dist/version.json" },
+    "telemetry": { "dir": "web/pages/telemetry", "output_dir": "dist", "version": "web/pages/telemetry/dist/version.json" }
   },
   "pages": {
     "palimpsest": {
@@ -217,6 +218,38 @@
       "post_api": "web/pages/myelindrite/config/data/post_api/",
       "data": {
         "agents": "web/pages/myelindrite/config/agents.json"
+      }
+    },
+    "telemetry": {
+      "dir": "web/pages/telemetry/",
+      "strings": "web/pages/telemetry/config/page-text.json",
+      "help": "web/pages/telemetry/config/help.config.json",
+      "client_log": "web/pages/telemetry/config/client-log.json",
+      "data": {
+        "overview": "web/pages/telemetry/config/overview.json",
+        "thermals": "web/pages/telemetry/config/thermals.json",
+        "processes": "web/pages/telemetry/config/processes.json",
+        "lab": "web/pages/telemetry/config/lab.json"
+      },
+      "captures": {
+        "summary": ["overview", "summary"],
+        "runtimes": ["overview", "runtimes"],
+        "cpu": ["overview", "cpu"],
+        "cpu_threads": ["overview", "cpu_threads"],
+        "gpu": ["overview", "gpu"],
+        "vram": ["overview", "vram"],
+        "vram_processes": ["overview", "vram_processes"],
+        "memory": ["overview", "memory"],
+        "memory_processes": ["overview", "memory_processes"],
+        "bottleneck": ["overview", "bottleneck"],
+        "history": ["overview", "history"],
+        "sensors": ["thermals", "sensors"],
+        "fans": ["thermals", "fans"],
+        "fan_history": ["thermals", "fan_history"],
+        "top_cpu": ["processes", "top_cpu"],
+        "gpu_processes": ["processes", "gpu_processes"],
+        "llama_server": ["lab", "llama_server"],
+        "models": ["lab", "models"]
       }
     },
     "axon": {

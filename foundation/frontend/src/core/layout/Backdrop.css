@@ -11,6 +11,7 @@
 .cortex-backdrop[data-light='frost'] { --backdrop-light: var(--cortex-door-light-frost); }
 .cortex-backdrop[data-light='verdant'] { --backdrop-light: var(--cortex-door-light-verdant); }
 .cortex-backdrop[data-light='sodium'] { --backdrop-light: var(--cortex-door-light-sodium); }
+.cortex-backdrop[data-light='nebula'] { --backdrop-light: var(--cortex-door-light-nebula); }
 
 .cortex-backdrop__atmosphere {
   position: absolute;
