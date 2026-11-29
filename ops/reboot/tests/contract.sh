@@ -57,8 +57,9 @@ receipts="$repo/.runtime/reboot/receipts"
 record="$repo/.runtime/reboot/build-record.json"
 
 # Cases 6 to 9 add one byte to a Synapse data file and take it off again; an interrupted test still takes it off.
-served_only="$repo/web/pages/synapse/config/data/post_api/sessions.json"
-compiled="$repo/web/pages/synapse/config/data/post_api/fleet.json"
+synapse_post_api="$repo/$(jq -r '.pages.synapse.post_api' "$repo/config/paths.json")"
+served_only="${synapse_post_api%/}/sessions.json"
+compiled="${synapse_post_api%/}/fleet.json"
 touch_data() { stat -c %s "$1" >"$work/$(basename "$1").size"; printf '\n' >>"$1"; }
 restore_data() {
   local size_file="$work/$(basename "$1").size"

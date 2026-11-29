@@ -89,7 +89,13 @@
         "claude-alerts": ["cli", "alerts", "claude"],
         "engine-commands": ["operations", "engine-commands"],
         "source-file-changes": ["operations", "source-file-changes"],
-        "source-keys": ["operations", "source-keys"]
+        "source-keys": ["operations", "source-keys"],
+        "sweeps-summary": ["operations", "sweeps-summary"],
+        "ingest-failures-summary": ["operations", "ingest-failures-summary"],
+        "audit-session-agent-binding": ["operations", "audit-session-agent-binding"],
+        "audit-session-agent-binding-totals": ["operations", "audit-session-agent-binding-totals"],
+        "audit-title-coverage": ["operations", "audit-title-coverage"],
+        "audit-subagent-metadata": ["operations", "audit-subagent-metadata"]
       }
     },
     "synapse": {
