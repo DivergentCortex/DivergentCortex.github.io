@@ -3,7 +3,8 @@ import { StatusIcon, UtilityIcon, type StatusKey } from './icons/VisageIcons'
 import './DataSurfaces.css'
 
 export type WellTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
-export type ValueState = 'info' | 'good' | 'warning' | 'critical' | 'missing'
+/** A served state. ready is fully available, such as an unused quota; good is fine; warning is close to a limit; critical is at or past it. */
+export type ValueState = 'info' | 'ready' | 'good' | 'warning' | 'critical' | 'missing'
 
 export interface RecessedWellProps {
   tone?: WellTone
@@ -54,7 +55,7 @@ export function RecessedWell({
   const valueState = missingValue ? 'missing' : suppliedValueState
   const tipId = useId()
   const classes = ['cortex-metric-pill', `cortex-tone--${tone}`, className].filter(Boolean).join(' ')
-  const stateIcons: Partial<Record<ValueState, StatusKey>> = { good: 'completed', warning: 'attention', critical: 'blocked' }
+  const stateIcons: Partial<Record<ValueState, StatusKey>> = { ready: 'completed', good: 'completed', warning: 'attention', critical: 'blocked' }
   const effectiveIcon = valueState ? stateIcons[valueState] : statusIcon
   const glyph = effectiveIcon
     ? <span aria-hidden="true"><StatusIcon status={effectiveIcon} size={iconSize} /></span>

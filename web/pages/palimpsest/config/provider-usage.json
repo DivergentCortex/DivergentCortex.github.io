@@ -334,7 +334,7 @@
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "good"
+          "value_state": "ready"
         },
         {
           "provider": "antigravity",
@@ -356,7 +356,7 @@
           "is_primary_bucket": true,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "critical"
+          "value_state": "warning"
         },
         {
           "provider": "antigravity",
@@ -378,7 +378,7 @@
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "good"
+          "value_state": "missing"
         },
         {
           "provider": "claude",
@@ -488,7 +488,7 @@
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
           "provider_primary_assigned": true,
-          "value_state": "good"
+          "value_state": "missing"
         },
         {
           "provider": "deepseek",
@@ -538,7 +538,7 @@
     }
   },
   "illustrative": {
-    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet.",
+    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet (ready unused, good, warning nearly capped, critical capped, missing stale or unread).",
     "slices": [
       "latest"
     ]

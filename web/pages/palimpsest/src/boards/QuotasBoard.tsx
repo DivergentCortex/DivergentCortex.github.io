@@ -434,17 +434,13 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
             providerRows.map((row, idx) => {
               const sv = severityOf(row)
               const edge = sv.f === UNREAD_FILL ? 'color-mix(in srgb, var(--cortex-threshold-luminous) 25%, transparent)' : sv.f
-              const isOk = row.state === 'open' && !row.is_observation_stale
               const seal = row.state ?? NOT_REPORTED
               const bucket = row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED
               return (
                 <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
                   title={row.provider ?? NOT_REPORTED}
-                  status={<RecessedWell tone={isOk ? 'ok' : 'warning'} statusIcon={isOk ? 'working' : 'attention'}
-                    iconSize={12} tooltip={wellTips.status} ariaLabel={`${seal}. ${wellTips.status ?? ''}`}>
-                    <span>{seal}</span>
-                  </RecessedWell>}
+                  statusLabel={`${seal}${row.is_observation_stale && seal !== 'stale' ? ' · stale' : ''}`}
                   onInfo={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
                   onOpen={() => openProviderTable(row)}
                   source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
