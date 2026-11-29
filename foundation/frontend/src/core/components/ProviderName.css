@@ -1,9 +1,9 @@
 .cortex-provider-name { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); min-inline-size: 0; color: var(--provider-ink, inherit); }
 .cortex-provider-name__text { min-inline-size: 0; overflow-wrap: anywhere; }
-.cortex-provider-name[data-live] .cv-icon svg { transform-origin: center; animation: cortex-provider-breathe var(--cortex-motion-breathe) var(--cortex-ease-breathe) infinite; }
+[data-provider-live] .cv-icon svg, .cortex-provider-name[data-live] .cv-icon svg { transform-origin: center; animation: cortex-provider-breathe var(--cortex-motion-breathe) var(--cortex-ease-breathe) infinite; }
 @keyframes cortex-provider-breathe {
   50% { transform: scale(0.86); opacity: 0.78; filter: drop-shadow(0 0 var(--cortex-space-xs) currentColor); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cortex-provider-name[data-live] .cv-icon svg { animation: none; }
+  [data-provider-live] .cv-icon svg, .cortex-provider-name[data-live] .cv-icon svg { animation: none; }
 }

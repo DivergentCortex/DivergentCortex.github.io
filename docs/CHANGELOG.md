@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1282] - MyelinDrite's launcher styles move into Foundation
+
+MyelinDrite's launcher styles move into Foundation
+
+MyelinDrite's own stylesheet is gone. Its workspace, sections, launch form, fleet advisor row and launcher dialogs are Foundation's Launcher.css, and the workspace width, column minimum and run dialog width are Foundation tokens. Choice tiles take a provider key and draw that provider's colour and animated mark themselves, or a project key for the project colour, so the launcher's provider, agent and model tiles no longer pass a colour and icon by hand. The narrow provider tiles use the tile set's compact density, and MyelinDrite's seat colour table is removed.
+
 ## [2026.11.29.1281] - Synapse takes provider and project identity from Foundation
 
 Synapse takes provider and project identity from Foundation

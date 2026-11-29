@@ -5,7 +5,6 @@ import type { DialogStep } from '../data/types'
 import { Dialog, DialogHeading } from '@/core/components/Dialog'
 import { ChoiceTile, ChoiceTileGroup, ChoiceTileSections } from '@/core/components/ChoiceTile'
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { ProviderIcon } from '@/core/components/icons/VisageIcons'
 
 type Step = Exclude<DialogStep, null>
 
@@ -27,7 +26,7 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
       <ChoiceTileGroup key={g.group_label} label={g.group_label} count={g.group_count}>
         {g.group_projects.map(slug => launcher.projects.find(p => p.project_slug === slug)).filter(p => p !== undefined).map(p => (
           <ChoiceTile key={p.project_slug} label={p.project_label} detail={p.project_detail} description={p.project_description} tooltip={p.project_description || undefined}
-            accent={`var(--cortex-project-${p.project_identity})`}
+            project={p.project_identity}
             selected={sel.project === p.project_slug} artwork={p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined} onClick={() => pick(p.project_slug)} />
         ))}
       </ChoiceTileGroup>
@@ -42,7 +41,7 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
           const about = entry?.agent_description ?? ''
           const provider = entry?.agent_provider ?? undefined
           return <ChoiceTile key={c.agent_choice} label={c.agent_choice_label} detail={c.agent_choice_detail} description={about} tooltip={about || undefined}
-            mark={provider ? <ProviderIcon provider={provider} size={28} /> : undefined} accent={provider ? FORMAT.seat(provider) : undefined}
+            provider={provider}
             selected={sel.agent === c.agent_choice} onClick={() => pick(c.agent_choice)} />
         })}
       </ChoiceTileGroup>
@@ -54,14 +53,14 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
     return <ChoiceTileGroup label={p.provider_name} count={p.model_choices.length}>
       {p.model_choices.map(m => (
         <ChoiceTile key={m.model_name} label={m.model_name} detail={m.model_role} selected={sel.model === m.model_name}
-          mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pick(m.model_name)} />
+          provider={p.provider_name} onClick={() => pick(m.model_name)} />
       ))}
     </ChoiceTileGroup>
   }
   return <ChoiceTileGroup label="Providers" count={launcher.providers_count}>
     {launcher.providers.map(p => (
       <ChoiceTile key={p.provider_name} label={p.provider_name} detail={p.provider_detail} selected={sel.provider === p.provider_name}
-        mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pick(p.provider_name)} />
+        provider={p.provider_name} onClick={() => pick(p.provider_name)} />
     ))}
   </ChoiceTileGroup>
 }
@@ -72,7 +71,7 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
   const stepNo = l.advisor ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
   const stepOf = l.advisor ? (l.fromCard ? '2' : '1') : '3'
   const close = () => { l.setFromCard(false); onClose() }
-  return <Dialog open layout="custom" title={title} className="md-dialog md-dialog--choice" onClose={onClose}>
+  return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--choice" onClose={onClose}>
       <DialogHeading eyebrow={`step ${stepNo} of ${stepOf}`} title={title} onClose={close}
         notice={<RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell>} />
       <ChoiceTileSections label={title}><Groups step={step} l={l} /></ChoiceTileSections>

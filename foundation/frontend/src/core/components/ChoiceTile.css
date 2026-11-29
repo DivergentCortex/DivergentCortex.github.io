@@ -127,3 +127,5 @@
 /* Proposed (handoff): a stepper holds its steps on one row. Steps share the width equally; the row scrolls sideways only when it truly cannot fit. */
 .cortex-readiness { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); overflow-x: auto; }
 .cortex-readiness__name { font-size: var(--cortex-text-data); line-height: 1.25; }
+
+.cortex-choice-tiles-scroll[data-density='compact'] { --tile-min: 8rem; }

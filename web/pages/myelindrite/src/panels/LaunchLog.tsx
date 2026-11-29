@@ -10,7 +10,7 @@ export function LaunchLog({ run, height, label, showEmpty = false, action }: Lau
   return (
     <section className="cortex-terminal" aria-label={label} style={{ '--terminal-height': height } as React.CSSProperties}>
       <div className="cortex-terminal__bar">
-        <span className="md-nowrap">{run ? run.log_file : launcher.log_file_today}</span>
+        <span className="cortex-nowrap">{run ? run.log_file : launcher.log_file_today}</span>
         <span className={'cortex-badge cortex-tone--' + termTone(run)}>{logState(run)}</span>
         {action}
       </div>

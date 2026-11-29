@@ -1,6 +1,9 @@
 import { Children, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 import { BalancedCardGrid, BalancedCardGridItem } from '../layout/BalancedCardGrid'
 import { RecessedWell, type WellTone } from './RecessedWell'
+import { ProviderIcon } from './icons/VisageIcons'
+import { providerColor, resolveProvider } from './ProviderName'
+import { projectColor } from './ProjectMark'
 import { Tooltip } from './Tooltip'
 import './ChoiceTile.css'
 
@@ -13,12 +16,14 @@ interface ChoiceTilesProps {
   children: ReactNode
   style?: CSSProperties
   className?: string
+  /** compact tiles start narrower, for short names such as providers. */
+  density?: 'compact'
 }
 
 /** A scrolling set of choice tiles. The scroller takes the overflow, so the grid keeps its natural height and every row is as tall as its tallest tile. */
-export function ChoiceTiles({ label, children, style, className }: ChoiceTilesProps) {
+export function ChoiceTiles({ label, children, style, className, density }: ChoiceTilesProps) {
   return (
-    <div className={['cortex-choice-tiles-scroll', className].filter(Boolean).join(' ')} style={style}>
+    <div className={['cortex-choice-tiles-scroll', className].filter(Boolean).join(' ')} style={style} data-density={density}>
       <div className="cortex-choice-tiles" role="group" aria-label={label}>{children}</div>
     </div>
   )
@@ -64,17 +69,24 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
   mark?: ReactNode
   /** An identity colour for the name, such as a provider's seat colour. Identity only, never state. */
   accent?: string
+  /** A provider name or key: the tile takes that provider's colour and its animated mark. */
+  provider?: string | null
+  /** A project name or identity: the tile name takes that project's colour. */
+  project?: string | null
 }
 
 /** A large pressable key: a mark, the name in full, a plain detail line, its purpose in a recessed well, and the full text on hover. */
-export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, selected, icon, artwork, mark, accent, style, ...props }: ChoiceTileProps) {
+export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, selected, icon, artwork, mark: givenMark, accent: givenAccent, provider, project, style, ...props }: ChoiceTileProps) {
+  const providerKey = resolveProvider(provider)
+  const mark = givenMark ?? (providerKey ? <ProviderIcon provider={providerKey} size={28} /> : undefined)
+  const accent = givenAccent ?? (providerKey ? providerColor(providerKey) ?? undefined : project ? projectColor(project) : undefined)
   const plain = icon === undefined && artwork === undefined && mark === undefined
   const ink = accent === undefined ? style : { ...style, '--choice-tile-ink': accent } as CSSProperties
   const tile = (
     <button {...props} type="button" className="cortex-choice-tile" data-plain={plain || undefined} aria-pressed={selected} style={ink}>
       {icon !== undefined && <img className="cortex-choice-tile__icon" src={icon} alt="" />}
       {artwork !== undefined && <ChoiceTileArtwork image={artwork} />}
-      {mark !== undefined && <span className="cortex-choice-tile__mark">{mark}</span>}
+      {mark !== undefined && <span className="cortex-choice-tile__mark" data-provider-live={providerKey && givenMark === undefined ? '' : undefined}>{mark}</span>}
       <span className="cortex-choice-tile__body">
         <span className="cortex-choice-tile__name">{label}</span>
         {detail !== undefined && detail !== '' && <span className="cortex-choice-tile__meta">{detail}</span>}
