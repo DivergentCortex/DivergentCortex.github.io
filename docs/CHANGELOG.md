@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1301] - DeepSeek gets its own seat colour token
+
+DeepSeek gets its own seat colour token
+
+Foundation tokens gain --cortex-seat-deepseek, and the DeepSeek provider icon and identity colour read it instead of a hard-coded hex value, like the other four seats.
+
 ## [2026.11.29.1300] - Codex live limits show the wham usage reading
 
 Codex live limits show the wham usage reading
