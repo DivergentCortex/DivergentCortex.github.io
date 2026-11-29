@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1275] - Pipeline, deck sections and served charts use Foundation pieces
+
+Pipeline, deck sections and served charts use Foundation pieces
+
+Foundation gains Page, PageSection and SectionHeader, so every page section heading comes from one piece and one type scale. The Pipeline board is rebuilt from Card, DataCard, PageSection and BalancedCardGrid with no inline styles, and every Palimpsest deck section uses PageSection, which removes the extra indent on Operations evidence. DataCard's expand button is now optional. The served-spec chart wrapper and its option builder move into Foundation as SpecChart, drawn with the bundled ECharts instead of the CDN copy; it fills its well through CSS and redraws on every size change, with hero and modal heights as Foundation tokens.
+
 ## [2026.11.29.1274] - Palimpsest pages use the Foundation page header
 
 Palimpsest pages use the Foundation page header

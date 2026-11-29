@@ -5,8 +5,8 @@ import { Meter } from '../../../../../foundation/frontend/src/core/components/Me
 import { useModalLayer } from '../../../../../foundation/frontend/src/core/components/useModalLayer'
 import { FactStrip } from '@/core/layout/FactStrip'
 import helpConfig from '@palimpsest/help'
-import { CHART_KINDS } from '../controls/chartOptions'
-import { ChartCanvas } from '../controls/ChartCanvas'
+import { CHART_KINDS } from '@/core/charts/spec/specChartOptions'
+import { SpecChart } from '@/core/charts/spec/SpecChart'
 import { CostProviderChart } from '../controls/CostProviderChart'
 import { formatCount, formatLabel, formatSharePercent, NOT_REPORTED } from '../format/format'
 import type { BreakdownRow, ChartOrModalSpec } from '../data/types'
@@ -196,10 +196,10 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
               />
             </div>
           ) : (
-            <ChartCanvas
+            <SpecChart
               spec={spec}
-              mini={false}
-              style={{ flex: 'none', height: spec.height ?? '440px', minWidth: 0 }}
+              size="modal"
+              height={spec.height}
               onPointClick={spec.next ? point => { const next = spec.next?.(point); if (next) onDrill(next) } : undefined}
             />
           ))}

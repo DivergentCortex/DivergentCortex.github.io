@@ -2,7 +2,7 @@ import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardChart, DataCardEvidenceRow, DataCardExample, DataCardNote, DataCardReadingRow, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
-import { ChartCanvas } from './ChartCanvas'
+import { SpecChart } from '@/core/charts/spec/SpecChart'
 import type { TileItem } from '../data/types'
 
 interface DeckDataCardProps {
@@ -60,7 +60,7 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
         )}
       </DataCardReadingRow>
       {tile.plot ?? (tile.hasMini && (
-        <DataCardChart><ChartCanvas spec={tile.spec} mini /></DataCardChart>
+        <DataCardChart><SpecChart spec={tile.spec} mini /></DataCardChart>
       ))}
       {tile.servedNote && <DataCardNote label={tile.servedNote.label}>{tile.servedNote.value}</DataCardNote>}
       {tile.hasNums && (

@@ -1,5 +1,5 @@
-import { formatTokens, MONO, NOT_REPORTED, PAL, T } from '../format/format'
-import type { ChartOrModalSpec } from '../data/types'
+import { CHART_NOT_REPORTED as NOT_REPORTED, formatChartCount as formatTokens, MONO, PAL, T } from './specPalette'
+import type { ChartSpec as ChartOrModalSpec } from './specTypes'
 
 const label = { color: T.steelBright, fontFamily: MONO, fontSize: 12 }
 const axis = {

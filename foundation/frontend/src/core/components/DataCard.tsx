@@ -9,7 +9,8 @@ import './DataCard.css'
 interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
   title: string
   onInfo: () => void
-  onOpen: () => void
+  /** Opens the card's detail. Leave it out for a card with no detail view, and no expand button shows. */
+  onOpen?: () => void
 }
 
 export function DataCard({ title, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
@@ -20,11 +21,13 @@ export function DataCard({ title, onInfo, onOpen, children, 'aria-label': label,
           <CircleHelp aria-hidden="true" />
         </Button>
       </Tooltip>
-      <Tooltip text={`Open ${title}`}>
-        <Button compact iconOnly variant="quiet" aria-label={`Open ${title}`} onClick={onOpen}>
-          <Maximize2 aria-hidden="true" />
-        </Button>
-      </Tooltip>
+      {onOpen && (
+        <Tooltip text={`Open ${title}`}>
+          <Button compact iconOnly variant="quiet" aria-label={`Open ${title}`} onClick={onOpen}>
+            <Maximize2 aria-hidden="true" />
+          </Button>
+        </Tooltip>
+      )}
     </>}>
       {children}
     </Card>
