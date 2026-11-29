@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Contract test for ./reboot.sh, run from the repository root: ops/reboot/tests/contract.sh
 # It runs the real reboot.sh and reboot.json with three stand-ins on PATH: a one-unit systemctl that serves the
-# checkout on 127.0.0.1:4180, an npm that fails every build, and an announcement entry that records the post
-# instead of sending it. Nothing here reaches systemd or Synapse, so its receipts are moved out of
+# checkout on 127.0.0.1:4180, an npm that can fail a build or break its version.json, and an announcement entry
+# that records the post instead of sending it. Nothing here reaches systemd or Synapse, so its receipts are moved out of
 # .runtime/reboot/receipts into the test folder and are never Synapse receipts.
 # Cases: 1 full reboot with an unchanged build; 2 a failed health check posts no success; 3 a failed build
 # leaves every served output byte-identical and touches no unit; 4 a healthy site whose announcement fails exits
-# 3, never 0; 5 a unit that does not come back is named and reported as not running.
+# 3, never 0; 5 a unit that does not come back is named and reported as not running; 6 a change to a data file a
+# page only serves rebuilds nothing; 7 a change to a data file a page compiles rebuilds that page alone; 8 a
+# rebuilt page that fails a check after the restart is rolled back and the site is healthy on the earlier build;
+# 9 a check that fails for a reason outside the build still fails after the rollback, and the run says so.
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 stub="$repo/ops/reboot/tests/stub"
@@ -25,12 +28,25 @@ cp "$stub/myelindrite/synapse/scripts/announce_launch.py" "$work/myelindrite/syn
 ln -s "$(command -v python3)" "$work/myelindrite/synapse/.venv/bin/python3"
 
 export STUB_STATE="$work/state" STUB_UNIT=divergentcortex-site.service STUB_PORT="$port"
+# Failing checks give up after 5 seconds instead of 90, so the failure cases stay short.
+export REBOOT_READY_TIMEOUT_SECONDS=5
 export MYELINDRITE_ROOT="$work/myelindrite" PATH="$stub/bin:$PATH" STUB_REAL_NPM="$(PATH="${PATH#"$stub/bin:"}" command -v npm)"
 receipts="$repo/.runtime/reboot/receipts"
 record="$repo/.runtime/reboot/build-record.json"
 
+# Cases 6 to 9 add one byte to a Synapse data file and take it off again; an interrupted test still takes it off.
+served_only="$repo/web/pages/synapse/config/data/post_api/sessions.json"
+compiled="$repo/web/pages/synapse/config/data/post_api/fleet.json"
+touch_data() { stat -c %s "$1" >"$work/$(basename "$1").size"; printf '\n' >>"$1"; }
+restore_data() {
+  local size_file="$work/$(basename "$1").size"
+  [[ -f "$size_file" ]] || return 0
+  truncate -s "$(cat "$size_file")" "$1" && rm -f "$size_file"
+}
+
 cleanup() {
   [[ -f "$STUB_STATE/pid" ]] && kill "$(cat "$STUB_STATE/pid")" 2>/dev/null || true
+  restore_data "$served_only"; restore_data "$compiled"
   # Case 3 moves the build record aside; an interrupted test still puts it back.
   if [[ -f "$work/build-record.saved" && ! -f "$record" ]]; then cp "$work/build-record.saved" "$record"; fi
   echo "contract: test folder $work"
@@ -109,6 +125,50 @@ check "5 names the unit" grep -q 'FAILED: divergentcortex-site.service did not r
 check "5 reports it not running" grep -q 'divergentcortex-site.service: NOT RUNNING' "$work/5-restart-fails.console"
 check "5 one FAILED post, no success" test "$(jq -s '[.[] | select(.topic == "DivergentCortex.github.io reboot FAILED")] | length' "$STUB_STATE/announcements.jsonl"),$(jq -s '[.[] | select(.topic == "DivergentCortex.github.io reboot")] | length' "$STUB_STATE/announcements.jsonl")" == "1,0"
 cp "$STUB_STATE/announcements.jsonl" "$work/5-restart-fails.posts.jsonl"
+
+posts() { jq -s --arg t "$1" '[.[] | select(.topic == $t)] | length' "$STUB_STATE/announcements.jsonl"; }
+synapse_served() { (cd "$repo/web/pages/synapse/dist" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum); }
+synapse_entry() { jq -c '.builds.synapse' "$record"; }
+
+# 6. A data file Synapse serves but never imports changes: nothing is rebuilt.
+touch_data "$served_only"
+"$repo/reboot.sh" --build-only >"$work/6-served-data.console" 2>&1 || true
+restore_data "$served_only"
+check "6 served-only data rebuilds nothing" grep -q 'rebuilt nothing' "$work/6-served-data.console"
+
+# 7. A data file Synapse compiles in changes: Synapse alone is rebuilt, and the log says a compiled file changed.
+touch_data "$compiled"
+"$repo/reboot.sh" --build-only >"$work/7-compiled-data.console" 2>&1 || true
+restore_data "$compiled"
+check "7 compiled data rebuilds synapse alone" grep -q 'rebuilt synapse; slot' "$work/7-compiled-data.console"
+check "7 reason names a compiled file" grep -q 'build=synapse .*reasons=a compiled file changed' "$repo"/logs/divergentcortex.reboot_*.log
+
+# 8. Taking the byte off makes Synapse stale again. Its new build writes a version.json that is not JSON, so the
+# synapse_build check fails after the restart: the earlier build is put back and the site is healthy on it.
+before_served="$(synapse_served)"
+before_entry="$(synapse_entry)"
+restarts_before="$(wc -l <"$STUB_STATE/restarts")"
+run_case 8-rollback-healthy 1 STUB_SERVE_DIR="$repo" STUB_BREAK_VERSION=synapse || true
+check "8 names the rollback and a healthy site" grep -q 'rolled back synapse to the earlier build and the site is healthy on it' "$work/8-rollback-healthy.console"
+check "8 earlier synapse output served again" test "$before_served" == "$(synapse_served)"
+check "8 failed output kept aside" grep -q 'not json' "$repo/web/pages/synapse/dist.failed/version.json"
+check "8 synapse record entry put back" test "$before_entry" == "$(synapse_entry)"
+check "8 restarted twice" test "$(( $(wc -l <"$STUB_STATE/restarts") - restarts_before ))" -eq 2
+check "8 one FAILED post, no success" test "$(posts 'DivergentCortex.github.io reboot FAILED'),$(posts 'DivergentCortex.github.io reboot')" == "1,0"
+cp "$STUB_STATE/announcements.jsonl" "$work/8-rollback-healthy.posts.jsonl"
+
+# 9. Synapse is still stale and builds cleanly, but the site serves an empty folder: the rollback cannot fix that,
+# so the run says the site still fails.
+run_case 9-rollback-still-failing 1 STUB_SERVE_DIR="$work/empty" || true
+check "9 says the site still fails after the rollback" grep -q 'rolled back synapse to the earlier build, but the site still fails check' "$work/9-rollback-still-failing.console"
+check "9 earlier synapse output served again" test "$before_served" == "$(synapse_served)"
+check "9 one FAILED post, no success" test "$(posts 'DivergentCortex.github.io reboot FAILED'),$(posts 'DivergentCortex.github.io reboot')" == "1,0"
+cp "$STUB_STATE/announcements.jsonl" "$work/9-rollback-still-failing.posts.jsonl"
+
+# Leave the checkout as the cases found it: Synapse rebuilt from the original data and no failed output kept.
+"$repo/reboot.sh" --build-only >"$work/10-restore.console" 2>&1 || true
+check "restore rebuilds synapse" grep -q 'rebuilt synapse; slot' "$work/10-restore.console"
+rm -rf -- "$repo/web/pages/synapse/dist.failed"
 
 if (( failures > 0 )); then echo "contract: $failures check(s) failed"; exit 1; fi
 echo "contract: every check passed"

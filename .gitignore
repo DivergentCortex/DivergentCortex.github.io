@@ -14,3 +14,4 @@ logs/*
 !logs/README.md
 dist.next/
 dist.previous/
+dist.failed/
