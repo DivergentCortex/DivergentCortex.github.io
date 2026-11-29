@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
+import { Input, Select } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { readTaskLanes } from './readers/taskLanesReader'
 import type { TaskRow } from './types'
+
+/** Radix Select reserves the empty value, so the no-lane choice carries its own key. */
+const NO_LANE = '__none'
 
 const notRecorded = 'not recorded'
 
@@ -51,7 +54,8 @@ export function TaskDetails({ task, onSaveMeta }: TaskDetailsProps) {
       {!draft && <Button variant="quiet" size="small" onClick={() => setDraft({ lane: task.lane ?? '', milestone: task.milestone ?? '' })} title="Lane and milestone. Does not create a specification revision.">Lane &amp; milestone</Button>}
     </div>
     {draft && <div className="cortex-task-view__edit-grid">
-      <label className="cortex-task-view__edit-field">lane<select className="cortex-select" data-compact="true" value={draft.lane} onChange={event => setDraft({ ...draft, lane: event.target.value })}><option value="">none</option>{laneChoices.map(lane => <option key={lane} value={lane}>{lane}</option>)}</select></label>
+      <label className="cortex-task-view__edit-field">lane<Select compact label="lane" value={draft.lane || NO_LANE} onValueChange={value => setDraft({ ...draft, lane: value === NO_LANE ? '' : value })}
+        options={[{ value: NO_LANE, label: 'none' }, ...laneChoices.map(lane => ({ value: lane, label: lane }))]} /></label>
       <label className="cortex-task-view__edit-field">milestone<Input compact value={draft.milestone} onChange={event => setDraft({ ...draft, milestone: event.target.value })} /></label>
       <Button variant="quiet" size="small" onClick={() => setDraft(null)}>Cancel</Button>
       <Button variant="primary" size="small" onClick={() => { onSaveMeta(draft.lane, draft.milestone.trim()); setDraft(null) }} title="Saves without creating a revision">Save</Button>

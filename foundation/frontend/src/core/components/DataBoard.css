@@ -9,7 +9,7 @@
 
 /* Fleet cards retain the original compact hierarchy. */
 .cortex-fleet-card { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); padding: 10px 12px; border-radius: var(--cortex-radius-md); background: var(--fleet-card-bg); box-shadow: var(--fleet-card-shadow); }
-.cortex-fleet-card__select { margin-top: var(--cortex-space-xs); }
+.cortex-fleet-card > .cortex-select-box { margin-top: var(--cortex-space-xs); }
 .cortex-fleet-card__open { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-xs); padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); }
 .cortex-fleet-card__open:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-bloom); outline-offset: var(--cortex-stripe); }
 .cortex-fleet-card__head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }

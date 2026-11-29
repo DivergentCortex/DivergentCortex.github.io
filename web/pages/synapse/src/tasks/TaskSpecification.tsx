@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { Input, Textarea } from '../../../../../foundation/frontend/src/core/components/FormControls'
+import { Input, Select, Textarea } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import type { SpecificationEdit } from './useShowcaseTasks'
 
 interface TaskSpecificationProps {
@@ -46,7 +46,7 @@ export function TaskSpecification({ revision, specification, onRevise }: TaskSpe
       <EditField label="description and acceptance criteria"><Textarea inline compact rows={7} value={draft.description} onChange={event => edit('description')(event.target.value)} /></EditField>
       <div className="cortex-task-view__edit-grid">
         <EditField label="artifact path"><Input compact value={draft.artifact_path} onChange={event => edit('artifact_path')(event.target.value)} /></EditField>
-        <EditField label="change kind"><select className="cortex-select" data-compact="true" value={draft.change_kind} onChange={event => edit('change_kind')(event.target.value)}>{kinds.map(kind => <option key={kind} value={kind}>{kind}</option>)}</select></EditField>
+        <EditField label="change kind"><Select compact label="change kind" value={draft.change_kind} onValueChange={edit('change_kind')} options={kinds.map(kind => ({ value: kind, label: kind }))} /></EditField>
         <EditField label="test evidence"><Input compact value={draft.test_evidence} onChange={event => edit('test_evidence')(event.target.value)} /></EditField>
       </div>
       <div className="cortex-task-view__edit-actions">

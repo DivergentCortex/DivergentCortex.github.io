@@ -2,6 +2,7 @@ import type { CSSProperties, KeyboardEvent } from 'react'
 import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
+import { SelectBox } from '../../../../../foundation/frontend/src/core/components/SelectBox'
 import type { TaskRow } from './types'
 import { statusGlyph, statusText, taskLabels } from './taskPresentation'
 
@@ -28,7 +29,7 @@ export function TaskListRow({ task, selected, onToggle, onOpen }: TaskListRowPro
   return <article className="cortex-row cortex-metric-list__row cortex-task-board__row cortex-task-view__row" data-plain="" data-selected={selected} data-status={task.status}
     style={{ '--row-hue': projectTone } as CSSProperties}>
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-task-board__face">
-      <button type="button" className="cortex-select-box" data-state={selected ? 'staged' : 'empty'} aria-pressed={selected} aria-label={`Select task ${idLabel}`} onClick={onToggle} />
+      <SelectBox state={selected ? 'staged' : 'empty'} onToggle={onToggle} labels={{ empty: `Select task ${idLabel}`, staged: `Select task ${idLabel}`, done: `Select task ${idLabel}` }} />
       <div role="button" tabIndex={0} className="cortex-task-board__open" title={`Open task ${idLabel}`} onClick={onOpen} onKeyDown={onKey}>
         <span className="cortex-task-board__identity"><span className="cortex-task-board__id">{idLabel}</span><span className="cortex-task-board__title">{task.title}</span></span>
         <span className="cortex-task-board__cell cortex-task-view__status" data-label={taskLabels.status} aria-label={statusText(task.status)} title={statusText(task.status)}>{glyph ? <StatusIcon status={glyph} /> : statusText(task.status)}</span>

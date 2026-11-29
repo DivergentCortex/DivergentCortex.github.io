@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
+import { SelectBox } from '../../../../../foundation/frontend/src/core/components/SelectBox'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
@@ -107,7 +108,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
       {group.items.map(item => {
         return <BalancedCardGridItem key={item.agent_id} size="normal">
         <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined}>
-        <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item)} />
+        <SelectBox state={selected.has(item.agent_id) ? 'staged' : 'empty'} onToggle={() => toggle(item)} labels={{ empty: 'Select ' + item.agent_id, staged: 'Select ' + item.agent_id, done: 'Select ' + item.agent_id }} />
         <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name"><ProviderName provider={item.model_provider}>{item.display_name ?? item.agent_id}</ProviderName></span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
           {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
