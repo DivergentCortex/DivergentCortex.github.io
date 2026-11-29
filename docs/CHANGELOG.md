@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1272] - A shade for every project and icons for every agent role
+
+A shade for every project and icons for every agent role
+
+Foundation `tokens.css` gains a `--cortex-project-<slug>` shade for each of the 43 launcher projects, one hue band per launcher section with light and deep shades alternating; the six original project tokens are unchanged. The MyelinDrite launcher data now names each project's own token in `project_identity` (and the `dowser` slug now finds its `dowser-vscode` token), so every picker tile takes its project's colour. Synapse `projectColor` reads the same tokens for any project name, falling back to the neutral token where a name has none. Two new utility icons, `exhibition` and `behavior`, give the last two Synapse agent roles their own icon in the Fleet agent detail.
+
 ## [2026.11.29.1271] - Fleet command dialogs and sample fleet states
 
 Fleet command dialogs and sample fleet states

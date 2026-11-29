@@ -82,13 +82,55 @@
   --cortex-seat-codex: #c4a8ff;
   --cortex-seat-gemini: #6fd6a5;
   --cortex-seat-grok: #f38fb2;
-  /* Project identity: a swatch on chips, tags and lane tops. Never status. */
+  /* Project identity: a swatch on chips, tags and lane tops. Never status.
+     Each project in the launcher has a shade; a project with none takes the fallback.
+     The first six keep their original values. */
   --cortex-project-myelindrite: #9b6bff;
   --cortex-project-cortex-axon: #5ee7ff;
   --cortex-project-sample-tracker: #7fd9a8;
   --cortex-project-cortex-pg-mcp: #c4a8ff;
   --cortex-project-cortex-toolbox: #a8a5c4;
   --cortex-project-dowser-vscode: #8fb8ff;
+  /* Cortex: one hue band, light and deep shades alternating so neighbours stay apart. */
+  --cortex-project-chrome-devtools-mcp: #4ebb9c;
+  --cortex-project-cortex-caledon: #3ebbad;
+  --cortex-project-cortex-codex: #58d4cf;
+  --cortex-project-cortex-mcp: #35b9bd;
+  --cortex-project-cortex-modules: #56d2de;
+  --cortex-project-cortex-plugins: #39b7cb;
+  --cortex-project-cortex-ventures: #47b3d7;
+  --cortex-project-cortex-visage: #6bcbf7;
+  --cortex-project-corvex: #7dc6ff;
+  --cortex-project-curts-resumes: #6da9e7;
+  --cortex-project-divergentcortex-marketplace: #8fc0ff;
+  --cortex-project-hermes: #80a4ea;
+  --cortex-project-liber-aerie: #a2bbff;
+  --cortex-project-mathematician: #929ee9;
+  --cortex-project-mcp-connection-manager: #b3b5ff;
+  --cortex-project-metanoia: #a399e5;
+  --cortex-project-obs: #c3affd;
+  --cortex-project-palimpsest: #b294de;
+  --cortex-project-palimpsest-v7: #d2aaf4;
+  --cortex-project-projects: #bf8fd4;
+  --cortex-project-reckoner: #dfa6e8;
+  --cortex-project-sample-reservations-demo: #ca8bc7;
+  --cortex-project-warden: #eaa3da;
+  /* LocalTools: one hue band, light and deep shades alternating so neighbours stay apart. */
+  --cortex-project-comfyui: #fba587;
+  --cortex-project-cortex-murmur: #dc9063;
+  --cortex-project-local-commit: #f1ad71;
+  --cortex-project-number-predictions: #ce9951;
+  --cortex-project-rig-dashboard: #dfb866;
+  --cortex-project-transcript-inventory: #baa44d;
+  /* PowerShell: one hue band, light and deep shades alternating so neighbours stay apart. */
+  --cortex-project-dbdowser: #c8c26b;
+  --cortex-project-general-scripts: #b6c874;
+  --cortex-project-sccm-client-health: #94b162;
+  --cortex-project-sccm-lab: #a3cd82;
+  --cortex-project-sccm-scripts: #80b572;
+  --cortex-project-ops-toolkit: #8ed193;
+  --cortex-project-script-mgmt: #6bb984;
+  --cortex-project-write-log: #7ad4a5;
   --cortex-project-fallback: var(--cortex-steel-bright);
   /* Doorway lights: the light of each project door and the hue rotation that tints the shared door artwork to it. Every consumer reads these. */
   /* Layers: one stacking scale for the whole site (proposed, handoff). Every component reads these; none sets its own number.

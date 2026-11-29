@@ -77,8 +77,13 @@ def kb(n):
 
 
 # Project identity hues (DESIGN.md, project identity table): the project folder that takes each hue token. Every other project takes the fallback.
-PROJECT_IDENTITY = {"myelindrite": "myelindrite", "cortex-axon": "cortex-axon", "sample-tracker": "sample-tracker",
-                    "cortex-pg": "cortex-pg-mcp", "cortex-toolbox": "cortex-toolbox", "Dowser": "dowser-vscode"}
+# Projects whose shade token predates the per-project shades and carries another name.
+PROJECT_IDENTITY = {"cortex-pg": "cortex-pg-mcp", "dowser": "dowser-vscode"}
+
+
+def project_identity(slug):
+    """The --cortex-project-<name> shade token for a project: its own slug, lower case, with hyphens."""
+    return PROJECT_IDENTITY.get(slug) or slug.lower().replace("_", "-")
 
 
 def agent_provider(key):
@@ -112,7 +117,7 @@ def project_row(slug, cfg):
     icon = cfg.get("icon")
     append_bytes = 4000 + (sum(ord(c) * 31 for c in slug) % 12000)
     return {"project_slug": slug, "name": cfg.get("name"), "project_label": cfg.get("name") or slug, "project_section": cfg.get("section") or "Other",
-            "project_description": cfg.get("description") or "", "project_identity": PROJECT_IDENTITY.get(slug, "fallback"), "project_detail": plural(len(roster), "agent") if roster else "any agent",
+            "project_description": cfg.get("description") or "", "project_identity": project_identity(slug), "project_detail": plural(len(roster), "agent") if roster else "any agent",
             "icon": icon, "team": cfg.get("team"), "agents": cfg.get("agents"),
             "project_icon_present": bool(icon) and Path(icon).stem in ICONS,
             "roster_agent_keys": roster, "roster_count": len(roster), "project_append_bytes": append_bytes}

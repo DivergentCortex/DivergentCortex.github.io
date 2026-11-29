@@ -1,12 +1,6 @@
-/** Identity colours refer to Foundation tokens; unfamiliar identities use its neutral token. */
-const projectTokens: Record<string, string> = {
-  myelindrite: 'var(--cortex-project-myelindrite)',
-  'cortex-axon': 'var(--cortex-project-cortex-axon)',
-  'sample-tracker': 'var(--cortex-project-sample-tracker)',
-  'cortex-toolbox': 'var(--cortex-project-cortex-toolbox)',
-  'cortex-pg-mcp': 'var(--cortex-project-cortex-pg-mcp)',
-  'dowser-vscode': 'var(--cortex-project-dowser-vscode)',
-}
+/** Identity colours refer to Foundation tokens. Every project has a --cortex-project-<name> shade;
+    a name with no shade falls back to the neutral project token through the var() fallback. */
+const PROJECT_TOKEN_NAME = /^[a-z0-9-]+$/
 const providerTokens: Record<string, string> = {
   'anthropic/claude': 'var(--cortex-seat-claude)',
   'openai/codex': 'var(--cortex-seat-codex)',
@@ -18,7 +12,8 @@ const providerTokens: Record<string, string> = {
   grok: 'var(--cortex-seat-grok)',
 }
 export function projectColor(project_name: string | null): string {
-  return (project_name && projectTokens[project_name.toLowerCase().replace(/\s+/g, '-')]) || 'var(--cortex-project-fallback)'
+  const name = project_name?.toLowerCase().replace(/[\s_]+/g, '-') ?? ''
+  return PROJECT_TOKEN_NAME.test(name) ? `var(--cortex-project-${name}, var(--cortex-project-fallback))` : 'var(--cortex-project-fallback)'
 }
 export function providerColor(sender_model_provider: string | null): string {
   return (sender_model_provider && providerTokens[sender_model_provider]) || 'var(--cortex-steel-bright)'
