@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Test stand-in for `systemctl --user` with one unit: it serves STUB_SERVE_DIR on 127.0.0.1:STUB_PORT with
+# python's static server, so the reboot's restart and probe code runs unchanged without a user systemd bus.
+# STUB_FAIL_RESTART=1 makes a restart stop the server and fail, as a unit that does not come back would.
+set -euo pipefail
+state="${STUB_STATE:?}"; mkdir -p "$state"
+[[ "${1:-}" == --user ]] && shift
+pid_alive() { [[ -f "$state/pid" ]] && kill -0 "$(cat "$state/pid")" 2>/dev/null; }
+case "$1" in
+  show)
+    prop="$3"; unit="$5"
+    case "$prop" in
+      LoadState) [[ "$unit" == "${STUB_UNIT:?}" ]] && echo loaded || echo not-found ;;
+      MainPID) pid_alive && cat "$state/pid" || echo 0 ;;
+      InvocationID) cat "$state/invocation" 2>/dev/null || echo "" ;;
+    esac ;;
+  is-active) pid_alive && echo active || { echo inactive; exit 3; } ;;
+  restart)
+    pid_alive && kill "$(cat "$state/pid")" && sleep 0.3
+    if [[ "${STUB_FAIL_RESTART:-0}" == 1 ]]; then
+      rm -f "$state/pid"; echo "$2 failed" >>"$state/restarts"
+      echo "Job for $2 failed because the control process exited with error code." >&2; exit 1
+    fi
+    setsid python3 -m http.server "${STUB_PORT:?}" --bind 127.0.0.1 --directory "${STUB_SERVE_DIR:?}" >/dev/null 2>&1 &
+    echo $! >"$state/pid"
+    printf 'stub-%s\n' "$RANDOM$RANDOM" >"$state/invocation"
+    echo "$2" >>"$state/restarts" ;;
+  *) echo "stub systemctl: unsupported $*" >&2; exit 1 ;;
+esac
