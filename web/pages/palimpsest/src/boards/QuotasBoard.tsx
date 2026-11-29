@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Button } from '@/core/components/Button'
 import { Meter } from '@/core/components/Meter'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { LimitGauge, LimitGauges } from '@/core/components/LimitGauge'
 import { DataCard } from '@/core/components/DataCard'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
@@ -460,25 +461,25 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       <BalancedCardGrid>
         <BalancedCardGridItem size="wide">
           <DataCard title="Claude live limits" provider="claude" onInfo={() => onOpenSource('live')}>
-            <DataCardEvidenceRow>
-              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>5-hour <StateValue state={servedValueState(liveRow?.five_hour_value_state)}>{live.five}</StateValue></span></RecessedWell>
-              <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.fiveReset}</span></RecessedWell>
-              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>7-day <StateValue state={servedValueState(liveRow?.seven_day_value_state)}>{live.seven}</StateValue></span></RecessedWell>
-              <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.sevenReset}</span></RecessedWell>
-              <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {live.age}</span></RecessedWell>
-            </DataCardEvidenceRow>
+            <LimitGauges>
+              <LimitGauge label="5-hour" percent={liveRow?.five_hour_used_percentage} display={live.five}
+                valueState={servedValueState(liveRow?.five_hour_value_state)} notes={[`resets ${live.fiveReset}`, `sampled ${live.age}`]} />
+              <LimitGauge label="7-day" percent={liveRow?.seven_day_used_percentage} display={live.seven}
+                valueState={servedValueState(liveRow?.seven_day_value_state)} notes={[`resets ${live.sevenReset}`, `sampled ${live.age}`]} />
+            </LimitGauges>
           </DataCard>
         </BalancedCardGridItem>
         <BalancedCardGridItem size="wide">
           <DataCard title="Codex live limits" provider="codex" onInfo={() => onOpenSource('codexLive')}>
             <DataCardEvidenceRow>
               <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
-              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>primary <StateValue state={servedValueState(codexLiveRow?.rate_limit_primary_value_state)}>{codexLive.primary}</StateValue></span></RecessedWell>
-              <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.primaryReset}</span></RecessedWell>
-              <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>secondary <StateValue state={servedValueState(codexLiveRow?.rate_limit_secondary_value_state)}>{codexLive.secondary}</StateValue></span></RecessedWell>
-              <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.secondaryReset}</span></RecessedWell>
-              <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {codexLive.age}</span></RecessedWell>
             </DataCardEvidenceRow>
+            <LimitGauges>
+              <LimitGauge label="primary" percent={codexLiveRow?.rate_limit_primary_used_percent} display={codexLive.primary}
+                valueState={servedValueState(codexLiveRow?.rate_limit_primary_value_state)} notes={[`resets ${codexLive.primaryReset}`, `sampled ${codexLive.age}`]} />
+              <LimitGauge label="secondary" percent={codexLiveRow?.rate_limit_secondary_used_percent} display={codexLive.secondary}
+                valueState={servedValueState(codexLiveRow?.rate_limit_secondary_value_state)} notes={[`resets ${codexLive.secondaryReset}`, `sampled ${codexLive.age}`]} />
+            </LimitGauges>
           </DataCard>
         </BalancedCardGridItem>
       </BalancedCardGrid>
