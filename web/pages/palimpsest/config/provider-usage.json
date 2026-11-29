@@ -333,7 +333,8 @@
           "state": "open",
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "antigravity",
@@ -354,7 +355,8 @@
           "state": "open",
           "is_primary_bucket": true,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "critical"
         },
         {
           "provider": "antigravity",
@@ -375,7 +377,8 @@
           "state": "stale",
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "claude",
@@ -396,7 +399,8 @@
           "state": "capped",
           "is_primary_bucket": false,
           "provider_bucket_count": 2,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "critical"
         },
         {
           "provider": "claude",
@@ -417,7 +421,8 @@
           "state": "open",
           "is_primary_bucket": true,
           "provider_bucket_count": 2,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "codex",
@@ -438,7 +443,8 @@
           "state": "open",
           "is_primary_bucket": true,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "codex",
@@ -459,7 +465,8 @@
           "state": "open",
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "codex",
@@ -480,7 +487,8 @@
           "state": "stale",
           "is_primary_bucket": false,
           "provider_bucket_count": 3,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "deepseek",
@@ -501,7 +509,8 @@
           "state": "open",
           "is_primary_bucket": true,
           "provider_bucket_count": 1,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "good"
         },
         {
           "provider": "grok",
@@ -522,9 +531,16 @@
           "state": "unknown",
           "is_primary_bucket": true,
           "provider_bucket_count": 1,
-          "provider_primary_assigned": true
+          "provider_primary_assigned": true,
+          "value_state": "missing"
         }
       ]
     }
+  },
+  "illustrative": {
+    "note": "Hand-edited illustrative data: value_state is a band the backend view does not serve yet.",
+    "slices": [
+      "latest"
+    ]
   }
 }

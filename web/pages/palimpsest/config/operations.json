@@ -72,7 +72,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "antigravity",
@@ -116,7 +117,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "antigravity_database",
@@ -160,7 +162,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "chatgpt_export",
@@ -202,7 +205,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": 18,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_code",
@@ -246,7 +250,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 5,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_code_archive",
@@ -290,7 +295,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_context",
@@ -334,7 +340,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 6,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_cowork",
@@ -378,7 +385,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_cowork_manifest",
@@ -420,7 +428,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": 21,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "claude_desktop",
@@ -462,7 +471,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": 20,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "codex",
@@ -506,7 +516,8 @@
         "ingestion_lag_seconds": 5412,
         "since_success_seconds": 26,
         "adapter_state": "processing",
-        "freshness": "delayed"
+        "freshness": "delayed",
+        "value_state": "warning"
       },
       {
         "source": "cortex_session",
@@ -550,7 +561,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 23,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "cortex_text",
@@ -594,7 +606,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 21,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "gemini",
@@ -639,7 +652,8 @@
         "ingestion_lag_seconds": 12854,
         "since_success_seconds": 12854,
         "adapter_state": "failing",
-        "freshness": "delayed"
+        "freshness": "delayed",
+        "value_state": "critical"
       },
       {
         "source": "grok_chat",
@@ -683,7 +697,8 @@
         "ingestion_lag_seconds": 0,
         "since_success_seconds": 26,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       },
       {
         "source": "grok_session_docs",
@@ -725,7 +740,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": 21,
         "adapter_state": "processing",
-        "freshness": "delayed"
+        "freshness": "delayed",
+        "value_state": "warning"
       },
       {
         "source": "grok_updates",
@@ -769,7 +785,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": null,
         "adapter_state": null,
-        "freshness": null
+        "freshness": null,
+        "value_state": "missing"
       },
       {
         "source": "perplexity_export",
@@ -811,7 +828,8 @@
         "ingestion_lag_seconds": null,
         "since_success_seconds": 20,
         "adapter_state": "idle",
-        "freshness": "current"
+        "freshness": "current",
+        "value_state": "good"
       }
     ],
     "returned": 18,

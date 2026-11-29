@@ -5,6 +5,7 @@ import { RecessedWell } from '@/core/components/RecessedWell'
 import { DataCard } from '@/core/components/DataCard'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
+import { servedValueState, valueStateInk } from '@/core/components/StateValue'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
@@ -131,7 +132,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           cells: [
             { t: r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
             { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
-            { t: formatPercent(r.used_percent), color: sv.c, align: 'right', bg: 'transparent', pad: '0' },
+            { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
             {
               t: r.observation_age_minutes != null ? `${formatCount(r.observation_age_minutes)}m ago` : NOT_REPORTED,
@@ -448,8 +449,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                   onOpen={() => openProviderTable(row)}
                   source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
                   bucket={bucket}
-                  value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} readingColor={sv.c}
-                  meter={<Meter percent={row.used_percent} fillColor={sv.f} label={bucket} />}
+                  value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} valueState={servedValueState(row.value_state)}
+                  meter={<Meter percent={row.used_percent} valueState={servedValueState(row.value_state)} fillColor={sv.f} label={bucket} />}
                   reset={<RecessedWell tone="quiet" utilityIcon="session">
                     <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
                   </RecessedWell>}
