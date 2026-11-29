@@ -1,0 +1,22 @@
+.cortex-limit-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cortex-space-md); align-items: start; }
+.cortex-limit-gauge { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; text-align: center; }
+.cortex-limit-gauge__dial { position: relative; display: block; inline-size: min(100%, 150px); aspect-ratio: 6 / 5; }
+.cortex-limit-gauge__dial svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.cortex-limit-gauge__track, .cortex-limit-gauge__ticks, .cortex-limit-gauge__fill { fill: none; stroke-linecap: round; }
+.cortex-limit-gauge__track { stroke: color-mix(in srgb, var(--cortex-steel) 22%, transparent); stroke-width: 9; }
+.cortex-limit-gauge__ticks { stroke: color-mix(in srgb, var(--cortex-steel-bright) 45%, transparent); stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 0.8 24.2; stroke-dashoffset: 0.4; }
+.cortex-limit-gauge__fill { stroke-width: 9; transition: stroke-dasharray 600ms ease-out; }
+.cortex-limit-gauge__value { position: absolute; inset: 46% 0 auto; transform: translateY(-50%); font-family: var(--cortex-font-mono); font-size: calc(var(--cortex-text-heading) * 1.35); font-variant-numeric: tabular-nums; color: var(--cortex-text-primary); }
+.cortex-limit-gauge__label { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel-bright); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label, 0.04em); margin-top: -8%; }
+.cortex-limit-gauge__note { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-caption); color: var(--cortex-steel); overflow-wrap: anywhere; }
+
+.cortex-limit-gauge[data-value-state='ready'] .cortex-limit-gauge__value, .cortex-limit-gauge[data-value-state='good'] .cortex-limit-gauge__value { color: var(--cortex-status-ok); }
+.cortex-limit-gauge[data-value-state='warning'] .cortex-limit-gauge__value { color: var(--cortex-status-warning); }
+.cortex-limit-gauge[data-value-state='critical'] .cortex-limit-gauge__value { color: var(--cortex-status-critical-bright); }
+.cortex-limit-gauge[data-value-state='missing'] .cortex-limit-gauge__value { color: var(--cortex-steel); font-size: var(--cortex-text-label); }
+.cortex-limit-gauge[data-value-state='missing'] .cortex-limit-gauge__track { stroke-dasharray: 2 3; }
+.cortex-limit-gauge[data-value-state='ready'] .cortex-limit-gauge__track { stroke: color-mix(in srgb, var(--cortex-status-ok) 28%, transparent); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cortex-status-ok) 40%, transparent)); }
+.cortex-limit-gauge[data-value-state='warning'] .cortex-limit-gauge__fill { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cortex-status-warning) 60%, transparent)); animation: cortex-state-pulse 2.4s ease-in-out infinite; }
+.cortex-limit-gauge[data-value-state='critical'] .cortex-limit-gauge__fill { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--cortex-status-critical-bright) 70%, transparent)); animation: cortex-state-pulse 1.6s ease-in-out infinite; }
+.cortex-limit-gauge[data-value-state='critical'] .cortex-limit-gauge__track { stroke: color-mix(in srgb, var(--cortex-status-critical) 30%, transparent); }
+@media (prefers-reduced-motion: reduce) { .cortex-limit-gauge__fill { animation: none; transition: none; } }

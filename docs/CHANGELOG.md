@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1299] - Live limits show dial gauges
+
+Live limits show dial gauges
+
+Foundation gains LimitGauge: one limit's served percentage as a 240 degree dial with quarter ticks, the reading in the centre and small lines under it for the reset time and the sample age. The arc takes the served value_state's colour; warning and critical glow and pulse, ready glows green, and an unreported reading draws a greyed dashed dial. The Claude and Codex live limits panels on Quotas draw their windows as gauges in place of chip rows.
+
 ## [2026.11.29.1298] - Quotas shows one card per provider
 
 Quotas shows one card per provider
