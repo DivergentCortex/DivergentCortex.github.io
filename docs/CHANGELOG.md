@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1297] - Cards show their served state
+
+Cards show their served state
+
+Foundation's Card takes a served value_state and draws it on any page: ready glows green, warning glows amber and pulses, critical takes a hard red edge and glow. A new StateMark puts the same state in the card header as one animated status icon at the size of the help and open buttons, with the state's word as its tooltip, replacing the small text chip on the provider quota cards. ValueState gains ready for fully unused capacity, and metric pills take state colours too. The Quotas fixture bands are illustrative: 0% used is ready, 99.6% is warning, the capped Claude session is critical, stale readings are missing.
+
 ## [2026.11.29.1296] - Pressable cards, rows and chips use Foundation
 
 Pressable cards, rows and chips use Foundation
