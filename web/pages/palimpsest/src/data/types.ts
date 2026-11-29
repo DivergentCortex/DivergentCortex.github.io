@@ -298,6 +298,7 @@ export interface QuotaLimitRow {
   state?: string | null
   /** The served band of used_percent: good, warning, critical or missing. */
   value_state?: string | null
+  is_primary_bucket?: boolean | null
 }
 
 export interface ProviderUsageEnvelope extends CaptureEnvelope<ProviderUsageRow> {
