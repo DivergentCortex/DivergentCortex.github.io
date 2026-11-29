@@ -1,6 +1,7 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FORMAT } from '../format/format'
+import { ProviderName } from '@/core/components/ProviderName'
 import { capturedAgents, launcher } from '../data/launcherData'
 import type { Launcher } from '../launcher/useLauncher'
 import type { CardId } from '../data/types'
@@ -36,7 +37,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
         {capturedAgents.agents.map(agent => (
           <BalancedCardGridItem key={agent.agent_id} size="compact">
           <div className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
-            <span className="cortex-agent-tile__name">{agent.persona}</span>
+            <span className="cortex-agent-tile__name"><ProviderName provider={agent.model_provider}>{agent.persona}</ProviderName></span>
             <span className="cortex-agent-tile__status"><span className="cortex-agent-tile__light" />{agent.activity}</span>
             <div className="cortex-agent-tile__meta cortex-launcher-fleet__tile-meta">
               <span>{agent.model_provider}</span>

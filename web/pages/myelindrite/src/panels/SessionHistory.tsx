@@ -1,5 +1,6 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { launcher } from '../data/launcherData'
+import { ProviderName } from '@/core/components/ProviderName'
 import type { CardId } from '../data/types'
 import type { Launcher } from '../launcher/useLauncher'
 import { CardHelpButton } from './CardHelpButton'
@@ -20,8 +21,8 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
           <tbody>
             {launcher.sessions.map(row => (
               <tr key={row.seat_id}>
-                <td className="cortex-ink-primary">{row.agent_persona}</td>
-                <td>{row.provider_name}</td>
+                <td className="cortex-ink-primary"><ProviderName provider={row.provider_name}>{row.agent_persona}</ProviderName></td>
+                <td><ProviderName provider={row.provider_name} /></td>
                 <td>{row.project_slug}</td>
                 <td className="cortex-nowrap">{row.session_started_at}</td>
                 <td><span className={'cortex-badge cortex-tone--' + (row.session_state === 'running' ? 'ok' : 'quiet')}>{row.session_state}</span></td>

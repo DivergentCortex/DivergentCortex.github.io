@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1286] - The remaining agent names take their provider identity
+
+The remaining agent names take their provider identity
+
+MyelinDrite's fleet tiles and session history, and Synapse's efficiency rows, show each agent in its provider's colour with the animated provider mark, and the session history's provider column does the same.
+
 ## [2026.11.29.1285] - Foundation keeps one display-label map for served columns
 
 Foundation keeps one display-label map for served columns
