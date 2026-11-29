@@ -1,6 +1,6 @@
 /* Choice tile: a large pressable key for picking one of a set (project, agent, provider). It is a small Panels card:
    no border, a lighter surface raised and lit from above, its details in recessed wells, and its name always in full.
-   Identity is a mark (artwork, a provider icon or a monogram well) and, where a set has one, the name in its identity colour.
+   Identity is a mark (artwork or a provider icon), shown only where the item has one and, where a set has one, the name in its identity colour.
    The scroller owns overflow so the grid keeps its natural height and every row takes the height of the tallest tile. */
 .cortex-choice-tiles-scroll { min-block-size: 0; overflow-y: auto; padding: var(--cortex-space-xs) var(--cortex-space-sm) var(--cortex-space-md); margin-inline: calc(-1 * var(--cortex-space-sm)); scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; }
 .cortex-choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 9.5rem), 1fr)); grid-auto-rows: 1fr; gap: var(--cortex-space-sm); }
@@ -15,12 +15,19 @@
 }
 .cortex-choice-tile[data-plain] { grid-template-columns: minmax(0, 1fr); padding-inline-start: var(--cortex-space-md); }
 .cortex-choice-tile__icon, .cortex-choice-tile__mark { display: grid; place-items: center; width: var(--cortex-choice-mark, calc(var(--cortex-space-lg) + var(--cortex-space-sm))); aspect-ratio: 1; border-radius: var(--cortex-radius-sm); object-fit: cover; }
-.cortex-choice-tile__monogram { display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: var(--cortex-radius-sm); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well); color: var(--cortex-steel-bright); font: var(--cortex-text-body) / 1 var(--cortex-font-display); text-transform: uppercase; }
 .cortex-choice-tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-choice-tile__name { overflow-wrap: anywhere; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--choice-tile-ink, var(--cortex-text-primary)); }
 .cortex-choice-tile__meta { overflow-wrap: anywhere; min-width: 0; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel); }
 .cortex-choice-tile__wells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); max-inline-size: 100%; }
 .cortex-choice-tile__wells .cortex-metric-pill { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* The purpose well: the start of the description, held to two lines; the tile's tooltip carries the whole text. */
+.cortex-choice-tile__description.cortex-metric-pill { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; align-self: stretch; color: var(--cortex-steel-bright); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-sans); font-variant-numeric: normal; }
+.cortex-choice-tile:has(.cortex-choice-tile__description) .cortex-choice-tile__body { align-self: stretch; }
+/* Groups: a scroller of labelled sections, each a balanced grid. The label is the field-label face with its count beside it. */
+.cortex-choice-sections { display: flex; flex-direction: column; gap: var(--cortex-space-lg); }
+.cortex-choice-group { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; }
+.cortex-choice-group__label { display: flex; align-items: baseline; gap: var(--cortex-space-sm); margin: 0; color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.cortex-choice-group__count { color: var(--cortex-steel); font-variant-numeric: tabular-nums; }
 .cortex-choice-tile:hover:not(:disabled) { --choice-tile-lift: color-mix(in srgb, white 12%, transparent); box-shadow: 0 var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-control-shadow), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight); transform: translateY(var(--cortex-control-lift)); }
 .cortex-choice-tile:active:not(:disabled) { transform: translateY(var(--cortex-control-press)); }
 .cortex-choice-tile[aria-pressed='true'] { background: linear-gradient(var(--choice-tile-lift), var(--choice-tile-lift)), var(--cortex-threshold-deep); box-shadow: 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight); }

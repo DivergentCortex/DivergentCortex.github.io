@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.29.1269] - Group picker tiles under served headers and give each a two-line description
+Group picker tiles under served headers and give each a two-line description
+
+Foundation ChoiceTile drops ChoiceTileMonogram and gains a plain detail line, a description held to two lines in a recessed well, and a Foundation tooltip with the full text. ChoiceTileGroup puts a labelled, counted group on the balanced card grid, and ChoiceTileSections stacks the groups in one scroller, so no page balances its own rows. The MyelinDrite example launcher data now serves every picker word: project labels, sections, descriptions and agent counts; agent groups (this project first, then each plugin) with labels, details and descriptions; provider details and each model's default role. The project, agent, provider and model pickers render those fields and compute nothing. The choice dialog widens to 1320px. DESIGN.md records the rule under A5
+
 ## [2026.11.29.1268] - Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
 Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
 
