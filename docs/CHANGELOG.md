@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1295] - Quotas live limits take their served state
+
+Quotas live limits take their served state
+
+The Claude 5-hour and 7-day readings and the Codex primary and secondary readings on Quotas show their number in its served state through StateValue. The 7-day and secondary wells no longer carry a fixed warning tone whatever the value. config/cli.json carries the four *_value_state bands as illustrative data (rate-limits-live), four more values no view serves yet.
+
 ## [2026.11.29.1294] - Percentages and their bars take their served state
 
 Percentages and their bars take their served state

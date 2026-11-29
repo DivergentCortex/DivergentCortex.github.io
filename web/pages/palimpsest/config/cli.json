@@ -476172,7 +476172,9 @@
           "five_hour_resets_at_local": "2026-11-29 12:30:00",
           "seven_day_used_percentage": 11,
           "seven_day_resets_at": "2026-12-06T07:00:00.000Z",
-          "seven_day_resets_at_local": "2026-12-05 23:00:00"
+          "seven_day_resets_at_local": "2026-12-05 23:00:00",
+          "five_hour_value_state": "critical",
+          "seven_day_value_state": "good"
         }
       ],
       "returned": 1,
@@ -476198,7 +476200,9 @@
           "rate_limit_secondary_used_percent": null,
           "rate_limit_secondary_window_minutes": null,
           "rate_limit_secondary_resets_at": null,
-          "rate_limit_secondary_resets_at_local": null
+          "rate_limit_secondary_resets_at_local": null,
+          "rate_limit_primary_value_state": "good",
+          "rate_limit_secondary_value_state": "missing"
         }
       ],
       "returned": 1,
@@ -483654,5 +483658,11 @@
       },
       "view_version": null
     }
+  },
+  "illustrative": {
+    "note": "Hand-edited illustrative data: the *_value_state bands are not served by a view yet.",
+    "slices": [
+      "rate-limits-live"
+    ]
   }
 }
