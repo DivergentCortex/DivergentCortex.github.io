@@ -2,8 +2,8 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.29.1191",
-    "run": "20261129T174033Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T201732Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-31",
     "to": "2026-11-29"
@@ -39,7 +39,7 @@
   "truncated": {},
   "not_captured": {},
   "routes": {
-    "service_version": "2026.11.29.1191",
+    "service_version": "2026.11.29.1212",
     "ok": true,
     "rows": [
       {
@@ -86,6 +86,18 @@
       {
         "method": "GET",
         "path": "/api/agent/activity-windows",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/binding-audit",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/binding-audit/totals",
         "required": [],
         "variants": []
       },
@@ -168,6 +180,12 @@
       {
         "method": "GET",
         "path": "/api/claude/context-sessions",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/claude/context-subagent-audit",
         "required": [],
         "variants": []
       },
@@ -480,6 +498,12 @@
       },
       {
         "method": "GET",
+        "path": "/api/corpus/title-coverage",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/engine/commands",
         "required": [],
         "variants": []
@@ -579,6 +603,26 @@
           "view"
         ],
         "variants": [
+          {
+            "query": "view=audit-subagent-metadata",
+            "serves": "/api/claude/context-subagent-audit",
+            "required": []
+          },
+          {
+            "query": "view=audit-session-agent-binding",
+            "serves": "/api/agent/binding-audit",
+            "required": []
+          },
+          {
+            "query": "view=audit-session-agent-binding-totals",
+            "serves": "/api/agent/binding-audit/totals",
+            "required": []
+          },
+          {
+            "query": "view=audit-title-coverage",
+            "serves": "/api/corpus/title-coverage",
+            "required": []
+          },
           {
             "query": "view=engine-runs",
             "serves": "/api/engine/runs",
@@ -1095,8 +1139,8 @@
         "variants": []
       }
     ],
-    "returned": 87,
-    "available": 87,
+    "returned": 91,
+    "available": 91,
     "offset": 0,
     "complete": true,
     "next_offset": null

@@ -2,8 +2,8 @@
   "capture": {
     "stage": "post_api",
     "complete": false,
-    "service_version": "2026.11.29.1191",
-    "run": "20261129T174033Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T201732Z",
     "api": "http://127.0.0.1:7771",
     "from": "2026-10-31",
     "to": "2026-11-29"
@@ -165,7 +165,7 @@
   },
   "conversation-bounds": {
     "claude": {
-      "service_version": "2026.11.29.1191",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -182,7 +182,7 @@
       "next_offset": null
     },
     "codex": {
-      "service_version": "2026.11.29.1191",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -201,7 +201,7 @@
   },
   "tool-calls": {
     "claude": {
-      "service_version": "2026.11.29.1191",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [
         {
@@ -1814,7 +1814,7 @@
       }
     },
     "codex": {
-      "service_version": "2026.11.29.1191",
+      "service_version": "2026.11.29.1212",
       "ok": true,
       "rows": [],
       "returned": 0,
