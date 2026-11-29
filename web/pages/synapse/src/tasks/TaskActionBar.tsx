@@ -1,6 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import '../styles/tasks.css'
 import { taskLabels } from './taskPresentation'
 import type { TaskActionMode } from './useShowcaseTasks'
 

@@ -32,9 +32,9 @@ interface FactRowProps {
 
 function FactRow({ label, tone = 'quiet', utilityIcon, statusIcon, children }: FactRowProps) {
   return (
-    <div className="synapse-fleet-detail__row">
-      <RecessedWell tone="quiet" utilityIcon={utilityIcon} className="synapse-fleet-detail__label">{label}</RecessedWell>
-      <RecessedWell tone={tone} statusIcon={statusIcon} className="synapse-fleet-detail__value">{children}</RecessedWell>
+    <div className="cortex-agent-detail__row">
+      <RecessedWell tone="quiet" utilityIcon={utilityIcon} className="cortex-agent-detail__label">{label}</RecessedWell>
+      <RecessedWell tone={tone} statusIcon={statusIcon} className="cortex-agent-detail__value">{children}</RecessedWell>
     </div>
   )
 }
@@ -57,7 +57,7 @@ function taskRefs(task_ids: readonly number[] | undefined): string | null {
 
 function GroupHead({ icon, title }: { icon: string; title: string }) {
   return (
-    <span className="synapse-fleet-detail__group-title">
+    <span className="cortex-agent-detail__group-title">
       <UtilityIcon name={icon} size={16} />
       <span>{title}</span>
     </span>
@@ -71,14 +71,14 @@ function toRecord(value: unknown): Readonly<Record<string, SourceValue>> | null 
 /** Where the operator is: the way back is the button, the current view is a marked label that is not a control. */
 function DetailTrail({ onBack, help }: { onBack: () => void; help: ReactNode }) {
   return (
-    <nav className="synapse-fleet-detail__nav" aria-label="Fleet breadcrumb">
+    <nav className="cortex-agent-detail__nav" aria-label="Fleet breadcrumb">
       <Button variant="quiet" size="small" onClick={onBack}>All agents</Button>
-      <span className="synapse-fleet-detail__separator" aria-hidden="true">›</span>
-      <span className="synapse-fleet-detail__here" aria-current="page">
+      <span className="cortex-agent-detail__separator" aria-hidden="true">›</span>
+      <span className="cortex-agent-detail__here" aria-current="page">
         <UtilityIcon name="agent" size={14} />
         <span>Agent detail</span>
       </span>
-      <span className="synapse-fleet-toolbar__spacer" />
+      <span className="cortex-fleet-toolbar__spacer" />
       {help}
     </nav>
   )
@@ -95,7 +95,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
   const agent = readSeatRow(agent_id)
   if (!agent) {
     return (
-      <div className="synapse-fleet-detail">
+      <div className="cortex-agent-detail">
         <DetailTrail onBack={onBack} help={<CardHelpButton entryKey="fleet_detail_overview" />} />
         <Card title={agent_id}>
           <UnservedState>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</UnservedState>
@@ -121,7 +121,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
   const overviewHelp = <CardHelpButton entryKey="fleet_detail_overview" served={agentRecord} />
 
   return (
-    <div className="synapse-fleet-detail">
+    <div className="cortex-agent-detail">
       <DetailTrail onBack={onBack} help={overviewHelp} />
 
       <Card
@@ -139,8 +139,8 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           </>
         }
       >
-        <div className="synapse-fleet-detail__hero-strip">
-          <RecessedWell tone="quiet" className="synapse-fleet-detail__provider" style={{ color: providerAccent }}>
+        <div className="cortex-agent-detail__hero-strip">
+          <RecessedWell tone="quiet" className="cortex-agent-detail__provider" style={{ color: providerAccent }}>
             {providerKey && <ProviderIcon provider={providerKey} size={16} />}
             <span>Provider: {agent.model_provider ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
@@ -149,7 +149,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           </RecessedWell>
           <RecessedWell tone="quiet">
             <span className="cortex-overview__swatch" style={{ '--swatch': projectColor(readProjectDisplayName(agent.project_path)) } as CSSProperties} />
-            <span className="synapse-fleet-detail__path">Project: {agent.project_path ?? NOT_REPORTED_TEXT}</span>
+            <span className="cortex-agent-detail__path">Project: {agent.project_path ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
           <RecessedWell tone={surfaceTone(agent.surface)} utilityIcon="terminal">
             <span>Surface: {surface}</span>
@@ -163,10 +163,10 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="agent" title="Identity" />}
           actions={<CardHelpButton entryKey="fleet_detail_identity" served={agentRecord} />}
         >
-          <div className="synapse-fleet-detail__facts">
+          <div className="cortex-agent-detail__facts">
             <FactRow label="Agent ID" utilityIcon="agent">{agent.agent_id}</FactRow>
             <FactRow label="Provider" utilityIcon="skill">
-              <span className="synapse-fleet-detail__provider" style={{ color: providerAccent }}>
+              <span className="cortex-agent-detail__provider" style={{ color: providerAccent }}>
                 {providerKey && <ProviderIcon provider={providerKey} size={14} />}
                 <span>{agent.model_provider ?? NOT_REPORTED_TEXT}</span>
               </span>
@@ -183,7 +183,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="heartbeat" title="Liveness" />}
           actions={<CardHelpButton entryKey="fleet_detail_liveness" served={readiness ? { ...agentRecord, ...toRecord(readiness) } : agentRecord} />}
         >
-          <div className="synapse-fleet-detail__facts">
+          <div className="cortex-agent-detail__facts">
             <FactRow label="Status" tone={stateTone(agent.status)} statusIcon={statusIconKey(agent.status)}>{status}</FactRow>
             <FactRow label="Lifecycle" tone={stateTone(agent.lifecycle)} utilityIcon="sync">{lifecycle}</FactRow>
             <FactRow label="Runtime presence" tone={stateTone(agent.runtime_presence)} utilityIcon="heartbeat">{runtimePresence}</FactRow>
@@ -210,7 +210,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="task" title="Current work" />}
           actions={<CardHelpButton entryKey="fleet_detail_work" served={agentRecord} />}
         >
-          <div className="synapse-fleet-detail__facts">
+          <div className="cortex-agent-detail__facts">
             <FactRow label="Activity" tone={activityTone(agent.activity)} statusIcon={statusIconKey(agent.activity)}>{activity}</FactRow>
             <FactRow label="Activity group" tone={activityTone(agent.activity_group)} utilityIcon="queue">
               {agent.activity_group ?? NOT_REPORTED_TEXT}
@@ -228,7 +228,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="docs" title="Version" />}
           actions={<CardHelpButton entryKey="fleet_detail_version" served={agentRecord} />}
         >
-          <div className="synapse-fleet-detail__facts">
+          <div className="cortex-agent-detail__facts">
             <ValueRow label="Running version" value={agent.running_version} kind="violet" utilityIcon="docs" />
             <ValueRow label="Seat key" value={agent.seat_key} kind="quiet" utilityIcon="ownership" />
             <ValueRow label="Instance" value={agent.instance_no} kind="violet" utilityIcon="agent" />
@@ -281,11 +281,11 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           }
         >
           {tasks ? (
-            <div className="synapse-fleet-detail__list">
+            <div className="cortex-agent-detail__list">
               {tasks.items.map(task => (
-                <button key={task.task_id} type="button" className="cortex-row cortex-row--button synapse-fleet-detail__task-row" data-plain="" onClick={() => onOpenTask(task)}>
+                <button key={task.task_id} type="button" className="cortex-row cortex-row--button cortex-agent-detail__task-row" data-plain="" onClick={() => onOpenTask(task)}>
                   <RecessedWell tone="violet" utilityIcon="task">#{task.task_id}</RecessedWell>
-                  <span className="synapse-fleet-detail__task-title">{task.title}</span>
+                  <span className="cortex-agent-detail__task-title">{task.title}</span>
                   <RecessedWell tone={stateTone(task.status)} statusIcon={statusIconKey(task.status)}>{task.status}</RecessedWell>
                 </button>
               ))}

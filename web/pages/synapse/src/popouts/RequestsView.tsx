@@ -3,7 +3,6 @@ import { Card } from '../../../../../foundation/frontend/src/core/components/Sur
 import { RadioGroup } from '../controls/RadioGroup'
 import { CardHelpButton } from '../help/CardHelp'
 import { UnservedState } from '../states/UnservedState'
-import '../styles/popouts.css'
 
 export type RequestsTab = 'req' | 'res'
 

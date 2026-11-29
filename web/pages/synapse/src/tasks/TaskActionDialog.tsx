@@ -1,7 +1,6 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Dialog } from '../../../../../foundation/frontend/src/core/components/Dialog'
-import '../styles/tasks.css'
 import type { RosterAgent } from './types'
 import { statusText, taskLabels } from './taskPresentation'
 import type { TaskActionInput, TaskActionMode } from './useShowcaseTasks'

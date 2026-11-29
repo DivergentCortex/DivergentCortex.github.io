@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import '../styles/tasks.css'
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { TaskActionBar } from '../tasks/TaskActionBar'
 import { TaskActionDialog } from '../tasks/TaskActionDialog'
@@ -94,17 +93,17 @@ export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | nul
   const detail = selected ? readTaskDetail(selected.task_id) : null
   const showingTasks = selected !== null || view === 'tasks'
 
-  return <div ref={root} className="synapse-tasks" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
-    {selected === null && <div className="synapse-tasks__bar">
+  return <div ref={root} className="cortex-task-view" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
+    {selected === null && <div className="cortex-task-view__bar">
       <RadioGroup label="Tasks view" options={views} value={view} onChange={id => { setView(id); setResult('') }} />
     </div>}
     {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase}
       onBack={() => { setSelectedId(null); setResult('') }} onStep={step}
       onRevise={edit => setResult(showcase.reviseSpecification(selected.task_id, edit))} onSaveMeta={(lane, milestone) => setResult(showcase.saveMeta(selected.task_id, lane, milestone))} />}
-    {selected === null && view === 'efficiency' && <div className="synapse-tasks__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
+    {selected === null && view === 'efficiency' && <div className="cortex-task-view__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
     {selected === null && view === 'tasks' && <>
       <TaskFilters request={request} page={response} allShownTicked={allShownTicked} onRequest={setRequest} onTickShown={tickShown} />
-      <div className="synapse-tasks__scroll">
+      <div className="cortex-task-view__scroll">
         <div className="cortex-task-board" aria-label="Tasks">
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
           {response === null && <RecessedWell tone="quiet">{taskLabels.no_response}</RecessedWell>}

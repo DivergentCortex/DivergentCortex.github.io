@@ -1,4 +1,3 @@
-import '../styles/tasks.css'
 import type { StatusHistoryRow } from './types'
 import { statusText } from './taskPresentation'
 
@@ -12,7 +11,7 @@ export function TaskStatusHistory({ rows }: { rows: readonly StatusHistoryRow[] 
         <span className="cortex-task-history__arrow" aria-hidden="true">→</span>
         <span className="cortex-task-board__cell">{statusText(row.new_status)}</span>
         <time className="cortex-task-history__time">{row.changed_at}</time>
-        {(row.actor_id || row.rationale) && <span className="cortex-task-board__note synapse-tasks__history-note">{row.actor_id ?? 'unknown'}{row.rationale ? ` · ${row.rationale}` : ''}</span>}
+        {(row.actor_id || row.rationale) && <span className="cortex-task-board__note cortex-task-view__history-note">{row.actor_id ?? 'unknown'}{row.rationale ? ` · ${row.rationale}` : ''}</span>}
       </div>)}
     </div>
   </details>

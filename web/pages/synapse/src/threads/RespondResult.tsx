@@ -32,11 +32,11 @@ export function RespondResult({ payload, onEdit, onClose }: { payload: RespondPa
     if (copied) log(`Respond payload copied to the clipboard (project_path=${payload.project_path})`, 'info')
   }
 
-  return <section className="synapse-respond__result" aria-label="Showcase action result">
+  return <section className="cortex-respond__result" aria-label="Showcase action result">
     <MetricPill tone="warning">Showcase action: prepared on this page, not delivered</MetricPill>
     <MetricPill>This public page is static. No Synapse service is behind it to receive a post, so nothing was sent.</MetricPill>
     <CodeSurface>{text}</CodeSurface>
-    <div className="synapse-respond__actions">
+    <div className="cortex-respond__actions">
       <span role="status">
         {outcome?.copied === true && <MetricPill tone="ok">Payload copied to the clipboard</MetricPill>}
         {outcome?.copied === false && <MetricPill tone="critical">Clipboard unavailable. Select the payload above and copy it.</MetricPill>}

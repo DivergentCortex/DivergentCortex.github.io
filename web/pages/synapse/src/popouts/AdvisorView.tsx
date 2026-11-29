@@ -1,6 +1,5 @@
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
-import '../styles/popouts.css'
 import { CardHelpButton } from '../help/CardHelp'
 import { UnservedState } from '../states/UnservedState'
 import { ThreadComposer, type ComposerLabels } from '../threads/ThreadComposer'
@@ -21,7 +20,7 @@ const advisorComposerLabels: ComposerLabels = {
 /** The Advisor's identity in the pop-out header: one role, serving every project. */
 export function AdvisorSubtitle() {
   return (
-    <span className="synapse-popouts__advisor-identity">
+    <span className="cortex-popout__advisor-identity">
       <RecessedWell tone="violet" utilityIcon="advisor">Role: advisor</RecessedWell>
       <RecessedWell tone="quiet">Scope: global, no project</RecessedWell>
       <CardHelpButton entryKey="advisor_overview" />
@@ -32,7 +31,7 @@ export function AdvisorSubtitle() {
 /** The Advisor pop-out: the conversation with the advisor role, its live seats, the attention list and its authority. */
 export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
   return (
-    <div className="synapse-popouts__advisor">
+    <div className="cortex-popout__advisor">
       <Card
         title="Conversation"
         actions={<CardHelpButton entryKey="advisor_conversation" />}
@@ -40,7 +39,7 @@ export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
       >
         <UnservedState>UNSERVED: GET /api/synapse/advisor?view=conversation reads one project's conversation and needs an operator session. No global conversation read exists, and none is captured.</UnservedState>
       </Card>
-      <aside className="synapse-popouts__advisor-side" aria-label="Advisor seats, attention and authority">
+      <aside className="cortex-popout__advisor-side" aria-label="Advisor seats, attention and authority">
         <Card title="Live advisor seats" actions={<CardHelpButton entryKey="advisor_seats" />}>
           <UnservedState>UNSERVED in capture: GET /api/synapse/advisor?view=agents with no project_path lists every live advisor seat. It needs an operator session and is not captured.</UnservedState>
         </Card>

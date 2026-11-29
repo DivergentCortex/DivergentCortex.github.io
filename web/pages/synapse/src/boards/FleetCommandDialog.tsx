@@ -73,24 +73,24 @@ export function FleetCommandDialog({ action, agents, options, onRemove, onClose,
   }
 
   return <Dialog open layout="custom" contentInOverlay wrapFromPanel title={action.label}
-    className="cortex-task-action__dialog synapse-fleet-command" overlayClassName="cortex-task-action__overlay"
+    className="cortex-task-action__dialog cortex-fleet-command" overlayClassName="cortex-task-action__overlay"
     onClose={onClose} onEscapeDismiss={onEscapeDismiss}>
     <DialogHeading title={action.label} eyebrow={`Agent command · ${count} selected`} onClose={onClose}
       notice={sample ? <RecessedWell tone="warning">Sample options</RecessedWell> : undefined} />
     {done ? <>
-      <p className="synapse-fleet-command__result" role="status">{action.label} prepared for {subject}{picked ? `: ${picked.option_name}` : ''}. This is the showcase, so no command was sent.</p>
+      <p className="cortex-fleet-command__result" role="status">{action.label} prepared for {subject}{picked ? `: ${picked.option_name}` : ''}. This is the showcase, so no command was sent.</p>
       <div className="cortex-task-action__buttons"><Button variant="primary" size="small" onClick={onClose}>Close</Button></div>
     </> : <>
-      <section className="synapse-fleet-command__section" aria-label="Sends to">
+      <section className="cortex-fleet-command__section" aria-label="Sends to">
         <span className="cortex-field-label">Sends to</span>
         {count ? <SelectionList label={`${action.label} goes to`} items={items} onRemove={onRemove} />
           : <ContentState status="empty" detail="Select agents on the board to send this command." />}
       </section>
-      {needsPick && <section className="synapse-fleet-command__section" aria-label={pickLabels[action.id]}>
+      {needsPick && <section className="cortex-fleet-command__section" aria-label={pickLabels[action.id]}>
         <span className="cortex-field-label">{pickLabels[action.id]}</span>
         {list.items.length === 0
           ? <ContentState status="empty" detail={`The ${optionReads[action.id]} returned no options.`} />
-          : <ChoiceTiles label={pickLabels[action.id] ?? action.label} className="synapse-fleet-command__options">
+          : <ChoiceTiles label={pickLabels[action.id] ?? action.label} className="cortex-fleet-command__options">
             {list.items.map(option => <ChoiceTile key={option.option_name} label={option.option_name} detail={option.option_detail ?? undefined}
               description={option.option_description || undefined} tooltip={option.option_description || undefined}
               selected={choice === option.option_name} onClick={() => setChoice(option.option_name)} />)}

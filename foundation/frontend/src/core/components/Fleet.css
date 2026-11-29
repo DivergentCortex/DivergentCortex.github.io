@@ -1,0 +1,37 @@
+/* Fleet agent detail layout: asymmetric semantic groups with recessed wells and Visage tokens only. */
+.cortex-agent-detail { display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.cortex-agent-detail__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-agent-detail__separator { color: var(--cortex-steel); }
+.cortex-agent-detail__here { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding-block-end: var(--cortex-stripe); box-shadow: inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-intense); color: var(--cortex-threshold-bloom); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: var(--cortex-tracking-label); cursor: default; }
+.cortex-agent-detail__hero-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-agent-detail__provider { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
+.cortex-agent-detail__path { overflow-wrap: anywhere; }
+.cortex-agent-detail__group-title { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); }
+.cortex-agent-detail__facts { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
+.cortex-agent-detail__row { display: grid; grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr); gap: var(--cortex-space-xs); align-items: center; }
+.cortex-agent-detail__label { justify-content: flex-start; color: var(--cortex-steel-bright); }
+.cortex-agent-detail__value { justify-content: flex-start; overflow-wrap: anywhere; }
+.cortex-agent-detail__list { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
+.cortex-agent-detail__task-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-agent-detail__task-title { flex: 1 1 12rem; text-align: left; }
+@media (width < 48rem) {
+  .cortex-agent-detail__row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Declarations of Fleet header row and agent tiles that Foundation has no class for. The group head, swatch, rule and agent grid are Foundation's cortex-overview__group classes, and the cards are cortex-fleet-card. The tile background and shadow are the mockup's tileBg and tileShadow (lines 1111-1113), written with Foundation tokens and the tile values in Foundation's theme tokens. */
+
+.cortex-fleet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px var(--cortex-space-md); }
+.cortex-fleet-toolbar .cortex-radio-group { flex-wrap: wrap; }
+.cortex-fleet-toolbar__spacer { flex: 1; }
+.cortex-fleet[data-motion='paused'] .cv-status * { animation-play-state: paused !important; }
+
+.cortex-fleet .cortex-overview__swatch { box-shadow: 0 0 6px var(--swatch); }
+.cortex-fleet .cortex-fleet-card { --fleet-card-bg: linear-gradient(160deg, var(--cortex-tile-top), var(--cortex-tile-bottom)); --fleet-card-shadow: inset var(--cortex-hairline) var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 5%, transparent), 0 var(--cortex-stripe) 6px color-mix(in srgb, var(--cortex-void) 50%, transparent); }
+.cortex-fleet .cortex-fleet-card[data-activity='stalled'], .cortex-fleet .cortex-fleet-card[data-activity='stuck'] { --fleet-card-bg: linear-gradient(160deg, var(--cortex-tile-stuck-top), var(--cortex-tile-stuck-bottom)); --fleet-card-shadow: 0 var(--cortex-space-sm) 18px calc(-1 * var(--cortex-space-xs)) color-mix(in srgb, var(--cortex-void) 85%, transparent), inset var(--cortex-stripe) 0 0 var(--cortex-status-critical), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 8%, transparent); }
+.cortex-fleet .cortex-fleet-card[data-selected='true'] { --fleet-card-bg: linear-gradient(160deg, var(--cortex-threshold-deep), var(--cortex-control-recess)); --fleet-card-shadow: 0 var(--cortex-space-sm) 18px calc(-1 * var(--cortex-space-xs)) color-mix(in srgb, var(--cortex-void) 85%, transparent), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-threshold-luminous) 55%, transparent), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent); }
+
+/* Fleet command dialog: wide enough for a row of option tiles; the sections stack with Foundation spacing. */
+.cortex-task-action__dialog.cortex-dialog.cortex-fleet-command { width: min(100%, 56rem); max-height: min(88vh, 48rem); display: flex; flex-direction: column; gap: var(--cortex-space-md); overflow-y: auto; }
+.cortex-fleet-command__section { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; }
+.cortex-fleet-command__options { --tile-min: 13rem; max-block-size: 22rem; }
+.cortex-fleet-command__result { margin: 0; color: var(--cortex-steel-bright); }
