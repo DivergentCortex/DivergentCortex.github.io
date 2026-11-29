@@ -1,59 +1,76 @@
-import { agentPersona, agentPlugin, launcher } from '../data/launcherData'
+import { launcher } from '../data/launcherData'
 import { FORMAT } from '../format/format'
 import { providerByName, type Launcher } from '../launcher/useLauncher'
 import type { DialogStep } from '../data/types'
 import { Dialog, DialogHeading } from '@/core/components/Dialog'
-import { ChoiceTile, ChoiceTileMonogram, ChoiceTiles } from '@/core/components/ChoiceTile'
-import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { ChoiceTile, ChoiceTileGroup, ChoiceTileSections } from '@/core/components/ChoiceTile'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { ProviderIcon } from '@/core/components/icons/VisageIcons'
 
-interface Tile { key: string; label: string; meta: string; metaTone?: WellTone; on: boolean; icon?: string; provider?: string; monogram?: boolean }
+type Step = Exclude<DialogStep, null>
 
-interface ChoiceDialogProps { step: Exclude<DialogStep, null>; launcherState: Launcher; onClose: () => void }
+interface ChoiceDialogProps { step: Step; launcherState: Launcher; onClose: () => void }
 
-function titleFor(step: Exclude<DialogStep, null>, advisor: boolean): string {
+function titleFor(step: Step, advisor: boolean): string {
   if (step === 'project') return 'Choose a project'
   if (step === 'agent') return 'Choose an agent'
   if (step === 'model') return 'Choose the advisor model'
   return advisor ? 'Choose the advisor provider' : 'Choose a provider'
 }
 
-function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
+/** The served groups for this step, each tile drawn from served fields only: label, detail line, description and provider identity. */
+function Groups({ step, l }: { step: Step; l: Launcher }) {
   const { sel, plan } = l
+  const pick = (key: string) => l.pick(step, key)
   if (step === 'project') {
-    return launcher.projects.map(p => ({ key: p.project_slug, label: p.project_slug, meta: p.roster_count ? FORMAT.count(p.roster_count, 'agent') : 'any agent',
-      metaTone: p.roster_count ? 'violet' : 'quiet', on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined, monogram: true }))
+    return launcher.project_groups.map(g => (
+      <ChoiceTileGroup key={g.group_label} label={g.group_label} count={g.group_count}>
+        {g.group_projects.map(slug => launcher.projects.find(p => p.project_slug === slug)).filter(p => p !== undefined).map(p => (
+          <ChoiceTile key={p.project_slug} label={p.project_label} detail={p.project_detail} description={p.project_description} tooltip={p.project_description || undefined}
+            selected={sel.project === p.project_slug} artwork={p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined} onClick={() => pick(p.project_slug)} />
+        ))}
+      </ChoiceTileGroup>
+    ))
   }
   if (step === 'agent') {
-    const choices = plan && 'agent_choices' in plan ? plan.agent_choices : []
-    return choices.map(c => ({ key: c.agent_choice, label: c.agent_choice_kind === 'roster' ? 'All project agents' : agentPersona(c.agent_choice),
-      meta: c.agent_choice_kind === 'roster' ? (c.agent_choice_meta_count != null ? FORMAT.count(c.agent_choice_meta_count, 'agent') : 'not reported') : agentPlugin(c.agent_choice), metaTone: c.agent_choice_kind === 'roster' && c.agent_choice_meta_count != null ? 'violet' : 'quiet', on: sel.agent === c.agent_choice }))
+    if (!plan || !('agent_choice_groups' in plan)) return null
+    return plan.agent_choice_groups.map(g => (
+      <ChoiceTileGroup key={g.group_label} label={g.group_label} count={g.group_count}>
+        {g.group_choices.map(key => plan.agent_choices.find(c => c.agent_choice === key)).filter(c => c !== undefined).map(c => {
+          const about = launcher.agent_catalog[c.agent_choice]?.agent_description ?? ''
+          return <ChoiceTile key={c.agent_choice} label={c.agent_choice_label} detail={c.agent_choice_detail} description={about} tooltip={about || undefined}
+            selected={sel.agent === c.agent_choice} onClick={() => pick(c.agent_choice)} />
+        })}
+      </ChoiceTileGroup>
+    ))
   }
   if (step === 'model') {
     const p = providerByName(sel.provider)
-    return (p ? p.models : []).map(m => ({ key: m, label: m, meta: m === p?.advisor_default_model ? 'advisor default · top model' : m === p?.agent_default_model ? 'agent default' : p?.provider_name ?? '', on: sel.model === m }))
+    if (!p) return null
+    return <ChoiceTileGroup label={p.provider_name} count={p.model_choices.length}>
+      {p.model_choices.map(m => (
+        <ChoiceTile key={m.model_name} label={m.model_name} detail={m.model_role} selected={sel.model === m.model_name}
+          mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pick(m.model_name)} />
+      ))}
+    </ChoiceTileGroup>
   }
-  return launcher.providers.map(p => ({ key: p.provider_name, label: p.provider_name, meta: p.provider_vendor, on: sel.provider === p.provider_name, provider: p.provider_name }))
+  return <ChoiceTileGroup label="Providers" count={launcher.providers_count}>
+    {launcher.providers.map(p => (
+      <ChoiceTile key={p.provider_name} label={p.provider_name} detail={p.provider_detail} selected={sel.provider === p.provider_name}
+        mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pick(p.provider_name)} />
+    ))}
+  </ChoiceTileGroup>
 }
 
-/** One launch step as a dialog of choice tiles; picking a tile closes it and opens the next unchosen step. */
+/** One launch step as a dialog of grouped choice tiles; picking a tile closes it and opens the next unchosen step. */
 export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogProps) {
   const title = titleFor(step, l.advisor)
-  const tiles = tilesFor(step, l)
   const stepNo = l.advisor ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
   const stepOf = l.advisor ? (l.fromCard ? '2' : '1') : '3'
   const close = () => { l.setFromCard(false); onClose() }
   return <Dialog open layout="custom" title={title} className="md-dialog md-dialog--choice" onClose={onClose}>
       <DialogHeading eyebrow={`step ${stepNo} of ${stepOf}`} title={title} onClose={close}
         notice={<RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell>} />
-      <ChoiceTiles label={title} style={{ '--tile-min': step === 'provider' ? '11rem' : '13rem' } as React.CSSProperties}>
-        {tiles.map(tile => (
-          <ChoiceTile key={tile.key} label={tile.label} meta={tile.meta} metaTone={tile.metaTone} selected={tile.on}
-            artwork={tile.icon}
-            mark={tile.provider !== undefined ? <ProviderIcon provider={tile.provider} size={28} /> : tile.monogram && tile.icon === undefined ? <ChoiceTileMonogram label={tile.label} /> : undefined}
-            accent={tile.provider !== undefined ? FORMAT.seat(tile.provider) : undefined}
-            onClick={() => l.pick(step, tile.key)} />
-        ))}
-      </ChoiceTiles>
+      <ChoiceTileSections label={title}><Groups step={step} l={l} /></ChoiceTileSections>
   </Dialog>
 }

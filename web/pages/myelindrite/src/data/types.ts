@@ -15,6 +15,11 @@ export interface ProjectRow {
   project_slug: string
   /** The configuration's own keys, served unchanged. */
   name: string | null
+  /** Picker text, served: the project's name, its config section, description and roster line. */
+  project_label: string
+  project_section: string
+  project_description: string
+  project_detail: string
   icon: string | null
   team: string[] | null
   agents: string[] | null
@@ -29,7 +34,20 @@ export interface ProviderRow {
   models: string[]
   advisor_default_model: string
   agent_default_model: string
+  /** Picker text, served: vendor and model count, and each model with the default role it holds. */
+  provider_detail: string
+  model_choices: ModelChoice[]
 }
+
+export interface ModelChoice { model_name: string; model_role: string }
+
+/** A served group of picker items, in the order the picker shows them. */
+export interface ChoiceGroup { group_label: string; group_count: number }
+export interface ProjectGroup extends ChoiceGroup { group_projects: string[] }
+export interface AgentChoiceGroup extends ChoiceGroup { group_choices: string[] }
+
+/** One agent as the picker describes it, served once for every plan. */
+export interface AgentCatalogEntry { agent_label: string; agent_name?: string; agent_plugin?: string; agent_description: string }
 
 export interface StageRow { stage_name: string; stage_value: string; stage_state: string }
 export interface PromptPart { part_name: string; part_bytes: number; part_slot: number; part_size: string }
@@ -39,6 +57,8 @@ export interface AgentChoice {
   agent_choice: string
   agent_choice_kind: 'roster' | 'agent'
   agent_choice_meta_count?: number
+  agent_choice_label: string
+  agent_choice_detail: string
   launch_agent_count: number
   launch_stages: StageRow[]
 }
@@ -46,6 +66,7 @@ export interface AgentChoice {
 export interface LaunchPlan {
   agent_choices: AgentChoice[]
   agent_choices_count: number
+  agent_choice_groups: AgentChoiceGroup[]
   project_roster_count: number
   prompt_parts: PromptPart[]
   prompt_total_bytes: number
@@ -94,6 +115,8 @@ export interface LauncherResponse {
   agents_online: SeatRow[]
   projects_count: number
   projects: ProjectRow[]
+  project_groups: ProjectGroup[]
+  agent_catalog: Record<string, AgentCatalogEntry>
   providers_count: number
   providers: ProviderRow[]
   effort_levels: string[]
