@@ -87,6 +87,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     () => (intervalEnvelope && Array.isArray(intervalEnvelope.rows) ? intervalEnvelope.rows : []),
     [intervalEnvelope],
   )
+  const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
   const live = {
@@ -109,11 +110,11 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const providerName = row.provider ?? NOT_REPORTED
     onOpenModal({
       kind: 'table',
-      sig: `pv:${providerName}:${row.bucket_key ?? ''}`,
-      title: `${providerName} quota window`,
+      sig: `pv:${providerName}`,
+      title: `${providerName} quota buckets`,
       units: 'as reported',
       range: 'latest capture',
-      help: `Captured quota window reading with used percentage, reset and observation age. Source: ${row.source ?? NOT_REPORTED}.`,
+      help: `Every captured quota bucket for ${providerName}, with used percentage, reset and observation age.`,
       harness: 'ledger-table',
       grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 90px minmax(140px,1fr) minmax(110px,0.8fr)',
       cols: [
@@ -123,14 +124,14 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         { label: 'reset', align: 'left' },
         { label: 'observed', align: 'left' },
       ],
-      rows: [row].map(r => {
+      rows: providerRows.filter(r => r.provider === row.provider).map(r => {
         const sv = severityOf(r)
         const ok = r.state === 'open' && !r.is_observation_stale
         return {
           bg: ROW_STRIPE,
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
-            { t: r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+            { t: `${r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED}${r.is_primary_bucket === true ? ' · primary' : ''}`, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
             { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
@@ -426,12 +427,12 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           <span>latest reading</span>
         </RecessedWell>}>
         <BalancedCardGrid>
-          {providerRows.length === 0 ? (
+          {primaryRows.length === 0 ? (
             <DataCard title="Provider quota buckets" onInfo={() => onOpenSource('providers')}>
               <DataCardEvidenceRow><RecessedWell tone="quiet" utilityIcon="evidence"><span>{NOT_REPORTED}</span></RecessedWell></DataCardEvidenceRow>
             </DataCard>
           ) : (
-            providerRows.map((row, idx) => {
+            primaryRows.map((row, idx) => {
               const sv = severityOf(row)
               const edge = sv.f === UNREAD_FILL ? 'color-mix(in srgb, var(--cortex-threshold-luminous) 25%, transparent)' : sv.f
               const seal = row.state ?? NOT_REPORTED

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1298] - Quotas shows one card per provider
+
+Quotas shows one card per provider
+
+The provider quota section draws a card only for each provider's primary bucket, taken from the served is_primary_bucket column. The card's open button now shows every bucket captured for that provider in the Foundation table modal, with the primary one marked.
+
 ## [2026.11.29.1297] - Cards show their served state
 
 Cards show their served state
