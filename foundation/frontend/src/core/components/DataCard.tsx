@@ -1,9 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { CircleHelp, Maximize2 } from 'lucide-react'
-import { Button } from './Button'
+import { HelpButton, OpenButton } from './CardButtons'
 import { RecessedWell } from './RecessedWell'
 import { Card } from './Surface'
-import { Tooltip } from './Tooltip'
 import './DataCard.css'
 
 interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
@@ -16,18 +14,8 @@ interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
 export function DataCard({ title, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
   return (
     <Card {...section} title={title} aria-label={label ?? title} data-card-treatment="data" actions={<>
-      <Tooltip text={`About ${title}`}>
-        <Button compact iconOnly variant="quiet" aria-label={`About ${title}`} onClick={onInfo}>
-          <CircleHelp aria-hidden="true" />
-        </Button>
-      </Tooltip>
-      {onOpen && (
-        <Tooltip text={`Open ${title}`}>
-          <Button compact iconOnly variant="quiet" aria-label={`Open ${title}`} onClick={onOpen}>
-            <Maximize2 aria-hidden="true" />
-          </Button>
-        </Tooltip>
-      )}
+      <HelpButton subject={title} onClick={onInfo} />
+      {onOpen && <OpenButton subject={title} onClick={onOpen} />}
     </>}>
       {children}
     </Card>

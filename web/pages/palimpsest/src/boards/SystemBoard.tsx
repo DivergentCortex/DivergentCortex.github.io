@@ -465,13 +465,13 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
             )
           })}
         </section>
+        <DeckSection
+          title={strings.showcase.deck.system.title}
+          meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
+          onDeckInfo={() => onOpenSource('deck_system')}
+          tiles={dbTiles}
+        />
       </main>
-      <DeckSection
-        title={strings.showcase.deck.system.title}
-        meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
-        onDeckInfo={() => onOpenSource('deck_system')}
-        tiles={dbTiles}
-      />
     </>
   )
 }

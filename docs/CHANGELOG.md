@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1276] - Quota cards sit on the shared Card and the Quotas page uses Foundation pieces
+
+Quota cards sit on the shared Card and the Quotas page uses Foundation pieces
+
+ProviderQuotaCard is now built on the shared Card, with the provider colour on the card's top edge, Foundation text sizes and colours, and the same help and expand buttons as every DataCard. Those two buttons now live in one Foundation file that DataCard and SectionHeader share. PageHeader takes page-wide actions. The Quotas page is built from Page, PageSection, DataCard and BalancedCardGrid with no inline styles, and the Claude and Codex live limits are DataCards. The System and Usage deck sections move back inside their pages so they keep the page margin.
+
 ## [2026.11.29.1275] - Pipeline, deck sections and served charts use Foundation pieces
 
 Pipeline, deck sections and served charts use Foundation pieces

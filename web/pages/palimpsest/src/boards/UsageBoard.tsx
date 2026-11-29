@@ -775,12 +775,12 @@ export function UsageArea({
             </RecessedWell>
           </div>
         </section>
+        <DeckSection
+          title={strings.showcase.deck.usage.title}
+          onDeckInfo={() => onOpenSource('deck_usage')}
+          tiles={tiles}
+        />
       </main>
-      <DeckSection
-        title={strings.showcase.deck.usage.title}
-        onDeckInfo={() => onOpenSource('deck_usage')}
-        tiles={tiles}
-      />
     </>
   )
 }
