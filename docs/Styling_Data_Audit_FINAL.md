@@ -1,0 +1,175 @@
+# Divergent Cortex Dashboard — Styling & Data Audit
+
+Nov 29, 2026 · @Curt
+
+Page-by-page pass over the Palimpsest/Synapse/MyelinDrite/Axon dashboard (localhost:8000), checking every page's elements and modals for styling inconsistencies, places not drawing from the foundation token system, and data that's missing, mismatched, or could be presented better.
+
+## Usage (Palimpsest)
+
+**All four top-strip stat cards are confirmed mockups.** "Est. generation cost" ($16,874.86), "Tracked tokens" (700,952,424), "Usage events," and "Cache savings" ($201,483.78) are each tagged `proposed route · example value`. Every one of their Calculation sections states verbatim: "No view exists for this card. v7 names the view, its columns and its formula... This mockup does not specify them." So the headline numbers across the top of the page — the first thing a visitor sees — are fabricated placeholders with no backing query, and nothing on the card face itself distinguishes them from the real, wired data below.
+
+**Unlabeled stacked bars, recurring pattern.** "Daily breakdown" (120 daily lane records) renders as a dense stack of colored horizontal bar segments with zero text anywhere in it — no legend, no date per row, no values, no axis. Compare this to the "Token usage" line chart directly above it on the same page, which has full axis labels, a legend, and dated x-ticks. Same issue reappears in "Top models by cost," where each model (claude-opus-5-5, claude-sonnet-5-5, etc.) gets a bar with no number beside it — this is the same unlabeled-bar pattern flagged on the Quotas page's "Claude /usage report" panel, so it looks like a shared component issue rather than a one-off.
+
+**Inconsistent list styling for the same "ranked breakdown" shape.** "Projects" and "Claude usage breakdown" sit side by side and are structurally the same thing (a colored-swatch list of named buckets), but "Claude usage breakdown" shows a percent next to each entry (axon-filetools 47%, connexon 24%, caledon 3%) while "Projects" shows only colored swatches with no numbers at all (myelindrite, Unattributed, cortex-axon, "DivergentCortex.git..."). The last entry is also truncated mid-string with no way to see the full name.
+
+**Possible silent truncation.** "Claude usage breakdown" lists only 3 MCP servers (axon-filetools, connexon, caledon) summing to 74%; the Quotas page's equivalent panel showed a 4th (cortex-postgres). If this list is capped to a top-N, it isn't labeled as such anywhere.
+
+**Zero-activity row included without context.** "Agent activity windows" lists `palimpsest-v7-synapse-advisor-i8-claude` with 0 · 0 · 0 calls across all three windows, mixed in with agents that have real activity — not wrong, but worth a visual distinction (e.g. muted/idle state) so a genuinely idle agent doesn't read as a missing-data row.
+
+## Quotas (Palimpsest)
+
+**Header alert count is placeholder, not live.** The sticky header chip reads "0 open alerts" on every page. Opening its own info modal confirms it's tagged `example value`, with the modal footer stating the card contains example data and to verify the source before using it. The real System page, one click away, shows 9 open claude alerts. This is the single most visible inconsistency since the chip rides in the global header.
+
+**Missing design token for DeepSeek.** The foundation defines `--cortex-seat-claude`, `-codex`, `-gemini`, `-grok` but no `--cortex-seat-deepseek`. DeepSeek's name/icon fall back to a hardcoded `rgb(77, 107, 254)` instead of a token — confirmed by scanning inline styles and the token list directly in the page.
+
+**Freshness labeling is inconsistent within one panel.** "Codex live limits" mixes `sampled 117s ago` (seconds, "sampled") with `observed 1,430m ago` (minutes, "observed") for the same concept, while "Claude live limits" uses `sampled 3,349s ago` for both its gauges. Raw seconds counts like this are harder to read than minutes once they cross \~60s.
+
+**Status dots don't track severity.** On the System page, "open alerts" (9 live) and "adapters" (1 failing) both show a neutral gray dot, same as healthy. Only engine/database get green. The card's own info text says "the light takes the worst open severity," so this breaks its own stated contract.
+
+**Raw backend strings leak into labels.** Grok's quota bucket renders the literal enum `USAGE_PERIOD_TYPE_WEEKLY` instead of a human label (every other provider gets one, e.g. "7-Day Weekly Quota Used"); at narrower widths this also wraps mid-word. Codex's second live-limit gauge is labeled "WHAM USAGE," mirroring the internal source name `codex_wham_usage` rather than a human label.
+
+**Quota-bucket info modal doesn't echo live data.** The "?" on the Claude quota card shows a Fields table where every served value except `provider` reads "not reported," even though the card beside it is actively showing 11.0%, a reset date, and "14m ago." The "Claude /usage report" panel's own info modal, by contrast, populates real values correctly — so this looks like a wiring gap specific to the quota-bucket modal.
+
+**Card hides the more urgent number.** The Claude quota card only shows the 7-Day window (11%). Its drill-down and the live-limits gauge reveal a second window, 5-Hour Session, sitting at 100% (capped, in red) — arguably the more actionable fact, and not visible without opening the drill-down.
+
+**Possibly stale known-issue note.** That modal's "Known Issues" says the Claude session row hasn't been reported since Oct 31, but the drill-down right after showed a session row observed 14m ago at 100%. Worth tracing whether the note is outdated or there's a deeper gap.
+
+**Codex's three quota rows are indistinguishable.** All three rows in Codex's drill-down are labeled window `"primary"` — one literally renders as `"primary · primary"` (duplicate-label bug). The only way to tell `codex_app_server`, `codex_sessions_jsonl`, and `codex_wham_usage` apart is the source column; every other provider names each window distinctly.
+
+**Unlabeled bars in "Claude /usage report."** The MCP-server breakdown (axon-filetools, connexon, caledon, cortex-postgres) shows colored bars with no percentage or count next to them, and labels truncate at inconsistent points ("axon-filetools (mcp...", "connexon (mcp serve...") with no way to recover the full string.
+
+**Mixed metric semantics on one card type.** DeepSeek's bucket shows "USD balance ($10 reference) · 67.0% used" in the same progress-bar-and-percent widget as token-quota providers, but it's a dollar balance drawn down, not a rate-limited quota window — reads like the same kind of number at a glance, but isn't.
+
+## Archive (Palimpsest)
+
+This page is in noticeably better shape than Usage/Quotas — its "Corpus coverage" info modal is `configured route` with real served values that match the card, and the session detail panel explicitly labels what it can't show ("Message block bodies: not reported — captured corpus-cortex-sessions carries session metadata and counts only") instead of silently leaving a blank. A couple of smaller things worth fixing:
+
+**Pluralization bug.** The `perplexity_export` lane reads "1 files · 2024-03-14 → 2026-03-19" — should be "1 file."
+
+**Inconsistent fields between lane cards.** Of the six corpus lanes, three (`chatgpt_export`, `claude_desktop`, `perplexity_export`, all labeled "documents") show a file count and a first→last date range. The other three (`claude_code_archive`, `cortex_session`, `cortex_text`, all labeled "tail") show only a file count, no date range at all. If that's structural (a tail/log source genuinely has no fixed span), it'd help to say so rather than just omitting the field — right now it reads as missing data rather than an intentional difference between source kinds.
+
+## Pipeline (Palimpsest)
+
+**"Last error" banners read as live problems but usually aren't.** Several adapters (`claude_code`, `claude_cowork`, `codex`) show a green "current" status chip alongside an amber "last error \<timestamp>" line, even when fully caught up (100% / 0 failures since success). The `codex` drill-down explains this directly: "A last error with no failures since the last success is history, not a current fault" — but that sentence only appears in the drill-down modal, not on the grid card. At a glance, a green-status card with a bold amber error line looks contradictory; the grid view would be clearer if historical (resolved) errors were visually distinct from active ones, or if that one-line explanation showed on the card itself.
+
+**Good counter-example close by.** `gemini`'s card is a useful contrast: it's red "failing" + amber "delayed" + a red progress bar, i.e. every signal agrees it's actually broken right now — so the problem isn't that errors are shown, it's that "resolved error" and "active error" currently share the same color/weight.
+
+**Cross-reference opportunity with Archive.** This page's legend explains that `tail` sources are "files read as they grow" and `documents` sources are "whole files, captured by content hash" — which is exactly the distinction that made some Archive corpus-lane cards show a date range and others not (see Archive, above). That explanation lives only here; surfacing it (or a short tooltip) on the Archive cards themselves would close that gap.
+
+## System (Palimpsest)
+
+**The "adapters" summary card opens the wrong info modal.** Clicking its "?" icon twice (with a coordinate check in between) confirms it is bound to the Engine runs content instead of adapter data: the modal that opens shows run\_id, engine\_state, started\_at, engine\_version and sweeps, sourced from `api.engine_runs`, with no mention of adapters at all. This is a reproducible binding bug, not a one-off render glitch.
+
+**The "database" card admits its own scope mismatch.** Its modal is `configured route · example value` and its own Known Issues text says the card is re-scoped: it serves database name, migrations applied, latest migration and open\_generations, not size or conversation count, despite the card's "What it shows" copy still describing the old scope. The card's label and its actual fields disagree, and the card says so itself.
+
+**Status-dot and alert-row coloring are consistent here**, unlike the mismatch flagged on the Quotas page. A critical alert at 96% of a 1,000,000 context budget renders red, and warning-level alerts in the 75-85% range render amber, matching their severity labels.
+
+**The services list is a long column of plain text rows with no visualization at all.** Every entry, whether it's `adapter:gemini`, `collector:anthropic_usage_cli` or `engine`, repeats the identical shape: a status word (ok / idle / processing / failing / not reported / running), the service name, a `kind` tag, a last-activity timestamp, and three text buttons (Log / Restart / Stop). There is no status grid, no grouping by kind, no counts or health summary at the top, nothing but rows of words stacked for well over a dozen services. A dashboard with this many services in one state or another is exactly the case for a compact visual status board (colored tiles or a grid by kind/status) instead of a scrolling text list, and this is the clearest instance of that pattern on the site so far.
+
+**Two `collector:anthropic_usage_cli` rows appear back to back, identical in every visible field** (same kind, same name, same last-activity timestamp `2026-11-29T20:08:30.326Z`). No other collector in the list repeats. This reads as a duplicate-row rendering bug rather than two intentionally distinct instances, since nothing on the row (no instance id, no suffix) distinguishes them.
+
+**The sidebar navigation has the same wall-of-text problem.** The section groups (Palimpsest / Synapse / MyelinDrite / Axon) and the pages under each render as plain text links with only a thin colored left border and a text-color change to mark the active page. No icons, no badges, no per-section status indicator (e.g. nothing shows at a glance that System currently has open alerts, or that a pipeline run is stuck) - just a column of words, same complaint as the services list.
+
+**The "Table rows" card under Database is the same pattern again.** It shows a single `example` badge, `palimpsest_v7`, and a `not reported` value, with a footer stating plainly "db-tables view not in capture" - another placeholder presented as plain text with no table or grid, even though the card is explicitly meant to show table rows.
+
+## Portal
+
+This page is a different animal from everything audited so far: a full-viewport visual splash with a carousel of four lit doorways (one per section), no data cards and nothing to drill into. That's appropriate for what it's for, a suite-wide landing screen, and it's well executed: selecting a door swaps the center art, the title, and even the action verb on the button ("Discover" for Palimpsest, "Transcend" for Synapse), which is a nice piece of per-section identity that nothing else in the app does.
+
+**Portal changes which sidebar section owns it depending on where you're standing.** Reading the actual navigation tree on the Palimpsest page places `Portal` as the last item under the `Palimpsest` group, with `MyelinDrite` further down holding nothing but `Launch`. Reading the same tree from the MyelinDrite page shows the opposite: `Portal` now sits correctly under `MyelinDrite`, right after `Launch`. So Portal isn't permanently misfiled, it's reparented to whichever top-level section happens to be active, which is what produced the blank, unlabeled gap noticed earlier in the Palimpsest sidebar. Confirmed on two pages; worth checking whether Synapse and Axon do the same thing to Portal when they're active.
+
+**Whichever section is currently active renders its own pages as `<button>` elements; every other section's pages stay `<a href>` links.** On the Palimpsest page, Usage/Quotas/Archive/Pipeline/System are buttons while everything else is a link; on the MyelinDrite page, Launch becomes a button and Usage/Quotas/etc. become links instead. That's likely intentional (the active section doesn't need a real navigable href since you're already there), but it means the "current page" sidebar item can't be opened in a new tab or middle-clicked, while every other item can, and a screen reader gets inconsistent semantics for what is otherwise the same kind of control.
+
+## Launch (MyelinDrite)
+
+**This page reads as a different product from Palimpsest.** Every section header here (FLEET NOW, READY TO LAUNCH, INSTRUCTIONS, LAUNCH PROGRESS, SESSION HISTORY) is set in an uppercase monospace face with a "|" pipe glyph in front of it. Nothing on any Palimpsest page audited so far uses that treatment; panel headers there are plain sentence-case text with no prefix. The info-modal that opens from the "?" icons is the same shared component either way (same What it shows / How to read it / Fields / Request / SQL View / Freshness layout, confirmed by opening the Fleet now and Launch modals), so the underlying system is shared, but the page chrome wrapped around it diverges sharply enough that the two sections don't look like the same app.
+
+**Almost everything on this page is placeholder data.** The Fleet now advisor line, every option in the Launch form (models, effort levels, execution modes - only the project and agent pickers read from real config), the Instructions composition bar, the Launch progress tracker, the waiting log viewer, and Session history are all tagged "example" or confirmed "not live" in their own modals. Compared to the Palimpsest pages audited so far, this is the highest concentration of mock data on one screen.
+
+**The Launch progress tracker clips its own last label.** It's a horizontal row of five numbered steps (Identity enrolled with Synapse, Instructions composed, Terminal opened, Provider started, and a fifth step), but the row is wider than its container and the final label is cut off mid-word ("On the Synapse fl...") behind a horizontal scrollbar, so reading the last status requires scrolling sideways through what's meant to be an at-a-glance progress strip.
+
+**One clear visualization win worth calling out**: the Instructions bar renders its baseline/project-append/agent-identity/launch-context breakdown as a single proportional stacked bar with a labeled legend underneath, each segment sized to its KB share. It's the same kind of breakdown the Palimpsest System services list presents as a flat column of text, and it's proof the component library already has a better pattern available when it's used.
+
+## Plexus (Synapse)
+
+**This is the third distinct heading style seen so far, and the only page with none at all.** Palimpsest pages open with a serif page title and a description line ("Usage", "Tokens, cost and activity..."); MyelinDrite opens the same way plus a caps subtitle ("AGENT LAUNCHER"). Plexus has no page title whatsoever: the view goes straight from the top nav into the "All projects" card and the per-project summary tiles. Three of the four sections audited so far title their landing page; this one doesn't.
+
+**The per-project summary tiles are a real visualization win**, and worth calling out directly against the services-list complaint from the System page: each project (myelindrite, Palimpsest v7) gets a compact card with a colored square swatch, its name, and four counts (Attention / Active / Idle / Offline) laid out as small labeled stats rather than text rows. This is exactly the kind of glanceable status tile the services list and the sidebar are missing.
+
+**The page loads to a solid black screen for roughly a second before anything renders**, with no loading indicator or skeleton state in that gap. On a page that's otherwise fast, that blank flash reads like something failed rather than something is loading.
+
+**The Threads info modal is the same shared lineage component used everywhere else** (What it shows / How to read it / Fields / Request / SQL View / Filters / Freshness / Calculation / Known Issues), confirming the data-lineage system itself is consistently built, whatever the surrounding page chrome looks like. It discloses two real caveats worth repeating here: this thread list is a static capture that does not refresh (`capture.complete: false`, 50 of 79,085 messages shown), and a missing field renders as "not reported" with no way to tell that apart from an actual zero, the same not-reported-vs-zero ambiguity flagged on other pages' cards.
+
+**Portal's sidebar parent is confirmed to follow whichever section is active, now across all four top-level sections.** On this page `Portal` sits as the last item directly under `Synapse`, after System, with no `MyelinDrite` header in sight, the same pattern already confirmed on the Palimpsest and MyelinDrite pages. Axon does it too (see the Axon Operations section below). This is a single reproducible bug in the sidebar's rendering, not four separate ones.
+
+## Fleet (Synapse)
+
+**A genuinely good status grid, and proof the team already knows how to build one.** 11 agent cards in a responsive grid, each with a colored left border keyed to state (green for working, red for stuck, amber for stalling, gray for idle or unknown), a status chip, last-seen timestamp and a progress bar. Compared to the Palimpsest System services list, this is the visual treatment that list was missing: color-coded, scannable, grouped by state with filter tabs (all / working / stalled / idle / needs a look) right at the top.
+
+**No "?" icon anywhere on this view.** Like Axon Operations, Fleet has no data-lineage modal at all, nothing to open to check what feeds a card's status, last-seen time, or task field. Every Palimpsest and MyelinDrite card audited so far carries one; this is the second page found with none.
+
+**"Task not reported" and an empty, unlabeled progress bar appear on all 11 cards, including the ones marked "working."** If an agent is actively working, a task description and some progress fraction seem like exactly the fields that should be populated; instead every card shows the same two placeholders regardless of state, which makes the progress bar read as decorative rather than functional.
+
+**Three cards are explicitly labeled "Sample state"** (reviewing, stuck, stalling), which is an honest way to flag mock data inline, better than the two other options seen elsewhere (an "example" badge off to the side, or no disclosure at all). Worth noting as a good pattern other pages could reuse.
+
+## Tasks (Synapse)
+
+**A confirmed rendering bug: one status value is invisible.** Task #3573's Status cell shows only a small icon, no text, while every other row in the same column ("retired", "documentation", etc.) renders as a readable pill. Reading the row's accessibility tree shows the data is actually there (nested labels "in review" > "reviewing" plus an icon labeled "REVIEW"), so the status is known and correct, it just never reaches the screen as text. This looks specific to the "in review / reviewing" state rather than a general table bug, since the surrounding rows with other statuses all display fine.
+
+**The Board lane totals row is another instance of the label:count text pattern** seen on the System and Fleet pages (operator action, blocked rework, in review, in progress, resolved recently, open unassigned, deferred, historical unresolved, needs attention), though at least here it's a single compact row rather than a long scrolling column, so it reads better than the System services list did.
+
+**The Efficiency tab is the most solidly backed data seen in the audit so far.** Its info modal shows a real SQL view (`public.v_agent_performance`) and real request path, filtered to one project, with an explicit "captured sample" badge and a stated capture date rather than a vague "example" tag. The table itself (first-pass rate, completed, reviewed, rework rounds, avg. completion time per agent/provider pair) is dense and genuinely useful, but the one obviously chartable column, first-pass rate across more than a hundred agent rows, is still a plain percentage column with no bar or sparkline next to it.
+
+## Advisor (Synapse)
+
+**The best-disclosed empty state in the audit, and a pattern worth copying onto the pages that have none.** Every panel here (Conversation, Live advisor seats, Attention, Authority) is genuinely empty right now, but each one says exactly why, inline, in amber text: "UNSERVED: GET /api/synapse/advisor?view=conversation reads one project's conversation and needs an operator session," "WRONG SCOPE: ... requires one project\_path," and so on. That's a specific, honest reason for each gap, not a generic "not available" or silence. Compare this to Axon Operations, which says "No operations capture is available" with no explanation and no way to dig further, or Fleet, which has no disclosure mechanism at all.
+
+**The info modals document the shape of data that would exist, even though none of it is captured yet.** Opening "Live advisor seats" shows a full Fields table (agent\_id, display\_name, activity, runtime\_presence, advisor\_reachable, routing\_suppressed), the real request path and SQL view it would read from, and a badge reading "unserved in capture" rather than the vaguer "example data" badge used elsewhere. It's the same shared lineage-modal component as every other page, with a new, more precise badge variant for this specific situation (not captured, versus placeholder/mock).
+
+**Net take:** if the System services list needs the Fleet page's visual grid, Axon Operations and the Fleet modal need this page's badge-and-explanation pattern for honestly saying why a panel is empty.
+
+## Roadmap (Synapse)
+
+**Same honest-disclosure pattern as Advisor, carried through consistently.** Progress, blockers, in review, roadmap approval, milestones and next steps are all genuinely unserved, and each panel says precisely why ("UNSERVED: GET /api/synapse/projects?view=roadmap&project\_path=\<project\_path> serves these per project. The running service refuses the view (400), so none is captured"). That's a 400 response from the live service, named as such, not a placeholder dressed up as data.
+
+**One panel discloses a sharper problem than "missing": a wrong-meaning field.** "Blocking forward movement" flags itself with "WRONG MEANING: the roadmap read's blocking\_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists." That's a step beyond the unserved/wrong-scope language seen elsewhere: here the underlying field exists and returns something, it just doesn't mean what the card's title claims it means. Worth tracking as its own category of self-disclosed issue alongside unserved and wrong-scope.
+
+**Recent decisions is real, substantial, and the opposite problem from everywhere else: dense unfiltered prose with no way to search it.** 20 of 168 decisions shown ("partial"), each a full paragraph of genuine architecture and operator-ruling text with agent, timestamp and project tags. There's no keyword search or filter by project or agent on a feed this size, so finding one past decision means scrolling and reading rather than looking it up.
+
+## Agent performance (Synapse)
+
+**The strongest data table in the audit, and direct proof the text-wall problem is fixable.** The Leaderboard (78 of 78, explicitly marked "complete") gives every agent row an inline proportional bar in the "output tokens per resolved task" column rather than a bare number, and color-codes both "first-review pass" and "no-task output" percentages by how good or bad the figure is (green toward good, red toward bad). That's exactly the glance-ability the System services list and the sidebar are missing, applied to a dense, real, fully-captured table.
+
+**Documentation goes down to the column level here, not just the section level.** Every column header (agent, output tokens per resolved task, resolved, first-review pass, median time held, no-task output, rework) carries its own small "?" icon opening the shared lineage modal scoped to that one field. Nothing else audited so far documents at this granularity; it's a stronger application of the same component already used elsewhere.
+
+**The five summary cards above the table follow the same honest-disclosure pattern as Advisor and Roadmap.** Tasks resolved, output tokens per resolved task, output with no task, coding specialists ranked, and segments still measuring are all "not served," with one explanation underneath covering all five: "UNSERVED: GET /api/synapse/agents?view=scoreboard-summary serves these five figures. It needs an operator session and is not captured." Consistent with the rest of Synapse, and a contrast with Axon and Fleet, which don't explain their gaps at all.
+
+## Requests & research (Synapse)
+
+**Entirely unserved on both tabs, but disclosed in the same specific style as the rest of Synapse.** Requests ("GET /api/synapse/tasks?view=list&status=deferred ... No deferred response is captured") and Research records ("GET /api/synapse/research?view=search&project\_path=\<project\_path> lists research records and view=detail opens one. Both need an operator session and neither is captured") each name the exact endpoint and the exact reason. Each tab also carries a one-line definition of the concept at the bottom ("A request is a deferred task," "Records are independent of task review and status"), which is a nice touch nothing else in the audit does: explaining the domain term, not just the data gap.
+
+**This is the emptiest page in Synapse**, with a large blank area below the single disclosed-unserved panel on both tabs. Content-wise it belongs next to Axon Operations as a fully-empty page, but it's a much better citizen about explaining itself.
+
+## Settings (Synapse)
+
+**This page breaks the pattern the rest of Synapse just established, and it's the most concerning finding of this batch.** The entire view is one line of plain text, "This view is being connected," with nothing else: no spinner, no progress indicator, no "?" icon, no explanation, and a large blank area below it. It stayed on that exact message for several seconds with no change, which reads as stuck rather than loading. Console output at the time shows `[dc-runtime] x-import: loaded ../../mockup/app-shell.js — exports: Array(0) window globals: Array(0)`, a shell module that loaded successfully but exported nothing, consistent with a view that's waiting on a handler that never attaches.
+
+**Every other empty view audited in Synapse (Advisor, Roadmap, Requests & research) discloses a specific, named reason it has no data** ("UNSERVED: GET ... needs an operator session"). Settings has none of that machinery: no badge, no modal, no endpoint named, just a message implying work in progress that never resolves. Whatever text this view is meant to show once connected, right now it's indistinguishable from a page that's silently broken.
+
+## System (Synapse)
+
+**Real, specific data: three services (Synapse Wake Daemon, Flight Deck Web Server, Synapse MCP Server), each with a live green "running" dot, its protocol (PostgreSQL LISTEN/NOTIFY, HTTP/SSE, stdio) and a memory figure in MB.** Unlike most pages audited, nothing here is marked example or unserved, this reads as genuinely live telemetry.
+
+**No "?" icon anywhere on this view**, confirmed by searching for one in the page. That makes three Synapse-family views without the lineage modal (Fleet, this System page, and Axon Operations outside Synapse), against the other six Synapse views that all have it. Given this page shows real numbers (265.1 MB, 267.6 MB, 81.6 MB) with no stated source or capture time, a lineage modal would be the most useful place in the whole audit to have one.
+
+**One honest disclosure carried over from the rest of Synapse:** "Service controls are unavailable in this local view," explaining why Restart/Stop aren't offered here, consistent with how Advisor, Roadmap and Requests & research name their own gaps rather than silently hiding the controls.
+
+## Operations (Axon)
+
+**This is the emptiest page in the app.** "No operations capture is available" appears twice (once above the stat tiles, once again inside the Operations panel), all four summary stats (Operations today, Refused, Reported to Synapse, Files under reservation) read "Unavailable", and the Change record panel says "No change record is available." Nowhere else audited so far drops all the way to empty; every other page at minimum has "example" placeholder data behind its cards.
+
+**There isn't a single "?" info icon anywhere on the page.** Every other section's cards carry the data-lineage modal (What it shows / Fields / Request / SQL View / Freshness), even when the data behind them is admittedly fake. Axon Operations has none, so there's no way to check whether its missing data is a wiring gap, a capture that hasn't run yet, or something else, the modal that would normally answer that question isn't there to open.
+
+**A fourth heading style.** Palimpsest titles are serif, MyelinDrite adds a caps subtitle under its serif title, Synapse's Plexus page has no title at all, and Axon's "Axon" / "Operations" / "Checks" / "Change record" headings are plain bold sans-serif with no serif face and no monospace caps. Four sections, four different heading treatments.
+
+**Portal's reparenting bug is confirmed on all four sections.** On this page `Portal` sits directly under `AXON`, right after `Operations`, with no `MyelinDrite` header in the tree, the same pattern already confirmed on Palimpsest, MyelinDrite and Synapse. It is not four separate bugs: it's one sidebar component that always appends Portal to whichever top-level section is currently selected instead of keeping it fixed under MyelinDrite.
