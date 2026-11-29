@@ -6,6 +6,8 @@ import type { CardId, Selection } from '../data/types'
 import { CardHelpButton } from './CardHelpButton'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
+import { ProviderIcon } from '@/core/components/icons/VisageIcons'
+import { RecessedWell } from '@/core/components/RecessedWell'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -64,10 +66,11 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
         {advisor && (
           <div className="md-field">
             <span className="cortex-field-label">provider</span>
+            <span><RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell></span>
             <ChoiceTiles label="Advisor provider" style={{ '--tile-min': '8rem' } as React.CSSProperties}>
               {providerOptions.map(p => (
                 <ChoiceTile key={p.provider_name} label={p.provider_name} meta={p.provider_vendor} selected={sel.provider === p.provider_name} disabled={running}
-                  swatch={FORMAT.seat(p.provider_name)} example="Example inputs, not live" onClick={() => pickProvider(p.provider_name)} />
+                  mark={<ProviderIcon provider={p.provider_name} size={28} />} accent={FORMAT.seat(p.provider_name)} onClick={() => pickProvider(p.provider_name)} />
               ))}
             </ChoiceTiles>
           </div>

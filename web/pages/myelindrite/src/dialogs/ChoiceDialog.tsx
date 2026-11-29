@@ -1,13 +1,13 @@
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { agentPersona, agentPlugin, launcher } from '../data/launcherData'
 import { FORMAT } from '../format/format'
 import { providerByName, type Launcher } from '../launcher/useLauncher'
 import type { DialogStep } from '../data/types'
-import { Dialog } from '@/core/components/Dialog'
-import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
-import type { WellTone } from '@/core/components/RecessedWell'
+import { Dialog, DialogHeading } from '@/core/components/Dialog'
+import { ChoiceTile, ChoiceTileMonogram, ChoiceTiles } from '@/core/components/ChoiceTile'
+import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { ProviderIcon } from '@/core/components/icons/VisageIcons'
 
-interface Tile { key: string; label: string; meta: string; metaTone?: WellTone; on: boolean; icon?: string; swatch?: string }
+interface Tile { key: string; label: string; meta: string; metaTone?: WellTone; on: boolean; icon?: string; provider?: string; monogram?: boolean }
 
 interface ChoiceDialogProps { step: Exclude<DialogStep, null>; launcherState: Launcher; onClose: () => void }
 
@@ -22,7 +22,7 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
   const { sel, plan } = l
   if (step === 'project') {
     return launcher.projects.map(p => ({ key: p.project_slug, label: p.project_slug, meta: p.roster_count ? FORMAT.count(p.roster_count, 'agent') : 'any agent',
-      metaTone: p.roster_count ? 'violet' : 'quiet', on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined }))
+      metaTone: p.roster_count ? 'violet' : 'quiet', on: sel.project === p.project_slug, icon: p.project_icon_present && p.icon ? FORMAT.iconUrl(p.icon) : undefined, monogram: true }))
   }
   if (step === 'agent') {
     const choices = plan && 'agent_choices' in plan ? plan.agent_choices : []
@@ -33,7 +33,7 @@ function tilesFor(step: Exclude<DialogStep, null>, l: Launcher): Tile[] {
     const p = providerByName(sel.provider)
     return (p ? p.models : []).map(m => ({ key: m, label: m, meta: m === p?.advisor_default_model ? 'advisor default · top model' : m === p?.agent_default_model ? 'agent default' : p?.provider_name ?? '', on: sel.model === m }))
   }
-  return launcher.providers.map(p => ({ key: p.provider_name, label: p.provider_name, meta: p.provider_vendor, on: sel.provider === p.provider_name, swatch: FORMAT.seat(p.provider_name) }))
+  return launcher.providers.map(p => ({ key: p.provider_name, label: p.provider_name, meta: p.provider_vendor, on: sel.provider === p.provider_name, provider: p.provider_name }))
 }
 
 /** One launch step as a dialog of choice tiles; picking a tile closes it and opens the next unchosen step. */
@@ -42,18 +42,17 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
   const tiles = tilesFor(step, l)
   const stepNo = l.advisor ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
   const stepOf = l.advisor ? (l.fromCard ? '2' : '1') : '3'
+  const close = () => { l.setFromCard(false); onClose() }
   return <Dialog open layout="custom" title={title} className="md-dialog md-dialog--choice" onClose={onClose}>
-      <div className="cortex-dialog-heading">
-        <div className="md-dialog__title md-dialog__title--stack">
-          <span className="cortex-field-label">step {stepNo} of {stepOf}</span>
-          <h2 className="md-display">{title}</h2>
-        </div>
-        <Button variant="quiet" size="small" onClick={() => { l.setFromCard(false); onClose() }}>Close</Button>
-      </div>
-      <ChoiceTiles label={title} className="md-tiles" style={{ '--tile-min': step === 'provider' ? '9rem' : '11rem' } as React.CSSProperties}>
+      <DialogHeading eyebrow={`step ${stepNo} of ${stepOf}`} title={title} onClose={close}
+        notice={<RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell>} />
+      <ChoiceTiles label={title} style={{ '--tile-min': step === 'provider' ? '11rem' : '13rem' } as React.CSSProperties}>
         {tiles.map(tile => (
-          <ChoiceTile key={tile.key} label={tile.label} meta={tile.meta} metaTone={tile.metaTone} selected={tile.on} artwork={tile.icon} swatch={tile.swatch}
-            example="Example inputs, not live" onClick={() => l.pick(step, tile.key)} />
+          <ChoiceTile key={tile.key} label={tile.label} meta={tile.meta} metaTone={tile.metaTone} selected={tile.on}
+            artwork={tile.icon}
+            mark={tile.provider !== undefined ? <ProviderIcon provider={tile.provider} size={28} /> : tile.monogram && tile.icon === undefined ? <ChoiceTileMonogram label={tile.label} /> : undefined}
+            accent={tile.provider !== undefined ? FORMAT.seat(tile.provider) : undefined}
+            onClick={() => l.pick(step, tile.key)} />
         ))}
       </ChoiceTiles>
   </Dialog>

@@ -1,19 +1,33 @@
-/* Proposed Foundation addition (handoff): a choice tile. A large pressable key for picking one of a set (project, agent, provider),
-   with an optional icon and a line of meta. Off is the control face with a bevel; on is raised into Deep Cortex with a lit edge. */
-.cortex-choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 9.5rem), 1fr)); gap: var(--cortex-space-sm); }
-.cortex-choice-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cortex-space-xs) var(--cortex-space-sm); min-width: 0; min-height: calc(var(--cortex-control-height) * 1.6); padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-sm) var(--cortex-space-sm); border: var(--cortex-hairline) solid var(--cortex-control-edge); border-radius: var(--cortex-radius-md); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); color: var(--cortex-steel-bright); text-align: left; cursor: pointer; font: inherit; }
+/* Choice tile: a large pressable key for picking one of a set (project, agent, provider). It is a small Panels card:
+   no border, a lighter surface raised and lit from above, its details in recessed wells, and its name always in full.
+   Identity is a mark (artwork, a provider icon or a monogram well) and, where a set has one, the name in its identity colour.
+   The scroller owns overflow so the grid keeps its natural height and every row takes the height of the tallest tile. */
+.cortex-choice-tiles-scroll { min-block-size: 0; overflow-y: auto; padding: var(--cortex-space-xs) var(--cortex-space-sm) var(--cortex-space-md); margin-inline: calc(-1 * var(--cortex-space-sm)); scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; }
+.cortex-choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 9.5rem), 1fr)); grid-auto-rows: 1fr; gap: var(--cortex-space-sm); }
+.cortex-choice-tile {
+  --choice-tile-lift: color-mix(in srgb, white 8%, transparent);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--cortex-space-sm);
+  min-width: 0; padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-sm) var(--cortex-space-sm);
+  border: 0; border-radius: var(--cortex-radius-panel);
+  background: linear-gradient(var(--choice-tile-lift), var(--choice-tile-lift)), var(--cortex-panel-surface);
+  box-shadow: 0 var(--cortex-space-xs) var(--cortex-space-md) var(--cortex-control-shadow), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight);
+  color: var(--cortex-steel-bright); text-align: left; cursor: pointer; font: inherit;
+}
 .cortex-choice-tile[data-plain] { grid-template-columns: minmax(0, 1fr); padding-inline-start: var(--cortex-space-md); }
-.cortex-choice-tile__icon { grid-row: span 2; width: calc(var(--cortex-space-lg) + var(--cortex-space-sm)); height: calc(var(--cortex-space-lg) + var(--cortex-space-sm)); border-radius: var(--cortex-radius-sm); object-fit: cover; }
-.cortex-choice-tile__swatch { grid-row: span 2; width: var(--cortex-space-sm); height: 100%; min-height: var(--cortex-space-lg); border-radius: var(--cortex-radius-sm); background: var(--tile-swatch, var(--cortex-steel-bright)); box-shadow: 0 0 var(--cortex-glow-compact) var(--tile-swatch, transparent); }
-.cortex-choice-tile__name { overflow-wrap: break-word; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
-.cortex-choice-tile__meta { overflow-wrap: break-word; min-width: 0; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel); }
-.cortex-choice-tile:hover:not(:disabled) { background: var(--cortex-surface-elevated); border-color: var(--cortex-steel); }
-.cortex-choice-tile[aria-pressed='true'] { background: var(--cortex-threshold-deep); border-color: var(--cortex-threshold-luminous); box-shadow: var(--cortex-control-bevel), 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest); }
-.cortex-choice-tile[aria-pressed='true'] .cortex-choice-tile__meta { color: var(--cortex-threshold-bloom); }
+.cortex-choice-tile__icon, .cortex-choice-tile__mark { display: grid; place-items: center; width: var(--cortex-choice-mark, calc(var(--cortex-space-lg) + var(--cortex-space-sm))); aspect-ratio: 1; border-radius: var(--cortex-radius-sm); object-fit: cover; }
+.cortex-choice-tile__monogram { display: grid; place-items: center; inline-size: 100%; block-size: 100%; border-radius: var(--cortex-radius-sm); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well); color: var(--cortex-steel-bright); font: var(--cortex-text-body) / 1 var(--cortex-font-display); text-transform: uppercase; }
+.cortex-choice-tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
+.cortex-choice-tile__name { overflow-wrap: anywhere; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--choice-tile-ink, var(--cortex-text-primary)); }
+.cortex-choice-tile__meta { overflow-wrap: anywhere; min-width: 0; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel); }
+.cortex-choice-tile__wells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); max-inline-size: 100%; }
+.cortex-choice-tile__wells .cortex-metric-pill { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+.cortex-choice-tile:hover:not(:disabled) { --choice-tile-lift: color-mix(in srgb, white 12%, transparent); box-shadow: 0 var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-control-shadow), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight); transform: translateY(var(--cortex-control-lift)); }
+.cortex-choice-tile:active:not(:disabled) { transform: translateY(var(--cortex-control-press)); }
+.cortex-choice-tile[aria-pressed='true'] { background: linear-gradient(var(--choice-tile-lift), var(--choice-tile-lift)), var(--cortex-threshold-deep); box-shadow: 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight); }
 .cortex-choice-tile:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: var(--cortex-stripe); }
 .cortex-choice-tile:disabled { opacity: var(--cortex-control-disabled-opacity); cursor: not-allowed; }
-@media (prefers-reduced-motion: no-preference) { .cortex-choice-tile { transition: background var(--cortex-motion-fast) var(--cortex-ease-out), border-color var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out); } }
-@media (prefers-contrast: more), (forced-colors: active) { .cortex-choice-tile { box-shadow: none; background: var(--cortex-void); } .cortex-choice-tile[aria-pressed='true'] { outline: var(--cortex-stripe) solid CanvasText; } }
+@media (prefers-reduced-motion: no-preference) { .cortex-choice-tile { transition: background var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out), transform var(--cortex-motion-fast) var(--cortex-ease-out); } }
+@media (prefers-contrast: more), (forced-colors: active) { .cortex-choice-tile { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); } .cortex-choice-tile[aria-pressed='true'] { outline: var(--cortex-stripe) solid CanvasText; } }
 
 /* Proposed Foundation addition (handoff): the code surface DESIGN.md specifies (Void, Steel Bright mono, 2px radius, 16px padding),
    with a terminal variant: a title bar, status, and lines tagged by state. */
@@ -102,10 +116,3 @@
 /* Proposed (handoff): a stepper holds its steps on one row. Steps share the width equally; the row scrolls sideways only when it truly cannot fit. */
 .cortex-readiness { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); overflow-x: auto; }
 .cortex-readiness__name { font-size: var(--cortex-text-data); line-height: 1.25; }
-/* The tile body holds the name in full, then its meta and example marker as recessed wells, each as wide as its words.
-   Artwork and swatch sit beside the body at its top, so a tile with artwork and one without line their wells up the same way. */
-.cortex-choice-tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
-.cortex-choice-tile__wells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); }
-.cortex-choice-tile:has(.cortex-choice-tile__body) > :is(.cortex-choice-tile__icon, .cortex-choice-tile__swatch) { grid-row: auto; }
-.cortex-choice-tile:has(.cortex-choice-tile__body) > .cortex-choice-tile__icon { align-self: start; }
-.cortex-choice-tile:has(.cortex-choice-tile__body) { align-items: stretch; }
