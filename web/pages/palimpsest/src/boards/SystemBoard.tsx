@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Button } from '@/core/components/Button'
-import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { HelpButton } from '@/core/components/CardButtons'
+import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import type { StatusKey } from '@/core/components/icons/VisageIcons'
+import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
@@ -146,7 +148,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
 
   return (
     <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <Page>
         <PageHeader title={strings.screens.system.title} description={strings.screens.system.description} />
         <div className="cortex-health-grid">
           {sysHealth.map(h => (
@@ -154,11 +156,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
               <div className="cortex-health__top">
                 <span className="cortex-health__light" aria-hidden="true" />
                 <span className="cortex-health__label">{h.label}</span>
-                <span style={{ flex: 1 }} />
-                <Button variant="quiet" size="small" onClick={() => onOpenSource(h.id)}
-                  aria-label="What this health light measures">
-                  ?
-                </Button>
+                <HelpButton subject={h.label} onClick={() => onOpenSource(h.id)} />
               </div>
               <span className="cortex-health__value">{h.value}</span>
               <span className="cortex-health__note">{h.note}</span>
@@ -166,15 +164,8 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
           ))}
         </div>
 
-        <section aria-label="Alerts" className="cortex-row-list">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px 14px', flexWrap: 'wrap' }}>
-            <h2 style={{ margin: 0, fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: 'var(--cortex-panel-ink)' }}>
-              {strings.showcase.sections.alerts}
-            </h2>
-            <Button variant="quiet" size="small" onClick={() => onOpenSource('alerts')}
-              aria-label="What this section shows and where it comes from">
-              ?
-            </Button>
+        <PageSection title={strings.showcase.sections.alerts} onInfo={() => onOpenSource('alerts')} className="cortex-row-list"
+          meta={<>
             <div role="radiogroup" aria-label="Alert status" data-segmented="true" className="cortex-radio-group">
               {(['open', 'resolved'] as const).map(tab => (
                 <label key={tab} className="cortex-choice">
@@ -192,14 +183,13 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                 </label>
               ))}
             </div>
-            <span style={{ flex: 1 }} />
             <RecessedWell tone="warning" statusIcon="attention">
               <span>{claudeAlertEnvelope?.available != null ? formatCount(claudeAlertEnvelope.available) : NOT_REPORTED} claude alerts</span>
             </RecessedWell>
             <RecessedWell tone="frost" utilityIcon="tokens">
               <span>{tokenAlertEnvelope?.available != null ? formatCount(tokenAlertEnvelope.available) : NOT_REPORTED} token-check alerts</span>
             </RecessedWell>
-          </div>
+          </>}>
           {visibleClaudeAlerts.length === 0 && visibleAlerts.length === 0 && (
             <article className="cortex-row" data-plain="" data-tone="ok">
               <div className="cortex-row__main">
@@ -237,7 +227,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                         <RecessedWell tone={sevTone} statusIcon={statusIconForTone(sevTone)}>
                           <span>{a.severity ?? NOT_REPORTED}</span>
                         </RecessedWell>
-                        <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem', whiteSpace: 'normal' }}>
+                        <span className="cortex-row__name">
                           {formatLabel(a.alert_kind)} · {a.project ?? NOT_REPORTED}
                         </span>
                         <RecessedWell tone={stateTone} statusIcon={statusIconForTone(stateTone)}>
@@ -249,25 +239,14 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                         <span className="cortex-row__chev" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
+                    <div className="cortex-row__facts">
                       <RecessedWell tone="violet" utilityIcon="evidence"><span>claude-alerts</span></RecessedWell>
                       <RecessedWell tone="quiet" utilityIcon="session"><span>session {a.session_id ?? NOT_REPORTED}</span></RecessedWell>
                     </div>
                     <p className="cortex-row__body">{a.detail ?? NOT_REPORTED}</p>
                   </div>
                   {isOpen && (
-                    <div
-                      className="cortex-well"
-                      style={{
-                        padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-                        fontFamily: 'var(--cortex-font-mono)',
-                        fontSize: 'var(--cortex-text-label)',
-                        lineHeight: 1.6,
-                        color: 'var(--cortex-steel-bright)',
-                        whiteSpace: 'pre-wrap',
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
+                    <div className="cortex-row__journal">
                       {JSON.stringify(a, null, 2)}
                     </div>
                   )}
@@ -275,7 +254,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
                       {isOpen ? 'Hide journal' : 'Show journal'}
                     </Button>
-                    <span style={{ flex: 1 }} />
+                    <span className="cortex-row__spacer" />
                     {st !== 'resolved' && (
                       <>
                         <Button variant="secondary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))} title="Mark as seen; it stays open">
@@ -318,7 +297,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     <div className="cortex-row__head">
                       <div className="cortex-row__chips">
                         <RecessedWell tone="warning" statusIcon="attention"><span>warning</span></RecessedWell>
-                        <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem', whiteSpace: 'normal' }}>
+                        <span className="cortex-row__name">
                           {a.exact_model ?? NOT_REPORTED} · {formatLabel(a.alert_kind)}
                         </span>
                         <RecessedWell tone={stateTone as WellTone} statusIcon={statusIconForTone(stateTone as WellTone)}>
@@ -330,7 +309,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                         <span className="cortex-row__chev" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cortex-space-xs)' }}>
+                    <div className="cortex-row__facts">
                       <RecessedWell tone="frost" utilityIcon="tokens"><span>{formatLabel(a.alert_kind)}</span></RecessedWell>
                       <RecessedWell tone="quiet" utilityIcon="evidence"><span>tokenizer {a.tokenizer_version ?? NOT_REPORTED}</span></RecessedWell>
                       <RecessedWell tone="quiet" utilityIcon="tokens"><span>text shift {a.text_only_median_shift_tokens ?? NOT_REPORTED}</span></RecessedWell>
@@ -341,18 +320,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     </p>
                   </div>
                   {isOpen && (
-                    <div
-                      className="cortex-well"
-                      style={{
-                        padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-                        fontFamily: 'var(--cortex-font-mono)',
-                        fontSize: 'var(--cortex-text-label)',
-                        lineHeight: 1.6,
-                        color: 'var(--cortex-steel-bright)',
-                        whiteSpace: 'pre-wrap',
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
+                    <div className="cortex-row__journal">
                       {JSON.stringify(a, null, 2)}
                     </div>
                   )}
@@ -360,7 +328,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                     <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
                       {isOpen ? 'Hide journal' : 'Show journal'}
                     </Button>
-                    <span style={{ flex: 1 }} />
+                    <span className="cortex-row__spacer" />
                     {st !== 'resolved' && (
                       <>
                         <Button variant="secondary" size="small" onClick={() => setAlertState(prev => ({ ...prev, [id]: 'ack' }))} title="Mark as seen; it stays open">
@@ -376,19 +344,9 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
               </article>
             )
           })}
-        </section>
+        </PageSection>
 
-        <section aria-label="Services" className="cortex-row-list">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h2 style={{ margin: '4px 0 0', fontFamily: 'var(--cortex-font-display)', fontWeight: 400, fontSize: '1.5rem', color: 'var(--cortex-panel-ink)' }}>
-              {strings.showcase.sections.services}
-            </h2>
-            <span style={{ flex: 1 }} />
-            <Button variant="quiet" size="small" onClick={() => onOpenSource('services')}
-              aria-label="What this section shows and where it comes from">
-              ?
-            </Button>
-          </div>
+        <PageSection title={strings.showcase.sections.services} onInfo={() => onOpenSource('services')} className="cortex-row-list">
           {componentRows.map((v, idx) => {
             const tone = toneForState(v.state)
             const key = `${v.component}-${idx}`
@@ -402,23 +360,23 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
             return (
               <article key={key} className="cortex-row" data-plain="" data-tone={tone}>
                 <div className="cortex-row__main">
-                  <div className="cortex-row__head" style={{ alignItems: 'center' }}>
+                  <div className="cortex-row__head">
                     <div className="cortex-row__chips">
                       <RecessedWell tone={tone} statusIcon={statusIconForTone(tone)}>
                         <span>{v.state ?? NOT_REPORTED}</span>
                       </RecessedWell>
-                      <span className="cortex-row__title" style={{ fontFamily: 'var(--cortex-font-sans)', fontSize: '0.9375rem' }}>
+                      <span className="cortex-row__name">
                         {v.component}
                       </span>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
+                  <div className="cortex-row__facts">
                     {facts.map(([k, val]) => (
                       <RecessedWell key={k} tone="quiet" utilityIcon={k === 'last activity' ? 'session' : 'evidence'}>
-                        <span><span style={{ color: 'var(--cortex-steel)' }}>{k}</span> {val}</span>
+                        <span><span className="cortex-row__fact-key">{k}</span> {val}</span>
                       </RecessedWell>
                     ))}
-                    <span style={{ flex: 1 }} />
+                    <span className="cortex-row__spacer" />
                     <Button
                       variant="quiet"
                       size="small"
@@ -464,14 +422,14 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
               </article>
             )
           })}
-        </section>
+        </PageSection>
         <DeckSection
           title={strings.showcase.deck.system.title}
           meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
           onDeckInfo={() => onOpenSource('deck_system')}
           tiles={dbTiles}
         />
-      </main>
+      </Page>
     </>
   )
 }

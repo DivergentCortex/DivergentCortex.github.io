@@ -1,0 +1,4 @@
+.cortex-list-detail { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--cortex-space-md); min-width: 0; }
+.cortex-list-detail__list { display: flex; flex: 1 1 360px; flex-direction: column; min-width: 0; max-width: 460px; }
+.cortex-list-detail__detail { display: flex; flex: 3 1 520px; flex-direction: column; min-width: 0; }
+@media (max-width: 900px) { .cortex-list-detail__list { max-width: none; } }

@@ -2,7 +2,6 @@ import { createRoot } from 'react-dom/client'
 import { initBrowserLog, installWindowErrorHandlers } from '@modules/tslogger/browser'
 import clientLog from '@palimpsest/client-log'
 import '../../../../foundation/frontend/src/core/foundation.css'
-import './styles/palimpsest.css'
 import { PalimpsestWorkspace } from './PalimpsestWorkspace'
 
 initBrowserLog({ endpoint: clientLog.endpoint, context: clientLog.context })

@@ -1,4 +1,0 @@
-/* The archive session list's hover. The row's own background is set inline, so the hover needs !important. */
-.palimpsest-conv-row:hover {
-  background: var(--cortex-surface-elevated) !important;
-}

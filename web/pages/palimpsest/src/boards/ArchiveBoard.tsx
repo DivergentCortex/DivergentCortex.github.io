@@ -1,10 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/core/components/Button'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Search, X } from 'lucide-react'
+import { HelpButton } from '@/core/components/CardButtons'
+import { ChipFilterBar } from '@/core/components/ChipFilterBar'
+import { DataCard, DataCardReading } from '@/core/components/DataCard'
+import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
+import { Input, InputGroup } from '@/core/components/FormControls'
+import { IdentityText, PickList, PickRow, PickRowClip, PickRowSpacer } from '@/core/components/PickList'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { RecordBlock } from '@/core/components/RecordBlock'
+import { SegmentedButtons } from '@/core/components/SegmentedButtons'
+import { Card } from '@/core/components/Surface'
+import { ListDetail } from '@/core/layout/ListDetail'
+import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
-import { copyText } from '../../../../../foundation/frontend/src/core/runtime/copyText'
-import { formatCount, formatLabel, formatTokens, formatUsd, MONO, NOT_REPORTED, SANS, T } from '../format/format'
+import { copyText } from '@/core/runtime/copyText'
+import { formatCount, formatLabel, formatTokens, formatUsd, NOT_REPORTED, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import type { CaptureEnvelope, ChartOrModalSpec, CorpusCoverageRow, CortexSessionRow } from '../data/types'
@@ -149,297 +161,109 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     : NOT_REPORTED
 
   return (
-    <main style={{ padding: '24px 28px 48px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <Page>
       <PageHeader title={strings.screens.archive.title} description={strings.screens.archive.description} />
       {coverageRows.length > 0 && (
-        <section aria-label="Corpus coverage" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
-            <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.corpus_coverage}>
-              <span>corpus coverage · {formatCount(coverageEnvelope?.returned)} lanes</span>
-            </RecessedWell>
-            <span style={{ flex: 1 }} />
-            <Button variant="quiet" size="small" onClick={() => onOpenSource('count_conversations')}
-              aria-label="What corpus coverage shows and where it comes from">
-              ?
-            </Button>
-          </div>
+        <PageSection title="Corpus coverage" onInfo={() => onOpenSource('count_conversations')}
+          meta={<RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.corpus_coverage}>
+            <span>{formatCount(coverageEnvelope?.returned)} lanes</span>
+          </RecessedWell>}>
           <BalancedCardGrid>
             {coverageRows.map(lane => (
               <BalancedCardGridItem key={lane.source} size="compact">
-              <div
-                className="cortex-well"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'var(--cortex-space-xs)',
-                  padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-                  fontFamily: 'var(--cortex-font-mono)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 'var(--cortex-text-data)', color: 'var(--cortex-panel-ink)' }}>{lane.source}</span>
-                  <RecessedWell tone="quiet"><span>{formatLabel(lane.kind)}</span></RecessedWell>
-                </div>
-                <span style={{ fontSize: '1.125rem', fontVariantNumeric: 'tabular-nums', color: 'var(--cortex-data-frost)' }}>
-                  {formatCount(lane.records)} records
-                </span>
-                <RecessedWell tone="quiet" utilityIcon="dateRange">
-                  <span>{formatCount(lane.files)} files{lane.first_local_date && lane.last_local_date ? ` · ${lane.first_local_date} → ${lane.last_local_date}` : ''}</span>
-                </RecessedWell>
-              </div>
+                <DataCard title={lane.source ?? NOT_REPORTED} onInfo={() => onOpenSource('count_conversations')}>
+                  <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{formatLabel(lane.kind)}</span></RecessedWell></DataCardEvidenceRow>
+                  <DataCardReading>{formatCount(lane.records)} records</DataCardReading>
+                  <DataCardEvidenceRow>
+                    <RecessedWell tone="quiet" utilityIcon="dateRange">
+                      <span>{formatCount(lane.files)} files{lane.first_local_date && lane.last_local_date ? ` · ${lane.first_local_date} → ${lane.last_local_date}` : ''}</span>
+                    </RecessedWell>
+                  </DataCardEvidenceRow>
+                </DataCard>
               </BalancedCardGridItem>
             ))}
           </BalancedCardGrid>
-        </section>
+        </PageSection>
       )}
-      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        <section
-          aria-label="Conversations"
-          className="cortex-panel"
-          style={{
-            flex: '1 1 360px',
-            maxWidth: '460px',
-            minWidth: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-            padding: '14px',
-            borderRadius: '3px',
-            boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-          }}
-        >
-          <div
-            className="cortex-well"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'var(--cortex-space-sm)',
-              padding: '0 var(--cortex-space-sm)',
-            }}
-          >
-            <span aria-hidden="true" style={{ color: '#8A8AA8' }}>⌕</span>
-            <input
-              value={query}
-              onChange={event => setQuery(event.target.value)}
-              placeholder="Search every block"
-              aria-label="Search"
-              style={{
-                flex: 1,
-                minWidth: 0,
-                padding: '9px 0',
-                border: 0,
-                background: 'transparent',
-                color: '#D6D6E6',
-                fontFamily: 'var(--cortex-font-mono)',
-                fontSize: '0.875rem',
-                outline: 'none',
-              }}
-            />
-            {query.length > 0 && (
-              <Button variant="quiet" size="small" iconOnly onClick={() => setQuery('')} aria-label="Clear search">
-                ✕
-              </Button>
-            )}
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)' }}>
-            <span className="cortex-row__title" style={{ flex: 1, fontSize: '0.8125rem' }}>Conversations</span>
-            <Button variant="quiet" size="small" onClick={() => onOpenSource('convs')}
-              aria-label="Where the conversation list comes from">
-              ?
-            </Button>
-          </div>
-          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-            {['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => (
-              <Button key={src} variant="quiet" size="small" aria-pressed={srcFilter === src}
-                onClick={() => setSrcFilter(src)}>
-                {src}
-              </Button>
-            ))}
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: '#8A8AA8' }}>
-            <span>scope</span>
-            <div role="radiogroup" aria-label="Scope" data-segmented="true" className="cortex-radio-group">
-              {([['all', 'main + subagents'], ['top', 'top-level only']] as const).map(([id, label]) => (
-                <label key={id} className="cortex-choice">
-                  <button
-                    type="button"
-                    role="radio"
-                    className="cortex-radio"
-                    data-state={scope === id ? 'checked' : 'unchecked'}
-                    aria-checked={scope === id}
-                    onClick={() => setScope(id)}
-                  >
-                    <span className="cortex-radio__indicator" />
-                  </button>
-                  <span>{label}</span>
-                </label>
-              ))}
-            </div>
-            <span style={{ flex: 1 }} />
-            <RecessedWell tone="quiet"><span>{resultLine}</span></RecessedWell>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', maxHeight: '620px', overflowY: 'auto' }}>
-            {visibleSessions.slice(0, 50).map((c, idx) => {
-              const id = c.session_id ?? `session-${idx}`
-              const isCurrent = selected?.session_id === c.session_id
-              const srcColor = SRC_COLOR[c.last_provider ?? ''] ?? T.steelBright
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className="palimpsest-conv-row"
-                  onClick={() => { setSelectedId(c.session_id ?? null); setChip('default') }}
-                  aria-current={isCurrent ? 'true' : undefined}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '3px',
-                    padding: '9px 10px',
-                    border: 0,
-                    borderRadius: '2px',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    color: 'inherit',
-                    background: isCurrent ? 'linear-gradient(160deg, #2A2A3A, #16161F)' : 'transparent',
-                    boxShadow: isCurrent ? 'inset 2px 0 0 #9B6BFF' : 'none',
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: '0.875rem',
-                      lineHeight: 1.4,
-                      color: 'var(--cortex-text-primary)',
-                      display: '-webkit-box',
-                      WebkitBoxOrient: 'vertical',
-                      WebkitLineClamp: 2,
-                      overflow: 'hidden',
-                    }}
-                  >
-                    {c.session_id ?? NOT_REPORTED}
-                  </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--cortex-space-xs)', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)', color: 'var(--cortex-steel)' }}>
-                    <RecessedWell tone="violet" style={{ color: srcColor }}>
-                      <span>{c.last_provider ?? NOT_REPORTED}</span>
-                    </RecessedWell>
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
-                      {c.cwd ?? NOT_REPORTED}
-                    </span>
-                    <span style={{ flex: 1 }} />
+      <ListDetail
+        list={
+          <Card aria-label="Conversations" title="Conversations" actions={<HelpButton subject="Conversations" onClick={() => onOpenSource('convs')} />}
+            toolbar={<>
+              <InputGroup leading={<Search aria-hidden="true" />}
+                actions={query.length > 0 && (
+                  <Button variant="quiet" size="small" iconOnly onClick={() => setQuery('')} aria-label="Clear search"><X aria-hidden="true" /></Button>
+                )}>
+                <Input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search every block" aria-label="Search" />
+              </InputGroup>
+              <SegmentedButtons label="Source" value={srcFilter} onChange={setSrcFilter}
+                options={['all', 'claude', 'codex', 'gemini', 'grok', 'antigravity'].map(src => ({ id: src, label: src }))} />
+              <DataCardEvidenceRow>
+                <SegmentedButtons label="Scope" value={scope} onChange={setScope}
+                  options={[{ id: 'all', label: 'main + subagents' }, { id: 'top', label: 'top-level only' }] as const} />
+                <RecessedWell tone="quiet"><span>{resultLine}</span></RecessedWell>
+              </DataCardEvidenceRow>
+            </>}>
+            <PickList label="Conversations">
+              {visibleSessions.slice(0, 50).map((c, idx) => (
+                <PickRow
+                  key={c.session_id ?? `session-${idx}`}
+                  title={c.session_id ?? NOT_REPORTED}
+                  current={selected?.session_id === c.session_id}
+                  onPick={() => { setSelectedId(c.session_id ?? null); setChip('default') }}
+                  meta={<>
+                    <RecessedWell tone="violet"><IdentityText color={SRC_COLOR[c.last_provider ?? ''] ?? T.steelBright}>{c.last_provider ?? NOT_REPORTED}</IdentityText></RecessedWell>
+                    <PickRowClip>{c.cwd ?? NOT_REPORTED}</PickRowClip>
+                    <PickRowSpacer />
                     <RecessedWell tone="quiet"><span>{c.first_local_date ?? NOT_REPORTED}</span></RecessedWell>
-                  </span>
-                </button>
-              )
-            })}
-            {visibleSessions.length === 0 && (
-              <RecessedWell tone="quiet">
-                <span>No conversation matches. Clear a filter or the search.</span>
-              </RecessedWell>
-            )}
-          </div>
-        </section>
-
-        <section
-          aria-label="Reader"
-          className="cortex-panel"
-          style={{
-            flex: '3 1 520px',
-            minWidth: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            padding: '16px 18px',
-            borderRadius: '3px',
-            boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--cortex-space-xs)' }}>
-              <h2 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.4, color: 'var(--cortex-panel-ink)' }}>
-                {selected?.session_id ?? NOT_REPORTED}
-              </h2>
-              <RecessedWell tone="quiet" utilityIcon="evidence" style={{ alignSelf: 'flex-start' }}>
-                <span>{readerMeta}</span>
-              </RecessedWell>
-            </div>
-            <div style={{ display: 'flex', gap: '6px' }}>
-              <Button variant="quiet" size="small" onClick={copySummary}>
-                {copied ? 'copied ✓' : 'copy summary'}
-              </Button>
-              <Button variant="quiet" size="small" onClick={openProvenance}>
-                provenance
-              </Button>
-              <Button variant="quiet" size="small" onClick={() => onOpenSource('reader')} aria-label="Where the reader text comes from">
-                ?
-              </Button>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-            {blockChips.map(([id, label, count]) => (
-              <button
-                key={id}
-                type="button"
-                className="cortex-chip-bar__chip"
-                aria-pressed={chip === id}
-                onClick={() => setChip(id)}
-              >
-                {label}
-                <span className="cortex-chip-bar__counter">{count}</span>
-              </button>
-            ))}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <article
-              className="cortex-panel"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px',
-                padding: '10px 14px',
-                borderRadius: '2px',
-                boxShadow: `inset 2px 0 0 ${T.steel}`,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)' }}>
-                <span style={{ textTransform: 'uppercase', letterSpacing: 'var(--cortex-tracking-label)', color: 'var(--cortex-steel)' }}>blocks</span>
-                <RecessedWell tone="quiet"><span>{NOT_REPORTED}</span></RecessedWell>
-                <span style={{ flex: 1 }} />
+                  </>}
+                />
+              ))}
+              {visibleSessions.length === 0 && (
+                <RecessedWell tone="quiet">
+                  <span>No conversation matches. Clear a filter or the search.</span>
+                </RecessedWell>
+              )}
+            </PickList>
+          </Card>
+        }
+        detail={
+          <Card aria-label="Reader" title={selected?.session_id ?? NOT_REPORTED}
+            actions={<>
+              <Button variant="quiet" size="small" onClick={copySummary}>{copied ? 'copied ✓' : 'copy summary'}</Button>
+              <Button variant="quiet" size="small" onClick={openProvenance}>provenance</Button>
+              <HelpButton subject="the reader" onClick={() => onOpenSource('reader')} />
+            </>}
+            toolbar={<>
+              <DataCardEvidenceRow>
+                <RecessedWell tone="quiet" utilityIcon="evidence"><span>{readerMeta}</span></RecessedWell>
+              </DataCardEvidenceRow>
+              <ChipFilterBar aria-label="Blocks" minSelected={1}
+                chips={blockChips.map(([id, label, count]) => ({ id, label, counters: [{ text: String(count), tone: 'quiet' as const }] }))}
+                selected={[chip]}
+                onChange={next => { const picked = next.find(id => id !== chip); if (picked) setChip(picked as typeof chip) }} />
+            </>}>
+            <RecordBlock label="blocks" body="prose"
+              meta={<RecessedWell tone="quiet"><span>{NOT_REPORTED}</span></RecessedWell>}
+              end={<>
                 <RecessedWell tone="quiet" utilityIcon="session"><span>{selected?.last_ts ?? NOT_REPORTED}</span></RecessedWell>
                 <Button variant="quiet" size="small" aria-disabled="true"
                   aria-label="Copy unavailable: message block bodies are not reported"
                   title="Copy unavailable: message block bodies are not reported">
                   copy
                 </Button>
-              </div>
-              <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: SANS, fontSize: 'var(--cortex-text-body)', lineHeight: 1.6, color: 'var(--cortex-steel-bright)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                Message block bodies: {NOT_REPORTED} (captured corpus-cortex-sessions carries session metadata and counts only).
-              </div>
-            </article>
+              </>}>
+              Message block bodies: {NOT_REPORTED} (captured corpus-cortex-sessions carries session metadata and counts only).
+            </RecordBlock>
             {selected && (
-              <article
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  padding: '10px 14px',
-                  borderRadius: '2px',
-                  background: 'rgba(94,231,255,0.05)',
-                  boxShadow: `inset 2px 0 0 ${T.s1}`,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--cortex-font-mono)', fontSize: 'var(--cortex-text-label)' }}>
-                  <span style={{ textTransform: 'uppercase', letterSpacing: 'var(--cortex-tracking-label)', color: 'var(--cortex-data-frost)' }}>session metadata</span>
-                  <RecessedWell tone="quiet"><span>{selected.last_model ?? NOT_REPORTED}</span></RecessedWell>
-                  <span style={{ flex: 1 }} />
-                  <RecessedWell tone="quiet" utilityIcon="session"><span>{selected.first_ts ?? NOT_REPORTED}</span></RecessedWell>
-                </div>
-                <div className="cortex-well" style={{ padding: 'var(--cortex-space-sm) var(--cortex-space-md)', fontFamily: MONO, fontSize: 'var(--cortex-text-data)', lineHeight: 1.6, color: 'var(--cortex-text-primary)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                  {`cwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
-                </div>
-              </article>
+              <RecordBlock label="session metadata" tone="frost" body="mono"
+                meta={<RecessedWell tone="quiet"><span>{selected.last_model ?? NOT_REPORTED}</span></RecessedWell>}
+                end={<RecessedWell tone="quiet" utilityIcon="session"><span>{selected.first_ts ?? NOT_REPORTED}</span></RecessedWell>}>
+                {`cwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
+              </RecordBlock>
             )}
-          </div>
-        </section>
-      </div>
-    </main>
+          </Card>
+        }
+      />
+    </Page>
   )
 }
