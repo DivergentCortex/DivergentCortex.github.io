@@ -18,6 +18,23 @@ function Glyph({id,label,size=16}:{id:string,label:string,size?:number}) {
     style={{width:size,height:size,color:COLORS[id]??'var(--cortex-steel-bright, #ada9c4)'}}
     dangerouslySetInnerHTML={{__html:ICONS[id]??ICONS['utility:agent']}} />;
 }
+/** Extra names that mean a provider: product and export names the collectors use. */
+const PROVIDER_NAMES: Record<string,string> = {...ALIASES, chatgpt: 'codex', antigravity: 'gemini'};
+/** The provider a served name belongs to (anthropic, claude_desktop, codex_quota, google-gemini-cli...), or null when it names none. One map, used by every Foundation piece that shows a provider. */
+export function resolveProvider(name: string | null | undefined): string | null {
+  if (!name) return null
+  const key = name.trim().toLowerCase()
+  const whole = PROVIDER_NAMES[key] ?? key
+  if (ICONS['providers:' + whole]) return whole
+  const head = key.split(/[\s_\-/.:()]+/)[0]
+  const first = PROVIDER_NAMES[head] ?? head
+  return ICONS['providers:' + first] ? first : null
+}
+/** The identity colour of the provider a served name belongs to, or null when it names none. Identity only, never status. */
+export function providerColor(name: string | null | undefined): string | null {
+  const provider = resolveProvider(name)
+  return provider ? COLORS['providers:' + provider] ?? null : null
+}
 export function ProviderIcon({provider,size=16,withBadge=false}:{provider:string,size?:number,withBadge?:boolean}) {
   const key=provider.trim().toLowerCase();
   const resolved=ALIASES[key]??key;

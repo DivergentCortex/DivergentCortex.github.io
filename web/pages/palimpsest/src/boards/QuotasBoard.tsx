@@ -130,7 +130,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
             { t: r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-            { t: r.source ?? NOT_REPORTED, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: formatPercent(r.used_percent), color: sv.c, align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
             {
@@ -461,7 +461,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       </PageSection>
       <BalancedCardGrid>
         <BalancedCardGridItem size="wide">
-          <DataCard title="Claude live limits" onInfo={() => onOpenSource('live')}>
+          <DataCard title="Claude live limits" provider="claude" onInfo={() => onOpenSource('live')}>
             <DataCardEvidenceRow>
               <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>5-hour {live.five}</span></RecessedWell>
               <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.fiveReset}</span></RecessedWell>
@@ -472,7 +472,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           </DataCard>
         </BalancedCardGridItem>
         <BalancedCardGridItem size="wide">
-          <DataCard title="Codex live limits" onInfo={() => onOpenSource('codexLive')}>
+          <DataCard title="Codex live limits" provider="codex" onInfo={() => onOpenSource('codexLive')}>
             <DataCardEvidenceRow>
               <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
               <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>primary {codexLive.primary}</span></RecessedWell>

@@ -1,9 +1,10 @@
+import { ProviderName } from './ProviderName'
 import type { CSSProperties, ReactNode } from 'react'
 import { Button } from './Button'
 import './ServedTable.css'
 
 export interface ServedTableColumn { label: string; align?: 'left' | 'right' | 'center' }
-export interface ServedTableCell { t: string; color?: string; align?: 'left' | 'right' | 'center'; bg?: string; pad?: string }
+export interface ServedTableCell { t: string; provider?: string | null; color?: string; align?: 'left' | 'right' | 'center'; bg?: string; pad?: string }
 export interface ServedTableRow<Detail> { bg?: string; stripe?: string; cells: ServedTableCell[]; detail?: Detail }
 
 interface ServedTableProps<Detail> {
@@ -34,7 +35,7 @@ export function ServedTable<Detail>({ label, columns, rows, grid = '1fr', rowKey
           {row.cells.map((cell, cellIdx) => (
             <span key={`${rowKey(rowIdx)}-${cellIdx}`} role="cell" data-align={cell.align} className="cortex-served-table__cell"
               style={{ '--served-ink': cell.color, '--served-cell-bg': cell.bg, '--served-cell-pad': cell.pad } as CSSProperties}>
-              <span>{cell.t}</span>
+              <span>{cell.provider ? <ProviderName provider={cell.provider}>{cell.t}</ProviderName> : cell.t}</span>
             </span>
           ))}
         </div>

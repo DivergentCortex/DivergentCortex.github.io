@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react'
+import { ProviderName } from './ProviderName'
 import './FormControls.css'
 
 export interface SegmentedOption<Id extends string | null> {
@@ -7,6 +8,8 @@ export interface SegmentedOption<Id extends string | null> {
   disabled?: boolean
   /** Why the option is as it is, shown on hover (for example why it is disabled). */
   title?: string
+  /** A served provider name: the label prints in that provider's colour beside its animated mark. */
+  provider?: string | null
 }
 
 interface SegmentedButtonsProps<Id extends string | null> {
@@ -34,7 +37,7 @@ export function SegmentedButtons<Id extends string | null>({ label, options, val
       <button type="button" role="radio" aria-label={option.label} aria-checked={option.id === value} disabled={option.disabled}
         tabIndex={tabStop === option ? 0 : -1} className="cortex-radio" data-state={option.id === value ? 'checked' : 'unchecked'}
         onClick={() => onChange(option.id)}><span className="cortex-radio__indicator" /></button>
-      <span>{option.label}</span>
+      <span>{option.provider ? <ProviderName provider={option.provider}>{option.label}</ProviderName> : option.label}</span>
     </label>)}
   </div>
 }

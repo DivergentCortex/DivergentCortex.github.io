@@ -99,7 +99,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.collector_state === 'failing' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
-          { t: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.collector, provider: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.collector_state ?? NOT_REPORTED, color: r.collector_state === 'ok' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.freshness ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
@@ -135,7 +135,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.sweep_state === 'failed' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
-          { t: r.source ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.trigger ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.sweep_state ?? NOT_REPORTED, color: r.sweep_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.files_done), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
@@ -171,7 +171,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         stripe: 'none',
         cells: [
           { t: r.command ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.source ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.command_state ?? NOT_REPORTED, color: r.command_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.requested_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.rows_inserted), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
@@ -202,7 +202,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: `inset 2px 0 0 ${T.warn}`,
         cells: [
-          { t: r.source ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.failed_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.reason ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
         ],
@@ -223,6 +223,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         hasNums: collectorRows.length > 0,
         nums: collectorRows.slice(0, 4).map((r, idx) => ({
           label: `${r.collector} (${formatLabel(r.kind)})`,
+          provider: r.collector,
           value: `${r.collector_state ?? NOT_REPORTED} · ${r.freshness ?? NOT_REPORTED}`,
           color: r.collector_state === 'ok' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
@@ -244,6 +245,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         hasNums: sweepRows.length > 0,
         nums: sweepRows.slice(0, 4).map((r, idx) => ({
           label: `${r.source ?? NOT_REPORTED} · ${r.trigger ?? NOT_REPORTED}`,
+          provider: r.source,
           value: `${r.sweep_state ?? NOT_REPORTED} · ${formatCount(r.rows_inserted)} rows`,
           color: r.sweep_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
@@ -265,6 +267,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         hasNums: commandRows.length > 0,
         nums: commandRows.slice(0, 4).map((r, idx) => ({
           label: `${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
+          provider: r.source,
           value: r.command_state ?? NOT_REPORTED,
           color: r.command_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
@@ -286,6 +289,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         hasNums: failureRows.length > 0,
         nums: failureRows.slice(0, 4).map((r) => ({
           label: `${r.source ?? NOT_REPORTED} · ${r.failed_at ?? NOT_REPORTED}`,
+          provider: r.source,
           value: r.reason ?? NOT_REPORTED,
           color: T.warn,
           stripe: T.warn,
@@ -434,6 +438,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               <BalancedCardGridItem key={r.source}>
                 <DataCard
                   title={r.source}
+                  provider={r.source}
                   onInfo={() => onOpenSource('adapterTile', { field: 'source', value: r.source })}
                   onOpen={() => openAdapterDetail(r)}
                 >

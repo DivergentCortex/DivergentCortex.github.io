@@ -25,7 +25,7 @@ interface ProviderQuotaCardProps {
 /** One provider's quota bucket on the shared Card: the reading, its meter and when it resets. */
 export function ProviderQuotaCard({ className, title, status, onInfo, onOpen, source, bucket, value, unit, meter, reset, edgeColor, readingColor }: ProviderQuotaCardProps) {
   return (
-    <Card className={['cortex-provider-quota', className].filter(Boolean).join(' ')} title={title} aria-label={title} accent={edgeColor}
+    <Card className={['cortex-provider-quota', className].filter(Boolean).join(' ')} title={title} provider={title} aria-label={title} accent={edgeColor}
       style={{ '--provider-reading': readingColor } as CSSProperties}
       actions={<>{status}<HelpButton subject={title} onClick={onInfo} />{onOpen && <OpenButton subject={title} onClick={onOpen} />}</>}>
       <span className="cortex-provider-quota__source">{source}</span>

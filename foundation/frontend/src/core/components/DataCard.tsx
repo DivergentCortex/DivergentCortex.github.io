@@ -9,11 +9,13 @@ interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
   onInfo: () => void
   /** Opens the card's detail. Leave it out for a card with no detail view, and no expand button shows. */
   onOpen?: () => void
+  /** A served provider, agent or collector name: the title takes its identity colour and animated mark. */
+  provider?: string | null
 }
 
-export function DataCard({ title, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
+export function DataCard({ title, provider, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
   return (
-    <Card {...section} title={title} aria-label={label ?? title} data-card-treatment="data" actions={<>
+    <Card {...section} title={title} provider={provider} aria-label={label ?? title} data-card-treatment="data" actions={<>
       <HelpButton subject={title} onClick={onInfo} />
       {onOpen && <OpenButton subject={title} onClick={onOpen} />}
     </>}>

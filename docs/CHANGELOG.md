@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1280] - Provider names carry their colour and animated mark from Foundation
+
+Provider names carry their colour and animated mark from Foundation
+
+Foundation now resolves a provider from a name (claude, codex, gemini, grok and their company aliases) and draws it through one piece, ProviderName, in the provider's colour with its icon breathing slowly, still under reduced motion. Card, DataCard, filter chips, segmented options, data-card stats and table cells take a provider key and apply it themselves. Palimpsest's Archive, Pipeline, Quotas and Usage boards pass the key on adapter cards, corpus lanes, conversation rows, source filters, collector and sweep stats, provider quota cards, the Claude and Codex live-limit cards and the usage source chips, and Archive's own source colour map is gone.
+
 ## [2026.11.29.1279] - Synapse's stylesheets move into Foundation
 
 Synapse's stylesheets move into Foundation
