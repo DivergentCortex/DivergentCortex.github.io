@@ -82,6 +82,7 @@
   --cortex-seat-codex: #c4a8ff;
   --cortex-seat-gemini: #6fd6a5;
   --cortex-seat-grok: #f38fb2;
+  --cortex-seat-deepseek: #4d6bfe;
   /* Project identity: a swatch on chips, tags and lane tops. Never status.
      Each project in the launcher has a shade; a project with none takes the fallback.
      The first six keep their original values. */
