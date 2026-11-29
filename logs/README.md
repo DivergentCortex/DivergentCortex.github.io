@@ -6,7 +6,8 @@ Every log this repository writes sits directly in this folder. The fleet logger 
 
 | File | Component | Written by |
 |---|---|---|
-| `divergentcortex.reboot_YYYYMMDD.log` | The root reboot: build check, staged builds, unit restarts, health checks, Synapse announcement | `reboot.sh` and `ops/reboot/*.sh` through shlogger; `ops/reboot/read_manifest_version.cjs` through jslogger; the pyversion slot read through pylogger. All three write the same file |
+| `divergentcortex.reboot_YYYYMMDD.log` | The root reboot: build check, staged builds, the site server, health checks, Synapse announcement | `reboot.sh` and `ops/reboot/*.sh` through shlogger; `ops/reboot/read_manifest_version.cjs` through jslogger; the pyversion slot read through pylogger. All three write the same file |
+| `divergentcortex.site.server_YYYYMMDD.log` | The site's own `python3 -m http.server 8000`: its start, every request line, errors and its exit | `ops/reboot/site_server.sh`, started by the reboot, through shlogger |
 | `divergentcortex.reboot.log.lock` | The shlogger write lock for the reboot log | shlogger. It is not a log and holds nothing to read |
 
 The pages write no file here. Their browser loggers post to `/api/client-log`, which the static demo does not serve, so on the demo those records go nowhere (see Known gaps).
@@ -28,8 +29,8 @@ A run records each step as intent, then success or the actual failure:
 | Build decision | `Build is current build=...` or `Build is stale build=... reasons=...`, then `Build check complete builds=... stale=...`. When the slot moved and a manifest did not: `Manifest version unchanged since the last build ... slot_then=... slot_now=...` |
 | Build work | `Starting Dependency refresh` / `Starting Staged build`, then `succeeded` or `FAILED ... exit=... output_tail=...`, then `Staged build holds every declared output` |
 | Swap | `Staged output is now served build=... previous_output=...`, then `Build record written` |
-| Units | `Unit preflight passed`, `Restarting unit`, `Unit restarted ... main_pid_before=... main_pid_after=...`, or `Unit did not settle` |
-| Checks | `Probing label=... kind=... url=...`, then `Probe passed` or `Probe FAILED ... reason=...`; `Journal scan clean` where a unit declares a pattern |
+| Site server | `Site server preflight: port 8000 is free`, `... already serves ... it will be reused` or `... it will be replaced`, or `Site server preflight FAILED ... left running`; then `Site server started pid=...`, `Site server reused pid=...` or `Site server did not answer` |
+| Checks | `Probing label=... kind=... url=...`, then `Probe passed` or `Probe FAILED ... reason=...` |
 | Outcome | `Site healthy ... loaded_version=... slot=... sha=...` or `Reboot FAILED ... units_touched=...` |
 | Announcement | `Posting lifecycle announcement outcome=... topic=...`, each `Announcement entry output:` line, then `delivered to every destination` or `NOT delivered completely exit=...`, and `Announcement receipt written path=... delivered=...` |
 

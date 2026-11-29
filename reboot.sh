@@ -59,9 +59,10 @@ load_project_paths "$PROJECT_ROOT" || { printf 'reboot.sh: %s/project_paths.sh d
 init_log "$LOG_NAME" true info "$(join_path "$PROJECT_ROOT" project_paths.sh)" || { printf 'reboot.sh: the reboot log %s could not be opened under %s.\n' "$LOG_NAME" "$LOGS" >&2; exit 1; }
 LOG_TEMPLATE="$(join_path "$LOGS" "$LOG_NAME.log")"
 RUN_ID="reboot-$(local_date_stamp)-$EPOCHSECONDS-$$"
-for module in reboot_versions.sh reboot_build.sh reboot_units.sh reboot_health.sh reboot_announce.sh; do
+for module in reboot_versions.sh reboot_build.sh reboot_units.sh reboot_server.sh reboot_health.sh reboot_announce.sh; do
   source "$(join_path "$REBOOT_MODULE_DIR" "$module")"
 done
+load_static_server
 
 log "run=$RUN_ID Reboot requested deployment=$DEPLOYMENT_ID declaration=$DECLARATION build_only=$BUILD_ONLY units=$(IFS=,; printf '%s' "${SERVICE_UNITS[*]}")" info
 printf 'Reboot %s: %s. Log: %s\n' "$RUN_ID" "$DEPLOYMENT_NAME" "$CMLOG_PATH"
@@ -96,8 +97,11 @@ reboot_fail() {
   if (( UNITS_TOUCHED == 1 )); then
     printf 'Unit states now:\n' >&2
     report_unit_states
-  else
+    report_server_state
+  elif (( ${#SERVICE_UNITS[@]} > 0 )); then
     printf 'No unit was touched; the running stack is the one that was running before this reboot.\n' >&2
+  else
+    printf 'Nothing was started or stopped; the site server is as it was before this reboot.\n' >&2
   fi
   if (( BUILD_ONLY == 0 )); then
     announce_lifecycle failed "$DEPLOYMENT_NAME reboot FAILED: $1" || true
@@ -142,7 +146,7 @@ reboot_on_exit() {
     printf 'FAILED: reboot exited unexpectedly (status %s). Log: %s\n' "$status" "$CMLOG_PATH" >&2
     discard_stages || true
     served_output_report || true
-    (( UNITS_TOUCHED == 1 )) && report_unit_states || true
+    (( UNITS_TOUCHED == 1 )) && { report_unit_states; report_server_state; } || true
   fi
 }
 trap reboot_on_exit EXIT
@@ -160,6 +164,7 @@ reboot_on_signal() {
   if (( UNITS_TOUCHED == 1 )); then
     printf 'Unit states now:\n' >&2
     report_unit_states || true
+    report_server_state || true
   else
     printf 'No unit was touched.\n' >&2
   fi
@@ -192,7 +197,12 @@ plan_builds || reboot_fail "the build check could not run (named in the log)"
 # restart costs no build and never has its served output replaced.
 if (( BUILD_ONLY == 0 )); then
   load_endpoints || reboot_fail "an endpoint in $DECLARATION could not be resolved"
-  preflight_units || reboot_fail "unit preflight failed before any build or restart: $PREFLIGHT_REASON"
+  if (( ${#SERVICE_UNITS[@]} > 0 )); then
+    preflight_units || reboot_fail "unit preflight failed before any build or restart: $PREFLIGHT_REASON"
+  fi
+  if [[ -n "$SERVER_PORT" ]]; then
+    preflight_server || reboot_fail "$PREFLIGHT_REASON; nothing was built or touched"
+  fi
   check_dependencies || reboot_fail "dependency $FAILED_PROBE is not answering, so nothing was built or restarted"
 fi
 
@@ -219,13 +229,19 @@ write_build_record || reboot_fail "the build record could not be written"
 # 3. Restart in declared order, then prove each service and the site as a whole.
 UNITS_TOUCHED=1
 restart_units || reboot_fail "$FAILED_UNIT did not restart with a new main PID"
+if [[ -n "$SERVER_PORT" ]]; then
+  ensure_server || reboot_fail "the site server on port $SERVER_PORT: $SERVER_RESULT"
+fi
 check_service_probes || health_failed "service check $FAILED_PROBE of $FAILED_SERVICE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 check_ready || health_failed "ready check $FAILED_PROBE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 record_loaded_build
 
-log "run=$RUN_ID Site healthy deployment=$DEPLOYMENT_ID url=$PRIMARY_URL loaded_version=${LOADED_VERSION:-unknown} slot=$CHANGELOG_SLOT sha=${GIT_HEAD_SHA:-unknown} rebuilt=$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-none}") restarted=$(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}")" success
-printf '%s is healthy at %s: rebuilt %s; restarted %s; loaded version %s.\n' "$DEPLOYMENT_NAME" "$PRIMARY_URL" \
-  "$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-nothing}")" "$(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}")" "${LOADED_VERSION:-unknown}"
+log "run=$RUN_ID Site healthy deployment=$DEPLOYMENT_ID url=$PRIMARY_URL loaded_version=${LOADED_VERSION:-unknown} slot=$CHANGELOG_SLOT sha=${GIT_HEAD_SHA:-unknown} rebuilt=$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-none}") restarted=$(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}") server=${SERVER_RESULT:-none}" success
+restarted_summary=""
+(( ${#UNITS_RESTARTED[@]} > 0 )) && restarted_summary="restarted $(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}")"
+[[ -n "$SERVER_PORT" ]] && restarted_summary="${restarted_summary:+$restarted_summary, }site server $SERVER_RESULT"
+printf '%s is healthy at %s: rebuilt %s; %s; loaded version %s.\n' "$DEPLOYMENT_NAME" "$PRIMARY_URL" \
+  "$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-nothing}")" "${restarted_summary:-restarted nothing}" "${LOADED_VERSION:-unknown}"
 
 # 4. Announce only now: a success post is never composed before every check above has passed.
 if ! announce_lifecycle healthy "$DEPLOYMENT_NAME rebooted"; then
