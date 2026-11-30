@@ -13,6 +13,8 @@ export interface CaptureEnvelope<T = Record<string, unknown>> {
   offset?: number | null
   complete?: boolean | null
   next_offset?: number | null
+  /** The served first date of a time series' data; a chart drawn from this envelope starts there. */
+  range_start_local_date?: string | null
   error?: { code?: string; message?: string }
 }
 
@@ -773,6 +775,8 @@ export interface ChartOrModalSpec {
   help: string
   harness: string
   range?: string
+  /** The served first date of a time chart's data; see the Foundation ChartSpec. */
+  rangeStart?: string | null
   height?: string
   stack?: boolean
   max?: number

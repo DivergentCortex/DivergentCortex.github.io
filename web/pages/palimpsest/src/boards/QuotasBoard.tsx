@@ -157,8 +157,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const dailyChrono = [...dailyRows].reverse()
     const latestDaily = dailyRows[0] ?? null
     const latestComparable = latestDaily
+    const dailyStart = dailyEnvelope?.range_start_local_date ?? null
     const dailyRange = dailyChrono.length > 0
-      ? `${dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
+      ? `${dailyStart ?? dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
       : NOT_REPORTED
     const dailyCompleteNote = dailyEnvelope?.returned != null && dailyEnvelope?.available != null
       ? `${formatCount(dailyEnvelope.returned)} of ${formatCount(dailyEnvelope.available)} days${dailyEnvelope.complete === false ? ' · incomplete' : ''}`
@@ -174,6 +175,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.capTrend ?? '',
       harness: 'area-trend-drill',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -203,6 +205,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.weeks ?? '',
       harness: '+ week-compare',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
