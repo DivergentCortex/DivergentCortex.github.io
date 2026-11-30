@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1331] - Read switch for capture route files
+
+Read switch for capture route files
+
+Foundation gains readView(route, view, params) in foundation/frontend/src/core/data/captureSource.ts: it fetches a route file the first time a view of it is needed, walks views.<view> (the primary read, captures[], and any keyed map such as by_task_id or all_projects) and returns the response whose query equals the parameters exactly. No exact match, or a view listed in not_captured, returns a not captured result with its reason, never a lookalike answer. One source setting per page in config/paths.json (capture_source: json, api or scenario, with a per-route override and a base for each). useCaptureView gives pages a loading state. Palimpsest's illustrative failure and partial examples are copied into config/data/scenario/ in the route-and-view shape and marked illustrative; config/ is unchanged. Synapse help panels fill {run} from each file's capture.run. Tests: foundation/frontend/tests/data/captureSource.test.ts. No page reader moved yet.
+
 ## [2026.11.30.1330] - Synapse reads the route/views captures directly
 
 Synapse reads the route/views captures directly

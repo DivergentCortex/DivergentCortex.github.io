@@ -3,10 +3,10 @@
  * `views` one entry per view holding the request it was read with (`query`), the response as served (`response`), and
  * the same request's responses for the other captured projects (`captures`). Responses are returned exactly as served.
  */
-import { views as agentsViews } from '../../config/data/post_api/agents.json'
-import { views as fleetViews } from '../../config/data/post_api/fleet.json'
-import { views as projectsViews } from '../../config/data/post_api/projects.json'
-import { views as threadViews } from '../../config/data/post_api/thread.json'
+import agentsFile from '../../config/data/post_api/agents.json'
+import fleetFile from '../../config/data/post_api/fleet.json'
+import projectsFile from '../../config/data/post_api/projects.json'
+import threadFile from '../../config/data/post_api/thread.json'
 
 type Query = Readonly<Record<string, unknown>>
 
@@ -21,12 +21,27 @@ interface CapturedView {
 
 export type CaptureRoute = 'agents' | 'fleet' | 'projects' | 'thread'
 
+interface CaptureFile { capture?: { run?: string | null }; views: Readonly<Record<string, CapturedView>> }
+
+const files = {
+  agents: agentsFile,
+  fleet: fleetFile,
+  projects: projectsFile,
+  thread: threadFile,
+} as unknown as Readonly<Record<CaptureRoute, CaptureFile>>
+
 const routes = {
-  agents: agentsViews,
-  fleet: fleetViews,
-  projects: projectsViews,
-  thread: threadViews,
-} as unknown as Readonly<Record<CaptureRoute, Readonly<Record<string, CapturedView>>>>
+  agents: files.agents.views,
+  fleet: files.fleet.views,
+  projects: files.projects.views,
+  thread: files.thread.views,
+} as Readonly<Record<CaptureRoute, Readonly<Record<string, CapturedView>>>>
+
+/** The run stamp a route file records in `capture.run`, null when the file records none. */
+export function readCaptureRun(route: string): string | null {
+  const run = (files as Readonly<Record<string, CaptureFile | undefined>>)[route]?.capture?.run
+  return typeof run === 'string' && run ? run : null
+}
 
 /** Every response one view holds, the sampler's primary read first and then each other captured project, in file order. Empty when the file holds no such view. */
 export function readViewReads(route: CaptureRoute, view: string): readonly ViewRead[] {
