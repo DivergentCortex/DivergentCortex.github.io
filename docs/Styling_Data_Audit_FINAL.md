@@ -50,11 +50,72 @@ This page is in noticeably better shape than Usage/Quotas — its "Corpus covera
 
 ## Pipeline (Palimpsest)
 
-**"Last error" banners read as live problems but usually aren't.** Several adapters (`claude_code`, `claude_cowork`, `codex`) show a green "current" status chip alongside an amber "last error \<timestamp>" line, even when fully caught up (100% / 0 failures since success). The `codex` drill-down explains this directly: "A last error with no failures since the last success is history, not a current fault" — but that sentence only appears in the drill-down modal, not on the grid card. At a glance, a green-status card with a bold amber error line looks contradictory; the grid view would be clearer if historical (resolved) errors were visually distinct from active ones, or if that one-line explanation showed on the card itself.
+**Scope note.** This page loads exactly four files: `config/health.json`, `config/usage.json`, `config/operations.json`, `config/forensics.json`. `operations.json` is 39.6MB and its own `capture.complete` is `false` (health/usage/forensics all show `complete: true`) — this run didn't finish cleanly for operations data specifically. Its own `illustrative` key names five slices as hand-edited by the capture tooling "to show catching-up, unreported and failing states": `adapter-status`, `sweeps-summary`, `ingest-failures-summary`, `component-health`, `collector-status`. That's the system's own disclosure, not an assessment of mine — flagged here because it bears on several panels below.
 
-**Good counter-example close by.** `gemini`'s card is a useful contrast: it's red "failing" + amber "delayed" + a red progress bar, i.e. every signal agrees it's actually broken right now — so the problem isn't that errors are shown, it's that "resolved error" and "active error" currently share the same color/weight.
+### Header strip & stat cards
 
-**Cross-reference opportunity with Archive.** This page's legend explains that `tail` sources are "files read as they grow" and `documents` sources are "whole files, captured by content hash" — which is exactly the distinction that made some Archive corpus-lane cards show a date range and others not (see Archive, above). That explanation lives only here; surfacing it (or a short tooltip) on the Archive cards themselves would close that gap.
+`engine running` / `last tick` / `44,878 open generations` all read straight from `health.json`'s `health.engine_state` / `health.last_tick_at` / `health.open_generations` — exact match. `degraded · illustrative data` matches `health.health.degraded: true` plus `health.illustrative.note`. `0 open alerts` matches `forensics.json`'s `token-check-alerts` view, which returns `rows: [], available: 0` for this capture's 2026-10-31→11-29 window — a real, confirmed-zero count, not a missing field.
+
+`2,941 usage rows` is **not** the 324,008 "usage events" total shown on the Usage page — it's `usage.json`'s `daily` view row count (`available: 2941`), a different aggregation grain. Both numbers are real and correctly sourced; the two similar-sounding labels ("usage events" vs "usage rows") just describe different tables. Worth a label tweak, not a data fix.
+
+`18` adapters → `operations.json` `adapter-status.available`. `3,481,391` sweeps → `operations.json` `sweeps.available`. Both exact matches.
+
+### Source adapters (18 cards)
+
+Every field on every card traces to a real `adapter-status` row: `last_sweep_outcome`, `percent_done`, `files_done`/`files_discovered`, `last_success_at`, `last_failure_at`, `failures_since_success` are all present and populated (except `grok_updates`, see below). Sorting the 18 rows by what they actually mean right now:
+
+- **Current, never failed (9):** `anthropic_usage`, `antigravity`, `antigravity_database`, `claude_code_archive`, `claude_context`, `claude_cowork_manifest`, `cortex_session`, `cortex_text`, `grok_chat`.
+- **Current, but carrying a stale `last_failure_at` (5):** `chatgpt_export` (2026-11-05), `claude_code` (2026-11-17), `claude_cowork` (2026-11-03), `claude_desktop` (2026-11-05), `perplexity_export` (2026-11-05). All five show `last_sweep_outcome: completed`, `percent_done: 100.0`, `failures_since_success: 0` — i.e. `last_success_at` postdates `last_failure_at` on every one. `claude_code`'s actual stored error is `ENOENT: no such file or directory, stat '~/.claude/projects/.../975b5aee-....jsonl'` — a one-off missing-file error from a worktree session that's since been cleaned up, 12 days stale.
+- **Currently incomplete, not failing (2):** `codex` (59.7%, `last_sweep_outcome: null`, `failures_since_success: 0` — a stuck/slow sweep, not an error backlog), `grok_session_docs` (0.0%, no failure recorded — looks not-yet-started).
+- **Currently, actively failing (1):** `gemini` — `completed_with_failures`, 87.0%, 13 files failed, `failures_since_success: 4`, `last_failure_at` the same day as this capture (20:19:40Z, capture run at 20:21:32Z). This one's unambiguous.
+- **No data at all (1):** `grok_updates` — `last_sweep_outcome`, `percent_done`, `files_failed`, `failures_since_success` are all `null`. This matches the illustrative note's "unreported" case by name; I can't independently confirm from the dashboard's own artifacts whether that's a hand-edited placeholder row or a real adapter that's genuinely never run — open check.
+
+**The five "current, but carrying a stale error" adapters are exactly the presentation problem you flagged.** Each card shows a green `current` status chip *and*, directly below it, an amber `last error <ISO timestamp>` evidence line, with no visual distinction from `gemini`'s or `codex`'s lines. A reader has to do the `failures_since_success === 0` arithmetic themselves to know `claude_code` is fine and `gemini` isn't.
+
+### Foundation trace: the adapter card
+
+- The card itself (`.cortex-card`) and its evidence pills (`.cortex-metric-pill`) are genuine shared Foundation components, confirmed by class name and by a single compiled stylesheet (`dist/palimpsest.css`) that defines Foundation's own `--cortex-*` custom properties.
+- The live status chip (`current`/`delayed`/`not reported`) is rendered by a **page-local** class, `.cv-status`, styled via an **inline** `style="color: var(--cortex-status-ok, #3dffb0)"` / `var(--cortex-status-warning, #ffc93d)` — it does reference the real Foundation tokens, just via inline style + hardcoded fallback rather than a Foundation class.
+- The "last error" evidence pill carries `cortex-metric-pill cortex-tone--sodium` on **every** adapter that has one, regardless of whether it's resolved or active. `cortex-tone--sodium` resolves to `--cortex-far-sodium` = `#ff9e1b`.
+- Foundation already ships the tone that should be used instead: `.cortex-tone--warning{--tone:var(--cortex-status-warning)}` (`#ffc93d`) and `.cortex-tone--critical{--tone:var(--cortex-status-critical-bright)}` (`#ff4d6a`) — confirmed in use elsewhere on this same page: `codex`'s live chip is `cortex-tone--critical`, `gemini`'s live chip is `cortex-tone--critical` too. There's also `.cortex-tone--quiet` (neutral steel-gray), already used for benign context pills like `87.0%` and `tail`.
+- **Verdict: no Foundation change needed.** The component already supports exactly the right severity levels; the adapter card is simply hardcoding `cortex-tone--sodium` on the evidence pill instead of branching on `failures_since_success` (or equivalently `last_success_at` vs `last_failure_at`), both of which are already present in the same JSON row the card already reads.
+
+### Operations evidence → Collectors
+
+`collector-status.available: 7` matches the panel's "7 collectors" count, but only 4 of the 7 rows render in the compact card (there's an expand affordance per the page's own pattern elsewhere, so this reads as a display limit rather than a missing-data gap — not independently confirmed here). `codex_quota`'s row is a real, currently-active failure: `run_state: failed`, `last_error: "HTTP 503 from usage endpoint"`, timestamped 2026-11-29T20:21:06Z — the same minute as this capture run. Correctly shown as `failing · delayed`.
+
+### Operations evidence → Sweeps vs the "sweeps" stat card
+
+These are two different views of the same underlying table, both labeled "sweeps," which invites confusion: the Source-adapters stat card's `3,481,391` is the raw `sweeps.available` row count; this panel's `18 of 18` is `sweeps-summary.available` — 18 rows, one per (source, kind) pair, each carrying its own 24h activity counts. `sweeps-summary` is one of the five illustrative/hand-edited slices named above.
+
+### Operations evidence → Engine commands
+
+`1,316 of 1,316` matches `engine-commands.available` exactly. The four visible rows all render as `capture · anthropic_usage` / `completed` with no distinguishing text — they look like a repeated/duplicated row. They are not: the underlying rows carry distinct `command_id`s (1379, 1378, 1377, 1376) and real `requested_at`/`accepted_at`/`finished_at` timestamps. The data is right; the row template just doesn't surface anything that would let a reader tell "four real runs" apart from "a rendering bug repeating one row."
+
+### Operations evidence → Ingest failures
+
+`10 of 10` is `ingest-failures-summary.available` (10 grouped source+reason rows), **not** the raw `ingest-failures` table, which has 1,041,129 rows. Field match confirmed exactly: `gemini · EACCES` → `failures_total: 52`, `failures_24h: 52`; `codex · ENOENT` → `149 total`, `0 in 24h`; `claude_code · ENOENT` → `12 total`, `0 in 24h`; `claude_code · missing_column` → `591,038 total`, `0 in 24h`. `ingest-failures-summary` is also one of the five illustrative slices.
+
+All four visible rows render with the identical tone class, `cortex-metric-pill cortex-tone--quiet` — confirmed via the DOM, including `gemini`'s row, which is the one genuinely active failure (52 in the last 24h). So this panel has the inverse problem from the adapter cards: instead of uniformly over-alarming (same warning tone for stale and active errors), it uniformly under-alarms (same neutral tone for a currently-recurring failure and three fully historical ones), even though the `failures_24h` field needed to tell them apart sits right there in the row.
+
+### Audit → Session-to-agent binding / Title coverage / Subagent metadata / Index freshness
+
+All three populated panels trace to exact field matches: `audit-session-agent-binding-totals` → `13,499`/`32,918` linked, `0.4101` share, `19,419` unresolved, `2,598` bound, `10,901` reconstructed, `188` disagreement. `audit-subagent-metadata` → `cohort_sessions: 459`, `subagent_sessions: 0`, `unclassified_sessions: 424`, `is_classification_complete: false` (the arithmetic checks out: 0 + 35 excluded + 424 unclassified = 459 sampled). `audit-title-coverage` → the six corpus-source rows match verbatim.
+
+`Index freshness`'s `not reported · audit view not captured` is a genuine gap, not a page bug: none of the four JSON files this page loads contain any key resembling `index-freshness` or similar. Open check I can't resolve from the dashboard's own artifacts: whether that view simply doesn't exist yet on the real `/api/...` surface (a capture-config ticket to start requesting it) or exists server-side but was left out of this capture run (a capture-coverage ticket). That distinction needs a look at the live API, not just this export.
+
+All three populated Audit panels are plain stacked text/number rows for data that's fundamentally proportional (a 41% link rate, an untitled-of-total ratio, a sampled-vs-total ratio) — this page already has a working proportion-bar component (the adapter cards' percent-done meter) that none of these three panels reuse.
+
+**Title coverage, zoomed in: this is the clearest case of the layout problem.** The color logic itself is fine — confirmed in the DOM: `chatgpt_export`, `claude_desktop`, `perplexity_export` (real untitled/total counts) all carry `cortex-tone--quiet`; `claude_code_archive`, `cortex_session`, `cortex_text` ("titles not served") all carry `cortex-tone--warning`. So the amber highlighting is a real, consistent signal, not random. What reads as unprofessional is the layout around it: six ragged-width pills stacked with no grid or column alignment, so the right edges trail off at six different points; nothing on the card explains what amber means versus plain, so a reader sees three highlighted rows and three not with no stated reason; and two different kinds of fact — a ratio ("X untitled of Y") and a capability gap ("titles not served") — are rendered as if they were the same kind of row. Fix is layout, not logic: render the ratio rows as the same percent-bar used elsewhere on this page, and split "titles not served" sources into their own short, explained list rather than interleaving them as same-shaped pills.
+
+### Concrete proposed layout (same export, no new Foundation component)
+
+1. **Adapter evidence pill:** branch the tone class on data already in the row instead of hardcoding `sodium` — `cortex-tone--quiet` when `failures_since_success === 0` (resolved/historical), `cortex-tone--warning` when `failures_since_success > 0` and the adapter is still progressing, `cortex-tone--critical` when `failures_since_success > 0` and stalled/`completed_with_failures`. Pair the tone change with copy that leads with recency — e.g. "resolved 12d ago · 2026-11-17T02:11:26Z" vs "failing now · 20:19:40Z today" — so the color and the words agree.
+2. **Ingest failures panel:** same branch, keyed off `failures_24h > 0` vs `=== 0`, so `gemini`'s row stops looking identical to the three historical ones.
+3. **Engine commands:** surface `finished_at` or `command_id` per row — already in the JSON, just not rendered — so four distinct completed runs stop reading as one duplicated row.
+4. **Audit panels:** reuse the existing percent-done meter component for the three ratio-shaped panels (linked/bound/reconstructed/unresolved as stacked segments; untitled-vs-titled per source; classified/unclassified/excluded) instead of plain number lists.
+
+This is a read-only pass — no code changed. All of it is checkable against the live `operations.json`/`forensics.json`/`health.json`/`usage.json` exports and the rendered DOM as of this capture (`run 20261129T201732Z`).
 
 ## System (Palimpsest)
 
