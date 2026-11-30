@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1309] - Fleet snapshot stamp and honest card fields
+
+Fleet snapshot stamp and honest card fields
+
+Foundation SnapshotStamp shows a served snapshot's local capture time and age. The Fleet modal puts it beside the returned count, renames Online agents to Online at capture, draws the context meter only when the roster serves context_used_percent, and the agents fixture carries an illustrative stamp and three task ids grounded in tasks.json.
+
 ## [2026.11.29.1308] - Pipeline gains a Legacy imports section with Run import
 
 Pipeline gains a Legacy imports section with Run import
