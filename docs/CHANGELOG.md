@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1318] - Quotas help no longer claims the Claude session row is missing
+
+Quotas help no longer claims the Claude session row is missing
+
+The help text said the Claude session row went unreported after Oct 31 while the latest captured row carries a session reading. It now says the row is present in this capture and that the gap is open with the backend owner.
+
 ## [2026.11.30.1317] - Pipeline title coverage table, labelled counts and capped panels
 
 Pipeline title coverage table, labelled counts and capped panels
