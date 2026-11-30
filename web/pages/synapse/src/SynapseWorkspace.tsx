@@ -8,7 +8,7 @@ import { RadioGroup } from '../../../../foundation/frontend/src/core/components/
 import { StatusIcon, type StatusKey } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import site from '../../../config/site.json'
 import { showcasePageConfig } from './data/showcaseData'
-import { readPrimaryView } from './data/postApi'
+import { readPrimaryView, viewingLabel } from './data/postApi'
 import type { ThreadMessage } from './threads/ThreadMessages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
@@ -113,12 +113,12 @@ export function SynapseWorkspace() {
                 <span className="cortex-watch-project__name">{project.display_name}</span>
               </Pressable>
               <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <Pressable key={activity_group} className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></Pressable>)}</span>
-              {project.agents.length > 0 && <ul className="cortex-watch-project__agents" aria-label={`Agents in ${project.display_name}`}>{project.agents.map(agent => <li key={agent.agent_id}><Pressable className="cortex-watch-project__agent" data-group={agent.activity_group ?? undefined} title={`${agent.display_name ?? agent.agent_id}: ${agent.activity_group ?? 'not reported'}`} aria-label={`Open ${agent.display_name ?? agent.agent_id} in Fleet`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, agent)}>{agent.activity_group && statusIconKeys.includes(agent.activity_group) && <StatusIcon status={agent.activity_group as StatusKey} />}<ProviderName provider={agent.model_provider}>{agent.display_name ?? agent.agent_id}</ProviderName></Pressable></li>)}</ul>}
+              {project.agents.length > 0 && <ul className="cortex-watch-project__agents" aria-label={`Agents in ${project.display_name}`}>{project.agents.map(agent => <li key={agent.agent_id}><Pressable className="cortex-watch-project__agent" data-group={agent.activity_group ?? undefined} title={`${agent.agent_id}: ${agent.activity_group ?? 'not reported'}`} aria-label={`Open ${agent.agent_id} in Fleet`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, agent)}>{agent.activity_group && statusIconKeys.includes(agent.activity_group) && <StatusIcon status={agent.activity_group as StatusKey} />}<ProviderName provider={agent.model_provider}>{agent.name_agent ?? agent.agent_id}</ProviderName></Pressable></li>)}</ul>}
             </div>)}
           </nav>
           {servedProjects === null && <p className="cortex-overview__empty" role="status">The project list is not supplied by this capture, so no project buttons can be shown.</p>}
           {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">The capture holds no per-project read for a listed project.</p>}
-          <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
+          <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{viewingLabel(project_path)}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
           openFleet={() => openPage('fleet')} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}

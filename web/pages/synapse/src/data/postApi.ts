@@ -132,6 +132,13 @@ export function readProjectDisplayName(project_path: string | null): string | nu
   return readProjectList().find(project => project.project_path === project_path)?.display_name ?? null
 }
 
+/** The scope line Plexus and Fleet show: the served project name, never its path. */
+export function viewingLabel(project_path: string | null): string {
+  if (project_path === null) return 'Viewing all projects'
+  const display_name = readProjectDisplayName(project_path)
+  return display_name ? `Viewing ${display_name}` : 'Viewing a project the project list does not name'
+}
+
 /** The request the capture recorded for every project at once (`all_projects`): the first page of 100. */
 export const ALL_PROJECTS_PAGE = { page: 1, page_size: 100 } as const
 
