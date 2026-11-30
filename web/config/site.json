@@ -9,7 +9,8 @@
       { "id": "palimpsest", "display_name": "Palimpsest", "href": "../palimpsest/", "light": "threshold", "action": "Discover" },
       { "id": "synapse", "display_name": "Synapse", "href": "../synapse/", "light": "frost", "action": "Transcend" },
       { "id": "myelindrite", "display_name": "MyelinDrite", "href": "../myelindrite/", "light": "verdant", "action": "Ignite" },
-      { "id": "axon", "display_name": "Axon", "href": "../axon/", "light": "sodium", "action": "Converge" }
+      { "id": "axon", "display_name": "Axon", "href": "../axon/", "light": "sodium", "action": "Converge" },
+      { "id": "telemetry", "display_name": "Telemetry", "href": "../telemetry/", "light": "nebula", "action": "Kindle" }
     ]
   },
   "pages": [
@@ -28,6 +29,10 @@
     { "door": "synapse", "id": "settings", "title": "Settings", "href": "../synapse/?open=settings" },
     { "door": "synapse", "id": "system", "title": "System", "href": "../synapse/?open=system" },
     { "door": "myelindrite", "id": "launch", "title": "Launch", "href": "../myelindrite/" },
-    { "door": "axon", "id": "operations", "title": "Operations", "href": "../axon/" }
+    { "door": "axon", "id": "operations", "title": "Operations", "href": "../axon/" },
+    { "door": "telemetry", "id": "overview", "title": "Overview", "href": "../telemetry/" },
+    { "door": "telemetry", "id": "thermals", "title": "Thermals", "href": "../telemetry/?area=thermals" },
+    { "door": "telemetry", "id": "processes", "title": "Processes", "href": "../telemetry/?area=processes" },
+    { "door": "telemetry", "id": "lab", "title": "Model lab", "href": "../telemetry/?area=lab" }
   ]
 }

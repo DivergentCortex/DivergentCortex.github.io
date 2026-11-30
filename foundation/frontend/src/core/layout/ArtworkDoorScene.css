@@ -22,6 +22,7 @@
 .portal[data-light='frost'], .portal__door[data-light='frost'], .portal__nav [data-light='frost'] { --portal-light: var(--cortex-data-frost); --portal-hue: -80deg; }
 .portal[data-light='verdant'], .portal__door[data-light='verdant'], .portal__nav [data-light='verdant'] { --portal-light: var(--cortex-series-3); --portal-hue: -140deg; }
 .portal[data-light='sodium'], .portal__door[data-light='sodium'], .portal__nav [data-light='sodium'] { --portal-light: var(--cortex-far-sodium); --portal-hue: 133deg; }
+.portal[data-light='nebula'], .portal__door[data-light='nebula'], .portal__nav [data-light='nebula'] { --portal-light: var(--cortex-door-light-nebula); --portal-hue: var(--cortex-door-hue-nebula); }
 
 .portal__atmosphere {
   position: absolute;

@@ -51,6 +51,17 @@
         "loadFailure.js",
         "version.json"
       ]
+    },
+    {
+      "id": "telemetry",
+      "dir_ref": "builds.telemetry.dir",
+      "output_dir_ref": "builds.telemetry.output_dir",
+      "build_args": [],
+      "outputs": [
+        "telemetry.js",
+        "telemetry.css",
+        "version.json"
+      ]
     }
   ],
   "endpoints": {
@@ -93,6 +104,12 @@
       "endpoint": "site"
     },
     {
+      "label": "telemetry_page",
+      "path_ref": "pages.telemetry.dir",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
       "label": "portal_build",
       "path_ref": "builds.portal.version",
       "expect": "file",
@@ -125,6 +142,14 @@
       "parse": "json"
     },
     {
+      "label": "telemetry_build",
+      "path_ref": "builds.telemetry.version",
+      "expect": "file",
+      "file_ref": "builds.telemetry.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
       "label": "synapse_tasks_data",
       "path_ref": "pages.synapse.data.tasks",
       "expect": "json",
@@ -139,6 +164,12 @@
     {
       "label": "myelindrite_agents_data",
       "path_ref": "pages.myelindrite.data.agents",
+      "expect": "json",
+      "endpoint": "site"
+    },
+    {
+      "label": "telemetry_overview_data",
+      "path_ref": "pages.telemetry.data.overview",
       "expect": "json",
       "endpoint": "site"
     }
