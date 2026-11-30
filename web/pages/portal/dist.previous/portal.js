@@ -9243,6 +9243,7 @@ var te = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArwAAAOlCAIAAAAAdqPzAAAA
 	},
 	foundation: { dir: "../foundation" },
 	home: "../portal/",
+	home_door: "myelindrite",
 	portal: {
 		tagline: "On the threshold of discovery",
 		doors: [
