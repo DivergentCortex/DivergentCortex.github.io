@@ -867,7 +867,7 @@ The project bar selects one project or all projects for the thread view. A visib
 
 Implementation status in the React page (the paragraph above is the specification):
 
-- Implemented: project selection, the scope indicator (the selected project path, or "Viewing all threads"), and the sidebar Fleet entry opening the unscoped fleet.
+- Implemented: project selection, the scope indicator ("Viewing" and the served project name, or "Viewing all projects", on Plexus and Fleet), and the sidebar Fleet entry opening the unscoped fleet.
 - Implemented differently: each project shows one control per `group_counts` entry its roster response serves, labeled with the served `activity_group` and count. Each opens Fleet scoped to that project with the filter on `all`.
 - Specified, not implemented: opening Fleet filtered to the chosen status from a project control, the unread-new-message project indicator, and the note that thread filters apply.
 - Fleet toolbar: an `all`, `working`, `stalled`, `idle`, `needs a look` radio group (one tab stop, arrow keys move the checked radio), Select all or Clear all over the agents shown (in the toolbar only, without the count and the command-bar control that A13 specifies), All projects when scoped, and Pause motion. Response lookups and missing-data states are in the [Synapse area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses).

@@ -1,6 +1,7 @@
 import type { AgentRow, AgentTokens } from '../boards/FleetBoard'
 import type { TaskRow } from '../tasks/types'
 import { ONLINE_ROSTER, readCapturedResponse, readProjectDisplayName, readViewReads } from './postApi'
+import { readSeatSignals, withServedSignals } from './seatSignals'
 
 /** One supplied roster response for one set of request parameters, with the project groups the response carries. */
 export interface RosterGroup { project_path: string; display_name: string | null; items: readonly AgentRow[] }
@@ -22,8 +23,10 @@ export type RosterByProject = Readonly<Record<string, ProjectRoster>>
 /** Each captured project's `agents?view=roster` response, keyed by project path, in the order the capture read them. */
 export function readRosterByProject(): RosterByProject {
   const byProject: Record<string, ProjectRoster> = {}
+  const signals = readSeatSignals()
   for (const read of readViewReads('agents', 'roster')) {
-    if (read.project_path !== null) byProject[read.project_path] = read.response as ProjectRoster
+    const response = read.response as ProjectRoster
+    if (read.project_path !== null) byProject[read.project_path] = { ...response, items: (response.items ?? []).map(item => withServedSignals(item, signals)) }
   }
   return byProject
 }
@@ -52,7 +55,10 @@ export function readRosterViews(): RosterViews {
 
 /** The online roster as served; null when the capture holds no online read. */
 export function readOnlineRoster(): OnlineRoster | null {
-  return readCapturedResponse<OnlineRoster>('agents', 'roster', ONLINE_ROSTER)
+  const response = readCapturedResponse<OnlineRoster>('agents', 'roster', ONLINE_ROSTER)
+  if (response === null) return null
+  const signals = readSeatSignals()
+  return { ...response, items: (response.items ?? []).map(item => withServedSignals(item, signals)) }
 }
 
 /** Served readiness response for one agent (`GET /api/synapse/agents?view=readiness&agent_id=`). */
