@@ -11,7 +11,7 @@
 <x-dc>
 <x-import component-from-global-scope="cortex-app-shell" from="../../mockup/app-shell.js" root="../../../" site-config="../../config/site.json" current="axon" page="operations" hint-size="100%,100vh">
 <main class="cortex-page" data-width="wide">
-<header class="cortex-panel"><h1>Axon</h1><p>Operations, policy checks and change records.</p><p class="cortex-well">UNSERVED: Axon reports each operation to Synapse (POST /api/axon/operations), but no read of those reports is served to this site, so none is captured.</p></header>
+<header class="cortex-panel"><h1>Axon</h1><p>Operations, policy checks and change records.</p></header>
 <section aria-label="Operation totals" class="cortex-page-row">
 <sc-for list="{{ metrics }}" as="metric"><div class="cortex-panel" data-flex="tile"><strong>{{ metric }}</strong><p>Unavailable</p></div></sc-for>
 </section>
@@ -35,7 +35,7 @@ class Component extends DCLogic {
     return {
       metrics: ['Operations today', 'Refused', 'Reported to Synapse', 'Files under reservation'],
       filters: ['All', 'Allowed', 'Refused'].map(label => ({ label, selected: label === filter, select: () => this.setState({ filter: label }) })),
-      status: filter === 'All' ? 'UNSERVED: no operation reports are captured.' : 'UNSERVED: no ' + filter.toLowerCase() + ' operation reports are captured.'
+      status: filter === 'All' ? 'UNSERVED: Axon reports each operation to Synapse (POST /api/axon/operations), but no read of those reports is served to this site, so none is captured.' : 'UNSERVED: no ' + filter.toLowerCase() + ' operation reports are captured.'
     };
   }
 }
