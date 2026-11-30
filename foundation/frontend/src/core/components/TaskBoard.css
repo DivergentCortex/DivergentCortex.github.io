@@ -115,7 +115,7 @@
 .cortex-task-view [data-status='deferred'], .cortex-task-view [data-status='retired'] { --status-tone: var(--cortex-steel); --task-status: var(--cortex-blue-ash); }
 .cortex-task-view [data-status='superseded'] { --status-tone: var(--cortex-steel-bright); --task-status: var(--cortex-stripe-slate); }
 .cortex-task-view [data-status='invalid'] { --status-tone: var(--cortex-status-critical-bright); --task-status: var(--cortex-status-critical); }
-.cortex-task-view__status { --cell-tone: var(--status-tone); }
+.cortex-task-view__status { --cell-tone: var(--status-tone); gap: var(--cortex-space-xs); }
 .cortex-task-view [data-severity='fresh'] { --cell-tone: var(--cortex-status-ok); }
 .cortex-task-view [data-severity='aging'] { --cell-tone: var(--cortex-status-warning); }
 .cortex-task-view [data-severity='stale'] { --cell-tone: var(--cortex-status-critical-bright); }

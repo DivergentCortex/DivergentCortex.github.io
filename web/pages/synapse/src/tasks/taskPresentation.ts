@@ -12,7 +12,7 @@ export function statusText(status: string): string {
   return statusWording[status] ?? status
 }
 
-/** The statuses the mockup draws as a glyph; every other status shows as text. */
+/** The statuses the mockup draws with a glyph beside their text; every status always shows its text. */
 const statusGlyphs: Record<string, StatusKey> = {
   open: 'queued', in_progress: 'working', review: 'reviewing', reviewing: 'reviewing', rework: 'rework', resolved: 'completed',
 }

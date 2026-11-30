@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { countNoun } from '@/core/format/noun'
 import { Button } from '@/core/components/Button'
 import { Search, X } from 'lucide-react'
 import { HelpButton } from '@/core/components/CardButtons'
@@ -182,7 +183,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   <DataCardReading>{formatCount(lane.records)} records</DataCardReading>
                   <DataCardEvidenceRow>
                     <RecessedWell tone="quiet" utilityIcon="dateRange">
-                      <span>{formatCount(lane.files)} files{lane.first_local_date && lane.last_local_date ? ` · ${lane.first_local_date} → ${lane.last_local_date}` : ''}</span>
+                      <span>{formatCount(lane.files)} {countNoun(lane.files, 'file')} · {lane.first_local_date && lane.last_local_date ? `${lane.first_local_date} → ${lane.last_local_date}` : lane.kind === 'tail' ? 'no fixed span' : NOT_REPORTED}</span>
                     </RecessedWell>
                   </DataCardEvidenceRow>
                 </DataCard>

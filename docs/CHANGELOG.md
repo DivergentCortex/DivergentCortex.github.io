@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1312] - Archive counts, task status text and launch tracker wrap
+
+Archive counts, task status text and launch tracker wrap
+
+Archive lanes say 1 file, and a tail lane reads no fixed span. Task rows always show the status word beside its icon. The launch tracker wraps its steps instead of clipping them in a scroll row.
+
 ## [2026.11.30.1311] - Pipeline reads served bands for adapters, ingest failures and engine commands
 
 Pipeline reads served bands for adapters, ingest failures and engine commands
