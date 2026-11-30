@@ -23,6 +23,8 @@ export interface ChartSpec {
    * so every time chart starts where its data starts. Selection by a served value only; nothing is computed.
    */
   rangeStart?: string | null
+  /** The served row total of the read behind the chart (the envelope's available). A capped mini chart names it; nothing is counted. */
+  available?: number | null
   values?: (number | null)[]
   series?: Array<{ name: string; color: string; data: (number | null)[]; dashed?: boolean; noFill?: boolean }>
   nodes?: Array<{ name: string; itemStyle?: { color: string } }>

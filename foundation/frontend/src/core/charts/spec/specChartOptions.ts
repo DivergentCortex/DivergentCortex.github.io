@@ -217,8 +217,8 @@ export function buildChartOption(served: ChartOrModalSpec, mini: boolean): Recor
       grid: mini
         ? { left: 0, right: 48, top: 0, bottom: capped ? 16 : 0, containLabel: true }
         : { containLabel: true, left: '1%', right: '12%', top: 8, bottom: 8 },
-      // A mini chart draws only the first rows it is served; it says so, and the open view draws them all.
-      title: capped ? { text: `top ${limit} of ${cats.length} · open for all`, right: 0, bottom: 0, textStyle: { ...label, fontSize: 10, fontWeight: 'normal', color: T.steel } } : undefined,
+      // A mini chart draws only the first rows it is served; it says so with the served total, and the open view draws them all.
+      title: capped ? { text: spec.available != null ? `top ${limit} of ${spec.available} · open for all` : `top ${limit} · open for all`, right: 0, bottom: 0, textStyle: { ...label, fontSize: 10, fontWeight: 'normal', color: T.steel } } : undefined,
       tooltip: { ...shadowTip, formatter: (points: Array<{ name: string; value: number | null }>) => points.map(p => `${escapeHtml(p.name)}: ${formatter(p.value)}`).join('<br/>') },
       xAxis: { type: 'value', show: false },
       yAxis: {
