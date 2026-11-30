@@ -32,6 +32,7 @@ import { UnservedNotice } from '../../../../foundation/frontend/src/core/compone
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
 import { Pressable } from '../../../../foundation/frontend/src/core/components/Pressable'
+import { PageHeader } from '../../../../foundation/frontend/src/core/components/PageHeader'
 
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
@@ -95,6 +96,7 @@ export function SynapseWorkspace() {
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} homeDoor={site.home_door} tray={tray} onPage={openPage}>
       <div className="cortex-site-workspace">
+        <PageHeader title={pages.find(page => page.id === 'watch')?.title ?? showcasePageConfig.popouts.meta.watch.title} description={showcasePageConfig.popouts.meta.watch.subtitle} />
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
             <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
