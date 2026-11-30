@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1317] - Pipeline title coverage table, labelled counts and capped panels
+
+Pipeline title coverage table, labelled counts and capped panels
+
+Title coverage reads as an aligned table: sources that serve titles show untitled and total conversations, sources that serve none read 'titles not served' in muted steel. The header's usage rows and both sweeps figures take their names from the label map, so daily usage rows, sweep runs and the per-source sweep summary no longer share a word. Collectors, sweeps, commands and failures cards say how many rows the face shows and open the full list. The System table rows card names the unbuilt db-tables read instead of a bare not reported.
+
 ## [2026.11.30.1316] - Idle agent rows and a loading skeleton before pages mount
 
 Idle agent rows and a loading skeleton before pages mount

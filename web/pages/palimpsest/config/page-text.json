@@ -91,6 +91,9 @@
     "active": "active",
     "completed": "completed",
     "completed_with_errors": "completed with errors",
-    "retired": "retired"
+    "retired": "retired",
+    "usage_rows": "daily usage rows",
+    "sweeps": "sweep runs",
+    "sweeps-summary": "Sweeps by source and kind"
   }
 }

@@ -13,9 +13,12 @@ import { AREA_ROUTES, illustrativeNote, loadCaptureRoute } from './data/captureL
 import { DetailModal } from './popouts/DetailModal'
 import { formatCount, NOT_REPORTED } from './format/format'
 import { SiteShell } from '@/core/layout/SiteShell'
+import { displayLabel, type LabelMap } from '@/core/format/labels'
 import site from '@palimpsest/site'
 import { SourceDialog } from './popouts/SourceDialog'
 import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
+
+const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 
 const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
 const siteDoors = site.portal.doors
@@ -125,7 +128,7 @@ export function PalimpsestWorkspace() {
   const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : NOT_REPORTED
   const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
   const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
-  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
+  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} ${displayLabel(LABELS, 'usage_rows')}` : NOT_REPORTED
   const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null
   const headerStatus = `${health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED}${illustrative ? ' · illustrative data' : ''}`
   const claudeAlertEnvelope = apiData['claude-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
