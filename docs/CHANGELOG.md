@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1324] - System lists the services the capture serves, with no page dedupe
+
+System lists the services the capture serves, with no page dedupe
+
+The component-health list no longer filters rows on the page. The illustrative operations.json keeps one copy of collector:anthropic_usage_cli, which the view serves twice, and says so in its illustrative note. The duplicate stays on the backend list.
+
 ## [2026.11.30.1323] - Capped Pipeline cards read the served available count
 
 Capped Pipeline cards read the served available count
