@@ -173,3 +173,47 @@ This page is a different animal from everything audited so far: a full-viewport 
 **A fourth heading style.** Palimpsest titles are serif, MyelinDrite adds a caps subtitle under its serif title, Synapse's Plexus page has no title at all, and Axon's "Axon" / "Operations" / "Checks" / "Change record" headings are plain bold sans-serif with no serif face and no monospace caps. Four sections, four different heading treatments.
 
 **Portal's reparenting bug is confirmed on all four sections.** On this page `Portal` sits directly under `AXON`, right after `Operations`, with no `MyelinDrite` header in the tree, the same pattern already confirmed on Palimpsest, MyelinDrite and Synapse. It is not four separate bugs: it's one sidebar component that always appends Portal to whichever top-level section is currently selected instead of keeping it fixed under MyelinDrite.
+
+## Recommendations
+
+All 17 pages are now audited above. This section pulls the recurring problems together into fixes, grouped by what's actually broken rather than by page.
+
+### 1. One heading system, not four
+
+Palimpsest uses a serif title and description, MyelinDrite adds a caps subtitle under the same serif title plus piped-monospace-caps section headers ("| FLEET NOW"), Synapse's Plexus page skips a title entirely, and Axon uses plain bold sans with no serif and no pipes. Pick one of these as the foundation's actual heading component (the MyelinDrite piped-caps treatment is the most distinctive and already looks intentional) and apply it to all four sections' page titles and panel headers. This alone would fix most of the "doesn't look like one product" feeling.
+
+### 2. Reuse the status-grid and inline-bar patterns everywhere counts and states are listed
+
+The Fleet page's color-bordered agent cards and the Agent performance leaderboard's inline proportional bars with color-coded percentages are the two best pieces of data visualization found in the whole app. Everywhere else that currently renders a column of label/status/timestamp text rows should be rebuilt on one of these two patterns instead:
+
+- Palimpsest System's services list (adapters, collectors, engine, api, all as plain text rows)
+- The sidebar itself (plain text links with no icons, no per-section status indicators)
+- The System and Agent performance "Board lane totals" / stat-summary rows (functional as a single row, but still plain label:count text; a small bar or sparkline per lane would read faster)
+
+### 3. Give every page the same lineage modal, or explain why it doesn't have one
+
+Most pages carry the shared "?" info modal (What it shows / Fields / Request / SQL View / Freshness / Known Issues), which is a genuinely good, consistent component. Three views have none at all: Fleet, Synapse System, and Axon Operations. Fleet and Synapse System in particular show real numbers (agent task state, 265.1 MB / 267.6 MB / 81.6 MB memory figures) with no stated source or capture time anywhere, which is exactly the situation the modal exists to cover. Add it there before anywhere else.
+
+### 4. Standardize on the Advisor/Roadmap honest-disclosure pattern for every empty or unserved state
+
+Advisor, Roadmap, and Requests & research all name the exact endpoint and the exact reason data isn't showing ("UNSERVED: GET ... needs an operator session and is not captured"). Axon Operations just says "No operations capture is available" with no endpoint, no reason, and no modal to dig into. Synapse Settings is worse: it shows "This view is being connected" and then never resolves, with nothing to indicate whether that's expected or broken. Bring both up to the Advisor/Roadmap standard: name the endpoint, name the reason, and if a view is actually mid-load, show a spinner or skeleton rather than static text that looks identical whether it's loading or stuck.
+
+### 5. Fix the Portal sidebar bug
+
+Confirmed and reproduced on all four top-level sections: the "Portal" sidebar link always attaches to whichever section is currently active (Palimpsest, Synapse, MyelinDrite, or Axon) instead of staying fixed under MyelinDrite, where its own "Launch" sibling lives. This is one bug in the sidebar's rendering logic, not four, and it's what produces the unlabeled gap noticed early in the audit. Worth a proper look at whatever computes Portal's parent section.
+
+### 6. Three specific, reproducible bugs worth a ticket each
+
+- **Task #3573's status renders invisible.** The accessibility tree confirms real data ("in review" / "reviewing"), but no text reaches the screen, only an icon, while every other row's status renders fine. Likely a missing text node or a color token resolving to the background color for this one status value.
+- **The "adapters" summary card on Palimpsest System opens the wrong modal** (bound to Engine runs content instead of adapter data), reproduced twice.
+- **Two identical `collector:anthropic_usage_cli` rows** in the System services list, same timestamp, same everything, no other collector repeats. Worth checking whether the services list is deduplicating by the key it should be.
+
+### 7. Distinguish "missing" from "zero" consistently
+
+At least two modals (Synapse Threads, and implicitly others using "not reported") explicitly flag that a missing value and an actual zero both render as "not reported" or a dash, with no way to tell them apart. This is a small fix with outsized value, since it affects how trustworthy every other number in the app reads once a user notices it.
+
+### 8. Minor polish
+
+- MyelinDrite's Launch progress tracker clips its last step label behind a horizontal scrollbar; widen the container or wrap the labels instead of scrolling.
+- The Synapse Plexus page flashes to solid black for about a second on load with no loading indicator; worth a skeleton state so it doesn't read as a failure.
+- Whichever section is active renders its own sidebar items as `<button>` (no href, can't open in a new tab); every other section's items are real `<a href>` links. Likely intentional, but worth confirming it's not accidentally breaking middle-click and screen-reader expectations for the "you are here" item.
