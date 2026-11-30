@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.11.30.1266] - Give RecessedWell one canonical entry
+Give RecessedWell one canonical entry
+
+The descriptive-chip rule under Core standards, the ledger valueState contract under Ledger and value states, and the no-page-local-well rule under A14 all governed the same component without naming it or pointing at each other. Components now carries a single RecessedWell entry stating both modes plainly: plain or tone (always recessed, for descriptive text) and valueState (recessed, raised or hollow by served state, for judged ledger numbers), with the surface taxonomy named as a separate, unrelated concept. The three original sections each gain a one-line pointer back to it.
+
 ## [2026.11.29.1265] - Show picker names in full and put their details in recessed wells
 Show picker names in full and put their details in recessed wells
 
