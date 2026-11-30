@@ -124,8 +124,9 @@
 .cortex-terminal { display: flex; flex-direction: column; }
 .cortex-terminal__bar { flex: none; }
 .cortex-terminal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-/* Proposed (handoff): a stepper holds its steps on one row. Steps share the width equally; the row scrolls sideways only when it truly cannot fit. */
-.cortex-readiness { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); overflow-x: auto; }
+/* Proposed (handoff): a stepper holds its steps on one row while they fit. Steps share the width equally and wrap to a second row
+   rather than scroll, so no step's label is cut off behind a scrollbar. */
+.cortex-readiness { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); grid-auto-flow: row; overflow-x: visible; }
 .cortex-readiness__name { font-size: var(--cortex-text-data); line-height: 1.25; }
 
 .cortex-choice-tiles-scroll[data-density='compact'] { --tile-min: 8rem; }
