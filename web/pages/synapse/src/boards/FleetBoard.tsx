@@ -28,6 +28,14 @@ function statusIcon(agent: AgentRow) {
   return status ? <StatusIcon status={status} /> : null
 }
 
+/** The card's task line: the served task number, else the served reason text (a showcase sample already prints it above), else "Task not reported". */
+function taskLine(agent: AgentRow): string {
+  const reason = agent.activity_reason
+  if (reason?.task_id != null) return `#${reason.task_id}`
+  if (reason?.summary && reason.code !== 'showcase_sample') return reason.summary
+  return 'Task not reported'
+}
+
 export interface AgentRow {
   agent_id: string
   display_name: string | null
@@ -119,7 +127,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
           <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name"><ProviderName provider={item.model_provider}>{item.display_name ?? item.agent_id}</ProviderName></span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
           {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
           <span className="cortex-fleet-card__identity-icons"><span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? NOT_REPORTED_TEXT}</span></span>
-          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
+          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{taskLine(item)}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
           {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
           {item.context_used_percent != null && <span className="cortex-fleet-card__context"><Meter label={`Context used ${item.context_used_percent}%`} percent={item.context_used_percent} valueState={servedValueState(item.context_used_percent_value_state)} /><span>{item.context_used_percent}%</span></span>}

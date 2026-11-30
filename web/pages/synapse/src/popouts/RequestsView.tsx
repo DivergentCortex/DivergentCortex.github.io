@@ -2,7 +2,7 @@ import { RecessedWell } from '../../../../../foundation/frontend/src/core/compon
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import { RadioGroup } from '../controls/RadioGroup'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedState } from '../states/UnservedState'
+import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 
 export type RequestsTab = 'req' | 'res'
 
@@ -51,7 +51,7 @@ export function RequestsView({ tab }: { tab: RequestsTab }) {
         </>
       }
     >
-      <UnservedState>{section.unserved}</UnservedState>
+      <UnservedNotice>{section.unserved}</UnservedNotice>
     </Card>
   )
 }
