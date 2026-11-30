@@ -27,6 +27,8 @@ import { AdvisorSubtitle, AdvisorView } from './popouts/AdvisorView'
 import { readAdvisorMeta } from './popouts/readers/advisorReader'
 import { RoadmapView } from './popouts/RoadmapView'
 import { CardHelpButton } from './help/CardHelp'
+import { SettingsBoard } from './boards/SettingsBoard'
+import { UnservedNotice } from '../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
 import { Pressable } from '../../../../foundation/frontend/src/core/components/Pressable'
@@ -91,7 +93,7 @@ export function SynapseWorkspace() {
     <Action disabled>Pause</Action>
   </div>
   return (
-    <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} tray={tray} onPage={openPage}>
+    <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} homeDoor={site.home_door} tray={tray} onPage={openPage}>
       <div className="cortex-site-workspace">
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
@@ -125,7 +127,7 @@ export function SynapseWorkspace() {
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={closeOverview}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
-        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
+        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? <>{showcasePageConfig.popouts.meta.system.subtitle} <CardHelpButton entryKey="system_overview" /></> : modal === 'fleet' ? <CardHelpButton entryKey="fleet_overview" /> : modal === 'settings' ? <CardHelpButton entryKey="settings_overview" /> : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<ErrorBoundary key={modal} title="This view could not render">
@@ -137,7 +139,8 @@ export function SynapseWorkspace() {
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {modal === 'roadmap' && <RoadmapView />}
         {modal === 'requests' && <RequestsView tab={requestsTab} />}
-        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
+        {modal === 'settings' && <SettingsBoard />}
+        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests', 'settings'].includes(modal) && <UnservedNotice>UNSERVED: this page has no captured read in this showcase, so nothing is shown.</UnservedNotice>}
           </></ErrorBoundary>} />}
     </SiteShell>
   )

@@ -415,6 +415,103 @@
       { "name": "complete", "meaning": "True when all of them are in this page." }
     ]
   },
+  "fleet_overview": {
+    "title": "Fleet",
+    "status": "captured post_api",
+    "capture": "agents",
+    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "sql_view": "agents + v_advisor_reachability",
+    "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
+    "read": "Each card is one seat. The task line shows the served task number, else the served activity reason, else Task not reported.",
+    "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items. Online seats only.",
+    "formula": "Reported directly by the roster read; no client calculation.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "Offline seats are absent because the capture ran with only_online=true.",
+      "Some seats carry no activity_reason in the capture; those read Task not reported."
+    ],
+    "fields": [
+      {
+        "name": "agent_id",
+        "meaning": "Unique registered Synapse seat identifier."
+      },
+      {
+        "name": "activity",
+        "meaning": "Served activity state of the seat."
+      },
+      {
+        "name": "activity_reason",
+        "meaning": "Served task number, code and summary of what the seat is doing."
+      }
+    ]
+  },
+  "system_overview": {
+    "title": "System",
+    "status": "captured post_api",
+    "capture": "fleet",
+    "route": "GET /api/synapse/fleet?view=services",
+    "sql_view": "not reported",
+    "shows": "The Synapse services, their run state, transport and memory.",
+    "read": "One row per service, as the server sends them.",
+    "filters": "Capture file config/data/post_api/fleet.json, key services.services.",
+    "formula": "No calculation on the page.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "Service controls are not offered on this site.",
+      "GET /api/synapse/fleet?view=health answered 503 (projection not installed), so no health summary is captured."
+    ],
+    "fields": [
+      {
+        "name": "status",
+        "meaning": "Served run state of the service."
+      },
+      {
+        "name": "transport",
+        "meaning": "How the service talks to the rest of Synapse."
+      },
+      {
+        "name": "memory_mb",
+        "meaning": "Resident memory the service reported, in megabytes."
+      }
+    ]
+  },
+  "settings_overview": {
+    "title": "Settings",
+    "status": "captured post_api",
+    "capture": "projects",
+    "route": "GET /api/synapse/projects?view=auto-sync|auto-wait|review-dispatch|documentation-dispatch|quota-override&project_path=<project_path>",
+    "sql_view": "not reported",
+    "shows": "Each project's served switches: auto sync, auto wait, review dispatch, documentation dispatch and the review quota override.",
+    "read": "One row per project; each well is one served switch, on or off.",
+    "filters": "Capture file config/data/post_api/projects.json, key settings_by_project.<project_path>.",
+    "formula": "No calculation on the page.",
+    "freshness": "Captured in run {run}.",
+    "caveats": [
+      "Read only. Settings change in Synapse itself, not from this site."
+    ],
+    "fields": [
+      {
+        "name": "auto_sync_enabled",
+        "meaning": "The switch the auto-sync view serves for the project."
+      },
+      {
+        "name": "auto_wait_enabled",
+        "meaning": "The switch the auto-wait view serves for the project."
+      },
+      {
+        "name": "review_dispatch_enabled",
+        "meaning": "The switch the review-dispatch view serves for the project."
+      },
+      {
+        "name": "documentation_dispatch_enabled",
+        "meaning": "The switch the documentation-dispatch view serves for the project."
+      },
+      {
+        "name": "review_quota_override_enabled",
+        "meaning": "The switch the quota-override view serves for the project."
+      }
+    ]
+  },
   "perf_overview": {
     "title": "Agent performance",
     "status": "captured post_api",
