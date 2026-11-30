@@ -143,9 +143,9 @@ export function PalimpsestWorkspace() {
       currentDoor="palimpsest" currentPage={area} homeHref={site.home} homeDoor={site.home_door} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
           {configError && (
-            <div className="cortex-tag" data-tone="critical" role="alert">
+            <RecessedWell tone="critical" role="alert">
               {configError}
-            </div>
+            </RecessedWell>
           )}
           <StatusStrip actions={
             <Button variant="consequential" size="small" data-align="end" onClick={() => selectArea('system')}>

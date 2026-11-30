@@ -72,7 +72,7 @@ export function TelemetryWorkspace() {
     <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={telemetryPages} sitePages={site.pages}
       currentDoor="telemetry" currentPage={area} homeHref={site.home} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
-        {loadError && <div className="cortex-tag" data-tone="critical" role="alert">{loadError}</div>}
+        {loadError && <RecessedWell tone="critical" role="alert">{loadError}</RecessedWell>}
         <StatusStrip>
           <RecessedWell tone="quiet" valueState={stateOf(summary, undefined, 'model_loaded')} tipPos="below"
             ariaLabel={`${header.model}: ${text(summary?.model_loaded ?? header.no_model)}`}>

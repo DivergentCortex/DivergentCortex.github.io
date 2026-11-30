@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { launcher } from '../data/launcherData'
 import { ProviderName } from '@/core/components/ProviderName'
 import type { CardId } from '../data/types'
@@ -25,7 +26,7 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
                 <td><ProviderName provider={row.provider_name} /></td>
                 <td>{row.project_slug}</td>
                 <td className="cortex-nowrap">{row.session_started_at}</td>
-                <td><span className={'cortex-badge cortex-tone--' + (row.session_state === 'running' ? 'ok' : 'quiet')}>{row.session_state}</span></td>
+                <td><RecessedWell tone={(row.session_state === 'running' ? 'ok' : 'quiet')}>{row.session_state}</RecessedWell></td>
                 <td className="cortex-align-end"><Button variant="secondary" size="small" disabled={l.running} onClick={() => l.resumeSession(row)}>Resume</Button></td>
               </tr>
             ))}

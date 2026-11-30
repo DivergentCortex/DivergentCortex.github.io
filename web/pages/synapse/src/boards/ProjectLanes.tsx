@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import type { ThreadMessage } from '../threads/ThreadMessages'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
@@ -13,12 +14,12 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
   return <main className="cortex-lanes" aria-label="Threads by project">
     {projects.length === 0 && <p className="cortex-overview__empty">Project lanes are not supplied by this capture.</p>}
     {projects.map(project => {
-      const roster = rosterViews[rosterViewKey('working', project.project_path)]
+      const roster = rosterViews[rosterViewKey('all', project.project_path)]
       const messages = messageViews[messageViewKey('all', 'newest', project.project_path, null)]
       return <section className="cortex-lane" key={project.project_path} style={{ '--lane-hue': project.project_color } as CSSProperties}>
-        <header className="cortex-lane__header"><div><h2 title={project.project_path}>{project.display_name}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>seats: {project.seats}</span></header>
+        <header className="cortex-lane__header"><div><h2 title={project.project_path}>{project.display_name}</h2><Button variant="quiet" size="small" onClick={() => onOpen(project.project_path)}>Open in stream</Button></div><span>active agents: {project.active_agents ?? 'not reported'}</span></header>
         <div className="cortex-lane__agents">
-          {roster === undefined && <p>No working-agent response is supplied for this project.</p>}
+          {roster === undefined && <p>No roster response is supplied for this project.</p>}
           {roster?.groups.map(group => group.items.map(agent => <Pressable key={agent.agent_id} className="cortex-lane__agent" aria-label={`Open ${agent.display_name ?? agent.agent_id}`} onClick={() => onOpenAgent(project.project_path, agent)}><ProviderName provider={agent.model_provider}>{agent.display_name ?? agent.agent_id}</ProviderName><span>{agent.activity ?? 'Not reported'}</span></Pressable>))}
         </div>
         <div className="cortex-lane__messages">
@@ -28,8 +29,8 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
             <article className="cortex-row" data-plain="" key={message.message_id}>
               <div className="cortex-row__main">
                 <div className="cortex-row__chips">
-                  <span className="cortex-tag">{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</span>
-                  <span className="cortex-tag">{message.kind}</span>
+                  <RecessedWell>{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</RecessedWell>
+                  <RecessedWell>{message.kind}</RecessedWell>
                   <span>{message.created_at}</span>
                 </div>
                 <p className="cortex-row__body">{message.body}</p>

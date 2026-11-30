@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FORMAT } from '../format/format'
 import { ProviderName } from '@/core/components/ProviderName'
@@ -18,14 +19,14 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Fleet now</h2>
         <div className="cortex-launcher-section__tags">
-          <span className="cortex-badge cortex-tone--ok">{FORMAT.count(capturedAgents.returned, 'agent')} captured</span>
+          <RecessedWell tone="ok">{FORMAT.count(capturedAgents.returned, 'agent')} captured</RecessedWell>
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>
       <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning')} data-size="mini" data-attention={advisor ? undefined : ''}>
         <div className="cortex-launcher-fleet__advisor-row">
           <div className="cortex-launcher-fleet__advisor-id">
-            <span className="cortex-tag" data-tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</span>
+            <RecessedWell tone="warning" title="Example advisor row from config/data/example/launcher.json, not live">advisor: example</RecessedWell>
             <span className="cortex-agent-tile__light cortex-launcher-fleet__light" data-status={advisor ? advisor.seat_status : 'offline'} />
             <span className="status-card__value cortex-launcher-fleet__advisor-name">{advisor ? 'Fleet advisor online' : 'No fleet advisor'}</span>
             <span className="status-card__detail">{advisor ? advisor.provider_name + ' · since ' + advisor.session_started_at : ''}</span>

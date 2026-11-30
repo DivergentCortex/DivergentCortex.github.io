@@ -9,7 +9,8 @@ import { TaskFilters } from '../tasks/TaskFilters'
 import { TaskListRow } from '../tasks/TaskListRow'
 import { readProjectAgents } from '../tasks/readers/agentRosterReader'
 import { readTaskDetail } from '../tasks/readers/taskDetailReader'
-import { readFullTaskList, readTaskList } from '../tasks/readers/taskListReader'
+import { readCapturedTaskRows, readTaskList } from '../tasks/readers/taskListReader'
+import { readCapturedProjectPaths } from '../data/postApi'
 import { taskLabels } from '../tasks/taskPresentation'
 import type { TaskListRequest, TaskRow } from '../tasks/types'
 import { useEscapeLayer } from '@/core/components/useEscapeLayer'
@@ -19,7 +20,8 @@ export type { TaskRow } from '../tasks/types'
 
 type View = 'tasks' | 'efficiency'
 const views: readonly RadioOption<View>[] = [{ id: 'tasks', label: 'Tasks' }, { id: 'efficiency', label: 'Efficiency' }]
-const everyTask: TaskListRequest = { status: null, project_path: null, query: '' }
+/** The list opens on the first project the capture read, since the service serves task lists per project. */
+const firstProject: TaskListRequest = { status: null, project_path: readCapturedProjectPaths()[0] ?? null, query: '' }
 const listedSelection = 6
 
 function isTextEntry(target: EventTarget): boolean {
@@ -30,16 +32,16 @@ function isTextEntry(target: EventTarget): boolean {
 export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | null; onClose: () => void }) {
   const [view, setView] = useState<View>('tasks')
   const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
-  const [request, setRequest] = useState<TaskListRequest>(everyTask)
+  const [request, setRequest] = useState<TaskListRequest>(() => initialTask ? { ...firstProject, project_path: initialTask.project_path } : firstProject)
   const [ticked, setTicked] = useState<ReadonlySet<number>>(() => new Set())
   const [action, setAction] = useState<TaskActionMode | null>(null)
   const [result, setResult] = useState('')
   const showcase = useShowcaseTasks()
   const root = useRef<HTMLDivElement>(null)
 
-  const response = readTaskList(request)
+  const { response, reason } = readTaskList(request)
   const shown = (response?.items ?? []).flatMap(task => showcase.apply(task) ?? [])
-  const reachable = [...readFullTaskList().items, ...(response?.items ?? []), ...(initialTask ? [initialTask] : [])]
+  const reachable = [...readCapturedTaskRows(), ...(response?.items ?? []), ...(initialTask ? [initialTask] : [])]
   const known = new Map(reachable.flatMap(task => showcase.apply(task) ?? []).map(task => [task.task_id, task]))
   const selected = selectedId === null ? null : known.get(selectedId) ?? null
   const order = shown.map(task => task.task_id)
@@ -76,7 +78,7 @@ export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | nul
     if (input.mode === 'remove') setSelectedId(null)
   }
   function showProject(project_path: string) {
-    setRequest({ ...everyTask, project_path })
+    setRequest({ ...firstProject, project_path })
     setView('tasks')
     setResult('')
   }
@@ -90,7 +92,7 @@ export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | nul
     ? `#${selected.task_id} · ${selected.owner_id ?? 'unassigned'}`
     : `${selection.length} selected: ${selection.slice(0, listedSelection).map(id => `#${id}`).join(' ')}${selection.length > listedSelection ? ' and more' : ''}`
   const assignees = selected ? readProjectAgents(selected.project_path) : []
-  const detail = selected ? readTaskDetail(selected.task_id) : null
+  const detail = selected ? readTaskDetail(selected.task_id, selected.project_path) : null
   const showingTasks = selected !== null || view === 'tasks'
 
   return <div ref={root} className="cortex-task-view" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
@@ -100,13 +102,13 @@ export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | nul
     {selected !== null && <TaskDetailView task={selected} detail={detail} showcase={showcase}
       onBack={() => { setSelectedId(null); setResult('') }} onStep={step}
       onRevise={edit => setResult(showcase.reviseSpecification(selected.task_id, edit))} onSaveMeta={(lane, milestone) => setResult(showcase.saveMeta(selected.task_id, lane, milestone))} />}
-    {selected === null && view === 'efficiency' && <div className="cortex-task-view__scroll"><TaskEfficiencyView onShowProject={showProject} /></div>}
+    {selected === null && view === 'efficiency' && <div className="cortex-task-view__scroll"><TaskEfficiencyView project_path={request.project_path} onShowProject={showProject} /></div>}
     {selected === null && view === 'tasks' && <>
       <TaskFilters request={request} page={response} allShownTicked={allShownTicked} onRequest={setRequest} onTickShown={tickShown} />
       <div className="cortex-task-view__scroll">
         <div className="cortex-task-board" aria-label="Tasks">
           <div className="cortex-task-board__columns" aria-hidden="true"><span /><span>{taskLabels.task}</span><span>{taskLabels.status}</span><span>{taskLabels.project}</span><span>{taskLabels.owner}</span><span>{taskLabels.activity}</span></div>
-          {response === null && <RecessedWell tone="quiet">{taskLabels.no_response}</RecessedWell>}
+          {response === null && <RecessedWell tone="quiet" title={reason ?? undefined}>{reason ?? taskLabels.no_response}</RecessedWell>}
           {response !== null && shown.length === 0 && <RecessedWell tone="quiet">{taskLabels.no_matches}</RecessedWell>}
           {shown.map(task => <TaskListRow key={task.task_id} task={task} selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => open(task.task_id)} />)}
         </div>

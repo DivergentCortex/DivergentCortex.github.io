@@ -54,15 +54,6 @@
 .cortex-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--cortex-space-md); padding-top: var(--cortex-space-sm); box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }
 .cortex-row__file { flex: 1 1 280px; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); overflow-wrap: anywhere; }
 
-/* Tag: a small filled pill for a state or kind on a row. Never a control. */
-.cortex-tag { flex: none; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: 1px var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; white-space: nowrap; background: var(--cortex-surface-elevated); color: var(--cortex-steel-bright); }
-.cortex-tag[data-tone="ok"] { background: var(--cortex-status-ok-deep); color: var(--cortex-status-ok); }
-.cortex-tag[data-tone="warning"] { background: var(--cortex-status-warning-deep); color: var(--cortex-status-warning); }
-.cortex-tag[data-tone="critical"] { background: var(--cortex-status-critical-deep); color: var(--cortex-status-critical-bright); }
-.cortex-tag[data-tone="violet"] { background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); }
-.cortex-tag[data-tone="sodium"] { background: var(--cortex-far-sodium-quiet); color: var(--cortex-far-sodium); }
-.cortex-tag[data-tone="frost"] { background: color-mix(in srgb, var(--cortex-data-frost) 12%, transparent); color: var(--cortex-data-frost); }
-
 /* Row bar: the recessed toolbar above a list of rows (select all, bulk actions). */
 .cortex-row-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: var(--cortex-space-sm) 10px; border-radius: var(--cortex-radius-md); background: linear-gradient(155deg, var(--cortex-void), var(--cortex-background)); box-shadow: var(--cortex-panel-well); }
 .cortex-row-bar__line { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); }
