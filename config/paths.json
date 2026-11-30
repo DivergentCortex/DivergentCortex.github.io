@@ -63,6 +63,7 @@
         "usage-daily": ["usage", "daily"],
         "usage-burn": ["usage", "burn"],
         "adapter-status": ["operations", "adapter-status"],
+        "import-runs": ["operations", "import-runs"],
         "component-health": ["operations", "component-health"],
         "sweeps": ["operations", "sweeps"],
         "agent-sessions": ["agent", "sessions"],

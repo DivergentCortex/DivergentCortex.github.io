@@ -24,7 +24,8 @@
     "source-keys": "/api/operations?view=source-keys",
     "sweeps-summary": "/api/operations?view=sweeps-summary",
     "v6-migrated-files": "/api/operations?view=v6-migrated-files",
-    "v6-migration-runs": "/api/operations?view=v6-migration-runs"
+    "v6-migration-runs": "/api/operations?view=v6-migration-runs",
+    "import-runs": "/api/operations?view=import-runs"
   },
   "adapter-status": {
     "service_version": "2026.11.29.1212",
@@ -73,7 +74,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "antigravity",
@@ -118,7 +120,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "antigravity_database",
@@ -163,7 +166,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "chatgpt_export",
@@ -206,7 +210,8 @@
         "since_success_seconds": 18,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_code",
@@ -251,7 +256,8 @@
         "since_success_seconds": 5,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_code_archive",
@@ -296,7 +302,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_context",
@@ -341,7 +348,8 @@
         "since_success_seconds": 6,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_cowork",
@@ -386,7 +394,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_cowork_manifest",
@@ -429,7 +438,8 @@
         "since_success_seconds": 21,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "claude_desktop",
@@ -472,7 +482,8 @@
         "since_success_seconds": 20,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "codex",
@@ -517,7 +528,8 @@
         "since_success_seconds": 26,
         "adapter_state": "processing",
         "freshness": "delayed",
-        "value_state": "warning"
+        "value_state": "warning",
+        "lifecycle_state": "active"
       },
       {
         "source": "cortex_session",
@@ -562,7 +574,8 @@
         "since_success_seconds": 23,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "info",
+        "lifecycle_state": "legacy"
       },
       {
         "source": "cortex_text",
@@ -607,7 +620,8 @@
         "since_success_seconds": 21,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "info",
+        "lifecycle_state": "legacy"
       },
       {
         "source": "gemini",
@@ -653,7 +667,8 @@
         "since_success_seconds": 12854,
         "adapter_state": "failing",
         "freshness": "delayed",
-        "value_state": "critical"
+        "value_state": "critical",
+        "lifecycle_state": "active"
       },
       {
         "source": "grok_chat",
@@ -698,7 +713,8 @@
         "since_success_seconds": 26,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "good",
+        "lifecycle_state": "active"
       },
       {
         "source": "grok_session_docs",
@@ -741,7 +757,8 @@
         "since_success_seconds": 21,
         "adapter_state": "processing",
         "freshness": "delayed",
-        "value_state": "warning"
+        "value_state": "warning",
+        "lifecycle_state": "active"
       },
       {
         "source": "grok_updates",
@@ -786,7 +803,8 @@
         "since_success_seconds": null,
         "adapter_state": null,
         "freshness": null,
-        "value_state": "missing"
+        "value_state": "missing",
+        "lifecycle_state": "active"
       },
       {
         "source": "perplexity_export",
@@ -829,7 +847,8 @@
         "since_success_seconds": 20,
         "adapter_state": "idle",
         "freshness": "current",
-        "value_state": "good"
+        "value_state": "info",
+        "lifecycle_state": "legacy"
       }
     ],
     "returned": 18,
@@ -1002323,7 +1002342,9 @@
         "untitled_conversations": 0,
         "titled_share": "1.0000",
         "newest_observed_at": "2026-08-14T03:59:13.109Z",
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "active",
+        "titled_share_value_state": "good"
       },
       {
         "source": "claude_desktop",
@@ -1002333,7 +1002354,9 @@
         "untitled_conversations": 31,
         "titled_share": "0.9646",
         "newest_observed_at": "2026-08-13T05:39:39.538Z",
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "active",
+        "titled_share_value_state": "good"
       },
       {
         "source": "perplexity_export",
@@ -1002343,7 +1002366,9 @@
         "untitled_conversations": 0,
         "titled_share": "1.0000",
         "newest_observed_at": "2026-03-20T03:24:41.634Z",
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "legacy",
+        "titled_share_value_state": "good"
       },
       {
         "source": "claude_code_archive",
@@ -1002353,7 +1002378,9 @@
         "untitled_conversations": null,
         "titled_share": null,
         "newest_observed_at": null,
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "active",
+        "titled_share_value_state": "missing"
       },
       {
         "source": "cortex_session",
@@ -1002363,7 +1002390,9 @@
         "untitled_conversations": null,
         "titled_share": null,
         "newest_observed_at": "2026-03-09T02:06:28.582Z",
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "legacy",
+        "titled_share_value_state": "info"
       },
       {
         "source": "cortex_text",
@@ -1002373,7 +1002402,9 @@
         "untitled_conversations": null,
         "titled_share": null,
         "newest_observed_at": null,
-        "view_version": null
+        "view_version": null,
+        "lifecycle_state": "legacy",
+        "titled_share_value_state": "missing"
       }
     ],
     "returned": 6,
@@ -1002875,13 +1002906,101 @@
     "next_offset": null
   },
   "illustrative": {
-    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data.",
+    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data. Legacy imports: lifecycle_state (active or legacy) on adapter-status and audit-title-coverage, titled_share_value_state, and the whole import-runs slice are hand-written stand-ins for views the backend does not serve yet.",
     "slices": [
       "adapter-status",
       "sweeps-summary",
       "ingest-failures-summary",
       "component-health",
-      "collector-status"
+      "collector-status",
+      "audit-title-coverage",
+      "import-runs"
     ]
+  },
+  "import-runs": {
+    "service_version": "2026.11.29.1212",
+    "ok": true,
+    "rows": [
+      {
+        "source": "perplexity_export",
+        "kind": "documents",
+        "lifecycle_state": "legacy",
+        "supports_on_demand_import": true,
+        "scheduled_ingest": false,
+        "last_run_started_at": "2026-03-20T03:20:02.000Z",
+        "last_run_finished_at": "2026-03-20T03:24:41.634Z",
+        "last_run_state": "completed",
+        "records_imported": 1966,
+        "records_skipped_duplicate": 0,
+        "errors": 0,
+        "last_error": null,
+        "value_state": "good"
+      },
+      {
+        "source": "chatgpt_export",
+        "kind": "documents",
+        "lifecycle_state": "active",
+        "supports_on_demand_import": true,
+        "scheduled_ingest": false,
+        "last_run_started_at": "2026-08-14T03:55:40.000Z",
+        "last_run_finished_at": "2026-08-14T03:59:13.109Z",
+        "last_run_state": "completed",
+        "records_imported": 0,
+        "records_skipped_duplicate": 495,
+        "errors": 0,
+        "last_error": null,
+        "value_state": "good"
+      },
+      {
+        "source": "claude_desktop",
+        "kind": "documents",
+        "lifecycle_state": "active",
+        "supports_on_demand_import": true,
+        "scheduled_ingest": false,
+        "last_run_started_at": "2026-08-13T05:31:10.000Z",
+        "last_run_finished_at": "2026-08-13T05:39:39.538Z",
+        "last_run_state": "completed_with_errors",
+        "records_imported": 845,
+        "records_skipped_duplicate": 0,
+        "errors": 2,
+        "last_error": "2 conversations had no readable message list and were skipped",
+        "value_state": "warning"
+      },
+      {
+        "source": "cortex_session",
+        "kind": "tail",
+        "lifecycle_state": "legacy",
+        "supports_on_demand_import": false,
+        "scheduled_ingest": false,
+        "last_run_started_at": null,
+        "last_run_finished_at": "2026-03-09T02:06:28.582Z",
+        "last_run_state": "retired",
+        "records_imported": 1384,
+        "records_skipped_duplicate": null,
+        "errors": 0,
+        "last_error": null,
+        "value_state": "info"
+      },
+      {
+        "source": "cortex_text",
+        "kind": "tail",
+        "lifecycle_state": "legacy",
+        "supports_on_demand_import": false,
+        "scheduled_ingest": false,
+        "last_run_started_at": null,
+        "last_run_finished_at": null,
+        "last_run_state": "retired",
+        "records_imported": null,
+        "records_skipped_duplicate": null,
+        "errors": null,
+        "last_error": null,
+        "value_state": "missing"
+      }
+    ],
+    "returned": 5,
+    "available": 5,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
   }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1308] - Pipeline gains a Legacy imports section with Run import
+
+Pipeline gains a Legacy imports section with Run import
+
+Perplexity and the retired Cortex readers move out of the active adapter cards into Legacy imports, chosen by a served lifecycle_state, in a neutral retired state with their title coverage. Run import lists adapters that support an on-demand import (provider names and icons), with the last run, records imported, duplicates skipped and errors from an illustrative import-runs route. Its button is disabled and says it is not wired on this site, since the showcase starts nothing.
+
 ## [2026.11.29.1307] - Time charts start at their served range start
 
 Time charts start at their served range start
