@@ -1,0 +1,14 @@
+.cortex-page-toolbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm) var(--cortex-space-md);
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  border-radius: var(--cortex-radius-panel);
+  background: var(--cortex-panel-surface); backdrop-filter: var(--cortex-panel-backdrop); box-shadow: var(--cortex-panel-depth);
+  font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel);
+}
+.cortex-page-toolbar__field { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; max-width: 100%; }
+.cortex-page-toolbar__field .cortex-select { inline-size: min(20rem, 100%); min-inline-size: 0; }
+.cortex-page-toolbar__spacer { flex: 1; }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cortex-page-toolbar { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); }
+}

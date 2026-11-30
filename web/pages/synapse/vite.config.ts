@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
+import { rebootBuildInputs } from '../../../ops/reboot/buildInputs'
 
 export default defineConfig({
   base: './',
-  plugins: [{
+  plugins: [rebootBuildInputs(), {
     name: 'synapse-asset-versions',
     enforce: 'post',
     generateBundle(_options, bundle) {

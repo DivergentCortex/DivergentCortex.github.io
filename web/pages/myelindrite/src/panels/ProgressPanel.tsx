@@ -14,10 +14,10 @@ export function ProgressPanel({ launcherState: l, onHelp }: ProgressPanelProps) 
     ? (l.plan && 'launch_stages' in l.plan ? l.plan.launch_stages : fallbackStages)
     : (l.choice?.launch_stages ?? fallbackStages)
   return (
-    <section aria-label="Launch progress" className="md-section">
-      <div className="md-section__head">
+    <section aria-label="Launch progress" className="cortex-launcher-section">
+      <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Launch progress</h2>
-        <div className="md-section__tags">
+        <div className="cortex-launcher-section__tags">
           <span className={'cortex-badge cortex-tone--' + termTone(l.run)}>{termState(l.run)}</span>
           <CardHelpButton card="progress" onOpen={onHelp} />
         </div>

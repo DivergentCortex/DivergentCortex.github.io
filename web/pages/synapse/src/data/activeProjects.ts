@@ -1,4 +1,4 @@
-import { projectColor } from '../threads/threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readRosterByProject } from './rosterViews'
 import type { SynapseCaptures } from './slices'
 

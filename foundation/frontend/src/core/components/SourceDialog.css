@@ -106,3 +106,5 @@
 @media (prefers-contrast: more), (forced-colors: active) {
   .cortex-source, .cortex-source__rail, .cortex-source__issue { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; }
 }
+
+.cortex-source__label-name { display: block; margin-block-end: var(--cortex-space-xs); color: var(--cortex-text-primary); font: var(--cortex-text-data) var(--cortex-font-sans); }

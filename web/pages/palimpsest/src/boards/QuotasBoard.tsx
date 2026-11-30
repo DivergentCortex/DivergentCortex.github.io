@@ -2,14 +2,20 @@ import { useMemo } from 'react'
 import { Button } from '@/core/components/Button'
 import { Meter } from '@/core/components/Meter'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { LimitGauge, LimitGauges } from '@/core/components/LimitGauge'
+import { DataCard } from '@/core/components/DataCard'
+import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
-import { BalancedCardGrid } from '@/core/layout/BalancedCardGrid'
+import { StateValue, servedValueState, valueStateInk } from '@/core/components/StateValue'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
-import { formatAge, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, T } from '../format/format'
-import { PageHeader } from '../PageHeader'
+import { formatAge, formatAgeMinutes, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
+import { PageHeader } from '@/core/components/PageHeader'
+import { displayLabel, rawNameTip, type LabelMap } from '@/core/format/labels'
 import type {
   CapForensicsDailyRow,
   CapForensicsIntervalRow,
@@ -27,20 +33,23 @@ import type {
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
+/** The meter fill for an open bucket and for one with no reading. */
+const UNREAD_FILL = 'var(--cortex-threshold-intense)'
+
 function severityOf(row: QuotaLimitRow): { c: string; f: string } {
-  if (row.used_percent == null) return { c: T.steelBright, f: '#7B3FE0' }
+  if (row.used_percent == null) return { c: T.steelBright, f: UNREAD_FILL }
   if (row.state === 'capped') return { c: T.critBright, f: T.crit }
   if (row.is_observation_stale || row.state === 'stale' || row.state === 'unknown') return { c: T.warn, f: T.warn }
-  return { c: T.text, f: '#7B3FE0' }
+  return { c: T.text, f: UNREAD_FILL }
 }
 
-function comparisonBadge(direction: string | null | undefined): { label: string; tone: string } | undefined {
-  if (!direction) return undefined
-  if (direction === 'below_inferred') return { label: 'below prior pace', tone: 'ok' }
-  if (direction === 'above_inferred') return { label: 'above prior pace', tone: 'warning' }
-  if (direction === 'flat') return { label: 'matching prior pace', tone: 'quiet' }
-  if (direction === 'reference_building') return { label: 'reference building', tone: 'frost' }
-  return { label: formatLabel(direction), tone: 'quiet' }
+const WELL_TONE_FOR_STATE: Record<string, string> = { ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical', info: 'frost', missing: 'quiet' }
+
+/** The served comparison as a badge: the label from the Foundation label map, the tone from the served band. */
+function comparisonBadge(row: CapForensicsDailyRow | null): { label: string; tone: string } | undefined {
+  if (!row?.comparison_direction) return undefined
+  const state = servedValueState(row.comparison_direction_value_state)
+  return { label: displayLabel(LABELS, row.comparison_direction), tone: state ? WELL_TONE_FOR_STATE[state] : 'quiet' }
 }
 
 function coverageLabel(state: string | null | undefined): string {
@@ -54,6 +63,8 @@ interface QuotasAreaProps {
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
+
+const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 
 export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaProps) {
   const providerEnvelope = apiData['provider-usage-latest'] as ProviderUsageEnvelope | undefined
@@ -80,6 +91,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     () => (intervalEnvelope && Array.isArray(intervalEnvelope.rows) ? intervalEnvelope.rows : []),
     [intervalEnvelope],
   )
+  const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
+  const codexWhamRow = providerRows.find(row => row.source === 'codex_wham_usage') ?? null
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
   const live = {
@@ -93,8 +106,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     plan: codexLiveRow?.rate_limit_plan_type ?? NOT_REPORTED,
     primary: codexLiveRow?.rate_limit_primary_used_percent != null ? `${codexLiveRow.rate_limit_primary_used_percent}%` : NOT_REPORTED,
     primaryReset: codexLiveRow?.rate_limit_primary_resets_at_local ?? NOT_REPORTED,
-    secondary: codexLiveRow?.rate_limit_secondary_used_percent != null ? `${codexLiveRow.rate_limit_secondary_used_percent}%` : NOT_REPORTED,
-    secondaryReset: codexLiveRow?.rate_limit_secondary_resets_at_local ?? NOT_REPORTED,
     age: codexLiveRow?.sampled_age_seconds != null ? formatAge(codexLiveRow.sampled_age_seconds) : NOT_REPORTED,
   }
 
@@ -102,33 +113,35 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const providerName = row.provider ?? NOT_REPORTED
     onOpenModal({
       kind: 'table',
-      sig: `pv:${providerName}:${row.bucket_key ?? ''}`,
-      title: `${providerName} quota window`,
+      sig: `pv:${providerName}`,
+      title: `${providerName} quota buckets`,
       units: 'as reported',
       range: 'latest capture',
-      help: `Captured quota window reading with used percentage, reset and observation age. Source: ${row.source ?? NOT_REPORTED}.`,
+      help: `Every captured quota bucket for ${providerName}, with used percentage, reset and observation age.`,
       harness: 'ledger-table',
-      grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 90px minmax(140px,1fr) minmax(110px,0.8fr)',
+      grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 70px 90px minmax(140px,1fr) minmax(110px,0.8fr)',
       cols: [
         { label: 'window', align: 'left' },
         { label: 'source', align: 'left' },
+        { label: 'on card', align: 'left' },
         { label: 'used', align: 'right' },
         { label: 'reset', align: 'left' },
-        { label: 'observed', align: 'left' },
+        { label: 'sampled', align: 'left' },
       ],
-      rows: [row].map(r => {
+      rows: providerRows.filter(r => r.provider === row.provider).map(r => {
         const sv = severityOf(r)
         const ok = r.state === 'open' && !r.is_observation_stale
         return {
-          bg: 'rgba(31,31,43,0.35)',
+          bg: ROW_STRIPE,
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
-            { t: r.bucket_display_name ?? r.bucket_name ?? r.bucket_key ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-            { t: r.source ?? NOT_REPORTED, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
-            { t: formatPercent(r.used_percent), color: sv.c, align: 'right', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), tip: rawNameTip(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.source), tip: rawNameTip(LABELS, r.source), provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: r.is_primary_bucket === true ? 'card face' : r.is_primary_bucket === false ? 'list only' : NOT_REPORTED, color: r.is_primary_bucket === true ? T.text : T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
             {
-              t: r.observation_age_minutes != null ? `${formatCount(r.observation_age_minutes)}m ago` : NOT_REPORTED,
+              t: formatAgeMinutes(r.observation_age_minutes),
               color: ok ? T.ok : T.warn,
               align: 'left',
               bg: 'transparent',
@@ -144,8 +157,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const dailyChrono = [...dailyRows].reverse()
     const latestDaily = dailyRows[0] ?? null
     const latestComparable = latestDaily
+    const dailyStart = dailyEnvelope?.range_start_local_date ?? null
     const dailyRange = dailyChrono.length > 0
-      ? `${dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
+      ? `${dailyStart ?? dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
       : NOT_REPORTED
     const dailyCompleteNote = dailyEnvelope?.returned != null && dailyEnvelope?.available != null
       ? `${formatCount(dailyEnvelope.returned)} of ${formatCount(dailyEnvelope.available)} days${dailyEnvelope.complete === false ? ' · incomplete' : ''}`
@@ -161,6 +175,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.capTrend ?? '',
       harness: 'area-trend-drill',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -190,6 +205,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.weeks ?? '',
       harness: '+ week-compare',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -256,7 +272,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         { label: 'state', align: 'left' },
       ],
       rows: intervalRows.map((r, idx) => ({
-        bg: idx % 2 ? 'transparent' : 'rgba(31,31,43,0.35)',
+        bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.capture_gap ? `inset 2px 0 0 ${T.warn}` : 'none',
         detail: {
           kind: 'fields',
@@ -308,6 +324,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       values: barItems.length > 0
         ? barItems.map(it => it.percent ?? null)
         : cliBehaviors.map(b => b.percent ?? null),
+      available: (barItems.length > 0 ? cliUsageCapture?.window_items?.available : cliUsageCapture?.window_behaviors?.available) ?? null,
     }
 
     const intervalNums = intervalRows.slice(0, 4).map((r, idx) => ({
@@ -323,6 +340,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         title: strings.showcase.panels.capTrend,
         range: dailyRange,
         value: latestDaily?.anthropic_week_percent_end != null ? formatPercent(latestDaily.anthropic_week_percent_end) : NOT_REPORTED,
+        valueState: servedValueState(latestDaily?.anthropic_week_percent_end_value_state),
         note: latestDaily ? `week used at end of day ${latestDaily.local_date} · ${coverageLabel(latestDaily.coverage_state)} · ${dailyCompleteNote}` : NOT_REPORTED,
         help: panelHelp.capTrend ?? '',
         example: false,
@@ -338,10 +356,11 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         id: 'weeks',
         title: strings.showcase.panels.weeks,
         range: dailyRange,
-        status: comparisonBadge(latestComparable?.comparison_direction),
+        status: comparisonBadge(latestComparable),
         value: latestComparable?.anthropic_week_percent_gain != null ? formatPercent(latestComparable.anthropic_week_percent_gain) : NOT_REPORTED,
+        valueState: servedValueState(latestComparable?.anthropic_week_percent_gain_value_state),
         note: latestComparable
-          ? `gain that day ${latestComparable.local_date} vs same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
+          ? `gain that day ${latestComparable.local_date} vs ${latestComparable.palimpsest_reference_cap_gain != null ? formatPercent(Number(latestComparable.palimpsest_reference_cap_gain)) : NOT_REPORTED} inferred from tokens · same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
           : NOT_REPORTED,
         help: panelHelp.weeks ?? '',
         example: false,
@@ -411,129 +430,75 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
   }, [dailyRows, dailyEnvelope, weeklyRows, weeklyEnvelope, intervalRows, intervalEnvelope, cliUsageCapture, onOpenSource, onOpenModal])
 
   return (
-    <>
-      <main style={{ padding: '24px 28px 0', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-        <header style={{ display: 'flex', alignItems: 'flex-end', gap: '12px 20px', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1 1 420px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description} />
-          </div>
-          <Button variant="secondary" size="small">Sync now</Button>
-        </header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.quota_buckets} ariaLabel={`provider quota buckets · latest reading. ${wellTips.quota_buckets ?? ''}`}>
-            <span>provider quota buckets · latest reading</span>
-          </RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('providers')}
-            aria-label="What this section shows and where it comes from">
-            ?
-          </Button>
-        </div>
+    <Page>
+      <PageHeader title={strings.screens.quotas.title} description={strings.screens.quotas.description}
+        actions={<Button variant="secondary" size="small">Sync now</Button>} />
+      <PageSection title="Provider quota buckets" onInfo={() => onOpenSource('providers')}
+        meta={<RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.quota_buckets} ariaLabel={`latest reading. ${wellTips.quota_buckets ?? ''}`}>
+          <span>latest reading</span>
+        </RecessedWell>}>
         <BalancedCardGrid>
-          {providerRows.length === 0 ? (
-            <div
-              className="cortex-panel"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                padding: '12px 14px 14px 16px',
-                borderRadius: '3px',
-                boxShadow: '0 8px 20px rgba(6,6,12,0.5), inset 1px 1px 0 rgba(214,214,230,0.06)',
-              }}
-            >
-              <span style={{ fontFamily: 'var(--cortex-font-mono)', fontSize: '0.75rem', color: '#8A8AA8' }}>{NOT_REPORTED}</span>
-            </div>
+          {primaryRows.length === 0 ? (
+            <DataCard title="Provider quota buckets" onInfo={() => onOpenSource('providers')}>
+              <DataCardEvidenceRow><RecessedWell tone="quiet" utilityIcon="evidence"><span>{NOT_REPORTED}</span></RecessedWell></DataCardEvidenceRow>
+            </DataCard>
           ) : (
-            providerRows.map((row, idx) => {
+            primaryRows.map((row, idx) => {
               const sv = severityOf(row)
-              const edge = sv.f === '#7B3FE0' ? 'rgba(155,107,255,0.25)' : sv.f
-              const isOk = row.state === 'open' && !row.is_observation_stale
+              const edge = sv.f === UNREAD_FILL ? 'color-mix(in srgb, var(--cortex-threshold-luminous) 25%, transparent)' : sv.f
               const seal = row.state ?? NOT_REPORTED
+              const bucket = displayLabel(LABELS, row.bucket_display_name ?? row.bucket_name ?? row.bucket_key)
               return (
                 <ProviderQuotaCard
                   key={`${row.provider ?? 'p'}-${row.source ?? 's'}-${row.bucket_key ?? idx}`}
-                  identity={row.provider ?? NOT_REPORTED}
-                  status={<RecessedWell tone={isOk ? 'ok' : 'warning'} statusIcon={isOk ? 'working' : 'attention'}
-                    iconSize={12} tooltip={wellTips.status} ariaLabel={`${seal}. ${wellTips.status ?? ''}`}>
-                    <span>{seal}</span>
+                  title={row.provider ?? NOT_REPORTED}
+                  statusLabel={`${seal}${row.is_observation_stale && seal !== 'stale' ? ' · stale' : ''}`}
+                  onInfo={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
+                  onOpen={() => openProviderTable(row)}
+                  source={<>{displayLabel(LABELS, row.source)}{row.group_name ? ` · ${row.group_name}` : ''}</>}
+                  bucket={bucket}
+                  value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} valueState={servedValueState(row.value_state)}
+                  meter={<Meter percent={row.used_percent} valueState={servedValueState(row.value_state)} fillColor={sv.f} label={bucket} />}
+                  reset={<RecessedWell tone="quiet" utilityIcon="session">
+                    <span>{row.resets_at_local ?? NOT_REPORTED} · sampled {formatAgeMinutes(row.observation_age_minutes)}</span>
                   </RecessedWell>}
-                  actions={<>
-                    <Button variant="quiet" size="small" onClick={() => onOpenSource('providers', { field: 'provider', value: row.provider ?? '' })}
-                      aria-label="What this provider card shows">?</Button>
-                    <Button variant="quiet" size="small" onClick={() => openProviderTable(row)}>open</Button>
-                  </>}
-                  source={<>{row.source ?? NOT_REPORTED}{row.group_name ? ` · ${row.group_name}` : ''}</>}
-                  bucket={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED}
-                  value={formatPercent(row.used_percent)} unit="used" edgeColor={edge} readingColor={sv.c}
-                  meter={<Meter percent={row.used_percent} fillColor={sv.f}
-                    label={row.bucket_display_name ?? row.bucket_name ?? row.bucket_key ?? NOT_REPORTED} />}
-                  reset={<RecessedWell tone="quiet" utilityIcon="session" style={{ alignSelf: 'flex-start' }}>
-                    <span>{row.resets_at_local ?? NOT_REPORTED} · {row.observation_age_minutes != null ? `${formatCount(row.observation_age_minutes)}m ago` : NOT_REPORTED}</span>
-                  </RecessedWell>}
-                  footer="detail ›"
                 />
               )
             })
           )}
         </BalancedCardGrid>
-        <div
-          className="cortex-well"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            flexWrap: 'wrap',
-            padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: 'var(--cortex-text-label)',
-            color: 'var(--cortex-steel)',
-          }}
-        >
-          <span className="cortex-row__title" style={{ fontSize: '0.8125rem' }}>Claude live limits</span>
-          <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>5-hour {live.five}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.fiveReset}</span></RecessedWell>
-          <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>7-day {live.seven}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {live.sevenReset}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {live.age}</span></RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('live')}
-            aria-label="What these limits are and where they come from">
-            ?
-          </Button>
-        </div>
-        <div
-          className="cortex-well"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            flexWrap: 'wrap',
-            padding: 'var(--cortex-space-sm) var(--cortex-space-md)',
-            fontFamily: 'var(--cortex-font-mono)',
-            fontSize: 'var(--cortex-text-label)',
-            color: 'var(--cortex-steel)',
-          }}
-        >
-          <span className="cortex-row__title" style={{ fontSize: '0.8125rem' }}>Codex live limits</span>
-          <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="session" tooltip={wellTips.quota_live}><span>primary {codexLive.primary}</span></RecessedWell>
-          <RecessedWell tone="frost" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.primaryReset}</span></RecessedWell>
-          <RecessedWell tone="warning" statusIcon="attention" tooltip={wellTips.quota_live}><span>secondary {codexLive.secondary}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="dateRange" tooltip={wellTips.quota_live}><span>resets {codexLive.secondaryReset}</span></RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="session" tooltip={wellTips.quota_live}><span>sampled {codexLive.age}</span></RecessedWell>
-          <span style={{ flex: 1 }} />
-          <Button variant="quiet" size="small" onClick={() => onOpenSource('codexLive')}
-            aria-label="What Codex live limits show and where they come from">
-            ?
-          </Button>
-        </div>
-      </main>
+      </PageSection>
+      <BalancedCardGrid>
+        <BalancedCardGridItem size="wide">
+          <DataCard title="Claude live limits" provider="claude" onInfo={() => onOpenSource('live')}>
+            <LimitGauges>
+              <LimitGauge label="5-hour" percent={liveRow?.five_hour_used_percentage} display={live.five}
+                valueState={servedValueState(liveRow?.five_hour_value_state)} notes={[`resets ${live.fiveReset}`, `sampled ${live.age}`]} />
+              <LimitGauge label="7-day" percent={liveRow?.seven_day_used_percentage} display={live.seven}
+                valueState={servedValueState(liveRow?.seven_day_value_state)} notes={[`resets ${live.sevenReset}`, `sampled ${live.age}`]} />
+            </LimitGauges>
+          </DataCard>
+        </BalancedCardGridItem>
+        <BalancedCardGridItem size="wide">
+          <DataCard title="Codex live limits" provider="codex" onInfo={() => onOpenSource('codexLive')}>
+            <DataCardEvidenceRow>
+              <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.quota_live}><span>plan {codexLive.plan}</span></RecessedWell>
+            </DataCardEvidenceRow>
+            <LimitGauges>
+              <LimitGauge label="primary" percent={codexLiveRow?.rate_limit_primary_used_percent} display={codexLive.primary}
+                valueState={servedValueState(codexLiveRow?.rate_limit_primary_value_state)} notes={[`resets ${codexLive.primaryReset}`, `sampled ${codexLive.age}`]} />
+              <LimitGauge label={displayLabel(LABELS, codexWhamRow?.source ?? 'codex_wham_usage')} percent={codexWhamRow?.used_percent} display={formatPercent(codexWhamRow?.used_percent)}
+                valueState={servedValueState(codexWhamRow?.value_state)}
+                notes={[`resets ${codexWhamRow?.resets_at_local ?? NOT_REPORTED}`, `sampled ${formatAgeMinutes(codexWhamRow?.observation_age_minutes)}`]} />
+            </LimitGauges>
+          </DataCard>
+        </BalancedCardGridItem>
+      </BalancedCardGrid>
       <DeckSection
         title={strings.showcase.deck.quotas.title}
         onDeckInfo={() => onOpenSource('deck_quotas')}
         tiles={tiles}
       />
-    </>
+    </Page>
   )
 }

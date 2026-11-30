@@ -28,6 +28,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'activity-by-agent',
     'agent-sessions',
     'claude-usage-latest',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   quotas: [
@@ -42,6 +43,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'cap-forensics-intervals',
     'quota-capture-gaps',
     'claude-usage-latest',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   archive: [
@@ -49,12 +51,14 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'usage-daily-state',
     'corpus-cortex-sessions',
     'corpus-coverage',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   pipeline: [
     'health',
     'usage-daily-state',
     'adapter-status',
+    'import-runs',
     'collector-status',
     'sweeps',
     'engine-runs',
@@ -62,6 +66,13 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'ingest-failures',
     'source-file-changes',
     'source-keys',
+    'sweeps-summary',
+    'ingest-failures-summary',
+    'audit-session-agent-binding',
+    'audit-session-agent-binding-totals',
+    'audit-title-coverage',
+    'audit-subagent-metadata',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   system: [
@@ -93,6 +104,13 @@ function fetchCaptureDocument(group: string): Promise<unknown> {
   return promise
 }
 
+const illustrativeRoutes = new Map<string, string>()
+
+/** The note a config file carries when it marks this route's slice as hand-edited illustrative data, or null. */
+export function illustrativeNote(routeId: string): string | null {
+  return illustrativeRoutes.get(routeId) ?? null
+}
+
 export async function loadCaptureRoute(routeId: string): Promise<unknown> {
   const location = captures[routeId]
   if (!location) {
@@ -111,6 +129,8 @@ export async function loadCaptureRoute(routeId: string): Promise<unknown> {
     }
     if (typeof request === 'string') requestLines.set(routeId, `GET ${request}`)
   }
+  const marker = document && typeof document === 'object' ? (document as { illustrative?: { note?: string, slices?: string[] } }).illustrative : undefined
+  if (marker?.slices?.includes(keys[0])) illustrativeRoutes.set(routeId, marker.note ?? 'Illustrative data')
   return selectCapture(document, keys)
 }
 

@@ -22,6 +22,7 @@
 .portal[data-light='frost'], .portal__door[data-light='frost'], .portal__nav [data-light='frost'] { --portal-light: var(--cortex-data-frost); --portal-hue: -80deg; }
 .portal[data-light='verdant'], .portal__door[data-light='verdant'], .portal__nav [data-light='verdant'] { --portal-light: var(--cortex-series-3); --portal-hue: -140deg; }
 .portal[data-light='sodium'], .portal__door[data-light='sodium'], .portal__nav [data-light='sodium'] { --portal-light: var(--cortex-far-sodium); --portal-hue: 133deg; }
+.portal[data-light='nebula'], .portal__door[data-light='nebula'], .portal__nav [data-light='nebula'] { --portal-light: var(--cortex-door-light-nebula); --portal-hue: var(--cortex-door-hue-nebula); }
 
 .portal__atmosphere {
   position: absolute;
@@ -86,10 +87,10 @@
     radial-gradient(ellipse 45% 28% at 72% 42%, color-mix(in srgb, var(--portal-light) 14%, transparent), transparent 70%),
     radial-gradient(ellipse 60% 18% at 50% 88%, color-mix(in srgb, var(--cortex-steel) 8%, transparent), transparent 70%);
   filter: blur(24px);
-  transition: background 900ms ease;
+  transition: background 900ms var(--cortex-ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portal__fog { animation: portal-haze 38s ease-in-out infinite alternate; }
+  .portal__fog { animation: portal-haze 38s var(--cortex-ease-breathe) infinite alternate; }
 }
 @keyframes portal-haze {
   from { transform: translate3d(-6%, 1%, 0); }
@@ -125,8 +126,8 @@
   cursor: pointer;
   transition:
     transform 1000ms var(--cortex-ease-out),
-    opacity 700ms ease,
-    filter 700ms ease;
+    opacity 700ms var(--cortex-ease-out),
+    filter 700ms var(--cortex-ease-out);
 }
 .portal__door[aria-current] { filter: hue-rotate(var(--portal-hue)) brightness(1.05); }
 .portal__door[aria-current]:hover { filter: hue-rotate(var(--portal-hue)) brightness(1.15); }
@@ -139,7 +140,7 @@
   align-items: center;
   gap: var(--cortex-space-md);
   padding: 0 var(--cortex-space-lg) var(--cortex-space-lg);
-  transition: opacity 500ms ease;
+  transition: opacity 500ms var(--cortex-ease-out);
 }
 .portal__counter {
   font-family: var(--cortex-font-mono);
@@ -159,7 +160,7 @@
   text-shadow:
     0 0 18px color-mix(in srgb, var(--portal-light) 55%, transparent),
     0 0 42px color-mix(in srgb, var(--portal-light) 25%, transparent);
-  transition: text-shadow 700ms ease, color 700ms ease;
+  transition: text-shadow 700ms var(--cortex-ease-out), color 700ms var(--cortex-ease-out);
 }
 .portal__nav {
   display: flex;
@@ -183,7 +184,7 @@
     color-mix(in srgb, var(--portal-light) 45%, var(--cortex-void)) 80%,
     color-mix(in srgb, var(--portal-light) 20%, var(--cortex-void)) 100%);
   opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity 400ms var(--cortex-ease-out);
 }
 /* Edges close to black in the last moments, so the light reads as a passage rather than a flat fill. */
 .portal__veil::after {
@@ -192,18 +193,18 @@
   inset: 0;
   background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 25%, color-mix(in srgb, var(--cortex-void) 75%, transparent) 75%, var(--cortex-void) 100%);
   opacity: 0;
-  transition: opacity 300ms ease;
+  transition: opacity 300ms var(--cortex-ease-out);
 }
 .portal[data-entering] .portal__door[aria-current] {
   transform: translate(-50%, -50%) scale(14);
   filter: hue-rotate(var(--portal-hue)) brightness(1.8) blur(10px);
   opacity: 0;
-  transition: transform 1300ms cubic-bezier(0.55, 0, 0.85, 0.35), filter 1300ms ease-in, opacity 400ms ease 900ms;
+  transition: transform 1300ms cubic-bezier(0.55, 0, 0.85, 0.35), filter 1300ms var(--cortex-ease-in), opacity 400ms var(--cortex-ease-out) 900ms;
 }
 .portal[data-entering] .portal__door:not([aria-current]) { opacity: 0; }
 .portal[data-entering] .portal__caption { opacity: 0; }
 .portal[data-entering] .portal__veil { opacity: 1; transition: opacity 750ms cubic-bezier(0.4, 0, 0.2, 1) 300ms; }
-.portal[data-entering] .portal__veil::after { opacity: 1; transition: opacity 500ms ease-in 900ms; }
+.portal[data-entering] .portal__veil::after { opacity: 1; transition: opacity 500ms var(--cortex-ease-in) 900ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .portal__door, .portal__caption, .portal__title, .portal__veil,

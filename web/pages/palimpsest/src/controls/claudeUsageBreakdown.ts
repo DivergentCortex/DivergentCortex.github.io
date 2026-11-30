@@ -120,12 +120,16 @@ export function claudeUsageTop(capture: ClaudeUsageLatestCapture | undefined): {
 }
 
 export function claudeUsageNums(capture: ClaudeUsageLatestCapture | undefined): Array<{ label: string; value: string; color: string; stripe: string }> {
-  return claudeUsageItemRows(capture)
-    .slice(0, 3)
-    .map((row, index) => ({
-      label: row.member_name,
-      value: formatSharePercent(row.percent),
-      color: T.text,
-      stripe: PAL[index % PAL.length],
-    }))
+  const rows = claudeUsageItemRows(capture)
+  const shown = rows.slice(0, 3).map((row, index) => ({
+    label: row.member_name,
+    value: formatSharePercent(row.percent),
+    color: T.text,
+    stripe: PAL[index % PAL.length],
+  }))
+  // The card lists the first three served rows. The total is the slice's served available; nothing is counted here.
+  const available = capture?.window_items?.available ?? null
+  return available != null && available > shown.length
+    ? [...shown, { label: `top ${shown.length} of ${available}`, value: 'open for all', color: T.steel, stripe: 'transparent' }]
+    : shown
 }

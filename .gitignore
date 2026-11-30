@@ -8,3 +8,10 @@ brand-media/beyond-the-portal-assets.zip
 .vite/
 reports/screenshots/
 /reports/*.json
+# Reboot runtime state and logs; logs/README.md is the one tracked file under logs/
+.runtime/
+logs/*
+!logs/README.md
+dist.next/
+dist.previous/
+dist.failed/

@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
+import { rebootBuildInputs } from '../../../ops/reboot/buildInputs'
 import paths from '../../../config/paths.json' with { type: 'json' }
 
 export default defineConfig({
   base: '/web/pages/palimpsest/',
-  plugins: [{
+  plugins: [rebootBuildInputs(), {
     name: 'palimpsest-asset-versions',
     enforce: 'post',
     generateBundle(_options, bundle) {

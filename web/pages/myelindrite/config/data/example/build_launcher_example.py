@@ -43,6 +43,10 @@ def persona(key):
     return agent.get("persona") or key.split(":")[1]
 
 
+def plugin_of(key):
+    return (AGENTS.get(key) or {}).get("plugin") or key.split(":")[0]
+
+
 def agent_key_for(persona_name):
     """The config key of the agent whose persona the seat runs."""
     if persona_name == "synapse-advisor":
@@ -72,6 +76,39 @@ def kb(n):
     return f"{n / 1024:.1f} KB"
 
 
+# Project identity hues (DESIGN.md, project identity table): the project folder that takes each hue token. Every other project takes the fallback.
+# Projects whose shade token predates the per-project shades and carries another name.
+PROJECT_IDENTITY = {"cortex-pg": "cortex-pg-mcp", "dowser": "dowser-vscode"}
+
+
+def project_identity(slug):
+    """The --cortex-project-<name> shade token for a project: its own slug, lower case, with hyphens."""
+    return PROJECT_IDENTITY.get(slug) or slug.lower().replace("_", "-")
+
+
+def agent_provider(key):
+    """The provider the agent runs on: the first one its definition lists, or none."""
+    providers = (AGENTS.get(key) or {}).get("providers") or {}
+    return next(iter(providers), None)
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def agent_label(key):
+    return "All project agents" if key == "roster" else persona(key)
+
+
+def provider_row(p):
+    """A provider as the picker shows it: its detail line and each model with the role it holds."""
+    def role(m):
+        roles = [r for r, d in (("advisor default", p["advisor_default_model"]), ("agent default", p["agent_default_model"])) if m == d]
+        return " and ".join(roles)
+    return {**p, "provider_detail": f"{p['provider_vendor']} · {plural(len(p['models']), 'model')}",
+            "model_choices": [{"model_name": m, "model_role": role(m)} for m in p["models"]]}
+
+
 def project_row(slug, cfg):
     roster = []
     for key in (cfg.get("team") or []) + (cfg.get("agents") or []):
@@ -79,7 +116,9 @@ def project_row(slug, cfg):
             roster.append(key)
     icon = cfg.get("icon")
     append_bytes = 4000 + (sum(ord(c) * 31 for c in slug) % 12000)
-    return {"project_slug": slug, "name": cfg.get("name"), "icon": icon, "team": cfg.get("team"), "agents": cfg.get("agents"),
+    return {"project_slug": slug, "name": cfg.get("name"), "project_label": cfg.get("name") or slug, "project_section": cfg.get("section") or "Other",
+            "project_description": cfg.get("description") or "", "project_identity": project_identity(slug), "project_detail": plural(len(roster), "agent") if roster else "any agent",
+            "icon": icon, "team": cfg.get("team"), "agents": cfg.get("agents"),
             "project_icon_present": bool(icon) and Path(icon).stem in ICONS,
             "roster_agent_keys": roster, "roster_count": len(roster), "project_append_bytes": append_bytes}
 
@@ -98,17 +137,25 @@ def stages(count, total_size, states):
 def plan_for(row):
     parts = parts_for(row["project_append_bytes"])
     total = sum(p["part_bytes"] for p in parts)
-    ordered = []
-    for key in row["roster_agent_keys"] + AGENT_KEYS:
-        if key not in ordered:
-            ordered.append(key)
+    # The project's own roster leads, then every other agent grouped by its plugin, each group in name order.
+    own = (["roster"] if row["roster_count"] else []) + row["roster_agent_keys"]
+    groups = [{"group_label": "This project", "group_choices": own}] if own else []
+    for plugin in sorted({plugin_of(k) for k in AGENT_KEYS if k not in own}):
+        keys = sorted((k for k in AGENT_KEYS if k not in own and plugin_of(k) == plugin), key=lambda k: agent_label(k).lower())
+        groups.append({"group_label": plugin, "group_choices": keys})
+    for g in groups:
+        g["group_count"] = len(g["group_choices"])
     choices = []
-    if row["roster_count"]:
-        choices.append({"agent_choice": "roster", "agent_choice_kind": "roster", "agent_choice_meta_count": row["roster_count"], "launch_agent_count": row["roster_count"]})
-    choices += [{"agent_choice": k, "agent_choice_kind": "agent", "launch_agent_count": 1} for k in ordered]
+    for g in groups:
+        for k in g["group_choices"]:
+            if k == "roster":
+                choices.append({"agent_choice": "roster", "agent_choice_kind": "roster", "agent_choice_meta_count": row["roster_count"], "launch_agent_count": row["roster_count"],
+                                "agent_choice_label": agent_label(k), "agent_choice_detail": plural(row["roster_count"], "agent")})
+            else:
+                choices.append({"agent_choice": k, "agent_choice_kind": "agent", "launch_agent_count": 1, "agent_choice_label": agent_label(k), "agent_choice_detail": ""})
     for c in choices:
         c["launch_stages"] = stages(c["launch_agent_count"], kb(total), ["pending"] * 5)
-    return {"agent_choices": choices, "agent_choices_count": len(choices), "project_roster_count": row["roster_count"],
+    return {"agent_choices": choices, "agent_choices_count": len(choices), "agent_choice_groups": groups, "project_roster_count": row["roster_count"],
             "prompt_parts": parts, "prompt_total_bytes": total, "prompt_total_size": kb(total),
             "prompt_share_label": ", ".join(f"{p['part_name']} {p['part_size']}" for p in parts),
             "prompt_warning_bytes": WARNING_BYTES, "prompt_warning_label": "40 KB", "prompt_over_warning": total > WARNING_BYTES, "launch_terminal_mode": TERMINAL}
@@ -157,7 +204,14 @@ def replay(kind, project, provider, model, agent_key, total_bytes, total_size):
 
 
 def main():
-    rows = [project_row(slug, cfg) for slug, cfg in PROJECTS.items()]
+    rows = sorted((project_row(slug, cfg) for slug, cfg in PROJECTS.items()), key=lambda r: (r["project_section"].lower(), r["project_label"].lower()))
+    sections = sorted({r["project_section"] for r in rows}, key=str.lower)
+    project_groups = [{"group_label": s, "group_count": sum(1 for r in rows if r["project_section"] == s),
+                       "group_projects": [r["project_slug"] for r in rows if r["project_section"] == s]} for s in sections]
+    providers = [provider_row(p) for p in PROVIDERS]
+    catalog = {"roster": {"agent_label": agent_label("roster"), "agent_description": "Launches every agent on this project's roster together."}}
+    catalog.update({k: {"agent_label": agent_label(k), "agent_name": (AGENTS.get(k) or {}).get("name") or agent_label(k),
+                        "agent_plugin": plugin_of(k), "agent_provider": agent_provider(k), "agent_description": (AGENTS.get(k) or {}).get("description") or ""} for k in AGENT_KEYS})
     plans = {r["project_slug"]: plan_for(r) for r in rows}
     seats = [seat_row(a) for a in CAPTURE["agents"]]
     online = [s for s in seats if s["session_state"] == "running"]
@@ -173,7 +227,8 @@ def main():
             "fleet_advisor_key": ADVISOR, "fleet_advisor": advisor_seat,
             "agents_online_count": len(online), "agents_online": [s for s in online if s["agent_key"] != ADVISOR],
             "projects_count": len(rows), "projects": [{k: v for k, v in r.items() if k not in ("roster_agent_keys", "project_append_bytes")} for r in rows],
-            "providers_count": len(PROVIDERS), "providers": PROVIDERS, "effort_levels": EFFORT_LEVELS, "execution_modes": EXECUTION_MODES,
+            "project_groups": project_groups, "agent_catalog": catalog,
+            "providers_count": len(providers), "providers": providers, "effort_levels": EFFORT_LEVELS, "execution_modes": EXECUTION_MODES,
             "sessions": seats, "log_file_today": LOG_FILE,
         },
         "plans": plans,

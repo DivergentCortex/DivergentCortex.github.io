@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:,">
     <title>Palimpsest | Divergent Cortex</title>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <script type="module">
       try {
         const response = await fetch('./dist/version.json', { cache: 'no-store' })
@@ -24,6 +23,6 @@
     </script>
   </head>
   <body class="cortex-links-plain">
-    <div id="root"></div>
+    <!-- Foundation Loader skeleton markup (core/loading/Loader.tsx), shown until the page bundle mounts. --><div id="root"><div class="loader loader--skeleton" role="status" aria-label="Loading"><span class="loader__bar"></span><span class="loader__bar"></span><span class="loader__bar"></span></div></div>
   </body>
 </html>

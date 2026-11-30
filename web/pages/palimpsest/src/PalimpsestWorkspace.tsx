@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { RecessedWell } from '../../../../foundation/frontend/src/core/components/RecessedWell'
+import { Button } from '@/core/components/Button'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { StatusStrip, WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { ArchiveArea } from './boards/ArchiveBoard'
@@ -7,13 +9,16 @@ import { PipelineArea } from './boards/PipelineBoard'
 import { QuotasArea } from './boards/QuotasBoard'
 import { SystemArea } from './boards/SystemBoard'
 import { UsageArea } from './boards/UsageBoard'
-import { AREA_ROUTES, loadCaptureRoute } from './data/captureLoader'
+import { AREA_ROUTES, illustrativeNote, loadCaptureRoute } from './data/captureLoader'
 import { DetailModal } from './popouts/DetailModal'
 import { formatCount, NOT_REPORTED } from './format/format'
-import { SiteShell } from '../../../../foundation/frontend/src/core/layout/SiteShell'
+import { SiteShell } from '@/core/layout/SiteShell'
+import { displayLabel, type LabelMap } from '@/core/format/labels'
 import site from '@palimpsest/site'
 import { SourceDialog } from './popouts/SourceDialog'
 import type { AreaId, CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
+
+const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 
 const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
 const siteDoors = site.portal.doors
@@ -123,46 +128,30 @@ export function PalimpsestWorkspace() {
   const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : NOT_REPORTED
   const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
   const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
-  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} usage rows` : NOT_REPORTED
-  const headerStatus = health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED
-  const openAlertsText = tokenAlertEnvelope?.available != null ? String(tokenAlertEnvelope.available) : NOT_REPORTED
+  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} ${displayLabel(LABELS, 'usage_rows')}` : NOT_REPORTED
+  const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null
+  const headerStatus = `${health ? (health.degraded ? 'degraded' : 'captured') : NOT_REPORTED}${illustrative ? ' · illustrative data' : ''}`
+  const claudeAlertEnvelope = apiData['claude-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
+  // The same two served counts the System page lists, side by side; nothing is added up here.
+  const openAlertsText = [
+    claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : `${NOT_REPORTED} claude`,
+    tokenAlertEnvelope?.available != null ? `${formatCount(tokenAlertEnvelope.available)} token-check` : `${NOT_REPORTED} token-check`,
+  ].join(' · ')
 
   return (
     <SiteShell siteName={site.site.name} doors={siteDoors} pages={palimpsestPages} sitePages={site.pages}
-      currentDoor="palimpsest" currentPage={area} homeHref={site.home} onPage={id => selectArea(id as AreaId)}>
-      <div
-        style={{
-          display: 'flex',
-          minHeight: '100vh',
-          backgroundColor: 'transparent',
-          backgroundImage:
-            'radial-gradient(ellipse at 82% 78%, rgba(155,107,255,0.13), transparent 52%), radial-gradient(ellipse at 22% 24%, rgba(155,107,255,0.10), transparent 46%)',
-          color: '#D6D6E6',
-          fontFamily: 'var(--cortex-font-sans)',
-          fontSize: '0.9375rem',
-          lineHeight: 1.6,
-        }}
-      >
-        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      currentDoor="palimpsest" currentPage={area} homeHref={site.home} homeDoor={site.home_door} onPage={id => selectArea(id as AreaId)}>
+      <WorkspaceFrame>
           {configError && (
             <div className="cortex-tag" data-tone="critical" role="alert">
               {configError}
             </div>
           )}
-          <div
-            className="cortex-panel"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px 22px',
-              flexWrap: 'wrap',
-              padding: '10px 28px',
-              boxShadow: '0 6px 16px rgba(6,6,12,0.4)',
-              fontFamily: 'var(--cortex-font-mono)',
-              fontSize: '0.75rem',
-              color: '#8A8AA8',
-            }}
-          >
+          <StatusStrip actions={
+            <Button variant="consequential" size="small" data-align="end" onClick={() => selectArea('system')}>
+              ▲ open alerts {openAlertsText}
+            </Button>
+          }>
             <RecessedWell
               tone="ok"
               statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}
@@ -202,25 +191,13 @@ export function PalimpsestWorkspace() {
             <RecessedWell
               tone={health?.degraded ? 'warning' : 'ok'}
               statusIcon={health?.degraded ? 'attention' : 'completed'}
-              tooltip={wellTips.header_capture}
+              tooltip={illustrative ?? wellTips.header_capture}
               tipPos="below"
               ariaLabel={`${headerStatus}. ${wellTips.header_capture ?? ''}`}
             >
               <span>{headerStatus}</span>
             </RecessedWell>
-            <span style={{ flex: 1 }} />
-            <button
-              type="button"
-              className="cortex-button"
-              data-slot="button"
-              data-variant="consequential"
-              data-size="small"
-              data-align="end"
-              onClick={() => selectArea('system')}
-            >
-              <span className="cortex-button__face">▲ {openAlertsText} open alerts</span>
-            </button>
-          </div>
+          </StatusStrip>
 
           {area === 'usage' && (
             <UsageArea
@@ -275,7 +252,6 @@ export function PalimpsestWorkspace() {
             apiData={apiData}
             onClose={closeSource}
           />
-        </div>
 
         <DetailModal
           chain={modalChain}
@@ -284,7 +260,7 @@ export function PalimpsestWorkspace() {
           onBack={backModal}
           onDrill={drillModal}
         />
-      </div>
+      </WorkspaceFrame>
     </SiteShell>
   )
 }

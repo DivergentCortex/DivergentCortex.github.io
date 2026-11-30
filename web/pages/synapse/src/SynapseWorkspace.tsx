@@ -27,9 +27,12 @@ import { AdvisorSubtitle, AdvisorView } from './popouts/AdvisorView'
 import { readAdvisorMeta } from './popouts/readers/advisorReader'
 import { RoadmapView } from './popouts/RoadmapView'
 import { CardHelpButton } from './help/CardHelp'
+import { SettingsBoard } from './boards/SettingsBoard'
+import { UnservedNotice } from '../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
-import './SynapseWorkspace.css'
+import { Pressable } from '../../../../foundation/frontend/src/core/components/Pressable'
+import { PageHeader } from '../../../../foundation/frontend/src/core/components/PageHeader'
 
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
@@ -41,9 +44,9 @@ const servedProjects = readActiveProjects(showcaseCaptures)
 const NO_PROJECTS: readonly ProjectRow[] = []
 const projects = servedProjects ?? NO_PROJECTS
 const NO_MESSAGES: readonly ThreadMessage[] = []
-const copyProjection = readCopyProjection(showcaseCaptures)
-const threadViews = readMessageViews(showcaseCaptures)
-const topics = readThreadTopics(showcaseCaptures).topics?.topics ?? []
+const copyProjection = readCopyProjection()
+const threadViews = readMessageViews()
+const topics = readThreadTopics().topics?.topics ?? []
 const pages = site.pages.filter(page => page.door === 'synapse')
 const doors = site.portal.doors
 
@@ -82,7 +85,7 @@ export function SynapseWorkspace() {
     setModal('fleet')
   }
   const health = (showcaseCaptures.fleet.health as { health_status?: { overall?: string } }).health_status?.overall
-  const tray = <div className="synapse-tray">
+  const tray = <div className="cortex-tray">
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
@@ -91,20 +94,21 @@ export function SynapseWorkspace() {
     <Action disabled>Pause</Action>
   </div>
   return (
-    <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} tray={tray} onPage={openPage}>
-      <div className="synapse-workspace">
+    <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} currentDoor="synapse" currentPage={modal ?? "watch"} homeHref={site.home} homeDoor={site.home_door} tray={tray} onPage={openPage}>
+      <div className="cortex-site-workspace">
+        <PageHeader title={pages.find(page => page.id === 'watch')?.title ?? showcasePageConfig.popouts.meta.watch.title} description={showcasePageConfig.popouts.meta.watch.subtitle} />
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
             <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
             {projects.map(project => <div key={project.project_path} className="cortex-watch-project"
               data-selected={project_path === project.project_path}
               style={{ '--project-color': project.project_color } as CSSProperties}>
-              <button className="cortex-watch-project__select" type="button" aria-pressed={project_path === project.project_path} title={project.project_path}
+              <Pressable className="cortex-watch-project__select" aria-pressed={project_path === project.project_path} title={project.project_path}
                 onClick={() => setProjectPath(project.project_path)}>
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name}</span>
-              </button>
-              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <button key={activity_group} type="button" className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></button>)}</span>
+              </Pressable>
+              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <Pressable key={activity_group} className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></Pressable>)}</span>
             </div>)}
           </nav>
           {servedProjects === null && <p className="cortex-overview__empty" role="status">The active-project list is not supplied by this capture, so no project buttons can be shown.</p>}
@@ -120,24 +124,25 @@ export function SynapseWorkspace() {
         onShowTopic={(path, topic, draft) => {
           // The topic chip must exist before the dialog closes, because focus moves to it.
           flushSync(() => { setProjectPath(path); threads.setFilter('all'); threads.setTopic(topic); setView('stream') })
-          dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.synapse-threads__topic-chip'))
+          dialog.leave(dialog.request?.source?.message_id ?? null, draft, document.querySelector<HTMLElement>('.cortex-threads__topic-chip'))
         }} />}
       {modal !== null && <OverviewModal<{ id: string }> open view={modal === 'advisor' ? 'advisor' : undefined}
         onClose={closeOverview}
         title={modal === 'advisor' ? readAdvisorMeta().title : pages.find(page => page.id === modal)?.title ?? modal}
-        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? showcasePageConfig.popouts.meta.system.subtitle : undefined}
+        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>{showcasePageConfig.popouts.meta.requests.subtitle} <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{showcasePageConfig.popouts.meta.performance.subtitle} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? <>{showcasePageConfig.popouts.meta.system.subtitle} <CardHelpButton entryKey="system_overview" /></> : modal === 'fleet' ? <CardHelpButton entryKey="fleet_overview" /> : modal === 'settings' ? <CardHelpButton entryKey="settings_overview" /> : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
         {modal === 'tasks' && <TaskBoard initialTask={task} onClose={closeOverview} />}
-        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} />}
+        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} onClose={closeOverview} />}
         {modal === 'performance' && <PerformanceBoard />}
         {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {modal === 'roadmap' && <RoadmapView />}
         {modal === 'requests' && <RequestsView tab={requestsTab} />}
-        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests'].includes(modal) && <p className="cortex-overview__empty">This view is being connected.</p>}
+        {modal === 'settings' && <SettingsBoard />}
+        {!['tasks', 'fleet', 'performance', 'system', 'advisor', 'roadmap', 'requests', 'settings'].includes(modal) && <UnservedNotice>UNSERVED: this page has no captured read in this showcase, so nothing is shown.</UnservedNotice>}
           </></ErrorBoundary>} />}
     </SiteShell>
   )

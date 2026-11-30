@@ -1,14 +1,15 @@
 import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 
 /**
- * The Agent performance summary cards: the visible name, its help entry and the icon beside the name.
+ * The Agent performance summary cards: the visible name, its help entry, the icon beside the name, the scoreboard-summary
+ * column it shows and the served band that colors it.
  */
-export const performanceCards: readonly { label: string; help: string; utility: string }[] = [
-  { label: 'tasks resolved, measured', help: 'perf_card_resolved', utility: 'complete' },
-  { label: 'output tokens per resolved task', help: 'perf_card_output', utility: 'tokens' },
-  { label: 'output with no task', help: 'perf_card_no_task', utility: 'noCapture' },
-  { label: 'coding specialists ranked', help: 'perf_card_agents', utility: 'builder' },
-  { label: 'segments still measuring', help: 'perf_card_waiting', utility: 'queue' },
+export const performanceCards: readonly { label: string; help: string; utility: string; field: string; band?: string; percent?: boolean }[] = [
+  { label: 'tasks resolved, measured', help: 'perf_card_resolved', utility: 'complete', field: 'tasks_resolved' },
+  { label: 'output tokens per resolved task', help: 'perf_card_output', utility: 'tokens', field: 'output_tokens_per_resolved_task' },
+  { label: 'output with no task', help: 'perf_card_no_task', utility: 'noCapture', field: 'no_task_output_pct', band: 'no_task_band', percent: true },
+  { label: 'coding specialists ranked', help: 'perf_card_agents', utility: 'builder', field: 'agents_on_board' },
+  { label: 'segments still measuring', help: 'perf_card_waiting', utility: 'queue', field: 'segments_waiting' },
 ]
 
 /** Agent performance leaderboard columns, in column order: the visible name, its help entry and the icon beside it. */

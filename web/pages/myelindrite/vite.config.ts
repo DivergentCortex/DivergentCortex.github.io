@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
 import { defineConfig } from 'vite'
+import { rebootBuildInputs } from '../../../ops/reboot/buildInputs'
 
 export default defineConfig({
   base: './',
-  plugins: [{
+  plugins: [rebootBuildInputs(), {
     name: 'myelindrite-asset-versions',
     enforce: 'post',
     generateBundle(_options, bundle) {
@@ -23,6 +24,7 @@ export default defineConfig({
       '@/core': new URL('../../../foundation/frontend/src/core', import.meta.url).pathname,
       react: new URL('./node_modules/react', import.meta.url).pathname,
       'react-dom': new URL('./node_modules/react-dom', import.meta.url).pathname,
+      'lucide-react': new URL('./node_modules/lucide-react', import.meta.url).pathname,
       '@modules': new URL('../../../_modules/ts', import.meta.url).pathname,
     },
   },
