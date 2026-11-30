@@ -1,3 +1,4 @@
+import type { ValueState } from '@/core/components/StateValue'
 import type { ReactNode } from 'react'
 import type { PreparedPoint } from '@/core/charts/shared/chartTypes'
 
@@ -12,6 +13,8 @@ export interface CaptureEnvelope<T = Record<string, unknown>> {
   offset?: number | null
   complete?: boolean | null
   next_offset?: number | null
+  /** The served first date of a time series' data; a chart drawn from this envelope starts there. */
+  range_start_local_date?: string | null
   error?: { code?: string; message?: string }
 }
 
@@ -618,6 +621,9 @@ export interface CapForensicsDailyRow {
   comparison_direction?: string | null
   week_comparison_ready_day_count?: number | null
   coverage_state?: string | null
+  anthropic_week_percent_end_value_state?: string | null
+  anthropic_week_percent_gain_value_state?: string | null
+  comparison_direction_value_state?: string | null
 }
 
 export interface CapForensicsWeeklyRow {
@@ -769,6 +775,8 @@ export interface ChartOrModalSpec {
   help: string
   harness: string
   range?: string
+  /** The served first date of a time chart's data; see the Foundation ChartSpec. */
+  rangeStart?: string | null
   height?: string
   stack?: boolean
   max?: number
@@ -809,6 +817,8 @@ export interface TileItem {
   coverage?: string
   status?: { label: string; tone: string }
   value: string
+  /** The served band of the reading, drawn by Foundation StateValue. */
+  valueState?: ValueState
   note: string
   help: string
   example: boolean

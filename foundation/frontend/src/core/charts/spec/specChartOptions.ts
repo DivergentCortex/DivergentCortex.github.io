@@ -110,7 +110,22 @@ function hstackTooltip(point: unknown, spec: ChartOrModalSpec, formatValue: (v: 
     `</div>`
 }
 
-export function buildChartOption(input: ChartOrModalSpec, mini: boolean): Record<string, unknown> {
+/** The spec from its served range start on: categories (dates) before rangeStart and their values are dropped. */
+function fromServedStart(spec: ChartOrModalSpec): ChartOrModalSpec {
+  const start = spec.rangeStart
+  if (!start || !spec.cats) return spec
+  const first = spec.cats.findIndex(cat => cat.slice(0, start.length) >= start)
+  if (first <= 0) return first < 0 ? { ...spec, cats: [], values: [], series: spec.series?.map(s => ({ ...s, data: [] })) } : spec
+  return {
+    ...spec,
+    cats: spec.cats.slice(first),
+    values: spec.values?.slice(first),
+    series: spec.series?.map(s => ({ ...s, data: s.data.slice(first) })),
+  }
+}
+
+export function buildChartOption(served: ChartOrModalSpec, mini: boolean): Record<string, unknown> {
+  const input = fromServedStart(served)
   const laneRows = input.usageLaneRows
   const spec: ChartOrModalSpec = laneRows ? {
     ...input,

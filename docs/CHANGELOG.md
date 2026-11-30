@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.11.29.1307] - Time charts start at their served range start
+
+Time charts start at their served range start
+
+Foundation's chart spec takes a served rangeStart and draws nothing before it, so a time chart starts where its data starts, and DESIGN.md states the rule. The cap-forensics-daily fixture serves range_start_local_date 2026-08-31 (illustrative), and Cap trend and Same-weekday comparison read it. A check of every other time chart on the site found no empty lead-in.
+
+## [2026.11.29.1306] - Cap forensics cards read from the collector start with served bands
+
+Cap forensics cards read from the collector start with served bands
+
+The cap-forensics-daily fixture starts at the collector start on 2026-08-31, so Cap trend and Same-weekday comparison show their data instead of a year of empty days. The comparison badge reads the served comparison against the token-inferred gain through the Foundation label map (it compared against that, not last week, so 'above prior pace' was a mislabel), its tone and both readings take illustrative served value_state bands, and the Same-weekday note shows the inferred gain beside last week's.
+
 ## [2026.11.29.1305] - DeepSeek reads as a quota with no dollar figure
 
 DeepSeek reads as a quota with no dollar figure

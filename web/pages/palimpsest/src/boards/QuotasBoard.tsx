@@ -43,13 +43,13 @@ function severityOf(row: QuotaLimitRow): { c: string; f: string } {
   return { c: T.text, f: UNREAD_FILL }
 }
 
-function comparisonBadge(direction: string | null | undefined): { label: string; tone: string } | undefined {
-  if (!direction) return undefined
-  if (direction === 'below_inferred') return { label: 'below prior pace', tone: 'ok' }
-  if (direction === 'above_inferred') return { label: 'above prior pace', tone: 'warning' }
-  if (direction === 'flat') return { label: 'matching prior pace', tone: 'quiet' }
-  if (direction === 'reference_building') return { label: 'reference building', tone: 'frost' }
-  return { label: formatLabel(direction), tone: 'quiet' }
+const WELL_TONE_FOR_STATE: Record<string, string> = { ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical', info: 'frost', missing: 'quiet' }
+
+/** The served comparison as a badge: the label from the Foundation label map, the tone from the served band. */
+function comparisonBadge(row: CapForensicsDailyRow | null): { label: string; tone: string } | undefined {
+  if (!row?.comparison_direction) return undefined
+  const state = servedValueState(row.comparison_direction_value_state)
+  return { label: displayLabel(LABELS, row.comparison_direction), tone: state ? WELL_TONE_FOR_STATE[state] : 'quiet' }
 }
 
 function coverageLabel(state: string | null | undefined): string {
@@ -157,8 +157,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const dailyChrono = [...dailyRows].reverse()
     const latestDaily = dailyRows[0] ?? null
     const latestComparable = latestDaily
+    const dailyStart = dailyEnvelope?.range_start_local_date ?? null
     const dailyRange = dailyChrono.length > 0
-      ? `${dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
+      ? `${dailyStart ?? dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
       : NOT_REPORTED
     const dailyCompleteNote = dailyEnvelope?.returned != null && dailyEnvelope?.available != null
       ? `${formatCount(dailyEnvelope.returned)} of ${formatCount(dailyEnvelope.available)} days${dailyEnvelope.complete === false ? ' · incomplete' : ''}`
@@ -174,6 +175,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.capTrend ?? '',
       harness: 'area-trend-drill',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -203,6 +205,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       help: panelHelp.weeks ?? '',
       harness: '+ week-compare',
       range: dailyRange,
+      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -336,6 +339,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         title: strings.showcase.panels.capTrend,
         range: dailyRange,
         value: latestDaily?.anthropic_week_percent_end != null ? formatPercent(latestDaily.anthropic_week_percent_end) : NOT_REPORTED,
+        valueState: servedValueState(latestDaily?.anthropic_week_percent_end_value_state),
         note: latestDaily ? `week used at end of day ${latestDaily.local_date} · ${coverageLabel(latestDaily.coverage_state)} · ${dailyCompleteNote}` : NOT_REPORTED,
         help: panelHelp.capTrend ?? '',
         example: false,
@@ -351,10 +355,11 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         id: 'weeks',
         title: strings.showcase.panels.weeks,
         range: dailyRange,
-        status: comparisonBadge(latestComparable?.comparison_direction),
+        status: comparisonBadge(latestComparable),
         value: latestComparable?.anthropic_week_percent_gain != null ? formatPercent(latestComparable.anthropic_week_percent_gain) : NOT_REPORTED,
+        valueState: servedValueState(latestComparable?.anthropic_week_percent_gain_value_state),
         note: latestComparable
-          ? `gain that day ${latestComparable.local_date} vs same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
+          ? `gain that day ${latestComparable.local_date} vs ${latestComparable.palimpsest_reference_cap_gain != null ? formatPercent(Number(latestComparable.palimpsest_reference_cap_gain)) : NOT_REPORTED} inferred from tokens · same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
           : NOT_REPORTED,
         help: panelHelp.weeks ?? '',
         example: false,

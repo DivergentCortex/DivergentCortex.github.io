@@ -18,6 +18,11 @@ export interface ChartSpec {
   usageLaneRows?: readonly ChartLaneSeriesRow[]
   hiddenUsageLanes?: Readonly<Record<string, boolean>>
   cats?: string[]
+  /**
+   * The served first date of a time chart's data (the view's range start). Categories before it are not drawn,
+   * so every time chart starts where its data starts. Selection by a served value only; nothing is computed.
+   */
+  rangeStart?: string | null
   values?: (number | null)[]
   series?: Array<{ name: string; color: string; data: (number | null)[]; dashed?: boolean; noFill?: boolean }>
   nodes?: Array<{ name: string; itemStyle?: { color: string } }>
