@@ -75,7 +75,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "antigravity",
@@ -121,7 +125,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "antigravity_database",
@@ -167,7 +175,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "chatgpt_export",
@@ -211,7 +223,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 2120480
       },
       {
         "source": "claude_code",
@@ -257,7 +273,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 1102179
       },
       {
         "source": "claude_code_archive",
@@ -303,7 +323,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "claude_context",
@@ -349,7 +373,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "claude_cowork",
@@ -395,7 +423,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 2245843
       },
       {
         "source": "claude_cowork_manifest",
@@ -439,7 +471,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "claude_desktop",
@@ -483,7 +519,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 2120484
       },
       {
         "source": "codex",
@@ -529,7 +569,11 @@
         "adapter_state": "processing",
         "freshness": "delayed",
         "value_state": "warning",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "warning",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 449204
       },
       {
         "source": "cortex_session",
@@ -575,7 +619,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "info",
-        "lifecycle_state": "legacy"
+        "lifecycle_state": "legacy",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "cortex_text",
@@ -621,7 +669,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "info",
-        "lifecycle_state": "legacy"
+        "lifecycle_state": "legacy",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "gemini",
@@ -668,7 +720,11 @@
         "adapter_state": "failing",
         "freshness": "delayed",
         "value_state": "critical",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "warning",
+        "last_error_state": "failing_now",
+        "last_error_value_state": "critical",
+        "last_failure_age_seconds": 85
       },
       {
         "source": "grok_chat",
@@ -714,7 +770,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "good",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "good",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "grok_session_docs",
@@ -758,7 +818,11 @@
         "adapter_state": "processing",
         "freshness": "delayed",
         "value_state": "warning",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": "warning",
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "grok_updates",
@@ -804,7 +868,11 @@
         "adapter_state": null,
         "freshness": null,
         "value_state": "missing",
-        "lifecycle_state": "active"
+        "lifecycle_state": "active",
+        "freshness_value_state": null,
+        "last_error_state": null,
+        "last_error_value_state": null,
+        "last_failure_age_seconds": null
       },
       {
         "source": "perplexity_export",
@@ -848,7 +916,11 @@
         "adapter_state": "idle",
         "freshness": "current",
         "value_state": "info",
-        "lifecycle_state": "legacy"
+        "lifecycle_state": "legacy",
+        "freshness_value_state": "good",
+        "last_error_state": "resolved",
+        "last_error_value_state": "info",
+        "last_failure_age_seconds": 2120476
       }
     ],
     "returned": 18,
@@ -1002426,7 +1002498,9 @@
         "first_failed_at": "2026-11-29T16:52:03.118Z",
         "last_failed_at": "2026-11-29T20:19:40.087Z",
         "reason_pattern": "EACCES: permission denied, open '<path>'",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "critical",
+        "last_failed_age_seconds": 85
       },
       {
         "source": "codex",
@@ -1002437,7 +1002511,9 @@
         "first_failed_at": "2026-11-18T14:26:17.271Z",
         "last_failed_at": "2026-11-24T15:34:20.910Z",
         "reason_pattern": "ENOENT: no such file or directory, stat '<path>'",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 449205
       },
       {
         "source": "claude_code",
@@ -1002448,7 +1002524,9 @@
         "first_failed_at": "2026-11-10T15:55:14.565Z",
         "last_failed_at": "2026-11-17T02:11:26.789Z",
         "reason_pattern": "ENOENT: no such file or directory, stat '<path>'",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 1102179
       },
       {
         "source": "claude_code",
@@ -1002459,7 +1002537,9 @@
         "first_failed_at": "2026-11-11T18:53:12.872Z",
         "last_failed_at": "2026-11-15T16:52:43.458Z",
         "reason_pattern": "column \"entrypoint\" of relation \"claude_code\" does not exist",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 1222102
       },
       {
         "source": "codex",
@@ -1002470,7 +1002550,9 @@
         "first_failed_at": "2026-11-14T21:32:35.774Z",
         "last_failed_at": "2026-11-15T16:51:53.669Z",
         "reason_pattern": "column \"originator\" of relation \"codex\" does not exist",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 1222152
       },
       {
         "source": "codex",
@@ -1002481,7 +1002563,9 @@
         "first_failed_at": "2026-11-10T23:06:18.086Z",
         "last_failed_at": "2026-11-12T20:21:58.653Z",
         "reason_pattern": "cannot read <path>: this Node (v18.19.1) has no zstd support; Node 22.15 or later is required",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 1468747
       },
       {
         "source": "claude_code",
@@ -1002492,7 +1002576,9 @@
         "first_failed_at": "2026-11-05T20:49:32.706Z",
         "last_failed_at": "2026-11-08T00:41:33.970Z",
         "reason_pattern": "deadlock detected",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 1885172
       },
       {
         "source": "claude_cowork",
@@ -1002503,7 +1002589,9 @@
         "first_failed_at": "2026-11-03T20:30:20.738Z",
         "last_failed_at": "2026-11-03T20:30:22.379Z",
         "reason_pattern": "unsupported Unicode escape sequence",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 2245843
       },
       {
         "source": "gemini",
@@ -1002514,7 +1002602,9 @@
         "first_failed_at": "2026-11-03T20:30:19.160Z",
         "last_failed_at": "2026-11-03T20:30:19.160Z",
         "reason_pattern": "invalid input syntax for type json",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 2245846
       },
       {
         "source": "claude_code",
@@ -1002525,7 +1002615,9 @@
         "first_failed_at": "2026-11-03T20:28:52.551Z",
         "last_failed_at": "2026-11-03T20:30:11.409Z",
         "reason_pattern": "unsupported Unicode escape sequence",
-        "view_version": null
+        "view_version": null,
+        "failures_24h_value_state": "info",
+        "last_failed_age_seconds": 2245854
       }
     ],
     "returned": 10,
@@ -1002906,7 +1002998,7 @@
     "next_offset": null
   },
   "illustrative": {
-    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data. Legacy imports: lifecycle_state (active or legacy) on adapter-status and audit-title-coverage, titled_share_value_state, and the whole import-runs slice are hand-written stand-ins for views the backend does not serve yet.",
+    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data. Legacy imports: lifecycle_state (active or legacy) on adapter-status and audit-title-coverage, titled_share_value_state, and the whole import-runs slice are hand-written stand-ins for views the backend does not serve yet. Adapter error bands: freshness_value_state, last_error_state, last_error_value_state and last_failure_age_seconds on adapter-status, and failures_24h_value_state and last_failed_age_seconds on ingest-failures-summary, are hand-written stand-ins for bands the backend does not serve yet (resolved when no failure since the last success, failing now otherwise).",
     "slices": [
       "adapter-status",
       "sweeps-summary",

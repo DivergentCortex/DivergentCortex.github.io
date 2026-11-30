@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1311] - Pipeline reads served bands for adapters, ingest failures and engine commands
+
+Pipeline reads served bands for adapters, ingest failures and engine commands
+
+Adapter freshness, last-error state and ingest-failure counts take their colour from served value_state columns, and recency reads from served ages. Engine commands show command_id and finished_at. The operations fixture carries illustrative stand-ins for the columns the backend does not serve yet.
+
 ## [2026.11.30.1310] - Quotas, charts and System audit fixes
 
 Quotas, charts and System audit fixes
