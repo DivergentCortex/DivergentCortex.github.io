@@ -154,6 +154,8 @@
   --cortex-door-hue-verdant: -140deg;
   --cortex-door-light-sodium: var(--cortex-far-sodium);
   --cortex-door-hue-sodium: 133deg;
+  --cortex-door-light-nebula: var(--cortex-series-2);
+  --cortex-door-hue-nebula: 70deg;
   --cortex-portal-violet: 192 132 252;
   --cortex-portal-amber: 245 158 11;
   --cortex-portal-rose: 244 63 94;

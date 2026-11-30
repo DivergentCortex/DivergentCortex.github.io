@@ -14,6 +14,7 @@
 .app-shell__door[data-light='frost'] { --door-light: var(--cortex-door-light-frost); --door-hue: var(--cortex-door-hue-frost); }
 .app-shell__door[data-light='verdant'] { --door-light: var(--cortex-door-light-verdant); --door-hue: var(--cortex-door-hue-verdant); }
 .app-shell__door[data-light='sodium'] { --door-light: var(--cortex-door-light-sodium); --door-hue: var(--cortex-door-hue-sodium); }
+.app-shell__door[data-light='nebula'] { --door-light: var(--cortex-door-light-nebula); --door-hue: var(--cortex-door-hue-nebula); }
 .app-shell__door::before { content: ''; flex: none; width: 28px; aspect-ratio: 420 / 740; background: url('../../../../../brand-media/site/portal-master.png') 53.6% 31.1% / 166.7% auto no-repeat; filter: hue-rotate(var(--door-hue)) brightness(0.72) saturate(0.8); transition: filter 400ms var(--cortex-ease-out), transform 400ms var(--cortex-ease-out); }
 .app-shell__door-name { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 400ms var(--cortex-ease-out), margin 400ms var(--cortex-ease-out), opacity 300ms var(--cortex-ease-out); }
 .app-shell__door:is(:hover, :focus-visible, [aria-current]) .app-shell__door-name { max-width: 14ch; margin-inline: var(--cortex-space-sm) var(--cortex-space-xs); opacity: 1; }
@@ -33,6 +34,7 @@
 .app-shell[data-light='frost'] { --shell-light: var(--cortex-door-light-frost); }
 .app-shell[data-light='verdant'] { --shell-light: var(--cortex-door-light-verdant); }
 .app-shell[data-light='sodium'] { --shell-light: var(--cortex-door-light-sodium); }
+.app-shell[data-light='nebula'] { --shell-light: var(--cortex-door-light-nebula); }
 /* The strip under the bar belongs to the page: it shows only what the page places in it and takes no room when empty. */
 .app-shell__strip { position: relative; z-index: calc(var(--cortex-layer-shell) - 1); display: flex; flex: none; flex-direction: column; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md) 0; }
 .app-shell__strip:empty { display: none; }
@@ -105,6 +107,7 @@ button.app-shell__brand[aria-expanded='true'] .app-shell__brand-caret { transfor
 .app-shell__sidebar .app-shell__group[data-light='frost'] { --shell-light: var(--cortex-door-light-frost); }
 .app-shell__sidebar .app-shell__group[data-light='verdant'] { --shell-light: var(--cortex-door-light-verdant); }
 .app-shell__sidebar .app-shell__group[data-light='sodium'] { --shell-light: var(--cortex-door-light-sodium); }
+.app-shell__sidebar .app-shell__group[data-light='nebula'] { --shell-light: var(--cortex-door-light-nebula); }
 .app-shell__sidebar .app-shell__group[data-light='threshold'] { --shell-light: var(--cortex-door-light-threshold); }
 @media (min-width: 768px) {
   .app-shell__site > .app-shell__link { margin-block: var(--cortex-space-md) var(--cortex-space-sm); }

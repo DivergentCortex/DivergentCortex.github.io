@@ -1,0 +1,50 @@
+{
+  "page_title": "Telemetry",
+  "not_reported": "not reported",
+  "areas": {
+    "overview": { "title": "Overview", "description": "CPU, GPU, memory and where the machine is held back, from one sample." },
+    "thermals": { "title": "Thermals", "description": "Every temperature sensor and fan, each in the band the view serves." },
+    "processes": { "title": "Processes", "description": "What is using the CPU, the memory and the GPU right now." },
+    "lab": { "title": "Model lab", "description": "Local model runtimes, the llama-server settings and the models on disk." }
+  },
+  "sections": {
+    "now": "Now",
+    "history": "Last 15 minutes",
+    "sensors": "Sensors",
+    "cooling": "Cooling",
+    "cpu_processes": "By CPU",
+    "memory_gpu": "By memory and GPU",
+    "runtimes": "Runtimes",
+    "models": "Models on disk"
+  },
+  "header": {
+    "model": "model",
+    "no_model": "no model loaded",
+    "tokens_per_second": "tok/s",
+    "vram": "VRAM",
+    "gpu_temp": "GPU",
+    "sampled": "sampled"
+  },
+  "cards": {
+    "cpu": "CPU",
+    "gpu": "GPU",
+    "vram": "VRAM",
+    "memory": "Memory",
+    "bottleneck": "Bottleneck",
+    "history_vram_mb": "VRAM history",
+    "history_gpu_temp_c": "GPU temperature",
+    "history_power_w": "GPU power",
+    "history_cpu_percent": "CPU history",
+    "sensors": "Sensor readings",
+    "fans": "Fans",
+    "fan_history": "Fan history",
+    "top_cpu": "Top processes by CPU",
+    "gpu_processes": "GPU processes",
+    "top_rss": "Top resident memory",
+    "top_vram": "Top VRAM",
+    "runtimes": "Runtimes",
+    "llama_server": "llama-server",
+    "models": "On-disk models"
+  },
+  "detail": "view details"
+}

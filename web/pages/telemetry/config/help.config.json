@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "route": "summary",
+    "sql_view": "telemetry.v_summary",
+    "shows": "The header readings: loaded model, generation speed, VRAM in use, GPU temperature and how old the sample is.",
+    "read": "Each reading takes the colour of its served band. A reading the collector has not reported shows as not reported.",
+    "fields": {
+      "model_loaded": "the model the runtime has resident, or null",
+      "tokens_per_second": "generation speed of the last completed request",
+      "vram_used_gb": "VRAM in use, GB",
+      "vram_total_gb": "VRAM on the card, GB",
+      "vram_used_percent": "used over total, from the view",
+      "gpu_temp_c": "GPU core temperature",
+      "sample_age_seconds": "seconds since the sample was taken",
+      "vram_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "cpu": {
+    "route": "cpu",
+    "sql_view": "telemetry.v_cpu",
+    "shows": "Average utilisation across all threads, the current clock and the load averages.",
+    "read": "The reading is the average utilisation. The chart is the last 15 minutes of the same value. Expand for every thread.",
+    "fields": {
+      "cpu_threads": "logical threads",
+      "util_percent": "average utilisation across threads",
+      "clock_ghz": "current average clock",
+      "load_1m": "1 minute load average",
+      "load_5m": "5 minute load average",
+      "load_15m": "15 minute load average",
+      "util_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "gpu": {
+    "route": "gpu",
+    "sql_view": "telemetry.v_gpu",
+    "shows": "The GPU's engines, clocks, power, temperature and PCIe link, from NVML.",
+    "read": "The dials are served percentages. Power is drawn against the card's limit.",
+    "fields": {
+      "gpu_model": "the card",
+      "sm_util_percent": "streaming multiprocessor utilisation",
+      "mem_ctrl_percent": "memory controller utilisation",
+      "encoder_percent": "video encoder utilisation",
+      "decoder_percent": "video decoder utilisation",
+      "sm_clock_mhz": "SM clock",
+      "mem_clock_mhz": "memory clock",
+      "temp_c": "core temperature",
+      "fan_percent": "fan duty",
+      "power_w": "board power draw",
+      "power_limit_w": "enforced power limit",
+      "power_percent": "draw over limit, from the view",
+      "pcie_gen": "current PCIe generation",
+      "pcie_width": "current PCIe lanes",
+      "throttle_reason": "active clock throttle reason, or none",
+      "pcie_tx_kbps": "PCIe transmit, KB/s",
+      "pcie_rx_kbps": "PCIe receive, KB/s"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": [
+      "An idle card drops its PCIe link to save power, so generation and width read low until it works."
+    ]
+  },
+  "vram": {
+    "route": "vram",
+    "sql_view": "telemetry.v_vram",
+    "shows": "VRAM in use and which processes hold it.",
+    "read": "The dial is used over total. The bar splits the used VRAM by process; small holders are grouped by the view.",
+    "fields": {
+      "vram_total_gb": "VRAM on the card",
+      "vram_used_gb": "VRAM in use",
+      "vram_free_gb": "VRAM free",
+      "vram_used_percent": "used over total",
+      "process_name": "process holding VRAM",
+      "vram_mb": "VRAM the process holds",
+      "vram_share_percent": "its share of used VRAM, from the view"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "memory": {
+    "route": "memory",
+    "sql_view": "telemetry.v_memory",
+    "shows": "System memory and swap.",
+    "read": "The first bar is memory in use, the second is swap in use. Swap in steady use means memory is short.",
+    "fields": {
+      "mem_total_gb": "installed memory",
+      "mem_used_gb": "memory in use",
+      "mem_cached_gb": "page cache",
+      "mem_buffers_gb": "kernel buffers",
+      "mem_available_gb": "memory available to new work",
+      "mem_used_percent": "used over total",
+      "swap_total_gb": "swap size",
+      "swap_used_gb": "swap in use",
+      "swap_used_percent": "swap used over swap size",
+      "swap_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "bottleneck": {
+    "route": "bottleneck",
+    "sql_view": "telemetry.v_bottleneck",
+    "shows": "Which resource is limiting work right now.",
+    "read": "The reading names the limit the view picks. The bars are the four inputs it weighs.",
+    "fields": {
+      "bottleneck": "the limiting resource, or idle",
+      "compute_percent": "GPU compute in use",
+      "mem_bw_percent": "GPU memory bandwidth in use",
+      "pcie_percent": "PCIe bandwidth in use",
+      "cpu_percent": "CPU in use"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "history": {
+    "route": "history",
+    "sql_view": "telemetry.v_history",
+    "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
+    "read": "Hover a point for its value. The newest value takes its served band.",
+    "fields": {
+      "metric": "the metric drawn",
+      "unit": "its unit",
+      "sample_clocks": "the sample times",
+      "values": "the values, aligned to sample_clocks",
+      "latest_value": "the newest value",
+      "latest_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "window 15m",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "sensors": {
+    "route": "sensors",
+    "sql_view": "telemetry.v_sensors",
+    "shows": "Every temperature sensor the collector reads, hottest first.",
+    "read": "Each chip is one sensor in its served band.",
+    "fields": {
+      "sensor_label": "sensor name",
+      "sensor_group": "what it sits on",
+      "temp_c": "temperature",
+      "temp_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "fans": {
+    "route": "fans",
+    "sql_view": "telemetry.v_fans",
+    "shows": "Every fan and the pump, with speed and duty.",
+    "read": "Speed is RPM; duty is the share of full speed the controller asks for.",
+    "fields": {
+      "fan_label": "fan name",
+      "rpm": "speed",
+      "duty_percent": "controller duty",
+      "rpm_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "fan_history": {
+    "route": "fan_history",
+    "sql_view": "telemetry.v_fan_history",
+    "shows": "Every fan's speed over the last 15 minutes.",
+    "read": "One line per fan. Hover for every fan at that moment.",
+    "fields": {
+      "fan_label": "fan name",
+      "sample_clocks": "the sample times",
+      "values": "RPM, aligned to sample_clocks"
+    },
+    "filters": "window 15m",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "top_cpu": {
+    "route": "top_cpu",
+    "sql_view": "telemetry.v_processes",
+    "shows": "The busiest processes by CPU.",
+    "read": "CPU above 100% means the process uses more than one thread.",
+    "fields": {
+      "pid": "process id (example values here)",
+      "process_name": "process",
+      "cpu_percent": "CPU in use",
+      "mem_percent": "share of memory",
+      "gpu_mb": "VRAM held, when any",
+      "cpu_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "sort cpu, limit 12",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "gpu_processes": {
+    "route": "gpu_processes",
+    "sql_view": "telemetry.v_gpu_processes",
+    "shows": "Every process holding VRAM, largest first.",
+    "read": "The bar is relative to the largest holder.",
+    "fields": {
+      "pid": "process id (example values here)",
+      "process_name": "process",
+      "vram_mb": "VRAM held",
+      "vram_relative_percent": "VRAM over the largest holder, from the view"
+    },
+    "filters": "limit 10",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "top_rss": {
+    "route": "memory_processes",
+    "sql_view": "telemetry.v_processes",
+    "shows": "The processes with the most resident memory.",
+    "read": "The bar is relative to the largest process.",
+    "fields": {
+      "process_name": "process",
+      "rss_mb": "resident memory",
+      "rss_relative_percent": "RSS over the largest, from the view",
+      "rss_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "sort rss, limit 5",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "runtimes": {
+    "route": "runtimes",
+    "sql_view": "telemetry.v_runtimes",
+    "shows": "The local model runtimes and whether each is serving.",
+    "read": "A runtime that is offline cannot take a request until it is started on the machine.",
+    "fields": {
+      "runtime": "runtime",
+      "runtime_state": "online or offline",
+      "models_loaded": "models resident",
+      "detail": "what the probe saw",
+      "runtime_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "llama_server": {
+    "route": "llama_server",
+    "sql_view": "telemetry.v_llama_server",
+    "shows": "The llama-server settings and its last event.",
+    "read": "These are the settings the server last ran with. Changing them happens on the machine, not on this page.",
+    "fields": {
+      "server_state": "online or offline",
+      "model_loaded": "resident model",
+      "context_tokens": "context size",
+      "n_cpu_moe": "expert layers kept in system memory",
+      "n_cpu_moe_max": "layers available to move",
+      "preset": "speed, balanced or hybrid",
+      "last_event": "last server event",
+      "last_event_at": "when it happened"
+    },
+    "filters": "none",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "models": {
+    "route": "models",
+    "sql_view": "telemetry.v_models",
+    "shows": "GGUF models on disk and whether each fits this machine.",
+    "read": "The verdict is the view's judgement of fit: fits-fast runs on the GPU alone, fits-hybrid needs CPU offload.",
+    "fields": {
+      "model_name": "model file",
+      "params_total_b": "parameters, billions",
+      "params_active_b": "active parameters per token",
+      "quant": "quantisation",
+      "ram_gb": "memory to load",
+      "est_tokens_per_second": "expected generation speed",
+      "tps_source": "estimated or measured",
+      "est_vram_gb": "expected VRAM",
+      "max_context_tokens": "longest context",
+      "verdict": "fit verdict",
+      "verdict_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "filters": "location disk",
+    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": [
+      "Estimates read GGUF metadata; a measured speed replaces the estimate after a run."
+    ]
+  }
+}
