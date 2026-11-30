@@ -105,7 +105,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
     )
   }
 
-  const detail = readSeatDetail(agent_id)
+  const detail = readSeatDetail(agent_id, agent.project_path ?? null)
   const agentRecord = toRecord(agent)
   const tokens = detail?.tokens ?? null
   const readiness = detail?.readiness ?? null

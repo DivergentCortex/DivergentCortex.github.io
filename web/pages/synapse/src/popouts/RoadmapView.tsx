@@ -83,7 +83,7 @@ export function RoadmapView() {
           </Card>
         </div>
       </div>
-      <Card
+      {decisions ? <Card
         title="Recent decisions"
         actions={
           <>
@@ -102,7 +102,9 @@ export function RoadmapView() {
             />
           ))}
         </ol>
-      </Card>
+      </Card> : <Card title="Recent decisions" actions={<CardHelpButton entryKey="roadmap_decisions" />}>
+        <UnservedNotice>UNSERVED in capture: no GET /api/synapse/fleet?view=decisions response (config/data/post_api/fleet.json)</UnservedNotice>
+      </Card>}
     </>
   )
 }

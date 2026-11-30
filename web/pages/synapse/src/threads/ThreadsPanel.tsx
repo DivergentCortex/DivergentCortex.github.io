@@ -2,7 +2,6 @@ import { Button } from '../../../../../foundation/frontend/src/core/components/B
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import { messageViewKey, type MessageViews } from '../data/messageViews'
-import { showcaseCaptures } from '../data/showcaseData'
 import { CardHelpButton } from '../help/CardHelp'
 import { SynapseThreads } from './SynapseThreads'
 import { ThreadControls } from './ThreadControls'
@@ -22,8 +21,6 @@ interface ThreadsPanelProps {
   onRespond?: (message: ThreadMessage, opener: HTMLElement) => void
 }
 
-/** The record the thread capture keeps about its own sampler run. */
-const threadCapture = showcaseCaptures.messages.capture as { run?: string; complete?: boolean } | undefined
 
 /** The Watch board's thread list with its filters and hand-off bar. */
 export function ThreadsPanel({ title, label, views, selection, project_path = null, handoffMessages, openFleet, onRespond }: ThreadsPanelProps) {
@@ -31,8 +28,9 @@ export function ThreadsPanel({ title, label, views, selection, project_path = nu
   const shown = views[messageViewKey(selection.filter, selection.order, project_path, selection.topic)] as
     { returned?: number; available?: number; complete?: boolean; service_version?: string | null } | undefined
   const served = {
-    'capture.run': threadCapture?.run ?? null,
-    'capture.complete': threadCapture?.complete ?? null,
+    // config/data/post_api/thread.json carries no record of the sampler run.
+    'capture.run': null,
+    'capture.complete': null,
     service_version: shown?.service_version ?? null,
     returned: shown?.returned ?? null,
     available: shown?.available ?? null,

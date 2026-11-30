@@ -1,7 +1,6 @@
 import { useState, type RefObject } from 'react'
 import { log } from '@modules/tslogger/browser'
 import { Dialog } from '../../../../../foundation/frontend/src/core/components/Dialog'
-import { showcaseCaptures } from '../data/showcaseData'
 import { readThreadTopics } from '../data/threadTopics'
 import { RespondForm, type RespondProject } from './RespondForm'
 import { RespondResult } from './RespondResult'
@@ -9,7 +8,7 @@ import type { RespondDraft } from './respondDraft'
 import type { RespondPayload } from './respondPayload'
 import type { RespondRequest } from './useRespondDialog'
 
-const threadTopics = readThreadTopics(showcaseCaptures)
+const threadTopics = readThreadTopics()
 
 interface RespondDialogProps {
   request: RespondRequest
