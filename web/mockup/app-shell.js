@@ -61,9 +61,11 @@ class CortexAppShell extends HTMLElement {
     const door = doors.find((d) => d.id === cur);
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const link = (p, current) => `<a class="app-shell__link" href="${at(p.href || '#')}"${current ? ' aria-current="page"' : ''}>${esc(p.title)}</a>`;
+    const homeDoor = doors.some((d) => d.id === this.site.home_door) ? this.site.home_door : null;
+    const portal = `<a class="app-shell__link" href="${at(this.site.home || '../portal/')}">Portal</a>`;
     const others = doors.filter((d) => d.id !== cur).map((d) => {
       const ps = (this.site.pages || []).filter((p) => p.door === d.id);
-      return `<div class="app-shell__group" data-light="${esc(d.light)}"><span class="app-shell__group-heading">${esc(d.display_name)}</span>${ps.map((p) => link(p, false)).join('')}</div>`;
+      return `<div class="app-shell__group" data-light="${esc(d.light)}"><span class="app-shell__group-heading">${esc(d.display_name)}</span>${ps.map((p) => link(p, false)).join('')}${homeDoor === d.id ? portal : ''}</div>`;
     }).join('');
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="${CORE}theme/tokens.css">
@@ -83,8 +85,8 @@ class CortexAppShell extends HTMLElement {
         </header>
         <div class="app-shell__body">
           <nav class="app-shell__sidebar" id="site-nav" aria-label="Site navigation">
-            <div class="app-shell__group" data-light="${door ? esc(door.light) : ''}">${door ? `<span class="app-shell__group-heading">${esc(door.display_name)}</span>` : ''}${pages.map((p) => link(p, p.id === page)).join('')}${door && !pages.length ? link({ href: door.href || '#', title: door.display_name }, true) : ''}</div>
-            <div class="app-shell__site"><a class="app-shell__link" href="${at(this.site.home || '../portal/')}">Portal</a>${others}</div>
+            <div class="app-shell__group" data-light="${door ? esc(door.light) : ''}">${door ? `<span class="app-shell__group-heading">${esc(door.display_name)}</span>` : ''}${pages.map((p) => link(p, p.id === page)).join('')}${door && !pages.length ? link({ href: door.href || '#', title: door.display_name }, true) : ''}${homeDoor === cur ? portal : ''}</div>
+            <div class="app-shell__site">${homeDoor === null ? portal : ''}${others}</div>
           </nav>
           <main id="workspace" tabindex="-1" class="app-shell__main"><slot></slot></main>
         </div>

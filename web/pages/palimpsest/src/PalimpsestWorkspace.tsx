@@ -137,7 +137,7 @@ export function PalimpsestWorkspace() {
 
   return (
     <SiteShell siteName={site.site.name} doors={siteDoors} pages={palimpsestPages} sitePages={site.pages}
-      currentDoor="palimpsest" currentPage={area} homeHref={site.home} onPage={id => selectArea(id as AreaId)}>
+      currentDoor="palimpsest" currentPage={area} homeHref={site.home} homeDoor={site.home_door} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
           {configError && (
             <div className="cortex-tag" data-tone="critical" role="alert">

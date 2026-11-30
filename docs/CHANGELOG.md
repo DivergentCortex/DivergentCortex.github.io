@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1314] - Portal link sits under its home door
+
+Portal link sits under its home door
+
+The site config names the portal's home door, and the shell puts the portal link at the end of that door's group in the sidebar.
+
 ## [2026.11.30.1313] - Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
 
 Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
