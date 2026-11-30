@@ -276,7 +276,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: collectorRows.length > 0,
-        numsTotal: collectorRows.length,
+        numsTotal: collectorEnvelope?.available ?? null,
         nums: collectorRows.slice(0, 4).map((r, idx) => ({
           label: `${r.collector} (${formatLabel(r.kind)})`,
           provider: r.collector,
@@ -299,7 +299,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: sweepSummaryRows.length > 0,
-        numsTotal: sweepSummaryRows.length,
+        numsTotal: sweepSummaryEnvelope?.available ?? null,
         nums: sweepSummaryRows.slice(0, 4).map((r, idx) => ({
           label: `${r.source ?? NOT_REPORTED} · ${formatLabel(r.kind)}`,
           provider: r.source,
@@ -322,7 +322,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: commandRows.length > 0,
-        numsTotal: commandRows.length,
+        numsTotal: commandEnvelope?.available ?? null,
         nums: commandRows.slice(0, 4).map((r, idx) => ({
           label: `#${r.command_id ?? NOT_REPORTED} ${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
           provider: r.source,
@@ -345,7 +345,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: failureRows.length > 0,
-        numsTotal: failureRows.length,
+        numsTotal: failureEnvelope?.available ?? null,
         nums: failureRows.slice(0, 4).map((r) => ({
           label: `${r.source ?? NOT_REPORTED} · ${r.reason_kind ?? NOT_REPORTED}`,
           provider: r.source,
