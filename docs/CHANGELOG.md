@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1313] - Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
+
+Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
+
+Fleet, System and Settings open help with their routes. Settings shows each project's captured switches read only, instead of a view that never connects. Pages with no captured read show the Foundation unserved notice. Axon names the endpoint it reports to and why no read is captured.
+
 ## [2026.11.30.1312] - Archive counts, task status text and launch tracker wrap
 
 Archive counts, task status text and launch tracker wrap
