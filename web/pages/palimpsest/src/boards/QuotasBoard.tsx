@@ -93,9 +93,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
   )
   const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
   const codexWhamRow = providerRows.find(row => row.source === 'codex_wham_usage') ?? null
-  // The provider's other buckets whose served state is capped: the card face names them under its primary reading.
-  const cappedOthers = (primary: (typeof providerRows)[number]) =>
-    providerRows.filter(row => row.provider === primary.provider && row.is_primary_bucket !== true && row.state === 'capped')
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
   const live = {
@@ -327,6 +324,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       values: barItems.length > 0
         ? barItems.map(it => it.percent ?? null)
         : cliBehaviors.map(b => b.percent ?? null),
+      available: (barItems.length > 0 ? cliUsageCapture?.window_items?.available : cliUsageCapture?.window_behaviors?.available) ?? null,
     }
 
     const intervalNums = intervalRows.slice(0, 4).map((r, idx) => ({
@@ -464,15 +462,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                   reset={<RecessedWell tone="quiet" utilityIcon="session">
                     <span>{row.resets_at_local ?? NOT_REPORTED} · sampled {formatAgeMinutes(row.observation_age_minutes)}</span>
                   </RecessedWell>}
-                  secondary={cappedOthers(row).map(other => {
-                    const name = displayLabel(LABELS, other.bucket_display_name ?? other.bucket_name ?? other.bucket_key)
-                    const line = `${name} · ${other.state} · ${formatPercent(other.used_percent)} · resets ${other.resets_at_local ?? NOT_REPORTED}`
-                    return (
-                      <RecessedWell key={`${other.source ?? 's'}-${other.bucket_key ?? 'b'}`} tone="quiet" valueState={servedValueState(other.value_state)} statusIcon="attention" tooltip={rawNameTip(LABELS, other.bucket_display_name ?? other.bucket_name ?? other.bucket_key)} ariaLabel={line}>
-                        <span>{line}</span>
-                      </RecessedWell>
-                    )
-                  })}
                 />
               )
             })

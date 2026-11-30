@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1326] - Quota cards show the primary bucket only
+
+Quota cards show the primary bucket only
+
+The capped secondary line under a quota card's primary reading is removed from the card and from Foundation ProviderQuotaCard. The card face shows the primary bucket; every other bucket is in the provider's open table.
+
 ## [2026.11.30.1325] - Capped bar charts and the Claude usage card name the served total
 
 Capped bar charts and the Claude usage card name the served total
