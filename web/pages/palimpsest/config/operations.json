@@ -2536,13 +2536,6 @@
         "last_activity_at": "2026-11-29T20:08:30.326Z"
       },
       {
-        "component": "collector:anthropic_usage_cli",
-        "kind": "collector",
-        "state": "ok",
-        "detail": null,
-        "last_activity_at": "2026-11-29T20:08:30.326Z"
-      },
-      {
         "component": "collector:antigravity_quota",
         "kind": "collector",
         "state": "ok",
@@ -2585,8 +2578,8 @@
         "last_activity_at": "2026-11-29T20:21:18.186Z"
       }
     ],
-    "returned": 27,
-    "available": 27,
+    "returned": 26,
+    "available": 26,
     "offset": 0,
     "complete": true,
     "next_offset": null
@@ -1002998,7 +1002991,7 @@
     "next_offset": null
   },
   "illustrative": {
-    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data. Legacy imports: lifecycle_state (active or legacy) on adapter-status and audit-title-coverage, titled_share_value_state, and the whole import-runs slice are hand-written stand-ins for views the backend does not serve yet. Adapter error bands: freshness_value_state, last_error_state, last_error_value_state and last_failure_age_seconds on adapter-status, and failures_24h_value_state and last_failed_age_seconds on ingest-failures-summary, are hand-written stand-ins for bands the backend does not serve yet (resolved when no failure since the last success, failing now otherwise).",
+    "note": "Illustrative: some rows are edited by hand to show catching-up, unreported and failing states. Not live data. Legacy imports: lifecycle_state (active or legacy) on adapter-status and audit-title-coverage, titled_share_value_state, and the whole import-runs slice are hand-written stand-ins for views the backend does not serve yet. Adapter error bands: freshness_value_state, last_error_state, last_error_value_state and last_failure_age_seconds on adapter-status, and failures_24h_value_state and last_failed_age_seconds on ingest-failures-summary, are hand-written stand-ins for bands the backend does not serve yet (resolved when no failure since the last success, failing now otherwise). component-health: the view serves collector:anthropic_usage_cli twice, identical in every column; this copy keeps one row.",
     "slices": [
       "adapter-status",
       "sweeps-summary",
