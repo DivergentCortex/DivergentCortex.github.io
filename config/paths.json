@@ -1,6 +1,22 @@
 {
   "schema_version": 1,
   "site": "web/config/site.json",
+  "serve_root": ".",
+  "build_inputs": [
+    "foundation/frontend/src",
+    "_modules/ts/tslogger/browser.ts",
+    "_modules/ts/tslogger/src",
+    "_modules/ts/tslogger/dist",
+    "config/paths.json",
+    "web/config",
+    "brand-media/site/portal-master.png"
+  ],
+  "builds": {
+    "portal": { "dir": "web/pages/portal", "output_dir": "dist", "version": "web/pages/portal/dist/version.json" },
+    "palimpsest": { "dir": "web/pages/palimpsest", "output_dir": "dist", "version": "web/pages/palimpsest/dist/version.json" },
+    "synapse": { "dir": "web/pages/synapse", "output_dir": "dist", "version": "web/pages/synapse/dist/version.json" },
+    "myelindrite": { "dir": "web/pages/myelindrite", "output_dir": "dist", "version": "web/pages/myelindrite/dist/version.json" }
+  },
   "pages": {
     "palimpsest": {
       "page": "web/pages/palimpsest/mockup/Palimpsest.dc.html",
@@ -14,6 +30,8 @@
       "historical_adapter_capture": "web/pages/palimpsest/config/adapter-status-handoff.legacy.json",
       "presentation_series": "web/pages/palimpsest/config/usage-series.legacy.json",
       "client_log": "web/pages/palimpsest/config/client-log.json",
+      "dir": "web/pages/palimpsest/",
+      "post_api": "web/pages/palimpsest/config/data/post_api/",
       "data": {
         "agent": "web/pages/palimpsest/config/agent.json",
         "claude": "web/pages/palimpsest/config/claude.json",
@@ -45,6 +63,7 @@
         "usage-daily": ["usage", "daily"],
         "usage-burn": ["usage", "burn"],
         "adapter-status": ["operations", "adapter-status"],
+        "import-runs": ["operations", "import-runs"],
         "component-health": ["operations", "component-health"],
         "sweeps": ["operations", "sweeps"],
         "agent-sessions": ["agent", "sessions"],
@@ -71,12 +90,23 @@
         "claude-alerts": ["cli", "alerts", "claude"],
         "engine-commands": ["operations", "engine-commands"],
         "source-file-changes": ["operations", "source-file-changes"],
-        "source-keys": ["operations", "source-keys"]
+        "source-keys": ["operations", "source-keys"],
+        "sweeps-summary": ["operations", "sweeps-summary"],
+        "ingest-failures-summary": ["operations", "ingest-failures-summary"],
+        "audit-session-agent-binding": ["operations", "audit-session-agent-binding"],
+        "audit-session-agent-binding-totals": ["operations", "audit-session-agent-binding-totals"],
+        "audit-title-coverage": ["operations", "audit-title-coverage"],
+        "audit-subagent-metadata": ["operations", "audit-subagent-metadata"]
       }
     },
     "synapse": {
       "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
       "config": "web/pages/synapse/config/",
+      "dir": "web/pages/synapse/",
+      "post_api": "web/pages/synapse/config/data/post_api/",
+      "data": {
+        "tasks": "web/pages/synapse/config/tasks.json"
+      },
       "message_module": "web/pages/synapse/mockup/synapse-messages.mjs",
       "status_glyphs": {
         "working": {
@@ -183,7 +213,12 @@
     },
     "myelindrite": {
       "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",
-      "config": "web/pages/myelindrite/config/"
+      "config": "web/pages/myelindrite/config/",
+      "dir": "web/pages/myelindrite/",
+      "post_api": "web/pages/myelindrite/config/data/post_api/",
+      "data": {
+        "agents": "web/pages/myelindrite/config/agents.json"
+      }
     },
     "axon": {
       "page": "web/pages/axon/mockup/axon.dc.html"

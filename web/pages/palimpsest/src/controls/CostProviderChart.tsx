@@ -1,3 +1,4 @@
+import { ChartPlaceholder, ChartThumbnail } from '@/core/charts/ChartFrame'
 import { AreaTrendDrillChart } from '@/core/charts/area-trend-drill/AreaTrendDrillChart'
 import { formatUsd, NOT_REPORTED } from '../format/format'
 import type { CostProviderChartData, CostProviderPoint } from '../data/types'
@@ -11,7 +12,7 @@ export function CostProviderChart({ title, units, data, height, mini = false, on
   mini?: boolean
   onSelect?: (point: CostProviderPoint) => void
 }) {
-  if (!data) return <div style={{ height }} />
+  if (!data) return <ChartPlaceholder height={height} />
   const plot = <AreaTrendDrillChart
     title={title}
     units={units}
@@ -34,5 +35,5 @@ export function CostProviderChart({ title, units, data, height, mini = false, on
     }}
     onSelectPoint={onSelect}
   />
-  return mini ? <div style={{ pointerEvents: 'none' }}>{plot}</div> : plot
+  return mini ? <ChartThumbnail>{plot}</ChartThumbnail> : plot
 }

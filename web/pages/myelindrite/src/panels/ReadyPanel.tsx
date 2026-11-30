@@ -25,10 +25,10 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
     { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
   ]
   return (
-    <section aria-label="Ready to launch" className="md-section">
-      <div className="md-section__head">
+    <section aria-label="Ready to launch" className="cortex-launcher-section">
+      <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Ready to launch</h2>
-        <div className="md-section__tags"><CardHelpButton card="ready" onOpen={onHelp} /></div>
+        <div className="cortex-launcher-section__tags"><CardHelpButton card="ready" onOpen={onHelp} /></div>
       </div>
       <ol className="cortex-readiness">
         {checks.map(check => (
@@ -39,7 +39,7 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
           </li>
         ))}
       </ol>
-      <div className="md-actions">
+      <div className="cortex-launcher-actions">
         <Button variant="primary" size="large" pulse={ready && !refusal && !running && !run} disabled={!ready || running || !!refusal} onClick={l.launch}>{launchLabel(l)}</Button>
         {sel.resume && <Button variant="quiet" size="small" onClick={() => l.update({ resume: '' })}>Start new instead</Button>}
       </div>

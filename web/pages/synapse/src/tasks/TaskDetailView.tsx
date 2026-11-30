@@ -1,5 +1,4 @@
-import '../styles/tasks.css'
-import { projectColor } from '../threads/threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { TaskAccountability } from './TaskAccountability'
 import { TaskDetailHeader } from './TaskDetailHeader'
 import { TaskDetails } from './TaskDetails'
@@ -47,8 +46,8 @@ export function TaskDetailView({ task, detail, showcase, onBack, onStep, onRevis
   const history = detail?.status_history?.status_history
   return <>
     <TaskDetailHeader task={task} project_tone={projectColor(task.project_name)} revision={revision} onBack={onBack} onStep={onStep} />
-    <div className="synapse-tasks__columns">
-      <div className="synapse-tasks__column">
+    <div className="cortex-task-view__columns">
+      <div className="cortex-task-view__column">
         <TaskAccountability task={task} accountability={detail?.accountability ?? null} />
         {history && <TaskStatusHistory rows={history} />}
         <TaskSpecification revision={revision} specification={specificationOf(task, detail, showcase.specFor(task.task_id))} onRevise={onRevise} />

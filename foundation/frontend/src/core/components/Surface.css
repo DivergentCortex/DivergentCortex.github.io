@@ -6,7 +6,7 @@
 .cortex-card__head { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm) var(--cortex-space-md); padding: var(--cortex-space-md) var(--cortex-space-md) var(--cortex-space-sm); }
 .cortex-card__title { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display); }
 .cortex-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; }
-.cortex-card__toolbar { flex: none; padding: 0 var(--cortex-space-md) var(--cortex-space-sm); }
+.cortex-card__toolbar { display: flex; flex: none; flex-direction: column; gap: var(--cortex-space-sm); padding: 0 var(--cortex-space-md) var(--cortex-space-sm); }
 .cortex-card__body { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; padding: 0 var(--cortex-space-sm) var(--cortex-space-sm); }
 .cortex-card[data-scroll] .cortex-card__body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-blue-ash) transparent; }
 .cortex-card__foot { flex: none; padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-md); box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }

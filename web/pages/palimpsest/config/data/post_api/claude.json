@@ -2,11 +2,11 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.24.816",
-    "run": "20261125T065604Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T231324Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-26",
-    "to": "2026-11-24"
+    "from": "2026-10-31",
+    "to": "2026-11-29"
   },
   "requests": {
     "weekly-trend": "/api/claude/weekly-trend"
@@ -39,7 +39,7 @@
   "truncated": {},
   "not_captured": {},
   "weekly-trend": {
-    "service_version": "2026.11.24.816",
+    "service_version": "2026.11.29.1212",
     "ok": true,
     "rows": [
       {
@@ -1655,23 +1655,23 @@
         "week_end_local_date": "2026-11-29",
         "has_sessions": true,
         "first_local_date": "2026-11-23",
-        "last_local_date": "2026-11-24",
-        "sessions": 81,
-        "sessions_with_subagents": 11,
-        "messages": 25791,
-        "subagent_messages": 748,
-        "subagents": 22,
-        "total_tokens": 7400719330,
-        "subagent_total_tokens": 150786795,
-        "cache_read_tokens": 7325257044,
-        "subagent_session_share_pct": "13.6",
-        "subagent_token_share_pct": "2.0",
-        "tokens_per_message": "286949.7",
-        "cache_read_tokens_per_message": "284023.8",
-        "context_sampled_sessions": 75,
-        "context_samples": 35261,
-        "context_used_percentage_avg": "29.6",
-        "context_session_peak_avg_percentage": "36.6",
+        "last_local_date": "2026-11-29",
+        "sessions": 137,
+        "sessions_with_subagents": 18,
+        "messages": 49040,
+        "subagent_messages": 1215,
+        "subagents": 42,
+        "total_tokens": 13531414527,
+        "subagent_total_tokens": 256005825,
+        "cache_read_tokens": 13355669049,
+        "subagent_session_share_pct": "13.1",
+        "subagent_token_share_pct": "1.9",
+        "tokens_per_message": "275926.1",
+        "cache_read_tokens_per_message": "272342.4",
+        "context_sampled_sessions": 126,
+        "context_samples": 71279,
+        "context_used_percentage_avg": "28.4",
+        "context_session_peak_avg_percentage": "38.5",
         "context_used_percentage_peak": "57"
       }
     ],

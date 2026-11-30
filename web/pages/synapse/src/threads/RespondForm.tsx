@@ -83,15 +83,15 @@ export function RespondForm({ hidden, source, initialProject, keptDraft, project
     onPrepare(buildRespondPayload({ project_path: destination, topic, kind: effectiveKind, body, ref_message_id }))
   }
 
-  return <form className="synapse-respond__form" hidden={hidden} onSubmit={submit}>
-    <div className="synapse-respond__field">
+  return <form className="cortex-respond__form" hidden={hidden} onSubmit={submit}>
+    <div className="cortex-respond__field">
       <span className="cortex-field-label">Destination</span>
       <Select label="Destination" options={destinationOptions} value={destination} onValueChange={next => setDraft(previous => relink(source, previous, { destination: next }))} />
       <MetricPill tone="violet">Sends to: {destination === SYSTEM_DESTINATION ? SYSTEM_LABEL : `${projectName(destination)} · ${destination}`}</MetricPill>
       {projects === null && <MetricPill tone="warning">The active-project list is not supplied by this capture</MetricPill>}
     </div>
 
-    <div className="synapse-respond__field">
+    <div className="cortex-respond__field">
       <span className="cortex-field-label">Correlation</span>
       <RadioGroup segmented label="Correlation" value={linked} onValueChange={next => setDraft(previous => relink(source, previous, { correlation: next as Correlation }))}
         options={source === null ? OTHER_CHOICES : [{ ...THIS_THREAD, disabled: !canReference }, ...OTHER_CHOICES]} />
@@ -100,13 +100,13 @@ export function RespondForm({ hidden, source, initialProject, keptDraft, project
       {source !== null && !canReference && <MetricPill tone="warning">This thread can be referenced only in its own project, {projectName(source.project_path)}</MetricPill>}
     </div>
 
-    {linked === 'other' && <div className="synapse-respond__field">
+    {linked === 'other' && <div className="cortex-respond__field">
       <span className="cortex-field-label">Thread</span>
       <Select label="Thread to link to" placeholder="Choose a thread" options={topicOptions} value={chosen === undefined ? '' : chosenKey} onValueChange={next => update({ chosenKey: next })} disabled={topicOptions.length === 0} />
       {served === null && <MetricPill tone="warning">No topics response is supplied for this project</MetricPill>}
       {served !== null && !served.complete && <MetricPill tone="warning">{served.returned} of {served.available} topics listed</MetricPill>}
       <MetricPill>Linked by topic. The topics list carries no message id, so ref_message_id is null.</MetricPill>
-      {chosen !== undefined && <div className="synapse-respond__linked">
+      {chosen !== undefined && <div className="cortex-respond__linked">
         <MetricPill tone="violet">Last used {chosen.last_used_at ?? 'not reported'}</MetricPill>
         <Button variant="quiet" size="small" aria-label="Show threads with this topic" disabled={!showable} onClick={() => onShowTopic(chosen.project_path, chosen.topic, draft)}>Show threads</Button>
         {showable
@@ -117,27 +117,27 @@ export function RespondForm({ hidden, source, initialProject, keptDraft, project
       </div>}
     </div>}
 
-    <div className="synapse-respond__field">
+    <div className="cortex-respond__field">
       <span className="cortex-field-label">Kind</span>
       <Select label="Kind" options={KINDS} value={effectiveKind} onValueChange={next => update({ kind: next })} disabled={destination === SYSTEM_DESTINATION} />
       {destination === SYSTEM_DESTINATION && <MetricPill>@system is distributed for steering posts only</MetricPill>}
     </div>
 
-    <div className="synapse-respond__field">
+    <div className="cortex-respond__field">
       <label className="cortex-field-label" htmlFor={fieldId + '-topic'}>Topic</label>
       <Input id={fieldId + '-topic'} aria-label="Topic" value={linked === 'other' ? chosen?.topic ?? '' : draft.topicDraft}
         readOnly={linked === 'other'} placeholder={linked === 'other' ? 'Set by the chosen thread' : 'Name the topic'}
         onChange={event => update({ topicDraft: event.target.value })} />
     </div>
 
-    <div className="synapse-respond__field">
+    <div className="cortex-respond__field">
       <label className="cortex-field-label" htmlFor={fieldId + '-body'}>Message</label>
       {/* Focus lands with the caret at the start; typing belongs after the prefilled reference. */}
       <Textarea ref={messageField} id={fieldId + '-body'} aria-label="Message" rows={4} autoFocus value={body} onChange={event => update({ body: event.target.value })}
         onFocus={event => { const field = event.currentTarget; if (field.selectionEnd === 0) field.setSelectionRange(field.value.length, field.value.length) }} />
     </div>
 
-    <div className="synapse-respond__actions">
+    <div className="cortex-respond__actions">
       {blocked !== null && <span role="status"><MetricPill tone="warning">{blocked}</MetricPill></span>}
       <Button variant="quiet" size="small" aria-label="Cancel" onClick={onCancel}>Cancel</Button>
       <Button type="submit" variant="primary" aria-label="Prepare message" disabled={blocked !== null} title={blocked ?? undefined}>Prepare message</Button>

@@ -1,8 +1,13 @@
+import { ProviderName } from './ProviderName'
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react'
+import type { ValueState } from './RecessedWell'
 import './Surface.css'
+import './CardState.css'
 
 interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   title?: ReactNode
+  /** A served provider, agent or collector name: the title then prints in that provider's colour beside its animated mark. */
+  provider?: string | null
   actions?: ReactNode
   /** Stays under the body when the body scrolls, e.g. a selection summary or a composer. */
   footer?: ReactNode
@@ -14,16 +19,18 @@ interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   toolbar?: ReactNode
   /** The scrolling body element, for a list that keeps its newest row in view. */
   bodyRef?: Ref<HTMLDivElement>
+  /** The served state of what the card stands for. ready glows green, warning glows amber and pulses, critical takes a hard red edge and glow; the rest draw no state. */
+  valueState?: ValueState
 }
 
 /** The raised panel, for content that is not a workspace section: columns, lanes and other free-standing cards. */
-export function Card({ title, actions, footer, scroll = false, accent, toolbar, bodyRef, children, className = '', style, ...props }: CardProps) {
+export function Card({ title, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, valueState, children, className = '', style, ...props }: CardProps) {
   const accentStyle = accent ? { ...style, '--card-accent': accent } as CSSProperties : style
   return (
-    <section {...props} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
+    <section {...props} data-value-state={valueState} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
       {(title || actions) && (
         <div className="cortex-card__head">
-          {title && <h2 className="cortex-card__title">{title}</h2>}
+          {title && <h2 className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</h2>}
           {actions && <div className="cortex-card__actions">{actions}</div>}
         </div>
       )}

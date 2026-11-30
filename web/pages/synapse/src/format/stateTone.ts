@@ -98,6 +98,8 @@ const ROLE_UTILITY_ICONS: Readonly<Record<string, string>> = {
   documentation: 'docs',
   transformation: 'skill',
   aggregation: 'queue',
+  exhibition: 'exhibition',
+  behavior: 'behavior',
 }
 
 const BAND_TONES: Readonly<Record<string, WellTone>> = {
@@ -140,13 +142,3 @@ export function bandTone(band: string | null | undefined): WellTone {
   return (band && BAND_TONES[band]) || 'quiet'
 }
 
-/** Map a server-supplied model_provider string to its ProviderIcon key. */
-export function providerIconKey(model_provider: string | null | undefined): string | null {
-  if (!model_provider) return null
-  const prefix = model_provider.split('/')[0].toLowerCase()
-  if (prefix === 'anthropic') return 'claude'
-  if (prefix === 'openai') return 'codex'
-  if (prefix === 'google') return 'gemini'
-  if (prefix === 'xai') return 'grok'
-  return prefix
-}

@@ -1,0 +1,11 @@
+/* One served state drives the number and its bar: good, warning and critical take their status colour, and warning and critical pulse. */
+.cortex-state-value[data-value-state='good'], .cortex-state-value[data-value-state='ready'] { color: var(--cortex-status-ok); }
+.cortex-state-value[data-value-state='warning'] { color: var(--cortex-status-warning); }
+.cortex-state-value[data-value-state='critical'] { color: var(--cortex-status-critical-bright); }
+.cortex-state-value[data-value-state='missing'] { color: var(--cortex-steel-bright); }
+.cortex-state-value[data-value-state='warning'], .cortex-state-value[data-value-state='critical'],
+.cortex-meter__fill[data-value-state='warning'], .cortex-meter__fill[data-value-state='critical'] { animation: cortex-state-pulse 2.4s ease-in-out infinite; }
+@keyframes cortex-state-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) {
+  .cortex-state-value, .cortex-meter__fill { animation: none; }
+}

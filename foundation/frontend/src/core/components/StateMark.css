@@ -1,0 +1,5 @@
+.cortex-state-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: var(--cortex-space-xs); border-radius: var(--cortex-radius-sm); }
+.cortex-state-mark .cv-status { display: inline-flex; }
+.cortex-state-mark:focus-visible { outline: var(--cortex-hairline) solid var(--cortex-portal-ink-lit); }
+.cortex-state-mark[data-value-state='warning'], .cortex-state-mark[data-value-state='critical'] { animation: cortex-state-pulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cortex-state-mark { animation: none; } }

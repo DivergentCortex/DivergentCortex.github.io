@@ -1,4 +1,3 @@
-import '../styles/popouts.css'
 
 interface Service {
   id: string
@@ -10,17 +9,17 @@ interface Service {
 
 export function SystemBoard({ services }: { services: Service[] }) {
   return <section aria-label="Services" className="cortex-row-list">
-    <div className="synapse-popouts__section-head"><h2 className="synapse-popouts__section-title">Services</h2></div>
+    <div className="cortex-popout__section-head"><h2 className="cortex-popout__section-title">Services</h2></div>
     <div className="cortex-row-bar" role="toolbar" aria-label="Service actions">
       <span className="cortex-row-bar__line">Service controls are unavailable in this local view.</span>
     </div>
     {services.map(service => <article className="cortex-row cortex-data-board-row" data-plain="" key={service.id}>
       <div className="cortex-row__main">
-        <div className="cortex-row__head synapse-popouts__row-head"><div className="cortex-row__chips">
+        <div className="cortex-row__head cortex-popout__row-head"><div className="cortex-row__chips">
           <span className="cortex-tag">● {service.status ?? 'Not reported'}</span>
-          <span className="cortex-row__title synapse-popouts__row-title">{service.name}</span>
+          <span className="cortex-row__title cortex-popout__row-title">{service.name}</span>
         </div></div>
-        <div className="synapse-popouts__row-tags">
+        <div className="cortex-popout__row-tags">
           {service.transport && <span className="cortex-tag" data-tone="frost">{service.transport}</span>}
           {service.memory_mb != null && <span className="cortex-tag" data-tone="quiet">{service.memory_mb} MB</span>}
         </div>

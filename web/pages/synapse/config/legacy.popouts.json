@@ -1,5 +1,10 @@
 {
   "meta": {
+    "watch": {
+      "title": "Plexus",
+      "subtitle": "Threads, projects and agent state across the fleet.",
+      "note": "project scope, threads, agent states"
+    },
     "advisor": {
       "title": "Advisor",
       "subtitle": "one advisor for every project · axon-core-synapse-advisor-i1",

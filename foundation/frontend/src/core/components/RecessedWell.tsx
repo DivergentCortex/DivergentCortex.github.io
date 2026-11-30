@@ -1,8 +1,11 @@
-import { useId, type CSSProperties, type ReactNode } from 'react'
+import { isValidElement, useId, type CSSProperties, type ReactNode } from 'react'
+import { isNotReportedText } from '../format/missing'
 import { StatusIcon, UtilityIcon, type StatusKey } from './icons/VisageIcons'
+import './DataSurfaces.css'
 
 export type WellTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
-export type ValueState = 'info' | 'good' | 'warning' | 'critical' | 'missing'
+/** A served state. ready is fully available, such as an unused quota; good is fine; warning is close to a limit; critical is at or past it. */
+export type ValueState = 'info' | 'ready' | 'good' | 'warning' | 'critical' | 'missing'
 
 export interface RecessedWellProps {
   tone?: WellTone
@@ -23,6 +26,13 @@ export interface RecessedWellProps {
   className?: string
   style?: CSSProperties
   children?: ReactNode
+}
+
+/** True when the well's content is only the not-reported word, directly or inside one wrapping element such as a span. */
+function readsNotReported(node: ReactNode): boolean {
+  if (typeof node === 'string') return isNotReportedText(node)
+  if (isValidElement<{ children?: ReactNode }>(node)) return readsNotReported(node.props.children)
+  return false
 }
 
 /**
@@ -49,11 +59,11 @@ export function RecessedWell({
   style,
   children,
 }: RecessedWellProps) {
-  const missingValue = (!iconOnly && children === null) || (suppliedValueState !== undefined && children == null)
+  const missingValue = (!iconOnly && children === null) || (suppliedValueState !== undefined && children == null) || (!iconOnly && readsNotReported(children))
   const valueState = missingValue ? 'missing' : suppliedValueState
   const tipId = useId()
   const classes = ['cortex-metric-pill', `cortex-tone--${tone}`, className].filter(Boolean).join(' ')
-  const stateIcons: Partial<Record<ValueState, StatusKey>> = { good: 'completed', warning: 'attention', critical: 'blocked' }
+  const stateIcons: Partial<Record<ValueState, StatusKey>> = { ready: 'completed', good: 'completed', warning: 'attention', critical: 'blocked', missing: 'offline' }
   const effectiveIcon = valueState ? stateIcons[valueState] : statusIcon
   const glyph = effectiveIcon
     ? <span aria-hidden="true"><StatusIcon status={effectiveIcon} size={iconSize} /></span>

@@ -1,22 +1,27 @@
 import { useState, type CSSProperties } from 'react'
-import { projectColor, providerColor } from '../threads/threadAppearance'
+import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
+import { AgentCard } from '../../../../../foundation/frontend/src/core/components/AgentCard'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
-import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
-import '../styles/fleet.css'
+import { FleetCommandDialog, type FleetCommandAction } from './FleetCommandDialog'
+import { readCommandOptions } from '../data/commandOptions'
+import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
-import { formatCount } from '../format/count'
-import { NOT_REPORTED_TEXT, providerIconKey, statusIconKey } from '../format/stateTone'
-import { ProviderIcon, StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { NOT_REPORTED_TEXT, statusIconKey } from '../format/stateTone'
+import { SnapshotStamp } from '../../../../../foundation/frontend/src/core/components/SnapshotStamp'
+import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
 
-function statusIcon(agent: AgentRow) {
-  const status = statusIconKey(agent.activity) ?? statusIconKey(agent.status)
-  return status ? <StatusIcon status={status} /> : null
+const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
+const commandOptions = readCommandOptions(showcaseCaptures)
+
+/** What the card face does not print, read on hover of the status: the served activity, the served reason and the last-seen time. */
+function statusTip(agent: AgentRow): string {
+  return [agent.activity ?? NOT_REPORTED_TEXT, agent.activity_reason?.summary, `last seen ${agent.last_seen_display ?? NOT_REPORTED_TEXT}`]
+    .filter(Boolean).join(' · ')
 }
 
 export interface AgentRow {
@@ -30,6 +35,38 @@ export interface AgentRow {
   project_path: string | null
   last_activity_tool: string | null
   activity_reason: { code: string | null; summary: string | null; task_id: number | null } | null
+  /** The served parts of agent_id; the card shows each in its own place. */
+  name_project: string | null
+  name_agent: string | null
+  name_instance: string | null
+  name_provider: string | null
+  /** Served kind of seat: monitored seats are watched by Synapse; marauder seats (desktop and VS Code) are not. */
+  seat_kind?: string | null
+  /** Served working or silent counter: the state, its display text and its band. */
+  seconds_since_moved?: number | null
+  quiet_state?: string | null
+  quiet_display?: string | null
+  quiet_value_state?: string | null
+  /** Served terminal movement from the tmux watcher: state, label, age, band and recent frame-change samples. */
+  terminal_movement_state?: string | null
+  terminal_movement_label?: string | null
+  terminal_movement_age_display?: string | null
+  terminal_movement_value_state?: string | null
+  terminal_frame_samples?: ReadonlyArray<0 | 1 | null> | null
+  /** Served tool activity from the tool-call watcher: state, label, age, band, recent tool-call samples and the last tool. */
+  tool_activity_state?: string | null
+  tool_activity_label?: string | null
+  tool_activity_age_display?: string | null
+  tool_activity_value_state?: string | null
+  tool_call_samples?: ReadonlyArray<0 | 1 | null> | null
+  tool_last_name?: string | null
+  /** Served status and review count of the task the seat holds. */
+  task_status?: string | null
+  task_review_attempts?: number | null
+  tokens_per_minute?: number | null
+  tokens_per_minute_display?: string | null
+  tokens_total?: number | null
+  tokens_total_display?: string | null
   status: string | null
   lifecycle: string | null
   runtime_presence: string | null
@@ -40,6 +77,10 @@ export interface AgentRow {
   diverged_count?: number | null
   advisor_reachable?: boolean | null
   relief?: { eligible: boolean; refused_reason: string | null; holds_work: boolean; task_ids: readonly number[] } | null
+  /** Served share of the seat's context window in use, and its band; the card draws the meter only when the view serves it. */
+  context_used_percent?: number | null
+  context_used_percent_value_state?: string | null
+  context_used_percent_display?: string | null
 }
 export interface AgentTokens {
   agent_id: string
@@ -54,33 +95,38 @@ export interface AgentTokens {
   measured_sessions?: number | null
   measured_segments?: number | null
 }
-interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void; onClose: () => void }
 
 /** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. A drill-down from a project lane opens on that agent's detail. */
-export function FleetBoard({ roster, rosterViews, details, scope, initialAgent = null, onClearScope, onOpenTask }: FleetBoardProps) {
+export function FleetBoard({ roster, rosterViews, scope, initialAgent = null, onClearScope, onOpenTask, onClose }: FleetBoardProps) {
   const [agent, setAgent] = useState<AgentRow | null>(initialAgent)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [motionPaused, setMotionPaused] = useState(false)
   const view = rosterViews[rosterViewKey(filter, scope?.project_path ?? null)]
   const online = filter === 'all' && scope === null ? roster : null
   const displayGroups = online
-    ? [{ project_path: '', display_name: 'Online agents', items: online.items }]
+    ? [{ project_path: '', display_name: 'Online at capture', items: online.items }]
     : view?.groups ?? []
   const displayedView = online ?? view
-  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set())
-  const [command, setCommand] = useState<string | null>(null)
-  const [commandText, setCommandText] = useState('')
-  const [commandNote, setCommandNote] = useState('')
-  const suppliedIds = displayGroups.flatMap(group => group.items.map(item => item.agent_id))
-  const allSelected = suppliedIds.length > 0 && suppliedIds.every(id => selected.has(id))
+  const [selected, setSelected] = useState<ReadonlyMap<string, AgentRow>>(() => new Map())
+  const [command, setCommand] = useState<FleetCommandAction | null>(null)
+  const suppliedRows = displayGroups.flatMap(group => group.items)
+  const allSelected = suppliedRows.length > 0 && suppliedRows.every(item => selected.has(item.agent_id))
   function toggleAll() {
-    setSelected(allSelected ? new Set() : new Set(suppliedIds))
+    setSelected(allSelected ? new Map() : new Map(suppliedRows.map(item => [item.agent_id, item] as const)))
   }
-  function toggle(agent_id: string) {
+  function toggle(item: AgentRow) {
     setSelected(previous => {
-      const next = new Set(previous)
-      if (next.has(agent_id)) next.delete(agent_id)
-      else next.add(agent_id)
+      const next = new Map(previous)
+      if (next.has(item.agent_id)) next.delete(item.agent_id)
+      else next.set(item.agent_id, item)
+      return next
+    })
+  }
+  function remove(agent_id: string) {
+    setSelected(previous => {
+      const next = new Map(previous)
+      next.delete(agent_id)
       return next
     })
   }
@@ -89,26 +135,27 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     <FleetToolbar filter={filter} onFilter={setFilter} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(previous => !previous)}
       allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
-    <div className="synapse-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
-    {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
+    <div className="cortex-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
+    {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'} · <SnapshotStamp capturedAt={displayedView.captured_at_local} ageSeconds={displayedView.captured_age_seconds} /></span>}
     {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
-      <div className="cortex-overview__group-head"><span className="cortex-overview__swatch" style={{ '--swatch': projectColor(group.display_name) } as CSSProperties} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
+      <div className="cortex-overview__group-head"><ProjectSwatch project={group.display_name} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <BalancedCardGrid>
       {group.items.map(item => {
-        const providerKey = providerIconKey(item.model_provider)
         return <BalancedCardGridItem key={item.agent_id} size="normal">
-        <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined} style={{ '--fleet-seat-color': providerColor(item.model_provider) } as CSSProperties}>
-        <button type="button" className="cortex-select-box cortex-fleet-card__select" data-state={selected.has(item.agent_id) ? 'staged' : 'empty'} aria-pressed={selected.has(item.agent_id)} aria-label={'Select ' + item.agent_id} onClick={() => toggle(item.agent_id)} />
-        <button type="button" className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
-          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name">{item.display_name ?? item.agent_id}</span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
-          {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
-          <span className="cortex-fleet-card__identity-icons">{providerKey && <ProviderIcon provider={providerKey} />}<span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? NOT_REPORTED_TEXT}</span></span>
-          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
-          <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
-          {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
-          <span className="cortex-fleet-card__context"><Meter label="Context reading unavailable" /><span>{NOT_REPORTED_TEXT}</span></span>
-        </button>
-        </article>
+        <AgentCard
+          name={item} provider={item.model_provider} role={item.role} activity={item.activity}
+          status={statusIconKey(item.activity) ?? statusIconKey(item.status)}
+          statusTip={statusTip(item)}
+          quiet={item.quiet_display ? { display: item.quiet_display, state: servedValueState(item.quiet_value_state) } : null}
+          task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, status: item.task_status ?? null, reviews: item.task_review_attempts ?? null } : null}
+          terminal={item.terminal_movement_state ? { label: item.terminal_movement_label ?? null, age: item.terminal_movement_age_display ?? null, state: servedValueState(item.terminal_movement_value_state), samples: item.terminal_frame_samples ?? null, samplesLabel: 'Terminal frame changes over the last two minutes, one bar per 15-second sample', tip: `Terminal: whether the tmux frame changed, from terminal_movement_state. ${item.terminal_movement_label ?? ''} ${item.terminal_movement_age_display ?? ''}`.trim() } : null}
+          tools={item.tool_activity_state ? { label: item.tool_activity_label ?? null, age: item.tool_activity_age_display ?? null, state: servedValueState(item.tool_activity_value_state), samples: item.tool_call_samples ?? null, samplesLabel: 'Tool calls over the last two minutes, one bar per 15-second sample', tip: `Tools: whether the seat made a tool call, from tool_activity_state.${item.tool_last_name ? ` Last tool ${item.tool_last_name}.` : ''}` } : null}
+          tokensRate={item.tokens_per_minute_display ?? null} tokensTotal={item.tokens_total_display ?? null}
+          context={{ percent: item.context_used_percent ?? null, display: item.context_used_percent_display ?? null, state: servedValueState(item.context_used_percent_value_state) }}
+          contextHelp="Context: the share of this seat's context window in use, from the roster view's context_used_percent, coloured by its served band. The rate beside it is tokens per minute."
+          unmonitored={item.seat_kind === 'marauder' ? { label: 'Not monitored', tip: 'Marauder seat (desktop or VS Code). Synapse does not watch its terminal, tool calls or context window, so the card shows identity only.' } : null}
+          selected={selected.has(item.agent_id)} onToggle={() => toggle(item)} onOpen={() => setAgent(item)}
+        />
       </BalancedCardGridItem>})}
     </BalancedCardGrid>
     </section>)}
@@ -117,14 +164,8 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     {!online && view !== undefined && displayGroups.length === 0 && <p className="cortex-overview__empty">The roster response for this selection returned no agents{view.complete ? '' : ', and does not verify that there are none'}.</p>}
     {online && online.items.length === 0 && <p className="cortex-overview__empty">The roster response returned no agents{online.complete ? '' : ', and does not verify that there are none'}.</p>}
     <div className="cortex-agent-actions" aria-label="Agent controls"><span>{selected.size ? `${selected.size} selected for commands` : 'Select agents to open commands'}</span>
-      {selected.size > 0 && <>{['Skill', 'Slash command', 'MCP reload', 'Whisper', 'Relieve'].map(label => <Button key={label} variant="secondary" size="small" onClick={() => { setCommand(label); setCommandText(''); setCommandNote('') }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Set())}>Clear selection</Button></>}
+      {selected.size > 0 && <>{commandActions.map(action => <Button key={action.id} variant="secondary" size="small" onClick={() => setCommand(action)}>{action.label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Map())}>Clear selection</Button></>}
     </div>
-    {command && <section className="cortex-task-board__panel" aria-label={command}>
-      <h3>{command}</h3><p>Selected: {[...selected].join(', ')}</p>
-      <label className="cortex-field-label" htmlFor="agent-command">{command === 'Relieve' ? 'Reason' : command}</label>
-      <Input id="agent-command" value={commandText} onChange={event => setCommandText(event.target.value)} />
-      <div><Button variant="primary" size="small" disabled={!commandText.trim()} onClick={() => { setCommandNote(`Showcase: ${command} prepared for the selected agents; no command was sent.`); setCommand(null) }}>Confirm</Button> <Button variant="quiet" size="small" onClick={() => setCommand(null)}>Cancel</Button></div>
-    </section>}
-    {commandNote && <p role="status">{commandNote}</p>}
+    {command && <FleetCommandDialog key={command.id} action={command} agents={[...selected.values()]} options={commandOptions} onRemove={remove} onClose={() => setCommand(null)} onEscapeDismiss={onClose} />}
   </>
 }

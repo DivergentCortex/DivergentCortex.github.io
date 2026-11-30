@@ -1,0 +1,22 @@
+/* Selection list: the items an action goes to, as raised rows in the Panels card style (no border, lit from above).
+   The mark and the name carry identity; the note well carries the served note, such as whether the item can take the action. */
+.cortex-selection-list { display: flex; flex-direction: column; gap: var(--cortex-space-xs); margin: 0; padding: 0; list-style: none; min-width: 0; }
+.cortex-selection-list__row {
+  --selection-lift: color-mix(in srgb, white 8%, transparent);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--cortex-space-sm);
+  padding: var(--cortex-space-xs) var(--cortex-space-xs) var(--cortex-space-xs) var(--cortex-space-sm);
+  border-radius: var(--cortex-radius-panel);
+  background: linear-gradient(var(--selection-lift), var(--selection-lift)), var(--cortex-panel-surface);
+  box-shadow: 0 var(--cortex-stripe) var(--cortex-space-sm) var(--cortex-control-shadow), inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight);
+}
+.cortex-selection-list__row:not(:has(.cortex-selection-list__mark)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.cortex-selection-list__mark { display: grid; place-items: center; }
+.cortex-selection-list__body { display: flex; flex-direction: column; gap: var(--cortex-hairline); min-width: 0; }
+.cortex-selection-list__name { overflow-wrap: anywhere; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--selection-ink, var(--cortex-text-primary)); }
+.cortex-selection-list__detail { color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); overflow-wrap: anywhere; }
+.cortex-selection-list__note.cortex-metric-pill { max-inline-size: 22rem; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .cortex-selection-list__row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .cortex-selection-list__note.cortex-metric-pill { grid-column: 2 / -1; grid-row: 2; justify-self: start; }
+}
+@media (prefers-contrast: more), (forced-colors: active) { .cortex-selection-list__row { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); } }

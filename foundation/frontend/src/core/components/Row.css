@@ -10,7 +10,7 @@
   border-radius: var(--cortex-radius-md);
   background: linear-gradient(90deg, color-mix(in srgb, var(--row-hue) 11%, transparent) 0%, color-mix(in srgb, var(--cortex-surface) 92%, transparent) 32%, color-mix(in srgb, var(--cortex-background) 94%, transparent) 100%);
   box-shadow: inset 3px 0 0 var(--row-hue), 0 8px 18px -8px rgb(0 0 0 / 0.85), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.05);
-  transition: box-shadow var(--cortex-motion-fast, 120ms) ease, background var(--cortex-motion-fast, 120ms) ease;
+  transition: box-shadow var(--cortex-motion-fast, 120ms) var(--cortex-ease-out), background var(--cortex-motion-fast, 120ms) var(--cortex-ease-out);
 }
 .cortex-row[data-plain] { grid-template-columns: minmax(0, 1fr); }
 .cortex-row:hover { box-shadow: inset 3px 0 0 var(--row-hue), 0 10px 22px -8px rgb(0 0 0 / 0.9), inset 0 var(--cortex-hairline) 0 rgb(255 255 255 / 0.08), inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--row-hue) 22%, transparent); }
@@ -44,6 +44,13 @@
 .cortex-row[data-open="true"] .cortex-row__body { -webkit-line-clamp: unset; line-clamp: unset; }
 .cortex-row__title { font-weight: 500; color: var(--cortex-panel-ink); }
 .cortex-row__sep { color: var(--cortex-mist); }
+/* The row's own name when it is prose (an alert or a service), the wells that describe it, the record it was built from, and the gap that pushes the row's last actions to its end. */
+.cortex-row__name { font: 500 var(--cortex-text-body) / var(--cortex-leading-heading) var(--cortex-font-sans); white-space: normal; color: var(--cortex-panel-ink); }
+.cortex-row__facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); }
+.cortex-row__fact-key { color: var(--cortex-steel); }
+.cortex-row__journal { min-width: 0; padding: var(--cortex-space-sm) var(--cortex-space-md); border-radius: var(--cortex-radius-md); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well);
+  font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.6; color: var(--cortex-steel-bright); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cortex-row__spacer { flex: 1; }
 .cortex-row__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--cortex-space-md); padding-top: var(--cortex-space-sm); box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }
 .cortex-row__file { flex: 1 1 280px; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); overflow-wrap: anywhere; }
 
@@ -78,10 +85,16 @@
 .cortex-health[data-tone="warning"] { --health-hue: var(--cortex-status-warning); }
 .cortex-health[data-tone="critical"] { --health-hue: var(--cortex-status-critical); }
 .cortex-health[data-tone="quiet"] { --health-hue: var(--cortex-steel); }
+/* A served ValueState outranks the tone, so the light always shows the band the view served. */
+.cortex-health[data-value-state="ready"], .cortex-health[data-value-state="good"] { --health-hue: var(--cortex-status-ok); }
+.cortex-health[data-value-state="warning"] { --health-hue: var(--cortex-status-warning); }
+.cortex-health[data-value-state="critical"] { --health-hue: var(--cortex-status-critical); }
+.cortex-health[data-value-state="info"], .cortex-health[data-value-state="missing"] { --health-hue: var(--cortex-steel); }
 .cortex-health__top { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); min-height: 0; }
 .cortex-health__light { flex: none; width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; background: var(--health-hue); box-shadow: 0 0 10px var(--health-hue), 0 0 2px var(--health-hue); }
-.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s ease-in-out infinite; }
-.cortex-health__label { display: block; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel-bright); }
+.cortex-health[data-tone="warning"] .cortex-health__light, .cortex-health[data-tone="critical"] .cortex-health__light,
+.cortex-health[data-value-state="warning"] .cortex-health__light, .cortex-health[data-value-state="critical"] .cortex-health__light { animation: cortex-health-pulse 1.6s var(--cortex-ease-breathe) infinite; }
+.cortex-health__label { display: block; flex: 1 1 auto; min-width: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel-bright); }
 .cortex-health__value { display: block; font-family: var(--cortex-font-display); font-size: 1.5rem; line-height: 1.25; color: var(--health-hue); }
 .cortex-health__note { font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel); }
 @keyframes cortex-health-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--health-hue); } 50% { opacity: 0.45; box-shadow: 0 0 2px var(--health-hue); } }

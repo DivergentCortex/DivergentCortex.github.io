@@ -1,56 +1,43 @@
 {
+  "legacy": [],
   "pre_api": {
-    "stage": "pre_api",
-    "service_version": null,
-    "service_version_basis": "the files were assembled before any Synapse response carried a service_version",
-    "copied": "20261121T170100Z",
-    "files": {
-      "tasks.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/tasks.json",
-        "bytes": 5801396,
-        "sha256": "211a06cf9368521c65473984905edec68cc49b1d85a360c9f5fa705a7a12a562"
-      },
-      "agents.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/agents.json",
-        "bytes": 777957,
-        "sha256": "3d2475d0294f6676ed64e04c06ace5b4330b08ed4a94be7e96a521131f58010f"
-      },
-      "projects.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/projects.json",
-        "bytes": 3069,
-        "sha256": "1af3467af605ac6c1ab040e52824b2603d96e8f98fccf6e05fdd9193984c1caf"
-      },
-      "sessions.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/sessions.json",
-        "bytes": 43880,
-        "sha256": "2fdc628eda56c13714fcc0173afecd964ac34890437f231fa649722323965b77"
-      },
-      "fleet.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/fleet.json",
-        "bytes": 3480406,
-        "sha256": "4265fb3b543dc576a5b64fcf61be61aeaa0b378028e9f374ab094b895824d768"
-      },
-      "messages.json": {
-        "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/messages.json",
-        "bytes": 1665879,
-        "sha256": "5070c5198c95c7b1df3fe57c43e4d1ab44adbeea07697499785e2edc6e2f44d6"
-      }
+    "tasks.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/tasks.json",
+      "service_version": null
+    },
+    "agents.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/agents.json",
+      "service_version": null
+    },
+    "projects.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/projects.json",
+      "service_version": null
+    },
+    "sessions.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/sessions.json",
+      "service_version": null
+    },
+    "fleet.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/fleet.json",
+      "service_version": null
+    },
+    "messages.json": {
+      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/messages.json",
+      "service_version": null
     }
   },
   "post_api": {
-    "stage": "post_api",
-    "service_version": "2026.11.21.1597",
-    "service_version_basis": "http://127.0.0.1:8710/health version",
-    "run": "20261121T173336Z",
-    "api": "http://127.0.0.1:8710",
-    "seeds": {
-      "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
-      "task_id": "2056",
-      "session_id": "50",
-      "agent_id": "myelindrite-myelind-maestro-gemini"
-    },
-    "reads": 116,
-    "reads_served": 43,
-    "responses_carrying_service_version": 0
+    "run": "20261130T165232Z",
+    "api": "http://127.0.0.1:4444",
+    "service_version": null,
+    "complete": false,
+    "files": [
+      "tasks.json",
+      "agents.json",
+      "projects.json",
+      "sessions.json",
+      "fleet.json",
+      "messages.json"
+    ]
   }
 }

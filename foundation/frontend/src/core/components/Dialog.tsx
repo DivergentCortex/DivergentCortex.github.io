@@ -1,7 +1,38 @@
 import { useRef, type ReactNode, type RefObject } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
+import { X } from 'lucide-react'
 import { Button } from './Button'
+import { Tooltip } from './Tooltip'
 import './Dialog.css'
+
+/** The dialog close control: a quiet icon key with its name in a tooltip, as on the Panels cards. */
+export function DialogCloseButton({ label = 'Close', onClick }: { label?: string; onClick?: () => void }) {
+  return <Tooltip text={label}><Button compact iconOnly variant="quiet" aria-label={label} onClick={onClick}><X aria-hidden="true" /></Button></Tooltip>
+}
+
+interface DialogHeadingProps {
+  title: string
+  /** A small label above the title, such as the step. */
+  eyebrow?: ReactNode
+  /** A notice beside the title that covers the whole dialog, such as one example-data well. */
+  notice?: ReactNode
+  onClose: () => void
+  closeLabel?: string
+}
+
+/** The heading of a custom-layout dialog: eyebrow, title, one dialog-wide notice, and the close key. */
+export function DialogHeading({ title, eyebrow, notice, onClose, closeLabel }: DialogHeadingProps) {
+  return (
+    <header className="cortex-dialog-heading">
+      <div className="cortex-dialog-heading__title">
+        {eyebrow !== undefined && <span className="cortex-field-label">{eyebrow}</span>}
+        <h2>{title}</h2>
+      </div>
+      {notice !== undefined && <div className="cortex-dialog-heading__notice">{notice}</div>}
+      <DialogCloseButton label={closeLabel} onClick={onClose} />
+    </header>
+  )
+}
 
 export interface DialogProps {
   layout?: 'standard' | 'custom'
@@ -79,7 +110,7 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
           }}>
           <header className="cortex-dialog-heading">
             {titleAccessory ? <div className="cortex-dialog-title-group"><Primitive.Title>{title}</Primitive.Title>{titleAccessory}</div> : <Primitive.Title>{title}</Primitive.Title>}
-            <Primitive.Close asChild><Button variant="quiet" compact aria-label="Close">{closeLabel}</Button></Primitive.Close>
+            <Tooltip text={closeLabel}><Primitive.Close asChild><Button compact iconOnly variant="quiet" aria-label={closeLabel}><X aria-hidden="true" /></Button></Primitive.Close></Tooltip>
           </header>
           {description && <Primitive.Description>{description}</Primitive.Description>}
           {children}

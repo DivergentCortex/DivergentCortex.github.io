@@ -39,8 +39,8 @@ export function ThreadComposer({ projects, topics, openFleet, labels }: { projec
     setNewTopic('')
     setNote(name ? `Showcase: prepared for "${name}"${topic ? ', linked to its threads' : ' as a new topic'}; no message was sent.` : 'Showcase: no message was sent.')
   }
-  return <div className="synapse-composer">
-    <div className="synapse-composer__controls">
+  return <div className="cortex-composer-panel">
+    <div className="cortex-composer-panel__controls">
       <span className="cortex-field-label">to</span>
       <RecessedWell tone="violet">{labels.audience}</RecessedWell>
       <span className="cortex-field-label">thread as</span>
@@ -48,14 +48,14 @@ export function ThreadComposer({ projects, topics, openFleet, labels }: { projec
       <span className="cortex-field-label">topic</span>
       <Select compact label="Thread topic" options={topicOptions} value={topicIndex} onValueChange={value => { setTopicIndex(value); setNote('') }} />
       {!topic && <Input id={fieldId + '-new-topic'} compact value={newTopic} onChange={event => setNewTopic(event.target.value)} placeholder="name the new topic" aria-label="New topic" />}
-      <span className="synapse-handoff__spacer" />
+      <span className="cortex-handoff__spacer" />
       <Button variant="quiet" size="small" onClick={openFleet}>Agent commands</Button>
     </div>
-    <div className="synapse-composer__entry">
+    <div className="cortex-composer-panel__entry">
       <Textarea id={fieldId + '-draft'} compact rows={2} aria-label={labels.ariaLabel} placeholder={labels.placeholder} value={draft} onChange={event => setDraft(event.target.value)} />
       <Button variant="primary" onClick={post}>{labels.submit}</Button>
     </div>
-    {topic && <div className="synapse-composer__link"><span className="synapse-composer__link-label">links to</span><span className="synapse-composer__link-topic">{topic.topic}</span><span>{topic.last_used_at}</span></div>}
-    {note && <span className="synapse-composer__note" role="status">{note}</span>}
+    {topic && <div className="cortex-composer-panel__link"><span className="cortex-composer-panel__link-label">links to</span><span className="cortex-composer-panel__link-topic">{topic.topic}</span><span>{topic.last_used_at}</span></div>}
+    {note && <span className="cortex-composer-panel__note" role="status">{note}</span>}
   </div>
 }

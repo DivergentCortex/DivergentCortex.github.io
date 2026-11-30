@@ -2,6 +2,7 @@
   "site": { "name": "Divergent Cortex", "context": "Foundation" },
   "foundation": { "dir": "../foundation" },
   "home": "../portal/",
+  "home_door": "myelindrite",
   "portal": {
     "tagline": "On the threshold of discovery",
     "doors": [

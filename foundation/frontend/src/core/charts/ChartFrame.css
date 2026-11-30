@@ -1,0 +1,2 @@
+.cortex-chart-placeholder { block-size: var(--chart-placeholder-height); }
+.cortex-chart-thumbnail { pointer-events: none; }

@@ -1,7 +1,0 @@
-.synapse-workspace { position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0; min-height: 0; gap: var(--cortex-space-sm); }
-.synapse-workspace > .cortex-watch-projects { min-width: 0; box-sizing: border-box; }
-.synapse-workspace > .cortex-card { flex: 1 1 100%; min-width: 0; min-height: 0; height: max(560px, calc(100dvh - 150px)); }
-.synapse-workspace::before { content: ''; position: absolute; inset: 0 0 auto; height: 18rem; background: linear-gradient(to bottom, transparent, var(--cortex-void)), url('../../../../brand-media/site/portal-master.png') center 28% / cover no-repeat; opacity: .28; pointer-events: none; }
-.synapse-tray { display: flex; align-items: center; gap: var(--cortex-space-sm); }
-.cortex-row--button { width: 100%; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
-

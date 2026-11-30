@@ -55,3 +55,7 @@
   .cortex-backdrop > * { display: none; }
   .cortex-backdrop[data-dim]::after { content: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cortex-backdrop__fog { transition: none; }
+}
