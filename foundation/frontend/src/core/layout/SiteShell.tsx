@@ -30,6 +30,8 @@ export interface SiteShellProps {
   currentDoor: string
   currentPage: string
   homeHref?: string
+  /** The area whose sidebar group holds the Portal link, the same on every page. Without it the link heads the other areas. */
+  homeDoor?: string
   tray?: ReactNode
   children: ReactNode
   onPage: (id: string) => void
@@ -50,9 +52,11 @@ function readInitialSidebarOpen(): boolean {
 }
 
 /** Shared project navigation: one shell for every page, with the door bar, the full site sidebar and the page tray. */
-export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '../portal/', tray, children, onPage }: SiteShellProps) {
+export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '../portal/', homeDoor, tray, children, onPage }: SiteShellProps) {
   const [open, setOpen] = useState<boolean>(readInitialSidebarOpen)
   const current = doors.find(door => door.id === currentDoor)
+  const homeGroup = homeDoor !== undefined && doors.some(door => door.id === homeDoor) ? homeDoor : null
+  const portalLink = <a className="app-shell__link" href={homeHref}>Portal</a>
   const toggle = () => {
     setOpen(value => {
       const next = !value
@@ -97,15 +101,17 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
                 {page.title}
               </button>
             ))}
+            {homeGroup === currentDoor && portalLink}
           </div>
           <div className="app-shell__site">
-            <a className="app-shell__link" href={homeHref}>Portal</a>
+            {homeGroup === null && portalLink}
             {sitePages && doors.filter(door => door.id !== currentDoor).map(door => (
               <div className="app-shell__group" data-light={door.light} key={door.id}>
                 <span className="app-shell__group-heading">{door.display_name}</span>
                 {sitePages.filter(page => page.door === door.id).map(page => (
                   <a className="app-shell__link" href={page.href} key={page.id}>{page.title}</a>
                 ))}
+                {homeGroup === door.id && portalLink}
               </div>
             ))}
           </div>
