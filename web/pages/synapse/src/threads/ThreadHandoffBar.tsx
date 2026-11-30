@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { NOT_REPORTED } from '../../../../../foundation/frontend/src/core/format/missing'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Textarea } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { Pill } from '../../../../../foundation/frontend/src/core/components/DataSurfaces'
@@ -20,7 +21,6 @@ interface Props {
   onResetSent: (ids: number[]) => void
 }
 
-const NOT_REPORTED = String.fromCodePoint(0x2014)
 
 const SHOWCASE_NOTE = 'Showcase action: nothing is sent to the server, so the supplied counts are not recounted.'
 

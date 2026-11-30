@@ -1,9 +1,10 @@
+import { NOT_REPORTED } from './missing'
+
 /**
  * How long ago a served reading was taken, as screen text.
  * The view serves the age; this only picks the unit a person reads fastest:
  * seconds under a minute, then minutes, hours and days. Nothing is derived from other fields.
  */
-const NOT_REPORTED = 'not reported'
 
 export function formatAge(seconds: number | null | undefined): string {
   if (seconds == null || Number.isNaN(Number(seconds))) return NOT_REPORTED
