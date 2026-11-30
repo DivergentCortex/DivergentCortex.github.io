@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1322] - Fleet cards drop the state stripe and tint
+
+Fleet cards drop the state stripe and tint
+
+Stalled and stuck cards drew a red left stripe and a red tile. Card state now sits on the status icon and status text only, per the no accent stripe rule.
+
 ## [2026.11.30.1321] - Axon Operations states the unserved read once
 
 Axon Operations states the unserved read once
