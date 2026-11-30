@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.29.1306] - Cap forensics cards read from the collector start with served bands
+
+Cap forensics cards read from the collector start with served bands
+
+The cap-forensics-daily fixture starts at the collector start on 2026-08-31, so Cap trend and Same-weekday comparison show their data instead of a year of empty days. The comparison badge reads the served comparison against the token-inferred gain through the Foundation label map (it compared against that, not last week, so 'above prior pace' was a mislabel), its tone and both readings take illustrative served value_state bands, and the Same-weekday note shows the inferred gain beside last week's.
+
 ## [2026.11.29.1305] - DeepSeek reads as a quota with no dollar figure
 
 DeepSeek reads as a quota with no dollar figure

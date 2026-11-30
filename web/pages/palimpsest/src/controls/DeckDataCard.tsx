@@ -51,7 +51,7 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
         )}
       </DataCardEvidenceRow>
       <DataCardReadingRow>
-        <DataCardReading>{tile.value}</DataCardReading>
+        <DataCardReading valueState={tile.valueState}>{tile.value}</DataCardReading>
         {tile.note && (
           <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={noteTip}
             ariaLabel={`${tile.note}. ${noteTip ?? ''}`}>
