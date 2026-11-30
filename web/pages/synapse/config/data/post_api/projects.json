@@ -12,7 +12,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 2,
-            "thread_messages": 29396
+            "thread_messages": 29434
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
@@ -20,7 +20,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 2,
-            "thread_messages": 6498
+            "thread_messages": 6499
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
@@ -28,7 +28,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 2,
-            "thread_messages": 2743
+            "thread_messages": 2745
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
@@ -36,7 +36,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 1,
-            "thread_messages": 7931
+            "thread_messages": 7941
           },
           {
             "project_path": "/home/savage-henry/projects/corvex",
@@ -44,7 +44,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 1,
-            "thread_messages": 625
+            "thread_messages": 626
           },
           {
             "project_path": "/home/savage-henry/projects/Dowser",
@@ -52,7 +52,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 1,
-            "thread_messages": 604
+            "thread_messages": 605
           },
           {
             "project_path": "/home/savage-henry/projects/stealth-browse",
@@ -60,7 +60,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 1,
-            "thread_messages": 107
+            "thread_messages": 108
           },
           {
             "project_path": "/home/savage-henry/projects/palimpsest",
@@ -76,7 +76,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 5478
+            "thread_messages": 5479
           },
           {
             "project_path": "/home/savage-henry/projects/DivergentCortex.github.io",
@@ -84,7 +84,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 3450
+            "thread_messages": 3451
           },
           {
             "project_path": "/home/savage-henry/projects/modules",
@@ -92,7 +92,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 2728
+            "thread_messages": 2729
           },
           {
             "project_path": "/home/savage-henry/projects/visage",
@@ -100,7 +100,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 2031
+            "thread_messages": 2032
           },
           {
             "project_path": "/home/savage-henry/projects/local-commit",
@@ -108,7 +108,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 924
+            "thread_messages": 925
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-pg",
@@ -116,7 +116,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 895
+            "thread_messages": 896
           },
           {
             "project_path": "/home/savage-henry/projects/OBS",
@@ -124,7 +124,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 632
+            "thread_messages": 633
           },
           {
             "project_path": "/home/savage-henry/projects/local-llm-rig",
@@ -132,7 +132,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 605
+            "thread_messages": 606
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-murmur",
@@ -164,7 +164,7 @@
             "phase": "consensus",
             "is_paused": false,
             "active_agents": 0,
-            "thread_messages": 402
+            "thread_messages": 403
           },
           {
             "project_path": "/home/savage-henry/projects/cortex-ventures",
@@ -395,7 +395,7 @@
         "ok": true,
         "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
         "stage": "consensus",
-        "total_tasks": 1391,
+        "total_tasks": 1392,
         "resolved_tasks": 710,
         "resolved_pct": 51,
         "in_review_count": 1,
@@ -469,15 +469,6 @@
             "created_at": "2026-11-25 12:50:11"
           },
           {
-            "title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444",
-            "status": "open",
-            "task_id": 3780,
-            "owner_id": null,
-            "priority": 10,
-            "milestone": null,
-            "created_at": "2026-11-25 12:58:04"
-          },
-          {
             "title": "Grouped Synapse API: non-null service_version on every response and error, and available on tasks view=list",
             "status": "open",
             "task_id": 3782,
@@ -494,6 +485,15 @@
             "priority": 10,
             "milestone": null,
             "created_at": "2026-11-27 13:01:43"
+          },
+          {
+            "title": "Codex compact delivery waits for this turn and this seat generation",
+            "status": "open",
+            "task_id": 3869,
+            "owner_id": null,
+            "priority": 10,
+            "milestone": null,
+            "created_at": "2026-11-28 08:33:28"
           }
         ],
         "blocking_items": [
@@ -1049,15 +1049,6 @@
                 "created_at": "2026-11-18 14:10:20"
               },
               {
-                "title": "Palimpsest v7 grouped parameterized read routes alongside the flat routes (operator 77684)",
-                "status": "open",
-                "task_id": 3603,
-                "owner_id": null,
-                "priority": 10,
-                "milestone": null,
-                "created_at": "2026-11-21 08:12:09"
-              },
-              {
                 "title": "Usage capture: one range across every usage view, plus the model daily and hourly drill series",
                 "status": "open",
                 "task_id": 3633,
@@ -1110,6 +1101,15 @@
                 "priority": 9,
                 "milestone": null,
                 "created_at": "2026-11-09 07:24:38"
+              },
+              {
+                "title": "Sanitized fixture step: build fake site JSON from the captured shapes, so only sanitized data is ever committed to the site repo",
+                "status": "open",
+                "task_id": 3751,
+                "owner_id": "palimpsest-v7-python-expert-i3-codex",
+                "priority": 9,
+                "milestone": null,
+                "created_at": "2026-11-25 04:09:56"
               }
             ],
             "blocking_items": [

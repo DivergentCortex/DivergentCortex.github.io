@@ -1,6 +1,6 @@
 # Synapse API samples
 
-Source `http://127.0.0.1:4444/openapi.json`, run `20261130T185440Z` (UTC). 97 routes: 85 exported, 12 not exported. PRIVATE: real names, paths and messages; never copy into a public site.
+Source `http://127.0.0.1:4444/openapi.json`, run `20261130T195242Z` (UTC). 96 routes: 92 exported, 4 not exported. PRIVATE: real names, paths and messages; never copy into a public site.
 
 Each JSON file is one response as the API served it, re-indented; no value was trimmed, replaced or reshaped. Each grouped selector is read once; incomplete pages are retained and reported as incomplete.
 
@@ -10,21 +10,22 @@ An operator session was sent (the value is written nowhere).
 
 ## Choices
 
-- **project_path** sent to every route that takes one (a real project, because `__all__` is refused or empty on some): `/home/savage-henry/projects/cortex-plugins/myelindrite`. Basis: most thread_messages (29396), then active_agents (2), of 47 projects in /api/synapse/projects?view=list; additional scopes with active agents: /home/savage-henry/projects/cortex-plugins/cortex-toolbox, /home/savage-henry/projects/cortex-mcp/palimpsest-v7 (active_agents 2, 2).
-- **agent_id**: `myelindrite-myelind-maestro-i20-deepseek`. Basis: online, context observation present; none of 3 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=87.
+- **project_path** sent to every route that takes one (a real project, because `__all__` is refused or empty on some): `/home/savage-henry/projects/cortex-plugins/myelindrite`. Basis: most thread_messages (29434), then active_agents (2), of 47 projects in /api/synapse/projects?view=list; additional scopes with active agents: /home/savage-henry/projects/cortex-plugins/cortex-toolbox, /home/savage-henry/projects/cortex-mcp/palimpsest-v7 (active_agents 2, 2).
+- **agent_id**: `myelindrite-myelind-maestro-i56-claude`. Basis: online, context observation present; none of 3 online agents with a context observation carries a non-NULL assigned or unassigned token sum, so the measurement was not available; active claims=True; non-null scalar values=90.
 - **task** for every task route: **#3714**: 5 revisions, 4 reviews, 17 ledger entries, 20 Axon operations, 4029 non-null scalar values across detail, ledger, reviews and history. Revision `R4` is the task's current revision. Ranking: owner present, then all of revisions, work receipts, verdicts and history present, then non-null values, revisions, reviews and ledger entries.
-- **proof**: the operator asked for the richest item, so 1391 task rows of `/api/synapse/tasks` (route total 1391) were read to rank tasks; those reads are not exported. 1391 candidate tasks had their ledger, detail, reviews, history and Axon operations requested. Selection reads in all: 6962 (task-list pages and candidate reads). The table marks unreadable candidates; the ranking covers readable candidates only.
+- **proof**: the operator asked for the richest item, so 1392 task rows of `/api/synapse/tasks` (route total 1392) were read to rank tasks; those reads are not exported. 1392 candidate tasks had their ledger, detail, reviews, history and Axon operations requested. Selection reads in all: 6967 (task-list pages and candidate reads). The table marks unreadable candidates; the ranking covers readable candidates only.
 
 | task_id | revision_seq | revisions | reviews | ledger entries | Axon operations | non-null fields |
 |---|---|---|---|---|---|---|
-| 3930 | 0 | 1 | 0 | 5 | 0 | 145 |
+| 3932 | 2 | 3 | 0 | 14 | 6 | 709 |
+| 3930 | 0 | 1 | 0 | 5 | 0 | 139 |
 | 3929 | 3 | 4 | 4 | 22 | 0 | 430 |
 | 3928 | 0 | 1 | 0 | 1 | 0 | 81 |
-| 3927 | 2 | 3 | 0 | 4 | 0 | 148 |
+| 3927 | 2 | 3 | 0 | 4 | 0 | 142 |
 | 3926 | 2 | 3 | 2 | 13 | 0 | 317 |
 | 3925 | 0 | 1 | 0 | 1 | 0 | 81 |
-| 3924 | 1 | 2 | 0 | 6 | 0 | 161 |
-| 3915 | 0 | 1 | 0 | 3 | 20 | 1805 |
+| 3924 | 1 | 2 | 0 | 6 | 0 | 155 |
+| 3915 | 0 | 1 | 0 | 3 | 20 | 1799 |
 | 3888 | 0 | 1 | 0 | 1 | 0 | 92 |
 | 3887 | 2 | 3 | 0 | 5 | 0 | 151 |
 | 3879 | 4 | 5 | 4 | 22 | 11 | 1085 |
@@ -34,14 +35,14 @@ An operator session was sent (the value is written nowhere).
 | 3852 | 0 | 1 | 2 | 7 | 20 | 1207 |
 | 3848 | 1 | 2 | 0 | 17 | 20 | 3188 |
 | 3846 | 0 | 1 | 0 | 1 | 0 | 94 |
-| 3837 | 3 | 4 | 2 | 12 | 20 | 2010 |
+| 3837 | 3 | 4 | 2 | 15 | 20 | 2043 |
 | 3824 | 1 | 2 | 0 | 4 | 0 | 118 |
 | 3806 | 1 | 2 | 4 | 14 | 20 | 1526 |
 | 3793 | 1 | 2 | 3 | 11 | 0 | 289 |
 | 3788 | 0 | 1 | 2 | 8 | 0 | 210 |
 | 3785 | 0 | 1 | 2 | 11 | 0 | 248 |
 | 3782 | 2 | 3 | 0 | 14 | 2 | 399 |
-| 3780 | 0 | 1 | 0 | 11 | 0 | 201 |
+| 3780 | 0 | 1 | 0 | 14 | 0 | 249 |
 | 3779 | 3 | 4 | 5 | 25 | 2 | 648 |
 | 3778 | 0 | 1 | 0 | 4 | 0 | 131 |
 | 3777 | 0 | 1 | 0 | 1 | 0 | 81 |
@@ -1408,7 +1409,7 @@ An operator session was sent (the value is written nowhere).
 | 774 | 1 | 1 | 3 | 1 | 0 | 110 |
 | 773 | 1 | 1 | 2 | 1 | 0 | 107 |
 | 772 | 1 | 1 | 2 | 1 | 0 | 127 |
-- **other ids** observed in grouped responses: grouped: session_id=50, task_id=3714, revision_ref=R4, bucket=active, revision_id=5819, handoff_id=1825, research_id=2, key=template.daily_run.wake_advisor, sender_id=myelindrite-synapse-advisor-claude, recipient_id=myelindrite-backend-architect-claude, message_id=78956
+- **other ids** observed in grouped responses: grouped: session_id=50, task_id=3714, revision_ref=R4, bucket=active, revision_id=5819, handoff_id=1825, research_id=2, key=template.daily_run.wake_advisor, channel=thread, row_id=90291, sender_id=myelindrite-synapse-advisor-claude, recipient_id=myelindrite-backend-architect-claude, message_id=78956
 
 ## Routes
 
@@ -1417,16 +1418,16 @@ An operator session was sent (the value is written nowhere).
 | GET | `/api/synapse/advisor?view=actions` | partial | advisor.json | incomplete: missing service_version; response retained in advisor.json |
 | GET | `/api/synapse/advisor?view=agents` | partial | advisor.json | incomplete: missing service_version; response retained in advisor.json |
 | GET | `/api/synapse/advisor?view=attachment` | not exported |  | not exported: no observed value for name |
-| GET | `/api/synapse/advisor?view=attention` | not exported |  | not exported: HTTP 503: {"service_version":null,"error":{"code":"ServiceUnavailable","message":"Advisor attention projection is not installed"}} |
+| GET | `/api/synapse/advisor?view=attention` | partial | advisor.json | incomplete: missing service_version; response retained in advisor.json |
 | GET | `/api/synapse/advisor?view=capabilities` | not exported |  | not exported: no observed value for agent_id |
 | GET | `/api/synapse/advisor?view=conversation` | partial | advisor.json | incomplete: missing service_version; response retained in advisor.json |
 | GET | `/api/synapse/advisor?view=unread-state` | partial | advisor.json | incomplete: missing service_version; response retained in advisor.json |
 | GET | `/api/synapse/agents?view=context` | partial | agents.json | incomplete: missing service_version; response retained in agents.json |
 | GET | `/api/synapse/agents?view=instances` | partial | agents.json | incomplete: missing service_version, partial response; response retained in agents.json |
 | GET | `/api/synapse/agents?view=leaderboard` | partial | agents.json | incomplete: missing service_version, partial response; response retained in agents.json |
-| GET | `/api/synapse/agents?view=performance` | not exported |  | not exported: HTTP 500: {"ok":false,"error":{"code":"internal_error","message":"agent performance failed; see the agent.performance log"},"service_version":null} |
+| GET | `/api/synapse/agents?view=performance` | partial | agents.json | incomplete: missing service_version, partial response; response retained in agents.json |
 | GET | `/api/synapse/agents?view=performance-agent` | partial | agents.json | incomplete: missing service_version, partial response; response retained in agents.json |
-| GET | `/api/synapse/agents?view=performance-tasks` | not exported |  | not exported: HTTP 500: {"ok":false,"error":{"code":"internal_error","message":"agent performance failed; see the agent.performance log"},"service_version":null} |
+| GET | `/api/synapse/agents?view=performance-tasks` | partial | agents.json | incomplete: missing service_version, partial response; response retained in agents.json |
 | GET | `/api/synapse/agents?view=readiness` | partial | agents.json | incomplete: missing service_version; response retained in agents.json |
 | GET | `/api/synapse/agents?view=roster` | partial | agents.json | incomplete: missing service_version; response retained in agents.json |
 | GET | `/api/synapse/agents?view=scoreboard` | partial | agents.json | incomplete: missing service_version; response retained in agents.json |
@@ -1457,8 +1458,8 @@ An operator session was sent (the value is written nowhere).
 | GET | `/api/synapse/operator?view=session` | partial | operator.json | incomplete: missing service_version; response retained in operator.json |
 | GET | `/api/synapse/operator?view=skill-invocations` | partial | operator.json | incomplete: missing service_version, partial response; response retained in operator.json |
 | GET | `/api/synapse/operator?view=skills` | partial | operator.json | incomplete: missing service_version; response retained in operator.json |
-| GET | `/api/synapse/operator?view=traffic` | not exported |  | not exported: HTTP 503: {"service_version":null,"error":{"code":"ServiceUnavailable","message":"Traffic projection is not installed"}} |
-| GET | `/api/synapse/operator?view=traffic-detail` | not exported |  | not exported: no observed value for channel, row_id |
+| GET | `/api/synapse/operator?view=traffic` | partial | operator.json | incomplete: missing service_version, partial response; response retained in operator.json |
+| GET | `/api/synapse/operator?view=traffic-detail` | partial | operator.json | incomplete: missing service_version; response retained in operator.json |
 | GET | `/api/synapse/operator?view=work-lease-matrix` | partial | operator.json | incomplete: missing service_version; response retained in operator.json |
 | GET | `/api/synapse/operator?view=zero-token-template` | partial | operator.json | incomplete: missing service_version; response retained in operator.json |
 | GET | `/api/synapse/projects?view=auto-sync` | partial | projects.json | incomplete: missing service_version; response retained in projects.json |
@@ -1491,17 +1492,16 @@ An operator session was sent (the value is written nowhere).
 | GET | `/api/synapse/tasks?view=duplicate-summary` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=efficiency-summary` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=filters` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
-| GET | `/api/synapse/tasks?view=kinds` | not exported |  | not exported: HTTP 503: {"service_version":null,"error":{"code":"ServiceUnavailable","message":"Task-kind projection is not installed"}} |
+| GET | `/api/synapse/tasks?view=kinds` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=lanes` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=ledger` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=list` | partial | tasks.json | incomplete: missing service_version, partial response; response retained in tasks.json |
-| GET | `/api/synapse/tasks?view=matrix` | not exported |  | not exported: HTTP 503: {"service_version":null,"error":{"code":"ServiceUnavailable","message":"Task matrix projection is not installed"}} |
 | GET | `/api/synapse/tasks?view=notes` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=operation-resources` | not exported |  | not exported: no observed value for report_id |
 | GET | `/api/synapse/tasks?view=operations` | partial | tasks.json | incomplete: missing service_version, partial response; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=reviews` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=revision` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
-| GET | `/api/synapse/tasks?view=revision-changes` | not exported |  | not exported: HTTP 503: {"service_version":null,"error":{"code":"revision_changes_unavailable","message":"Revision changes are unavailable"}} |
+| GET | `/api/synapse/tasks?view=revision-changes` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/tasks?view=status-history` | partial | tasks.json | incomplete: missing service_version; response retained in tasks.json |
 | GET | `/api/synapse/telemetry?view=event-bus` | partial | telemetry.json | incomplete: missing service_version; response retained in telemetry.json |
 | GET | `/api/synapse/telemetry?view=modules` | partial | telemetry.json | incomplete: missing service_version; response retained in telemetry.json |

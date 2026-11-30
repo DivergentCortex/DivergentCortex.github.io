@@ -33,7 +33,7 @@
             "prior_handoff_id": null,
             "task_id": null,
             "thread_message_id": null,
-            "age_seconds": 1026304,
+            "age_seconds": 1029785,
             "recipient_liveness": {
               "agent_id": null,
               "activity": null,
@@ -76,7 +76,7 @@
             "prior_handoff_id": null,
             "task_id": null,
             "thread_message_id": null,
-            "age_seconds": 1027749,
+            "age_seconds": 1031229,
             "recipient_liveness": {
               "agent_id": null,
               "activity": null,
@@ -119,7 +119,7 @@
             "prior_handoff_id": null,
             "task_id": null,
             "thread_message_id": null,
-            "age_seconds": 1604366,
+            "age_seconds": 1607846,
             "recipient_liveness": {
               "agent_id": null,
               "activity": null,
@@ -162,7 +162,7 @@
             "prior_handoff_id": null,
             "task_id": null,
             "thread_message_id": null,
-            "age_seconds": 1630735,
+            "age_seconds": 1634215,
             "recipient_liveness": {
               "agent_id": null,
               "activity": null,
@@ -228,7 +228,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1726050,
+                "age_seconds": 1729530,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-the-mentor-i8-claude",
                   "activity": "unknown",
@@ -279,7 +279,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1917658,
+                "age_seconds": 1921138,
                 "recipient_liveness": {
                   "agent_id": "myelindrite-syn-i3-deepseek",
                   "activity": "unknown",
@@ -338,7 +338,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1970006,
+                "age_seconds": 1973486,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-the-mentor-i6-codex",
                   "activity": "unknown",
@@ -389,7 +389,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1995258,
+                "age_seconds": 1998738,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-synapse-advisor-i4-codex",
                   "activity": "unknown",
@@ -440,7 +440,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1995261,
+                "age_seconds": 1998742,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-the-doctor-i6-codex",
                   "activity": "unknown",
@@ -491,7 +491,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 2150430,
+                "age_seconds": 2153910,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-synapse-advisor-i3-codex",
                   "activity": "unknown",
@@ -542,7 +542,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 2252734,
+                "age_seconds": 2256214,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -585,7 +585,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 2261245,
+                "age_seconds": 2264725,
                 "recipient_liveness": {
                   "agent_id": "cortex-toolbox-synapse-advisor-i2-codex",
                   "activity": "unknown",
@@ -636,7 +636,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 2261414,
+                "age_seconds": 2264894,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -702,7 +702,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 435878,
+                "age_seconds": 439358,
                 "recipient_liveness": {
                   "agent_id": "palimpsest-v7-synapse-advisor-i5-claude",
                   "activity": "unknown",
@@ -753,7 +753,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 731877,
+                "age_seconds": 735358,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -796,7 +796,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 735567,
+                "age_seconds": 739047,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -839,7 +839,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 752658,
+                "age_seconds": 756138,
                 "recipient_liveness": {
                   "agent_id": "github-demo-synapse-advisor-claude",
                   "activity": "unknown",
@@ -890,7 +890,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 753455,
+                "age_seconds": 756935,
                 "recipient_liveness": {
                   "agent_id": "github-demo-synapse-advisor-claude",
                   "activity": "unknown",
@@ -941,7 +941,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 2580804,
+                "age_seconds": 2584284,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -984,7 +984,7 @@
                 "prior_handoff_id": null,
                 "task_id": null,
                 "thread_message_id": null,
-                "age_seconds": 1848730,
+                "age_seconds": 1852210,
                 "recipient_liveness": {
                   "agent_id": null,
                   "activity": null,
@@ -1005,7 +1005,7 @@
             ],
             "requested": 50,
             "returned": 7,
-            "available": 23,
+            "available": 24,
             "complete": false,
             "continuation": {
               "priority_rank": 8,
@@ -1051,7 +1051,7 @@
           "prior_handoff_id": null,
           "task_id": null,
           "thread_message_id": null,
-          "age_seconds": 1630735,
+          "age_seconds": 1634215,
           "recipient_liveness": {
             "agent_id": null,
             "activity": null,
@@ -1133,7 +1133,7 @@
               "prior_handoff_id": null,
               "task_id": null,
               "thread_message_id": null,
-              "age_seconds": 1630735,
+              "age_seconds": 1634215,
               "recipient_liveness": {
                 "agent_id": null,
                 "activity": null,
@@ -1215,7 +1215,7 @@
               "prior_handoff_id": null,
               "task_id": null,
               "thread_message_id": null,
-              "age_seconds": 1630735,
+              "age_seconds": 1634215,
               "recipient_liveness": {
                 "agent_id": null,
                 "activity": null,

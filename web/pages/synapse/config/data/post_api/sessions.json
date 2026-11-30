@@ -2910,7 +2910,7 @@
             "counts": {
               "handoffs": 0,
               "decisions": 0,
-              "tasks_shipped": 2
+              "tasks_shipped": 1
             },
             "decisions": [],
             "tasks_shipped": [
@@ -2919,12 +2919,6 @@
                 "task_id": 3922,
                 "owner_id": "cortex-toolbox-the-doctor-i16-codex",
                 "completed_at": "2026-11-29 12:39:21"
-              },
-              {
-                "title": "Correct stale skill namespace examples in Toolbox guidance",
-                "task_id": 3920,
-                "owner_id": "cortex-toolbox-the-doctor-i16-codex",
-                "completed_at": "2026-11-29 11:10:23"
               }
             ],
             "handoffs": [],
@@ -2944,17 +2938,10 @@
             "counts": {
               "handoffs": 0,
               "decisions": 0,
-              "tasks_shipped": 1
+              "tasks_shipped": 0
             },
             "decisions": [],
-            "tasks_shipped": [
-              {
-                "title": "Get-PalimpsestSamples.py reads the three whole lists page by page and publishes no home-directory path",
-                "task_id": 3908,
-                "owner_id": "palimpsest-v7-python-expert-i4-deepseek",
-                "completed_at": "2026-11-29 11:01:29"
-              }
-            ],
+            "tasks_shipped": [],
             "handoffs": [],
             "view_version": "2026.11.25.9582",
             "service_version": null

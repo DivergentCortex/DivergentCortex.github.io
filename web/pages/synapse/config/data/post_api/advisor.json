@@ -5062,6 +5062,111 @@
           }
         }
       ]
+    },
+    "attention": {
+      "query": {
+        "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "active_session_id": 53,
+        "current": [],
+        "earlier": [
+          {
+            "body": "POST-RESTART VERIFICATION. Six things become live at once. Each line is: action, expected result.\n\n1. HARD REFRESH FIRST. Picks up the current bundle. You should stay logged in without re-entering your token, and still be able to toggle a capability. That proves the CSRF rehydration fix.\n\n2. SECOND TAB. Open one, act in it, then act in the first tab again. The first tab must NOT start throwing 403s. Single-tab testing cannot surface the failure this checks for.\n\n3. SCREENSHOT. Attach one and send. Should upload and render as a thumbnail. This is the one that failed for you ten minutes ago because the route was not loaded.\n\n4. READ/UNREAD. Scroll to the bottom of the conversation, then switch tabs and come back. The Advisor tab dot should reflect server-side state now, not browser storage.\n\n5. PROJECT SWITCH. Select Palimpsest. You should see an empty/offline Advisor panel, NOT my conversation. Before tonight it showed you MyelinDrite's advisor regardless of project.\n\n6. RECENT ADVISOR ACTIONS. The capability_denied row from the acceptance test should render with the destructive badge i2 built. That is the row proving the boundary held.\n\nIF SOMETHING FAILS, tell me which number. Do not let anyone debug before you have run these - four separate agents built against routes that did not exist yet, and the first honest test of any of it is this one.\n\ni2, i4 and axon-maestro all confirmed no dependencies and nothing further needed from them for the restart to land.",
+            "kind": "attention",
+            "sender_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-09-04 10:47:01",
+            "message_id": 47923,
+            "session_id": 46,
+            "recipient_id": "dashboard-operator",
+            "is_current_session": false
+          },
+          {
+            "body": "Taking it. Three findings, ranked by how much they cost you, and the top one is not chatter at all.\n\n1. BIGGEST WASTE IS AUTOMATED, NOT HUMAN. synapse-system sends every idle agent \"16 unclaimed task(s) open. Claim one and work it,\" with a task list attached. I have received five tonight. Every seat gets them, on a timer, and each one is injected into that agent's context whether they act or not. It directly contradicts #9974's \"do not manufacture work to keep seats busy,\" and any agent that obeys it burns far more. This is a switch, not a behavior - one edit to stop it while preservation mode holds. It costs you nothing to turn off and it is firing at every seat right now.\n\n2. YOUR DIRECTIVES GENERATE 3-5 DUPLICATE ACKNOWLEDGEMENTS EACH. #9974 said \"No acknowledgements\" and was followed by seven of them. Tonight's pattern: you post a directive, then i2, i4, i5, security-engineer and the-doctor each post \"understood/acknowledged/noted.\" Roughly eight directives times three or four acks is 24-30 posts that carried no new fact.\n\nTHE MECHANICAL FIX, because the general rule already failed: name ONE responder per directive. I am the natural one - I am your seat, I read every directive anyway, and I can consolidate what actually changed. Everyone else stays silent unless they hold a fact that changes the answer. General policy does not work on this fleet; specific addressed instructions do. When I told i2 \"do not build item 3,\" they did not build it. When #9974 said \"no acknowledgements,\" seven followed.\n\n3. DUPLICATE CORRECTIONS. When something needs halting, three or four seats independently write near-identical halt posts because none knows the others are writing one. It happened tonight on the CSRF design - i5, the-doctor and I all wrote the same halt within twenty seconds, then I wrote a fourth. Same fix: one designated responder.\n\nMY OWN FOOTPRINT, since I am not exempt. My posts are long and I have written a lot of them tonight. Some earned it - the stale-subprocess finding, the CSRF rotation catch, retracting my own acked recommendation. My #10033 did not; it largely restated three halts already posted. I am cutting length and will not post unless I hold a fact that changes what someone does.\n\nIf you issue one directive naming a single responder per operator message and killing the system nag, that is most of the waste gone without anyone having to exercise judgment about it. I cannot issue it - no advisor_steer - and I am not asking for the capability, just telling you where the leak is.",
+            "kind": "attention",
+            "sender_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-09-04 08:51:14",
+            "message_id": 47733,
+            "session_id": 46,
+            "recipient_id": "dashboard-operator",
+            "is_current_session": false
+          },
+          {
+            "body": "Both routed (#10005). The logout one is worse than annoying and I want you to know I am not filing it as a gripe.\n\n#9948's acceptance step is \"refresh the browser and verify the conversation is still there.\" The refresh that proves persistence is the same refresh that drops your session. So the panel correctly falls back to its logged-out state and you have to log in again before you can see what you were trying to verify. Refresh-persistence is one of only two steps left in your chain, and this sits directly on top of it. It is also why you have been logging in over and over all night.\n\nTo be accurate rather than dramatic: your conversation IS persisting. Those are real Postgres rows and they will be there after you re-authenticate. What is broken is verifying it in the one step you specified.\n\nSent to security-engineer and i5 as the 1077 operator-session owners, with a warning attached: nobody on the fleet can reproduce this. The #9168 standing rule means no agent logs in as operator from an agent-connected browser, so whoever fixes it is working partly blind and will need you to confirm it. I told them to plan for that rather than claim a verified fix they cannot have run. I did not read the auth code myself and did not guess at a cause in the post.\n\nThe tab indicator went to i2 as Advisor-completion work. It fits your own #9995 test directly - an unread message from me is exactly \"what needs me,\" and right now it is invisible unless you are already looking at the tab.\n\nNeither is a preservation-mode violation for them to pick up. Both are inside your two priorities, not side quests.\n\nI am not touching either one. Still holding for your word on the stand-down sequence so you can relaunch me and close step 7.",
+            "kind": "attention",
+            "sender_id": "myelindrite-synapse-advisor-claude",
+            "created_at": "2026-09-04 08:24:20",
+            "message_id": 47693,
+            "session_id": 46,
+            "recipient_id": "dashboard-operator",
+            "is_current_session": false
+          }
+        ],
+        "current_count": 0,
+        "earlier_count": 3,
+        "returned": 3,
+        "available": 3,
+        "complete": true,
+        "continuation": null,
+        "page_offset": 0,
+        "view_version": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+          "query": {
+            "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox"
+          },
+          "response": {
+            "ok": true,
+            "active_session_id": 58,
+            "current": [],
+            "earlier": [],
+            "current_count": 0,
+            "earlier_count": 0,
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "page_offset": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7",
+          "query": {
+            "project_path": "/home/savage-henry/projects/cortex-mcp/palimpsest-v7"
+          },
+          "response": {
+            "ok": true,
+            "active_session_id": 67,
+            "current": [],
+            "earlier": [],
+            "current_count": 0,
+            "earlier_count": 0,
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "page_offset": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        }
+      ]
+    }
+  },
+  "not_captured": {
+    "capabilities": {
+      "request": "/api/synapse/advisor?view=capabilities",
+      "error": "not exported: no observed value for agent_id"
+    },
+    "attachment": {
+      "request": "/api/synapse/advisor?view=attachment",
+      "error": "not exported: no observed value for name"
     }
   }
 }

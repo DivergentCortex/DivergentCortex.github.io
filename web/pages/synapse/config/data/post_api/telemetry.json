@@ -9,11 +9,11 @@
           "connection_model": "per_request",
           "database_name": "synapse_v33",
           "max_connections": 300,
-          "total_connections": 100,
+          "total_connections": 99,
           "active_queries": 2,
-          "idle_connections": 98,
-          "waiting_connections": 98,
-          "saturation_percent": 33.33
+          "idle_connections": 97,
+          "waiting_connections": 97,
+          "saturation_percent": 33.0
         },
         "service_version": null
       }
@@ -24,7 +24,7 @@
         "ok": true,
         "telemetry": {
           "notification_queue_saturation_percent": 0.0,
-          "listener_connections": 61,
+          "listener_connections": 62,
           "delivery_latency_ms": null,
           "delivery_latency_available": false,
           "delivery_latency_status": "pg_notify has no delivery timestamp; latency requires publisher and consumer instrumentation."
@@ -39,9 +39,13 @@
         "module_health": {
           "process_start_time": "2026-11-30T17:37:39.041669+00:00",
           "total_modules_tracked": 347,
-          "diverged_count": 1,
+          "diverged_count": 5,
           "diverged_modules": [
-            "wake.pane_profiles.codex"
+            "db",
+            "wake.sweep",
+            "wake.pane_profiles.codex",
+            "data.agents",
+            "data.schema"
           ],
           "modules": {
             "task_upload_types": {
@@ -255,10 +259,10 @@
             "db": {
               "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/db.py",
               "imported_mtime": 1795630911.1225467,
-              "current_mtime": 1795630911.1225467,
+              "current_mtime": 1796067425.203111,
               "imported_hash": "f0d1a96d59f4",
-              "current_hash": "f0d1a96d59f4",
-              "is_diverged": false,
+              "current_hash": "a9ce81df4096",
+              "is_diverged": true,
               "affected_runtimes": [
                 "daemon",
                 "mcp_server",
@@ -1061,10 +1065,10 @@
             "wake.sweep": {
               "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/sweep.py",
               "imported_mtime": 1795617995.3067827,
-              "current_mtime": 1795617995.3067827,
+              "current_mtime": 1796067407.4160368,
               "imported_hash": "b7acb3c35c99",
-              "current_hash": "b7acb3c35c99",
-              "is_diverged": false,
+              "current_hash": "5b5ac94d695c",
+              "is_diverged": true,
               "affected_runtimes": [
                 "daemon"
               ]
@@ -1435,10 +1439,10 @@
             "data.agents": {
               "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agents.py",
               "imported_mtime": 1794688823.5754423,
-              "current_mtime": 1794688823.5754423,
+              "current_mtime": 1796067420.1159782,
               "imported_hash": "e9efebc421e3",
-              "current_hash": "e9efebc421e3",
-              "is_diverged": false,
+              "current_hash": "2cf2a2cff615",
+              "is_diverged": true,
               "affected_runtimes": [
                 "daemon",
                 "mcp_server",
@@ -3450,10 +3454,10 @@
             "data.schema": {
               "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema.py",
               "imported_mtime": 1795477706.2298617,
-              "current_mtime": 1795477706.2298617,
+              "current_mtime": 1796067401.8465326,
               "imported_hash": "e7a6ad93b65c",
-              "current_hash": "e7a6ad93b65c",
-              "is_diverged": false,
+              "current_hash": "07fb4ce1ddc3",
+              "is_diverged": true,
               "affected_runtimes": [
                 "daemon",
                 "mcp_server",
@@ -4437,7 +4441,9 @@
             }
           },
           "affected_runtimes_summary": [
-            "daemon"
+            "daemon",
+            "mcp_server",
+            "web_server"
           ]
         },
         "service_version": null
