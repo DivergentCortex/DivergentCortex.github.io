@@ -26282,7 +26282,8 @@
         "tokens_per_minute_60m": 1123758,
         "last_activity_at": "2026-11-29T20:15:01.840Z",
         "last_activity_local": "2026-11-29 12:15:01",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "claude_code",
@@ -26311,7 +26312,8 @@
         "tokens_per_minute_60m": 335632,
         "last_activity_at": "2026-11-29T20:17:41.945Z",
         "last_activity_local": "2026-11-29 12:17:41",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "claude_code",
@@ -26340,7 +26342,8 @@
         "tokens_per_minute_60m": 251351,
         "last_activity_at": "2026-11-29T20:17:35.805Z",
         "last_activity_local": "2026-11-29 12:17:35",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "claude_code",
@@ -26369,7 +26372,8 @@
         "tokens_per_minute_60m": 0,
         "last_activity_at": "2026-11-29T19:22:18.993Z",
         "last_activity_local": "2026-11-29 11:22:18",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "idle"
       },
       {
         "source": "codex",
@@ -26398,7 +26402,8 @@
         "tokens_per_minute_60m": 37150,
         "last_activity_at": "2026-11-29T20:14:04.299Z",
         "last_activity_local": "2026-11-29 12:14:04",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "codex",
@@ -26427,7 +26432,8 @@
         "tokens_per_minute_60m": 23966,
         "last_activity_at": "2026-11-29T20:15:23.963Z",
         "last_activity_local": "2026-11-29 12:15:23",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "codex",
@@ -26456,7 +26462,8 @@
         "tokens_per_minute_60m": 24335,
         "last_activity_at": "2026-11-29T20:15:20.474Z",
         "last_activity_local": "2026-11-29 12:15:20",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       },
       {
         "source": "codex",
@@ -26485,7 +26492,8 @@
         "tokens_per_minute_60m": 185069,
         "last_activity_at": "2026-11-29T20:16:11.558Z",
         "last_activity_local": "2026-11-29 12:16:11",
-        "source_window_rows": 3
+        "source_window_rows": 3,
+        "activity_state": "active"
       }
     ],
     "returned": 8,
@@ -26493,5 +26501,11 @@
     "offset": 0,
     "complete": true,
     "next_offset": null
+  },
+  "illustrative": {
+    "note": "Illustrative: activity_state (active or idle) on activity-by-agent is a hand-written stand-in for a column the backend does not serve yet; idle means no tool calls and no tokens in the last 60 minutes.",
+    "slices": [
+      "activity-by-agent"
+    ]
   }
 }

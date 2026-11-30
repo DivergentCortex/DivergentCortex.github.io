@@ -78,6 +78,9 @@ function captureRangeText(capture?: CaptureEnvelope<UsageLaneSeriesRow>): string
   return row?.from_date && row?.to_date ? `${row.from_date} → ${row.to_date}` : 'captured range not reported'
 }
 
+/** The quiet ink of a row the view serves as idle, so a real zero reads as a resting agent, not as a missing value. */
+const IDLE_INK = 'var(--cortex-steel)'
+
 function makeCell(text: string, opts: { color?: string; align?: 'left' | 'right' | 'center'; bg?: string } = {}): ModalCell {
   return {
     t: text,
@@ -391,14 +394,14 @@ export function UsageArea({
             ],
           },
           cells: [
-            makeCell(r.agent_label ?? NOT_REPORTED),
-            makeCell(formatCount(r.tool_calls_5m), { align: 'right' }),
-            makeCell(formatCount(r.tool_calls_30m), { align: 'right' }),
-            makeCell(formatCount(r.tool_calls_60m), { align: 'right' }),
-            makeCell(formatTokens(r.tokens_per_minute_5m), { align: 'right', color: T.steelBright }),
-            makeCell(formatTokens(r.tokens_per_minute_30m), { align: 'right', color: T.steelBright }),
-            makeCell(formatTokens(r.tokens_per_minute_60m), { align: 'right', color: T.steelBright }),
-            makeCell(r.last_activity_local ?? NOT_REPORTED, { color: T.steelBright }),
+            makeCell(r.activity_state === 'idle' ? `${r.agent_label ?? NOT_REPORTED} · idle` : r.agent_label ?? NOT_REPORTED, { color: r.activity_state === 'idle' ? IDLE_INK : undefined }),
+            makeCell(formatCount(r.tool_calls_5m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : undefined }),
+            makeCell(formatCount(r.tool_calls_30m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : undefined }),
+            makeCell(formatCount(r.tool_calls_60m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : undefined }),
+            makeCell(formatTokens(r.tokens_per_minute_5m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : T.steelBright }),
+            makeCell(formatTokens(r.tokens_per_minute_30m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : T.steelBright }),
+            makeCell(formatTokens(r.tokens_per_minute_60m), { align: 'right', color: r.activity_state === 'idle' ? IDLE_INK : T.steelBright }),
+            makeCell(r.last_activity_local ?? NOT_REPORTED, { color: r.activity_state === 'idle' ? IDLE_INK : T.steelBright }),
           ],
         })),
       },
