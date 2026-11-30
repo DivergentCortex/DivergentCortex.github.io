@@ -3,9 +3,9 @@
  * everywhere else (SQL, views, API, fixtures, code); a page passes its own label map, kept in its
  * config, and help dialogs keep showing the raw name beside the label.
  */
-export type LabelMap = Readonly<Record<string, string>>
+import { NOT_REPORTED } from './missing'
 
-const NOT_REPORTED = 'not reported'
+export type LabelMap = Readonly<Record<string, string>>
 
 /** The screen label for a served name or value. Unmapped values read with underscores as spaces. */
 export function displayLabel(labels: LabelMap, raw: string | null | undefined): string {

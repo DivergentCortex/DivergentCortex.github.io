@@ -1,4 +1,5 @@
-export const NOT_REPORTED = 'not reported'
+import { NOT_REPORTED } from '@/core/format/missing'
+export { NOT_REPORTED }
 /** The quiet fill on every other row of a served table; a token, never a raw colour. */
 export const ROW_STRIPE = 'color-mix(in srgb, var(--cortex-surface-elevated) 35%, transparent)'
 

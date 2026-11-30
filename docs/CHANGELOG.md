@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1315] - Foundation renders missing values apart from zero
+
+Foundation renders missing values apart from zero
+
+Foundation owns the not-reported text. A well whose value is not reported draws in the missing state with its own icon and dashed outline, so a served zero no longer looks like a gap.
+
 ## [2026.11.30.1314] - Portal link sits under its home door
 
 Portal link sits under its home door
