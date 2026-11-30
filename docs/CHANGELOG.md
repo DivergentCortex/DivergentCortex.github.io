@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1323] - Capped Pipeline cards read the served available count
+
+Capped Pipeline cards read the served available count
+
+The '4 of N shown' line on collectors, sweeps, commands and failures takes N from each slice's served available field instead of counting rows in the page.
+
 ## [2026.11.30.1322] - Fleet cards drop the state stripe and tint
 
 Fleet cards drop the state stripe and tint
