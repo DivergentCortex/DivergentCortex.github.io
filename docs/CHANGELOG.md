@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1321] - Axon Operations states the unserved read once
+
+Axon Operations states the unserved read once
+
+The header and the Operations panel both said no operation reports are captured. The panel keeps the endpoint and reason; the header keeps only the page line.
+
 ## [2026.11.30.1320] - Plexus opens with the Foundation page title
 
 Plexus opens with the Foundation page title
