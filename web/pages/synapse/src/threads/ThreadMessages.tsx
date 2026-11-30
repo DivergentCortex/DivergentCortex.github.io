@@ -6,7 +6,8 @@ import { Input } from '../../../../../foundation/frontend/src/core/components/Fo
 import { InlineConfirm, InlineEditor, MessageRow } from '../../../../../foundation/frontend/src/core/components/MessageRow'
 import { SelectBox } from '../../../../../foundation/frontend/src/core/components/SelectBox'
 import { ControlRow } from '../../../../../foundation/frontend/src/core/layout/Workspace'
-import { projectColor, providerColor } from './threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { MessageView } from '../data/messageViews'
 
 /** Fields used by the thread row, with the names returned by Synapse. */
@@ -112,7 +113,7 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
               <>
                 <span className="cortex-chip-bar__chip">#{message.message_id}</span>
                 {message.project_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': projectColor(message.project_name) } as CSSProperties} /><span style={{ color: projectColor(message.project_name) }}>{message.project_name}</span></span>}
-                {message.sender_display_name != null && <span className="cortex-chip-bar__chip"><span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': providerColor(message.sender_model_provider) } as CSSProperties} /><span style={{ color: providerColor(message.sender_model_provider) }}>{message.sender_display_name}</span></span>}
+                {message.sender_display_name != null && <span className="cortex-chip-bar__chip"><ProviderName provider={message.sender_model_provider}>{message.sender_display_name}</ProviderName></span>}
                 {message.kind != null && <Pill tone={KIND_TONE[message.kind] ?? 'quiet'}>{message.kind}</Pill>}
                 {!!message.response_requested && <Pill tone="warning">▲ response requested</Pill>}
               </>

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ProviderName, resolveProvider } from './ProviderName'
 import { Well } from './Surface'
 import './ChipFilterBar.css'
 
@@ -7,6 +8,8 @@ export interface FilterChip {
   label: string
   /** A CSS colour value, normally var(--cortex-project-*). */
   swatch?: string
+  /** A served provider name: the chip prints in that provider's colour beside its animated mark, with no swatch. */
+  provider?: string | null
   /** At most three are shown. */
   counters?: ReadonlyArray<{ text: string; tone: 'ok' | 'warning' | 'critical' | 'sodium' | 'quiet' }>
   title?: string
@@ -39,8 +42,9 @@ export function ChipFilterBar({ chips, selected, onChange, allLabel, minSelected
       {chips.map((chip) => (
         <button key={chip.id} type="button" className="cortex-chip-bar__chip" aria-pressed={selected.includes(chip.id)}
           title={chip.title} onClick={() => toggle(chip.id)}>
-          {chip.swatch && <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': chip.swatch } as CSSProperties} />}
-          {chip.label}
+          {chip.provider && resolveProvider(chip.provider)
+            ? <ProviderName provider={chip.provider}>{chip.label}</ProviderName>
+            : <>{chip.swatch && <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': chip.swatch } as CSSProperties} />}{chip.label}</>}
           {chip.counters?.slice(0, MAX_COUNTERS).map((counter) => (
             <span key={counter.text} className="cortex-chip-bar__counter" data-tone={counter.tone}>{counter.text}</span>
           ))}

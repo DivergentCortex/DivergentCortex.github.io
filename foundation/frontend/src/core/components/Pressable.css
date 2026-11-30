@@ -1,0 +1,2 @@
+.cortex-pressable { cursor: pointer; }
+.cortex-pressable:disabled { cursor: default; }

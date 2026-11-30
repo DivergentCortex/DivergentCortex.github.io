@@ -1,0 +1,720 @@
+{
+  "capture": {
+    "stage": "illustrative",
+    "complete": true,
+    "service_version": "2026.11.29.0001",
+    "run": "20261129T233000Z",
+    "sampled_at": "2026-11-29T23:30:00Z",
+    "window": "15m"
+  },
+  "requests": {
+    "summary": "/api/telemetry/summary",
+    "runtimes": "/api/telemetry/runtimes",
+    "cpu": "/api/telemetry/cpu",
+    "cpu_threads": "/api/telemetry/cpu/threads",
+    "gpu": "/api/telemetry/gpu",
+    "vram": "/api/telemetry/vram",
+    "vram_processes": "/api/telemetry/vram/processes?limit=5",
+    "memory": "/api/telemetry/memory",
+    "memory_processes": "/api/telemetry/processes?sort=rss&limit=5",
+    "bottleneck": "/api/telemetry/bottleneck",
+    "history": "/api/telemetry/history?metric=vram_mb,gpu_temp_c,power_w,cpu_percent&window=15m"
+  },
+  "summary": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "model_loaded": null,
+        "model_provider": null,
+        "tokens_per_second": null,
+        "tokens_per_second_value_state": "missing",
+        "vram_used_gb": 8.1,
+        "vram_total_gb": 16.0,
+        "vram_used_percent": 50.6,
+        "vram_value_state": "good",
+        "gpu_temp_c": 40,
+        "gpu_temp_value_state": "good",
+        "sampled_at": "2026-11-29T23:30:00Z",
+        "sample_age_seconds": 4,
+        "sample_age_value_state": "good"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "runtimes": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "runtime": "ollama",
+        "model_provider": "ollama",
+        "runtime_state": "online",
+        "runtime_value_state": "good",
+        "models_loaded": 0,
+        "detail": "listening, no model resident"
+      },
+      {
+        "runtime": "llama.cpp",
+        "model_provider": "llama",
+        "runtime_state": "offline",
+        "runtime_value_state": "critical",
+        "models_loaded": 0,
+        "detail": "llama-server is not listening"
+      }
+    ],
+    "returned": 2,
+    "available": 2,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "cpu": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "cpu_threads": 24,
+        "util_percent": 26.3,
+        "util_value_state": "good",
+        "clock_ghz": 5.2,
+        "clock_value_state": "info",
+        "load_1m": 7.3,
+        "load_5m": 7.9,
+        "load_15m": 8.6,
+        "load_value_state": "good"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "cpu_threads": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "thread_index": 0,
+        "util_percent": 21.0,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 1,
+        "util_percent": 14.0,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 2,
+        "util_percent": 34.0,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 3,
+        "util_percent": 10.9,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 4,
+        "util_percent": 29.4,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 5,
+        "util_percent": 22.6,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 6,
+        "util_percent": 10.3,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 7,
+        "util_percent": 28.3,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 8,
+        "util_percent": 9.5,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 9,
+        "util_percent": 25.3,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 10,
+        "util_percent": 10.8,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 11,
+        "util_percent": 11.6,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 12,
+        "util_percent": 25.0,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 13,
+        "util_percent": 41.1,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 14,
+        "util_percent": 13.0,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 15,
+        "util_percent": 16.9,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 16,
+        "util_percent": 33.1,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 17,
+        "util_percent": 45.9,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 18,
+        "util_percent": 31.1,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 19,
+        "util_percent": 23.9,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 20,
+        "util_percent": 47.1,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 21,
+        "util_percent": 9.9,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 22,
+        "util_percent": 42.3,
+        "util_value_state": "good"
+      },
+      {
+        "thread_index": 23,
+        "util_percent": 19.6,
+        "util_value_state": "good"
+      }
+    ],
+    "returned": 24,
+    "available": 24,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "gpu": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "gpu_model": "RTX 4080 SUPER",
+        "sm_util_percent": 28,
+        "sm_util_value_state": "good",
+        "mem_ctrl_percent": 4,
+        "mem_ctrl_value_state": "good",
+        "encoder_percent": 0,
+        "encoder_value_state": "good",
+        "decoder_percent": 0,
+        "decoder_value_state": "good",
+        "sm_clock_mhz": 210,
+        "mem_clock_mhz": 405,
+        "clock_value_state": "info",
+        "temp_c": 40,
+        "temp_value_state": "good",
+        "fan_percent": 0,
+        "fan_value_state": "info",
+        "power_w": 21,
+        "power_limit_w": 320,
+        "power_percent": 6.6,
+        "power_value_state": "good",
+        "pcie_gen": 4,
+        "pcie_width": 16,
+        "pcie_link_value_state": "good",
+        "throttle_reason": "none",
+        "throttle_value_state": "good",
+        "pcie_tx_kbps": 5859,
+        "pcie_rx_kbps": 216357,
+        "pcie_bw_percent": 0.7,
+        "pcie_bw_value_state": "good"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "vram": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "vram_total_gb": 16.0,
+        "vram_used_gb": 8.1,
+        "vram_free_gb": 7.9,
+        "vram_used_percent": 50.6,
+        "vram_value_state": "good"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "vram_processes": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "process_name": "whisper-dictation",
+        "vram_mb": 5120,
+        "vram_share_percent": 63.2
+      },
+      {
+        "process_name": "whisper-revise",
+        "vram_mb": 1150,
+        "vram_share_percent": 14.2
+      },
+      {
+        "process_name": "Xorg",
+        "vram_mb": 830,
+        "vram_share_percent": 10.2
+      },
+      {
+        "process_name": "gnome-shell",
+        "vram_mb": 82,
+        "vram_share_percent": 1.0
+      },
+      {
+        "process_name": "other processes",
+        "vram_mb": 918,
+        "vram_share_percent": 11.4
+      }
+    ],
+    "returned": 5,
+    "available": 5,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "memory": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "mem_total_gb": 124.0,
+        "mem_used_gb": 49.3,
+        "mem_cached_gb": 63.7,
+        "mem_buffers_gb": 3.2,
+        "mem_available_gb": 73.3,
+        "mem_used_percent": 39.8,
+        "mem_value_state": "good",
+        "swap_total_gb": 64.0,
+        "swap_used_gb": 32.4,
+        "swap_used_percent": 50.6,
+        "swap_value_state": "critical"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "memory_processes": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "process_name": "gnome-keyring-daemon",
+        "rss_mb": 3968,
+        "rss_relative_percent": 100.0,
+        "rss_value_state": "warning"
+      },
+      {
+        "process_name": "code-insiders",
+        "rss_mb": 3288,
+        "rss_relative_percent": 82.9,
+        "rss_value_state": "good"
+      },
+      {
+        "process_name": "palimpsest-indexer",
+        "rss_mb": 3052,
+        "rss_relative_percent": 76.9,
+        "rss_value_state": "good"
+      },
+      {
+        "process_name": "chrome (isolated web content)",
+        "rss_mb": 2854,
+        "rss_relative_percent": 71.9,
+        "rss_value_state": "good"
+      },
+      {
+        "process_name": "chrome",
+        "rss_mb": 2030,
+        "rss_relative_percent": 51.2,
+        "rss_value_state": "good"
+      }
+    ],
+    "returned": 5,
+    "available": 5,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "bottleneck": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "bottleneck": "idle",
+        "bottleneck_value_state": "info",
+        "compute_percent": 28,
+        "compute_value_state": "good",
+        "mem_bw_percent": 4,
+        "mem_bw_value_state": "good",
+        "pcie_percent": 0,
+        "pcie_value_state": "good",
+        "cpu_percent": 26,
+        "cpu_value_state": "good"
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "history": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
+      {
+        "metric": "vram_mb",
+        "unit": "MB",
+        "sample_clocks": [
+          "23:15:00",
+          "23:15:30",
+          "23:16:00",
+          "23:16:30",
+          "23:17:00",
+          "23:17:30",
+          "23:18:00",
+          "23:18:30",
+          "23:19:00",
+          "23:19:30",
+          "23:20:00",
+          "23:20:30",
+          "23:21:00",
+          "23:21:30",
+          "23:22:00",
+          "23:22:30",
+          "23:23:00",
+          "23:23:30",
+          "23:24:00",
+          "23:24:30",
+          "23:25:00",
+          "23:25:30",
+          "23:26:00",
+          "23:26:30",
+          "23:27:00",
+          "23:27:30",
+          "23:28:00",
+          "23:28:30",
+          "23:29:00",
+          "23:29:30"
+        ],
+        "values": [
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8281,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221,
+          8221
+        ],
+        "latest_value": 8221,
+        "latest_value_state": "good"
+      },
+      {
+        "metric": "gpu_temp_c",
+        "unit": "\u00b0C",
+        "sample_clocks": [
+          "23:15:00",
+          "23:15:30",
+          "23:16:00",
+          "23:16:30",
+          "23:17:00",
+          "23:17:30",
+          "23:18:00",
+          "23:18:30",
+          "23:19:00",
+          "23:19:30",
+          "23:20:00",
+          "23:20:30",
+          "23:21:00",
+          "23:21:30",
+          "23:22:00",
+          "23:22:30",
+          "23:23:00",
+          "23:23:30",
+          "23:24:00",
+          "23:24:30",
+          "23:25:00",
+          "23:25:30",
+          "23:26:00",
+          "23:26:30",
+          "23:27:00",
+          "23:27:30",
+          "23:28:00",
+          "23:28:30",
+          "23:29:00",
+          "23:29:30"
+        ],
+        "values": [
+          39.6,
+          39.9,
+          40.5,
+          41.4,
+          40.8,
+          41.3,
+          41.3,
+          40.7,
+          40.6,
+          39.6,
+          39.2,
+          39.0,
+          39.3,
+          38.8,
+          38.6,
+          39.0,
+          39.0,
+          39.1,
+          40.0,
+          40.3,
+          40.1,
+          40.9,
+          41.1,
+          41.6,
+          41.5,
+          40.8,
+          41.4,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "latest_value": 40.0,
+        "latest_value_state": "good"
+      },
+      {
+        "metric": "power_w",
+        "unit": "W",
+        "sample_clocks": [
+          "23:15:00",
+          "23:15:30",
+          "23:16:00",
+          "23:16:30",
+          "23:17:00",
+          "23:17:30",
+          "23:18:00",
+          "23:18:30",
+          "23:19:00",
+          "23:19:30",
+          "23:20:00",
+          "23:20:30",
+          "23:21:00",
+          "23:21:30",
+          "23:22:00",
+          "23:22:30",
+          "23:23:00",
+          "23:23:30",
+          "23:24:00",
+          "23:24:30",
+          "23:25:00",
+          "23:25:30",
+          "23:26:00",
+          "23:26:30",
+          "23:27:00",
+          "23:27:30",
+          "23:28:00",
+          "23:28:30",
+          "23:29:00",
+          "23:29:30"
+        ],
+        "values": [
+          20.0,
+          21.6,
+          20.9,
+          23.2,
+          23.7,
+          23.2,
+          23.9,
+          21.9,
+          22.5,
+          21.6,
+          20.9,
+          19.9,
+          20.5,
+          20.5,
+          18.9,
+          19.6,
+          18.1,
+          20.4,
+          28.9,
+          22.6,
+          22.7,
+          21.7,
+          22.4,
+          23.5,
+          21.5,
+          22.7,
+          29.4,
+          20.7,
+          19.9,
+          21.3
+        ],
+        "latest_value": 21.3,
+        "latest_value_state": "good"
+      },
+      {
+        "metric": "cpu_percent",
+        "unit": "%",
+        "sample_clocks": [
+          "23:15:00",
+          "23:15:30",
+          "23:16:00",
+          "23:16:30",
+          "23:17:00",
+          "23:17:30",
+          "23:18:00",
+          "23:18:30",
+          "23:19:00",
+          "23:19:30",
+          "23:20:00",
+          "23:20:30",
+          "23:21:00",
+          "23:21:30",
+          "23:22:00",
+          "23:22:30",
+          "23:23:00",
+          "23:23:30",
+          "23:24:00",
+          "23:24:30",
+          "23:25:00",
+          "23:25:30",
+          "23:26:00",
+          "23:26:30",
+          "23:27:00",
+          "23:27:30",
+          "23:28:00",
+          "23:28:30",
+          "23:29:00",
+          "23:29:30"
+        ],
+        "values": [
+          23.3,
+          25.8,
+          28.4,
+          34.1,
+          26.7,
+          30.5,
+          31.1,
+          33.7,
+          32.0,
+          31.2,
+          24.0,
+          24.1,
+          22.6,
+          27.1,
+          27.6,
+          19.7,
+          20.5,
+          22.0,
+          23.2,
+          27.1,
+          29.4,
+          27.3,
+          25.5,
+          30.1,
+          29.6,
+          31.2,
+          34.3,
+          30.6,
+          27.5,
+          27.2
+        ],
+        "latest_value": 27.2,
+        "latest_value_state": "good"
+      }
+    ],
+    "returned": 4,
+    "available": 4,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "illustrative": {
+    "note": "Illustrative: hand-written readings shaped like the routes. Swap in use is set high to show a critical band; the rest is mostly healthy. Process names and PIDs are examples, not this machine's.",
+    "slices": [
+      "summary",
+      "runtimes",
+      "cpu",
+      "cpu_threads",
+      "gpu",
+      "vram",
+      "vram_processes",
+      "memory",
+      "memory_processes",
+      "bottleneck",
+      "history"
+    ]
+  }
+}

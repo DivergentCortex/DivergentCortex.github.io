@@ -1,0 +1,9 @@
+.cortex-breakdown { display: flex; flex: none; flex-direction: column; gap: var(--cortex-space-xs); }
+.cortex-breakdown__title { margin: 0; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: var(--cortex-tracking-label); text-transform: uppercase; color: var(--cortex-steel-bright); }
+.cortex-breakdown__note { margin: 0; font-size: var(--cortex-text-label); line-height: 1.5; color: var(--cortex-steel); }
+.cortex-breakdown__rows { display: flex; flex-direction: column; gap: var(--cortex-space-xs); margin: 0; padding: 0; list-style: none; }
+.cortex-breakdown [data-label='breakdown-row'] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--cortex-space-xs) var(--cortex-space-sm); width: 100%; }
+.cortex-breakdown__label { min-width: 0; color: var(--cortex-text-primary); overflow-wrap: anywhere; }
+.cortex-breakdown__value { font-variant-numeric: tabular-nums; color: var(--cortex-threshold-bloom); text-align: end; }
+.cortex-breakdown__detail { grid-column: 1 / -1; font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); color: var(--cortex-steel); overflow-wrap: anywhere; }
+.cortex-breakdown__meter { grid-column: 1 / -1; }

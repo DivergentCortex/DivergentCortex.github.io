@@ -2,7 +2,6 @@ import { Button } from '../../../../../foundation/frontend/src/core/components/B
 import { Input } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Well } from '../../../../../foundation/frontend/src/core/components/Surface'
-import '../styles/tasks.css'
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { readTaskAttention } from './readers/taskAttentionReader'
 import { readTaskFilterOptions } from './readers/taskFilterOptionsReader'
@@ -35,19 +34,19 @@ export function TaskFilters({ request, page, allShownTicked, onRequest, onTickSh
   const lanes = readTaskMatrix()?.board_lane_totals ?? null
   const attention = Object.entries(readTaskAttention().counts)
   return <>
-    <div className="synapse-tasks__filters">
+    <div className="cortex-task-view__filters">
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
-      <Well className="synapse-tasks__search" style={{ padding: '0 var(--cortex-space-sm)' }}>
-        <span aria-hidden="true" className="synapse-tasks__search-mark">⌕</span>
+      <Well className="cortex-task-view__search">
+        <span aria-hidden="true" className="cortex-task-view__search-mark">⌕</span>
         <Input id="synapse-task-search" compact value={request.query} onChange={event => onRequest({ ...request, query: event.target.value })} placeholder="#id, title or owner" aria-label="Search tasks" />
       </Well>
       <Button variant="quiet" size="small" onClick={onTickShown} title="Tick every task in this view">{allShownTicked ? 'untick shown' : 'tick shown'}</Button>
     </div>
-    <div className="synapse-tasks__totals" aria-label="Board lane totals and attention counts as served">
+    <div className="cortex-task-view__totals" aria-label="Board lane totals and attention counts as served">
       {lanes !== null && lanes.map(lane => <BoardLane key={lane.board_lane} lane={lane} />)}
       {lanes === null && <RecessedWell tone="quiet" title="Not supplied by this capture">Board lane totals · not reported</RecessedWell>}
       {attention.map(([name, value]) => <ServedTotal key={name} name={name.replaceAll('_', ' ')} value={value} warn={attentionCounts.has(name)} />)}
-      {page !== null && <span className="synapse-tasks__served">Captured page {page.page} · {page.page_size} per page · {page.total} matching</span>}
+      {page !== null && <span className="cortex-task-view__served">Captured page {page.page} · {page.page_size} per page · {page.total} matching</span>}
     </div>
   </>
 }

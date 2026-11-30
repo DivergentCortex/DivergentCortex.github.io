@@ -11,6 +11,7 @@
 .cortex-backdrop[data-light='frost'] { --backdrop-light: var(--cortex-door-light-frost); }
 .cortex-backdrop[data-light='verdant'] { --backdrop-light: var(--cortex-door-light-verdant); }
 .cortex-backdrop[data-light='sodium'] { --backdrop-light: var(--cortex-door-light-sodium); }
+.cortex-backdrop[data-light='nebula'] { --backdrop-light: var(--cortex-door-light-nebula); }
 
 .cortex-backdrop__atmosphere {
   position: absolute;
@@ -54,4 +55,8 @@
 @media (prefers-contrast: more), (forced-colors: active) {
   .cortex-backdrop > * { display: none; }
   .cortex-backdrop[data-dim]::after { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cortex-backdrop__fog { transition: none; }
 }

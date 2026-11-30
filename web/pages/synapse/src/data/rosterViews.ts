@@ -4,7 +4,7 @@ import { capturedSlice, type SynapseCaptures } from './slices'
 
 /** One supplied roster response for one set of request parameters, with the project groups the response carries. */
 export interface RosterGroup { project_path: string; display_name: string | null; items: readonly AgentRow[] }
-export interface RosterView { ok: boolean; groups: readonly RosterGroup[]; returned: number; available?: number; complete: boolean; continuation?: number | null }
+export interface RosterView { ok: boolean; groups: readonly RosterGroup[]; returned: number; available?: number; complete: boolean; continuation?: number | null; captured_at_local?: string | null; captured_age_seconds?: number | null }
 export type RosterViews = Readonly<Record<string, RosterView>>
 
 /** The capture key for a roster call: its request parameters, in a fixed order. */
@@ -13,7 +13,7 @@ export function rosterViewKey(activity: string, project_path: string | null): st
 }
 
 /** The captured roster read: Synapse answered with online seats only (`only_online=true`). */
-export interface OnlineRoster { ok: boolean; items: readonly AgentRow[]; returned?: number; available?: number; complete: boolean }
+export interface OnlineRoster { ok: boolean; items: readonly AgentRow[]; returned?: number; available?: number; complete: boolean; captured_at_local?: string | null; captured_age_seconds?: number | null }
 
 /** One served roster response for one project, with the served counts of its seats per activity group. */
 export interface ProjectRoster extends OnlineRoster { group_counts?: readonly { activity_group: string; count: number }[] }
@@ -32,28 +32,28 @@ export function readWorkingByProject(captures: SynapseCaptures): RosterByProject
 }
 
 /**
- * The roster responses Fleet and the lanes read, keyed by request parameters. A served `roster_views` is used as served;
- * otherwise each served per-project roster is keyed as that project's `all` response and each served per-project working
- * roster as its `working` response, both exactly as served.
+ * The roster responses Fleet and the lanes read, keyed by request parameters. Each served per-project roster is keyed as
+ * that project's `all` response and each served per-project working roster as its `working` response, both exactly as
+ * served. A served `roster_views` entry is used as served and takes its key over either.
  */
 export function readRosterViews(captures: SynapseCaptures): RosterViews {
-  const served = (captures.agents as Record<string, unknown>).roster_views
-  if (served !== undefined && served !== null && typeof served === 'object') return served as RosterViews
+  const raw = (captures.agents as Record<string, unknown>).roster_views
+  const served = raw !== undefined && raw !== null && typeof raw === 'object' ? raw as RosterViews : {}
   const list = (captures.projects as Record<string, unknown>).list as { projects?: readonly { project_path: string; display_name: string | null }[] } | undefined
   const names = new Map((list?.projects ?? []).map(project => [project.project_path, project.display_name] as const))
   const views: Record<string, RosterView> = {}
   for (const [project_path, response] of Object.entries(readRosterByProject(captures) ?? {})) {
     const display_name = names.get(project_path) ?? null
     if (response.returned !== undefined) {
-      views[rosterViewKey('all', project_path)] = { ok: response.ok, groups: [{ project_path, display_name, items: response.items }], returned: response.returned, available: response.available, complete: response.complete }
+      views[rosterViewKey('all', project_path)] = { ok: response.ok, groups: [{ project_path, display_name, items: response.items }], returned: response.returned, available: response.available, complete: response.complete, captured_at_local: response.captured_at_local, captured_age_seconds: response.captured_age_seconds }
     }
   }
   for (const [project_path, response] of Object.entries(readWorkingByProject(captures) ?? {})) {
     if (response.returned !== undefined) {
-      views[rosterViewKey('working', project_path)] = { ok: response.ok, groups: [{ project_path, display_name: names.get(project_path) ?? null, items: response.items }], returned: response.returned, available: response.available, complete: response.complete }
+      views[rosterViewKey('working', project_path)] = { ok: response.ok, groups: [{ project_path, display_name: names.get(project_path) ?? null, items: response.items }], returned: response.returned, available: response.available, complete: response.complete, captured_at_local: response.captured_at_local, captured_age_seconds: response.captured_age_seconds }
     }
   }
-  return views
+  return { ...views, ...served }
 }
 
 export function readOnlineRoster(captures: SynapseCaptures): OnlineRoster {

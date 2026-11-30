@@ -1,3 +1,4 @@
+import type { ValueState } from '@/core/components/StateValue'
 import type { ReactNode } from 'react'
 import type { PreparedPoint } from '@/core/charts/shared/chartTypes'
 
@@ -12,10 +13,17 @@ export interface CaptureEnvelope<T = Record<string, unknown>> {
   offset?: number | null
   complete?: boolean | null
   next_offset?: number | null
+  /** The served first date of a time series' data; a chart drawn from this envelope starts there. */
+  range_start_local_date?: string | null
   error?: { code?: string; message?: string }
 }
 
 export interface HealthCapture {
+  /** Served bands for the System summary lights. Illustrative in the fixture until api.health serves them. */
+  engine_value_state?: string | null
+  open_alerts_value_state?: string | null
+  database_value_state?: string | null
+  adapters_value_state?: string | null
   ok?: boolean
   database?: string | null
   now?: string | null
@@ -296,6 +304,9 @@ export interface QuotaLimitRow {
   observation_age_minutes?: number | null
   is_observation_stale?: boolean | null
   state?: string | null
+  /** The served band of used_percent: good, warning, critical or missing. */
+  value_state?: string | null
+  is_primary_bucket?: boolean | null
 }
 
 export interface ProviderUsageEnvelope extends CaptureEnvelope<ProviderUsageRow> {
@@ -344,12 +355,96 @@ export interface IngestFailureRow {
   reason?: string | null
 }
 
+/** One row of api.sweeps_summary: one source and sweep kind, with its last 24 hours. */
+export interface SweepSummaryRow {
+  source?: string | null
+  kind?: string | null
+  sweeps_total?: number | null
+  sweeps_24h?: number | null
+  completed_24h?: number | null
+  completed_with_failures_24h?: number | null
+  failed_24h?: number | null
+  active_now?: number | null
+  stalled_now?: number | null
+  rows_inserted_24h?: number | null
+  files_failed_24h?: number | null
+  last_started_at?: string | null
+  last_outcome?: string | null
+  last_sweep_state?: string | null
+  last_trigger?: string | null
+  last_progress_age_seconds?: number | null
+}
+
+/** One row of api.ingest_failures_summary: one source and failure reason, with the path removed from the reason. */
+export interface IngestFailureSummaryRow {
+  source?: string | null
+  reason_kind?: string | null
+  failures_total?: number | null
+  failures_24h?: number | null
+  files_affected?: number | null
+  first_failed_at?: string | null
+  last_failed_at?: string | null
+  reason_pattern?: string | null
+  failures_24h_value_state?: string | null
+  last_failed_age_seconds?: number | null
+}
+
+/** One row of api.audit_session_agent_binding: sessions for one provider, binding state and method. */
+export interface AuditBindingRow {
+  provider?: string | null
+  binding_state?: string | null
+  binding_method?: string | null
+  is_linked?: boolean | null
+  sessions?: number | null
+  sessions_with_disagreement?: number | null
+  newest_observed_at?: string | null
+}
+
+/** The one row of api.audit_session_agent_binding_totals. */
+export interface AuditBindingTotalsRow {
+  sessions_total?: number | null
+  linked_sessions?: number | null
+  bound_sessions?: number | null
+  reconstructed_sessions?: number | null
+  unresolved_sessions?: number | null
+  sessions_with_disagreement?: number | null
+  linked_share?: string | null
+  newest_observed_at?: string | null
+}
+
+/** One row of api.audit_title_coverage: one corpus source. */
+export interface AuditTitleCoverageRow {
+  source?: string | null
+  source_supplies_titles?: boolean | null
+  conversations?: number | null
+  titled_conversations?: number | null
+  untitled_conversations?: number | null
+  titled_share?: string | null
+  lifecycle_state?: string | null
+  titled_share_value_state?: string | null
+  newest_observed_at?: string | null
+}
+
+/** The one row of api.audit_subagent_metadata. */
+export interface AuditSubagentRow {
+  cohort_sessions?: number | null
+  subagent_sessions?: number | null
+  named_subagent_sessions?: number | null
+  unnamed_subagent_sessions?: number | null
+  excluded_non_subagent_sessions?: number | null
+  unclassified_sessions?: number | null
+  is_classification_complete?: boolean | null
+  uncovered_subagent_sessions?: number | null
+  newest_sampled_at?: string | null
+}
+
 export interface EngineCommandRow {
   command_id?: number | null
   command?: string | null
   source?: string | null
   command_state?: string | null
   requested_at?: string | null
+  finished_at?: string | null
   rows_inserted?: number | null
 }
 
@@ -357,12 +452,17 @@ export interface ClaudeLiveLimitRow {
   sampled_at_local?: string | null
   sampled_age_seconds?: number | null
   five_hour_used_percentage?: number | null
+  /** Served bands of the two used percentages. */
+  five_hour_value_state?: string | null
+  seven_day_value_state?: string | null
   five_hour_resets_at_local?: string | null
   seven_day_used_percentage?: number | null
   seven_day_resets_at_local?: string | null
 }
 
 export interface CortexSessionRow {
+  /** Served by api.corpus_cortex_sessions once the backend adds it; absent today. */
+  title?: string | null
   file_path?: string | null
   file_generation_id?: number | null
   file_session_id?: string | null
@@ -390,6 +490,11 @@ export interface CortexSessionRow {
 
 export interface AdapterStatusRow {
   source: string
+  /** The served band of percent_done: good, warning, critical or missing. */
+  value_state?: string | null
+  /** Served: active, or legacy for a retired one-time source shown under Legacy imports. */
+  lifecycle_state?: string | null
+  last_ingest_at?: string | null
   kind: string
   engine_state?: string | null
   engine_run_id?: number | null
@@ -407,6 +512,10 @@ export interface AdapterStatusRow {
   current_file_path?: string | null
   adapter_state?: string | null
   freshness?: string | null
+  freshness_value_state?: string | null
+  last_error_state?: string | null
+  last_error_value_state?: string | null
+  last_failure_age_seconds?: number | null
 }
 
 export interface ComponentHealthRow {
@@ -493,6 +602,8 @@ export interface AgentActivityByAgentRow {
   last_activity_at?: string | null
   last_activity_local?: string | null
   source_window_rows?: number | null
+  /** Served activity word for the row: active, or idle when the agent made no calls in the window. */
+  activity_state?: string | null
 }
 
 export interface CapForensicsDailyRow {
@@ -524,6 +635,9 @@ export interface CapForensicsDailyRow {
   comparison_direction?: string | null
   week_comparison_ready_day_count?: number | null
   coverage_state?: string | null
+  anthropic_week_percent_end_value_state?: string | null
+  anthropic_week_percent_gain_value_state?: string | null
+  comparison_direction_value_state?: string | null
 }
 
 export interface CapForensicsWeeklyRow {
@@ -592,6 +706,9 @@ export interface CodexLiveLimitRow {
   sampled_age_seconds?: number | null
   rate_limit_plan_type?: string | null
   rate_limit_primary_used_percent?: number | null
+  /** Served bands of the two used percentages. */
+  rate_limit_primary_value_state?: string | null
+  rate_limit_secondary_value_state?: string | null
   rate_limit_primary_resets_at_local?: string | null
   rate_limit_secondary_used_percent?: number | null
   rate_limit_secondary_resets_at_local?: string | null
@@ -613,6 +730,10 @@ export interface PreparedSeriesCapture {
 
 export interface ModalCell {
   t: string
+  /** A served provider or collector name: the cell prints in its identity colour beside its animated mark. */
+  provider?: string | null
+  /** The served name behind a display label, shown on hover. */
+  tip?: string
   color: string
   align: 'left' | 'right' | 'center'
   bg: string
@@ -668,6 +789,8 @@ export interface ChartOrModalSpec {
   help: string
   harness: string
   range?: string
+  /** The served first date of a time chart's data; see the Foundation ChartSpec. */
+  rangeStart?: string | null
   height?: string
   stack?: boolean
   max?: number
@@ -708,6 +831,8 @@ export interface TileItem {
   coverage?: string
   status?: { label: string; tone: string }
   value: string
+  /** The served band of the reading, drawn by Foundation StateValue. */
+  valueState?: ValueState
   note: string
   help: string
   example: boolean
@@ -718,10 +843,31 @@ export interface TileItem {
   wide?: boolean
   /** A Foundation chart harness plot, replacing the page canvas for this tile. */
   plot?: ReactNode
-  nums: Array<{ label: string; value: string; color: string; stripe: string }>
+  nums: Array<{ label: string; value: string; color: string; stripe: string; provider?: string | null }>
+  /** Rows the capture holds behind the figures, when the card shows fewer than that; the card says so and opens the rest. */
+  numsTotal?: number | null
   /** The served explanation of a tile's row, drawn as a Foundation well under its chart. */
   servedNote?: { label: string; value: string }
+  /** A read the capture does not supply: the route and the reason, shown in the unserved notice in place of the reading. */
+  unserved?: string
   spec: ChartOrModalSpec
   onInfo: () => void
   onOpen: () => void
+}
+
+/** One adapter's on-demand import record (api.import_runs): what it supports and how its last run went. */
+export interface ImportRunRow {
+  source: string
+  kind?: string | null
+  lifecycle_state?: string | null
+  supports_on_demand_import?: boolean | null
+  scheduled_ingest?: boolean | null
+  last_run_started_at?: string | null
+  last_run_finished_at?: string | null
+  last_run_state?: string | null
+  records_imported?: number | null
+  records_skipped_duplicate?: number | null
+  errors?: number | null
+  last_error?: string | null
+  value_state?: string | null
 }

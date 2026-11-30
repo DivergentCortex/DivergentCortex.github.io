@@ -355,7 +355,7 @@
     "checked_against": null,
     "caveats": [
       "Codex plan type disagrees between sources (API.md).",
-      "Claude session row not reported since Oct 31."
+      "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time. An earlier note said the session row went unreported after Oct 31; whether that gap still exists is open with the backend owner."
     ]
   },
   "live": {
@@ -953,8 +953,7 @@
     "view_file": "views/usage/60_claude_monitoring.sql",
     "checked_against": null,
     "caveats": [
-      "claude-alerts times out (EXPLAIN plan in scripts/palimpsest-explain/), so only token-check alerts have a sample.",
-      "Field list for claude-alerts is from INDEX.md, not a sample."
+      "The claude-alerts sample is the capture in config/cli.json under alerts.claude."
     ]
   },
   "tokenAlerts": {
@@ -989,40 +988,38 @@
     "view_file": "views/usage/80_token_checks.sql",
     "checked_against": null
   },
-  "sys_node": {
+  "sys_adapters": {
     "kind": "series",
-    "plain": "Engine run {run_id} started {started_at}. It is {engine_state} after {sweeps:count} sweeps.",
-    "source_line": "One row per engine run, newest first.",
+    "plain": "{adapters_failing:count} adapters failing, {adapters_processing:count} processing, {adapters_unavailable:count} unavailable.",
+    "source_line": "The adapter counts on the health read.",
     "request": {
-      "route": "engine-runs",
+      "route": "health",
       "params": {}
     },
     "freshness": null,
     "columns": [
       {
-        "field": "run_id",
-        "label": "run"
-      },
-      {
-        "field": "engine_state",
-        "label": "state"
-      },
-      {
-        "field": "started_at",
-        "label": "started"
-      },
-      {
-        "field": "engine_version",
-        "label": "version"
-      },
-      {
-        "field": "sweeps",
-        "label": "sweeps",
+        "field": "adapters_failing",
+        "label": "failing",
         "format": "count"
+      },
+      {
+        "field": "adapters_processing",
+        "label": "processing",
+        "format": "count"
+      },
+      {
+        "field": "adapters_unavailable",
+        "label": "unavailable",
+        "format": "count"
+      },
+      {
+        "field": "adapters_value_state",
+        "label": "light"
       }
     ],
-    "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
-    "view": "api.engine_runs",
+    "formula": "No calculation. The counts and adapters_value_state, the band the light takes, are set in the view.",
+    "view": "api.health",
     "view_file": "views/ops/20_operations.sql",
     "checked_against": null
   },
@@ -1047,6 +1044,103 @@
     "dbTables": "Row counts per table in the Palimpsest database."
   },
   "$showcase_cards": {
+    "legacy": {
+      "title": "Legacy imports",
+      "status": "illustrative",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status, api.audit_title_coverage",
+      "shows": "Retired one-time sources (Perplexity and the retired Cortex readers). Their records stay searchable in Archive; this section shows how many of their conversations carry titles.",
+      "read": "Retired is a neutral state, not a failure. The reading is titled conversations; the well beside it gives the total, or says the source supplies no titles.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "lifecycle_state",
+          "meaning": "active / legacy (served)"
+        },
+        {
+          "name": "last_ingest_at",
+          "meaning": "last time records came in"
+        },
+        {
+          "name": "titled_conversations",
+          "meaning": "conversations with a served title"
+        },
+        {
+          "name": "conversations",
+          "meaning": ""
+        },
+        {
+          "name": "source_supplies_titles",
+          "meaning": ""
+        }
+      ],
+      "formula": "None on this site. The views decide which sources are legacy.",
+      "filters": "lifecycle_state = legacy.",
+      "freshness": "As captured.",
+      "caveats": [
+        "lifecycle_state and titled_share_value_state are illustrative stand-ins; the backend does not serve them yet."
+      ],
+      "sql_file": "views/ops/20_operations.sql",
+      "wired": true
+    },
+    "runImport": {
+      "title": "Run import",
+      "status": "illustrative",
+      "route": "import-runs",
+      "sql_view": "api.import_runs",
+      "shows": "Adapters that support an on-demand, one-time import, with their last run, records imported, duplicates skipped and errors.",
+      "read": "Pick an adapter to see its last run. Scheduled ingest stays off for these sources; a rerun of the same export skips records already imported.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "supports_on_demand_import",
+          "meaning": ""
+        },
+        {
+          "name": "scheduled_ingest",
+          "meaning": "stays off"
+        },
+        {
+          "name": "last_run_finished_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_run_state",
+          "meaning": ""
+        },
+        {
+          "name": "records_imported",
+          "meaning": ""
+        },
+        {
+          "name": "records_skipped_duplicate",
+          "meaning": "rerun of the same export"
+        },
+        {
+          "name": "errors",
+          "meaning": ""
+        },
+        {
+          "name": "last_error",
+          "meaning": ""
+        }
+      ],
+      "formula": "None on this site.",
+      "filters": "supports_on_demand_import = true.",
+      "freshness": "As captured.",
+      "caveats": [
+        "The whole import-runs route is an illustrative stand-in; the backend does not serve it yet.",
+        "Run import is not wired on this site: the showcase reads captured data and starts nothing. Imports start from Palimpsest itself."
+      ],
+      "sql_file": "",
+      "wired": false
+    },
     "range": {
       "title": "Date range",
       "status": "proposed",
@@ -1709,37 +1803,57 @@
       "title": "Provider quota buckets",
       "status": "live",
       "route": "provider-usage-latest",
-      "sql_view": "api.provider_usage_latest_buckets, api.claude_usage_latest, api.provider_quota_limits",
-      "shows": "The latest quota reading for each provider bucket: how much is used and when it resets.",
-      "read": "Fill = used_percent. Red = is_capped. A stale seal = captured_age_seconds above the cadence.",
+      "sql_view": "api.provider_quota_limits",
+      "shows": "Each provider's primary quota bucket: how much is used, its served state and when it resets. The other buckets open from the card.",
+      "read": "Fill = used_percent. Colour = value_state, the band the view serves. A stale seal = is_observation_stale.",
       "fields": [
         {
           "name": "provider",
           "meaning": ""
         },
         {
-          "name": "bucket_name",
-          "meaning": "quota bucket"
+          "name": "source",
+          "meaning": "collector that read it"
+        },
+        {
+          "name": "bucket_key",
+          "meaning": "bucket"
+        },
+        {
+          "name": "bucket_display_name",
+          "meaning": "bucket shown on the card"
         },
         {
           "name": "used_percent",
           "meaning": "percent used"
         },
         {
+          "name": "value_state",
+          "meaning": "served band"
+        },
+        {
+          "name": "state",
+          "meaning": ""
+        },
+        {
           "name": "resets_at_local",
           "meaning": "when it resets"
         },
         {
-          "name": "captured_age_seconds",
+          "name": "observation_age_minutes",
           "meaning": "age of the reading"
+        },
+        {
+          "name": "is_primary_bucket",
+          "meaning": "the bucket the card shows"
         }
       ],
       "formula": "used_percent and is_capped are derived in SQL (usage.quota_latest).",
       "filters": "None.",
-      "freshness": "captured_age_seconds on each row.",
+      "freshness": "observation_age_minutes on each row.",
       "caveats": [
         "Codex plan type disagrees between sources (API.md).",
-        "Claude session row not reported since Oct 31."
+        "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time. An earlier note said the session row went unreported after Oct 31; whether that gap still exists is open with the backend owner."
       ],
       "sql_file": "views/usage/40_provider_usage_latest.sql",
       "wired": true
@@ -1921,48 +2035,71 @@
       "title": "Sweeps",
       "status": "live",
       "wired": true,
-      "route": "sweeps",
-      "sql_view": "api.sweeps",
+      "route": "sweeps-summary",
+      "sql_view": "api.sweeps_summary",
       "shows": "Recent sweeps, engine commands, ingest failures and source file changes: the evidence that ingestion ran and what it did.",
-      "read": "Each tile opens its list. A failed sweep or orphaned command turns its tile amber or red (the state comes from the server).",
+      "read": "The Sweeps tile reads one row per source and sweep kind: the last sweep's state and the sweeps, failures, stalls and rows of the last 24 hours. A failed state turns its row red; the state comes from the server.",
       "fields": [
         {
           "name": "source",
           "meaning": ""
         },
         {
-          "name": "trigger",
-          "meaning": "what started it"
-        },
-        {
-          "name": "sweep_state",
+          "name": "kind",
           "meaning": ""
         },
         {
-          "name": "files_done",
+          "name": "sweeps_total",
           "meaning": ""
         },
         {
-          "name": "rows_inserted",
+          "name": "sweeps_24h",
           "meaning": ""
         },
         {
-          "name": "files_failed",
+          "name": "completed_24h",
           "meaning": ""
         },
         {
-          "name": "duration_seconds",
+          "name": "failed_24h",
+          "meaning": ""
+        },
+        {
+          "name": "active_now",
+          "meaning": ""
+        },
+        {
+          "name": "stalled_now",
+          "meaning": ""
+        },
+        {
+          "name": "rows_inserted_24h",
+          "meaning": ""
+        },
+        {
+          "name": "files_failed_24h",
+          "meaning": ""
+        },
+        {
+          "name": "last_started_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_sweep_state",
+          "meaning": ""
+        },
+        {
+          "name": "last_trigger",
           "meaning": ""
         }
       ],
-      "formula": "Also api.engine_commands, api.ingest_failures, api.source_file_changes and api.source_keys from the same file.",
-      "filters": "Newest first; limit/offset paging.",
-      "freshness": "progress_at / finished_at of the newest sweep.",
+      "formula": "Counted in SQL, one row per source and kind. Also api.engine_commands, api.ingest_failures_summary, api.collector_status from the same file.",
+      "filters": "None. Last 24 hours, counted in SQL.",
+      "freshness": "last_started_at per row.",
       "caveats": [
-        "Also reads engine-commands, ingest-failures, source-file-changes and source-keys; each tile's dialog will name its own route once wired.",
-        "Mockup tiles still show placeholder counts."
+        "The raw api.sweeps rows stay in operations.json for the sweeps count tile."
       ],
-      "sql_file": "views/ops/20_operations.sql"
+      "sql_file": null
     },
     "alerts": {
       "title": "Claude alerts",
@@ -2112,123 +2249,154 @@
       "wired": true
     },
     "audit_attr": {
-      "title": "Project attribution",
+      "title": "Session-to-agent binding",
       "status": "live",
-      "wired": false,
-      "route": "agent-sessions",
-      "sql_view": "api.agent_sessions",
-      "shows": "How many conversations are filed under the wrong project, and how each conversation's project was decided.",
-      "read": "The big number is the problem count (green when 0). The bar splits conversations by how their project was found: agreed with the folder they ran in, ran from a git worktree, or fell back to the session's working directory.",
+      "wired": true,
+      "route": "audit-session-agent-binding-totals",
+      "sql_view": "api.audit_session_agent_binding_totals",
+      "shows": "How many sessions are linked to an agent, how each was linked, and how many remain unresolved.",
+      "read": "The big number is linked sessions out of all sessions. The wells give the unresolved count, bound and reconstructed sessions, and sessions where the two records disagree. The dialog lists every provider, binding state and binding method from api.audit_session_agent_binding.",
       "fields": [
         {
-          "name": "provider_session_id",
+          "name": "sessions_total",
           "meaning": ""
         },
         {
-          "name": "agent_id",
+          "name": "linked_sessions",
           "meaning": ""
         },
         {
-          "name": "provider",
+          "name": "bound_sessions",
           "meaning": ""
         },
         {
-          "name": "project_path",
+          "name": "reconstructed_sessions",
           "meaning": ""
         },
         {
-          "name": "project_slug",
+          "name": "unresolved_sessions",
           "meaning": ""
         },
         {
-          "name": "role",
+          "name": "sessions_with_disagreement",
           "meaning": ""
         },
         {
-          "name": "attribution_source",
+          "name": "linked_share",
           "meaning": ""
         },
         {
-          "name": "attribution_state",
-          "meaning": ""
-        },
-        {
-          "name": "attribution_basis",
-          "meaning": ""
-        },
-        {
-          "name": "attribution_confidence",
-          "meaning": ""
-        },
-        {
-          "name": "attribution_method",
+          "name": "newest_observed_at",
           "meaning": ""
         }
       ],
-      "formula": "One row per provider session: Synapse's record first (bound), then the transcript backfill (reconstructed, provider_only) with confidence and method.",
+      "formula": "Counted in SQL. api.audit_session_agent_binding_totals serves the totals row; api.audit_session_agent_binding serves one row per provider, binding_state and binding_method. The page shows the served values as given.",
       "filters": "None. Whole corpus.",
-      "freshness": "Newest observed_at / sampled_at in the route.",
+      "freshness": "newest_observed_at in the served row.",
       "caveats": [
-        "Rows are served (available 31,125). A count by attribution_state is not served; that still needs a view. Don't page through the rows to count."
+        "linked_share is served as a fraction and shown as served."
       ],
-      "sql_file": "views/agents/10_agent_sessions.sql"
+      "sql_file": null
     },
     "audit_titles": {
-      "title": "Title quality",
-      "status": "proposed",
-      "wired": false,
-      "route": "audit-session-titles",
-      "sql_view": null,
-      "shows": "How many sessions have a weak title the Archive would show badly.",
-      "read": "Amber number = weak fallback titles. The bar splits sessions by where their title came from: a strong title, the first command, or a fallback.",
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-      "filters": "None. Whole corpus.",
-      "freshness": "Newest observed_at / sampled_at in the route.",
-      "caveats": [
-        "What v7 serves today: nothing in v7 serves title quality. Open decision for the operator: Drop the card, or ask the v7 owner."
+      "title": "Title coverage",
+      "status": "live",
+      "wired": true,
+      "route": "audit-title-coverage",
+      "sql_view": "api.audit_title_coverage",
+      "shows": "How many sessions have a title and how many do not, for each corpus source. A source that supplies no titles is named as such.",
+      "read": "The big number is the number of corpus sources. Each well names a source with its untitled and total conversations; the dialog lists every source with titled_share as served.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "source_supplies_titles",
+          "meaning": ""
+        },
+        {
+          "name": "conversations",
+          "meaning": ""
+        },
+        {
+          "name": "titled_conversations",
+          "meaning": ""
+        },
+        {
+          "name": "untitled_conversations",
+          "meaning": ""
+        },
+        {
+          "name": "titled_share",
+          "meaning": ""
+        },
+        {
+          "name": "newest_observed_at",
+          "meaning": ""
+        }
       ],
-      "sql_file": null,
-      "reads_today": null,
-      "needs": "title_source (strong / command / fallback); sessions (count per title_source)"
+      "formula": "Counted in SQL, one row per corpus source.",
+      "filters": "None. Whole corpus.",
+      "freshness": "newest_observed_at per source.",
+      "caveats": [
+        "Whether titles need a quality check or a generated fallback is decided after they show in Archive."
+      ],
+      "sql_file": null
     },
     "audit_subagent": {
       "title": "Subagent metadata",
       "status": "live",
-      "wired": false,
-      "route": "claude-context-sessions",
-      "sql_view": "api.claude_context_sessions",
-      "shows": "How many subagent transcripts have no agent name recorded.",
-      "read": "Amber number = subagents with no agent name. The bar splits subagents into named and unnamed.",
+      "wired": true,
+      "route": "audit-subagent-metadata",
+      "sql_view": "api.audit_subagent_metadata",
+      "shows": "How many sampled Claude Code sessions are subagents, how many of those carry an agent name, and how many sessions are still unclassified.",
+      "read": "The big number is subagent sessions in the sampled cohort. The wells give unclassified sessions, whether classification is complete, and subagent sessions outside the sample.",
       "fields": [
         {
-          "name": "session_id",
+          "name": "cohort_sessions",
           "meaning": ""
         },
         {
-          "name": "agent_name",
+          "name": "subagent_sessions",
           "meaning": ""
         },
         {
-          "name": "agent_role",
+          "name": "named_subagent_sessions",
           "meaning": ""
         },
         {
-          "name": "attribution_state",
+          "name": "unnamed_subagent_sessions",
           "meaning": ""
         },
         {
-          "name": "agent_id",
+          "name": "excluded_non_subagent_sessions",
+          "meaning": ""
+        },
+        {
+          "name": "unclassified_sessions",
+          "meaning": ""
+        },
+        {
+          "name": "is_classification_complete",
+          "meaning": ""
+        },
+        {
+          "name": "uncovered_subagent_sessions",
+          "meaning": ""
+        },
+        {
+          "name": "newest_sampled_at",
           "meaning": ""
         }
       ],
-      "formula": "One row per Claude Code session with the agent from api.agent_sessions.",
+      "formula": "Counted in SQL over the sampled cohort. One served row.",
       "filters": "None. Whole corpus.",
-      "freshness": "Newest observed_at / sampled_at in the route.",
+      "freshness": "newest_sampled_at in the served row.",
       "caveats": [
-        "Rows are served. A count of subagents with no agent name is not served; that still needs a view."
+        "The backfill action is not wired and sends nothing."
       ],
-      "sql_file": "views/telemetry/10_claude_context.sql"
+      "sql_file": null
     },
     "audit_fresh": {
       "title": "Index freshness",
@@ -2454,7 +2622,7 @@
     },
     "sys_open_alerts": {
       "status": "live",
-      "wired": false,
+      "wired": true,
       "filters": "None. Whole corpus.",
       "title": "Open alerts",
       "route": "claude-alerts",
@@ -2481,8 +2649,8 @@
       "title": "Database",
       "route": "health",
       "sql_view": "api.health",
-      "shows": "Total database size and how many conversations it holds.",
-      "read": "Green while size is under the threshold the view sets.",
+      "shows": "The database's name, how many migrations are applied and the latest one, and how many generations are open.",
+      "read": "The light takes database_value_state, the band the view serves.",
       "fields": [
         {
           "name": "database",
@@ -2512,40 +2680,38 @@
       ],
       "sql_file": "views/ops/20_operations.sql"
     },
-    "sys_node": {
+    "sys_adapters": {
       "status": "live",
       "wired": true,
       "filters": "None. Whole corpus.",
-      "title": "Engine runs",
-      "route": "engine-runs",
-      "sql_view": "api.engine_runs",
-      "shows": "CPU and memory of the engine process.",
-      "read": "Green while load is under the threshold the view sets.",
+      "title": "Adapters",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "How many source adapters are failing, processing or unavailable right now. The Pipeline page lists each one.",
+      "read": "The light takes adapters_value_state, the band the view serves for the worst open adapter state.",
       "fields": [
         {
-          "name": "run_id",
-          "meaning": ""
+          "name": "adapters_failing",
+          "meaning": "adapters whose latest sweep failed"
         },
         {
-          "name": "engine_state",
-          "meaning": ""
+          "name": "adapters_processing",
+          "meaning": "adapters mid-sweep"
         },
         {
-          "name": "started_at",
-          "meaning": ""
+          "name": "adapters_unavailable",
+          "meaning": "adapters that did not report"
         },
         {
-          "name": "engine_version",
-          "meaning": ""
-        },
-        {
-          "name": "sweeps",
-          "meaning": ""
+          "name": "adapters_value_state",
+          "meaning": "the band the light takes"
         }
       ],
-      "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
-      "freshness": "heartbeat_age_seconds (engine-runs).",
-      "caveats": [],
+      "formula": "No calculation. The counts and their band are set in the view.",
+      "freshness": "Read on request.",
+      "caveats": [
+        "The fixture's band is illustrative until api.health serves adapters_value_state; it is on the backend list."
+      ],
       "sql_file": "views/ops/20_operations.sql"
     },
     "convs": {
@@ -2808,28 +2974,48 @@
       "title": "Ingest failures",
       "status": "live",
       "wired": true,
-      "route": "ingest-failures",
-      "sql_view": "api.ingest_failures",
-      "sql_file": "views/ops/20_operations.sql",
+      "route": "ingest-failures-summary",
+      "sql_view": "api.ingest_failures_summary",
+      "sql_file": null,
       "fields": [
         {
           "name": "source",
           "meaning": ""
         },
         {
-          "name": "failed_at",
+          "name": "reason_kind",
           "meaning": ""
         },
         {
-          "name": "reason",
+          "name": "failures_total",
+          "meaning": ""
+        },
+        {
+          "name": "failures_24h",
+          "meaning": ""
+        },
+        {
+          "name": "files_affected",
+          "meaning": ""
+        },
+        {
+          "name": "first_failed_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_failed_at",
+          "meaning": ""
+        },
+        {
+          "name": "reason_pattern",
           "meaning": ""
         }
       ],
-      "shows": "Ingest failures, as ingest-failures serves it.",
-      "read": "Values and states are as the route sends them. Colours map the state the server sends; the page decides none.",
-      "formula": "No calculation in the page. Any computed column is defined in views/ops/20_operations.sql (see its header).",
+      "shows": "Ingest failures grouped by source and reason, with file paths taken out of the reason.",
+      "read": "The big number is the number of source and reason rows. Each line gives total failures and failures in the last 24 hours.",
+      "formula": "Counted in SQL, one row per source and reason_kind.",
       "filters": "As requested in config/api.json for ingest-failures.",
-      "freshness": "See the route's own timestamp fields.",
+      "freshness": "last_failed_at per row.",
       "caveats": []
     },
     "tokenAlerts": {

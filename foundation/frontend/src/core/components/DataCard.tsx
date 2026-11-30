@@ -1,36 +1,30 @@
+import { StateValue, type ValueState } from './StateValue'
 import type { ComponentProps, ReactNode } from 'react'
-import { CircleHelp, Maximize2 } from 'lucide-react'
-import { Button } from './Button'
+import { HelpButton, OpenButton } from './CardButtons'
 import { RecessedWell } from './RecessedWell'
 import { Card } from './Surface'
-import { Tooltip } from './Tooltip'
 import './DataCard.css'
 
 interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
   title: string
   onInfo: () => void
-  onOpen: () => void
+  /** Opens the card's detail. Leave it out for a card with no detail view, and no expand button shows. */
+  onOpen?: () => void
+  /** A served provider, agent or collector name: the title takes its identity colour and animated mark. */
+  provider?: string | null
 }
 
-export function DataCard({ title, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
+export function DataCard({ title, provider, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
   return (
-    <Card {...section} title={title} aria-label={label ?? title} data-card-treatment="data" actions={<>
-      <Tooltip text={`About ${title}`}>
-        <Button compact iconOnly variant="quiet" aria-label={`About ${title}`} onClick={onInfo}>
-          <CircleHelp aria-hidden="true" />
-        </Button>
-      </Tooltip>
-      <Tooltip text={`Open ${title}`}>
-        <Button compact iconOnly variant="quiet" aria-label={`Open ${title}`} onClick={onOpen}>
-          <Maximize2 aria-hidden="true" />
-        </Button>
-      </Tooltip>
+    <Card {...section} title={title} provider={provider} aria-label={label ?? title} data-card-treatment="data" actions={<>
+      <HelpButton subject={title} onClick={onInfo} />
+      {onOpen && <OpenButton subject={title} onClick={onOpen} />}
     </>}>
       {children}
     </Card>
   )
 }
 
-export function DataCardReading({ children }: { children: ReactNode }) {
-  return <RecessedWell dataLabel="card-reading">{children}</RecessedWell>
+export function DataCardReading({ children, valueState }: { children: ReactNode; valueState?: ValueState }) {
+  return <RecessedWell dataLabel="card-reading">{valueState ? <StateValue state={valueState}>{children}</StateValue> : children}</RecessedWell>
 }

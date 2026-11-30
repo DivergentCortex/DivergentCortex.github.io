@@ -1,11 +1,13 @@
 import { useState, type CSSProperties } from 'react'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { showcasePageConfig } from '../data/showcaseData'
-import { projectColor } from '../threads/threadAppearance'
+import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readAgentPerformance } from './readers/agentPerformanceReader'
 import { EfficiencyHelp } from './EfficiencyHelp'
 import type { AgentPerformanceRow } from './types'
+import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 
 const columns = ['Agent', 'First-pass rate', 'Completed', 'Reviewed', 'First pass', 'Rework rounds', 'Avg. reviews', 'Avg. completion']
 const missing = '-'
@@ -20,9 +22,9 @@ function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onSho
   const tone = projectColor(row.project_name)
   return <article className="cortex-row cortex-metric-list__row" data-plain="" style={{ '--row-hue': tone } as CSSProperties}>
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-metric-list__values" style={gridColumns}>
-      <button type="button" className="cortex-chip-bar__chip" disabled={row.project_path === null} title={`Show this project's tasks: ${row.project_name ?? row.project_path ?? 'not reported'}`} onClick={() => row.project_path && onShowProject(row.project_path)}>
-        <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': tone } as CSSProperties} />{row.agent_persona ?? 'not reported'} · {row.model_provider ?? 'unknown'}
-      </button>
+      <Pressable className="cortex-chip-bar__chip" disabled={row.project_path === null} title={`Show this project's tasks: ${row.project_name ?? row.project_path ?? 'not reported'}`} onClick={() => row.project_path && onShowProject(row.project_path)}>
+        <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': tone } as CSSProperties} /><ProviderName provider={row.model_provider}>{row.agent_persona ?? 'not reported'} · {row.model_provider ?? 'unknown'}</ProviderName>
+      </Pressable>
       <Pill label={columns[1]} tone="violet" value={row.first_pass_rate_pct === null ? null : `${row.first_pass_rate_pct}%`} />
       <Pill label={columns[2]} tone="quiet" value={row.tasks_completed} />
       <Pill label={columns[3]} tone="quiet" value={row.reviewed_completed_tasks} />

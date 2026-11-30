@@ -2,14 +2,17 @@
   "capture": {
     "stage": "post_api",
     "complete": true,
-    "service_version": "2026.11.24.816",
-    "run": "20261125T065604Z",
+    "service_version": "2026.11.29.1212",
+    "run": "20261129T201732Z",
     "api": "http://127.0.0.1:7771",
-    "from": "2026-10-26",
-    "to": "2026-11-24"
+    "from": "2026-10-31",
+    "to": "2026-11-29"
+  },
+  "requests": {
+    "routes": "/api/routes"
   },
   "routes": {
-    "service_version": "2026.11.24.816",
+    "service_version": "2026.11.29.1212",
     "ok": true,
     "rows": [
       {
@@ -56,6 +59,18 @@
       {
         "method": "GET",
         "path": "/api/agent/activity-windows",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/binding-audit",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent/binding-audit/totals",
         "required": [],
         "variants": []
       },
@@ -138,6 +153,12 @@
       {
         "method": "GET",
         "path": "/api/claude/context-sessions",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/claude/context-subagent-audit",
         "required": [],
         "variants": []
       },
@@ -450,6 +471,12 @@
       },
       {
         "method": "GET",
+        "path": "/api/corpus/title-coverage",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/engine/commands",
         "required": [],
         "variants": []
@@ -532,6 +559,12 @@
       },
       {
         "method": "GET",
+        "path": "/api/ingest/failures/summary",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
         "path": "/api/ingest/file-state",
         "required": [],
         "variants": []
@@ -543,6 +576,26 @@
           "view"
         ],
         "variants": [
+          {
+            "query": "view=audit-subagent-metadata",
+            "serves": "/api/claude/context-subagent-audit",
+            "required": []
+          },
+          {
+            "query": "view=audit-session-agent-binding",
+            "serves": "/api/agent/binding-audit",
+            "required": []
+          },
+          {
+            "query": "view=audit-session-agent-binding-totals",
+            "serves": "/api/agent/binding-audit/totals",
+            "required": []
+          },
+          {
+            "query": "view=audit-title-coverage",
+            "serves": "/api/corpus/title-coverage",
+            "required": []
+          },
           {
             "query": "view=engine-runs",
             "serves": "/api/engine/runs",
@@ -559,6 +612,11 @@
             "required": []
           },
           {
+            "query": "view=sweeps-summary",
+            "serves": "/api/sweeps/summary",
+            "required": []
+          },
+          {
             "query": "view=collector-runs",
             "serves": "/api/collector/runs",
             "required": []
@@ -571,6 +629,11 @@
           {
             "query": "view=ingest-failures",
             "serves": "/api/ingest/failures",
+            "required": []
+          },
+          {
+            "query": "view=ingest-failures-summary",
+            "serves": "/api/ingest/failures/summary",
             "required": []
           },
           {
@@ -643,6 +706,12 @@
       {
         "method": "GET",
         "path": "/api/sweeps",
+        "required": [],
+        "variants": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/sweeps/summary",
         "required": [],
         "variants": []
       },
@@ -737,6 +806,14 @@
           },
           {
             "query": "view=flow",
+            "serves": "/api/usage/flow",
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          {
+            "query": "view=flow-nodes",
             "serves": "/api/usage/flow",
             "required": [
               "from",
@@ -1035,8 +1112,8 @@
         "variants": []
       }
     ],
-    "returned": 85,
-    "available": 85,
+    "returned": 91,
+    "available": 91,
     "offset": 0,
     "complete": true,
     "next_offset": null

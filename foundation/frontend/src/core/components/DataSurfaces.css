@@ -34,6 +34,10 @@
 .cortex-metric-pill[data-value-state='good'] { box-shadow: var(--cortex-panel-well), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-ok); }
 .cortex-metric-pill[data-value-state='warning'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
 .cortex-metric-pill[data-value-state='critical'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-critical); }
+.cortex-metric-pill[data-value-state='ready'] { color: var(--cortex-status-ok); box-shadow: var(--cortex-panel-well), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-ok), 0 0 10px color-mix(in srgb, var(--cortex-status-ok) 30%, transparent); }
+.cortex-metric-pill[data-value-state='warning'] { color: var(--cortex-status-warning); animation: cortex-state-pulse 2.4s ease-in-out infinite; }
+.cortex-metric-pill[data-value-state='critical'] { color: var(--cortex-status-critical-bright); }
+@media (prefers-reduced-motion: reduce) { .cortex-metric-pill[data-value-state] { animation: none; } }
 .cortex-metric-pill[data-value-state='missing'] { background: transparent; box-shadow: none; outline: var(--cortex-hairline) dashed var(--cortex-steel-bright); outline-offset: calc(-1 * var(--cortex-hairline)); }
 .cortex-metric-pill > :not([aria-hidden='true']):not(.cortex-metric-pill__tip) { min-inline-size: 0; overflow-wrap: anywhere; }
 .cortex-metric-pill .cv-icon,

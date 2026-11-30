@@ -14,9 +14,12 @@
   min-width: 0;
   overflow: auto;
   padding: var(--cortex-space-lg);
-  background: var(--cortex-surface-elevated);
+  /* The approved overview modal's material: the panel surface over its solid ground, raised and lit from above. */
+  background: var(--cortex-panel-surface), var(--cortex-panel-ground);
+  backdrop-filter: var(--cortex-panel-backdrop);
+  box-shadow: var(--cortex-panel-depth);
   color: var(--cortex-text-primary);
-  border-radius: var(--cortex-radius-md);
+  border-radius: var(--cortex-radius-panel);
   font-family: var(--cortex-font-sans);
 }
 .cortex-dialog-heading {
@@ -30,6 +33,9 @@
   font-weight: var(--cortex-weight-medium);
   overflow-wrap: anywhere;
 }
+.cortex-dialog-heading__title { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
+.cortex-dialog-heading__title h2 { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display); }
+.cortex-dialog-heading__notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); }
 @media (width < 48rem) {
   .cortex-dialog { inset: var(--cortex-space-sm); padding: var(--cortex-space-md); }
 }

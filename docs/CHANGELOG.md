@@ -1,9 +1,404 @@
 # Changelog
 
-## [2026.11.30.1266] - Give RecessedWell one canonical entry
+## [2026.11.30.1331] - Give RecessedWell one canonical entry
 Give RecessedWell one canonical entry
 
 The descriptive-chip rule under Core standards, the ledger valueState contract under Ledger and value states, and the no-page-local-well rule under A14 all governed the same component without naming it or pointing at each other. Components now carries a single RecessedWell entry stating both modes plainly: plain or tone (always recessed, for descriptive text) and valueState (recessed, raised or hollow by served state, for judged ledger numbers), with the surface taxonomy named as a separate, unrelated concept. The three original sections each gain a one-line pointer back to it.
+
+## [2026.11.30.1330] - Synapse reads the route/views captures directly
+
+Synapse reads the route/views captures directly
+
+postApi.ts now reads config/data/post_api agents, fleet, projects and thread as the sampler writes them (route, views, query, response, captures). Fleet detail looks up the roster row across all captured projects and reads tokens and readiness for that seat's project. The scoreboard, its five summary figures and recent decisions read the primary read. The Thread board reads thread.json messages and topics per project; the copy projection comes from the same response. The help panels read 'not reported' for the run, since the capture files carry no run stamp.
+
+## [2026.11.30.1329] - Fleet cards show the terminal and tool signals Synapse watches
+
+Fleet cards show the terminal and tool signals Synapse watches
+
+The Fleet card drops the task title and shows what the Synapse watchers detect for each seat: a working or silent counter beside the status, the task number with its status and review count, and Terminal and Tools rows with eight 15-second samples and the served label and age. Context stays on its own line with tokens per minute. Desktop and VS Code (Marauder) seats show identity and Not monitored only. Signals for four seats come from fleet.json frames; the rest, seat_kind and the samples are illustrative and listed for the backend.
+
+## [2026.11.30.1328] - Fleet cards label the context bar and colour its percent
+
+Fleet cards label the context bar and colour its percent
+
+The Fleet agent card's last row is now labelled Context, with hover help naming context_used_percent, and its bar and percent take the served band through ValueState. A missing context share is a dashed mark. agents.json carries illustrative context_used_percent, its display text and band on every roster row, listed under its illustrative key; the Fleet help lists the three fields.
+
+## [2026.11.30.1327] - Fleet cards show the agent name in parts with motion and token rate
+
+Fleet cards show the agent name in parts with motion and token rate
+
+A Foundation AgentCard replaces the Fleet card's text rows. The top line is the agent and instance in its provider's colour and mark, with the status icon and time since it last moved. Project, role and provider sit under it as chips, then the task number and title, eight 15-second motion bars, and tokens per minute and total. Missing values are a dashed mark; the activity word, sample note and last-seen time move to the status tooltip. agents.json carries the split name, motion and token fields as illustrative stand-ins, and the Fleet help lists them.
+
+## [2026.11.30.1326] - Quota cards show the primary bucket only
+
+Quota cards show the primary bucket only
+
+The capped secondary line under a quota card's primary reading is removed from the card and from Foundation ProviderQuotaCard. The card face shows the primary bucket; every other bucket is in the provider's open table.
+
+## [2026.11.30.1325] - Capped bar charts and the Claude usage card name the served total
+
+Capped bar charts and the Claude usage card name the served total
+
+A capped mini bar chart reads top N of the slice's served available, and the Claude usage card does the same, instead of counting rows on the page. Top models, Projects and the Claude /usage report pass the served available.
+
+## [2026.11.30.1324] - System lists the services the capture serves, with no page dedupe
+
+System lists the services the capture serves, with no page dedupe
+
+The component-health list no longer filters rows on the page. The illustrative operations.json keeps one copy of collector:anthropic_usage_cli, which the view serves twice, and says so in its illustrative note. The duplicate stays on the backend list.
+
+## [2026.11.30.1323] - Capped Pipeline cards read the served available count
+
+Capped Pipeline cards read the served available count
+
+The '4 of N shown' line on collectors, sweeps, commands and failures takes N from each slice's served available field instead of counting rows in the page.
+
+## [2026.11.30.1322] - Fleet cards drop the state stripe and tint
+
+Fleet cards drop the state stripe and tint
+
+Stalled and stuck cards drew a red left stripe and a red tile. Card state now sits on the status icon and status text only, per the no accent stripe rule.
+
+## [2026.11.30.1321] - Axon Operations states the unserved read once
+
+Axon Operations states the unserved read once
+
+The header and the Operations panel both said no operation reports are captured. The panel keeps the endpoint and reason; the header keeps only the page line.
+
+## [2026.11.30.1320] - Plexus opens with the Foundation page title
+
+Plexus opens with the Foundation page title
+
+Plexus was the only landing page with no title. It now uses PageHeader, with the title from the site page list and its line from the Synapse popout config.
+
+## [2026.11.30.1319] - Foundation disclosure notice with unserved, wrong scope and wrong meaning
+
+Foundation disclosure notice with unserved, wrong scope and wrong meaning
+
+DisclosureNotice takes a kind and writes the lead word itself. Wrong meaning reads in sodium so a field that returns the wrong thing looks different from a missing read. Advisor's wrong scope and Roadmap's wrong meaning notices use it.
+
+## [2026.11.30.1318] - Quotas help no longer claims the Claude session row is missing
+
+Quotas help no longer claims the Claude session row is missing
+
+The help text said the Claude session row went unreported after Oct 31 while the latest captured row carries a session reading. It now says the row is present in this capture and that the gap is open with the backend owner.
+
+## [2026.11.30.1317] - Pipeline title coverage table, labelled counts and capped panels
+
+Pipeline title coverage table, labelled counts and capped panels
+
+Title coverage reads as an aligned table: sources that serve titles show untitled and total conversations, sources that serve none read 'titles not served' in muted steel. The header's usage rows and both sweeps figures take their names from the label map, so daily usage rows, sweep runs and the per-source sweep summary no longer share a word. Collectors, sweeps, commands and failures cards say how many rows the face shows and open the full list. The System table rows card names the unbuilt db-tables read instead of a bare not reported.
+
+## [2026.11.30.1316] - Idle agent rows and a loading skeleton before pages mount
+
+Idle agent rows and a loading skeleton before pages mount
+
+An agent row the fixture serves as idle reads in the quiet tone with an idle mark. Synapse, Palimpsest and MyelinDrite show the Foundation skeleton until their bundle mounts, so the page no longer flashes black on load.
+
+## [2026.11.30.1315] - Foundation renders missing values apart from zero
+
+Foundation renders missing values apart from zero
+
+Foundation owns the not-reported text. A well whose value is not reported draws in the missing state with its own icon and dashed outline, so a served zero no longer looks like a gap.
+
+## [2026.11.30.1314] - Portal link sits under its home door
+
+Portal link sits under its home door
+
+The site config names the portal's home door, and the shell puts the portal link at the end of that door's group in the sidebar.
+
+## [2026.11.30.1313] - Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
+
+Synapse help lineage, a read-only Settings view and the Axon unserved disclosure
+
+Fleet, System and Settings open help with their routes. Settings shows each project's captured switches read only, instead of a view that never connects. Pages with no captured read show the Foundation unserved notice. Axon names the endpoint it reports to and why no read is captured.
+
+## [2026.11.30.1312] - Archive counts, task status text and launch tracker wrap
+
+Archive counts, task status text and launch tracker wrap
+
+Archive lanes say 1 file, and a tail lane reads no fixed span. Task rows always show the status word beside its icon. The launch tracker wraps its steps instead of clipping them in a scroll row.
+
+## [2026.11.30.1311] - Pipeline reads served bands for adapters, ingest failures and engine commands
+
+Pipeline reads served bands for adapters, ingest failures and engine commands
+
+Adapter freshness, last-error state and ingest-failure counts take their colour from served value_state columns, and recency reads from served ages. Engine commands show command_id and finished_at. The operations fixture carries illustrative stand-ins for the columns the backend does not serve yet.
+
+## [2026.11.30.1310] - Quotas, charts and System audit fixes
+
+Quotas, charts and System audit fixes
+
+Claude's capped secondary bucket shows under the card face; Grok and Codex quota labels read as served. Bar charts label values with full names and title the top-N they show. System tiles name adapters, list each component once, and the database help reads as served.
+
+## [2026.11.29.1309] - Fleet snapshot stamp and honest card fields
+
+Fleet snapshot stamp and honest card fields
+
+Foundation SnapshotStamp shows a served snapshot's local capture time and age. The Fleet modal puts it beside the returned count, renames Online agents to Online at capture, draws the context meter only when the roster serves context_used_percent, and the agents fixture carries an illustrative stamp and three task ids grounded in tasks.json.
+
+## [2026.11.29.1308] - Pipeline gains a Legacy imports section with Run import
+
+Pipeline gains a Legacy imports section with Run import
+
+Perplexity and the retired Cortex readers move out of the active adapter cards into Legacy imports, chosen by a served lifecycle_state, in a neutral retired state with their title coverage. Run import lists adapters that support an on-demand import (provider names and icons), with the last run, records imported, duplicates skipped and errors from an illustrative import-runs route. Its button is disabled and says it is not wired on this site, since the showcase starts nothing.
+
+## [2026.11.29.1307] - Time charts start at their served range start
+
+Time charts start at their served range start
+
+Foundation's chart spec takes a served rangeStart and draws nothing before it, so a time chart starts where its data starts, and DESIGN.md states the rule. The cap-forensics-daily fixture serves range_start_local_date 2026-08-31 (illustrative), and Cap trend and Same-weekday comparison read it. A check of every other time chart on the site found no empty lead-in.
+
+## [2026.11.29.1306] - Cap forensics cards read from the collector start with served bands
+
+Cap forensics cards read from the collector start with served bands
+
+The cap-forensics-daily fixture starts at the collector start on 2026-08-31, so Cap trend and Same-weekday comparison show their data instead of a year of empty days. The comparison badge reads the served comparison against the token-inferred gain through the Foundation label map (it compared against that, not last week, so 'above prior pace' was a mislabel), its tone and both readings take illustrative served value_state bands, and the Same-weekday note shows the inferred gain beside last week's.
+
+## [2026.11.29.1305] - DeepSeek reads as a quota with no dollar figure
+
+DeepSeek reads as a quota with no dollar figure
+
+The DeepSeek provider card shows its quota like every other provider: the illustrative fixture names the bucket API quota in place of the served dollar reference, and the card's source line reads DeepSeek API through the display label map. The served capture still carries the dollar reference in its bucket name, which goes to the backend owner to drop.
+
+## [2026.11.29.1304] - Card bar charts show their numbers and full names
+
+Card bar charts show their numbers and full names
+
+Small bar charts on Foundation data cards print each bar's served value beside it, and card charts take the pointer again, so hovering a bar shows its full name and value. This fixes the unlabelled MCP server bars on the Claude /usage report card.
+
+## [2026.11.29.1303] - System lights take the served band and the header counts the real alerts
+
+System lights take the served band and the header counts the real alerts
+
+A Foundation health light now takes a served value_state ahead of its tone, so the System summary lights show the band the view serves; open alerts and adapters read critical in the illustrative health fixture, flagged as not yet served by api.health. The header alert chip on every page now reads the same claude-alerts and token-check slices the System page lists and shows the two served counts side by side.
+
+## [2026.11.29.1302] - One age format, display labels and the card's own row in quota help
+
+One age format, display labels and the card's own row in quota help
+
+Foundation gains formatAge and formatAgeMinutes, which show a served age in seconds under a minute and in minutes, hours and days after that, and a display label map (displayLabel, rawNameTip) so a page maps served names to screen labels in its config while code, fixtures and help dialogs keep the raw name. Quotas uses one word, sampled, and one age format across both live-limit panels, the wham dial, the provider cards and the bucket table. Grok's USAGE_PERIOD_TYPE_WEEKLY bucket reads Weekly credits and the codex_wham_usage dial reads ChatGPT account usage, with the served name on hover. The bucket table moves the primary marker into its own column, which ends the doubled primary label on Codex rows. A provider card's help dialog now reads the same served primary bucket row the card draws.
+
+## [2026.11.29.1301] - DeepSeek gets its own seat colour token
+
+DeepSeek gets its own seat colour token
+
+Foundation tokens gain --cortex-seat-deepseek, and the DeepSeek provider icon and identity colour read it instead of a hard-coded hex value, like the other four seats.
+
+## [2026.11.29.1300] - Codex live limits show the wham usage reading
+
+Codex live limits show the wham usage reading
+
+The Codex live limits panel drops the empty secondary dial, which read as a broken session, and shows the served codex_wham_usage quota reading beside the primary one, on the same Foundation gauge and value_state colouring. The two stale quota rows in the illustrative fixture go back to the good band, since stale is not unread.
+
+## [2026.11.29.1299] - Live limits show dial gauges
+
+Live limits show dial gauges
+
+Foundation gains LimitGauge: one limit's served percentage as a 240 degree dial with quarter ticks, the reading in the centre and small lines under it for the reset time and the sample age. The arc takes the served value_state's colour; warning and critical glow and pulse, ready glows green, and an unreported reading draws a greyed dashed dial. The Claude and Codex live limits panels on Quotas draw their windows as gauges in place of chip rows.
+
+## [2026.11.29.1298] - Quotas shows one card per provider
+
+Quotas shows one card per provider
+
+The provider quota section draws a card only for each provider's primary bucket, taken from the served is_primary_bucket column. The card's open button now shows every bucket captured for that provider in the Foundation table modal, with the primary one marked.
+
+## [2026.11.29.1297] - Cards show their served state
+
+Cards show their served state
+
+Foundation's Card takes a served value_state and draws it on any page: ready glows green, warning glows amber and pulses, critical takes a hard red edge and glow. A new StateMark puts the same state in the card header as one animated status icon at the size of the help and open buttons, with the state's word as its tooltip, replacing the small text chip on the provider quota cards. ValueState gains ready for fully unused capacity, and metric pills take state colours too. The Quotas fixture bands are illustrative: 0% used is ready, 99.6% is warning, the capped Claude session is critical, stale readings are missing.
+
+## [2026.11.29.1296] - Pressable cards, rows and chips use Foundation
+
+Pressable cards, rows and chips use Foundation
+
+Foundation gains Pressable, a button for a card, row or chip that is itself the control; the caller's class keeps its look. The fleet card, agent task rows, lane agents, Plexus and watch-project picks, project state counts, the efficiency project chip and the ledger body in Synapse, and the launch steps in MyelinDrite, use it. No page now renders a raw button, select or radio.
+
+## [2026.11.29.1295] - Quotas live limits take their served state
+
+Quotas live limits take their served state
+
+The Claude 5-hour and 7-day readings and the Codex primary and secondary readings on Quotas show their number in its served state through StateValue. The 7-day and secondary wells no longer carry a fixed warning tone whatever the value. config/cli.json carries the four *_value_state bands as illustrative data (rate-limits-live), four more values no view serves yet.
+
+## [2026.11.29.1294] - Percentages and their bars take their served state
+
+Percentages and their bars take their served state
+
+Foundation gains StateValue: a number in its served state's colour from the theme's status tokens, where warning and critical values pulse and good values stay still. The pulse stops under prefers-reduced-motion. Meter takes the same valueState, so a bar matches the number beside it, and DataCardReading and ProviderQuotaCard pass it through. The state comes from a served value_state column; the front end never compares a value against a threshold.
+
+No view serves value_state yet, so the Quotas buckets (config/provider-usage.json, latest) and Pipeline adapters (config/operations.json, adapter-status) carry it as illustrative fixture data: 28 rows in all. Quotas shows antigravity weekly at 99.6% and claude 5-hour at 100% as critical. Pipeline shows gemini at 87.0% as critical and codex at 59.7% and grok_session_docs at 0.0% as warning.
+
+## [2026.11.29.1293] - MyelinDrite launch controls use Foundation components
+
+MyelinDrite launch controls use Foundation components
+
+The model, effort and execution mode pickers on the launch card are Foundation Select, and the launch options are Foundation Toggle, each keeping its hover note. Launcher.css sizes the Foundation select inside a launcher field.
+
+## [2026.11.29.1292] - Synapse task controls use Foundation components
+
+Synapse task controls use Foundation components
+
+The reassign, change kind and lane pickers are Foundation Select. The reconcile status choices are Foundation ChoiceTile, the ledger filter is Foundation RadioGroup, and the task-list and fleet-card checkboxes are Foundation SelectBox. Their TaskBoard.css and DataBoard.css rules now target the Foundation markup, so the look stays the same. The lane picker's "none" choice carries its own key because Radix Select reserves the empty value.
+
+## [2026.11.29.1291] - Pipeline fixtures show mixed adapter states
+
+Pipeline fixtures show mixed adapter states
+
+operations.json and health.json carry hand-edited illustrative rows so Pipeline shows more than 100% everywhere: codex catching up at 59.7%, grok_session_docs just started at 0 of 56, gemini failing with a permission error, grok_updates never reported, and the codex_quota collector failing. Matching sweeps, ingest failures, component health and health counts were edited to agree. Each file names its edited slices under an illustrative key, and the status strip reads "illustrative data" when a page shows one.
+
+## [2026.11.29.1290] - Archive names sessions instead of showing their UUIDs
+
+Archive names sessions instead of showing their UUIDs
+
+The captured session list (config/corpus.json, cortex-sessions) has no title column, and the served title audit says the cortex_session source supplies none. Archive's list rows and the reader header now show a session's served title when one exists, and otherwise a readable name for its provider, such as Untitled Gemini session. The session UUID moves to the first line of the session metadata block and stays in provenance and the copied summary.
+
+Title coverage lists every served source, not the first three. Sources that supply no titles say titles not served, with their conversation count where the view reports one. Its counts come only from the audit view, so Archive's fallback names never count as titles. Index freshness drops the example badge and shows not reported with its note.
+
+## [2026.11.29.1289] - Palimpsest reads the newer capture, with no home paths
+
+Palimpsest reads the newer capture, with no home paths
+
+The Palimpsest pages still read web/pages/palimpsest/config/*.json. The newer capture in config/data/post_api was merged into those files slice by slice. A complete slice replaced the old one. Where both copies were partial, the one with more rows was kept. Slices the capture does not publish (ingest-failures, ingest-file-state, sweeps) were kept as they were, and no keys were removed. Every /home path in those files is now ~ (operator) or ~user, URL-encoded copies included. Archive's session list goes from 100 rows to all 1,384.
+
+Six new served slices are registered in config/paths.json and wired to cards. Sweeps reads sweeps-summary, one row per source and sweep kind over the last 24 hours. Ingest failures reads ingest-failures-summary, one row per source and reason with file paths removed. Session-to-agent binding, Title coverage and Subagent metadata now show served counts from their audit slices instead of not reported. Their help entries name the new routes and views. Index freshness still has no view.
+
+The Foundation fixture server finds the shared modules through the repository's _modules link instead of a home path. The reboot contract test takes the Synapse capture folder from config/paths.json.
+
+## [2026.11.29.1288] - Pipeline audit cards say what they will measure
+
+Pipeline audit cards say what they will measure
+
+Project attribution is now Session-to-agent binding: it will count sessions linked to an agent, how each was linked, and how many stay unresolved. The folder, worktree and working-directory wording is gone, and the Usage page's project totals are untouched. Title quality is now Title coverage: titled and untitled sessions per corpus source, naming sources that supply no titles. Both still read not reported and name the view they need; the recompute buttons that could never run are gone. On Archive, the source chips are the providers the capture actually serves, so Anthropic and xAI sessions can be filtered (the old claude and grok chips matched nothing), and a capture that fails to load says so in the list instead of looking like an empty filter.
+
+## [2026.11.29.1287] - Card readings are large again
+
+Card readings are large again
+
+The headline figure on every data card (the total on Usage's top cards, 150 daily lane records, the $18,969.32 cost, the busiest project) prints at heading size again. Since the Usage page moved to Foundation, the well's own label-size font loaded after the reading's rule and shrank those figures. The well now loads its stylesheet itself, so the reading wins on every page whatever order the components load in.
+
+## [2026.11.29.1286] - The remaining agent names take their provider identity
+
+The remaining agent names take their provider identity
+
+MyelinDrite's fleet tiles and session history, and Synapse's efficiency rows, show each agent in its provider's colour with the animated provider mark, and the session history's provider column does the same.
+
+## [2026.11.29.1285] - Foundation keeps one display-label map for served columns
+
+Foundation keeps one display-label map for served columns
+
+Foundation now holds the one map from a served column name to the words a reader sees, built from the 78 fields whose label already agreed across the Palimpsest, Synapse and MyelinDrite help sources. Column names stay the same in SQL, the views, the API and the pages; only this map relabels them. The source dialog shows the label above the raw column name wherever the two differ. Four fields carry different labels on different cards (engine_state, source, total_tokens, first_local_date) and stay out of the map until one label is chosen for each.
+
+## [2026.11.29.1284] - Foundation's buttons, easings and backdrop fog follow the tokens
+
+Foundation's buttons, easings and backdrop fog follow the tokens
+
+Button labels take their size from the type scale instead of pixel values: subhead for the default size, data for small and heading for large. Every stock easing keyword left in Foundation's stylesheets, 32 of them, now names a motion token, with a new ease-in token for the few entrances that accelerate. The backdrop fog no longer animates its colour change when the reader asks for reduced motion.
+
+## [2026.11.29.1283] - The portal and Axon pages use Foundation layout
+
+The portal and Axon pages use Foundation layout
+
+The portal's own entry stylesheet is gone. Its full-viewport root is Foundation's ViewportRoot.css, switched on by marking the portal's html element with data-viewport-root. The Axon page's six inline styles become Foundation's Page layout: a wide page with a centred width token, and a page row whose children take a tile, main or aside share. Page.css joins the Foundation aggregate stylesheet so plain HTML pages can use it. Axon's row gaps move to the Foundation spacing scale.
+
+## [2026.11.29.1282] - MyelinDrite's launcher styles move into Foundation
+
+MyelinDrite's launcher styles move into Foundation
+
+MyelinDrite's own stylesheet is gone. Its workspace, sections, launch form, fleet advisor row and launcher dialogs are Foundation's Launcher.css, and the workspace width, column minimum and run dialog width are Foundation tokens. Choice tiles take a provider key and draw that provider's colour and animated mark themselves, or a project key for the project colour, so the launcher's provider, agent and model tiles no longer pass a colour and icon by hand. The narrow provider tiles use the tile set's compact density, and MyelinDrite's seat colour table is removed.
+
+## [2026.11.29.1281] - Synapse takes provider and project identity from Foundation
+
+Synapse takes provider and project identity from Foundation
+
+Synapse's own provider colour table, provider icon lookup and project colour helper are gone. Agent names on the fleet cards, agent detail, project lanes, performance leaderboard, thread messages and the task owner cell now render through Foundation's ProviderName, in the provider's colour with its animated mark, and the agent detail card takes the provider key instead of an accent stripe. Project dots come from a new Foundation ProjectSwatch. The critical flags, task action notes, status choices, search well, hand-off well and chevron take their tone and spacing from Foundation classes, and the leaderboard meter is Foundation's Meter. Synapse goes from 34 inline styles to 14, all of them served identity colours or metric-list column templates.
+
+## [2026.11.29.1280] - Provider names carry their colour and animated mark from Foundation
+
+Provider names carry their colour and animated mark from Foundation
+
+Foundation now resolves a provider from a name (claude, codex, gemini, grok and their company aliases) and draws it through one piece, ProviderName, in the provider's colour with its icon breathing slowly, still under reduced motion. Card, DataCard, filter chips, segmented options, data-card stats and table cells take a provider key and apply it themselves. Palimpsest's Archive, Pipeline, Quotas and Usage boards pass the key on adapter cards, corpus lanes, conversation rows, source filters, collector and sweep stats, provider quota cards, the Claude and Codex live-limit cards and the usage source chips, and Archive's own source colour map is gone.
+
+## [2026.11.29.1279] - Synapse's stylesheets move into Foundation
+
+Synapse's stylesheets move into Foundation
+
+Synapse kept 276 lines of its own CSS across eight files. Every rule now lives in Foundation under a shared class name: the task view joins TaskBoard.css, the project lanes, hand-off bar and composer panel are Lanes.css, the agent detail, fleet toolbar and fleet command dialog are Fleet.css, the respond dialog is Respond.css, the pop-out layouts and performance table are Popouts.css, the unserved note joins ContentState.css, and the site workspace frame joins Workspace.css. The advisor title size and width are Foundation tokens. Synapse has no stylesheet of its own left, and its pages read the same as before.
+
+## [2026.11.29.1278] - Palimpsest's dialogs and workspace frame use Foundation pieces
+
+Palimpsest's dialogs and workspace frame use Foundation pieces
+
+Foundation gains ServedTable for a table drawn from served cells, BreakdownSection and BreakdownRow for a labelled share list with its meter, WorkspaceFrame and StatusStrip for a workspace's full-height column and its status wells, and ChartPlaceholder and ChartThumbnail for a chart waiting on data or shown inside a card that opens it. IdentityText is now InkText, since it also draws a reading in its served state colour. The detail dialog builds its table, sections, notes and fields from these and FactWell, the missing-entry source dialog is the shared Dialog, the header strip is a StatusStrip with the shared Button, and every Foundation import goes through the one alias. Served table stripes and the Antigravity identity colour are tokens. Palimpsest has no inline style left.
+
+## [2026.11.29.1277] - Usage, System and Archive pages use Foundation pieces
+
+Usage, System and Archive pages use Foundation pieces
+
+Foundation gains PageToolbar for a page's sticky control bar, ListDetail for a list beside its chosen item, PickList and PickRow for a selectable list, IdentityText for a name in its identity colour, and RecordBlock for one labelled block of a record. Rows gain shared classes for a prose name, its facts, its journal and a spacer, card toolbars stack their pieces, and segmented options take a hover title. The Usage page's filters sit in PageToolbar with the shared chips and segmented range, and its token chart is a DataCard. System's sections use PageSection and the shared help button. Archive's coverage lanes are DataCards and its conversation list and reader are Cards built from the new pieces. None of the three pages keeps an inline style, and the Palimpsest stylesheet that only patched the old conversation row is gone.
+
+## [2026.11.29.1276] - Quota cards sit on the shared Card and the Quotas page uses Foundation pieces
+
+Quota cards sit on the shared Card and the Quotas page uses Foundation pieces
+
+ProviderQuotaCard is now built on the shared Card, with the provider colour on the card's top edge, Foundation text sizes and colours, and the same help and expand buttons as every DataCard. Those two buttons now live in one Foundation file that DataCard and SectionHeader share. PageHeader takes page-wide actions. The Quotas page is built from Page, PageSection, DataCard and BalancedCardGrid with no inline styles, and the Claude and Codex live limits are DataCards. The System and Usage deck sections move back inside their pages so they keep the page margin.
+
+## [2026.11.29.1275] - Pipeline, deck sections and served charts use Foundation pieces
+
+Pipeline, deck sections and served charts use Foundation pieces
+
+Foundation gains Page, PageSection and SectionHeader, so every page section heading comes from one piece and one type scale. The Pipeline board is rebuilt from Card, DataCard, PageSection and BalancedCardGrid with no inline styles, and every Palimpsest deck section uses PageSection, which removes the extra indent on Operations evidence. DataCard's expand button is now optional. The served-spec chart wrapper and its option builder move into Foundation as SpecChart, drawn with the bundled ECharts instead of the CDN copy; it fills its well through CSS and redraws on every size change, with hero and modal heights as Foundation tokens.
+
+## [2026.11.29.1274] - Palimpsest pages use the Foundation page header
+
+Palimpsest pages use the Foundation page header
+
+Usage, Quotas, Pipeline and System now draw their title and intro with Foundation `PageHeader`, as Archive already did, and Palimpsest's own `PageHeader.tsx` (inline styles matching Foundation's) is removed. No visual change.
+
+## [2026.11.29.1273] - Take the white film off data cards and let their charts fill the card
+
+Take the white film off data cards and let their charts fill the card
+
+Foundation `DataCard` no longer lays an 8% white film over the panel surface (added in f9230e2), so every data card on Usage, Pipeline, Quotas Cap forensics and System is back on the same transparent, blurred panel surface as the Quotas provider cards. A data card's body now fills the card, and its chart takes the spare height (never less than 108px), so a card stretched by its row draws a full chart, Block composition included, instead of a small chart over empty space.
+
+## [2026.11.29.1272] - A shade for every project and icons for every agent role
+
+A shade for every project and icons for every agent role
+
+Foundation `tokens.css` gains a `--cortex-project-<slug>` shade for each of the 43 launcher projects, one hue band per launcher section with light and deep shades alternating; the six original project tokens are unchanged. The MyelinDrite launcher data now names each project's own token in `project_identity` (and the `dowser` slug now finds its `dowser-vscode` token), so every picker tile takes its project's colour. Synapse `projectColor` reads the same tokens for any project name, falling back to the neutral token where a name has none. Two new utility icons, `exhibition` and `behavior`, give the last two Synapse agent roles their own icon in the Fleet agent detail.
+
+## [2026.11.29.1271] - Fleet command dialogs and sample fleet states
+
+Fleet command dialogs and sample fleet states
+
+Each Fleet command (Skill, Slash command, MCP reload, Whisper, Relieve) now opens its own dialog instead of an inline text box. The agents it goes to show in a new Foundation `SelectionList` with provider icon, seat colour, role and a served note, and can be removed one by one. Skill, Slash command and MCP reload pick from a served `command_options` list as choice tiles; Relieve shows each agent's relief note and asks for a reason and a second press. The Synapse fixture `agents.json` gains five sample seats (reviewing, stuck, stalling, two idle) and a served `roster_views` for the working, stalled, idle and needs-a-look filters, so every Fleet filter shows agents from the JSON alone. Supplied `roster_views` entries now sit over the per-project views built from the captures.
+
+## [2026.11.29.1270] - Give picker tiles their identity colour and section headers
+Give picker tiles their identity colour and section headers
+
+Agent tiles in the MyelinDrite picker now show the provider icon and take the provider's seat colour, as provider and model tiles already did, and project tiles take their project hue. The example launcher data serves both, as agent_provider and project_identity. Foundation ChoiceTileGroup heads each group with the section label (violet stripe, primary ink) in place of plain grey caps, and the description well clamps its text rather than itself, so a third line no longer shows cut in half in the well's padding. DESIGN.md A5 records the rule
+
+## [2026.11.29.1269] - Group picker tiles under served headers and give each a two-line description
+Group picker tiles under served headers and give each a two-line description
+
+Foundation ChoiceTile drops ChoiceTileMonogram and gains a plain detail line, a description held to two lines in a recessed well, and a Foundation tooltip with the full text. ChoiceTileGroup puts a labelled, counted group on the balanced card grid, and ChoiceTileSections stacks the groups in one scroller, so no page balances its own rows. The MyelinDrite example launcher data now serves every picker word: project labels, sections, descriptions and agent counts; agent groups (this project first, then each plugin) with labels, details and descriptions; provider details and each model's default role. The project, agent, provider and model pickers render those fields and compute nothing. The choice dialog widens to 1320px. DESIGN.md records the rule under A5
+
+## [2026.11.29.1268] - Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
+Rebuild a page only when a file it compiled changed, and roll back a build that fails its checks
+
+./reboot.sh now fingerprints the files Vite actually compiled into each page build, recorded by rebootBuildInputs() from ops/reboot/buildInputs.ts and kept in the build record, in place of the whole page folder. A served data snapshot that a page never imports, such as Synapse's post_api sessions.json, no longer rebuilds anything. When a service or site check fails after the restart, the reboot puts back the dist.previous of every page it rebuilt with its earlier record entry, keeps the failed output in dist.failed, restarts and checks again, and its exit-1 Synapse post says what was rolled back and whether the site is healthy on it. The version.json probes also require the file to be JSON. The contract test covers nine cases
+
+## [2026.11.29.1267] - Raise picker tiles and mark example data once per dialog
+Raise picker tiles and mark example data once per dialog
+
+Foundation ChoiceTile draws as a small Panels card: no border, a lighter surface lit from above, a mark, the name in full and its meta in a recessed well. ChoiceTiles moves the scroll onto a wrapper so the grid keeps its natural height, which stops rows being squeezed to the tile's minimum and cutting off names and wells, and every row takes the height of its tallest tile. A tile with no artwork can take ChoiceTileMonogram, and provider tiles take the provider icon with the name in the provider's seat colour in place of the swatch stripe. The per-tile example marker is gone: the MyelinDrite pickers and the advisor provider field show one example well instead.
+
+Foundation Dialog takes the overview modal's panel material and depth, adds DialogHeading for custom-layout dialogs, and closes with a quiet icon key and tooltip in place of the text button. MyelinDrite's vite config aliases lucide-react, as Palimpsest's and Synapse's already do, so Foundation's close icon resolves.
+
+## [2026.11.29.1266] - Add one root reboot script that checks builds, restarts the site and announces it
+Add one root reboot script that checks builds, restarts the site and announces it
+
+./reboot.sh reads the deployment from reboot.json, compares each page build with the last successful build (changelog slot, page source, build configuration, dependencies and the shared Foundation and logger inputs), checks the deployment's units and dependencies before any build work, rebuilds only what is stale into a staging folder (a dependency refresh installs into its own folder too, so a failed install keeps the working node_modules) and swaps it in only after every build succeeded, so a failed build leaves the served output untouched. It then restarts the deployment's own systemd user units in declared order with a new-main-PID proof, checks services and the site with bounded probes, and only after every check passes posts the outcome through MyelinDrite Synapse's announcement entry. Failures are posted too, and every post leaves a receipt under .runtime/reboot/receipts. The whole run is one correlated log, logs/divergentcortex.reboot, documented in logs/README.md. The reboot reads the changelog slot, manifest versions and Git SHA and never writes any of them
 
 ## [2026.11.29.1265] - Show picker names in full and put their details in recessed wells
 Show picker names in full and put their details in recessed wells

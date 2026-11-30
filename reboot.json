@@ -1,0 +1,180 @@
+{
+  "deployment": "divergentcortex.github.io",
+  "display_name": "DivergentCortex.github.io demo",
+  "project_root": ".",
+  "log_name": "divergentcortex.reboot",
+  "paths_config": "config/paths.json",
+  "shared_inputs_ref": "build_inputs",
+  "builds": [
+    {
+      "id": "portal",
+      "dir_ref": "builds.portal.dir",
+      "output_dir_ref": "builds.portal.output_dir",
+      "build_args": [],
+      "outputs": [
+        "portal.js",
+        "portal.css",
+        "browser-logger.js",
+        "version.json"
+      ]
+    },
+    {
+      "id": "palimpsest",
+      "dir_ref": "builds.palimpsest.dir",
+      "output_dir_ref": "builds.palimpsest.output_dir",
+      "build_args": [],
+      "outputs": [
+        "palimpsest.js",
+        "palimpsest.css",
+        "version.json"
+      ]
+    },
+    {
+      "id": "synapse",
+      "dir_ref": "builds.synapse.dir",
+      "output_dir_ref": "builds.synapse.output_dir",
+      "build_args": [],
+      "outputs": [
+        "synapse.js",
+        "synapse.css",
+        "version.json"
+      ]
+    },
+    {
+      "id": "myelindrite",
+      "dir_ref": "builds.myelindrite.dir",
+      "output_dir_ref": "builds.myelindrite.output_dir",
+      "build_args": [],
+      "outputs": [
+        "myelindrite.js",
+        "myelindrite.css",
+        "loadFailure.js",
+        "version.json"
+      ]
+    },
+    {
+      "id": "telemetry",
+      "dir_ref": "builds.telemetry.dir",
+      "output_dir_ref": "builds.telemetry.output_dir",
+      "build_args": [],
+      "outputs": [
+        "telemetry.js",
+        "telemetry.css",
+        "version.json"
+      ]
+    }
+  ],
+  "endpoints": {
+    "site": {
+      "url": "http://127.0.0.1:8000",
+      "primary": true
+    }
+  },
+  "dependencies": [],
+  "static_server": {
+    "port": 8000,
+    "process_title": "divergentcortex-site",
+    "log_name": "divergentcortex.site.server",
+    "root_ref": "serve_root"
+  },
+  "services": [],
+  "ready": [
+    {
+      "label": "site_root",
+      "path": "/",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
+      "label": "palimpsest_page",
+      "path_ref": "pages.palimpsest.dir",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
+      "label": "synapse_page",
+      "path_ref": "pages.synapse.dir",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
+      "label": "myelindrite_page",
+      "path_ref": "pages.myelindrite.dir",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
+      "label": "telemetry_page",
+      "path_ref": "pages.telemetry.dir",
+      "expect": "status",
+      "endpoint": "site"
+    },
+    {
+      "label": "portal_build",
+      "path_ref": "builds.portal.version",
+      "expect": "file",
+      "file_ref": "builds.portal.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
+      "label": "palimpsest_build",
+      "path_ref": "builds.palimpsest.version",
+      "expect": "file",
+      "file_ref": "builds.palimpsest.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
+      "label": "synapse_build",
+      "path_ref": "builds.synapse.version",
+      "expect": "file",
+      "file_ref": "builds.synapse.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
+      "label": "myelindrite_build",
+      "path_ref": "builds.myelindrite.version",
+      "expect": "file",
+      "file_ref": "builds.myelindrite.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
+      "label": "telemetry_build",
+      "path_ref": "builds.telemetry.version",
+      "expect": "file",
+      "file_ref": "builds.telemetry.version",
+      "endpoint": "site",
+      "parse": "json"
+    },
+    {
+      "label": "synapse_tasks_data",
+      "path_ref": "pages.synapse.data.tasks",
+      "expect": "json",
+      "endpoint": "site"
+    },
+    {
+      "label": "palimpsest_operations_data",
+      "path_ref": "pages.palimpsest.data.operations",
+      "expect": "json",
+      "endpoint": "site"
+    },
+    {
+      "label": "myelindrite_agents_data",
+      "path_ref": "pages.myelindrite.data.agents",
+      "expect": "json",
+      "endpoint": "site"
+    },
+    {
+      "label": "telemetry_overview_data",
+      "path_ref": "pages.telemetry.data.overview",
+      "expect": "json",
+      "endpoint": "site"
+    }
+  ],
+  "announce": {
+    "topic": "DivergentCortex.github.io reboot"
+  }
+}

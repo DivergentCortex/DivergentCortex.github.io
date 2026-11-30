@@ -10,6 +10,7 @@
 .arrival-veil[data-light='frost'] { --arrival-light: var(--cortex-door-light-frost); }
 .arrival-veil[data-light='verdant'] { --arrival-light: var(--cortex-door-light-verdant); }
 .arrival-veil[data-light='sodium'] { --arrival-light: var(--cortex-door-light-sodium); }
+.arrival-veil[data-light='nebula'] { --arrival-light: var(--cortex-door-light-nebula); }
 
 .arrival-veil::before,
 .arrival-veil::after { content: ''; position: absolute; inset: 0; }

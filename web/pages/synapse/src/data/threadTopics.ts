@@ -1,4 +1,4 @@
-import type { SynapseCaptures } from './slices'
+import { readViewReads } from './postApi'
 
 /** One served topics row, keys as served. */
 export interface TopicRow { project_path: string; topic: string; last_used_at: string | null }
@@ -13,8 +13,13 @@ export interface ThreadTopics {
   topics_by_project: Readonly<Record<string, TopicsResponse>>
 }
 
-/** The captured topics responses, returned unchanged. */
-export function readThreadTopics(captures: SynapseCaptures): ThreadTopics {
-  const messages = captures.messages as Partial<ThreadTopics>
-  return { topics: messages.topics ?? null, topics_by_project: messages.topics_by_project ?? {} }
+/** The captured `thread?view=topics` responses from config/data/post_api/thread.json, unchanged: the read with no project as `topics`, each project's read under its project_path. */
+export function readThreadTopics(): ThreadTopics {
+  let topics: TopicsResponse | null = null
+  const topics_by_project: Record<string, TopicsResponse> = {}
+  for (const read of readViewReads('thread', 'topics')) {
+    if (read.project_path === null) topics = read.response as TopicsResponse
+    else topics_by_project[read.project_path] = read.response as TopicsResponse
+  }
+  return { topics, topics_by_project }
 }

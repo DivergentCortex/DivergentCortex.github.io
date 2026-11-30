@@ -7,7 +7,7 @@ The one home for Divergent Cortex icons. Every page and component imports them f
 | `VisageIcons.tsx` | `StatusIcon`, `UtilityIcon` and `ProviderIcon` for React, with an optional size (default 16px) and an elapsed time on `StatusIcon` |
 | `visage-icons.css` | The inline icons' animations, sizing, the provider badge and the reduced-motion guard |
 | `status/` | 12 animated status icons (working, reviewing, idle, stalled, attention, queued, starting, offline, paused, completed, rework, blocked), each with a `.still.svg` variant that stops the animation |
-| `utility/` | 30 role and utility icons, plus still variants of `heartbeat`, `moving`, `dateRange` and `coverage` |
+| `utility/` | 32 role and utility icons, plus still variants of `heartbeat`, `moving`, `dateRange` and `coverage` |
 | `providers/` | 16 provider symbols |
 
 React imports from `foundation/frontend/src/core/components/icons/VisageIcons`. The static mockups reach the SVG files through `config/paths.json`.

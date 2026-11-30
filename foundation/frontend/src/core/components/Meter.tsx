@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Pill } from './DataSurfaces'
+import { valueStateInk, type ValueState } from './StateValue'
 import './Meter.css'
 
 interface MeterProps {
@@ -12,15 +13,18 @@ interface MeterProps {
   label: string
   /** A supplied warning state; the meter does not choose a threshold. */
   tone?: 'warning'
+  /** The served state of the value the bar draws; the fill takes that state's colour, and warning and critical pulse. */
+  valueState?: ValueState
 }
 
 /** A served percentage as a filled track. The track only draws the number; it sets no thresholds of its own. */
-export function Meter({ percent = null, mark = null, label, tone, fillColor }: MeterProps) {
+export function Meter({ percent = null, mark = null, label, tone, fillColor, valueState }: MeterProps) {
   const numeric = typeof percent === 'string' && percent.trim() !== '' ? Number(percent) : percent
   const reading = typeof numeric === 'number' && Number.isFinite(numeric) ? numeric : null
   return (
     <span className="cortex-meter" role={reading === null ? 'img' : 'meter'} aria-label={label} aria-valuemin={reading === null ? undefined : 0} aria-valuemax={reading === null ? undefined : 100} aria-valuenow={reading ?? undefined}>
-      <span className="cortex-meter__fill" data-tone={tone} style={{ '--meter': `${reading ?? 0}%`, background: fillColor } as CSSProperties} />
+      <span className="cortex-meter__fill" data-tone={tone} data-value-state={valueState}
+        style={{ '--meter': `${reading ?? 0}%`, background: valueState ? valueStateInk[valueState] : fillColor } as CSSProperties} />
       {mark !== null && <span className="cortex-meter__mark" style={{ '--meter': `${mark}%` } as CSSProperties} />}
     </span>
   )

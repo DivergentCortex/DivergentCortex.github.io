@@ -1,3 +1,4 @@
+import { ProviderName } from './ProviderName'
 import type { CSSProperties, ReactNode } from 'react'
 import { RecessedWell } from './RecessedWell'
 import './DataCard.css'
@@ -14,12 +15,12 @@ export function DataCardReadingRow({ children }: { children: ReactNode }) {
   return <div className="cortex-data-card-reading-row">{children}</div>
 }
 
-/** One labelled figure in a DataCardStatsGrid. `ink` colours the value only, for a served state. */
-export function DataCardStat({ label, value, ink }: { label: string; value: ReactNode; ink?: string }) {
+/** One labelled figure in a DataCardStatsGrid. `ink` colours the value only, for a served state; `provider` gives the label its provider identity colour and animated mark. */
+export function DataCardStat({ label, value, ink, provider }: { label: string; value: ReactNode; ink?: string; provider?: string | null }) {
   const text = typeof value === 'string' ? value : undefined
   return (
     <RecessedWell tone="quiet" stacked tooltip={text && `${label}: ${text}`} ariaLabel={text && `${label}: ${text}`}>
-      <span className="cortex-data-card-stat__label">{label}</span>
+      <span className="cortex-data-card-stat__label">{provider ? <ProviderName provider={provider}>{label}</ProviderName> : label}</span>
       <span className="cortex-data-card-stat__value" tabIndex={0} style={ink ? { '--cortex-data-card-stat-ink': ink } as CSSProperties : undefined}>{value}</span>
     </RecessedWell>
   )

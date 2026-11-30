@@ -1,16 +1,15 @@
 import type { CSSProperties } from 'react'
 import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { ProviderIcon, StatusIcon, UtilityIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import { postApiCaptures } from '../data/postApi'
-import { capturedSlice } from '../data/slices'
+import { StatusIcon, UtilityIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
+import { readPrimaryView } from '../data/postApi'
 import { formatCount } from '../format/count'
 import { formatDuration } from '../format/duration'
-import { NOT_REPORTED_TEXT, bandTone, providerIconKey } from '../format/stateTone'
+import { NOT_REPORTED_TEXT, bandTone } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { leaderboardColumns, performanceCards } from '../icons/glyphs'
-import { UnservedState } from '../states/UnservedState'
-import { providerColor } from '../threads/threadAppearance'
-import '../styles/popouts.css'
+import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
+import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 
 interface Score {
   agent_persona: string | null
@@ -44,18 +43,25 @@ function partOfTotal(part: string | number | null, total: number | null): string
   return part === null || total === null ? null : `${part} of ${total}`
 }
 
-function SummaryCard({ card }: { card: (typeof performanceCards)[number] }) {
+type ScoreboardSummary = Readonly<Record<string, string | number | null>>
+
+/** One fleet summary figure as the scoreboard-summary view serves it, in its served band's tone when the view serves one. */
+function SummaryCard({ card, summary }: { card: (typeof performanceCards)[number]; summary: ScoreboardSummary | null }) {
+  const value = summary?.[card.field] ?? null
+  const band = card.band ? summary?.[card.band] ?? null : null
+  const shown = value === null ? null : card.percent ? `${value}%` : typeof value === 'number' ? formatCount(value) : value
   return <article className="status-card status-card--idle">
     <div className="status-card__head">
-      <span className="synapse-perf__name"><UtilityIcon name={card.utility} size={16} /><span>{card.label}</span></span>
-      <CardHelpButton entryKey={card.help} />
+      <span className="cortex-perf__name"><UtilityIcon name={card.utility} size={16} /><span>{card.label}</span></span>
+      <CardHelpButton entryKey={card.help} served={summary === null ? undefined : { [card.field]: value, ...(card.band ? { [card.band]: band } : {}) }} />
     </div>
-    <UnservedState>not served</UnservedState>
+    {summary === null ? <UnservedNotice>not served</UnservedNotice>
+      : <RecessedWell tone={shown === null ? 'quiet' : card.band ? bandTone(typeof band === 'string' ? band : null) : 'violet'}>{shown ?? NOT_REPORTED_TEXT}</RecessedWell>}
   </article>
 }
 
 function ColumnHeader({ column }: { column: (typeof leaderboardColumns)[number] }) {
-  return <span role="columnheader" className="synapse-perf__name">
+  return <span role="columnheader" className="cortex-perf__name">
     {column.status ? <StatusIcon status={column.status} /> : <UtilityIcon name={column.utility ?? 'agent'} size={16} />}
     <span>{column.label}</span>
     <CardHelpButton entryKey={column.help} />
@@ -63,16 +69,14 @@ function ColumnHeader({ column }: { column: (typeof leaderboardColumns)[number] 
 }
 
 function LeaderboardRow({ row }: { row: Score }) {
-  const providerKey = providerIconKey(row.model_provider)
-  return <article className="cortex-row cortex-metric-list__row synapse-perf__row" role="row" data-plain="">
+  return <article className="cortex-row cortex-metric-list__row cortex-perf__row" role="row" data-plain="">
     <div className="cortex-metric-list__jamb"><div className="cortex-metric-list__face cortex-metric-list__values" style={columns}>
-      <RecessedWell tone="quiet" className="synapse-popouts__nowrap" role="cell" dataLabel={agentColumn.label}>
-        <span style={{ color: providerColor(row.model_provider) }}>{row.agent_persona ?? NOT_REPORTED_TEXT}</span>
-        {providerKey && <ProviderIcon provider={providerKey} />}
+      <RecessedWell tone="quiet" className="cortex-popout__nowrap" role="cell" dataLabel={agentColumn.label}>
+        <ProviderName provider={row.model_provider}>{row.agent_persona ?? NOT_REPORTED_TEXT}</ProviderName>
       </RecessedWell>
-      <RecessedWell tone={row.output_tokens_per_resolved_task === null ? 'quiet' : 'frost'} className="synapse-perf__meter-cell" role="cell" dataLabel={outputColumn.label}>
-        {row.output_per_task_pct_of_max !== null && <span className="cortex-meter" role="meter" aria-label="Output tokens per resolved task" aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.output_per_task_pct_of_max}><span className="cortex-meter__fill" style={{ inlineSize: `${row.output_per_task_pct_of_max}%` }} /></span>}
-        <span className="synapse-popouts__score-value">{formatCount(row.output_tokens_per_resolved_task) ?? NOT_REPORTED_TEXT}</span>
+      <RecessedWell tone={row.output_tokens_per_resolved_task === null ? 'quiet' : 'frost'} className="cortex-perf__meter-cell" role="cell" dataLabel={outputColumn.label}>
+        {row.output_per_task_pct_of_max !== null && <Meter percent={row.output_per_task_pct_of_max} label="Output tokens per resolved task" />}
+        <span className="cortex-popout__score-value">{formatCount(row.output_tokens_per_resolved_task) ?? NOT_REPORTED_TEXT}</span>
       </RecessedWell>
       <ValueCell column={resolvedColumn} value={partOfTotal(row.tasks_resolved, row.tasks_measured)} tone="violet" />
       <ValueCell column={firstPassColumn} value={row.first_pass_pct === null ? null : partOfTotal(`${row.first_pass_pct}%`, row.tasks_reviewed)} tone={bandTone(row.first_pass_band)} />
@@ -83,30 +87,30 @@ function LeaderboardRow({ row }: { row: Score }) {
   </article>
 }
 
-const renderCard = (card: (typeof performanceCards)[number]) => <SummaryCard key={card.label} card={card} />
 const renderColumn = (column: (typeof leaderboardColumns)[number]) => <ColumnHeader key={column.label} column={column} />
 const renderRow = (row: Score) => <LeaderboardRow key={`${row.agent_persona}:${row.model_provider}`} row={row} />
 
 /** Agent performance: the fleet summary cards and the captured scoreboard, one row per agent and provider in served order. */
 export function PerformanceBoard() {
-  const scoreboard = capturedSlice(postApiCaptures, 'agents', 'scoreboard') as Scoreboard
-  const served = { returned: scoreboard.returned, available: scoreboard.available, complete: scoreboard.complete }
+  const scoreboard = readPrimaryView<Scoreboard>('agents', 'scoreboard')
+  const summary = readPrimaryView<{ items?: readonly ScoreboardSummary[] }>('agents', 'scoreboard-summary')?.items?.[0] ?? null
+  const served = { returned: scoreboard?.returned ?? null, available: scoreboard?.available ?? null, complete: scoreboard?.complete ?? null }
   return <div className="cortex-metric-list">
-    <section className="status-card-grid synapse-popouts__fixed" aria-label="Fleet summary">
-      {performanceCards.map(renderCard)}
+    <section className="status-card-grid cortex-popout__fixed" aria-label="Fleet summary">
+      {performanceCards.map(card => <SummaryCard key={card.label} card={card} summary={summary} />)}
     </section>
-    <UnservedState>UNSERVED: GET /api/synapse/agents?view=scoreboard-summary serves these five figures. It needs an operator session and is not captured.</UnservedState>
-    <div className="synapse-popouts__section-head">
-      <span className="synapse-perf__name"><UtilityIcon name="builder" size={16} /><h3 className="synapse-popouts__section-title">Leaderboard</h3></span>
-      <RecessedWell tone="violet">{scoreboard.returned} of {scoreboard.available} · {scoreboard.complete ? 'complete' : 'partial'}</RecessedWell>
+    {summary === null && <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=scoreboard-summary response (config/data/post_api/agents.json)</UnservedNotice>}
+    <div className="cortex-popout__section-head">
+      <span className="cortex-perf__name"><UtilityIcon name="builder" size={16} /><h3 className="cortex-popout__section-title">Leaderboard</h3></span>
+      {scoreboard && <RecessedWell tone="violet">{scoreboard.returned} of {scoreboard.available} · {scoreboard.complete ? 'complete' : 'partial'}</RecessedWell>}
       <CardHelpButton entryKey="perf_leaderboard" served={served} />
     </div>
-    <div className="synapse-perf__table" role="table" aria-label="Leaderboard">
+    {scoreboard ? <div className="cortex-perf__table" role="table" aria-label="Leaderboard">
       <div className="cortex-metric-list__columns" role="row" style={columns}>
         {leaderboardColumns.map(renderColumn)}
       </div>
       {scoreboard.items.map(renderRow)}
       {scoreboard.returned === 0 && <RecessedWell tone="quiet">0 rows returned</RecessedWell>}
-    </div>
+    </div> : <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=scoreboard response (config/data/post_api/agents.json)</UnservedNotice>}
   </div>
 }
