@@ -3,7 +3,6 @@ import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/compo
 import { AgentCard } from '../../../../../foundation/frontend/src/core/components/AgentCard'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
@@ -64,6 +63,7 @@ export interface AgentRow {
   /** Served share of the seat's context window in use, and its band; the card draws the meter only when the view serves it. */
   context_used_percent?: number | null
   context_used_percent_value_state?: string | null
+  context_used_percent_display?: string | null
 }
 export interface AgentTokens {
   agent_id: string
@@ -133,7 +133,8 @@ export function FleetBoard({ roster, rosterViews, scope, initialAgent = null, on
           motion={item.motion_samples ?? null} motionLabel="Motion over the last two minutes, one bar per 15-second sample"
           tokensRate={item.tokens_per_minute_display ?? null} tokensTotal={item.tokens_total_display ?? null}
           task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, title: item.activity_reason.task_title ?? null } : null}
-          footer={item.context_used_percent != null ? <span className="cortex-fleet-card__context"><Meter label={`Context used ${item.context_used_percent}%`} percent={item.context_used_percent} valueState={servedValueState(item.context_used_percent_value_state)} /><span>{item.context_used_percent}%</span></span> : undefined}
+          context={{ percent: item.context_used_percent ?? null, display: item.context_used_percent_display ?? null, state: servedValueState(item.context_used_percent_value_state) }}
+          contextHelp="Context: the share of this seat's context window in use, from the roster view's context_used_percent. Its colour is the served band, context_used_percent_value_state."
           selected={selected.has(item.agent_id)} onToggle={() => toggle(item)} onOpen={() => setAgent(item)}
         />
       </BalancedCardGridItem>})}

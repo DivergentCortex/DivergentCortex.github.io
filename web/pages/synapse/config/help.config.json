@@ -724,13 +724,13 @@
     "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
-    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, with the status icon and time since it last moved. Under it: project, role and provider. Then the served task number and title, the motion bars (one per 15-second sample over the last two minutes) and tokens per minute and total. A dashed mark means the value is not served. Hover the status for the activity word, any served note and the last-seen time.",
+    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, with the status icon and time since it last moved. Under it: project, role and provider. Then the served task number and title, the motion bars (one per 15-second sample over the last two minutes) and tokens per minute and total. The last line is Context: how much of the seat's context window is in use, coloured by its served band. A dashed mark means the value is not served. Hover the status for the activity word, any served note and the last-seen time.",
     "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items. Online seats only.",
     "formula": "Reported directly by the roster read; no client calculation.",
     "freshness": "Captured in run {run}.",
     "caveats": [
       "Offline seats are absent because the capture ran with only_online=true.",
-      "Illustrative: name_project, name_agent, name_instance, name_provider, since_moved_display, motion_samples, motion_value_state, tokens_per_minute_display, tokens_total_display and activity_reason.task_title are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key."
+      "Illustrative: name_project, name_agent, name_instance, name_provider, since_moved_display, motion_samples, motion_value_state, tokens_per_minute_display, tokens_total_display activity_reason.task_title, context_used_percent, context_used_percent_display and context_used_percent_value_state are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key."
     ],
     "fields": [
       {
@@ -780,6 +780,18 @@
       {
         "name": "activity_reason",
         "meaning": "Served task number and title, code and summary of what the seat is doing."
+      },
+      {
+        "name": "context_used_percent",
+        "meaning": "Share of the seat's context window in use, 0 to 100; it fills the Context bar."
+      },
+      {
+        "name": "context_used_percent_display",
+        "meaning": "The same share as display text (62%)."
+      },
+      {
+        "name": "context_used_percent_value_state",
+        "meaning": "Band of the context share (good, warning, critical); it colours the bar and the percent."
       }
     ]
   },

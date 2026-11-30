@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
 import { ActivityStrip } from './ActivityStrip'
+import { Meter } from './Meter'
 import { ProjectSwatch } from './ProjectMark'
 import { ProviderName } from './ProviderName'
 import { Pressable } from './Pressable'
@@ -39,8 +39,10 @@ export interface AgentCardProps {
   tokensRate: string | null
   tokensTotal: string | null
   task: { id: number; title: string | null } | null
-  /** An optional served extra under the motion row, such as a context meter. */
-  footer?: ReactNode
+  /** Served share of the seat's context window in use, its display text and its band. */
+  context: { percent: number | null; display: string | null; state?: ValueState }
+  /** Help for the context row: what it measures and the view field it reads. */
+  contextHelp: string
   selected: boolean
   onToggle: () => void
   onOpen: () => void
@@ -51,8 +53,8 @@ function Empty({ label }: { label: string }) {
   return <span className="cortex-agent-card__empty" role="img" aria-label={label} />
 }
 
-/** A compact agent card: the name split into agent, instance, project and provider, state as an icon and a served age, motion as bars, then the task and tokens. */
-export function AgentCard({ name, provider, role, activity, status, sinceMoved, motionState, statusTip, motion, motionLabel, tokensRate, tokensTotal, task, footer, selected, onToggle, onOpen }: AgentCardProps) {
+/** A compact agent card: the name split into agent, instance, project and provider, state as an icon and a served age, motion as bars, then the task, tokens and the context window in use. */
+export function AgentCard({ name, provider, role, activity, status, sinceMoved, motionState, statusTip, motion, motionLabel, tokensRate, tokensTotal, task, context, contextHelp, selected, onToggle, onOpen }: AgentCardProps) {
   const selectLabel = `Select ${name.agent_id}`
   return (
     <article className="cortex-agent-card" data-selected={selected} data-activity={activity ?? undefined}>
@@ -82,7 +84,14 @@ export function AgentCard({ name, provider, role, activity, status, sinceMoved, 
             {tokensRate && tokensTotal ? `${tokensRate} · ${tokensTotal}` : <Empty label="tokens not reported" />}
           </span>
         </span>
-        {footer}
+        <Tooltip text={contextHelp}>
+          <span className="cortex-agent-card__context">
+            <span className="cortex-agent-card__context-label">Context</span>
+            {context.percent !== null && context.display
+              ? <><Meter label={`Context used ${context.display}`} percent={context.percent} valueState={context.state} /><StateValue state={context.state}>{context.display}</StateValue></>
+              : <Empty label="context used not reported" />}
+          </span>
+        </Tooltip>
       </Pressable>
     </article>
   )
