@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1328] - Fleet cards label the context bar and colour its percent
+
+Fleet cards label the context bar and colour its percent
+
+The Fleet agent card's last row is now labelled Context, with hover help naming context_used_percent, and its bar and percent take the served band through ValueState. A missing context share is a dashed mark. agents.json carries illustrative context_used_percent, its display text and band on every roster row, listed under its illustrative key; the Fleet help lists the three fields.
+
 ## [2026.11.30.1327] - Fleet cards show the agent name in parts with motion and token rate
 
 Fleet cards show the agent name in parts with motion and token rate

@@ -2666,7 +2666,10 @@
         "tokens_per_minute": 12017,
         "tokens_per_minute_display": "12k/m",
         "tokens_total": 1458860,
-        "tokens_total_display": "1.5M"
+        "tokens_total_display": "1.5M",
+        "context_used_percent": 44,
+        "context_used_percent_display": "44%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "myelindrite-vscode-i22-claude",
@@ -2749,7 +2752,10 @@
         "tokens_per_minute": null,
         "tokens_per_minute_display": null,
         "tokens_total": null,
-        "tokens_total_display": null
+        "tokens_total_display": null,
+        "context_used_percent": null,
+        "context_used_percent_display": null,
+        "context_used_percent_value_state": null
       },
       {
         "agent_id": "myelindrite-marauder-i4-codex",
@@ -2835,7 +2841,10 @@
         "tokens_per_minute": null,
         "tokens_per_minute_display": null,
         "tokens_total": null,
-        "tokens_total_display": null
+        "tokens_total_display": null,
+        "context_used_percent": null,
+        "context_used_percent_display": null,
+        "context_used_percent_value_state": null
       },
       {
         "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -2923,7 +2932,10 @@
         "tokens_per_minute": 10149,
         "tokens_per_minute_display": "10k/m",
         "tokens_total": 1059739,
-        "tokens_total_display": "1.1M"
+        "tokens_total_display": "1.1M",
+        "context_used_percent": 60,
+        "context_used_percent_display": "60%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "myelindrite-api-engineer-deepseek",
@@ -3019,7 +3031,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 1601504,
-        "tokens_total_display": "1.6M"
+        "tokens_total_display": "1.6M",
+        "context_used_percent": 29,
+        "context_used_percent_display": "29%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -3119,7 +3134,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 2169253,
-        "tokens_total_display": "2.2M"
+        "tokens_total_display": "2.2M",
+        "context_used_percent": 87,
+        "context_used_percent_display": "87%",
+        "context_used_percent_value_state": "critical"
       },
       {
         "agent_id": "github-demo-the-scenographer-i3-claude",
@@ -3213,7 +3231,10 @@
         "tokens_per_minute": 9301,
         "tokens_per_minute_display": "9.3k/m",
         "tokens_total": 1897166,
-        "tokens_total_display": "1.9M"
+        "tokens_total_display": "1.9M",
+        "context_used_percent": 90,
+        "context_used_percent_display": "90%",
+        "context_used_percent_value_state": "critical"
       },
       {
         "agent_id": "github-demo-the-horologist-i9-codex",
@@ -3308,7 +3329,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 2992196,
-        "tokens_total_display": "3.0M"
+        "tokens_total_display": "3.0M",
+        "context_used_percent": 79,
+        "context_used_percent_display": "79%",
+        "context_used_percent_value_state": "warning"
       },
       {
         "agent_id": "cortex-visage-frontend-architect-i5-gemini",
@@ -3402,7 +3426,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 2096594,
-        "tokens_total_display": "2.1M"
+        "tokens_total_display": "2.1M",
+        "context_used_percent": 81,
+        "context_used_percent_display": "81%",
+        "context_used_percent_value_state": "warning"
       },
       {
         "agent_id": "github-demo-heimdall-i2-claude",
@@ -3494,7 +3521,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 1727819,
-        "tokens_total_display": "1.7M"
+        "tokens_total_display": "1.7M",
+        "context_used_percent": 39,
+        "context_used_percent_display": "39%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "cortex-visage-testwright-maestro-i4-grok",
@@ -3586,7 +3616,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 2270028,
-        "tokens_total_display": "2.3M"
+        "tokens_total_display": "2.3M",
+        "context_used_percent": 76,
+        "context_used_percent_display": "76%",
+        "context_used_percent_value_state": "warning"
       }
     ],
     "page": 1,
@@ -20306,7 +20339,10 @@
           "tokens_per_minute": 12017,
           "tokens_per_minute_display": "12k/m",
           "tokens_total": 1458860,
-          "tokens_total_display": "1.5M"
+          "tokens_total_display": "1.5M",
+          "context_used_percent": 44,
+          "context_used_percent_display": "44%",
+          "context_used_percent_value_state": "good"
         },
         {
           "agent_id": "myelindrite-vscode-i22-claude",
@@ -20389,7 +20425,10 @@
           "tokens_per_minute": null,
           "tokens_per_minute_display": null,
           "tokens_total": null,
-          "tokens_total_display": null
+          "tokens_total_display": null,
+          "context_used_percent": null,
+          "context_used_percent_display": null,
+          "context_used_percent_value_state": null
         },
         {
           "agent_id": "myelindrite-marauder-i4-codex",
@@ -20475,7 +20514,10 @@
           "tokens_per_minute": null,
           "tokens_per_minute_display": null,
           "tokens_total": null,
-          "tokens_total_display": null
+          "tokens_total_display": null,
+          "context_used_percent": null,
+          "context_used_percent_display": null,
+          "context_used_percent_value_state": null
         },
         {
           "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -20563,7 +20605,10 @@
           "tokens_per_minute": 10149,
           "tokens_per_minute_display": "10k/m",
           "tokens_total": 1059739,
-          "tokens_total_display": "1.1M"
+          "tokens_total_display": "1.1M",
+          "context_used_percent": 60,
+          "context_used_percent_display": "60%",
+          "context_used_percent_value_state": "good"
         },
         {
           "agent_id": "myelindrite-api-engineer-deepseek",
@@ -20659,7 +20704,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 1601504,
-          "tokens_total_display": "1.6M"
+          "tokens_total_display": "1.6M",
+          "context_used_percent": 29,
+          "context_used_percent_display": "29%",
+          "context_used_percent_value_state": "good"
         },
         {
           "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -20759,7 +20807,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 2169253,
-          "tokens_total_display": "2.2M"
+          "tokens_total_display": "2.2M",
+          "context_used_percent": 87,
+          "context_used_percent_display": "87%",
+          "context_used_percent_value_state": "critical"
         }
       ],
       "page": 1,
@@ -20889,7 +20940,10 @@
           "tokens_per_minute": 6478,
           "tokens_per_minute_display": "6.5k/m",
           "tokens_total": 816574,
-          "tokens_total_display": "817k"
+          "tokens_total_display": "817k",
+          "context_used_percent": 58,
+          "context_used_percent_display": "58%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -21006,7 +21060,10 @@
           "tokens_per_minute": null,
           "tokens_per_minute_display": null,
           "tokens_total": null,
-          "tokens_total_display": null
+          "tokens_total_display": null,
+          "context_used_percent": null,
+          "context_used_percent_display": null,
+          "context_used_percent_value_state": null
         }
       ],
       "page": 1,
@@ -21125,7 +21182,10 @@
           "tokens_per_minute": null,
           "tokens_per_minute_display": null,
           "tokens_total": null,
-          "tokens_total_display": null
+          "tokens_total_display": null,
+          "context_used_percent": null,
+          "context_used_percent_display": null,
+          "context_used_percent_value_state": null
         }
       ],
       "page": 1,
@@ -21275,7 +21335,10 @@
           "tokens_per_minute": null,
           "tokens_per_minute_display": null,
           "tokens_total": null,
-          "tokens_total_display": null
+          "tokens_total_display": null,
+          "context_used_percent": null,
+          "context_used_percent_display": null,
+          "context_used_percent_value_state": null
         }
       ],
       "page": 1,
@@ -22881,7 +22944,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 2303504,
-          "tokens_total_display": "2.3M"
+          "tokens_total_display": "2.3M",
+          "context_used_percent": 53,
+          "context_used_percent_display": "53%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -23008,7 +23074,10 @@
           "tokens_per_minute": 6478,
           "tokens_per_minute_display": "6.5k/m",
           "tokens_total": 816574,
-          "tokens_total_display": "817k"
+          "tokens_total_display": "817k",
+          "context_used_percent": 58,
+          "context_used_percent_display": "58%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -23142,7 +23211,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 2169253,
-          "tokens_total_display": "2.2M"
+          "tokens_total_display": "2.2M",
+          "context_used_percent": 87,
+          "context_used_percent_display": "87%",
+          "context_used_percent_value_state": "critical"
         },
         {
           "agent_id": "myelindrite-myelind-maestro-i34-codex",
@@ -23240,7 +23312,10 @@
           "tokens_per_minute": 12017,
           "tokens_per_minute_display": "12k/m",
           "tokens_total": 1458860,
-          "tokens_total_display": "1.5M"
+          "tokens_total_display": "1.5M",
+          "context_used_percent": 44,
+          "context_used_percent_display": "44%",
+          "context_used_percent_value_state": "good"
         },
         {
           "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -23328,7 +23403,10 @@
           "tokens_per_minute": 10149,
           "tokens_per_minute_display": "10k/m",
           "tokens_total": 1059739,
-          "tokens_total_display": "1.1M"
+          "tokens_total_display": "1.1M",
+          "context_used_percent": 60,
+          "context_used_percent_display": "60%",
+          "context_used_percent_value_state": "good"
         },
         {
           "agent_id": "myelindrite-api-engineer-deepseek",
@@ -23424,7 +23502,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 1601504,
-          "tokens_total_display": "1.6M"
+          "tokens_total_display": "1.6M",
+          "context_used_percent": 29,
+          "context_used_percent_display": "29%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -23584,7 +23665,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 2958243,
-          "tokens_total_display": "3.0M"
+          "tokens_total_display": "3.0M",
+          "context_used_percent": 41,
+          "context_used_percent_display": "41%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -23840,7 +23924,10 @@
           "tokens_per_minute": 0,
           "tokens_per_minute_display": "0/m",
           "tokens_total": 1216456,
-          "tokens_total_display": "1.2M"
+          "tokens_total_display": "1.2M",
+          "context_used_percent": 30,
+          "context_used_percent_display": "30%",
+          "context_used_percent_value_state": "good"
         }
       ],
       "page": 1,
@@ -25095,7 +25182,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 2169253,
-        "tokens_total_display": "2.2M"
+        "tokens_total_display": "2.2M",
+        "context_used_percent": 87,
+        "context_used_percent_display": "87%",
+        "context_used_percent_value_state": "critical"
       },
       {
         "agent_id": "myelindrite-myelind-maestro-i34-codex",
@@ -25193,7 +25283,10 @@
         "tokens_per_minute": 12017,
         "tokens_per_minute_display": "12k/m",
         "tokens_total": 1458860,
-        "tokens_total_display": "1.5M"
+        "tokens_total_display": "1.5M",
+        "context_used_percent": 44,
+        "context_used_percent_display": "44%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -25281,7 +25374,10 @@
         "tokens_per_minute": 10149,
         "tokens_per_minute_display": "10k/m",
         "tokens_total": 1059739,
-        "tokens_total_display": "1.1M"
+        "tokens_total_display": "1.1M",
+        "context_used_percent": 60,
+        "context_used_percent_display": "60%",
+        "context_used_percent_value_state": "good"
       },
       {
         "agent_id": "myelindrite-api-engineer-deepseek",
@@ -25377,7 +25473,10 @@
         "tokens_per_minute": 0,
         "tokens_per_minute_display": "0/m",
         "tokens_total": 1601504,
-        "tokens_total_display": "1.6M"
+        "tokens_total_display": "1.6M",
+        "context_used_percent": 29,
+        "context_used_percent_display": "29%",
+        "context_used_percent_value_state": "good"
       }
     ],
     "page": 1,
@@ -25521,7 +25620,10 @@
               "tokens_per_minute": 12017,
               "tokens_per_minute_display": "12k/m",
               "tokens_total": 1458860,
-              "tokens_total_display": "1.5M"
+              "tokens_total_display": "1.5M",
+              "context_used_percent": 44,
+              "context_used_percent_display": "44%",
+              "context_used_percent_value_state": "good"
             },
             {
               "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -25609,7 +25711,10 @@
               "tokens_per_minute": 10149,
               "tokens_per_minute_display": "10k/m",
               "tokens_total": 1059739,
-              "tokens_total_display": "1.1M"
+              "tokens_total_display": "1.1M",
+              "context_used_percent": 60,
+              "context_used_percent_display": "60%",
+              "context_used_percent_value_state": "good"
             },
             {
               "agent_id": "myelindrite-api-engineer-deepseek",
@@ -25705,7 +25810,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 1601504,
-              "tokens_total_display": "1.6M"
+              "tokens_total_display": "1.6M",
+              "context_used_percent": 29,
+              "context_used_percent_display": "29%",
+              "context_used_percent_value_state": "good"
             },
             {
               "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -25805,7 +25913,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2169253,
-              "tokens_total_display": "2.2M"
+              "tokens_total_display": "2.2M",
+              "context_used_percent": 87,
+              "context_used_percent_display": "87%",
+              "context_used_percent_value_state": "critical"
             }
           ]
         },
@@ -25905,7 +26016,10 @@
               "tokens_per_minute": 9301,
               "tokens_per_minute_display": "9.3k/m",
               "tokens_total": 1897166,
-              "tokens_total_display": "1.9M"
+              "tokens_total_display": "1.9M",
+              "context_used_percent": 90,
+              "context_used_percent_display": "90%",
+              "context_used_percent_value_state": "critical"
             }
           ]
         }
@@ -26017,7 +26131,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2992196,
-              "tokens_total_display": "3.0M"
+              "tokens_total_display": "3.0M",
+              "context_used_percent": 79,
+              "context_used_percent_display": "79%",
+              "context_used_percent_value_state": "warning"
             }
           ]
         },
@@ -26117,7 +26234,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2096594,
-              "tokens_total_display": "2.1M"
+              "tokens_total_display": "2.1M",
+              "context_used_percent": 81,
+              "context_used_percent_display": "81%",
+              "context_used_percent_value_state": "warning"
             }
           ]
         }
@@ -26226,7 +26346,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 1727819,
-              "tokens_total_display": "1.7M"
+              "tokens_total_display": "1.7M",
+              "context_used_percent": 39,
+              "context_used_percent_display": "39%",
+              "context_used_percent_value_state": "good"
             }
           ]
         },
@@ -26324,7 +26447,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2270028,
-              "tokens_total_display": "2.3M"
+              "tokens_total_display": "2.3M",
+              "context_used_percent": 76,
+              "context_used_percent_display": "76%",
+              "context_used_percent_value_state": "warning"
             }
           ]
         }
@@ -26424,7 +26550,10 @@
               "tokens_per_minute": null,
               "tokens_per_minute_display": null,
               "tokens_total": null,
-              "tokens_total_display": null
+              "tokens_total_display": null,
+              "context_used_percent": null,
+              "context_used_percent_display": null,
+              "context_used_percent_value_state": null
             },
             {
               "agent_id": "myelindrite-marauder-i4-codex",
@@ -26510,7 +26639,10 @@
               "tokens_per_minute": null,
               "tokens_per_minute_display": null,
               "tokens_total": null,
-              "tokens_total_display": null
+              "tokens_total_display": null,
+              "context_used_percent": null,
+              "context_used_percent_display": null,
+              "context_used_percent_value_state": null
             }
           ]
         },
@@ -26611,7 +26743,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2992196,
-              "tokens_total_display": "3.0M"
+              "tokens_total_display": "3.0M",
+              "context_used_percent": 79,
+              "context_used_percent_display": "79%",
+              "context_used_percent_value_state": "warning"
             }
           ]
         },
@@ -26711,7 +26846,10 @@
               "tokens_per_minute": 0,
               "tokens_per_minute_display": "0/m",
               "tokens_total": 2096594,
-              "tokens_total_display": "2.1M"
+              "tokens_total_display": "2.1M",
+              "context_used_percent": 81,
+              "context_used_percent_display": "81%",
+              "context_used_percent_value_state": "warning"
             }
           ]
         }
@@ -26884,7 +27022,7 @@
     }
   },
   "illustrative": {
-    "note": "Illustrative values for the showcase, not served by the capture. captured_at_local and captured_age_seconds on each roster envelope stand in for the snapshot stamp the roster view should serve; activity_reason.task_id on three seats is filled from the in-progress or rework task each owns in tasks.json, which the roster view serves as null. Fleet card fields on every roster row are illustrative: name_project, name_agent, name_instance and name_provider split agent_id; seconds_since_moved and since_moved_display are the envelope's captured_at_local minus last_activity_at (else last_seen_at); motion_samples are eight 15-second samples over the last two minutes, 1 when the seat moved; motion_value_state follows activity; tokens_per_minute, tokens_total and their displays are sample figures; activity_reason.task_title is the title tasks.json serves for that task_id. Seats whose activity is unknown carry null for all of these.",
+    "note": "Illustrative values for the showcase, not served by the capture. captured_at_local and captured_age_seconds on each roster envelope stand in for the snapshot stamp the roster view should serve; activity_reason.task_id on three seats is filled from the in-progress or rework task each owns in tasks.json, which the roster view serves as null. Fleet card fields on every roster row are illustrative: name_project, name_agent, name_instance and name_provider split agent_id; seconds_since_moved and since_moved_display are the envelope's captured_at_local minus last_activity_at (else last_seen_at); motion_samples are eight 15-second samples over the last two minutes, 1 when the seat moved; motion_value_state follows activity; tokens_per_minute, tokens_total and their displays are sample figures; activity_reason.task_title is the title tasks.json serves for that task_id. Seats whose activity is unknown carry null for all of these. context_used_percent, context_used_percent_display and context_used_percent_value_state are illustrative stand-ins on every roster row (band: under 70 good, 70 to 84 warning, 85 and over critical), pending the served columns; seats with unknown activity carry null.",
     "slices": [
       "roster",
       "roster_by_project",
