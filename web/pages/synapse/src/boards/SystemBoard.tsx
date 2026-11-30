@@ -1,3 +1,4 @@
+import { RecessedWell } from '@/core/components/RecessedWell'
 
 interface Service {
   id: string
@@ -16,12 +17,12 @@ export function SystemBoard({ services }: { services: Service[] }) {
     {services.map(service => <article className="cortex-row cortex-data-board-row" data-plain="" key={service.id}>
       <div className="cortex-row__main">
         <div className="cortex-row__head cortex-popout__row-head"><div className="cortex-row__chips">
-          <span className="cortex-tag">● {service.status ?? 'Not reported'}</span>
+          <RecessedWell>● {service.status ?? 'Not reported'}</RecessedWell>
           <span className="cortex-row__title cortex-popout__row-title">{service.name}</span>
         </div></div>
         <div className="cortex-popout__row-tags">
-          {service.transport && <span className="cortex-tag" data-tone="frost">{service.transport}</span>}
-          {service.memory_mb != null && <span className="cortex-tag" data-tone="quiet">{service.memory_mb} MB</span>}
+          {service.transport && <RecessedWell tone="frost">{service.transport}</RecessedWell>}
+          {service.memory_mb != null && <RecessedWell tone="quiet">{service.memory_mb} MB</RecessedWell>}
         </div>
       </div>
     </article>)}

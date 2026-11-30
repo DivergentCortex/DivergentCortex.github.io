@@ -5,7 +5,6 @@
 }
 .cortex-data-board-row.cortex-row:hover { box-shadow: inset var(--cortex-stripe) 0 0 var(--row-hue), var(--cortex-control-depth-hover), 0 0 var(--cortex-space-md) color-mix(in srgb, var(--row-hue) 18%, transparent); }
 .cortex-data-board-row.cortex-row[data-selected="true"] { box-shadow: inset var(--cortex-stripe) 0 0 var(--row-hue), inset 0 0 0 var(--cortex-hairline) var(--cortex-threshold-bloom), var(--cortex-control-depth); }
-.cortex-data-board-row .cortex-tag { border-radius: var(--cortex-radius-sm); box-shadow: var(--cortex-panel-well); }
 
 /* Fleet cards retain the original compact hierarchy. */
 .cortex-fleet-card { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); padding: 10px 12px; border-radius: var(--cortex-radius-md); background: var(--fleet-card-bg); box-shadow: var(--fleet-card-shadow); }

@@ -1,4 +1,5 @@
 import helpConfig from '@palimpsest/help'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { Dialog } from '@/core/components/Dialog'
 import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue } from '@/core/components/SourceDialog'
 import { formatRequestLine } from '../data/captureLoader'
@@ -35,7 +36,7 @@ interface SourceDialogProps {
 function MissingEntryDialog({ sourceId, onClose }: { sourceId: string; onClose: () => void }) {
   return (
     <Dialog open onClose={onClose} title={sourceId}
-      titleAccessory={<span className="cortex-tag" data-tone="critical">no source entry</span>}
+      titleAccessory={<RecessedWell tone="critical">no source entry</RecessedWell>}
       description="Help is not configured for this card.">
       {null}
     </Dialog>

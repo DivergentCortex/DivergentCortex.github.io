@@ -1,4 +1,5 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
@@ -38,9 +39,9 @@ export function TaskListRow({ task, selected, onToggle, onOpen }: TaskListRowPro
         <span className="cortex-task-board__cell cortex-task-board__activity" data-label={taskLabels.activity}>{task.last_activity_age}<span className="cortex-task-board__chevron" aria-hidden="true">›</span></span>
       </div>
       <div className="cortex-task-board__context" role="button" tabIndex={0} aria-label={`Open task ${idLabel} context`} onClick={onOpen} onKeyDown={onKey}>
-        <span className="cortex-tag" data-tone="violet">Priority {task.priority}</span>
-        {task.lane && <span className="cortex-tag" data-tone="frost">{task.lane}</span>}
-        {task.milestone && <span className="cortex-tag">{task.milestone}</span>}
+        <RecessedWell tone="violet">Priority {task.priority}</RecessedWell>
+        {task.lane && <RecessedWell tone="frost">{task.lane}</RecessedWell>}
+        {task.milestone && <RecessedWell>{task.milestone}</RecessedWell>}
         {task.needs_operator && <span className="cortex-task-board__flag" data-tone="critical">operator action</span>}
         {task.age_severity_label && <span className="cortex-task-board__flag" data-severity={task.age_severity} title={`Age severity: ${task.age_severity_label}`}>{task.age_severity_label}</span>}
         {task.review_attempts !== 0 && <span className="cortex-task-board__flag">review attempts {task.review_attempts}</span>}

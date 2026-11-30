@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import type { ThreadMessage } from '../threads/ThreadMessages'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
@@ -28,8 +29,8 @@ export function ProjectLanes({ projects, rosterViews, messageViews, onOpen, onOp
             <article className="cortex-row" data-plain="" key={message.message_id}>
               <div className="cortex-row__main">
                 <div className="cortex-row__chips">
-                  <span className="cortex-tag">{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</span>
-                  <span className="cortex-tag">{message.kind}</span>
+                  <RecessedWell>{message.sender_display_name ?? message.sender_id ?? 'Not reported'}</RecessedWell>
+                  <RecessedWell>{message.kind}</RecessedWell>
                   <span>{message.created_at}</span>
                 </div>
                 <p className="cortex-row__body">{message.body}</p>

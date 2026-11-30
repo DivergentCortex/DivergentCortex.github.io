@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { termState, termTone } from '../launcher/runView'
 import type { Launcher } from '../launcher/useLauncher'
 import { LaunchLog } from '../panels/LaunchLog'
@@ -24,7 +25,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
           <span className="cortex-field-label">{kicker}</span>
           <h2 className="cortex-launcher__display">{title}</h2>
         </div>
-        <span className={'cortex-badge cortex-tone--' + termTone(run)}>{termState(run)}</span>
+        <RecessedWell tone={termTone(run)}>{termState(run)}</RecessedWell>
       </div>
       <StageList stages={run ? run.stages : []} provider={sel.provider} live />
       <LaunchLog run={run} height="14rem" label="Launch log" />
