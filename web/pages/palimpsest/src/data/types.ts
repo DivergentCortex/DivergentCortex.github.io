@@ -385,6 +385,8 @@ export interface IngestFailureSummaryRow {
   first_failed_at?: string | null
   last_failed_at?: string | null
   reason_pattern?: string | null
+  failures_24h_value_state?: string | null
+  last_failed_age_seconds?: number | null
 }
 
 /** One row of api.audit_session_agent_binding: sessions for one provider, binding state and method. */
@@ -442,6 +444,7 @@ export interface EngineCommandRow {
   source?: string | null
   command_state?: string | null
   requested_at?: string | null
+  finished_at?: string | null
   rows_inserted?: number | null
 }
 
@@ -509,6 +512,10 @@ export interface AdapterStatusRow {
   current_file_path?: string | null
   adapter_state?: string | null
   freshness?: string | null
+  freshness_value_state?: string | null
+  last_error_state?: string | null
+  last_error_value_state?: string | null
+  last_failure_age_seconds?: number | null
 }
 
 export interface ComponentHealthRow {
@@ -595,6 +602,8 @@ export interface AgentActivityByAgentRow {
   last_activity_at?: string | null
   last_activity_local?: string | null
   source_window_rows?: number | null
+  /** Served activity word for the row: active, or idle when the agent made no calls in the window. */
+  activity_state?: string | null
 }
 
 export interface CapForensicsDailyRow {

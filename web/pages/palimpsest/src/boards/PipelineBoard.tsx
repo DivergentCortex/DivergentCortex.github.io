@@ -200,22 +200,26 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       returned: commandEnvelope?.returned ?? null,
       available: commandEnvelope?.available ?? null,
       complete: commandEnvelope?.complete ?? null,
-      grid: 'minmax(110px,1fr) minmax(110px,1fr) 90px minmax(140px,1.2fr) 80px',
+      grid: '70px minmax(110px,1fr) minmax(110px,1fr) 90px minmax(140px,1.2fr) minmax(140px,1.2fr) 80px',
       cols: [
+        { label: 'command_id', align: 'right' },
         { label: 'command', align: 'left' },
         { label: 'source', align: 'left' },
         { label: 'state', align: 'left' },
         { label: 'requested_at', align: 'left' },
+        { label: 'finished_at', align: 'left' },
         { label: 'rows', align: 'right' },
       ],
       rows: commandRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: 'none',
         cells: [
+          { t: r.command_id != null ? String(r.command_id) : NOT_REPORTED, color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
           { t: r.command ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.command_state ?? NOT_REPORTED, color: r.command_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.requested_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.finished_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.rows_inserted), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
         ],
       })),
@@ -314,9 +318,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         hasMini: false,
         hasNums: commandRows.length > 0,
         nums: commandRows.slice(0, 4).map((r, idx) => ({
-          label: `${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
+          label: `#${r.command_id ?? NOT_REPORTED} ${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
           provider: r.source,
-          value: r.command_state ?? NOT_REPORTED,
+          value: `${r.command_state ?? NOT_REPORTED} · finished ${r.finished_at ?? NOT_REPORTED}`,
           color: r.command_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
@@ -338,9 +342,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         nums: failureRows.slice(0, 4).map((r) => ({
           label: `${r.source ?? NOT_REPORTED} · ${r.reason_kind ?? NOT_REPORTED}`,
           provider: r.source,
-          value: `${formatCount(r.failures_total)} total · ${formatCount(r.failures_24h)} in 24h`,
-          color: T.warn,
-          stripe: T.warn,
+          value: `last ${formatAge(r.last_failed_age_seconds)} · ${formatCount(r.failures_24h)} in 24h · ${formatCount(r.failures_total)} total`,
+          color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'],
+          stripe: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'],
         })),
         spec: failuresSpec,
         onInfo: () => onOpenSource('failures'),
@@ -563,7 +567,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       units: r.kind,
       range: r.roots && r.roots.length > 0 ? r.roots.join(' · ') : 'read from captured documents',
       harness: 'row-detail-drill',
-      help: 'From GET /api/adapter/status. A last error with no failures since the last success is history, not a current fault.',
+      help: 'From GET /api/adapter/status. The view serves whether the last error is resolved or failing now.',
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'freshness', value: r.freshness ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
@@ -574,6 +578,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'new keys', value: r.new_keys != null ? String(r.new_keys) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'missing keys', value: r.missing_keys != null ? String(r.missing_keys) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'failures since success', value: r.failures_since_success != null ? String(r.failures_since_success) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
+        { label: 'last error state', value: r.last_error_state ? formatLabel(r.last_error_state) : 'none', color: valueStateInk[servedValueState(r.last_error_value_state) ?? 'info'] },
         { label: 'last error', value: r.last_error || 'none', color: 'var(--cortex-text-primary)' },
         { label: 'last failure', value: r.last_failure_at || 'none', color: 'var(--cortex-text-primary)' },
         { label: 'reading now', value: r.current_file_path || 'nothing', color: 'var(--cortex-text-primary)' },
@@ -652,7 +657,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       >
         <BalancedCardGrid>
           {activeAdapterRows.map(r => {
-            const tone = r.adapter_state === 'failing' ? 'critical' : r.freshness !== 'current' ? 'warning' : 'ok'
             const pctText = r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED
             const filesText = r.files_done != null && r.files_discovered != null
               ? `${formatCount(r.files_done)} / ${formatCount(r.files_discovered)} files`
@@ -666,17 +670,17 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   onOpen={() => openAdapterDetail(r)}
                 >
                   <DataCardEvidenceRow>
-                    <RecessedWell tone={tone} statusIcon={tone === 'ok' ? 'completed' : tone === 'critical' ? 'blocked' : 'attention'}>
-                      <span>{r.freshness ?? NOT_REPORTED}</span>
+                    <RecessedWell valueState={servedValueState(r.freshness_value_state)}>
+                      {r.freshness ?? null}
                     </RecessedWell>
                     <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
                     <RecessedWell tone={r.adapter_state === 'processing' ? 'violet' : 'quiet'}>
                       <span>{r.adapter_state ?? NOT_REPORTED}</span>
                     </RecessedWell>
-                    {r.last_error && (
-                      <RecessedWell tone="sodium" statusIcon="attention"
-                        tooltip={`last error ${r.last_failure_at ?? NOT_REPORTED}: ${r.last_error}`}>
-                        <span>last error {r.last_failure_at ?? NOT_REPORTED}</span>
+                    {r.last_error_state && (
+                      <RecessedWell valueState={servedValueState(r.last_error_value_state)}
+                        tooltip={`${formatLabel(r.last_error_state)} · last error at ${r.last_failure_at ?? NOT_REPORTED}${r.last_error ? `: ${r.last_error}` : ''}`}>
+                        {`${formatLabel(r.last_error_state)} · last error ${formatAge(r.last_failure_age_seconds)}`}
                       </RecessedWell>
                     )}
                   </DataCardEvidenceRow>
