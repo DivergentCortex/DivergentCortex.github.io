@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { flushSync } from 'react-dom'
 import { SiteShell } from '../../../../foundation/frontend/src/core/layout/SiteShell'
 import { OverviewModal } from '../../../../foundation/frontend/src/core/components/OverviewModal'
@@ -90,7 +91,7 @@ export function SynapseWorkspace() {
     setModal('fleet')
   }
   const tray = <div className="cortex-tray">
-    {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
+    {health && <RecessedWell tone={(health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</RecessedWell>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     <Action onClick={() => openPage('tasks')}>Tasks</Action>

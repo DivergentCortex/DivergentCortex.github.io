@@ -28,14 +28,14 @@ export function MetricTile({ label, value, valueState, valueThreshold, tone, not
       <div className="cortex-metric-tile__header">
         <Pill>{label}</Pill>
         <span className="cortex-metric-tile__spacer" />
-        {exampleReason && <span className="cortex-tag" data-tone="warning" title={exampleReason}>example</span>}
+        {exampleReason && <RecessedWell tone="warning" title={exampleReason}>example</RecessedWell>}
         <InfoButton onClick={onInfo} label="How this number is calculated" />
         <Button variant="quiet" compact onClick={onOpen} title={openHelp}>open</Button>
       </div>
       <RecessedWell className="cortex-metric-tile__value" valueState={valueState ?? 'info'} valueThreshold={valueThreshold}>
         {value}
       </RecessedWell>
-      <span className="cortex-badge cortex-tone--quiet cortex-metric-tile__note">{note}</span>
+      <RecessedWell tone="quiet" className="cortex-metric-tile__note">{note}</RecessedWell>
       {children}
     </div>
   )

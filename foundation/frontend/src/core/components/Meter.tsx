@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Pill } from './DataSurfaces'
+import { RecessedWell } from './RecessedWell'
 import { valueStateInk, type ValueState } from './StateValue'
 import './Meter.css'
 
@@ -56,7 +57,7 @@ export function ShareBar({ shares, label }: { shares: readonly Share[]; label: s
         {shares.map((share, slot) => (
           <span key={share.id} className="cortex-share__entry">
             <span className="cortex-share__dot" data-slot={slot} aria-hidden="true" />
-            <Pill>{share.label}</Pill> <span className="cortex-share__value">{share.display}</span>
+            <Pill>{share.label}</Pill> <RecessedWell className="cortex-share__value">{share.display}</RecessedWell>
           </span>
         ))}
       </span>

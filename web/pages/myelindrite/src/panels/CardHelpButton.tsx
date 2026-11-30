@@ -1,4 +1,5 @@
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { cardHelp } from '../data/launcherData'
 import type { CardId } from '../data/types'
 
@@ -8,7 +9,7 @@ interface CardHelpButtonProps { card: CardId; onOpen: (card: CardId) => void }
 export function CardHelpButton({ card, onOpen }: CardHelpButtonProps) {
   const entry = cardHelp[card]
   return <>
-    <span className="cortex-tag" data-tone={entry.tag.tone} title={entry.status}>{entry.tag.label}</span>
+    <RecessedWell tone={entry.tag.tone} title={entry.status}>{entry.tag.label}</RecessedWell>
     <Button variant="quiet" size="small" compact aria-haspopup="dialog" aria-label={'Where the numbers in ' + entry.title + ' come from'} onClick={() => onOpen(card)}>?</Button>
   </>
 }

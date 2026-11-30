@@ -1,4 +1,5 @@
 import { launcherExample } from '../data/launcherData'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import type { CardId } from '../data/types'
 import { termState, termTone } from '../launcher/runView'
 import type { Launcher } from '../launcher/useLauncher'
@@ -18,7 +19,7 @@ export function ProgressPanel({ launcherState: l, onHelp }: ProgressPanelProps) 
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Launch progress</h2>
         <div className="cortex-launcher-section__tags">
-          <span className={'cortex-badge cortex-tone--' + termTone(l.run)}>{termState(l.run)}</span>
+          <RecessedWell tone={termTone(l.run)}>{termState(l.run)}</RecessedWell>
           <CardHelpButton card="progress" onOpen={onHelp} />
         </div>
       </div>

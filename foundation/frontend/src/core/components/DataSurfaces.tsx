@@ -1,21 +1,22 @@
 import type { ComponentProps, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { Loader } from '../loading/Loader'
+import { RecessedWell } from './RecessedWell'
 import './DataSurfaces.css'
 
 export type SurfaceTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
 
 export function IconBadge({ icon: Icon, children, tone = 'quiet' }: { icon: LucideIcon; children: ReactNode; tone?: SurfaceTone }) {
-  return <span className={`cortex-badge cortex-tone--${tone}`}><Icon aria-hidden="true" />{children}</span>
+  return <RecessedWell tone={tone}><Icon aria-hidden="true" />{children}</RecessedWell>
 }
 
-/** A round label for a kind, state or count. */
+/** A label for a kind, state or count, held in the Foundation recessed well. */
 export function Pill({ children, tone = 'quiet', title }: { children: ReactNode; tone?: SurfaceTone; title?: string }) {
-  return <span className={`cortex-badge cortex-tone--${tone}`} title={title}>{children}</span>
+  return <RecessedWell tone={tone} title={title}>{children}</RecessedWell>
 }
 
 export function MetricPill({ children, tone = 'quiet' }: { children: ReactNode; tone?: SurfaceTone }) {
-  return <span className={`cortex-metric-pill cortex-tone--${tone}`}>{children}</span>
+  return <RecessedWell tone={tone}>{children}</RecessedWell>
 }
 
 /** Slots retain the caller's field identities; this owner supplies semantics and density. */
