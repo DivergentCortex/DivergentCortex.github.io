@@ -1,30 +1,25 @@
-import { showcaseCaptures } from '../../data/showcaseData'
-import { capturedSlice } from '../../data/slices'
-import type { TaskListRequest, TaskListResponse } from '../types'
+import { readCaptured, readViewReads } from '../../data/postApi'
+import type { TaskListRequest, TaskListResponse, TaskRow } from '../types'
 
-/** The capture key for a tasks list call: the request parameters that are present, in a fixed order. */
-export function taskListViewKey(request: TaskListRequest): string | null {
-  const query = request.query.trim()
-  const parts: string[] = []
-  if (request.status !== null) parts.push(`status=${request.status}`)
-  if (request.project_path !== null) parts.push(`project_path=${request.project_path}`)
-  if (query !== '') parts.push(`query=${query}`)
-  return parts.length === 0 ? null : parts.join('&')
-}
-
-/** The tasks list response with no parameters, as captured. */
-export function readFullTaskList(): TaskListResponse {
-  return capturedSlice(showcaseCaptures, 'tasks', 'list') as TaskListResponse
-}
+/** The page the capture read each status list with (`tasks?view=list&project_path=&status=&page=1&page_size=10`). */
+const statusPage = { page: 1, page_size: 10 } as const
 
 /**
- * The tasks list response for one request: the supplied response for those parameters, returned as
- * supplied, or null when none is supplied. The page selects and filters nothing. The Visage build
- * issues the list request here.
+ * The tasks list response for one request, exactly as the capture holds it, or a reason it holds none.
+ * A project alone reads `tasks?view=list&project_path=`; a status adds the captured status page. The service has no
+ * all-projects list and the capture reads no search, so those requests are not captured.
  */
-export function readTaskList(request: TaskListRequest): TaskListResponse | null {
-  const key = taskListViewKey(request)
-  if (key === null) return readFullTaskList()
-  const views = capturedSlice(showcaseCaptures, 'tasks', 'list_views') as Record<string, TaskListResponse>
-  return views[key] ?? null
+export function readTaskList(request: TaskListRequest): { response: TaskListResponse | null; reason: string | null } {
+  if (request.query.trim() !== '') return { response: null, reason: 'Not captured: the capture reads no task search.' }
+  if (request.project_path === null) return { response: null, reason: 'Not captured: the service serves task lists per project. Choose a project.' }
+  const params = request.status === null
+    ? { project_path: request.project_path }
+    : { project_path: request.project_path, status: request.status, ...statusPage }
+  const result = readCaptured<TaskListResponse>('tasks', 'list', params)
+  return result.ok ? { response: result.response, reason: null } : { response: null, reason: result.message }
+}
+
+/** Every task row the captured per-project lists hold, in file order, so a task opened from elsewhere can be found by id. */
+export function readCapturedTaskRows(): readonly TaskRow[] {
+  return readViewReads('tasks', 'list').flatMap(read => (read.response as TaskListResponse | null)?.items ?? [])
 }

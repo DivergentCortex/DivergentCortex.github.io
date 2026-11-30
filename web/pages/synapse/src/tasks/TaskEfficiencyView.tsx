@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { RecessedWell, type ValueState, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
+import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
 import { showcasePageConfig } from '../data/showcaseData'
 import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readAgentPerformance } from './readers/agentPerformanceReader'
@@ -14,8 +15,8 @@ const missing = '-'
 const gridColumns = { '--cortex-metric-list-columns': 'minmax(11rem, 1.7fr) repeat(7, minmax(0, 1fr))' } as CSSProperties
 const helpButton = showcasePageConfig.help.efficiency.button
 
-function Pill({ label, tone, value }: { label: string; tone: WellTone; value: string | number | null }) {
-  return <RecessedWell tone={tone} dataLabel={label} ariaLabel={`${label}: ${value ?? 'not reported'}`}>{value ?? missing}</RecessedWell>
+function Pill({ label, tone, value, valueState }: { label: string; tone: WellTone; value: string | number | null; valueState?: ValueState }) {
+  return <RecessedWell tone={tone} valueState={valueState} dataLabel={label} ariaLabel={`${label}: ${value ?? 'not reported'}`}>{value ?? missing}</RecessedWell>
 }
 
 function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onShowProject: (project_path: string) => void }) {
@@ -25,7 +26,7 @@ function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onSho
       <Pressable className="cortex-chip-bar__chip" disabled={row.project_path === null} title={`Show this project's tasks: ${row.project_name ?? row.project_path ?? 'not reported'}`} onClick={() => row.project_path && onShowProject(row.project_path)}>
         <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': tone } as CSSProperties} /><ProviderName provider={row.model_provider}>{row.agent_persona ?? 'not reported'} · {row.model_provider ?? 'unknown'}</ProviderName>
       </Pressable>
-      <Pill label={columns[1]} tone="violet" value={row.first_pass_rate_pct === null ? null : `${row.first_pass_rate_pct}%`} />
+      <Pill label={columns[1]} tone="violet" value={row.first_pass_rate_pct === null ? null : `${row.first_pass_rate_pct}%`} valueState={servedValueState(row.first_pass_rate_pct_state)} />
       <Pill label={columns[2]} tone="quiet" value={row.tasks_completed} />
       <Pill label={columns[3]} tone="quiet" value={row.reviewed_completed_tasks} />
       <Pill label={columns[4]} tone="ok" value={row.first_pass_tasks} />
@@ -37,9 +38,12 @@ function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onSho
 }
 
 /** Task outcomes by agent and provider, from the agent performance response, presented as the efficiency mockup does. */
-export function TaskEfficiencyView({ onShowProject }: { onShowProject: (project_path: string) => void }) {
-  const performance = readAgentPerformance()
+export function TaskEfficiencyView({ project_path, onShowProject }: { project_path: string | null; onShowProject: (project_path: string) => void }) {
+  const performance = readAgentPerformance(project_path)
   const [helpOpen, setHelpOpen] = useState(false)
+  if (performance === null) return <section className="cortex-metric-list" aria-label="Task efficiency">
+    <RecessedWell tone="quiet">No agent performance response is captured for this project.</RecessedWell>
+  </section>
   return <section className="cortex-metric-list" aria-label="Task efficiency">
     <div className="cortex-metric-list__toolbar">
       <RecessedWell tone="quiet">Task outcomes by agent and provider</RecessedWell>

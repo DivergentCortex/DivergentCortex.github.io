@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.11.30.1332] - Synapse reads the new capture route files
+
+Synapse reads the new capture route files
+
+The Synapse page now loads its route files from web/pages/synapse/config/data/post_api (projects, agents, fleet, tasks, sessions, thread, research) once before it renders, and every board answers from them through the Foundation read switch, exactly as served. The old bundled fixtures and slices.ts are gone, so synapse.js drops to about 0.8 MB.
+
+- Watch board: project strip from projects?view=list with each project's roster group counts; the stream reads thread messages all_projects; topics read the all-projects topics read.
+- Fleet: online roster, each project's roster, seat tokens and readiness by agent_id; lanes read each project's roster.
+- Tasks: a project choice; list, status pages, board lanes, attention, filters, lanes and efficiency per project; task detail joins the captured detail, accountability, status history, ledger and reviews reads for that task.
+- Settings, System health and services, Roadmap (progress, milestones, blocking items, next steps) and the research tab read their captured views.
+- Foundation captureSource: loadRoute returns a whole route file; an exact answer wins over a not_captured listing, and a per-project not_captured key gives that project its reason.
+
+Still unserved, because the capture holds no read: the active-project list, activity-filtered rosters, command options, task search, an all-projects task list, ledger filter views, deferred tasks, research detail, and the global advisor reads.
+
 ## [2026.11.30.1331] - Read switch for capture route files
 
 Read switch for capture route files

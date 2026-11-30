@@ -8,15 +8,15 @@ import { FleetToolbar } from './FleetToolbar'
 import { FleetAgentDetail } from './FleetAgentDetail'
 import { FleetCommandDialog, type FleetCommandAction } from './FleetCommandDialog'
 import { readCommandOptions } from '../data/commandOptions'
-import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
+import { showcasePageConfig } from '../data/showcaseData'
 import type { FleetFilter, FleetScope } from './fleetFilter'
-import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
+import { rosterViewKey, type OnlineRoster, type RosterViews } from '../data/rosterViews'
 import { NOT_REPORTED_TEXT, statusIconKey } from '../format/stateTone'
 import { SnapshotStamp } from '../../../../../foundation/frontend/src/core/components/SnapshotStamp'
 import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
 
 const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
-const commandOptions = readCommandOptions(showcaseCaptures)
+const commandOptions = readCommandOptions()
 
 /** What the card face does not print, read on hover of the status: the served activity, the served reason and the last-seen time. */
 function statusTip(agent: AgentRow): string {
@@ -95,7 +95,7 @@ export interface AgentTokens {
   measured_sessions?: number | null
   measured_segments?: number | null
 }
-interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void; onClose: () => void }
+interface FleetBoardProps { roster: OnlineRoster | null; rosterViews: RosterViews; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void; onClose: () => void }
 
 /** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. A drill-down from a project lane opens on that agent's detail. */
 export function FleetBoard({ roster, rosterViews, scope, initialAgent = null, onClearScope, onOpenTask, onClose }: FleetBoardProps) {
