@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1329] - Fleet cards show the terminal and tool signals Synapse watches
+
+Fleet cards show the terminal and tool signals Synapse watches
+
+The Fleet card drops the task title and shows what the Synapse watchers detect for each seat: a working or silent counter beside the status, the task number with its status and review count, and Terminal and Tools rows with eight 15-second samples and the served label and age. Context stays on its own line with tokens per minute. Desktop and VS Code (Marauder) seats show identity and Not monitored only. Signals for four seats come from fleet.json frames; the rest, seat_kind and the samples are illustrative and listed for the backend.
+
 ## [2026.11.30.1328] - Fleet cards label the context bar and colour its percent
 
 Fleet cards label the context bar and colour its percent

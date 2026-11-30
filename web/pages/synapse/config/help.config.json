@@ -724,13 +724,13 @@
     "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
-    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, with the status icon and time since it last moved. Under it: project, role and provider. Then the served task number and title, the motion bars (one per 15-second sample over the last two minutes) and tokens per minute and total. The last line is Context: how much of the seat's context window is in use, coloured by its served band. A dashed mark means the value is not served. Hover the status for the activity word, any served note and the last-seen time.",
+    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, then the status icon and the working or silent counter: how long since the terminal or a tool call last moved. Under it: project, role and provider. A seat holding a task shows the task number, its status and its review count. Terminal and Tools are the two signals Synapse watches: whether the tmux frame changed and whether the seat made a tool call, each with eight bars for the last two minutes and its served label and age. The last line is Context, the share of the context window in use, coloured by its served band, with tokens per minute beside it. A Not monitored seat is a desktop or VS Code (Marauder) seat that Synapse does not watch, so it shows identity only. Hover the status for the activity and any served note, Terminal and Tools for what they watch and the last tool.",
     "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items. Online seats only.",
     "formula": "Reported directly by the roster read; no client calculation.",
     "freshness": "Captured in run {run}.",
     "caveats": [
       "Offline seats are absent because the capture ran with only_online=true.",
-      "Illustrative: name_project, name_agent, name_instance, name_provider, since_moved_display, motion_samples, motion_value_state, tokens_per_minute_display, tokens_total_display activity_reason.task_title, context_used_percent, context_used_percent_display and context_used_percent_value_state are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key."
+      "Illustrative: name_project, name_agent, name_instance, name_provider, seat_kind, quiet_display, quiet_value_state, terminal_frame_samples, tool_call_samples, the terminal and tool signals on seats fleet.json does not cover, task_status, task_review_attempts, tokens_per_minute_display, tokens_total_display, context_used_percent, context_used_percent_display and context_used_percent_value_state are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key. The Terminal and Tools signals for four seats are copied from fleet.json frames."
     ],
     "fields": [
       {
@@ -758,16 +758,64 @@
         "meaning": "Served activity state of the seat; it picks the status icon."
       },
       {
-        "name": "since_moved_display",
-        "meaning": "Time since the seat last moved, served as display text."
+        "name": "seat_kind",
+        "meaning": "monitored for seats Synapse watches; marauder for desktop and VS Code seats it does not, which show identity and Not monitored only."
       },
       {
-        "name": "motion_samples",
-        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when the seat moved."
+        "name": "quiet_display",
+        "meaning": "Working or silent counter: working with the youngest fresh signal age, otherwise silent with the youngest age."
       },
       {
-        "name": "motion_value_state",
-        "meaning": "Band of the seat's motion; it colours the time since moved."
+        "name": "quiet_value_state",
+        "meaning": "Band of the counter: good while working; while silent, warning on a seat holding a task and critical at two minutes or more, info on an idle seat."
+      },
+      {
+        "name": "activity_reason.task_id",
+        "meaning": "Task the seat holds; shown as its number only."
+      },
+      {
+        "name": "task_status",
+        "meaning": "Served status of that task (open, in_progress, rework)."
+      },
+      {
+        "name": "task_review_attempts",
+        "meaning": "Served review count of that task; shown when above zero."
+      },
+      {
+        "name": "terminal_movement_label",
+        "meaning": "Terminal signal from the tmux watcher: Active when the frame changed, Unchanged when it did not, Observing before the first comparison."
+      },
+      {
+        "name": "terminal_movement_age_display",
+        "meaning": "Time since the terminal frame last changed."
+      },
+      {
+        "name": "terminal_movement_value_state",
+        "meaning": "Band of the terminal signal."
+      },
+      {
+        "name": "terminal_frame_samples",
+        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when the frame changed."
+      },
+      {
+        "name": "tool_activity_label",
+        "meaning": "Tool signal from the tool-call watcher, with the same labels as Terminal."
+      },
+      {
+        "name": "tool_activity_age_display",
+        "meaning": "Time since the seat's last tool call."
+      },
+      {
+        "name": "tool_activity_value_state",
+        "meaning": "Band of the tool signal."
+      },
+      {
+        "name": "tool_call_samples",
+        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when a tool call was recorded."
+      },
+      {
+        "name": "tool_last_name",
+        "meaning": "Last tool the seat called, shown on hover."
       },
       {
         "name": "tokens_per_minute_display",

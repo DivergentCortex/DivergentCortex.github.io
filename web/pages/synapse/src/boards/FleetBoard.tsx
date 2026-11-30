@@ -34,18 +34,35 @@ export interface AgentRow {
   model_provider: string | null
   project_path: string | null
   last_activity_tool: string | null
-  activity_reason: { code: string | null; summary: string | null; task_id: number | null; task_title?: string | null } | null
+  activity_reason: { code: string | null; summary: string | null; task_id: number | null } | null
   /** The served parts of agent_id; the card shows each in its own place. */
   name_project: string | null
   name_agent: string | null
   name_instance: string | null
   name_provider: string | null
-  /** Served time since the seat last moved, its display text, and the band of its motion. */
+  /** Served kind of seat: monitored seats are watched by Synapse; marauder seats (desktop and VS Code) are not. */
+  seat_kind?: string | null
+  /** Served working or silent counter: the state, its display text and its band. */
   seconds_since_moved?: number | null
-  since_moved_display?: string | null
-  motion_value_state?: string | null
-  /** One served value per 15-second sample over the last two minutes, oldest first: 1 moved, 0 still. */
-  motion_samples?: ReadonlyArray<0 | 1> | null
+  quiet_state?: string | null
+  quiet_display?: string | null
+  quiet_value_state?: string | null
+  /** Served terminal movement from the tmux watcher: state, label, age, band and recent frame-change samples. */
+  terminal_movement_state?: string | null
+  terminal_movement_label?: string | null
+  terminal_movement_age_display?: string | null
+  terminal_movement_value_state?: string | null
+  terminal_frame_samples?: ReadonlyArray<0 | 1 | null> | null
+  /** Served tool activity from the tool-call watcher: state, label, age, band, recent tool-call samples and the last tool. */
+  tool_activity_state?: string | null
+  tool_activity_label?: string | null
+  tool_activity_age_display?: string | null
+  tool_activity_value_state?: string | null
+  tool_call_samples?: ReadonlyArray<0 | 1 | null> | null
+  tool_last_name?: string | null
+  /** Served status and review count of the task the seat holds. */
+  task_status?: string | null
+  task_review_attempts?: number | null
   tokens_per_minute?: number | null
   tokens_per_minute_display?: string | null
   tokens_total?: number | null
@@ -128,13 +145,15 @@ export function FleetBoard({ roster, rosterViews, scope, initialAgent = null, on
         <AgentCard
           name={item} provider={item.model_provider} role={item.role} activity={item.activity}
           status={statusIconKey(item.activity) ?? statusIconKey(item.status)}
-          sinceMoved={item.since_moved_display ?? null} motionState={servedValueState(item.motion_value_state)}
           statusTip={statusTip(item)}
-          motion={item.motion_samples ?? null} motionLabel="Motion over the last two minutes, one bar per 15-second sample"
+          quiet={item.quiet_display ? { display: item.quiet_display, state: servedValueState(item.quiet_value_state) } : null}
+          task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, status: item.task_status ?? null, reviews: item.task_review_attempts ?? null } : null}
+          terminal={item.terminal_movement_state ? { label: item.terminal_movement_label ?? null, age: item.terminal_movement_age_display ?? null, state: servedValueState(item.terminal_movement_value_state), samples: item.terminal_frame_samples ?? null, samplesLabel: 'Terminal frame changes over the last two minutes, one bar per 15-second sample', tip: `Terminal: whether the tmux frame changed, from terminal_movement_state. ${item.terminal_movement_label ?? ''} ${item.terminal_movement_age_display ?? ''}`.trim() } : null}
+          tools={item.tool_activity_state ? { label: item.tool_activity_label ?? null, age: item.tool_activity_age_display ?? null, state: servedValueState(item.tool_activity_value_state), samples: item.tool_call_samples ?? null, samplesLabel: 'Tool calls over the last two minutes, one bar per 15-second sample', tip: `Tools: whether the seat made a tool call, from tool_activity_state.${item.tool_last_name ? ` Last tool ${item.tool_last_name}.` : ''}` } : null}
           tokensRate={item.tokens_per_minute_display ?? null} tokensTotal={item.tokens_total_display ?? null}
-          task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, title: item.activity_reason.task_title ?? null } : null}
           context={{ percent: item.context_used_percent ?? null, display: item.context_used_percent_display ?? null, state: servedValueState(item.context_used_percent_value_state) }}
-          contextHelp="Context: the share of this seat's context window in use, from the roster view's context_used_percent. Its colour is the served band, context_used_percent_value_state."
+          contextHelp="Context: the share of this seat's context window in use, from the roster view's context_used_percent, coloured by its served band. The rate beside it is tokens per minute."
+          unmonitored={item.seat_kind === 'marauder' ? { label: 'Not monitored', tip: 'Marauder seat (desktop or VS Code). Synapse does not watch its terminal, tool calls or context window, so the card shows identity only.' } : null}
           selected={selected.has(item.agent_id)} onToggle={() => toggle(item)} onOpen={() => setAgent(item)}
         />
       </BalancedCardGridItem>})}
