@@ -1,21 +1,21 @@
-import type { AgentRow } from '../boards/FleetBoard'
-import { postApiCaptures } from './postApi'
-import { readAgentDetails, readOnlineRoster, readRosterByProject, type AgentDetail } from './rosterViews'
+import type { AgentRow, AgentTokens } from '../boards/FleetBoard'
+import { readViewFor, readViewReads } from './postApi'
+import type { AgentDetail, AgentReadiness } from './rosterViews'
 
-const details = readAgentDetails(postApiCaptures)
-
-/** One seat's served roster row, looked up by `agent_id` in the captured online roster and then in each captured project roster. */
+/** One seat's served roster row, found by `agent_id` in each captured project's `agents?view=roster` response, in file order. */
 export function readSeatRow(agent_id: string): AgentRow | null {
-  const online = readOnlineRoster(postApiCaptures).items.find(item => item.agent_id === agent_id)
-  if (online) return online
-  for (const project of Object.values(readRosterByProject(postApiCaptures) ?? {})) {
-    const row = project.items.find(item => item.agent_id === agent_id)
+  for (const read of readViewReads('agents', 'roster')) {
+    const row = (read.response as { items?: readonly AgentRow[] }).items?.find(item => item.agent_id === agent_id)
     if (row) return row
   }
   return null
 }
 
-/** The captured token, readiness and owned-task responses for one seat, or null when the capture holds none of them. */
-export function readSeatDetail(agent_id: string): AgentDetail | null {
-  return details[agent_id] ?? null
+/** The seat's token record and readiness check from its own project's reads, or null when the capture holds neither. */
+export function readSeatDetail(agent_id: string, project_path: string | null): AgentDetail | null {
+  const tokensResponse = readViewFor<{ items?: readonly AgentTokens[] }>('agents', 'tokens', { project_path })
+  const tokens = tokensResponse?.items?.find(item => item.agent_id === agent_id) ?? null
+  const readiness = readViewFor<AgentReadiness>('agents', 'readiness', { project_path, agent_id })
+  if (!tokens && !readiness) return null
+  return { ok: true, agent_id, tokens, readiness, tasks: null }
 }

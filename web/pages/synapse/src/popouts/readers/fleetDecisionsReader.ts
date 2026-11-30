@@ -1,8 +1,7 @@
-import { postApiCaptures } from '../../data/postApi'
-import { capturedSlice } from '../../data/slices'
+import { readPrimaryView } from '../../data/postApi'
 import type { FleetDecisionsResponse } from '../types'
 
-/** The recorded decisions response from the grouped capture, exactly as served: items with their own completeness fields. */
-export function readFleetDecisions(): FleetDecisionsResponse {
-  return capturedSlice(postApiCaptures, 'fleet', 'decisions') as FleetDecisionsResponse
+/** The recorded `fleet?view=decisions` response for the capture's primary project, exactly as served; null when the capture holds none. */
+export function readFleetDecisions(): FleetDecisionsResponse | null {
+  return readPrimaryView<FleetDecisionsResponse>('fleet', 'decisions')
 }

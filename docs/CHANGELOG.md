@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1330] - Synapse reads the route/views captures directly
+
+Synapse reads the route/views captures directly
+
+postApi.ts now reads config/data/post_api agents, fleet, projects and thread as the sampler writes them (route, views, query, response, captures). Fleet detail looks up the roster row across all captured projects and reads tokens and readiness for that seat's project. The scoreboard, its five summary figures and recent decisions read the primary read. The Thread board reads thread.json messages and topics per project; the copy projection comes from the same response. The help panels read 'not reported' for the run, since the capture files carry no run stamp.
+
 ## [2026.11.30.1329] - Fleet cards show the terminal and tool signals Synapse watches
 
 Fleet cards show the terminal and tool signals Synapse watches

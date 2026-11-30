@@ -44,9 +44,9 @@ const servedProjects = readActiveProjects(showcaseCaptures)
 const NO_PROJECTS: readonly ProjectRow[] = []
 const projects = servedProjects ?? NO_PROJECTS
 const NO_MESSAGES: readonly ThreadMessage[] = []
-const copyProjection = readCopyProjection(showcaseCaptures)
-const threadViews = readMessageViews(showcaseCaptures)
-const topics = readThreadTopics(showcaseCaptures).topics?.topics ?? []
+const copyProjection = readCopyProjection()
+const threadViews = readMessageViews()
+const topics = readThreadTopics().topics?.topics ?? []
 const pages = site.pages.filter(page => page.door === 'synapse')
 const doors = site.portal.doors
 

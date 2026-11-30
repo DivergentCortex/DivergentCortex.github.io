@@ -8,7 +8,6 @@ import {
   type SourceTone,
   type SourceValue,
 } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
-import { postApiRuns } from '../data/postApi'
 
 export interface HelpFieldConfig {
   name: string
@@ -47,8 +46,9 @@ function entryTagTone(entry: HelpEntryConfig): SourceTone {
   return 'warning'
 }
 
-function fillRun(text: string, entry: HelpEntryConfig): string {
-  return text.replaceAll('{run}', (entry.capture ? postApiRuns[entry.capture] : undefined) ?? 'not reported')
+/** The capture files carry no run stamp (the sampler writes it to INDEX.md only), so a help text's run reads "not reported". */
+function fillRun(text: string): string {
+  return text.replaceAll('{run}', 'not reported')
 }
 
 /**
@@ -97,9 +97,9 @@ export function SynapseHelpDialog({
       sqlView={entry.sql_view}
       fields={fields}
       served={hasServed}
-      filters={fillRun(entry.filters, entry)}
+      filters={fillRun(entry.filters)}
       formula={entry.formula}
-      freshness={fillRun(entry.freshness, entry)}
+      freshness={fillRun(entry.freshness)}
       caveats={entry.caveats}
       foot={entry.foot}
       notReported="not reported"
