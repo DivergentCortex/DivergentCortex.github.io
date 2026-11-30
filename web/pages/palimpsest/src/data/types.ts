@@ -844,8 +844,12 @@ export interface TileItem {
   /** A Foundation chart harness plot, replacing the page canvas for this tile. */
   plot?: ReactNode
   nums: Array<{ label: string; value: string; color: string; stripe: string; provider?: string | null }>
+  /** Rows the capture holds behind the figures, when the card shows fewer than that; the card says so and opens the rest. */
+  numsTotal?: number | null
   /** The served explanation of a tile's row, drawn as a Foundation well under its chart. */
   servedNote?: { label: string; value: string }
+  /** A read the capture does not supply: the route and the reason, shown in the unserved notice in place of the reading. */
+  unserved?: string
   spec: ChartOrModalSpec
   onInfo: () => void
   onOpen: () => void

@@ -1,6 +1,7 @@
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardChart, DataCardEvidenceRow, DataCardExample, DataCardNote, DataCardReadingRow, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { UnservedNotice } from '@/core/components/UnservedNotice'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
 import { SpecChart } from '@/core/charts/spec/SpecChart'
 import type { TileItem } from '../data/types'
@@ -50,7 +51,9 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
           </RecessedWell>
         )}
       </DataCardEvidenceRow>
-      <DataCardReadingRow>
+      {tile.unserved ? (
+        <DataCardEvidenceRow><UnservedNotice>{tile.unserved}</UnservedNotice></DataCardEvidenceRow>
+      ) : <DataCardReadingRow>
         <DataCardReading valueState={tile.valueState}>{tile.value}</DataCardReading>
         {tile.note && (
           <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={noteTip}
@@ -58,7 +61,7 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
             <span>{tile.note}</span>
           </RecessedWell>
         )}
-      </DataCardReadingRow>
+      </DataCardReadingRow>}
       {tile.plot ?? (tile.hasMini && (
         <DataCardChart><SpecChart spec={tile.spec} mini /></DataCardChart>
       ))}
@@ -67,6 +70,14 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
         <DataCardStatsGrid>
           {tile.nums.map(n => <DataCardStat key={n.label} label={n.label} value={n.value} ink={n.color} provider={n.provider} />)}
         </DataCardStatsGrid>
+      )}
+      {tile.hasNums && tile.numsTotal != null && tile.numsTotal > tile.nums.length && (
+        <DataCardEvidenceRow>
+          <RecessedWell tone="quiet" utilityIcon="evidence" onClick={tile.onOpen}
+            ariaLabel={`${tile.nums.length} of ${tile.numsTotal} shown. Open the card for all of them.`}>
+            <span>{`${tile.nums.length} of ${tile.numsTotal} shown · open for all`}</span>
+          </RecessedWell>
+        </DataCardEvidenceRow>
       )}
     </DataCard>
   )

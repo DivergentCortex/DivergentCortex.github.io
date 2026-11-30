@@ -10,6 +10,7 @@ import { DataCardEvidenceRow, DataCardNote, DataCardReadingRow } from '@/core/co
 import { SegmentedButtons } from '@/core/components/SegmentedButtons'
 import { displayLabel, type LabelMap } from '@/core/format/labels'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { ServedTable, type ServedTableColumn, type ServedTableRow } from '@/core/components/ServedTable'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
@@ -51,6 +52,8 @@ interface AuditCard {
   note: string
   /** Served facts under the reading, one well each. */
   facts: Array<{ text: string; tone: 'quiet' | 'ok' | 'warning' }>
+  /** Served rows laid out in aligned columns, for a card whose facts share one shape. */
+  table?: { columns: readonly ServedTableColumn[]; grid: string; rows: ServedTableRow<never>[] }
   /** Why the card shows no served value, when it has none. */
   missing?: string
   spec: ChartOrModalSpec
@@ -273,6 +276,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: collectorRows.length > 0,
+        numsTotal: collectorRows.length,
         nums: collectorRows.slice(0, 4).map((r, idx) => ({
           label: `${r.collector} (${formatLabel(r.kind)})`,
           provider: r.collector,
@@ -286,7 +290,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       },
       {
         id: 'sweeps',
-        title: 'Sweeps',
+        title: displayLabel(LABELS, 'sweeps-summary'),
         range: sweepsSpec.range ?? NOT_REPORTED,
         value: sweepSummaryEnvelope?.available != null ? formatCount(sweepSummaryEnvelope.available) : NOT_REPORTED,
         note: 'source and kind rows · last 24 hours',
@@ -295,6 +299,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: sweepSummaryRows.length > 0,
+        numsTotal: sweepSummaryRows.length,
         nums: sweepSummaryRows.slice(0, 4).map((r, idx) => ({
           label: `${r.source ?? NOT_REPORTED} · ${formatLabel(r.kind)}`,
           provider: r.source,
@@ -317,6 +322,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: commandRows.length > 0,
+        numsTotal: commandRows.length,
         nums: commandRows.slice(0, 4).map((r, idx) => ({
           label: `#${r.command_id ?? NOT_REPORTED} ${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
           provider: r.source,
@@ -339,6 +345,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         exampleWhy: '',
         hasMini: false,
         hasNums: failureRows.length > 0,
+        numsTotal: failureRows.length,
         nums: failureRows.slice(0, 4).map((r) => ({
           label: `${r.source ?? NOT_REPORTED} · ${r.reason_kind ?? NOT_REPORTED}`,
           provider: r.source,
@@ -492,12 +499,21 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         reading: titleEnvelope?.available != null ? formatCount(titleEnvelope.available) : NOT_REPORTED,
         note: titleEnvelope ? 'corpus sources · retired ones under Legacy imports' : 'title coverage not captured',
         // Every served source, so sources with no titles are flagged too. Counts are api.audit_title_coverage's own; Archive fallback names never enter them.
-        facts: titleRows.filter(r => r.lifecycle_state !== 'legacy').map(r => ({
-          text: r.source_supplies_titles === false
-            ? `${r.source ?? NOT_REPORTED} · titles not served${r.conversations != null ? ` · ${formatCount(r.conversations)} conversations` : ''}`
-            : `${r.source ?? NOT_REPORTED} · ${formatCount(r.untitled_conversations)} untitled of ${formatCount(r.conversations)}`,
-          tone: r.source_supplies_titles === false ? 'warning' as const : 'quiet' as const,
-        })),
+        // A source that serves no titles is a capability gap, not a count: it reads as muted text where the count would be.
+        facts: [],
+        table: {
+          columns: [{ label: displayLabel(LABELS, 'source') }, { label: displayLabel(LABELS, 'untitled_conversations'), align: 'right' }, { label: displayLabel(LABELS, 'conversations'), align: 'right' }],
+          grid: 'minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr)',
+          rows: titleRows.filter(r => r.lifecycle_state !== 'legacy').map(r => ({
+            cells: [
+              { t: r.source ?? NOT_REPORTED, provider: r.source, align: 'left' as const, bg: 'transparent', pad: '0' },
+              r.source_supplies_titles === false
+                ? { t: 'titles not served', color: T.steel, align: 'right' as const, bg: 'transparent', pad: '0', tip: 'source_supplies_titles is false: this source does not serve titles, so no untitled count exists.' }
+                : { t: formatCount(r.untitled_conversations), color: T.text, align: 'right' as const, bg: 'transparent', pad: '0' },
+              { t: formatCount(r.conversations), color: T.steelBright, align: 'right' as const, bg: 'transparent', pad: '0' },
+            ],
+          })),
+        },
         missing: titleEnvelope ? undefined : NO_AUDIT_ROUTE,
         spec: titleSpec,
       },
@@ -537,7 +553,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     },
     {
       id: 'count_message_blocks',
-      label: 'usage rows',
+      label: displayLabel(LABELS, 'usage_rows'),
       value: dailyState?.usage_rows != null ? formatCount(dailyState.usage_rows) : NOT_REPORTED,
       note: dailyState?.store_state ?? NOT_REPORTED,
     },
@@ -549,9 +565,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     },
     {
       id: 'count_usage_snapshots',
-      label: 'sweeps',
+      label: displayLabel(LABELS, 'sweeps'),
       value: sweepsEnvelope?.available != null ? formatCount(sweepsEnvelope.available) : NOT_REPORTED,
-      note: 'recorded sweeps',
+      note: 'every sweep run on record',
     },
   ]
 
@@ -788,6 +804,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   <DataCardReading>{card.reading}</DataCardReading>
                   <RecessedWell tone="quiet" utilityIcon="evidence"><span>{card.note}</span></RecessedWell>
                 </DataCardReadingRow>
+                {card.table && card.table.rows.length > 0 && (
+                  <ServedTable label={card.title} columns={card.table.columns} grid={card.table.grid}
+                    rows={card.table.rows} rowKey={i => `${card.id}-${i}`} />
+                )}
                 {card.facts.length > 0 && (
                   <DataCardEvidenceRow>
                     {card.facts.map(f => (
