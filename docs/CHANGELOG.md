@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1327] - Fleet cards show the agent name in parts with motion and token rate
+
+Fleet cards show the agent name in parts with motion and token rate
+
+A Foundation AgentCard replaces the Fleet card's text rows. The top line is the agent and instance in its provider's colour and mark, with the status icon and time since it last moved. Project, role and provider sit under it as chips, then the task number and title, eight 15-second motion bars, and tokens per minute and total. Missing values are a dashed mark; the activity word, sample note and last-seen time move to the status tooltip. agents.json carries the split name, motion and token fields as illustrative stand-ins, and the Fleet help lists them.
+
 ## [2026.11.30.1326] - Quota cards show the primary bucket only
 
 Quota cards show the primary bucket only
