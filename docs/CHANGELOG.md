@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1316] - Idle agent rows and a loading skeleton before pages mount
+
+Idle agent rows and a loading skeleton before pages mount
+
+An agent row the fixture serves as idle reads in the quiet tone with an idle mark. Synapse, Palimpsest and MyelinDrite show the Foundation skeleton until their bundle mounts, so the page no longer flashes black on load.
+
 ## [2026.11.30.1315] - Foundation renders missing values apart from zero
 
 Foundation renders missing values apart from zero
