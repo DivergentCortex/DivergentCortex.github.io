@@ -44,7 +44,7 @@ const KIND_TONE: Readonly<Record<string, SurfaceTone>> = {
   question: 'quiet',
 }
 
-/** One thread message as a Foundation message row: select box, chip header, meta line, title and clamped body, actions on open, inline editor and confirm. */
+/** One thread message as a Foundation message row: closed to one line (title, or the body's first line) with Respond and expand on the top line; opening shows the meta, full body, edit actions, inline editor and confirm. */
 export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(), onStage, onRespond }: { view: MessageView | undefined; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onRespond?: (message: ThreadMessage, opener: HTMLElement) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const [edits, setEdits] = useState<Record<number, string>>({})
@@ -96,9 +96,12 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
           message.unread_agent_count ? `unread by ${message.unread_agent_count} ${message.unread_agent_count === 1 ? 'agent' : 'agents'}` : null,
           message.advisor_sent_at != null ? `sent ${message.advisor_sent_at}` : null,
         ].filter(Boolean).join(' · ')
+        const title = titles[threadKey(message)] ?? message.topic ?? undefined
+        const body = edits[message.message_id] ?? message.body ?? ''
         return (
           <MessageRow key={message.message_id}
             expanded={open}
+            collapsed="title"
             staged={staged.has(message.message_id)}
             sent={sent.has(message.message_id)}
             replaceBody={editing === message.message_id}
@@ -118,6 +121,10 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
                 {!!message.response_requested && <Pill tone="warning">▲ response requested</Pill>}
               </>
             )}
+            headerActions={<>
+              {onRespond && <Button variant="secondary" size="small" aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</Button>}
+              <Button variant="quiet" size="small" aria-expanded={open} onClick={() => toggle(message.message_id)}>{open ? 'collapse' : 'expand'}</Button>
+            </>}
             headerEnd={(
               <>
                 {message.operator_unread && !read.has(message.message_id) && <Pill tone="sodium">● new</Pill>}
@@ -125,21 +132,14 @@ export function ThreadMessages({ view, staged, sent = new Set(), read = new Set(
               </>
             )}
             meta={meta === '' ? undefined : meta}
-            title={message.topic ?? undefined}
-            body={edits[message.message_id] ?? message.body ?? ''}
-            actions={<>
-              {onRespond && <Button variant="secondary" size="small" aria-label={`Respond to message ${message.message_id}`} onClick={event => onRespond(message, event.currentTarget)}>Respond</Button>}
-              {open ? (
-                <>
-                  <Button variant="quiet" size="small" aria-expanded="true" onClick={() => toggle(message.message_id)}>collapse</Button>
-                  <Button variant="quiet" size="small" onClick={() => startEdit(message)}>Edit message</Button>
-                  <Button variant="quiet" size="small" onClick={() => startRename(message)}>Rename thread</Button>
-                  <Button variant="destructive" size="small" onClick={() => startDelete(message)}>Delete thread</Button>
-                </>
-              ) : (
-                <Button variant="quiet" size="small" aria-expanded="false" onClick={() => toggle(message.message_id)}>expand</Button>
-              )}
-            </>}>
+            title={title}
+            /* System announcements are served with the body as their topic; the title already shows it. */
+            body={body === title ? undefined : body}
+            actions={open ? <>
+              <Button variant="quiet" size="small" onClick={() => startEdit(message)}>Edit message</Button>
+              <Button variant="quiet" size="small" onClick={() => startRename(message)}>Rename thread</Button>
+              <Button variant="destructive" size="small" onClick={() => startDelete(message)}>Delete thread</Button>
+            </> : undefined}>
             {editing === message.message_id && (
               <InlineEditor value={draft} onChange={setDraft} reason={editReason} onReason={setEditReason}
                 onSave={() => { setEdits(previous => ({ ...previous, [message.message_id]: draft })); setEditing(null) }}
