@@ -1,0 +1,6 @@
+.cortex-snapshot-stamp {
+  color: var(--cortex-steel);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cortex-snapshot-stamp[data-state="missing"] { font-style: italic; }

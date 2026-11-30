@@ -2608,7 +2608,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3779
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.0,
         "last_seen_display": "2026-11-25 13:16:22",
@@ -2892,7 +2896,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3756
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.2,
         "last_seen_display": "2026-11-25 13:16:13",
@@ -2962,7 +2970,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3780
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.5,
         "last_seen_display": "2026-11-25 13:15:57",
@@ -3389,7 +3401,9 @@
       "github-demo-heimdall-i2-claude",
       "cortex-visage-testwright-maestro-i4-grok"
     ],
-    "service_version": null
+    "service_version": null,
+    "captured_at_local": "2026-11-25 13:16:22",
+    "captured_age_seconds": 3360
   },
   "readiness": {
     "ok": true,
@@ -20017,7 +20031,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3779
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.0,
           "last_seen_display": "2026-11-25 13:16:22",
@@ -20301,7 +20319,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3756
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.2,
           "last_seen_display": "2026-11-25 13:16:13",
@@ -20371,7 +20393,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3780
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.5,
           "last_seen_display": "2026-11-25 13:15:57",
@@ -20437,7 +20463,9 @@
         "myelindrite-marauder-i4-codex",
         "myelindrite-vscode-i22-claude"
       ],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-mcp/palimpsest-v7": {
       "ok": true,
@@ -20541,7 +20569,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/visage": {
       "ok": true,
@@ -20646,7 +20676,9 @@
       "idle_agent_ids": [
         "cortex-visage-marauder-i6-claude"
       ],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/local-commit": {
       "ok": true,
@@ -20751,7 +20783,9 @@
       "idle_agent_ids": [
         "local-commit-vscode-i3-claude"
       ],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/Dowser": {
       "ok": true,
@@ -20887,7 +20921,9 @@
       "idle_agent_ids": [
         "corvex-vscode-i6-claude"
       ],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-mcp/cortex-axon": {
       "ok": true,
@@ -22468,7 +22504,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "relay_service_version": "2026.11.25.1665"
+      "relay_service_version": "2026.11.25.1665",
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-mcp/palimpsest-v7": {
       "ok": true,
@@ -22572,7 +22610,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-plugins/myelindrite": {
       "ok": true,
@@ -22615,7 +22655,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3780
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.1,
           "last_seen_display": "2026-11-25 13:15:57",
@@ -22689,7 +22733,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3779
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.1,
           "last_seen_display": "2026-11-25 13:15:57",
@@ -22828,7 +22876,11 @@
           "surface": "Kitty",
           "runtime_presence": "live",
           "activity": "working",
-          "activity_reason": null,
+          "activity_reason": {
+            "code": null,
+            "summary": null,
+            "task_id": 3756
+          },
           "activity_group": "active",
           "last_seen_age_minutes": 0.4,
           "last_seen_display": "2026-11-25 13:15:43",
@@ -22887,7 +22939,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "service_version": null
+      "service_version": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-mcp/cortex-axon": {
       "service_version": "2026.11.25.9287",
@@ -23024,7 +23078,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "relay_service_version": "2026.11.25.1677"
+      "relay_service_version": "2026.11.25.1677",
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/local-commit": {
       "service_version": "2026.11.25.9287",
@@ -23257,7 +23313,9 @@
         }
       ],
       "idle_agent_ids": [],
-      "relay_service_version": "2026.11.25.1677"
+      "relay_service_version": "2026.11.25.1677",
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "/home/savage-henry/projects/cortex-plugins/career-vulture": {
       "service_version": "2026.11.25.9287",
@@ -24421,7 +24479,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3780
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.1,
         "last_seen_display": "2026-11-25 13:15:57",
@@ -24495,7 +24557,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3779
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.1,
         "last_seen_display": "2026-11-25 13:15:57",
@@ -24634,7 +24700,11 @@
         "surface": "Kitty",
         "runtime_presence": "live",
         "activity": "working",
-        "activity_reason": null,
+        "activity_reason": {
+          "code": null,
+          "summary": null,
+          "task_id": 3756
+        },
         "activity_group": "active",
         "last_seen_age_minutes": 0.4,
         "last_seen_display": "2026-11-25 13:15:43",
@@ -24693,7 +24763,9 @@
       }
     ],
     "idle_agent_ids": [],
-    "service_version": null
+    "service_version": null,
+    "captured_at_local": "2026-11-25 13:16:22",
+    "captured_age_seconds": 3360
   },
   "unserved": {
     "agent_details": {
@@ -24748,7 +24820,11 @@
               "surface": "Kitty",
               "runtime_presence": "live",
               "activity": "working",
-              "activity_reason": null,
+              "activity_reason": {
+                "code": null,
+                "summary": null,
+                "task_id": 3779
+              },
               "activity_group": "active",
               "last_seen_age_minutes": 0.0,
               "last_seen_display": "2026-11-25 13:16:22",
@@ -24887,7 +24963,11 @@
               "surface": "Kitty",
               "runtime_presence": "live",
               "activity": "working",
-              "activity_reason": null,
+              "activity_reason": {
+                "code": null,
+                "summary": null,
+                "task_id": 3756
+              },
               "activity_group": "active",
               "last_seen_age_minutes": 0.2,
               "last_seen_display": "2026-11-25 13:16:13",
@@ -24957,7 +25037,11 @@
               "surface": "Kitty",
               "runtime_presence": "live",
               "activity": "working",
-              "activity_reason": null,
+              "activity_reason": {
+                "code": null,
+                "summary": null,
+                "task_id": 3780
+              },
               "activity_group": "active",
               "last_seen_age_minutes": 0.5,
               "last_seen_display": "2026-11-25 13:15:57",
@@ -25078,7 +25162,9 @@
       "returned": 5,
       "available": 5,
       "complete": true,
-      "continuation": null
+      "continuation": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "activity=stalled": {
       "ok": true,
@@ -25245,7 +25331,9 @@
       "returned": 2,
       "available": 2,
       "complete": true,
-      "continuation": null
+      "continuation": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "activity=idle": {
       "ok": true,
@@ -25408,7 +25496,9 @@
       "returned": 2,
       "available": 2,
       "complete": true,
-      "continuation": null
+      "continuation": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     },
     "activity=attention": {
       "ok": true,
@@ -25726,7 +25816,9 @@
       "returned": 4,
       "available": 4,
       "complete": true,
-      "continuation": null
+      "continuation": null,
+      "captured_at_local": "2026-11-25 13:16:22",
+      "captured_age_seconds": 3360
     }
   },
   "command_options": {
@@ -25887,5 +25979,15 @@
       "complete": true,
       "continuation": null
     }
+  },
+  "illustrative": {
+    "note": "Illustrative values for the showcase, not served by the capture. captured_at_local and captured_age_seconds on each roster envelope stand in for the snapshot stamp the roster view should serve; activity_reason.task_id on three seats is filled from the in-progress or rework task each owns in tasks.json, which the roster view serves as null.",
+    "slices": [
+      "roster",
+      "roster_by_project",
+      "roster_working_by_project",
+      "roster_working",
+      "roster_views"
+    ]
   }
 }

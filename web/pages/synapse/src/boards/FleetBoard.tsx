@@ -17,6 +17,8 @@ import { formatCount } from '../format/count'
 import { NOT_REPORTED_TEXT, statusIconKey } from '../format/stateTone'
 import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
+import { SnapshotStamp } from '../../../../../foundation/frontend/src/core/components/SnapshotStamp'
+import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
 
 const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
 const commandOptions = readCommandOptions(showcaseCaptures)
@@ -47,6 +49,9 @@ export interface AgentRow {
   diverged_count?: number | null
   advisor_reachable?: boolean | null
   relief?: { eligible: boolean; refused_reason: string | null; holds_work: boolean; task_ids: readonly number[] } | null
+  /** Served share of the seat's context window in use, and its band; the card draws the meter only when the view serves it. */
+  context_used_percent?: number | null
+  context_used_percent_value_state?: string | null
 }
 export interface AgentTokens {
   agent_id: string
@@ -71,7 +76,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
   const view = rosterViews[rosterViewKey(filter, scope?.project_path ?? null)]
   const online = filter === 'all' && scope === null ? roster : null
   const displayGroups = online
-    ? [{ project_path: '', display_name: 'Online agents', items: online.items }]
+    ? [{ project_path: '', display_name: 'Online at capture', items: online.items }]
     : view?.groups ?? []
   const displayedView = online ?? view
   const [selected, setSelected] = useState<ReadonlyMap<string, AgentRow>>(() => new Map())
@@ -102,7 +107,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
       allSelected={allSelected} onToggleSelectAll={toggleAll} scopeLabel={scope?.project_path ?? null} onClearScope={onClearScope} />
     {scope && <div className="cortex-fleet-detail__context"><span className="cortex-fleet-detail__indicator">{scope.project_path}</span></div>}
     <div className="cortex-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
-    {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'}</span>}
+    {displayedView && <span className="cortex-overview__subtitle" role="status">{displayedView.available === undefined ? `${displayedView.returned ?? 0} agents returned` : `${displayedView.returned ?? 0} of ${displayedView.available} agents returned`}{displayedView.complete ? '' : displayedView.available === undefined ? ', the total is not verified' : ', more available'} · <SnapshotStamp capturedAt={displayedView.captured_at_local} ageSeconds={displayedView.captured_age_seconds} /></span>}
     {displayGroups.map(group => <section className="cortex-overview__group" key={group.project_path || group.display_name} aria-label={group.display_name ?? group.project_path}>
       <div className="cortex-overview__group-head"><ProjectSwatch project={group.display_name} /><span className="cortex-overview__group-name">{group.display_name ?? group.project_path}</span><span className="cortex-overview__rule" /></div>
     <BalancedCardGrid>
@@ -117,7 +122,7 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
           <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{item.activity_reason?.task_id != null ? `#${item.activity_reason.task_id}` : 'Task not reported'}</span></span>
           <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
           {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
-          <span className="cortex-fleet-card__context"><Meter label="Context reading unavailable" /><span>{NOT_REPORTED_TEXT}</span></span>
+          {item.context_used_percent != null && <span className="cortex-fleet-card__context"><Meter label={`Context used ${item.context_used_percent}%`} percent={item.context_used_percent} valueState={servedValueState(item.context_used_percent_value_state)} /><span>{item.context_used_percent}%</span></span>}
         </Pressable>
         </article>
       </BalancedCardGridItem>})}
