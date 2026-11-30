@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1320] - Plexus opens with the Foundation page title
+
+Plexus opens with the Foundation page title
+
+Plexus was the only landing page with no title. It now uses PageHeader, with the title from the site page list and its line from the Synapse popout config.
+
 ## [2026.11.30.1319] - Foundation disclosure notice with unserved, wrong scope and wrong meaning
 
 Foundation disclosure notice with unserved, wrong scope and wrong meaning
