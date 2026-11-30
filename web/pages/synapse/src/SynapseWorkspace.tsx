@@ -6,7 +6,9 @@ import { OverviewModal } from '../../../../foundation/frontend/src/core/componen
 import { Button } from '../../../../foundation/frontend/src/core/components/Button'
 import { ErrorBoundary } from '../../../../foundation/frontend/src/core/components/ErrorBoundary'
 import { RadioGroup } from '../../../../foundation/frontend/src/core/components/FormControls'
-import { StatusIcon, type StatusKey } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { StatusIcon } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import { BalancedCardGrid, BalancedCardGridItem } from '../../../../foundation/frontend/src/core/layout/BalancedCardGrid'
+import { activityTone, statusIconKey } from './format/stateTone'
 import site from '../../../config/site.json'
 import { showcasePageConfig } from './data/showcaseData'
 import { readPrimaryView, viewingLabel } from './data/postApi'
@@ -37,8 +39,6 @@ import { ProviderName } from '../../../../foundation/frontend/src/core/component
 import { Pressable } from '../../../../foundation/frontend/src/core/components/Pressable'
 import { PageHeader } from '../../../../foundation/frontend/src/core/components/PageHeader'
 
-/** The served group names the status icon set draws; any other served group name is shown without an icon. */
-const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
 const roster = readOnlineRoster()
 const rosterViews = readRosterViews()
 /** The captured projects, in served list order; null when the capture does not carry the project list. The buttons, the lanes and the composer read it. */
@@ -104,8 +104,11 @@ export function SynapseWorkspace() {
         <PageHeader title={pages.find(page => page.id === 'watch')?.title ?? showcasePageConfig.popouts.meta.watch.title} description={showcasePageConfig.popouts.meta.watch.subtitle} />
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" aria-label="Project scope">
-            <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
-            {projects.map(project => <div key={project.project_path} className="cortex-watch-project"
+            <div className="cortex-watch-projects__bar">
+              <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
+              <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{viewingLabel(project_path)}</span>
+            </div>
+            <BalancedCardGrid>{projects.map(project => <BalancedCardGridItem key={project.project_path} size="compact"><div className="cortex-watch-project"
               data-selected={project_path === project.project_path}
               style={{ '--project-color': project.project_color } as CSSProperties}>
               <Pressable className="cortex-watch-project__select" aria-pressed={project_path === project.project_path} title={project.project_path}
@@ -113,13 +116,16 @@ export function SynapseWorkspace() {
                 <span className="cortex-watch-project__swatch" aria-hidden="true" />
                 <span className="cortex-watch-project__name">{project.display_name}</span>
               </Pressable>
-              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <Pressable key={activity_group} className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></Pressable>)}</span>
-              {project.agents.length > 0 && <ul className="cortex-watch-project__agents" aria-label={`Agents in ${project.display_name}`}>{project.agents.map(agent => <li key={agent.agent_id}><Pressable className="cortex-watch-project__agent" data-group={agent.activity_group ?? undefined} title={`${agent.agent_id}: ${agent.activity_group ?? 'not reported'}`} aria-label={`Open ${agent.agent_id} in Fleet`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, agent)}>{agent.activity_group && statusIconKeys.includes(agent.activity_group) && <StatusIcon status={agent.activity_group as StatusKey} />}<ProviderName provider={agent.model_provider}>{agent.name_agent ?? agent.agent_id}</ProviderName></Pressable></li>)}</ul>}
-            </div>)}
+              <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <RecessedWell key={activity_group}
+                className={count === 0 ? 'cortex-watch-project__state cortex-watch-project__state--none' : 'cortex-watch-project__state'}
+                tone={count === 0 ? 'quiet' : activityTone(activity_group)} statusIcon={statusIconKey(activity_group)}
+                ariaLabel={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`}
+                onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}><span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></RecessedWell>)}</span>
+              {project.agents.length > 0 && <ul className="cortex-watch-project__agents" aria-label={`Agents in ${project.display_name}`}>{project.agents.map(agent => { const icon = statusIconKey(agent.activity_group); return <li key={agent.agent_id}><Pressable className="cortex-watch-project__agent" data-group={agent.activity_group ?? undefined} title={`${agent.agent_id}: ${agent.activity_group ?? 'not reported'}`} aria-label={`Open ${agent.agent_id} in Fleet`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, agent)}>{icon && <StatusIcon status={icon} />}<ProviderName provider={agent.model_provider}>{agent.name_agent ?? agent.agent_id}</ProviderName></Pressable></li> })}</ul>}
+            </div></BalancedCardGridItem>)}</BalancedCardGrid>
           </nav>
           {servedProjects === null && <p className="cortex-overview__empty" role="status">The project list is not supplied by this capture, so no project buttons can be shown.</p>}
           {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">The capture holds no per-project read for a listed project.</p>}
-          <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{viewingLabel(project_path)}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
           openFleet={() => openPage('fleet')} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}

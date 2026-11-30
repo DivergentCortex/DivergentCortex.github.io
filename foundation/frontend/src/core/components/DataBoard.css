@@ -92,20 +92,19 @@
 
 /* Project status cards combine thread scope and per-project agent states. */
 .cortex-watch-projects { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: var(--cortex-space-sm); padding: 12px 20px 14px; }
-.cortex-watch-projects__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); align-items: start; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs); }
-.cortex-watch-projects__list > .cortex-button { justify-self: start; }
+.cortex-watch-projects__list { display: flex; flex-direction: column; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs); }
+.cortex-watch-projects__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .cortex-watch-project { display: flex; min-width: 0; flex-direction: column; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth), inset var(--cortex-stripe) 0 0 var(--project-color); }
 .cortex-watch-project[data-selected="true"] { box-shadow: var(--cortex-control-bevel), 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--project-color) 40%, transparent), inset var(--cortex-stripe) 0 0 var(--project-color); }
 .cortex-watch-project__select { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; width: 100%; padding: var(--cortex-space-xs); border: 0; background: transparent; color: var(--cortex-text-primary); cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); text-align: left; }
 .cortex-watch-project__select:focus-visible, .cortex-watch-project__state:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-bloom); outline-offset: var(--cortex-hairline); }
 .cortex-watch-project__swatch { flex: none; inline-size: 8px; block-size: 8px; background: var(--project-color); box-shadow: 0 0 6px var(--project-color); }
-.cortex-watch-project__name { overflow-wrap: break-word; min-width: 0; }
+.cortex-watch-project__name { overflow-wrap: break-word; min-width: 0; color: var(--project-color, var(--cortex-text-primary)); }
 .cortex-watch-project__you { margin-inline-start: auto; color: var(--cortex-far-sodium); white-space: nowrap; }
 .cortex-watch-project__states { display: flex; gap: var(--cortex-space-xs); }
-.cortex-watch-project__state { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: center; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs); border: 0; color: var(--cortex-steel-bright); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-watch-project__state { flex: 1 1 0; justify-content: center; cursor: pointer; }
 .cortex-watch-project__state:hover { box-shadow: var(--cortex-panel-well), inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--project-color); }
-.cortex-watch-project__state[data-tone="ok"] { color: var(--cortex-status-ok); }
-.cortex-watch-project__state[data-tone="warning"] { color: var(--cortex-status-warning); }
+.cortex-watch-project__state--none { opacity: 0.55; }
 .cortex-watch-project__state-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cortex-watch-project__agents { display: flex; flex-wrap: wrap; gap: var(--cortex-hairline); margin: 0; padding: 0; list-style: none; }
 .cortex-watch-project__agents > li { min-width: 0; max-width: 100%; }
