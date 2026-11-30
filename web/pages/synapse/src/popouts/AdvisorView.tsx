@@ -1,7 +1,7 @@
 import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
 import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
+import { DisclosureNotice, UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { ThreadComposer, type ComposerLabels } from '../threads/ThreadComposer'
 
 interface AdvisorViewProps {
@@ -44,7 +44,7 @@ export function AdvisorView({ projects, topics, openFleet }: AdvisorViewProps) {
           <UnservedNotice>UNSERVED in capture: GET /api/synapse/advisor?view=agents with no project_path lists every live advisor seat. It needs an operator session and is not captured.</UnservedNotice>
         </Card>
         <Card title="Attention" actions={<CardHelpButton entryKey="advisor_attention" />}>
-          <UnservedNotice>WRONG SCOPE: GET /api/synapse/advisor?view=attention requires one project_path. No global attention read exists, and none is captured.</UnservedNotice>
+          <DisclosureNotice kind="wrongScope">GET /api/synapse/advisor?view=attention requires one project_path. No global attention read exists, and none is captured.</DisclosureNotice>
         </Card>
         <Card title="Authority" actions={<CardHelpButton entryKey="advisor_authority" />}>
           <UnservedNotice>UNSERVED in capture: GET /api/synapse/advisor?view=capabilities&agent_id=&lt;agent_id&gt; serves each seat's authority. It is not captured.</UnservedNotice>
