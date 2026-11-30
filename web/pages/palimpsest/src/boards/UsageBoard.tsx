@@ -287,6 +287,7 @@ export function UsageArea({
         cats: modelRows.map(r => r.exact_model ?? NOT_REPORTED),
         values: modelRows.map(r => r.cost_usd),
         returned: modelEnvelope?.returned ?? null,
+        available: modelEnvelope?.available ?? null,
       },
       flow: {
         kind: 'sankey',
@@ -418,6 +419,7 @@ export function UsageArea({
         servedNotes: unattributedNotes,
         next: projectDaily(projectRows, (apiData['usage-project-daily-by-scope'] as Readonly<Record<string, CaptureEnvelope<import('../controls/usageDrills').ProjectDailyRow>>> | undefined) ?? {}),
         returned: projectsEnvelope?.returned ?? null,
+        available: projectsEnvelope?.available ?? null,
       },
       claudeUsage: {
         kind: 'fields',

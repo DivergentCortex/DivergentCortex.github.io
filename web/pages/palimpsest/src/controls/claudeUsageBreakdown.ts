@@ -127,8 +127,9 @@ export function claudeUsageNums(capture: ClaudeUsageLatestCapture | undefined): 
     color: T.text,
     stripe: PAL[index % PAL.length],
   }))
-  // The card lists the first three served rows; when more were served it says so, and the open view lists them all.
-  return rows.length > 3
-    ? [...shown, { label: `top 3 of ${rows.length}`, value: 'open for all', color: T.steel, stripe: 'transparent' }]
+  // The card lists the first three served rows. The total is the slice's served available; nothing is counted here.
+  const available = capture?.window_items?.available ?? null
+  return available != null && available > shown.length
+    ? [...shown, { label: `top ${shown.length} of ${available}`, value: 'open for all', color: T.steel, stripe: 'transparent' }]
     : shown
 }

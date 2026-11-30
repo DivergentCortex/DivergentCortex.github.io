@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1325] - Capped bar charts and the Claude usage card name the served total
+
+Capped bar charts and the Claude usage card name the served total
+
+A capped mini bar chart reads top N of the slice's served available, and the Claude usage card does the same, instead of counting rows on the page. Top models, Projects and the Claude /usage report pass the served available.
+
 ## [2026.11.30.1324] - System lists the services the capture serves, with no page dedupe
 
 System lists the services the capture serves, with no page dedupe
