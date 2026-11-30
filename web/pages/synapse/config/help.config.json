@@ -35,26 +35,86 @@
       "The served values are the first row of this capture, shown as an example."
     ],
     "fields": [
-      { "name": "agent_persona", "meaning": "The agent persona this row counts. A row with no matched identity reads unmapped." },
-      { "name": "project_path", "meaning": "The project path this row counts." },
-      { "name": "project_name", "meaning": "The project display name carried with this capture." },
-      { "name": "project_color", "meaning": "The project color token carried with this capture." },
-      { "name": "model_provider", "meaning": "The provider of the agent's model, as fn_agent_provider reports it." },
-      { "name": "launches", "meaning": "Recorded launches for this persona, project and provider." },
-      { "name": "launches_that_ran", "meaning": "Launches recorded as having run." },
-      { "name": "failed_launches", "meaning": "Launches recorded with a failed status." },
-      { "name": "observed_seconds", "meaning": "Observed run seconds summed over the launches." },
-      { "name": "observed_runtime", "meaning": "observed_seconds formatted by fn_humanize_seconds." },
-      { "name": "first_launched_at", "meaning": "Earliest recorded launch time." },
-      { "name": "last_launched_at", "meaning": "Latest recorded launch time." },
-      { "name": "tasks_completed", "meaning": "Resolved tasks attributed to this persona, project and provider." },
-      { "name": "reviewed_completed_tasks", "meaning": "Resolved tasks that went through at least one review round." },
-      { "name": "first_pass_tasks", "meaning": "Resolved tasks whose first review round ended PASS." },
-      { "name": "first_pass_rate_pct", "meaning": "first_pass_tasks as a percentage of reviewed_completed_tasks, rounded to one decimal." },
-      { "name": "rework_rounds", "meaning": "Rework rounds recorded on this persona's tasks." },
-      { "name": "avg_review_iterations", "meaning": "review_rounds_total divided by reviewed_completed_tasks, rounded to two decimals." },
-      { "name": "avg_completion_seconds", "meaning": "Average claimed-to-resolved seconds over tasks with a recorded completion, rounded to a whole second." },
-      { "name": "avg_completion_time", "meaning": "avg_completion_seconds formatted by fn_humanize_seconds." }
+      {
+        "name": "agent_persona",
+        "meaning": "The agent persona this row counts. A row with no matched identity reads unmapped."
+      },
+      {
+        "name": "project_path",
+        "meaning": "The project path this row counts."
+      },
+      {
+        "name": "project_name",
+        "meaning": "The project display name carried with this capture."
+      },
+      {
+        "name": "project_color",
+        "meaning": "The project color token carried with this capture."
+      },
+      {
+        "name": "model_provider",
+        "meaning": "The provider of the agent's model, as fn_agent_provider reports it."
+      },
+      {
+        "name": "launches",
+        "meaning": "Recorded launches for this persona, project and provider."
+      },
+      {
+        "name": "launches_that_ran",
+        "meaning": "Launches recorded as having run."
+      },
+      {
+        "name": "failed_launches",
+        "meaning": "Launches recorded with a failed status."
+      },
+      {
+        "name": "observed_seconds",
+        "meaning": "Observed run seconds summed over the launches."
+      },
+      {
+        "name": "observed_runtime",
+        "meaning": "observed_seconds formatted by fn_humanize_seconds."
+      },
+      {
+        "name": "first_launched_at",
+        "meaning": "Earliest recorded launch time."
+      },
+      {
+        "name": "last_launched_at",
+        "meaning": "Latest recorded launch time."
+      },
+      {
+        "name": "tasks_completed",
+        "meaning": "Resolved tasks attributed to this persona, project and provider."
+      },
+      {
+        "name": "reviewed_completed_tasks",
+        "meaning": "Resolved tasks that went through at least one review round."
+      },
+      {
+        "name": "first_pass_tasks",
+        "meaning": "Resolved tasks whose first review round ended PASS."
+      },
+      {
+        "name": "first_pass_rate_pct",
+        "meaning": "first_pass_tasks as a percentage of reviewed_completed_tasks, rounded to one decimal."
+      },
+      {
+        "name": "rework_rounds",
+        "meaning": "Rework rounds recorded on this persona's tasks."
+      },
+      {
+        "name": "avg_review_iterations",
+        "meaning": "review_rounds_total divided by reviewed_completed_tasks, rounded to two decimals."
+      },
+      {
+        "name": "avg_completion_seconds",
+        "meaning": "Average claimed-to-resolved seconds over tasks with a recorded completion, rounded to a whole second."
+      },
+      {
+        "name": "avg_completion_time",
+        "meaning": "avg_completion_seconds formatted by fn_humanize_seconds."
+      }
     ]
   },
   "fleet_detail_overview": {
@@ -72,14 +132,38 @@
       "Offline seats are absent because the capture ran with only_online=true; GET /api/synapse/agents?view=roster&only_online=false is not captured."
     ],
     "fields": [
-      { "name": "agent_id", "meaning": "Unique registered Synapse seat identifier." },
-      { "name": "display_name", "meaning": "Human-readable name served for the seat." },
-      { "name": "model_provider", "meaning": "Model provider string reported for this seat." },
-      { "name": "role", "meaning": "Registered fleet role for this seat." },
-      { "name": "activity", "meaning": "Server-derived current activity state (working, reviewing, idle, stalled, unknown, offline)." },
-      { "name": "status", "meaning": "Connection status reported by Synapse (online or offline)." },
-      { "name": "project_path", "meaning": "Workspace directory the seat is bound to." },
-      { "name": "surface", "meaning": "Runtime terminal surface resolved for the seat (Kitty or Process)." }
+      {
+        "name": "agent_id",
+        "meaning": "Unique registered Synapse seat identifier."
+      },
+      {
+        "name": "display_name",
+        "meaning": "Human-readable name served for the seat."
+      },
+      {
+        "name": "model_provider",
+        "meaning": "Model provider string reported for this seat."
+      },
+      {
+        "name": "role",
+        "meaning": "Registered fleet role for this seat."
+      },
+      {
+        "name": "activity",
+        "meaning": "Server-derived current activity state (working, reviewing, idle, stalled, unknown, offline)."
+      },
+      {
+        "name": "status",
+        "meaning": "Connection status reported by Synapse (online or offline)."
+      },
+      {
+        "name": "project_path",
+        "meaning": "Workspace directory the seat is bound to."
+      },
+      {
+        "name": "surface",
+        "meaning": "Runtime terminal surface resolved for the seat (Kitty or Process)."
+      }
     ]
   },
   "fleet_detail_identity": {
@@ -95,11 +179,26 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "agent_id", "meaning": "Canonical Synapse seat identifier." },
-      { "name": "model_provider", "meaning": "Model provider string for this seat." },
-      { "name": "role", "meaning": "Seat role recorded at registration." },
-      { "name": "surface", "meaning": "Resolved runtime surface (Kitty or Process)." },
-      { "name": "advisor_reachable", "meaning": "Whether v_advisor_reachability marks this seat reachable as an advisor." }
+      {
+        "name": "agent_id",
+        "meaning": "Canonical Synapse seat identifier."
+      },
+      {
+        "name": "model_provider",
+        "meaning": "Model provider string for this seat."
+      },
+      {
+        "name": "role",
+        "meaning": "Seat role recorded at registration."
+      },
+      {
+        "name": "surface",
+        "meaning": "Resolved runtime surface (Kitty or Process)."
+      },
+      {
+        "name": "advisor_reachable",
+        "meaning": "Whether v_advisor_reachability marks this seat reachable as an advisor."
+      }
     ]
   },
   "fleet_detail_liveness": {
@@ -117,13 +216,34 @@
       "The capture reads readiness for one seed seat per project; other seats show UNSERVED."
     ],
     "fields": [
-      { "name": "status", "meaning": "Online or offline registration status." },
-      { "name": "lifecycle", "meaning": "Seat lifecycle state (active or archived)." },
-      { "name": "runtime_presence", "meaning": "Process binding presence derived on the server." },
-      { "name": "last_seen_display", "meaning": "Last heartbeat timestamp formatted at ingestion in local time." },
-      { "name": "ready", "meaning": "Boolean MCP initialization readiness when readiness was captured for this seat." },
-      { "name": "reason", "meaning": "Readiness reason string returned by check_agent_readiness." },
-      { "name": "reservation_id", "meaning": "Active launcher reservation identifier when served." }
+      {
+        "name": "status",
+        "meaning": "Online or offline registration status."
+      },
+      {
+        "name": "lifecycle",
+        "meaning": "Seat lifecycle state (active or archived)."
+      },
+      {
+        "name": "runtime_presence",
+        "meaning": "Process binding presence derived on the server."
+      },
+      {
+        "name": "last_seen_display",
+        "meaning": "Last heartbeat timestamp formatted at ingestion in local time."
+      },
+      {
+        "name": "ready",
+        "meaning": "Boolean MCP initialization readiness when readiness was captured for this seat."
+      },
+      {
+        "name": "reason",
+        "meaning": "Readiness reason string returned by check_agent_readiness."
+      },
+      {
+        "name": "reservation_id",
+        "meaning": "Active launcher reservation identifier when served."
+      }
     ]
   },
   "fleet_detail_work": {
@@ -141,11 +261,26 @@
       "activity_reason.task_id is the task the activity note names; relief.task_ids are the tasks the seat holds. They are shown separately."
     ],
     "fields": [
-      { "name": "activity", "meaning": "Current activity label reported by the roster." },
-      { "name": "activity_group", "meaning": "Server activity bucket (active, attention, idle, offline)." },
-      { "name": "last_activity_tool", "meaning": "Most recent Synapse MCP tool invoked by the seat." },
-      { "name": "activity_reason", "meaning": "Object holding code, summary and task_id when the server annotates activity." },
-      { "name": "relief", "meaning": "Server relief summary including task_ids currently held by the seat." }
+      {
+        "name": "activity",
+        "meaning": "Current activity label reported by the roster."
+      },
+      {
+        "name": "activity_group",
+        "meaning": "Server activity bucket (active, attention, idle, offline)."
+      },
+      {
+        "name": "last_activity_tool",
+        "meaning": "Most recent Synapse MCP tool invoked by the seat."
+      },
+      {
+        "name": "activity_reason",
+        "meaning": "Object holding code, summary and task_id when the server annotates activity."
+      },
+      {
+        "name": "relief",
+        "meaning": "Server relief summary including task_ids currently held by the seat."
+      }
     ]
   },
   "fleet_detail_version": {
@@ -161,10 +296,22 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "running_version", "meaning": "Loaded release changelog slot reported at seat launch." },
-      { "name": "seat_key", "meaning": "Stable seat family key across instances." },
-      { "name": "instance_no", "meaning": "Numeric instance counter for this seat family." },
-      { "name": "diverged_count", "meaning": "Count of version or state divergences recorded by the server." }
+      {
+        "name": "running_version",
+        "meaning": "Loaded release changelog slot reported at seat launch."
+      },
+      {
+        "name": "seat_key",
+        "meaning": "Stable seat family key across instances."
+      },
+      {
+        "name": "instance_no",
+        "meaning": "Numeric instance counter for this seat family."
+      },
+      {
+        "name": "diverged_count",
+        "meaning": "Count of version or state divergences recorded by the server."
+      }
     ]
   },
   "fleet_detail_tokens": {
@@ -183,14 +330,38 @@
       "assigned_total_tokens_observed_sum and assigned_output_tokens_observed_sum are null when Palimpsest has not yet bound token intervals to this seat."
     ],
     "fields": [
-      { "name": "assigned_total_tokens_observed_sum", "meaning": "Observed total tokens summed across task-assigned intervals." },
-      { "name": "assigned_output_tokens_observed_sum", "meaning": "Observed output tokens summed across task-assigned intervals." },
-      { "name": "tasks_worked", "meaning": "Distinct tasks this seat submitted work against." },
-      { "name": "tasks_resolved", "meaning": "Tasks resolved by this seat." },
-      { "name": "tasks_reviewed", "meaning": "Tasks owned by this seat that entered review." },
-      { "name": "rework_submissions", "meaning": "Rework submissions recorded for this seat." },
-      { "name": "work_submissions", "meaning": "Total work receipts recorded by this seat." },
-      { "name": "active_work_seconds", "meaning": "Server-summed active work seconds for this seat." }
+      {
+        "name": "assigned_total_tokens_observed_sum",
+        "meaning": "Observed total tokens summed across task-assigned intervals."
+      },
+      {
+        "name": "assigned_output_tokens_observed_sum",
+        "meaning": "Observed output tokens summed across task-assigned intervals."
+      },
+      {
+        "name": "tasks_worked",
+        "meaning": "Distinct tasks this seat submitted work against."
+      },
+      {
+        "name": "tasks_resolved",
+        "meaning": "Tasks resolved by this seat."
+      },
+      {
+        "name": "tasks_reviewed",
+        "meaning": "Tasks owned by this seat that entered review."
+      },
+      {
+        "name": "rework_submissions",
+        "meaning": "Rework submissions recorded for this seat."
+      },
+      {
+        "name": "work_submissions",
+        "meaning": "Total work receipts recorded by this seat."
+      },
+      {
+        "name": "active_work_seconds",
+        "meaning": "Server-summed active work seconds for this seat."
+      }
     ]
   },
   "fleet_detail_tasks": {
@@ -209,9 +380,18 @@
       "The route serves total, not available."
     ],
     "fields": [
-      { "name": "returned", "meaning": "Task rows returned in this page." },
-      { "name": "total", "meaning": "Matching tasks the server counted." },
-      { "name": "complete", "meaning": "True when all matching tasks fit in this response." }
+      {
+        "name": "returned",
+        "meaning": "Task rows returned in this page."
+      },
+      {
+        "name": "total",
+        "meaning": "Matching tasks the server counted."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all matching tasks fit in this response."
+      }
     ]
   },
   "advisor_overview": {
@@ -225,9 +405,14 @@
     "filters": "No advisor read is captured in config/data/post_api.",
     "formula": "No calculation.",
     "freshness": "Not captured.",
-    "caveats": ["Advisor reads need an operator session, so the capture run does not request them."],
+    "caveats": [
+      "Advisor reads need an operator session, so the capture run does not request them."
+    ],
     "fields": [
-      { "name": "agents", "meaning": "The live advisor seats the read returns." }
+      {
+        "name": "agents",
+        "meaning": "The live advisor seats the read returns."
+      }
     ]
   },
   "advisor_seats": {
@@ -241,14 +426,34 @@
     "filters": "With no project_path the server lists live advisors across every project. Not captured.",
     "formula": "No calculation.",
     "freshness": "Not captured.",
-    "caveats": ["The read needs an operator session."],
+    "caveats": [
+      "The read needs an operator session."
+    ],
     "fields": [
-      { "name": "agent_id", "meaning": "The advisor seat's identifier." },
-      { "name": "display_name", "meaning": "The seat's served name." },
-      { "name": "activity", "meaning": "What the seat is doing now." },
-      { "name": "runtime_presence", "meaning": "Whether the seat's process is present." },
-      { "name": "advisor_reachable", "meaning": "Whether the seat can be reached as an advisor." },
-      { "name": "routing_suppressed", "meaning": "Whether the operator has stopped routing to the seat." }
+      {
+        "name": "agent_id",
+        "meaning": "The advisor seat's identifier."
+      },
+      {
+        "name": "display_name",
+        "meaning": "The seat's served name."
+      },
+      {
+        "name": "activity",
+        "meaning": "What the seat is doing now."
+      },
+      {
+        "name": "runtime_presence",
+        "meaning": "Whether the seat's process is present."
+      },
+      {
+        "name": "advisor_reachable",
+        "meaning": "Whether the seat can be reached as an advisor."
+      },
+      {
+        "name": "routing_suppressed",
+        "meaning": "Whether the operator has stopped routing to the seat."
+      }
     ]
   },
   "advisor_conversation": {
@@ -267,12 +472,30 @@
       "Its history is keyed to a project, which does not match a global advisor."
     ],
     "fields": [
-      { "name": "message_id", "meaning": "The message's identifier." },
-      { "name": "sender_id", "meaning": "Who sent it." },
-      { "name": "recipient_id", "meaning": "Who it was sent to." },
-      { "name": "body", "meaning": "The message text." },
-      { "name": "kind", "meaning": "The message kind." },
-      { "name": "created_at", "meaning": "When it was sent." }
+      {
+        "name": "message_id",
+        "meaning": "The message's identifier."
+      },
+      {
+        "name": "sender_id",
+        "meaning": "Who sent it."
+      },
+      {
+        "name": "recipient_id",
+        "meaning": "Who it was sent to."
+      },
+      {
+        "name": "body",
+        "meaning": "The message text."
+      },
+      {
+        "name": "kind",
+        "meaning": "The message kind."
+      },
+      {
+        "name": "created_at",
+        "meaning": "When it was sent."
+      }
     ]
   },
   "advisor_attention": {
@@ -285,13 +508,30 @@
     "filters": "The served read requires one project_path. No global read exists, and none is captured.",
     "formula": "The SQL function splits messages into the active session and earlier ones.",
     "freshness": "Not captured.",
-    "caveats": ["A single project's list does not answer for a global advisor."],
+    "caveats": [
+      "A single project's list does not answer for a global advisor."
+    ],
     "fields": [
-      { "name": "current", "meaning": "Attention messages from the active session." },
-      { "name": "earlier", "meaning": "Attention messages from earlier sessions." },
-      { "name": "returned", "meaning": "Messages in this response." },
-      { "name": "available", "meaning": "Messages the server counted." },
-      { "name": "complete", "meaning": "True when all of them are in this response." }
+      {
+        "name": "current",
+        "meaning": "Attention messages from the active session."
+      },
+      {
+        "name": "earlier",
+        "meaning": "Attention messages from earlier sessions."
+      },
+      {
+        "name": "returned",
+        "meaning": "Messages in this response."
+      },
+      {
+        "name": "available",
+        "meaning": "Messages the server counted."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all of them are in this response."
+      }
     ]
   },
   "advisor_authority": {
@@ -305,10 +545,18 @@
     "filters": "One read per advisor seat. Not captured.",
     "formula": "No calculation.",
     "freshness": "Not captured.",
-    "caveats": ["The read needs an operator session."],
+    "caveats": [
+      "The read needs an operator session."
+    ],
     "fields": [
-      { "name": "agent_id", "meaning": "The advisor seat." },
-      { "name": "capabilities", "meaning": "The capabilities recorded for the seat." }
+      {
+        "name": "agent_id",
+        "meaning": "The advisor seat."
+      },
+      {
+        "name": "capabilities",
+        "meaning": "The capabilities recorded for the seat."
+      }
     ]
   },
   "roadmap_overview": {
@@ -323,11 +571,22 @@
     "filters": "Decisions come from config/data/post_api/fleet.json, key decisions (run {run}). The roadmap view is not captured.",
     "formula": "No calculation on the page.",
     "freshness": "Decisions captured in run {run}.",
-    "caveats": ["The running service refuses view=roadmap with a 400, so no roadmap record is captured."],
+    "caveats": [
+      "The running service refuses view=roadmap with a 400, so no roadmap record is captured."
+    ],
     "fields": [
-      { "name": "stage", "meaning": "The project's current phase." },
-      { "name": "resolved_pct", "meaning": "Share of tasks resolved, as the SQL view computes it." },
-      { "name": "approval_required", "meaning": "Whether the roadmap waits for approval." }
+      {
+        "name": "stage",
+        "meaning": "The project's current phase."
+      },
+      {
+        "name": "resolved_pct",
+        "meaning": "Share of tasks resolved, as the SQL view computes it."
+      },
+      {
+        "name": "approval_required",
+        "meaning": "Whether the roadmap waits for approval."
+      }
     ]
   },
   "roadmap_facts": {
@@ -341,12 +600,26 @@
     "filters": "Not captured.",
     "formula": "The SQL view computes every count and share.",
     "freshness": "Not captured.",
-    "caveats": ["The running service refuses view=roadmap with a 400."],
+    "caveats": [
+      "The running service refuses view=roadmap with a 400."
+    ],
     "fields": [
-      { "name": "resolved_pct", "meaning": "Share of tasks resolved." },
-      { "name": "blocker_count", "meaning": "Tasks in rework. It does not count real blockers." },
-      { "name": "in_review_count", "meaning": "Tasks in review." },
-      { "name": "approval_required", "meaning": "Whether approval is pending." }
+      {
+        "name": "resolved_pct",
+        "meaning": "Share of tasks resolved."
+      },
+      {
+        "name": "blocker_count",
+        "meaning": "Tasks in rework. It does not count real blockers."
+      },
+      {
+        "name": "in_review_count",
+        "meaning": "Tasks in review."
+      },
+      {
+        "name": "approval_required",
+        "meaning": "Whether approval is pending."
+      }
     ]
   },
   "roadmap_milestones": {
@@ -360,9 +633,14 @@
     "filters": "Not captured.",
     "formula": "The SQL view groups tasks by milestone.",
     "freshness": "Not captured.",
-    "caveats": ["No milestone is captured."],
+    "caveats": [
+      "No milestone is captured."
+    ],
     "fields": [
-      { "name": "milestones", "meaning": "Milestone name with total_tasks, resolved_tasks and resolved_pct." }
+      {
+        "name": "milestones",
+        "meaning": "Milestone name with total_tasks, resolved_tasks and resolved_pct."
+      }
     ]
   },
   "roadmap_blocking": {
@@ -375,10 +653,18 @@
     "filters": "The view lists at most 10 rework tasks.",
     "formula": "blocker_count counts every task with status rework.",
     "freshness": "Not captured.",
-    "caveats": ["A read of real dependencies does not exist."],
+    "caveats": [
+      "A read of real dependencies does not exist."
+    ],
     "fields": [
-      { "name": "blocker_count", "meaning": "Count of rework tasks." },
-      { "name": "blocking_items", "meaning": "Rework tasks, capped at 10." }
+      {
+        "name": "blocker_count",
+        "meaning": "Count of rework tasks."
+      },
+      {
+        "name": "blocking_items",
+        "meaning": "Rework tasks, capped at 10."
+      }
     ]
   },
   "roadmap_next": {
@@ -392,9 +678,14 @@
     "filters": "Not captured.",
     "formula": "No calculation on the page.",
     "freshness": "Not captured.",
-    "caveats": ["There is no served assign action, so no assign control is shown."],
+    "caveats": [
+      "There is no served assign action, so no assign control is shown."
+    ],
     "fields": [
-      { "name": "current_work", "meaning": "Tasks the view lists as current work." }
+      {
+        "name": "current_work",
+        "meaning": "Tasks the view lists as current work."
+      }
     ]
   },
   "roadmap_decisions": {
@@ -408,11 +699,22 @@
     "filters": "Capture file config/data/post_api/fleet.json, key decisions: one project's first page.",
     "formula": "No calculation. returned, available and complete are served.",
     "freshness": "Captured in run {run}.",
-    "caveats": ["This is one page. complete=false means more decisions exist."],
+    "caveats": [
+      "This is one page. complete=false means more decisions exist."
+    ],
     "fields": [
-      { "name": "returned", "meaning": "Decisions in this page." },
-      { "name": "available", "meaning": "Decisions the server counted." },
-      { "name": "complete", "meaning": "True when all of them are in this page." }
+      {
+        "name": "returned",
+        "meaning": "Decisions in this page."
+      },
+      {
+        "name": "available",
+        "meaning": "Decisions the server counted."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all of them are in this page."
+      }
     ]
   },
   "fleet_overview": {
@@ -422,26 +724,62 @@
     "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
-    "read": "Each card is one seat. The task line shows the served task number, else the served activity reason, else Task not reported.",
+    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, with the status icon and time since it last moved. Under it: project, role and provider. Then the served task number and title, the motion bars (one per 15-second sample over the last two minutes) and tokens per minute and total. A dashed mark means the value is not served. Hover the status for the activity word, any served note and the last-seen time.",
     "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items. Online seats only.",
     "formula": "Reported directly by the roster read; no client calculation.",
     "freshness": "Captured in run {run}.",
     "caveats": [
       "Offline seats are absent because the capture ran with only_online=true.",
-      "Some seats carry no activity_reason in the capture; those read Task not reported."
+      "Illustrative: name_project, name_agent, name_instance, name_provider, since_moved_display, motion_samples, motion_value_state, tokens_per_minute_display, tokens_total_display and activity_reason.task_title are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key."
     ],
     "fields": [
       {
         "name": "agent_id",
-        "meaning": "Unique registered Synapse seat identifier."
+        "meaning": "Unique registered Synapse seat identifier; read by assistive text and selection."
+      },
+      {
+        "name": "name_project",
+        "meaning": "Project part of agent_id."
+      },
+      {
+        "name": "name_agent",
+        "meaning": "Agent part of agent_id."
+      },
+      {
+        "name": "name_instance",
+        "meaning": "Instance part of agent_id (i34); absent for single-instance seats."
+      },
+      {
+        "name": "name_provider",
+        "meaning": "Provider part of agent_id."
       },
       {
         "name": "activity",
-        "meaning": "Served activity state of the seat."
+        "meaning": "Served activity state of the seat; it picks the status icon."
+      },
+      {
+        "name": "since_moved_display",
+        "meaning": "Time since the seat last moved, served as display text."
+      },
+      {
+        "name": "motion_samples",
+        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when the seat moved."
+      },
+      {
+        "name": "motion_value_state",
+        "meaning": "Band of the seat's motion; it colours the time since moved."
+      },
+      {
+        "name": "tokens_per_minute_display",
+        "meaning": "Served token rate."
+      },
+      {
+        "name": "tokens_total_display",
+        "meaning": "Served token total."
       },
       {
         "name": "activity_reason",
-        "meaning": "Served task number, code and summary of what the seat is doing."
+        "meaning": "Served task number and title, code and summary of what the seat is doing."
       }
     ]
   },
@@ -523,9 +861,14 @@
     "filters": "Capture file config/data/post_api/agents.json, key scoreboard.",
     "formula": "Every figure is computed in the SQL view from Palimpsest token intervals and task work records.",
     "freshness": "Captured in run {run}.",
-    "caveats": ["The summary cards need the scoreboard summary read, which is not captured."],
+    "caveats": [
+      "The summary cards need the scoreboard summary read, which is not captured."
+    ],
     "fields": [
-      { "name": "board_rank", "meaning": "The row's place by output tokens per resolved task." }
+      {
+        "name": "board_rank",
+        "meaning": "The row's place by output tokens per resolved task."
+      }
     ]
   },
   "perf_card_resolved": {
@@ -539,10 +882,18 @@
     "filters": "Not captured: the read needs an operator session.",
     "formula": "The SQL view sums tasks_resolved over the board rows.",
     "freshness": "Not captured.",
-    "caveats": ["No fleet total is captured."],
+    "caveats": [
+      "No fleet total is captured."
+    ],
     "fields": [
-      { "name": "tasks_resolved", "meaning": "Resolved measured tasks." },
-      { "name": "tasks_measured", "meaning": "Measured tasks." }
+      {
+        "name": "tasks_resolved",
+        "meaning": "Resolved measured tasks."
+      },
+      {
+        "name": "tasks_measured",
+        "meaning": "Measured tasks."
+      }
     ]
   },
   "perf_card_output": {
@@ -556,9 +907,14 @@
     "filters": "Not captured: the read needs an operator session.",
     "formula": "SUM(output_tokens_on_tasks) / SUM(tasks_resolved), rounded, in the SQL view.",
     "freshness": "Not captured.",
-    "caveats": ["No fleet total is captured."],
+    "caveats": [
+      "No fleet total is captured."
+    ],
     "fields": [
-      { "name": "output_tokens_per_resolved_task", "meaning": "Fleet output tokens per resolved task." }
+      {
+        "name": "output_tokens_per_resolved_task",
+        "meaning": "Fleet output tokens per resolved task."
+      }
     ]
   },
   "perf_card_no_task": {
@@ -572,9 +928,14 @@
     "filters": "Not captured: the read needs an operator session.",
     "formula": "100 * no-task output / (task output + no-task output), rounded, in the SQL view.",
     "freshness": "Not captured.",
-    "caveats": ["No fleet total is captured."],
+    "caveats": [
+      "No fleet total is captured."
+    ],
     "fields": [
-      { "name": "no_task_output_pct", "meaning": "Share of output tokens with no task." }
+      {
+        "name": "no_task_output_pct",
+        "meaning": "Share of output tokens with no task."
+      }
     ]
   },
   "perf_card_agents": {
@@ -588,9 +949,14 @@
     "filters": "Not captured: the read needs an operator session.",
     "formula": "COUNT of board rows in the SQL view.",
     "freshness": "Not captured.",
-    "caveats": ["The summary view serves agents_on_board, every persona and provider pair on the board, not a count of coding specialists."],
+    "caveats": [
+      "The summary view serves agents_on_board, every persona and provider pair on the board, not a count of coding specialists."
+    ],
     "fields": [
-      { "name": "agents_on_board", "meaning": "Rows on the board." }
+      {
+        "name": "agents_on_board",
+        "meaning": "Rows on the board."
+      }
     ]
   },
   "perf_card_waiting": {
@@ -604,9 +970,14 @@
     "filters": "Not captured: the read needs an operator session.",
     "formula": "COUNT of v_agent_token_segments_due.",
     "freshness": "Not captured.",
-    "caveats": ["No fleet total is captured."],
+    "caveats": [
+      "No fleet total is captured."
+    ],
     "fields": [
-      { "name": "segments_waiting", "meaning": "Segments waiting to be measured." }
+      {
+        "name": "segments_waiting",
+        "meaning": "Segments waiting to be measured."
+      }
     ]
   },
   "perf_leaderboard": {
@@ -620,11 +991,22 @@
     "filters": "Capture file config/data/post_api/agents.json, key scoreboard, in served order.",
     "formula": "No calculation on the page; returned, available and complete are served.",
     "freshness": "Captured in run {run}.",
-    "caveats": ["Rows without measured token output are not on the board."],
+    "caveats": [
+      "Rows without measured token output are not on the board."
+    ],
     "fields": [
-      { "name": "returned", "meaning": "Rows in this response." },
-      { "name": "available", "meaning": "Rows the server counted." },
-      { "name": "complete", "meaning": "True when all rows are in this response." }
+      {
+        "name": "returned",
+        "meaning": "Rows in this response."
+      },
+      {
+        "name": "available",
+        "meaning": "Rows the server counted."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all rows are in this response."
+      }
     ]
   },
   "perf_col_agent": {
@@ -640,8 +1022,14 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "agent_persona", "meaning": "The agent persona." },
-      { "name": "model_provider", "meaning": "The model provider." }
+      {
+        "name": "agent_persona",
+        "meaning": "The agent persona."
+      },
+      {
+        "name": "model_provider",
+        "meaning": "The model provider."
+      }
     ]
   },
   "perf_col_output": {
@@ -655,10 +1043,18 @@
     "filters": "Capture key scoreboard.items.",
     "formula": "output_tokens_on_tasks / tasks_resolved, rounded; the bar width is output_per_task_pct_of_max, both from the SQL view.",
     "freshness": "Captured in run {run}.",
-    "caveats": ["Not reported when the row has no resolved task."],
+    "caveats": [
+      "Not reported when the row has no resolved task."
+    ],
     "fields": [
-      { "name": "output_tokens_per_resolved_task", "meaning": "Output tokens per resolved task." },
-      { "name": "output_per_task_pct_of_max", "meaning": "Share of the board's highest value." }
+      {
+        "name": "output_tokens_per_resolved_task",
+        "meaning": "Output tokens per resolved task."
+      },
+      {
+        "name": "output_per_task_pct_of_max",
+        "meaning": "Share of the board's highest value."
+      }
     ]
   },
   "perf_col_resolved": {
@@ -674,8 +1070,14 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "tasks_resolved", "meaning": "Resolved measured tasks." },
-      { "name": "tasks_measured", "meaning": "Measured tasks." }
+      {
+        "name": "tasks_resolved",
+        "meaning": "Resolved measured tasks."
+      },
+      {
+        "name": "tasks_measured",
+        "meaning": "Measured tasks."
+      }
     ]
   },
   "perf_col_first_pass": {
@@ -689,11 +1091,22 @@
     "filters": "Capture key scoreboard.items.",
     "formula": "100 * tasks_first_verdict_pass / tasks_reviewed, rounded, in the SQL view; the band comes from the view.",
     "freshness": "Captured in run {run}.",
-    "caveats": ["No band below the view's minimum number of reviewed tasks."],
+    "caveats": [
+      "No band below the view's minimum number of reviewed tasks."
+    ],
     "fields": [
-      { "name": "first_pass_pct", "meaning": "First-review pass share." },
-      { "name": "tasks_reviewed", "meaning": "Tasks reviewed." },
-      { "name": "first_pass_band", "meaning": "ok, warning or critical." }
+      {
+        "name": "first_pass_pct",
+        "meaning": "First-review pass share."
+      },
+      {
+        "name": "tasks_reviewed",
+        "meaning": "Tasks reviewed."
+      },
+      {
+        "name": "first_pass_band",
+        "meaning": "ok, warning or critical."
+      }
     ]
   },
   "perf_col_held": {
@@ -709,7 +1122,10 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "median_held_time_resolved", "meaning": "Median active time on resolved tasks." }
+      {
+        "name": "median_held_time_resolved",
+        "meaning": "Median active time on resolved tasks."
+      }
     ]
   },
   "perf_col_no_task": {
@@ -725,8 +1141,14 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "no_task_output_pct", "meaning": "No-task share of output." },
-      { "name": "no_task_band", "meaning": "ok, warning or critical." }
+      {
+        "name": "no_task_output_pct",
+        "meaning": "No-task share of output."
+      },
+      {
+        "name": "no_task_band",
+        "meaning": "ok, warning or critical."
+      }
     ]
   },
   "perf_col_rework": {
@@ -742,7 +1164,10 @@
     "freshness": "Captured in run {run}.",
     "caveats": [],
     "fields": [
-      { "name": "rework_submissions", "meaning": "Rework submissions." }
+      {
+        "name": "rework_submissions",
+        "meaning": "Rework submissions."
+      }
     ]
   },
   "requests_overview": {
@@ -756,7 +1181,9 @@
     "filters": "Not captured.",
     "formula": "No calculation.",
     "freshness": "Not captured.",
-    "caveats": ["Neither list is in the grouped capture, so no count or row is shown."],
+    "caveats": [
+      "Neither list is in the grouped capture, so no count or row is shown."
+    ],
     "fields": []
   },
   "requests_list": {
@@ -770,14 +1197,34 @@
     "filters": "Status deferred. Not captured: the capture holds no deferred response.",
     "formula": "No calculation; total, returned and complete come from the server.",
     "freshness": "Not captured.",
-    "caveats": ["A missing response does not mean there are no deferred tasks."],
+    "caveats": [
+      "A missing response does not mean there are no deferred tasks."
+    ],
     "fields": [
-      { "name": "id", "meaning": "The task number." },
-      { "name": "title", "meaning": "The task title." },
-      { "name": "status", "meaning": "The task status, deferred here." },
-      { "name": "total", "meaning": "Tasks the server matched." },
-      { "name": "returned", "meaning": "Tasks in this response." },
-      { "name": "complete", "meaning": "True when all of them are in this response." }
+      {
+        "name": "id",
+        "meaning": "The task number."
+      },
+      {
+        "name": "title",
+        "meaning": "The task title."
+      },
+      {
+        "name": "status",
+        "meaning": "The task status, deferred here."
+      },
+      {
+        "name": "total",
+        "meaning": "Tasks the server matched."
+      },
+      {
+        "name": "returned",
+        "meaning": "Tasks in this response."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all of them are in this response."
+      }
     ]
   },
   "research_list": {
@@ -791,16 +1238,42 @@
     "filters": "One registered project per request. Needs an operator session.",
     "formula": "No calculation; returned, available and complete come from the server.",
     "freshness": "Not captured.",
-    "caveats": ["The read is per project; the pop-out is fleet-wide and no fleet-wide research read exists."],
+    "caveats": [
+      "The read is per project; the pop-out is fleet-wide and no fleet-wide research read exists."
+    ],
     "fields": [
-      { "name": "research_id", "meaning": "The record number." },
-      { "name": "title", "meaning": "The record title." },
-      { "name": "summary", "meaning": "The current revision's summary." },
-      { "name": "current_revision_seq", "meaning": "The current revision." },
-      { "name": "citation_count", "meaning": "Citations on the record." },
-      { "name": "returned", "meaning": "Records in this response." },
-      { "name": "available", "meaning": "Records the server counted." },
-      { "name": "complete", "meaning": "True when all of them are in this response." }
+      {
+        "name": "research_id",
+        "meaning": "The record number."
+      },
+      {
+        "name": "title",
+        "meaning": "The record title."
+      },
+      {
+        "name": "summary",
+        "meaning": "The current revision's summary."
+      },
+      {
+        "name": "current_revision_seq",
+        "meaning": "The current revision."
+      },
+      {
+        "name": "citation_count",
+        "meaning": "Citations on the record."
+      },
+      {
+        "name": "returned",
+        "meaning": "Records in this response."
+      },
+      {
+        "name": "available",
+        "meaning": "Records the server counted."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all of them are in this response."
+      }
     ]
   },
   "fleet_detail_thread": {
@@ -818,9 +1291,18 @@
       "UNSERVED: the grouped thread read filters by sender_id only; a read of both directions for one agent does not exist."
     ],
     "fields": [
-      { "name": "returned", "meaning": "Messages returned." },
-      { "name": "available", "meaning": "Messages available." },
-      { "name": "complete", "meaning": "True when all matching messages were returned." }
+      {
+        "name": "returned",
+        "meaning": "Messages returned."
+      },
+      {
+        "name": "available",
+        "meaning": "Messages available."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all matching messages were returned."
+      }
     ]
   },
   "threads_overview": {
@@ -838,12 +1320,30 @@
       "A missing value below reads not reported; it is not zero."
     ],
     "fields": [
-      { "name": "capture.run", "meaning": "The sampler run stamp, in UTC as recorded." },
-      { "name": "capture.complete", "meaning": "True when the whole capture run read everything it asked for." },
-      { "name": "service_version", "meaning": "The service version the response on screen carried." },
-      { "name": "returned", "meaning": "Messages in the response on screen." },
-      { "name": "available", "meaning": "Messages the service reported as available." },
-      { "name": "complete", "meaning": "True when all matching messages were returned." }
+      {
+        "name": "capture.run",
+        "meaning": "The sampler run stamp, in UTC as recorded."
+      },
+      {
+        "name": "capture.complete",
+        "meaning": "True when the whole capture run read everything it asked for."
+      },
+      {
+        "name": "service_version",
+        "meaning": "The service version the response on screen carried."
+      },
+      {
+        "name": "returned",
+        "meaning": "Messages in the response on screen."
+      },
+      {
+        "name": "available",
+        "meaning": "Messages the service reported as available."
+      },
+      {
+        "name": "complete",
+        "meaning": "True when all matching messages were returned."
+      }
     ]
   }
 }

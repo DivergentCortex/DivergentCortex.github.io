@@ -2611,7 +2611,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3779
+          "task_id": 3779,
+          "task_title": "Fix the HTTP 500 on the grouped terminal-frames and terminal-inventory reads"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.0,
@@ -2644,7 +2645,28 @@
         },
         "codex_execution": {
           "state": "unknown"
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "myelind-maestro",
+        "name_instance": "i34",
+        "name_provider": "codex",
+        "seconds_since_moved": 0,
+        "since_moved_display": "0s",
+        "motion_samples": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 12017,
+        "tokens_per_minute_display": "12k/m",
+        "tokens_total": 1458860,
+        "tokens_total_display": "1.5M"
       },
       {
         "agent_id": "myelindrite-vscode-i22-claude",
@@ -2715,7 +2737,19 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "vscode",
+        "name_instance": "i22",
+        "name_provider": "claude",
+        "seconds_since_moved": null,
+        "since_moved_display": null,
+        "motion_samples": null,
+        "motion_value_state": null,
+        "tokens_per_minute": null,
+        "tokens_per_minute_display": null,
+        "tokens_total": null,
+        "tokens_total_display": null
       },
       {
         "agent_id": "myelindrite-marauder-i4-codex",
@@ -2789,7 +2823,19 @@
         },
         "codex_execution": {
           "state": "unknown"
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "marauder",
+        "name_instance": "i4",
+        "name_provider": "codex",
+        "seconds_since_moved": null,
+        "since_moved_display": null,
+        "motion_samples": null,
+        "motion_value_state": null,
+        "tokens_per_minute": null,
+        "tokens_per_minute_display": null,
+        "tokens_total": null,
+        "tokens_total_display": null
       },
       {
         "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -2856,7 +2902,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "synapse-advisor",
+        "name_instance": "i28",
+        "name_provider": "claude",
+        "seconds_since_moved": 5,
+        "since_moved_display": "5s",
+        "motion_samples": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 10149,
+        "tokens_per_minute_display": "10k/m",
+        "tokens_total": 1059739,
+        "tokens_total_display": "1.1M"
       },
       {
         "agent_id": "myelindrite-api-engineer-deepseek",
@@ -2899,7 +2966,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3756
+          "task_id": 3756,
+          "task_title": "Build grouped Synapse read API alongside existing routes"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.2,
@@ -2930,7 +2998,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "api-engineer",
+        "name_instance": null,
+        "name_provider": "deepseek",
+        "seconds_since_moved": 149,
+        "since_moved_display": "2m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 1601504,
+        "tokens_total_display": "1.6M"
       },
       {
         "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -2973,7 +3062,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3780
+          "task_id": 3780,
+          "task_title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.5,
@@ -3008,7 +3098,28 @@
         },
         "codex_execution": {
           "state": "unknown"
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "backend-architect",
+        "name_instance": "i10",
+        "name_provider": "codex",
+        "seconds_since_moved": 114,
+        "since_moved_display": "1m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 2169253,
+        "tokens_total_display": "2.2M"
       },
       {
         "agent_id": "github-demo-the-scenographer-i3-claude",
@@ -3081,7 +3192,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "github-demo",
+        "name_agent": "the-scenographer",
+        "name_instance": "i3",
+        "name_provider": "claude",
+        "seconds_since_moved": 24,
+        "since_moved_display": "24s",
+        "motion_samples": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 9301,
+        "tokens_per_minute_display": "9.3k/m",
+        "tokens_total": 1897166,
+        "tokens_total_display": "1.9M"
       },
       {
         "agent_id": "github-demo-the-horologist-i9-codex",
@@ -3124,7 +3256,8 @@
         "activity_reason": {
           "code": "showcase_sample",
           "summary": "Sample state: no terminal movement for two minutes.",
-          "task_id": 3781
+          "task_id": 3781,
+          "task_title": "Synapse page data inventory: every rendered datum mapped to its capture file, key and grouped read"
         },
         "activity_group": "attention",
         "last_seen_age_minutes": 0.1,
@@ -3154,7 +3287,28 @@
           "reason": null,
           "reload_eligible": true,
           "reload_reason": null
-        }
+        },
+        "name_project": "github-demo",
+        "name_agent": "the-horologist",
+        "name_instance": "i9",
+        "name_provider": "codex",
+        "seconds_since_moved": 162,
+        "since_moved_display": "2m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "critical",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 2992196,
+        "tokens_total_display": "3.0M"
       },
       {
         "agent_id": "cortex-visage-frontend-architect-i5-gemini",
@@ -3227,7 +3381,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "cortex-visage",
+        "name_agent": "frontend-architect",
+        "name_instance": "i5",
+        "name_provider": "gemini",
+        "seconds_since_moved": 130,
+        "since_moved_display": "2m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "warning",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 2096594,
+        "tokens_total_display": "2.1M"
       },
       {
         "agent_id": "github-demo-heimdall-i2-claude",
@@ -3298,7 +3473,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "github-demo",
+        "name_agent": "heimdall",
+        "name_instance": "i2",
+        "name_provider": "claude",
+        "seconds_since_moved": 855,
+        "since_moved_display": "14m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "info",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 1727819,
+        "tokens_total_display": "1.7M"
       },
       {
         "agent_id": "cortex-visage-testwright-maestro-i4-grok",
@@ -3369,7 +3565,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "cortex-visage",
+        "name_agent": "testwright-maestro",
+        "name_instance": "i4",
+        "name_provider": "grok",
+        "seconds_since_moved": 1671,
+        "since_moved_display": "27m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "info",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 2270028,
+        "tokens_total_display": "2.3M"
       }
     ],
     "page": 1,
@@ -20034,7 +20251,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3779
+            "task_id": 3779,
+            "task_title": "Fix the HTTP 500 on the grouped terminal-frames and terminal-inventory reads"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.0,
@@ -20067,7 +20285,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "myelind-maestro",
+          "name_instance": "i34",
+          "name_provider": "codex",
+          "seconds_since_moved": 0,
+          "since_moved_display": "0s",
+          "motion_samples": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 12017,
+          "tokens_per_minute_display": "12k/m",
+          "tokens_total": 1458860,
+          "tokens_total_display": "1.5M"
         },
         {
           "agent_id": "myelindrite-vscode-i22-claude",
@@ -20138,7 +20377,19 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "vscode",
+          "name_instance": "i22",
+          "name_provider": "claude",
+          "seconds_since_moved": null,
+          "since_moved_display": null,
+          "motion_samples": null,
+          "motion_value_state": null,
+          "tokens_per_minute": null,
+          "tokens_per_minute_display": null,
+          "tokens_total": null,
+          "tokens_total_display": null
         },
         {
           "agent_id": "myelindrite-marauder-i4-codex",
@@ -20212,7 +20463,19 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "marauder",
+          "name_instance": "i4",
+          "name_provider": "codex",
+          "seconds_since_moved": null,
+          "since_moved_display": null,
+          "motion_samples": null,
+          "motion_value_state": null,
+          "tokens_per_minute": null,
+          "tokens_per_minute_display": null,
+          "tokens_total": null,
+          "tokens_total_display": null
         },
         {
           "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -20279,7 +20542,28 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "synapse-advisor",
+          "name_instance": "i28",
+          "name_provider": "claude",
+          "seconds_since_moved": 5,
+          "since_moved_display": "5s",
+          "motion_samples": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 10149,
+          "tokens_per_minute_display": "10k/m",
+          "tokens_total": 1059739,
+          "tokens_total_display": "1.1M"
         },
         {
           "agent_id": "myelindrite-api-engineer-deepseek",
@@ -20322,7 +20606,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3756
+            "task_id": 3756,
+            "task_title": "Build grouped Synapse read API alongside existing routes"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.2,
@@ -20353,7 +20638,28 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "api-engineer",
+          "name_instance": null,
+          "name_provider": "deepseek",
+          "seconds_since_moved": 149,
+          "since_moved_display": "2m",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 1601504,
+          "tokens_total_display": "1.6M"
         },
         {
           "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -20396,7 +20702,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3780
+            "task_id": 3780,
+            "task_title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.5,
@@ -20431,7 +20738,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "backend-architect",
+          "name_instance": "i10",
+          "name_provider": "codex",
+          "seconds_since_moved": 114,
+          "since_moved_display": "1m",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 2169253,
+          "tokens_total_display": "2.2M"
         }
       ],
       "page": 1,
@@ -20540,7 +20868,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "palimpsest-v7",
+          "name_agent": "python-expert",
+          "name_instance": "i4",
+          "name_provider": "codex",
+          "seconds_since_moved": 17,
+          "since_moved_display": "17s",
+          "motion_samples": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 6478,
+          "tokens_per_minute_display": "6.5k/m",
+          "tokens_total": 816574,
+          "tokens_total_display": "817k"
         }
       ],
       "page": 1,
@@ -20645,7 +20994,19 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "cortex-visage",
+          "name_agent": "marauder",
+          "name_instance": "i6",
+          "name_provider": "claude",
+          "seconds_since_moved": null,
+          "since_moved_display": null,
+          "motion_samples": null,
+          "motion_value_state": null,
+          "tokens_per_minute": null,
+          "tokens_per_minute_display": null,
+          "tokens_total": null,
+          "tokens_total_display": null
         }
       ],
       "page": 1,
@@ -20752,7 +21113,19 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "local-commit",
+          "name_agent": "vscode",
+          "name_instance": "i3",
+          "name_provider": "claude",
+          "seconds_since_moved": null,
+          "since_moved_display": null,
+          "motion_samples": null,
+          "motion_value_state": null,
+          "tokens_per_minute": null,
+          "tokens_per_minute_display": null,
+          "tokens_total": null,
+          "tokens_total_display": null
         }
       ],
       "page": 1,
@@ -20890,7 +21263,19 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "corvex",
+          "name_agent": "vscode",
+          "name_instance": "i6",
+          "name_provider": "claude",
+          "seconds_since_moved": null,
+          "since_moved_display": null,
+          "motion_samples": null,
+          "motion_value_state": null,
+          "tokens_per_minute": null,
+          "tokens_per_minute_display": null,
+          "tokens_total": null,
+          "tokens_total_display": null
         }
       ],
       "page": 1,
@@ -22475,7 +22860,28 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "cortex-visage",
+          "name_agent": "api-engineer",
+          "name_instance": null,
+          "name_provider": "deepseek",
+          "seconds_since_moved": 30238,
+          "since_moved_display": "8h",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 2303504,
+          "tokens_total_display": "2.3M"
         }
       ],
       "page": 1,
@@ -22581,7 +22987,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "palimpsest-v7",
+          "name_agent": "python-expert",
+          "name_instance": "i4",
+          "name_provider": "codex",
+          "seconds_since_moved": 17,
+          "since_moved_display": "17s",
+          "motion_samples": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 6478,
+          "tokens_per_minute_display": "6.5k/m",
+          "tokens_total": 816574,
+          "tokens_total_display": "817k"
         }
       ],
       "page": 1,
@@ -22658,7 +23085,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3780
+            "task_id": 3780,
+            "task_title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.1,
@@ -22693,7 +23121,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "backend-architect",
+          "name_instance": "i10",
+          "name_provider": "codex",
+          "seconds_since_moved": 114,
+          "since_moved_display": "1m",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 2169253,
+          "tokens_total_display": "2.2M"
         },
         {
           "agent_id": "myelindrite-myelind-maestro-i34-codex",
@@ -22736,7 +23185,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3779
+            "task_id": 3779,
+            "task_title": "Fix the HTTP 500 on the grouped terminal-frames and terminal-inventory reads"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.1,
@@ -22769,7 +23219,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "myelind-maestro",
+          "name_instance": "i34",
+          "name_provider": "codex",
+          "seconds_since_moved": 102,
+          "since_moved_display": "1m",
+          "motion_samples": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 12017,
+          "tokens_per_minute_display": "12k/m",
+          "tokens_total": 1458860,
+          "tokens_total_display": "1.5M"
         },
         {
           "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -22836,7 +23307,28 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "synapse-advisor",
+          "name_instance": "i28",
+          "name_provider": "claude",
+          "seconds_since_moved": 26,
+          "since_moved_display": "26s",
+          "motion_samples": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 10149,
+          "tokens_per_minute_display": "10k/m",
+          "tokens_total": 1059739,
+          "tokens_total_display": "1.1M"
         },
         {
           "agent_id": "myelindrite-api-engineer-deepseek",
@@ -22879,7 +23371,8 @@
           "activity_reason": {
             "code": null,
             "summary": null,
-            "task_id": 3756
+            "task_id": 3756,
+            "task_title": "Build grouped Synapse read API alongside existing routes"
           },
           "activity_group": "active",
           "last_seen_age_minutes": 0.4,
@@ -22910,7 +23403,28 @@
             "reason": "The selected seat is not a Codex seat.",
             "reload_eligible": false,
             "reload_reason": "The selected seat is not a Codex seat."
-          }
+          },
+          "name_project": "myelindrite",
+          "name_agent": "api-engineer",
+          "name_instance": null,
+          "name_provider": "deepseek",
+          "seconds_since_moved": 149,
+          "since_moved_display": "2m",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 1601504,
+          "tokens_total_display": "1.6M"
         }
       ],
       "page": 1,
@@ -23049,7 +23563,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "github-demo",
+          "name_agent": "the-scenographer",
+          "name_instance": "i12",
+          "name_provider": "codex",
+          "seconds_since_moved": 29585,
+          "since_moved_display": "8h",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 2958243,
+          "tokens_total_display": "3.0M"
         }
       ],
       "page": 1,
@@ -23284,7 +23819,28 @@
           },
           "codex_execution": {
             "state": "unknown"
-          }
+          },
+          "name_project": "cortex-toolbox",
+          "name_agent": "the-mentor",
+          "name_instance": "i14",
+          "name_provider": "codex",
+          "seconds_since_moved": 27392,
+          "since_moved_display": "7h",
+          "motion_samples": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motion_value_state": "good",
+          "tokens_per_minute": 0,
+          "tokens_per_minute_display": "0/m",
+          "tokens_total": 1216456,
+          "tokens_total_display": "1.2M"
         }
       ],
       "page": 1,
@@ -24482,7 +25038,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3780
+          "task_id": 3780,
+          "task_title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.1,
@@ -24517,7 +25074,28 @@
         },
         "codex_execution": {
           "state": "unknown"
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "backend-architect",
+        "name_instance": "i10",
+        "name_provider": "codex",
+        "seconds_since_moved": 114,
+        "since_moved_display": "1m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 2169253,
+        "tokens_total_display": "2.2M"
       },
       {
         "agent_id": "myelindrite-myelind-maestro-i34-codex",
@@ -24560,7 +25138,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3779
+          "task_id": 3779,
+          "task_title": "Fix the HTTP 500 on the grouped terminal-frames and terminal-inventory reads"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.1,
@@ -24593,7 +25172,28 @@
         },
         "codex_execution": {
           "state": "unknown"
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "myelind-maestro",
+        "name_instance": "i34",
+        "name_provider": "codex",
+        "seconds_since_moved": 102,
+        "since_moved_display": "1m",
+        "motion_samples": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 12017,
+        "tokens_per_minute_display": "12k/m",
+        "tokens_total": 1458860,
+        "tokens_total_display": "1.5M"
       },
       {
         "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -24660,7 +25260,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "synapse-advisor",
+        "name_instance": "i28",
+        "name_provider": "claude",
+        "seconds_since_moved": 26,
+        "since_moved_display": "26s",
+        "motion_samples": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 10149,
+        "tokens_per_minute_display": "10k/m",
+        "tokens_total": 1059739,
+        "tokens_total_display": "1.1M"
       },
       {
         "agent_id": "myelindrite-api-engineer-deepseek",
@@ -24703,7 +25324,8 @@
         "activity_reason": {
           "code": null,
           "summary": null,
-          "task_id": 3756
+          "task_id": 3756,
+          "task_title": "Build grouped Synapse read API alongside existing routes"
         },
         "activity_group": "active",
         "last_seen_age_minutes": 0.4,
@@ -24734,7 +25356,28 @@
           "reason": "The selected seat is not a Codex seat.",
           "reload_eligible": false,
           "reload_reason": "The selected seat is not a Codex seat."
-        }
+        },
+        "name_project": "myelindrite",
+        "name_agent": "api-engineer",
+        "name_instance": null,
+        "name_provider": "deepseek",
+        "seconds_since_moved": 149,
+        "since_moved_display": "2m",
+        "motion_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_value_state": "good",
+        "tokens_per_minute": 0,
+        "tokens_per_minute_display": "0/m",
+        "tokens_total": 1601504,
+        "tokens_total_display": "1.6M"
       }
     ],
     "page": 1,
@@ -24823,7 +25466,8 @@
               "activity_reason": {
                 "code": null,
                 "summary": null,
-                "task_id": 3779
+                "task_id": 3779,
+                "task_title": "Fix the HTTP 500 on the grouped terminal-frames and terminal-inventory reads"
               },
               "activity_group": "active",
               "last_seen_age_minutes": 0.0,
@@ -24856,7 +25500,28 @@
               },
               "codex_execution": {
                 "state": "unknown"
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "myelind-maestro",
+              "name_instance": "i34",
+              "name_provider": "codex",
+              "seconds_since_moved": 0,
+              "since_moved_display": "0s",
+              "motion_samples": [
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "good",
+              "tokens_per_minute": 12017,
+              "tokens_per_minute_display": "12k/m",
+              "tokens_total": 1458860,
+              "tokens_total_display": "1.5M"
             },
             {
               "agent_id": "myelindrite-synapse-advisor-i28-claude",
@@ -24923,7 +25588,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "synapse-advisor",
+              "name_instance": "i28",
+              "name_provider": "claude",
+              "seconds_since_moved": 5,
+              "since_moved_display": "5s",
+              "motion_samples": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "motion_value_state": "good",
+              "tokens_per_minute": 10149,
+              "tokens_per_minute_display": "10k/m",
+              "tokens_total": 1059739,
+              "tokens_total_display": "1.1M"
             },
             {
               "agent_id": "myelindrite-api-engineer-deepseek",
@@ -24966,7 +25652,8 @@
               "activity_reason": {
                 "code": null,
                 "summary": null,
-                "task_id": 3756
+                "task_id": 3756,
+                "task_title": "Build grouped Synapse read API alongside existing routes"
               },
               "activity_group": "active",
               "last_seen_age_minutes": 0.2,
@@ -24997,7 +25684,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "api-engineer",
+              "name_instance": null,
+              "name_provider": "deepseek",
+              "seconds_since_moved": 149,
+              "since_moved_display": "2m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "good",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 1601504,
+              "tokens_total_display": "1.6M"
             },
             {
               "agent_id": "myelindrite-backend-architect-i10-codex",
@@ -25040,7 +25748,8 @@
               "activity_reason": {
                 "code": null,
                 "summary": null,
-                "task_id": 3780
+                "task_id": 3780,
+                "task_title": "Install the grouped-read SQL functions live and prove each grouped read returns 200 on 4444"
               },
               "activity_group": "active",
               "last_seen_age_minutes": 0.5,
@@ -25075,7 +25784,28 @@
               },
               "codex_execution": {
                 "state": "unknown"
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "backend-architect",
+              "name_instance": "i10",
+              "name_provider": "codex",
+              "seconds_since_moved": 114,
+              "since_moved_display": "1m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "good",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2169253,
+              "tokens_total_display": "2.2M"
             }
           ]
         },
@@ -25154,7 +25884,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "github-demo",
+              "name_agent": "the-scenographer",
+              "name_instance": "i3",
+              "name_provider": "claude",
+              "seconds_since_moved": 24,
+              "since_moved_display": "24s",
+              "motion_samples": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "good",
+              "tokens_per_minute": 9301,
+              "tokens_per_minute_display": "9.3k/m",
+              "tokens_total": 1897166,
+              "tokens_total_display": "1.9M"
             }
           ]
         }
@@ -25214,7 +25965,8 @@
               "activity_reason": {
                 "code": "showcase_sample",
                 "summary": "Sample state: no terminal movement for two minutes.",
-                "task_id": 3781
+                "task_id": 3781,
+                "task_title": "Synapse page data inventory: every rendered datum mapped to its capture file, key and grouped read"
               },
               "activity_group": "attention",
               "last_seen_age_minutes": 0.1,
@@ -25244,7 +25996,28 @@
                 "reason": null,
                 "reload_eligible": true,
                 "reload_reason": null
-              }
+              },
+              "name_project": "github-demo",
+              "name_agent": "the-horologist",
+              "name_instance": "i9",
+              "name_provider": "codex",
+              "seconds_since_moved": 162,
+              "since_moved_display": "2m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "critical",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2992196,
+              "tokens_total_display": "3.0M"
             }
           ]
         },
@@ -25323,7 +26096,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "cortex-visage",
+              "name_agent": "frontend-architect",
+              "name_instance": "i5",
+              "name_provider": "gemini",
+              "seconds_since_moved": 130,
+              "since_moved_display": "2m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "warning",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2096594,
+              "tokens_total_display": "2.1M"
             }
           ]
         }
@@ -25411,7 +26205,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "github-demo",
+              "name_agent": "heimdall",
+              "name_instance": "i2",
+              "name_provider": "claude",
+              "seconds_since_moved": 855,
+              "since_moved_display": "14m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "info",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 1727819,
+              "tokens_total_display": "1.7M"
             }
           ]
         },
@@ -25488,7 +26303,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "cortex-visage",
+              "name_agent": "testwright-maestro",
+              "name_instance": "i4",
+              "name_provider": "grok",
+              "seconds_since_moved": 1671,
+              "since_moved_display": "27m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "info",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2270028,
+              "tokens_total_display": "2.3M"
             }
           ]
         }
@@ -25576,7 +26412,19 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "vscode",
+              "name_instance": "i22",
+              "name_provider": "claude",
+              "seconds_since_moved": null,
+              "since_moved_display": null,
+              "motion_samples": null,
+              "motion_value_state": null,
+              "tokens_per_minute": null,
+              "tokens_per_minute_display": null,
+              "tokens_total": null,
+              "tokens_total_display": null
             },
             {
               "agent_id": "myelindrite-marauder-i4-codex",
@@ -25650,7 +26498,19 @@
               },
               "codex_execution": {
                 "state": "unknown"
-              }
+              },
+              "name_project": "myelindrite",
+              "name_agent": "marauder",
+              "name_instance": "i4",
+              "name_provider": "codex",
+              "seconds_since_moved": null,
+              "since_moved_display": null,
+              "motion_samples": null,
+              "motion_value_state": null,
+              "tokens_per_minute": null,
+              "tokens_per_minute_display": null,
+              "tokens_total": null,
+              "tokens_total_display": null
             }
           ]
         },
@@ -25699,7 +26559,8 @@
               "activity_reason": {
                 "code": "showcase_sample",
                 "summary": "Sample state: no terminal movement for two minutes.",
-                "task_id": 3781
+                "task_id": 3781,
+                "task_title": "Synapse page data inventory: every rendered datum mapped to its capture file, key and grouped read"
               },
               "activity_group": "attention",
               "last_seen_age_minutes": 0.1,
@@ -25729,7 +26590,28 @@
                 "reason": null,
                 "reload_eligible": true,
                 "reload_reason": null
-              }
+              },
+              "name_project": "github-demo",
+              "name_agent": "the-horologist",
+              "name_instance": "i9",
+              "name_provider": "codex",
+              "seconds_since_moved": 162,
+              "since_moved_display": "2m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "critical",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2992196,
+              "tokens_total_display": "3.0M"
             }
           ]
         },
@@ -25808,7 +26690,28 @@
                 "reason": "The selected seat is not a Codex seat.",
                 "reload_eligible": false,
                 "reload_reason": "The selected seat is not a Codex seat."
-              }
+              },
+              "name_project": "cortex-visage",
+              "name_agent": "frontend-architect",
+              "name_instance": "i5",
+              "name_provider": "gemini",
+              "seconds_since_moved": 130,
+              "since_moved_display": "2m",
+              "motion_samples": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "motion_value_state": "warning",
+              "tokens_per_minute": 0,
+              "tokens_per_minute_display": "0/m",
+              "tokens_total": 2096594,
+              "tokens_total_display": "2.1M"
             }
           ]
         }
@@ -25981,7 +26884,7 @@
     }
   },
   "illustrative": {
-    "note": "Illustrative values for the showcase, not served by the capture. captured_at_local and captured_age_seconds on each roster envelope stand in for the snapshot stamp the roster view should serve; activity_reason.task_id on three seats is filled from the in-progress or rework task each owns in tasks.json, which the roster view serves as null.",
+    "note": "Illustrative values for the showcase, not served by the capture. captured_at_local and captured_age_seconds on each roster envelope stand in for the snapshot stamp the roster view should serve; activity_reason.task_id on three seats is filled from the in-progress or rework task each owns in tasks.json, which the roster view serves as null. Fleet card fields on every roster row are illustrative: name_project, name_agent, name_instance and name_provider split agent_id; seconds_since_moved and since_moved_display are the envelope's captured_at_local minus last_activity_at (else last_seen_at); motion_samples are eight 15-second samples over the last two minutes, 1 when the seat moved; motion_value_state follows activity; tokens_per_minute, tokens_total and their displays are sample figures; activity_reason.task_title is the title tasks.json serves for that task_id. Seats whose activity is unknown carry null for all of these.",
     "slices": [
       "roster",
       "roster_by_project",

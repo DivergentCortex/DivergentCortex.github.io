@@ -1,7 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
-import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
-import { SelectBox } from '../../../../../foundation/frontend/src/core/components/SelectBox'
+import { AgentCard } from '../../../../../foundation/frontend/src/core/components/AgentCard'
 import type { TaskRow } from './TaskBoard'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
@@ -13,27 +12,17 @@ import { readCommandOptions } from '../data/commandOptions'
 import { showcaseCaptures, showcasePageConfig } from '../data/showcaseData'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { rosterViewKey, type AgentDetails, type OnlineRoster, type RosterViews } from '../data/rosterViews'
-import { formatCount } from '../format/count'
 import { NOT_REPORTED_TEXT, statusIconKey } from '../format/stateTone'
-import { StatusIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
 import { SnapshotStamp } from '../../../../../foundation/frontend/src/core/components/SnapshotStamp'
 import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
 
 const commandActions = showcasePageConfig.strings.fleet.actions as readonly FleetCommandAction[]
 const commandOptions = readCommandOptions(showcaseCaptures)
 
-function statusIcon(agent: AgentRow) {
-  const status = statusIconKey(agent.activity) ?? statusIconKey(agent.status)
-  return status ? <StatusIcon status={status} /> : null
-}
-
-/** The card's task line: the served task number, else the served reason text (a showcase sample already prints it above), else "Task not reported". */
-function taskLine(agent: AgentRow): string {
-  const reason = agent.activity_reason
-  if (reason?.task_id != null) return `#${reason.task_id}`
-  if (reason?.summary && reason.code !== 'showcase_sample') return reason.summary
-  return 'Task not reported'
+/** What the card face does not print, read on hover of the status: the served activity, the served reason and the last-seen time. */
+function statusTip(agent: AgentRow): string {
+  return [agent.activity ?? NOT_REPORTED_TEXT, agent.activity_reason?.summary, `last seen ${agent.last_seen_display ?? NOT_REPORTED_TEXT}`]
+    .filter(Boolean).join(' · ')
 }
 
 export interface AgentRow {
@@ -46,7 +35,22 @@ export interface AgentRow {
   model_provider: string | null
   project_path: string | null
   last_activity_tool: string | null
-  activity_reason: { code: string | null; summary: string | null; task_id: number | null } | null
+  activity_reason: { code: string | null; summary: string | null; task_id: number | null; task_title?: string | null } | null
+  /** The served parts of agent_id; the card shows each in its own place. */
+  name_project: string | null
+  name_agent: string | null
+  name_instance: string | null
+  name_provider: string | null
+  /** Served time since the seat last moved, its display text, and the band of its motion. */
+  seconds_since_moved?: number | null
+  since_moved_display?: string | null
+  motion_value_state?: string | null
+  /** One served value per 15-second sample over the last two minutes, oldest first: 1 moved, 0 still. */
+  motion_samples?: ReadonlyArray<0 | 1> | null
+  tokens_per_minute?: number | null
+  tokens_per_minute_display?: string | null
+  tokens_total?: number | null
+  tokens_total_display?: string | null
   status: string | null
   lifecycle: string | null
   runtime_presence: string | null
@@ -77,7 +81,7 @@ export interface AgentTokens {
 interface FleetBoardProps { roster: OnlineRoster; rosterViews: RosterViews; details: AgentDetails; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void; onClose: () => void }
 
 /** The roster and each agent's detail are supplied responses; the board looks one up by its key and renders it as returned. A drill-down from a project lane opens on that agent's detail. */
-export function FleetBoard({ roster, rosterViews, details, scope, initialAgent = null, onClearScope, onOpenTask, onClose }: FleetBoardProps) {
+export function FleetBoard({ roster, rosterViews, scope, initialAgent = null, onClearScope, onOpenTask, onClose }: FleetBoardProps) {
   const [agent, setAgent] = useState<AgentRow | null>(initialAgent)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [motionPaused, setMotionPaused] = useState(false)
@@ -121,18 +125,17 @@ export function FleetBoard({ roster, rosterViews, details, scope, initialAgent =
     <BalancedCardGrid>
       {group.items.map(item => {
         return <BalancedCardGridItem key={item.agent_id} size="normal">
-        <article className="cortex-fleet-card" data-selected={selected.has(item.agent_id)} data-activity={item.activity ?? undefined}>
-        <SelectBox state={selected.has(item.agent_id) ? 'staged' : 'empty'} onToggle={() => toggle(item)} labels={{ empty: 'Select ' + item.agent_id, staged: 'Select ' + item.agent_id, done: 'Select ' + item.agent_id }} />
-        <Pressable className="cortex-fleet-card__open" onClick={() => setAgent(item)}>
-          <span className="cortex-fleet-card__head"><span className="cortex-fleet-card__name"><ProviderName provider={item.model_provider}>{item.display_name ?? item.agent_id}</ProviderName></span><span className="cortex-fleet-card__status">{statusIcon(item)} {item.activity ?? NOT_REPORTED_TEXT}</span></span>
-          {item.activity_reason?.code === 'showcase_sample' && <span className="cortex-fleet-detail__indicator">{item.activity_reason.summary}</span>}
-          <span className="cortex-fleet-card__identity-icons"><span className="cortex-fleet-card__identity" data-role={item.role ?? undefined}>{item.role ?? NOT_REPORTED_TEXT}</span></span>
-          <span className="cortex-fleet-card__tasks"><span className="cortex-fleet-card__task-ref">{taskLine(item)}</span></span>
-          <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Last seen</span><span>{item.last_seen_display ?? NOT_REPORTED_TEXT}</span></span>
-          {details[item.agent_id]?.tokens && <span className="cortex-fleet-card__stats"><span className="cortex-fleet-card__activity-label">Assigned tokens</span><span>{formatCount(details[item.agent_id].tokens?.assigned_total_tokens_observed_sum ?? null) ?? NOT_REPORTED_TEXT}</span></span>}
-          {item.context_used_percent != null && <span className="cortex-fleet-card__context"><Meter label={`Context used ${item.context_used_percent}%`} percent={item.context_used_percent} valueState={servedValueState(item.context_used_percent_value_state)} /><span>{item.context_used_percent}%</span></span>}
-        </Pressable>
-        </article>
+        <AgentCard
+          name={item} provider={item.model_provider} role={item.role} activity={item.activity}
+          status={statusIconKey(item.activity) ?? statusIconKey(item.status)}
+          sinceMoved={item.since_moved_display ?? null} motionState={servedValueState(item.motion_value_state)}
+          statusTip={statusTip(item)}
+          motion={item.motion_samples ?? null} motionLabel="Motion over the last two minutes, one bar per 15-second sample"
+          tokensRate={item.tokens_per_minute_display ?? null} tokensTotal={item.tokens_total_display ?? null}
+          task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, title: item.activity_reason.task_title ?? null } : null}
+          footer={item.context_used_percent != null ? <span className="cortex-fleet-card__context"><Meter label={`Context used ${item.context_used_percent}%`} percent={item.context_used_percent} valueState={servedValueState(item.context_used_percent_value_state)} /><span>{item.context_used_percent}%</span></span> : undefined}
+          selected={selected.has(item.agent_id)} onToggle={() => toggle(item)} onOpen={() => setAgent(item)}
+        />
       </BalancedCardGridItem>})}
     </BalancedCardGrid>
     </section>)}
