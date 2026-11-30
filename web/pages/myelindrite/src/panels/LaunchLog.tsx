@@ -1,4 +1,5 @@
 import { launcher } from '../data/launcherData'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { FORMAT } from '../format/format'
 import { logState, termTone } from '../launcher/runView'
 import type { LaunchRun } from '../data/types'
@@ -11,7 +12,7 @@ export function LaunchLog({ run, height, label, showEmpty = false, action }: Lau
     <section className="cortex-terminal" aria-label={label} style={{ '--terminal-height': height } as React.CSSProperties}>
       <div className="cortex-terminal__bar">
         <span className="cortex-nowrap">{run ? run.log_file : launcher.log_file_today}</span>
-        <span className={'cortex-badge cortex-tone--' + termTone(run)}>{logState(run)}</span>
+        <RecessedWell tone={termTone(run)}>{logState(run)}</RecessedWell>
         {action}
       </div>
       <div className="cortex-terminal__body">

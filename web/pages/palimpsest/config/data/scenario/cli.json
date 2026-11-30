@@ -1,0 +1,77 @@
+{
+  "route": "cli",
+  "capture": {
+    "run": "20261129T201732Z",
+    "api": null,
+    "illustrative": true,
+    "note": "Hand-edited illustrative data: the *_value_state bands are not served by a view yet.",
+    "copied_from": "config/cli.json"
+  },
+  "views": {
+    "rate-limits-live": {
+      "query": {
+        "source": "claude"
+      },
+      "response": {
+        "service_version": "2026.11.29.1212",
+        "ok": true,
+        "rows": [
+          {
+            "session_id": "53de9562-c436-4698-8815-3c2f2796cea3",
+            "sampled_at": "2026-11-29T19:22:19.360Z",
+            "sampled_at_local": "2026-11-29 11:22:19",
+            "sampled_age_seconds": 3349,
+            "five_hour_used_percentage": 100,
+            "five_hour_resets_at": "2026-11-29T20:30:00.000Z",
+            "five_hour_resets_at_local": "2026-11-29 12:30:00",
+            "seven_day_used_percentage": 11,
+            "seven_day_resets_at": "2026-12-06T07:00:00.000Z",
+            "seven_day_resets_at_local": "2026-12-05 23:00:00",
+            "five_hour_value_state": "critical",
+            "seven_day_value_state": "good"
+          }
+        ],
+        "returned": 1,
+        "available": 1,
+        "offset": 0,
+        "complete": true,
+        "next_offset": null
+      },
+      "captures": [
+        {
+          "query": {
+            "source": "codex"
+          },
+          "response": {
+            "service_version": "2026.11.29.1212",
+            "ok": true,
+            "rows": [
+              {
+                "session_id": "01a228e8-4e7f-7991-a299-b653c4d5aacf",
+                "sampled_at": "2026-11-29T20:16:11.558Z",
+                "sampled_at_local": "2026-11-29 12:16:11",
+                "sampled_age_seconds": 117,
+                "rate_limit_plan_type": "prolite",
+                "rate_limit_primary_used_percent": 66,
+                "rate_limit_primary_window_minutes": 10080,
+                "rate_limit_primary_resets_at": "2026-12-04T23:58:08.000Z",
+                "rate_limit_primary_resets_at_local": "2026-12-04 15:58:08",
+                "rate_limit_secondary_used_percent": null,
+                "rate_limit_secondary_window_minutes": null,
+                "rate_limit_secondary_resets_at": null,
+                "rate_limit_secondary_resets_at_local": null,
+                "rate_limit_primary_value_state": "good",
+                "rate_limit_secondary_value_state": "missing"
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "offset": 0,
+            "complete": true,
+            "next_offset": null
+          }
+        }
+      ]
+    }
+  }
+}

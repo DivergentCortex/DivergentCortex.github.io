@@ -591,18 +591,15 @@
   },
   "roadmap_facts": {
     "title": "Progress and approval",
-    "status": "unserved in capture",
-    "tone": "warning",
+    "status": "captured post_api",
     "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "Resolved share, blocker count, tasks in review and whether approval is pending.",
-    "read": "These will appear per project once the read is captured.",
-    "filters": "Not captured.",
+    "read": "One project at a time, the counts exactly as the roadmap read serves them.",
+    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
     "formula": "The SQL view computes every count and share.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "The running service refuses view=roadmap with a 400."
-    ],
+    "freshness": "Captured in run {run}.",
+    "caveats": [],
     "fields": [
       {
         "name": "resolved_pct",
@@ -620,19 +617,19 @@
         "name": "approval_required",
         "meaning": "Whether approval is pending."
       }
-    ]
+    ],
+    "capture": "projects"
   },
   "roadmap_milestones": {
     "title": "Milestones",
-    "status": "unserved in capture",
-    "tone": "warning",
+    "status": "captured post_api",
     "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "Each named milestone and how many of its tasks are resolved.",
-    "read": "A milestone row opens its tasks when rows are served.",
-    "filters": "Not captured.",
+    "read": "The milestones the roadmap read serves for the chosen project; an empty list says it serves none.",
+    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
     "formula": "The SQL view groups tasks by milestone.",
-    "freshness": "Not captured.",
+    "freshness": "Captured in run {run}.",
     "caveats": [
       "No milestone is captured."
     ],
@@ -641,7 +638,8 @@
         "name": "milestones",
         "meaning": "Milestone name with total_tasks, resolved_tasks and resolved_pct."
       }
-    ]
+    ],
+    "capture": "projects"
   },
   "roadmap_blocking": {
     "title": "Blocking forward movement",
@@ -669,15 +667,14 @@
   },
   "roadmap_next": {
     "title": "Next steps",
-    "status": "unserved in capture",
-    "tone": "warning",
+    "status": "captured post_api",
     "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "The work in hand for each project.",
-    "read": "Each task row opens the task when rows are served.",
-    "filters": "Not captured.",
+    "read": "The current_work rows the roadmap read serves for the chosen project.",
+    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
     "formula": "No calculation on the page.",
-    "freshness": "Not captured.",
+    "freshness": "Captured in run {run}.",
     "caveats": [
       "There is no served assign action, so no assign control is shown."
     ],
@@ -686,7 +683,8 @@
         "name": "current_work",
         "meaning": "Tasks the view lists as current work."
       }
-    ]
+    ],
+    "capture": "projects"
   },
   "roadmap_decisions": {
     "title": "Recent decisions",
@@ -881,7 +879,7 @@
     "sql_view": "not reported",
     "shows": "Each project's served switches: auto sync, auto wait, review dispatch, documentation dispatch and the review quota override.",
     "read": "One row per project; each well is one served switch, on or off.",
-    "filters": "Capture file config/data/post_api/projects.json, key settings_by_project.<project_path>.",
+    "filters": "Capture file config/data/post_api/projects.json: each settings view holds one read per captured project.",
     "formula": "No calculation on the page.",
     "freshness": "Captured in run {run}.",
     "caveats": [
@@ -1277,15 +1275,14 @@
   },
   "research_list": {
     "title": "Research records",
-    "status": "unserved in capture",
-    "tone": "warning",
+    "status": "captured post_api",
     "route": "GET /api/synapse/research?view=search&project_path=<project_path>",
     "sql_view": "v_research_current",
     "shows": "Research records, newest first, independent of task review and status.",
-    "read": "Each row is one record; view=detail with its research_id returns the body.",
-    "filters": "One registered project per request. Needs an operator session.",
+    "read": "Each row is one record as the search read serves it; view=detail is not captured, so a record does not open.",
+    "filters": "Capture file config/data/post_api/research.json, view search: one read per captured project. Choose the project at the top of the card.",
     "formula": "No calculation; returned, available and complete come from the server.",
-    "freshness": "Not captured.",
+    "freshness": "Captured in run {run}.",
     "caveats": [
       "The read is per project; the pop-out is fleet-wide and no fleet-wide research read exists."
     ],
@@ -1322,7 +1319,8 @@
         "name": "complete",
         "meaning": "True when all of them are in this response."
       }
-    ]
+    ],
+    "capture": "research"
   },
   "fleet_detail_thread": {
     "title": "Recent thread activity",

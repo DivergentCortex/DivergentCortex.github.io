@@ -53,6 +53,9 @@ export interface TaskListResponse {
   page: number
   page_size: number
   total: number
+  returned?: number
+  available?: number
+  complete?: boolean
 }
 
 export interface TaskListRequest {
@@ -70,10 +73,11 @@ export interface TaskAttentionResponse {
 
 export interface TaskBoardLaneTotal { board_lane: string; task_count: number }
 
+/** `tasks?view=board`: one served row per board lane, with its task count. */
 export interface TaskMatrixResponse {
   ok: boolean
   project_path: string
-  board_lane_totals: TaskBoardLaneTotal[]
+  items: TaskBoardLaneTotal[]
 }
 
 export interface TaskFilterOptionsResponse {
@@ -154,7 +158,7 @@ export interface TaskDetailResponse {
   task: TaskRow
   accountability: TaskAccountability | null
   status_history: { status_history: StatusHistoryRow[] } | null
-  ledger_bundle: { current_revision: string | null; effective_specification: EffectiveSpecification | null; ledger: LedgerEntry[]; ledger_views: Record<string, LedgerEntry[]> } | null
+  ledger_bundle: { current_revision: string | null; effective_specification: EffectiveSpecification | null; ledger: LedgerEntry[]; ledger_views?: Record<string, LedgerEntry[]> } | null
   reviews: { reviews: TaskReview[] } | null
 }
 
@@ -166,9 +170,10 @@ export interface AgentPerformanceRow {
   tasks_completed: number | null
   reviewed_completed_tasks: number | null
   first_pass_tasks: number | null
-  first_pass_rate_pct: string | null
+  first_pass_rate_pct: number | string | null
+  first_pass_rate_pct_state?: string | null
   rework_rounds: number | null
-  avg_review_iterations: string | null
+  avg_review_iterations: number | string | null
   avg_completion_time: string | null
 }
 

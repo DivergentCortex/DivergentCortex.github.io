@@ -1,9 +1,30 @@
 # Changelog
 
+## [2026.11.30.1333] - Synapse reads the new capture route files
+
+Synapse reads the new capture route files
+
+The Synapse page now loads its route files from web/pages/synapse/config/data/post_api (projects, agents, fleet, tasks, sessions, thread, research) once before it renders, and every board answers from them through the Foundation read switch, exactly as served. The old bundled fixtures and slices.ts are gone, so synapse.js drops to about 0.8 MB.
+
+- Watch board: project strip from projects?view=list with each project's roster group counts; the stream reads thread messages all_projects; topics read the all-projects topics read.
+- Fleet: online roster, each project's roster, seat tokens and readiness by agent_id; lanes read each project's roster.
+- Tasks: a project choice; list, status pages, board lanes, attention, filters, lanes and efficiency per project; task detail joins the captured detail, accountability, status history, ledger and reviews reads for that task.
+- Settings, System health and services, Roadmap (progress, milestones, blocking items, next steps) and the research tab read their captured views.
+- Foundation captureSource: loadRoute returns a whole route file; an exact answer wins over a not_captured listing, and a per-project not_captured key gives that project its reason.
+
+Still unserved, because the capture holds no read: the active-project list, activity-filtered rosters, command options, task search, an all-projects task list, ledger filter views, deferred tasks, research detail, and the global advisor reads.
+
+## [2026.11.30.1332] - Read switch for capture route files
+
+Read switch for capture route files
+
+Foundation gains readView(route, view, params) in foundation/frontend/src/core/data/captureSource.ts: it fetches a route file the first time a view of it is needed, walks views.<view> (the primary read, captures[], and any keyed map such as by_task_id or all_projects) and returns the response whose query equals the parameters exactly. No exact match, or a view listed in not_captured, returns a not captured result with its reason, never a lookalike answer. One source setting per page in config/paths.json (capture_source: json, api or scenario, with a per-route override and a base for each). useCaptureView gives pages a loading state. Palimpsest's illustrative failure and partial examples are copied into config/data/scenario/ in the route-and-view shape and marked illustrative; config/ is unchanged. Synapse help panels fill {run} from each file's capture.run. Tests: foundation/frontend/tests/data/captureSource.test.ts. No page reader moved yet.
+
 ## [2026.11.30.1331] - Give RecessedWell one canonical entry
+
 Give RecessedWell one canonical entry
 
-The descriptive-chip rule under Core standards, the ledger valueState contract under Ledger and value states, and the no-page-local-well rule under A14 all governed the same component without naming it or pointing at each other. Components now carries a single RecessedWell entry stating both modes plainly: plain or tone (always recessed, for descriptive text) and valueState (recessed, raised or hollow by served state, for judged ledger numbers), with the surface taxonomy named as a separate, unrelated concept. The three original sections each gain a one-line pointer back to it.
+The descriptive-chip rule under Core standards, the ledger valueState contract under Ledger and value states, and the no-page-local-well rule under A14 all governed the same component without naming it or pointing at each other. Components now carries a single RecessedWell entry stating both modes plainly: plain or tone (always recessed, for descriptive text) and valueState (recessed, raised or hollow by served state, for judged ledger numbers), with the surface taxonomy named as a separate, unrelated concept. The three original sections each gain a one-line pointer back to it.>>>>>>> origin/claude/picker-polish
 
 ## [2026.11.30.1330] - Synapse reads the route/views captures directly
 

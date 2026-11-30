@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { RecessedWell } from './RecessedWell'
 import { fieldLabel, isRelabelled } from '../data/fieldLabels'
 import { Button } from './Button'
 import { useModalLayer } from './useModalLayer'
@@ -91,7 +92,7 @@ function recordColumns(rows: readonly SourceRecord[]): string[] {
 
 /** A served value as a formatted element: a scalar as mono text, a list of scalars as chips, a list of records as a small table, a record as name and value pairs. */
 function ServedValue({ value, label, notReported }: { value: SourceValue; label: string; notReported: string }) {
-  if (value === null) return <span className="cortex-tag cortex-source__missing" data-state="missing">{notReported}</span>
+  if (value === null) return <RecessedWell className="cortex-source__missing">{notReported}</RecessedWell>
   if (isScalar(value)) return <code className="cortex-source__value">{String(value)}</code>
   if (Array.isArray(value)) {
     const items = value as readonly SourceValue[]
@@ -149,7 +150,7 @@ function RequestLine({ text }: { text: string }) {
   if (!parts) return <code className="cortex-code cortex-source__code cortex-source__request">{text}</code>
   return (
     <code className="cortex-code cortex-source__code cortex-source__request">
-      <span className="cortex-tag cortex-source__verb" data-tone="frost">{parts[1]}</span>
+      <RecessedWell tone="frost" className="cortex-source__verb">{parts[1]}</RecessedWell>
       <span className="cortex-source__path">{parts[2]}</span>
     </code>
   )
@@ -173,7 +174,7 @@ export function SourceDialog(props: SourceDialogProps) {
         <header className="cortex-source__head">
           <div className="cortex-source__title-group">
             <h2 className="cortex-source__title" id={`${id}-title`}>{title}</h2>
-            {tag && <span className="cortex-tag" data-tone={tag.tone}>{tag.label}</span>}
+            {tag && <RecessedWell tone={tag.tone}>{tag.label}</RecessedWell>}
           </div>
           <Button variant="quiet" size="small" onClick={onClose}>{labels.close}</Button>
         </header>
@@ -203,7 +204,7 @@ export function SourceDialog(props: SourceDialogProps) {
                   <tbody>
                     {fields.map(field => (
                       <tr key={field.name}>
-                        <td data-cell="field">{isRelabelled(field.name) && <span className="cortex-source__label-name">{fieldLabel(field.name)}</span>}<span className="cortex-badge cortex-tone--violet cortex-source__name">{field.name}</span></td>
+                        <td data-cell="field">{isRelabelled(field.name) && <span className="cortex-source__label-name">{fieldLabel(field.name)}</span>}<RecessedWell tone="violet" className="cortex-source__name">{field.name}</RecessedWell></td>
                         <td data-cell="meaning" className="cortex-source__meaning">{field.meaning}</td>
                         {served && (
                           <td data-cell="value">
@@ -219,13 +220,13 @@ export function SourceDialog(props: SourceDialogProps) {
             <aside className="cortex-source__rail" aria-label={labels.request}>
               <section>
                 <h3 className="cortex-source__label">{labels.request}</h3>
-                {request ? <RequestLine text={request} /> : <span className="cortex-tag cortex-source__missing" data-state="missing">{notReported}</span>}
+                {request ? <RequestLine text={request} /> : <RecessedWell className="cortex-source__missing">{notReported}</RecessedWell>}
               </section>
               <section>
                 <h3 className="cortex-source__label">{labels.sqlView}</h3>
                 {sqlView
                   ? <code className="cortex-code cortex-source__code cortex-source__view">{sqlView}</code>
-                  : <span className="cortex-tag cortex-source__missing" data-state="missing">{notReported}</span>}
+                  : <RecessedWell className="cortex-source__missing">{notReported}</RecessedWell>}
               </section>
               <section>
                 <h3 className="cortex-source__label">{labels.filters}</h3>
@@ -233,7 +234,7 @@ export function SourceDialog(props: SourceDialogProps) {
               </section>
               <section>
                 <h3 className="cortex-source__label">{labels.freshness}</h3>
-                <span className="cortex-tag cortex-source__status" data-tone="frost">{freshness}</span>
+                <RecessedWell tone="frost" className="cortex-source__status">{freshness}</RecessedWell>
               </section>
             </aside>
           </div>

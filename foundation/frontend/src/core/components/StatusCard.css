@@ -34,18 +34,6 @@
   gap: var(--cortex-space-sm);
 }
 
-.status-card__state {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cortex-space-xs);
-  padding: var(--cortex-space-xs) var(--cortex-space-sm);
-  border-radius: var(--cortex-radius-pill);
-  background: var(--status-chip-bg);
-  color: var(--status-chip-fg);
-  font-family: var(--cortex-font-mono);
-  font-size: var(--cortex-text-label);
-}
-
 /* A shape per state so the state survives greyscale and colour-blind reading. */
 .status-card__state::before {
   content: '';
@@ -120,7 +108,7 @@
 .cortex-agent-tile__name { overflow-wrap: break-word; grid-area: name; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-text-primary); }
 .cortex-agent-tile__meta { overflow-wrap: break-word; grid-area: meta; min-width: 0; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-agent-tile__status { grid-area: status; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); justify-self: end; font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); color: var(--light, var(--cortex-steel)); white-space: nowrap; }
-.cortex-agent-tile .cortex-badge { grid-area: badge; }
+.cortex-agent-tile > .cortex-metric-pill { grid-area: badge; }
 .cortex-agent-tile__light { --light: var(--cortex-steel); display: inline-block; flex: none; width: var(--cortex-space-sm); height: var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); background: var(--light); box-shadow: 0 0 var(--cortex-glow-compact) color-mix(in srgb, var(--light) 70%, transparent); }
 .cortex-agent-tile[data-status='working'], .cortex-agent-tile__light[data-status='working'] { --light: var(--cortex-status-ok); }
 .cortex-agent-tile[data-status='reviewing'] { --light: var(--cortex-data-frost); }

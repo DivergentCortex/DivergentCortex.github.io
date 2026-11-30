@@ -1,3 +1,4 @@
+import type { WellTone } from '@/core/components/RecessedWell'
 /** Field names are the endpoint column names, unchanged. */
 export interface SeatRow {
   seat_id: string
@@ -103,7 +104,7 @@ export interface LaunchRun {
   launch_title: string
   launch_log_label: string
   launch_term_label: string
-  launch_tone: string
+  launch_tone: WellTone
   launch_has_error: boolean
   stages: StageRow[]
   log_file: string
@@ -140,7 +141,7 @@ export interface AgentConfig { persona?: string; name?: string; plugin?: string 
 export interface CardHelp {
   title: string
   status: string
-  tag: { label: string; tone: string }
+  tag: { label: string; tone: WellTone }
   shows: string
   read: string
   route: string | null

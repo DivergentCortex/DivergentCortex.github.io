@@ -45,7 +45,7 @@ interface TaskDetailsProps {
 /** The task's served fields; editing the lane and milestone is a showcase action that creates no revision. */
 export function TaskDetails({ task, onSaveMeta }: TaskDetailsProps) {
   const [draft, setDraft] = useState<{ lane: string; milestone: string } | null>(null)
-  const lanes = readTaskLanes().lanes
+  const lanes = readTaskLanes(task.project_path)?.lanes ?? []
   const laneChoices = task.lane && !lanes.includes(task.lane) ? [task.lane, ...lanes] : lanes
   return <section aria-label="Details" className="cortex-task-board__panel">
     <div className="cortex-task-view__section-bar">

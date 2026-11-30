@@ -5,7 +5,6 @@
 }
 .cortex-data-board-row.cortex-row:hover { box-shadow: inset var(--cortex-stripe) 0 0 var(--row-hue), var(--cortex-control-depth-hover), 0 0 var(--cortex-space-md) color-mix(in srgb, var(--row-hue) 18%, transparent); }
 .cortex-data-board-row.cortex-row[data-selected="true"] { box-shadow: inset var(--cortex-stripe) 0 0 var(--row-hue), inset 0 0 0 var(--cortex-hairline) var(--cortex-threshold-bloom), var(--cortex-control-depth); }
-.cortex-data-board-row .cortex-tag { border-radius: var(--cortex-radius-sm); box-shadow: var(--cortex-panel-well); }
 
 /* Fleet cards retain the original compact hierarchy. */
 .cortex-fleet-card { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); padding: 10px 12px; border-radius: var(--cortex-radius-md); background: var(--fleet-card-bg); box-shadow: var(--fleet-card-shadow); }
@@ -92,9 +91,10 @@
 @media (prefers-reduced-motion: reduce) { .cortex-skill-delivery__marker { animation: none !important; } }
 
 /* Project status cards combine thread scope and per-project agent states. */
-.cortex-watch-projects { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-sm); padding: 12px 20px 14px; }
-.cortex-watch-projects__list { display: flex; align-items: stretch; gap: var(--cortex-space-sm); max-width: 100%; overflow-x: auto; padding: var(--cortex-space-xs); }
-.cortex-watch-project { display: flex; flex: 0 0 12rem; flex-direction: column; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth), inset var(--cortex-stripe) 0 0 var(--project-color); }
+.cortex-watch-projects { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: var(--cortex-space-sm); padding: 12px 20px 14px; }
+.cortex-watch-projects__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); align-items: start; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs); }
+.cortex-watch-projects__list > .cortex-button { justify-self: start; }
+.cortex-watch-project { display: flex; min-width: 0; flex-direction: column; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth), inset var(--cortex-stripe) 0 0 var(--project-color); }
 .cortex-watch-project[data-selected="true"] { box-shadow: var(--cortex-control-bevel), 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--project-color) 40%, transparent), inset var(--cortex-stripe) 0 0 var(--project-color); }
 .cortex-watch-project__select { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; width: 100%; padding: var(--cortex-space-xs); border: 0; background: transparent; color: var(--cortex-text-primary); cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); text-align: left; }
 .cortex-watch-project__select:focus-visible, .cortex-watch-project__state:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-bloom); outline-offset: var(--cortex-hairline); }
@@ -107,9 +107,16 @@
 .cortex-watch-project__state[data-tone="ok"] { color: var(--cortex-status-ok); }
 .cortex-watch-project__state[data-tone="warning"] { color: var(--cortex-status-warning); }
 .cortex-watch-project__state-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cortex-watch-project__agents { display: flex; flex-wrap: wrap; gap: var(--cortex-hairline); margin: 0; padding: 0; list-style: none; }
+.cortex-watch-project__agents > li { min-width: 0; max-width: 100%; }
+.cortex-watch-project__agent { display: flex; align-items: center; gap: var(--cortex-hairline); max-inline-size: 100%; min-width: 0; padding: 2px var(--cortex-space-xs); border: 0; background: transparent; color: var(--cortex-steel-bright); cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); text-align: left; }
+.cortex-watch-project__agent:hover { background: var(--cortex-void); }
+.cortex-watch-project__agent:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-bloom); outline-offset: var(--cortex-hairline); }
+.cortex-watch-project__agent .cortex-provider-name { min-width: 0; }
+.cortex-watch-project__agent .cortex-provider-name__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cortex-watch-stat__icon { inline-size: 18px; block-size: 18px; flex: none; }
 .cortex-watch-stat__number { font-variant-numeric: tabular-nums; }
-.cortex-watch-overview__scope { display: inline-flex; align-items: center; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-sm); color: var(--cortex-text-primary); background: var(--cortex-void); box-shadow: var(--cortex-panel-well), 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--cortex-threshold-luminous) 22%, transparent); font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-watch-overview__scope { display: inline-flex; align-self: flex-start; align-items: center; gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-sm); color: var(--cortex-text-primary); background: var(--cortex-void); box-shadow: var(--cortex-panel-well), 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--cortex-threshold-luminous) 22%, transparent); font: var(--cortex-text-label) var(--cortex-font-mono); }
 .cortex-watch-overview__scope-mark { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--cortex-status-ok); box-shadow: 0 0 8px var(--cortex-status-ok); animation: cortex-watch-scope-pulse 2.4s var(--cortex-ease-breathe) infinite; }
 .cortex-watch-project__new { display: inline-block; inline-size: 7px; block-size: 7px; flex: none; border-radius: 50%; background: var(--cortex-far-sodium); box-shadow: 0 0 6px var(--cortex-far-sodium); }
 @keyframes cortex-watch-scope-pulse { 50% { opacity: .55; box-shadow: 0 0 3px var(--cortex-status-ok); } }
