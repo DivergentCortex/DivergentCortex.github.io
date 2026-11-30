@@ -120,12 +120,15 @@ export function claudeUsageTop(capture: ClaudeUsageLatestCapture | undefined): {
 }
 
 export function claudeUsageNums(capture: ClaudeUsageLatestCapture | undefined): Array<{ label: string; value: string; color: string; stripe: string }> {
-  return claudeUsageItemRows(capture)
-    .slice(0, 3)
-    .map((row, index) => ({
-      label: row.member_name,
-      value: formatSharePercent(row.percent),
-      color: T.text,
-      stripe: PAL[index % PAL.length],
-    }))
+  const rows = claudeUsageItemRows(capture)
+  const shown = rows.slice(0, 3).map((row, index) => ({
+    label: row.member_name,
+    value: formatSharePercent(row.percent),
+    color: T.text,
+    stripe: PAL[index % PAL.length],
+  }))
+  // The card lists the first three served rows; when more were served it says so, and the open view lists them all.
+  return rows.length > 3
+    ? [...shown, { label: `top 3 of ${rows.length}`, value: 'open for all', color: T.steel, stripe: 'transparent' }]
+    : shown
 }

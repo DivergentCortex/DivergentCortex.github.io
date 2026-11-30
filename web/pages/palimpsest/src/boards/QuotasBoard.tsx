@@ -93,6 +93,9 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
   )
   const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
   const codexWhamRow = providerRows.find(row => row.source === 'codex_wham_usage') ?? null
+  // The provider's other buckets whose served state is capped: the card face names them under its primary reading.
+  const cappedOthers = (primary: (typeof providerRows)[number]) =>
+    providerRows.filter(row => row.provider === primary.provider && row.is_primary_bucket !== true && row.state === 'capped')
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
 
   const live = {
@@ -137,7 +140,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           cells: [
             { t: displayLabel(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), tip: rawNameTip(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), color: T.text, align: 'left', bg: 'transparent', pad: '0' },
             { t: displayLabel(LABELS, r.source), tip: rawNameTip(LABELS, r.source), provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
-            { t: r.is_primary_bucket === true ? 'primary' : r.is_primary_bucket === false ? 'in this list' : NOT_REPORTED, color: r.is_primary_bucket === true ? T.text : T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: r.is_primary_bucket === true ? 'card face' : r.is_primary_bucket === false ? 'list only' : NOT_REPORTED, color: r.is_primary_bucket === true ? T.text : T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
             {
@@ -461,6 +464,15 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
                   reset={<RecessedWell tone="quiet" utilityIcon="session">
                     <span>{row.resets_at_local ?? NOT_REPORTED} · sampled {formatAgeMinutes(row.observation_age_minutes)}</span>
                   </RecessedWell>}
+                  secondary={cappedOthers(row).map(other => {
+                    const name = displayLabel(LABELS, other.bucket_display_name ?? other.bucket_name ?? other.bucket_key)
+                    const line = `${name} · ${other.state} · ${formatPercent(other.used_percent)} · resets ${other.resets_at_local ?? NOT_REPORTED}`
+                    return (
+                      <RecessedWell key={`${other.source ?? 's'}-${other.bucket_key ?? 'b'}`} tone="quiet" valueState={servedValueState(other.value_state)} statusIcon="attention" tooltip={rawNameTip(LABELS, other.bucket_display_name ?? other.bucket_name ?? other.bucket_key)} ariaLabel={line}>
+                        <span>{line}</span>
+                      </RecessedWell>
+                    )
+                  })}
                 />
               )
             })
