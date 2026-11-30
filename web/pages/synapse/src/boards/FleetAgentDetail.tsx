@@ -17,7 +17,7 @@ import {
   surfaceTone,
 } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedState } from '../states/UnservedState'
+import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 import type { TaskRow } from './TaskBoard'
@@ -99,7 +99,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
       <div className="cortex-agent-detail">
         <DetailTrail onBack={onBack} help={<CardHelpButton entryKey="fleet_detail_overview" />} />
         <Card title={agent_id}>
-          <UnservedState>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</UnservedState>
+          <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</UnservedNotice>
         </Card>
       </div>
     )
@@ -256,7 +256,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <BalancedCardGridItem><ValueRow label="Active work seconds" value={formatCount(tokens.active_work_seconds ?? null)} kind="violet" utilityIcon="history" /></BalancedCardGridItem>
           </BalancedCardGrid>
         ) : (
-          <UnservedState>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</UnservedState>
+          <UnservedNotice>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</UnservedNotice>
         )}
       </Card>
 
@@ -289,7 +289,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
               )}
             </div>
           ) : (
-            <UnservedState>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</UnservedState>
+            <UnservedNotice>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</UnservedNotice>
           )}
         </Card>
         </BalancedCardGridItem>
@@ -299,7 +299,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="thread" title="Recent thread activity" />}
           actions={<CardHelpButton entryKey="fleet_detail_thread" />}
         >
-          <UnservedState>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</UnservedState>
+          <UnservedNotice>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</UnservedNotice>
         </Card>
         </BalancedCardGridItem>
       </BalancedCardGrid>

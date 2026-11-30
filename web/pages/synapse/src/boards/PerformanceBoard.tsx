@@ -9,7 +9,7 @@ import { formatDuration } from '../format/duration'
 import { NOT_REPORTED_TEXT, bandTone } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { leaderboardColumns, performanceCards } from '../icons/glyphs'
-import { UnservedState } from '../states/UnservedState'
+import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
 
 interface Score {
@@ -50,7 +50,7 @@ function SummaryCard({ card }: { card: (typeof performanceCards)[number] }) {
       <span className="cortex-perf__name"><UtilityIcon name={card.utility} size={16} /><span>{card.label}</span></span>
       <CardHelpButton entryKey={card.help} />
     </div>
-    <UnservedState>not served</UnservedState>
+    <UnservedNotice>not served</UnservedNotice>
   </article>
 }
 
@@ -93,7 +93,7 @@ export function PerformanceBoard() {
     <section className="status-card-grid cortex-popout__fixed" aria-label="Fleet summary">
       {performanceCards.map(renderCard)}
     </section>
-    <UnservedState>UNSERVED: GET /api/synapse/agents?view=scoreboard-summary serves these five figures. It needs an operator session and is not captured.</UnservedState>
+    <UnservedNotice>UNSERVED: GET /api/synapse/agents?view=scoreboard-summary serves these five figures. It needs an operator session and is not captured.</UnservedNotice>
     <div className="cortex-popout__section-head">
       <span className="cortex-perf__name"><UtilityIcon name="builder" size={16} /><h3 className="cortex-popout__section-title">Leaderboard</h3></span>
       <RecessedWell tone="violet">{scoreboard.returned} of {scoreboard.available} · {scoreboard.complete ? 'complete' : 'partial'}</RecessedWell>

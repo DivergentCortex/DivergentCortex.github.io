@@ -18,6 +18,7 @@ import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd
 import { PageHeader } from '@/core/components/PageHeader'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
+import { UnservedNotice } from '@/core/components/UnservedNotice'
 import type {
   AgentActivityByAgentRow,
   BlockCompositionRow,
@@ -42,6 +43,7 @@ import type {
 
 interface ShowcaseCardMeta {
   status?: string
+  route?: string
   wired?: boolean
 }
 
@@ -51,9 +53,16 @@ const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, str
 const emptyDayModels: Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>> = {}
 
 function isExampleCard(id: string): boolean {
-  if (['trend', 'daily', 'costProv', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'claudeUsage', 'projects', 'cost', 'tokens', 'events', 'cache'].includes(id)) return false
+  if (['trend', 'daily', 'costProv', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'claudeUsage', 'projects'].includes(id)) return false
   const entry = showcaseCards[id]
   return Boolean(entry && (entry.status === 'proposed' || entry.wired === false))
+}
+
+/** The card-face line for a card whose route has no view yet: the route it waits on and why its figures are samples. */
+function proposedLine(id: string): string | null {
+  const entry = showcaseCards[id]
+  if (!entry || entry.status !== 'proposed') return null
+  return `PROPOSED: ${entry.route ?? 'its route'} has no view yet, so these figures are example data built from usage-daily rows.`
 }
 
 function exampleReason(id: string): string {
@@ -647,7 +656,9 @@ export function UsageArea({
         {heads.map(h => (
           <BalancedCardGridItem key={h.id} size="compact">
             <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
-              {h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
+              {proposedLine(h.id)
+                ? <DataCardEvidenceRow><UnservedNotice tooltip={wellTips.kpi_example}>{proposedLine(h.id)}</UnservedNotice></DataCardEvidenceRow>
+                : h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
               <DataCardReading>{h.value}</DataCardReading>
               <DataCardEvidenceRow>
                 <RecessedWell

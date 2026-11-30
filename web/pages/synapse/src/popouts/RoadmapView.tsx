@@ -6,7 +6,7 @@ import { Card } from '../../../../../foundation/frontend/src/core/components/Sur
 import { readProjectDisplayName } from '../data/postApi'
 import { NOT_REPORTED_TEXT } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedState } from '../states/UnservedState'
+import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readFleetDecisions } from './readers/fleetDecisionsReader'
 import type { FleetDecision } from './types'
@@ -66,20 +66,20 @@ export function RoadmapView() {
     <>
       <Card title="Progress and approval" actions={<CardHelpButton entryKey="roadmap_facts" />}>
         <FactStrip size="roomy">
-          {ROADMAP_FACTS.map(label => <FactWell key={label} label={label}><UnservedState>not served</UnservedState></FactWell>)}
+          {ROADMAP_FACTS.map(label => <FactWell key={label} label={label}><UnservedNotice>not served</UnservedNotice></FactWell>)}
         </FactStrip>
-        <UnservedState>UNSERVED: GET /api/synapse/projects?view=roadmap&project_path=&lt;project_path&gt; serves these per project. The running service refuses the view (400), so none is captured.</UnservedState>
+        <UnservedNotice>UNSERVED: GET /api/synapse/projects?view=roadmap&project_path=&lt;project_path&gt; serves these per project. The running service refuses the view (400), so none is captured.</UnservedNotice>
       </Card>
       <div className="cortex-popout__roadmap">
         <Card className="cortex-popout__roadmap-card" title="Milestones" actions={<CardHelpButton entryKey="roadmap_milestones" />}>
-          <UnservedState>UNSERVED: milestones from GET /api/synapse/projects?view=roadmap are not captured, so there is no milestone row to open.</UnservedState>
+          <UnservedNotice>UNSERVED: milestones from GET /api/synapse/projects?view=roadmap are not captured, so there is no milestone row to open.</UnservedNotice>
         </Card>
         <div className="cortex-popout__roadmap-column">
           <Card title="Blocking forward movement" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
-            <UnservedState>WRONG MEANING: the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</UnservedState>
+            <UnservedNotice>WRONG MEANING: the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</UnservedNotice>
           </Card>
           <Card title="Next steps" actions={<CardHelpButton entryKey="roadmap_next" />}>
-            <UnservedState>UNSERVED: current_work from GET /api/synapse/projects?view=roadmap is not captured.</UnservedState>
+            <UnservedNotice>UNSERVED: current_work from GET /api/synapse/projects?view=roadmap is not captured.</UnservedNotice>
           </Card>
         </div>
       </div>
