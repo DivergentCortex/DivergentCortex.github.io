@@ -6,7 +6,9 @@ import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { servedValueState, valueStateInk } from '@/core/components/StateValue'
-import { DataCardEvidenceRow, DataCardReadingRow } from '@/core/components/DataCardRows'
+import { DataCardEvidenceRow, DataCardNote, DataCardReadingRow } from '@/core/components/DataCardRows'
+import { SegmentedButtons } from '@/core/components/SegmentedButtons'
+import { displayLabel, type LabelMap } from '@/core/format/labels'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
@@ -29,6 +31,7 @@ import type {
   SweepSummaryRow,
   TileItem,
   UsageDailyStateRow,
+  ImportRunRow,
 } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -53,6 +56,7 @@ interface AuditCard {
   spec: ChartOrModalSpec
 }
 
+const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 const NO_AUDIT_ROUTE = 'No post_api audit route provides this breakdown yet.'
 
 /** An envelope's rows, or none when the slice was not captured. */
@@ -101,6 +105,16 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   const titleEnvelope = apiData['audit-title-coverage'] as CaptureEnvelope<AuditTitleCoverageRow> | undefined
   const subagentEnvelope = apiData['audit-subagent-metadata'] as CaptureEnvelope<AuditSubagentRow> | undefined
   const adapterEngine = adapterRows[0]
+  // Served lifecycle decides which section a source sits in: active adapters, or retired ones under Legacy imports.
+  const activeAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state !== 'legacy'), [adapterRows])
+  const legacyAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state === 'legacy'), [adapterRows])
+  const titleRowsAll = useMemo(() => envelopeRows(titleEnvelope), [titleEnvelope])
+  const titleBySource = useMemo(() => new Map(titleRowsAll.map(r => [r.source ?? '', r])), [titleRowsAll])
+  const importEnvelope = apiData['import-runs'] as CaptureEnvelope<ImportRunRow> | undefined
+  const importRows = useMemo(() => envelopeRows(importEnvelope), [importEnvelope])
+  const importable = useMemo(() => importRows.filter(r => r.supports_on_demand_import === true), [importRows])
+  const [importSource, setImportSource] = useState<string | null>(null)
+  const importRow = importable.find(r => r.source === importSource) ?? importable[0] ?? null
 
   const opsTiles = useMemo<TileItem[]>(() => {
     const collectorSpec: ChartOrModalSpec = {
@@ -472,9 +486,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'titles',
         title: 'Title coverage',
         reading: titleEnvelope?.available != null ? formatCount(titleEnvelope.available) : NOT_REPORTED,
-        note: titleEnvelope ? 'corpus sources' : 'title coverage not captured',
+        note: titleEnvelope ? 'corpus sources · retired ones under Legacy imports' : 'title coverage not captured',
         // Every served source, so sources with no titles are flagged too. Counts are api.audit_title_coverage's own; Archive fallback names never enter them.
-        facts: titleRows.map(r => ({
+        facts: titleRows.filter(r => r.lifecycle_state !== 'legacy').map(r => ({
           text: r.source_supplies_titles === false
             ? `${r.source ?? NOT_REPORTED} · titles not served${r.conversations != null ? ` · ${formatCount(r.conversations)} conversations` : ''}`
             : `${r.source ?? NOT_REPORTED} · ${formatCount(r.untitled_conversations)} untitled of ${formatCount(r.conversations)}`,
@@ -637,7 +651,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         </>}
       >
         <BalancedCardGrid>
-          {adapterRows.map(r => {
+          {activeAdapterRows.map(r => {
             const tone = r.adapter_state === 'failing' ? 'critical' : r.freshness !== 'current' ? 'warning' : 'ok'
             const pctText = r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED
             const filesText = r.files_done != null && r.files_discovered != null
@@ -675,6 +689,79 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               </BalancedCardGridItem>
             )
           })}
+        </BalancedCardGrid>
+      </PageSection>
+
+      <PageSection
+        title={strings.showcase.sections.legacy}
+        onInfo={() => onOpenSource('legacy')}
+        meta={<RecessedWell tone="quiet" utilityIcon="evidence"><span>retired one-time sources · scheduled ingest off · records stay searchable in Archive</span></RecessedWell>}
+      >
+        <BalancedCardGrid>
+          {legacyAdapterRows.map(r => {
+            const titles = titleBySource.get(r.source)
+            const titleNote = !titles
+              ? 'title coverage not reported'
+              : titles.source_supplies_titles === false
+                ? `${formatCount(titles.conversations)} conversations · source supplies no titles`
+                : `titled of ${formatCount(titles.conversations)} conversations`
+            return (
+              <BalancedCardGridItem key={r.source}>
+                <DataCard
+                  title={r.source}
+                  provider={r.source}
+                  onInfo={() => onOpenSource('legacy', { field: 'source', value: r.source })}
+                  onOpen={() => openAdapterDetail(r)}
+                >
+                  <DataCardEvidenceRow>
+                    <RecessedWell tone="quiet" statusIcon="idle"><span>{displayLabel(LABELS, r.lifecycle_state ?? NOT_REPORTED)}</span></RecessedWell>
+                    <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
+                    <RecessedWell tone="quiet" utilityIcon="dateRange"><span>last ingest {r.last_ingest_at ?? NOT_REPORTED}</span></RecessedWell>
+                  </DataCardEvidenceRow>
+                  <DataCardReadingRow>
+                    <DataCardReading valueState={servedValueState(titles?.titled_share_value_state)}>
+                      {titles?.source_supplies_titles === false ? 'no titles' : formatCount(titles?.titled_conversations)}
+                    </DataCardReading>
+                    <RecessedWell tone="quiet" utilityIcon="coverage"><span>{titleNote}</span></RecessedWell>
+                  </DataCardReadingRow>
+                </DataCard>
+              </BalancedCardGridItem>
+            )
+          })}
+          <BalancedCardGridItem key="run-import">
+            <DataCard title="Run import" onInfo={() => onOpenSource('runImport')}>
+              {importable.length > 0 && importRow ? (<>
+                <SegmentedButtons<string>
+                  label="adapter to import with"
+                  options={importable.map(r => ({ id: r.source, label: r.source, provider: r.source }))}
+                  value={importRow.source}
+                  onChange={setImportSource}
+                />
+                <DataCardEvidenceRow>
+                  <RecessedWell tone="frost" utilityIcon="dateRange"><span>last run {importRow.last_run_finished_at ?? NOT_REPORTED}</span></RecessedWell>
+                  <RecessedWell tone="quiet" valueState={servedValueState(importRow.value_state)}>
+                    <span>{displayLabel(LABELS, importRow.last_run_state ?? NOT_REPORTED)}</span>
+                  </RecessedWell>
+                  <RecessedWell tone="quiet"><span>scheduled ingest {importRow.scheduled_ingest === false ? 'off' : importRow.scheduled_ingest ? 'on' : NOT_REPORTED}</span></RecessedWell>
+                </DataCardEvidenceRow>
+                <DataCardReadingRow>
+                  <DataCardReading valueState={servedValueState(importRow.value_state)}>{formatCount(importRow.records_imported)}</DataCardReading>
+                  <RecessedWell tone="quiet" utilityIcon="evidence">
+                    <span>records imported · {formatCount(importRow.records_skipped_duplicate)} duplicates skipped · {formatCount(importRow.errors)} errors</span>
+                  </RecessedWell>
+                </DataCardReadingRow>
+                {importRow.last_error && <DataCardNote label="last error">{importRow.last_error}</DataCardNote>}
+              </>) : (
+                <RecessedWell tone="quiet" valueState="missing"><span>no adapter reports on-demand import support</span></RecessedWell>
+              )}
+              <DataCardEvidenceRow>
+                <Button variant="primary" size="small" disabled title="Not wired on this site: the showcase reads captured data and starts no imports.">
+                  Run import
+                </Button>
+                <RecessedWell tone="quiet" statusIcon="idle"><span>not wired on this site · imports start from Palimpsest itself</span></RecessedWell>
+              </DataCardEvidenceRow>
+            </DataCard>
+          </BalancedCardGridItem>
         </BalancedCardGrid>
       </PageSection>
 

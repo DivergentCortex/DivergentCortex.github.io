@@ -58,6 +58,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'health',
     'usage-daily-state',
     'adapter-status',
+    'import-runs',
     'collector-status',
     'sweeps',
     'engine-runs',

@@ -418,6 +418,8 @@ export interface AuditTitleCoverageRow {
   titled_conversations?: number | null
   untitled_conversations?: number | null
   titled_share?: string | null
+  lifecycle_state?: string | null
+  titled_share_value_state?: string | null
   newest_observed_at?: string | null
 }
 
@@ -487,6 +489,9 @@ export interface AdapterStatusRow {
   source: string
   /** The served band of percent_done: good, warning, critical or missing. */
   value_state?: string | null
+  /** Served: active, or legacy for a retired one-time source shown under Legacy imports. */
+  lifecycle_state?: string | null
+  last_ingest_at?: string | null
   kind: string
   engine_state?: string | null
   engine_run_id?: number | null
@@ -835,4 +840,21 @@ export interface TileItem {
   spec: ChartOrModalSpec
   onInfo: () => void
   onOpen: () => void
+}
+
+/** One adapter's on-demand import record (api.import_runs): what it supports and how its last run went. */
+export interface ImportRunRow {
+  source: string
+  kind?: string | null
+  lifecycle_state?: string | null
+  supports_on_demand_import?: boolean | null
+  scheduled_ingest?: boolean | null
+  last_run_started_at?: string | null
+  last_run_finished_at?: string | null
+  last_run_state?: string | null
+  records_imported?: number | null
+  records_skipped_duplicate?: number | null
+  errors?: number | null
+  last_error?: string | null
+  value_state?: string | null
 }

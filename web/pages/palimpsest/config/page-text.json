@@ -69,7 +69,8 @@
       "adapters": "Source adapters",
       "audit": "Audit",
       "alerts": "Alerts",
-      "services": "Services"
+      "services": "Services",
+      "legacy": "Legacy imports"
     },
     "flow_records": "source-to-model records",
     "daily_records": "daily lane records",
@@ -85,6 +86,11 @@
     "below_inferred": "below token-inferred gain",
     "matches_inferred": "matches token-inferred gain",
     "reference_building": "reference building",
-    "comparison_withheld": "comparison withheld"
+    "comparison_withheld": "comparison withheld",
+    "legacy": "retired",
+    "active": "active",
+    "completed": "completed",
+    "completed_with_errors": "completed with errors",
+    "retired": "retired"
   }
 }

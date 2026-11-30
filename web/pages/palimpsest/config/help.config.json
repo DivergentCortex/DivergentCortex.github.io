@@ -1046,6 +1046,103 @@
     "dbTables": "Row counts per table in the Palimpsest database."
   },
   "$showcase_cards": {
+    "legacy": {
+      "title": "Legacy imports",
+      "status": "illustrative",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status, api.audit_title_coverage",
+      "shows": "Retired one-time sources (Perplexity and the retired Cortex readers). Their records stay searchable in Archive; this section shows how many of their conversations carry titles.",
+      "read": "Retired is a neutral state, not a failure. The reading is titled conversations; the well beside it gives the total, or says the source supplies no titles.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "lifecycle_state",
+          "meaning": "active / legacy (served)"
+        },
+        {
+          "name": "last_ingest_at",
+          "meaning": "last time records came in"
+        },
+        {
+          "name": "titled_conversations",
+          "meaning": "conversations with a served title"
+        },
+        {
+          "name": "conversations",
+          "meaning": ""
+        },
+        {
+          "name": "source_supplies_titles",
+          "meaning": ""
+        }
+      ],
+      "formula": "None on this site. The views decide which sources are legacy.",
+      "filters": "lifecycle_state = legacy.",
+      "freshness": "As captured.",
+      "caveats": [
+        "lifecycle_state and titled_share_value_state are illustrative stand-ins; the backend does not serve them yet."
+      ],
+      "sql_file": "views/ops/20_operations.sql",
+      "wired": true
+    },
+    "runImport": {
+      "title": "Run import",
+      "status": "illustrative",
+      "route": "import-runs",
+      "sql_view": "api.import_runs",
+      "shows": "Adapters that support an on-demand, one-time import, with their last run, records imported, duplicates skipped and errors.",
+      "read": "Pick an adapter to see its last run. Scheduled ingest stays off for these sources; a rerun of the same export skips records already imported.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "supports_on_demand_import",
+          "meaning": ""
+        },
+        {
+          "name": "scheduled_ingest",
+          "meaning": "stays off"
+        },
+        {
+          "name": "last_run_finished_at",
+          "meaning": ""
+        },
+        {
+          "name": "last_run_state",
+          "meaning": ""
+        },
+        {
+          "name": "records_imported",
+          "meaning": ""
+        },
+        {
+          "name": "records_skipped_duplicate",
+          "meaning": "rerun of the same export"
+        },
+        {
+          "name": "errors",
+          "meaning": ""
+        },
+        {
+          "name": "last_error",
+          "meaning": ""
+        }
+      ],
+      "formula": "None on this site.",
+      "filters": "supports_on_demand_import = true.",
+      "freshness": "As captured.",
+      "caveats": [
+        "The whole import-runs route is an illustrative stand-in; the backend does not serve it yet.",
+        "Run import is not wired on this site: the showcase reads captured data and starts nothing. Imports start from Palimpsest itself."
+      ],
+      "sql_file": "",
+      "wired": false
+    },
     "range": {
       "title": "Date range",
       "status": "proposed",
