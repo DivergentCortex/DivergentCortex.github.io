@@ -7,7 +7,8 @@ import { ErrorBoundary } from '../../../../foundation/frontend/src/core/componen
 import { RadioGroup } from '../../../../foundation/frontend/src/core/components/FormControls'
 import { StatusIcon, type StatusKey } from '../../../../foundation/frontend/src/core/components/icons/VisageIcons'
 import site from '../../../config/site.json'
-import { showcaseCaptures, showcasePageConfig } from './data/showcaseData'
+import { showcasePageConfig } from './data/showcaseData'
+import { readPrimaryView } from './data/postApi'
 import type { ThreadMessage } from './threads/ThreadMessages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
@@ -19,7 +20,7 @@ import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
 import { readActiveProjects, type ProjectRow } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
-import { readAgentDetails, readOnlineRoster, readRosterViews } from './data/rosterViews'
+import { readOnlineRoster, readRosterViews } from './data/rosterViews'
 import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
@@ -36,11 +37,14 @@ import { PageHeader } from '../../../../foundation/frontend/src/core/components/
 
 /** The served group names the status icon set draws; any other served group name is shown without an icon. */
 const statusIconKeys: readonly string[] = ['attention', 'idle', 'offline']
-const roster = readOnlineRoster(showcaseCaptures)
-const rosterViews = readRosterViews(showcaseCaptures)
-const agentDetails = readAgentDetails(showcaseCaptures)
-/** The projects the service lists as active, as served; null when the capture does not carry the list. The buttons, the lanes and the composer read it. */
-const servedProjects = readActiveProjects(showcaseCaptures)
+const roster = readOnlineRoster()
+const rosterViews = readRosterViews()
+/** The captured projects, in served list order; null when the capture does not carry the project list. The buttons, the lanes and the composer read it. */
+const servedProjects = readActiveProjects()
+/** The served fleet health of the capture's primary read. */
+const health = readPrimaryView<{ health_status?: { overall?: string } }>('fleet', 'health')?.health_status?.overall
+/** The served services of the capture's primary read; null when the capture holds none. */
+const services = readPrimaryView<Parameters<typeof SystemBoard>[0]>('fleet', 'services')?.services ?? null
 const NO_PROJECTS: readonly ProjectRow[] = []
 const projects = servedProjects ?? NO_PROJECTS
 const NO_MESSAGES: readonly ThreadMessage[] = []
@@ -84,7 +88,6 @@ export function SynapseWorkspace() {
     setFleetAgent(agent)
     setModal('fleet')
   }
-  const health = (showcaseCaptures.fleet.health as { health_status?: { overall?: string } }).health_status?.overall
   const tray = <div className="cortex-tray">
     {health && <span className={'cortex-badge cortex-tone--' + (health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</span>}
     <RadioGroup segmented label="Board view" options={[{ value: 'stream', label: 'One list' }, { value: 'lanes', label: 'By project' }]} value={view} onValueChange={next => setView(next === 'lanes' ? 'lanes' : 'stream')} />
@@ -111,13 +114,13 @@ export function SynapseWorkspace() {
               <span className="cortex-watch-project__states">{project.group_counts.map(({ activity_group, count }) => <Pressable key={activity_group} className="cortex-watch-project__state" data-group={activity_group} aria-label={`${activity_group} agents in ${project.display_name}: ${count}`} title={`${activity_group} agents: ${count}`} onClick={() => openProjectFleet({ project_path: project.project_path, activity: 'all' }, null)}>{statusIconKeys.includes(activity_group) && <StatusIcon status={activity_group as StatusKey} />}<span className="cortex-watch-stat__number">{count}</span><span className="cortex-watch-project__state-label">{activity_group}</span></Pressable>)}</span>
             </div>)}
           </nav>
-          {servedProjects === null && <p className="cortex-overview__empty" role="status">The active-project list is not supplied by this capture, so no project buttons can be shown.</p>}
-          {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">The service lists no active project.</p>}
+          {servedProjects === null && <p className="cortex-overview__empty" role="status">The project list is not supplied by this capture, so no project buttons can be shown.</p>}
+          {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">The capture holds no per-project read for a listed project.</p>}
           <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{project_path === null ? 'Viewing all threads' : project_path}</span>
         </header>
         {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" views={threadViews} selection={threads} project_path={project_path} handoffMessages={shown?.items ?? NO_MESSAGES}
           openFleet={() => openPage('fleet')} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} rosterViews={rosterViews} messageViews={threadViews}
-          onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'working' }, agent)} />}
+          onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'all' }, agent)} />}
       </div>
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus} projects={servedProjects} onClose={dialog.close}
         canShowTopic={(path, topic) => threadViews[messageViewKey('all', threads.order, path, topic)] !== undefined}
@@ -135,9 +138,9 @@ export function SynapseWorkspace() {
         body={<ErrorBoundary key={modal} title="This view could not render">
           <>
         {modal === 'tasks' && <TaskBoard initialTask={task} onClose={closeOverview} />}
-        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} details={agentDetails} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} onClose={closeOverview} />}
+        {modal === 'fleet' && <FleetBoard roster={roster} rosterViews={rosterViews} scope={fleetScope} initialAgent={fleetAgent} onClearScope={() => setFleetScope(null)} onOpenTask={item => { setTask(item); setModal('tasks') }} onClose={closeOverview} />}
         {modal === 'performance' && <PerformanceBoard />}
-        {modal === 'system' && <SystemBoard services={(showcaseCaptures.fleet.services as Parameters<typeof SystemBoard>[0]).services} />}
+        {modal === 'system' && (services === null ? <UnservedNotice>UNSERVED: GET /api/synapse/fleet?view=services is not captured.</UnservedNotice> : <SystemBoard services={services} />)}
         {modal === 'advisor' && <AdvisorView projects={projects} topics={topics} openFleet={() => openPage('fleet')} />}
         {modal === 'roadmap' && <RoadmapView />}
         {modal === 'requests' && <RequestsView tab={requestsTab} />}

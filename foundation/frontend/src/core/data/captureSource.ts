@@ -131,16 +131,21 @@ function notCaptured(source: CaptureSourceName, message: string, run: string | n
   return { ok: false, source, error: 'not_captured', message, run }
 }
 
-/** The answer a route file holds for one view and exact parameters. Never a lookalike: no exact match is "not captured". */
+/**
+ * The answer a route file holds for one view and exact parameters. Never a lookalike: no exact match is "not captured".
+ * An exact answer wins even when `not_captured` also lists the view (the capture records both for some keyed views).
+ * Otherwise the reason comes from `not_captured["<view>.<project_path>"]`, then `not_captured["<view>"]`.
+ */
 export function readViewFromFile<T>(file: CaptureRouteFile, view: string, params: ViewParams = {}, source: CaptureSourceName = 'json'): ViewResult<T> {
   const run = typeof file.capture?.run === 'string' ? file.capture.run : null
-  const listed = file.not_captured?.[view]
-  if (listed) return notCaptured(source, `Not captured: ${listed.reason ?? listed.error ?? 'the capture lists this view as not captured'}`, run)
   const entry = file.views?.[view]
+  const match = entry === undefined ? undefined : viewAnswers(entry).find(answer => queryEquals(answer.query, params))
+  if (match) return { ok: true, source, response: match.response as T, run }
+  const project = typeof params.project_path === 'string' ? params.project_path : null
+  const listed = (project !== null ? file.not_captured?.[`${view}.${project}`] : undefined) ?? file.not_captured?.[view]
+  if (listed) return notCaptured(source, `Not captured: ${listed.reason ?? listed.error ?? 'the capture lists this view as not captured'}`, run)
   if (entry === undefined) return notCaptured(source, `Not captured: ${file.route ?? 'this route'} has no ${view} view`, run)
-  const match = viewAnswers(entry).find(answer => queryEquals(answer.query, params))
-  if (!match) return notCaptured(source, `Not captured for these parameters: ${requestQuery(view, params)}`, run)
-  return { ok: true, source, response: match.response as T, run }
+  return notCaptured(source, `Not captured for these parameters: ${requestQuery(view, params)}`, run)
 }
 
 export interface CaptureReader {
@@ -149,6 +154,12 @@ export interface CaptureReader {
   readView<T>(route: string, view: string, params?: ViewParams): Promise<ViewResult<T>>
   /** The `capture.run` a route's file records, null for the API source or a file that records none. */
   readRun(route: string): Promise<string | null>
+  /**
+   * A route's whole file from its `json` or `scenario` source, for a page that loads its routes before it renders and
+   * then answers each view with readViewFromFile. Rejects for the `api` source, which has no file, and when the file
+   * cannot be read.
+   */
+  loadRoute(route: string): Promise<CaptureRouteFile>
 }
 
 type Fetcher = (url: string, init?: RequestInit) => Promise<Response>
@@ -214,5 +225,14 @@ export function createCaptureReader(settings: CaptureSourceSettings, fetcher: Fe
     }
   }
 
-  return { settings, readView, readRun }
+  function loadRoute(route: string): Promise<CaptureRouteFile> {
+    if (sourceFor(settings, route) === 'api') return Promise.reject(new Error(`Route ${route} reads from the API, which has no route file`))
+    try {
+      return loadFile(routeUrl(settings, route, ''))
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
+
+  return { settings, readView, readRun, loadRoute }
 }

@@ -102,6 +102,23 @@ test('a view listed in not_captured returns that error with its reason', () => {
   assert.equal(!withReason.ok && withReason.message, 'Not captured: view failed in capture')
 })
 
+test('an exact answer wins over a not_captured listing; a per-project listing gives that project its reason', () => {
+  const file: CaptureRouteFile = {
+    route: '/api/synapse/sessions',
+    views: { detail: { by_session_id: { '54': { query: { session_id: 54 }, response: { ok: true, session_id: 54 } } } }, conversation: { query: { project_path: '/p/one' }, response: { ok: true } } },
+    not_captured: {
+      detail: { error: 'not exported: no observed value for session_id' },
+      'conversation./p/two': { request: '/api/synapse/advisor?view=conversation', error: 'no advisor has ever been registered for project' },
+    },
+  }
+  const served = readViewFromFile<{ session_id: number }>(file, 'detail', { session_id: 54 })
+  assert.equal(served.ok && served.response.session_id, 54)
+  const unserved = readViewFromFile(file, 'detail', { session_id: 1 })
+  assert.equal(!unserved.ok && unserved.message, 'Not captured: not exported: no observed value for session_id')
+  const perProject = readViewFromFile(file, 'conversation', { project_path: '/p/two' })
+  assert.equal(!perProject.ok && perProject.message, 'Not captured: no advisor has ever been registered for project')
+})
+
 test('a partial response is passed through untouched', () => {
   const result = readViewFromFile(tasks, 'list', { project_path: '/p/one' })
   assert.equal(result.ok && result.response, (tasks.views?.list as { response: unknown }).response)
@@ -119,6 +136,16 @@ test('json source: fetches the route file once, then answers every view from it,
   assert.equal(a.run, '20261130T210000Z')
   assert.equal(await reader.readRun('tasks'), '20261130T210000Z')
   assert.deepEqual(calls, ['data/post_api/tasks.json'])
+})
+
+test('loadRoute: the same cached file readView uses; the api source has no file', async () => {
+  const { fetcher, calls } = stubFetch({ 'data/post_api/tasks.json': tasks })
+  const reader = createCaptureReader(settings, fetcher)
+  const file = await reader.loadRoute('tasks')
+  assert.equal(readViewFromFile(file, 'list', { project_path: '/p/one' }).ok, true)
+  await reader.readView('tasks', 'list', { project_path: '/p/one' })
+  assert.deepEqual(calls, ['data/post_api/tasks.json'])
+  await assert.rejects(createCaptureReader({ ...settings, source: 'api' }, fetcher).loadRoute('tasks'))
 })
 
 test('json source: a missing file is unavailable and the next read tries again', async () => {

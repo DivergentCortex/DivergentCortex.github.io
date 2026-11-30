@@ -1,9 +1,11 @@
 import type { AgentRow, AgentTokens } from '../boards/FleetBoard'
-import { readViewFor, readViewReads } from './postApi'
+import { ONLINE_ROSTER, readCapturedResponse, readViewReads } from './postApi'
 import type { AgentDetail, AgentReadiness } from './rosterViews'
 
-/** One seat's served roster row, found by `agent_id` in each captured project's `agents?view=roster` response, in file order. */
+/** One seat's served roster row, found by `agent_id` in the online roster, then in each captured project's roster, in file order. */
 export function readSeatRow(agent_id: string): AgentRow | null {
+  const online = readCapturedResponse<{ items?: readonly AgentRow[] }>('agents', 'roster', ONLINE_ROSTER)?.items?.find(item => item.agent_id === agent_id)
+  if (online) return online
   for (const read of readViewReads('agents', 'roster')) {
     const row = (read.response as { items?: readonly AgentRow[] }).items?.find(item => item.agent_id === agent_id)
     if (row) return row
@@ -11,11 +13,13 @@ export function readSeatRow(agent_id: string): AgentRow | null {
   return null
 }
 
-/** The seat's token record and readiness check from its own project's reads, or null when the capture holds neither. */
+/**
+ * The seat's token record (`agents?view=tokens&agent_id=`) and readiness check (`agents?view=readiness&agent_id=&project_path=`),
+ * each the response the capture holds for exactly that request; null when it holds neither.
+ */
 export function readSeatDetail(agent_id: string, project_path: string | null): AgentDetail | null {
-  const tokensResponse = readViewFor<{ items?: readonly AgentTokens[] }>('agents', 'tokens', { project_path })
-  const tokens = tokensResponse?.items?.find(item => item.agent_id === agent_id) ?? null
-  const readiness = readViewFor<AgentReadiness>('agents', 'readiness', { project_path, agent_id })
+  const tokens = readCapturedResponse<{ items?: readonly AgentTokens[] }>('agents', 'tokens', { agent_id })?.items?.find(item => item.agent_id === agent_id) ?? null
+  const readiness = project_path === null ? null : readCapturedResponse<AgentReadiness>('agents', 'readiness', { agent_id, project_path })
   if (!tokens && !readiness) return null
   return { ok: true, agent_id, tokens, readiness, tasks: null }
 }
