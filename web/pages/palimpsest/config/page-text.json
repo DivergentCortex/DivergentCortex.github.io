@@ -80,6 +80,11 @@
     "codex_wham_usage": "ChatGPT account usage",
     "codex_app_server": "Codex app server",
     "codex_sessions_jsonl": "Codex session logs",
-    "deepseek_balance_api": "DeepSeek API"
+    "deepseek_balance_api": "DeepSeek API",
+    "above_inferred": "above token-inferred gain",
+    "below_inferred": "below token-inferred gain",
+    "matches_inferred": "matches token-inferred gain",
+    "reference_building": "reference building",
+    "comparison_withheld": "comparison withheld"
   }
 }

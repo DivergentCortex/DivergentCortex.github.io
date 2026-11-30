@@ -1,3 +1,4 @@
+import type { ValueState } from '@/core/components/StateValue'
 import type { ReactNode } from 'react'
 import type { PreparedPoint } from '@/core/charts/shared/chartTypes'
 
@@ -618,6 +619,9 @@ export interface CapForensicsDailyRow {
   comparison_direction?: string | null
   week_comparison_ready_day_count?: number | null
   coverage_state?: string | null
+  anthropic_week_percent_end_value_state?: string | null
+  anthropic_week_percent_gain_value_state?: string | null
+  comparison_direction_value_state?: string | null
 }
 
 export interface CapForensicsWeeklyRow {
@@ -809,6 +813,8 @@ export interface TileItem {
   coverage?: string
   status?: { label: string; tone: string }
   value: string
+  /** The served band of the reading, drawn by Foundation StateValue. */
+  valueState?: ValueState
   note: string
   help: string
   example: boolean
