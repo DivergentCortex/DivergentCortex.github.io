@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1319] - Foundation disclosure notice with unserved, wrong scope and wrong meaning
+
+Foundation disclosure notice with unserved, wrong scope and wrong meaning
+
+DisclosureNotice takes a kind and writes the lead word itself. Wrong meaning reads in sodium so a field that returns the wrong thing looks different from a missing read. Advisor's wrong scope and Roadmap's wrong meaning notices use it.
+
 ## [2026.11.30.1318] - Quotas help no longer claims the Claude session row is missing
 
 Quotas help no longer claims the Claude session row is missing

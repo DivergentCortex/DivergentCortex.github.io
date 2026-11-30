@@ -6,7 +6,7 @@ import { Card } from '../../../../../foundation/frontend/src/core/components/Sur
 import { readProjectDisplayName } from '../data/postApi'
 import { NOT_REPORTED_TEXT } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
+import { DisclosureNotice, UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
 import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
 import { readFleetDecisions } from './readers/fleetDecisionsReader'
 import type { FleetDecision } from './types'
@@ -76,7 +76,7 @@ export function RoadmapView() {
         </Card>
         <div className="cortex-popout__roadmap-column">
           <Card title="Blocking forward movement" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
-            <UnservedNotice>WRONG MEANING: the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</UnservedNotice>
+            <DisclosureNotice kind="wrongMeaning">the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</DisclosureNotice>
           </Card>
           <Card title="Next steps" actions={<CardHelpButton entryKey="roadmap_next" />}>
             <UnservedNotice>UNSERVED: current_work from GET /api/synapse/projects?view=roadmap is not captured.</UnservedNotice>
