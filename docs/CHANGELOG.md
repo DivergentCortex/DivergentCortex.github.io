@@ -1,5 +1,35 @@
 # Changelog
 
+## [2026.11.29.1305] - DeepSeek reads as a quota with no dollar figure
+
+DeepSeek reads as a quota with no dollar figure
+
+The DeepSeek provider card shows its quota like every other provider: the illustrative fixture names the bucket API quota in place of the served dollar reference, and the card's source line reads DeepSeek API through the display label map. The served capture still carries the dollar reference in its bucket name, which goes to the backend owner to drop.
+
+## [2026.11.29.1304] - Card bar charts show their numbers and full names
+
+Card bar charts show their numbers and full names
+
+Small bar charts on Foundation data cards print each bar's served value beside it, and card charts take the pointer again, so hovering a bar shows its full name and value. This fixes the unlabelled MCP server bars on the Claude /usage report card.
+
+## [2026.11.29.1303] - System lights take the served band and the header counts the real alerts
+
+System lights take the served band and the header counts the real alerts
+
+A Foundation health light now takes a served value_state ahead of its tone, so the System summary lights show the band the view serves; open alerts and adapters read critical in the illustrative health fixture, flagged as not yet served by api.health. The header alert chip on every page now reads the same claude-alerts and token-check slices the System page lists and shows the two served counts side by side.
+
+## [2026.11.29.1302] - One age format, display labels and the card's own row in quota help
+
+One age format, display labels and the card's own row in quota help
+
+Foundation gains formatAge and formatAgeMinutes, which show a served age in seconds under a minute and in minutes, hours and days after that, and a display label map (displayLabel, rawNameTip) so a page maps served names to screen labels in its config while code, fixtures and help dialogs keep the raw name. Quotas uses one word, sampled, and one age format across both live-limit panels, the wham dial, the provider cards and the bucket table. Grok's USAGE_PERIOD_TYPE_WEEKLY bucket reads Weekly credits and the codex_wham_usage dial reads ChatGPT account usage, with the served name on hover. The bucket table moves the primary marker into its own column, which ends the doubled primary label on Codex rows. A provider card's help dialog now reads the same served primary bucket row the card draws.
+
+## [2026.11.29.1301] - DeepSeek gets its own seat colour token
+
+DeepSeek gets its own seat colour token
+
+Foundation tokens gain --cortex-seat-deepseek, and the DeepSeek provider icon and identity colour read it instead of a hard-coded hex value, like the other four seats.
+
 ## [2026.11.29.1300] - Codex live limits show the wham usage reading
 
 Codex live limits show the wham usage reading

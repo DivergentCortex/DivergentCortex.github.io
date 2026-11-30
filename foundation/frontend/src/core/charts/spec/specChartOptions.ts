@@ -198,7 +198,7 @@ export function buildChartOption(input: ChartOrModalSpec, mini: boolean): Record
     const color = spec.color ?? T.luminous
     return {
       grid: mini
-        ? { left: 0, right: 4, top: 0, bottom: 0, containLabel: true }
+        ? { left: 0, right: 48, top: 0, bottom: 0, containLabel: true }
         : { containLabel: true, left: '1%', right: '12%', top: 8, bottom: 8 },
       tooltip: shadowTip,
       xAxis: { type: 'value', show: false },
@@ -215,7 +215,7 @@ export function buildChartOption(input: ChartOrModalSpec, mini: boolean): Record
           data: values.slice(0, limit),
           barMaxWidth: mini ? 9 : 16,
           itemStyle: { color: fade(color, 0.4), borderColor: color },
-          label: { show: !mini, position: 'right', formatter: (p: { value: number | null }) => formatter(p.value) },
+          label: { show: true, position: 'right', fontSize: mini ? 11 : 12, color: T.text, formatter: (p: { value: number | null }) => formatter(p.value) },
           emphasis: { focus: 'series' },
         },
       ],

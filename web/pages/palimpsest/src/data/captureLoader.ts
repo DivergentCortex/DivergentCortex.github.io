@@ -28,6 +28,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'activity-by-agent',
     'agent-sessions',
     'claude-usage-latest',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   quotas: [
@@ -42,6 +43,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'cap-forensics-intervals',
     'quota-capture-gaps',
     'claude-usage-latest',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   archive: [
@@ -49,6 +51,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'usage-daily-state',
     'corpus-cortex-sessions',
     'corpus-coverage',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   pipeline: [
@@ -68,6 +71,7 @@ export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
     'audit-session-agent-binding-totals',
     'audit-title-coverage',
     'audit-subagent-metadata',
+    'claude-alerts',
     'claude-token-check-alerts',
   ],
   system: [

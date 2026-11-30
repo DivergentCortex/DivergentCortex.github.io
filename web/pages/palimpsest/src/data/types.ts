@@ -16,6 +16,11 @@ export interface CaptureEnvelope<T = Record<string, unknown>> {
 }
 
 export interface HealthCapture {
+  /** Served bands for the System summary lights. Illustrative in the fixture until api.health serves them. */
+  engine_value_state?: string | null
+  open_alerts_value_state?: string | null
+  database_value_state?: string | null
+  adapters_value_state?: string | null
   ok?: boolean
   database?: string | null
   now?: string | null
@@ -707,6 +712,8 @@ export interface ModalCell {
   t: string
   /** A served provider or collector name: the cell prints in its identity colour beside its animated mark. */
   provider?: string | null
+  /** The served name behind a display label, shown on hover. */
+  tip?: string
   color: string
   align: 'left' | 'right' | 'center'
   bg: string

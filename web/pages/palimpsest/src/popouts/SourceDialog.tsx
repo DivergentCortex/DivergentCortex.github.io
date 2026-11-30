@@ -57,6 +57,11 @@ function servedRow(sourceId: string, routeId: string, match: { field: string; va
     ['usage-flow', 'usage-models', 'usage-daily-by-lane', 'usage-cost-by-provider'].includes(routeId)
   ) return rows[0] ?? null
   if (sameRowCard) return rows[0] ?? null
+  if (sourceId === 'providers' && routeId === 'provider-usage-latest') {
+    // The provider card draws its served primary bucket from quota_limits; the dialog shows that same row.
+    const limits = (envelope as unknown as { quota_limits?: { rows?: Record<string, unknown>[] } } | undefined)?.quota_limits?.rows ?? []
+    return limits.find(r => String(r.provider ?? '') === (match?.value ?? '') && r.is_primary_bucket === true) ?? null
+  }
   if (match) return rows.find(r => String(r[match.field] ?? '') === match.value) ?? rows[0] ?? null
   if (rows.length > 0) return rows[0]
   if (envelope && !envelope.rows && typeof envelope === 'object') return envelope as unknown as Record<string, unknown>

@@ -40,10 +40,7 @@ export function formatPricedCoverage(priced: number | null | undefined, unpriced
   return `${formatCount(priced)} models priced · ${formatCount(unpriced)} unpriced`
 }
 
-export function formatAge(s: number | null | undefined): string {
-  if (s == null || Number.isNaN(s)) return NOT_REPORTED
-  return formatCount(s) + 's ago'
-}
+export { formatAge, formatAgeMinutes } from '@/core/format/age'
 
 export function formatPercent(v: number | null | undefined): string {
   if (v == null || Number.isNaN(v)) return NOT_REPORTED
