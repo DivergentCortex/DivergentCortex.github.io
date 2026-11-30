@@ -55,10 +55,18 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
     [tokenAlertEnvelope],
   )
   const componentEnvelope = apiData['component-health'] as CaptureEnvelope<ComponentHealthRow> | undefined
-  const componentRows = useMemo(
-    () => (componentEnvelope && Array.isArray(componentEnvelope.rows) ? componentEnvelope.rows : []),
-    [componentEnvelope],
-  )
+  // component is the view's key, one row per service. The view currently serves collector:anthropic_usage_cli twice,
+  // identical in every column (on the backend list); the list shows each component once.
+  const componentRows = useMemo(() => {
+    const rows = componentEnvelope && Array.isArray(componentEnvelope.rows) ? componentEnvelope.rows : []
+    const seen = new Set<string>()
+    return rows.filter(row => {
+      const key = String(row.component ?? '')
+      if (key && seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+  }, [componentEnvelope])
 
   const sysHealth = [
     {
@@ -92,7 +100,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
         : NOT_REPORTED,
     },
     {
-      id: 'sys_node',
+      id: 'sys_adapters',
       valueState: servedValueState(health?.adapters_value_state),
       label: 'adapters',
       value: health?.adapters_failing != null ? `${health.adapters_failing} failing` : NOT_REPORTED,

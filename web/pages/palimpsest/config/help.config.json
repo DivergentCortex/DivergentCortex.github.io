@@ -988,40 +988,38 @@
     "view_file": "views/usage/80_token_checks.sql",
     "checked_against": null
   },
-  "sys_node": {
+  "sys_adapters": {
     "kind": "series",
-    "plain": "Engine run {run_id} started {started_at}. It is {engine_state} after {sweeps:count} sweeps.",
-    "source_line": "One row per engine run, newest first.",
+    "plain": "{adapters_failing:count} adapters failing, {adapters_processing:count} processing, {adapters_unavailable:count} unavailable.",
+    "source_line": "The adapter counts on the health read.",
     "request": {
-      "route": "engine-runs",
+      "route": "health",
       "params": {}
     },
     "freshness": null,
     "columns": [
       {
-        "field": "run_id",
-        "label": "run"
-      },
-      {
-        "field": "engine_state",
-        "label": "state"
-      },
-      {
-        "field": "started_at",
-        "label": "started"
-      },
-      {
-        "field": "engine_version",
-        "label": "version"
-      },
-      {
-        "field": "sweeps",
-        "label": "sweeps",
+        "field": "adapters_failing",
+        "label": "failing",
         "format": "count"
+      },
+      {
+        "field": "adapters_processing",
+        "label": "processing",
+        "format": "count"
+      },
+      {
+        "field": "adapters_unavailable",
+        "label": "unavailable",
+        "format": "count"
+      },
+      {
+        "field": "adapters_value_state",
+        "label": "light"
       }
     ],
-    "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
-    "view": "api.engine_runs",
+    "formula": "No calculation. The counts and adapters_value_state, the band the light takes, are set in the view.",
+    "view": "api.health",
     "view_file": "views/ops/20_operations.sql",
     "checked_against": null
   },
@@ -2651,8 +2649,8 @@
       "title": "Database",
       "route": "health",
       "sql_view": "api.health",
-      "shows": "Total database size and how many conversations it holds.",
-      "read": "Green while size is under the threshold the view sets.",
+      "shows": "The database's name, how many migrations are applied and the latest one, and how many generations are open.",
+      "read": "The light takes database_value_state, the band the view serves.",
       "fields": [
         {
           "name": "database",
@@ -2682,40 +2680,38 @@
       ],
       "sql_file": "views/ops/20_operations.sql"
     },
-    "sys_node": {
+    "sys_adapters": {
       "status": "live",
       "wired": true,
       "filters": "None. Whole corpus.",
-      "title": "Engine runs",
-      "route": "engine-runs",
-      "sql_view": "api.engine_runs",
-      "shows": "CPU and memory of the engine process.",
-      "read": "Green while load is under the threshold the view sets.",
+      "title": "Adapters",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "How many source adapters are failing, processing or unavailable right now. The Pipeline page lists each one.",
+      "read": "The light takes adapters_value_state, the band the view serves for the worst open adapter state.",
       "fields": [
         {
-          "name": "run_id",
-          "meaning": ""
+          "name": "adapters_failing",
+          "meaning": "adapters whose latest sweep failed"
         },
         {
-          "name": "engine_state",
-          "meaning": ""
+          "name": "adapters_processing",
+          "meaning": "adapters mid-sweep"
         },
         {
-          "name": "started_at",
-          "meaning": ""
+          "name": "adapters_unavailable",
+          "meaning": "adapters that did not report"
         },
         {
-          "name": "engine_version",
-          "meaning": ""
-        },
-        {
-          "name": "sweeps",
-          "meaning": ""
+          "name": "adapters_value_state",
+          "meaning": "the band the light takes"
         }
       ],
-      "formula": "engine_state (running, stale, completed, failed, stopped) is set in the view. Thresholds in the file header.",
-      "freshness": "heartbeat_age_seconds (engine-runs).",
-      "caveats": [],
+      "formula": "No calculation. The counts and their band are set in the view.",
+      "freshness": "Read on request.",
+      "caveats": [
+        "The fixture's band is illustrative until api.health serves adapters_value_state; it is on the backend list."
+      ],
       "sql_file": "views/ops/20_operations.sql"
     },
     "convs": {

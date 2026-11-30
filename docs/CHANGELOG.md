@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.11.30.1310] - Quotas, charts and System audit fixes
+
+Quotas, charts and System audit fixes
+
+Claude's capped secondary bucket shows under the card face; Grok and Codex quota labels read as served. Bar charts label values with full names and title the top-N they show. System tiles name adapters, list each component once, and the database help reads as served.
+
 ## [2026.11.29.1309] - Fleet snapshot stamp and honest card fields
 
 Fleet snapshot stamp and honest card fields

@@ -178,7 +178,7 @@ export function buildChartOption(served: ChartOrModalSpec, mini: boolean): Recor
 
   if (spec.kind === 'hstack') {
     return {
-      grid: mini ? grid : { ...grid, right: 56 },
+      grid: mini ? { ...grid, containLabel: true } : { ...grid, right: 56 },
       legend,
       tooltip: {
         trigger: 'item',
@@ -189,9 +189,10 @@ export function buildChartOption(served: ChartOrModalSpec, mini: boolean): Recor
         type: 'category',
         inverse: true,
         data: spec.cats ?? [],
-        show: !mini,
+        show: true,
         axisLine: { show: false },
-        axisLabel: { ...label, interval: 0 },
+        axisTick: { show: !mini },
+        axisLabel: mini ? { ...label, fontSize: 10, hideOverlap: true } : { ...label, interval: 0 },
       },
       xAxis: { type: 'value', show: !mini, axisLabel: { formatter, hideOverlap: true } },
       series: (spec.series ?? []).map(s => ({
@@ -211,11 +212,14 @@ export function buildChartOption(served: ChartOrModalSpec, mini: boolean): Recor
     const values = spec.values ?? []
     const limit = mini ? 4 : cats.length
     const color = spec.color ?? T.luminous
+    const capped = cats.length > limit
     return {
       grid: mini
-        ? { left: 0, right: 48, top: 0, bottom: 0, containLabel: true }
+        ? { left: 0, right: 48, top: 0, bottom: capped ? 16 : 0, containLabel: true }
         : { containLabel: true, left: '1%', right: '12%', top: 8, bottom: 8 },
-      tooltip: shadowTip,
+      // A mini chart draws only the first rows it is served; it says so, and the open view draws them all.
+      title: capped ? { text: `top ${limit} of ${cats.length} · open for all`, right: 0, bottom: 0, textStyle: { ...label, fontSize: 10, fontWeight: 'normal', color: T.steel } } : undefined,
+      tooltip: { ...shadowTip, formatter: (points: Array<{ name: string; value: number | null }>) => points.map(p => `${escapeHtml(p.name)}: ${formatter(p.value)}`).join('<br/>') },
       xAxis: { type: 'value', show: false },
       yAxis: {
         type: 'category',

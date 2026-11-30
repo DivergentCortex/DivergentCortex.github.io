@@ -7,3 +7,5 @@
 .cortex-provider-quota__value { font-size: var(--cortex-text-heading); font-variant-numeric: tabular-nums; color: var(--cortex-text-primary); }
 .cortex-provider-quota__unit { color: var(--cortex-steel); }
 .cortex-provider-quota__reset { display: flex; }
+
+.cortex-provider-quota__secondary { display: flex; flex-wrap: wrap; gap: var(--cortex-space-2, 8px); }
