@@ -1,0 +1,4447 @@
+{
+  "route": "/api/synapse/telemetry",
+  "views": {
+    "postgres": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "telemetry": {
+          "connection_model": "per_request",
+          "database_name": "synapse_v33",
+          "max_connections": 300,
+          "total_connections": 100,
+          "active_queries": 2,
+          "idle_connections": 98,
+          "waiting_connections": 98,
+          "saturation_percent": 33.33
+        },
+        "service_version": null
+      }
+    },
+    "event-bus": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "telemetry": {
+          "notification_queue_saturation_percent": 0.0,
+          "listener_connections": 61,
+          "delivery_latency_ms": null,
+          "delivery_latency_available": false,
+          "delivery_latency_status": "pg_notify has no delivery timestamp; latency requires publisher and consumer instrumentation."
+        },
+        "service_version": null
+      }
+    },
+    "modules": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "module_health": {
+          "process_start_time": "2026-11-30T17:37:39.041669+00:00",
+          "total_modules_tracked": 347,
+          "diverged_count": 1,
+          "diverged_modules": [
+            "wake.pane_profiles.codex"
+          ],
+          "modules": {
+            "task_upload_types": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/task_upload_types.py",
+              "imported_mtime": 1794688823.6038496,
+              "current_mtime": 1794688823.6038496,
+              "imported_hash": "45038991b5c0",
+              "current_hash": "45038991b5c0",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "skill_catalog": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/skill_catalog.py",
+              "imported_mtime": 1795648684.8037,
+              "current_mtime": 1795648684.8037,
+              "imported_hash": "f57bf52a1161",
+              "current_hash": "f57bf52a1161",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "idle_token_episode": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/idle_token_episode.py",
+              "imported_mtime": 1792254047.8831863,
+              "current_mtime": 1792254047.8831863,
+              "imported_hash": "f6091a0d7d93",
+              "current_hash": "f6091a0d7d93",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "paths": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/paths.py",
+              "imported_mtime": 1794766257.8216686,
+              "current_mtime": 1794766257.8216686,
+              "imported_hash": "e10ef8ea3abf",
+              "current_hash": "e10ef8ea3abf",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "idle_token_contract": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/idle_token_contract.py",
+              "imported_mtime": 1792254047.5992544,
+              "current_mtime": 1792254047.5992544,
+              "imported_hash": "a14b9a25d0e4",
+              "current_hash": "a14b9a25d0e4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "mcp_reload_dispatch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/mcp_reload_dispatch.py",
+              "imported_mtime": 1794688823.602432,
+              "current_mtime": 1794688823.602432,
+              "imported_hash": "697b4eb2c2b4",
+              "current_hash": "697b4eb2c2b4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "startup_monitor": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/startup_monitor.py",
+              "imported_mtime": 1792437823.5610626,
+              "current_mtime": 1792437823.5610626,
+              "imported_hash": "247be1514e63",
+              "current_hash": "247be1514e63",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "library_logs": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/library_logs.py",
+              "imported_mtime": 1795306046.4743593,
+              "current_mtime": 1795306046.4743593,
+              "imported_hash": "761aa9c63b74",
+              "current_hash": "761aa9c63b74",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "skill_invocation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/skill_invocation.py",
+              "imported_mtime": 1795650727.1781769,
+              "current_mtime": 1795650727.1781769,
+              "imported_hash": "68524d636209",
+              "current_hash": "68524d636209",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "identity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/identity.py",
+              "imported_mtime": 1794688823.6021812,
+              "current_mtime": 1794688823.6021812,
+              "imported_hash": "b693a000f007",
+              "current_hash": "b693a000f007",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "launch_announcement": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/launch_announcement.py",
+              "imported_mtime": 1795469346.1895206,
+              "current_mtime": 1795469346.1895206,
+              "imported_hash": "f4dc58d36e60",
+              "current_hash": "f4dc58d36e60",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "attachment_validation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/attachment_validation.py",
+              "imported_mtime": 1794856797.1059966,
+              "current_mtime": 1794856797.1059966,
+              "imported_hash": "65906c7fa8c3",
+              "current_hash": "65906c7fa8c3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "launch_activation_cli": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/launch_activation_cli.py",
+              "imported_mtime": 1795478172.2572703,
+              "current_mtime": 1795478172.2572703,
+              "imported_hash": "b43161dc796a",
+              "current_hash": "b43161dc796a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "running_version": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/running_version.py",
+              "imported_mtime": 1794615636.4010677,
+              "current_mtime": 1794615636.4010677,
+              "imported_hash": "af83911ddaa9",
+              "current_hash": "af83911ddaa9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "palimpsest_usage": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/palimpsest_usage.py",
+              "imported_mtime": 1795360329.8243513,
+              "current_mtime": 1795360329.8243513,
+              "imported_hash": "c55b75dfd153",
+              "current_hash": "c55b75dfd153",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "reservation_lease_cli": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/reservation_lease_cli.py",
+              "imported_mtime": 1794518463.0247388,
+              "current_mtime": 1794518463.0247388,
+              "imported_hash": "3f888676c13a",
+              "current_hash": "3f888676c13a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "db": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/db.py",
+              "imported_mtime": 1795630911.1225467,
+              "current_mtime": 1795630911.1225467,
+              "imported_hash": "f0d1a96d59f4",
+              "current_hash": "f0d1a96d59f4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "module_divergence": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/module_divergence.py",
+              "imported_mtime": 1795539801.0938246,
+              "current_mtime": 1795539801.0938246,
+              "imported_hash": "0c34e3282f08",
+              "current_hash": "0c34e3282f08",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "source_client": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/source_client.py",
+              "imported_mtime": 1795539804.923335,
+              "current_mtime": 1795539804.923335,
+              "imported_hash": "acf717f8331f",
+              "current_hash": "acf717f8331f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_token_recorder": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_token_recorder.py",
+              "imported_mtime": 1795478173.4303658,
+              "current_mtime": 1795478173.4303658,
+              "imported_hash": "ff0ef0892504",
+              "current_hash": "ff0ef0892504",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "message_presentation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/message_presentation.py",
+              "imported_mtime": 1792802132.280171,
+              "current_mtime": 1792802132.280171,
+              "imported_hash": "e3a63bd08ec6",
+              "current_hash": "e3a63bd08ec6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "palimpsest_burn": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/palimpsest_burn.py",
+              "imported_mtime": 1795470702.3250947,
+              "current_mtime": 1795470702.3250947,
+              "imported_hash": "49648110ac6d",
+              "current_hash": "49648110ac6d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "wake_bridge": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake_bridge.py",
+              "imported_mtime": 1796057773.5122216,
+              "current_mtime": 1796057773.5122216,
+              "imported_hash": "db0fc8243bd8",
+              "current_hash": "db0fc8243bd8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "plugin_restage": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/plugin_restage.py",
+              "imported_mtime": 1795478176.080183,
+              "current_mtime": 1795478176.080183,
+              "imported_hash": "076032c9587b",
+              "current_hash": "076032c9587b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "palimpsest_session_tokens": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/palimpsest_session_tokens.py",
+              "imported_mtime": 1794439546.9320543,
+              "current_mtime": 1794439546.9320543,
+              "imported_hash": "007c1db35801",
+              "current_hash": "007c1db35801",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.agents": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/agents.py",
+              "imported_mtime": 1795476804.2546184,
+              "current_mtime": 1795476804.2546184,
+              "imported_hash": "5cc6e0483370",
+              "current_hash": "5cc6e0483370",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.files": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/files.py",
+              "imported_mtime": 1795476419.9947698,
+              "current_mtime": 1795476419.9947698,
+              "imported_hash": "6eefcfb426be",
+              "current_hash": "6eefcfb426be",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.events": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/events.py",
+              "imported_mtime": 1794431447.5146077,
+              "current_mtime": 1794431447.5146077,
+              "imported_hash": "e0d8ba815ce6",
+              "current_hash": "e0d8ba815ce6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.advisor": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/advisor.py",
+              "imported_mtime": 1795799725.3787496,
+              "current_mtime": 1795799725.3787496,
+              "imported_hash": "333ecf1d2a32",
+              "current_hash": "333ecf1d2a32",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.coordinator": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/coordinator.py",
+              "imported_mtime": 1795476795.8949726,
+              "current_mtime": 1795476795.8949726,
+              "imported_hash": "6a5270aea095",
+              "current_hash": "6a5270aea095",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.revision_changes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/revision_changes.py",
+              "imported_mtime": 1795458815.5577328,
+              "current_mtime": 1795458815.5577328,
+              "imported_hash": "7aa7f744b437",
+              "current_hash": "7aa7f744b437",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.knowledge": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/knowledge.py",
+              "imported_mtime": 1795476430.2577517,
+              "current_mtime": 1795476430.2577517,
+              "imported_hash": "c8a2765af857",
+              "current_hash": "c8a2765af857",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.project_quiesce": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/project_quiesce.py",
+              "imported_mtime": 1795477298.9737263,
+              "current_mtime": 1795477298.9737263,
+              "imported_hash": "b67540c13649",
+              "current_hash": "b67540c13649",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.handoffs": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/handoffs.py",
+              "imported_mtime": 1795477336.9936807,
+              "current_mtime": 1795477336.9936807,
+              "imported_hash": "5b2ea46f5886",
+              "current_hash": "5b2ea46f5886",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.service_reload": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/service_reload.py",
+              "imported_mtime": 1795477311.1089127,
+              "current_mtime": 1795477311.1089127,
+              "imported_hash": "27710141223d",
+              "current_hash": "27710141223d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.context": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/context.py",
+              "imported_mtime": 1795971894.2233417,
+              "current_mtime": 1795971894.2233417,
+              "imported_hash": "5e3122f327bc",
+              "current_hash": "5e3122f327bc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.utility": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/utility.py",
+              "imported_mtime": 1795476410.5216606,
+              "current_mtime": 1795476410.5216606,
+              "imported_hash": "987459579c8c",
+              "current_hash": "987459579c8c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.helpers": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/helpers.py",
+              "imported_mtime": 1794688823.5999937,
+              "current_mtime": 1794688823.5999937,
+              "imported_hash": "91288d2df9f1",
+              "current_hash": "91288d2df9f1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.tasks": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/tasks.py",
+              "imported_mtime": 1795801165.4575222,
+              "current_mtime": 1795801165.4575222,
+              "imported_hash": "aa2968142f43",
+              "current_hash": "aa2968142f43",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.advisor_fleet_tools": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/advisor_fleet_tools.py",
+              "imported_mtime": 1794708273.4209208,
+              "current_mtime": 1794708273.4209208,
+              "imported_hash": "415a0b134855",
+              "current_hash": "415a0b134855",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.advisor_rework": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/advisor_rework.py",
+              "imported_mtime": 1795477307.1553082,
+              "current_mtime": 1795477307.1553082,
+              "imported_hash": "68642d356364",
+              "current_hash": "68642d356364",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.attachment_import": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/attachment_import.py",
+              "imported_mtime": 1795477303.600219,
+              "current_mtime": 1795477303.600219,
+              "imported_hash": "b6aca3c242c8",
+              "current_hash": "b6aca3c242c8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.task_read": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/task_read.py",
+              "imported_mtime": 1795487320.2843232,
+              "current_mtime": 1795487320.2843232,
+              "imported_hash": "a1f5dc90f1e2",
+              "current_hash": "a1f5dc90f1e2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.phase_quorum": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/phase_quorum.py",
+              "imported_mtime": 1794688823.6005974,
+              "current_mtime": 1794688823.6005974,
+              "imported_hash": "89824ae78c51",
+              "current_hash": "89824ae78c51",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.token_gate": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/token_gate.py",
+              "imported_mtime": 1794688823.6017952,
+              "current_mtime": 1794688823.6017952,
+              "imported_hash": "751f19a62498",
+              "current_hash": "751f19a62498",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.session_input": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/session_input.py",
+              "imported_mtime": 1795477317.0236726,
+              "current_mtime": 1795477317.0236726,
+              "imported_hash": "40ad9a3de02f",
+              "current_hash": "40ad9a3de02f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.task_verifier": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/task_verifier.py",
+              "imported_mtime": 1795477302.3603466,
+              "current_mtime": 1795477302.3603466,
+              "imported_hash": "889745515502",
+              "current_hash": "889745515502",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.receipt_history": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/receipt_history.py",
+              "imported_mtime": 1794688823.6007493,
+              "current_mtime": 1794688823.6007493,
+              "imported_hash": "b8f782dc70ed",
+              "current_hash": "b8f782dc70ed",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.messaging": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/messaging.py",
+              "imported_mtime": 1795476421.282151,
+              "current_mtime": 1795476421.282151,
+              "imported_hash": "a393854f7e2e",
+              "current_hash": "a393854f7e2e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.sessions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/sessions.py",
+              "imported_mtime": 1795476408.524798,
+              "current_mtime": 1795476408.524798,
+              "imported_hash": "a4ac8ceb3f8e",
+              "current_hash": "a4ac8ceb3f8e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.threading": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/threading.py",
+              "imported_mtime": 1795476811.1303077,
+              "current_mtime": 1795476811.1303077,
+              "imported_hash": "019fcea5ac7d",
+              "current_hash": "019fcea5ac7d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.wait_wake": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/wait_wake.py",
+              "imported_mtime": 1794688823.6020339,
+              "current_mtime": 1794688823.6020339,
+              "imported_hash": "3a9177ce5ed4",
+              "current_hash": "3a9177ce5ed4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.phase": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/phase.py",
+              "imported_mtime": 1795477346.6348293,
+              "current_mtime": 1795477346.6348293,
+              "imported_hash": "da4f0661df05",
+              "current_hash": "da4f0661df05",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.daily_run": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/daily_run.py",
+              "imported_mtime": 1794431471.866504,
+              "current_mtime": 1794431471.866504,
+              "imported_hash": "ff9f8851ebbc",
+              "current_hash": "ff9f8851ebbc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/__init__.py",
+              "imported_mtime": 1791365146.7883718,
+              "current_mtime": 1791365146.7883718,
+              "imported_hash": "872ec89e75f3",
+              "current_hash": "872ec89e75f3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.research": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/research.py",
+              "imported_mtime": 1795477337.7645197,
+              "current_mtime": 1795477337.7645197,
+              "imported_hash": "8827c4f7301d",
+              "current_hash": "8827c4f7301d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "handlers.advisor_handoffs": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/handlers/advisor_handoffs.py",
+              "imported_mtime": 1794692256.374706,
+              "current_mtime": 1794692256.374706,
+              "imported_hash": "dd5eaa550ba6",
+              "current_hash": "dd5eaa550ba6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "wake.pane_readings": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_readings.py",
+              "imported_mtime": 1795310121.0473855,
+              "current_mtime": 1795310121.0473855,
+              "imported_hash": "47f755b287ce",
+              "current_hash": "47f755b287ce",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.token_burn_episode": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/token_burn_episode.py",
+              "imported_mtime": 1795470630.8845303,
+              "current_mtime": 1795470630.8845303,
+              "imported_hash": "894466828ba5",
+              "current_hash": "894466828ba5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.chatter_detection": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/chatter_detection.py",
+              "imported_mtime": 1795611192.5262067,
+              "current_mtime": 1795611192.5262067,
+              "imported_hash": "bd0862d69c68",
+              "current_hash": "bd0862d69c68",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.seat_input_gate": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/seat_input_gate.py",
+              "imported_mtime": 1795473227.1755593,
+              "current_mtime": 1795473227.1755593,
+              "imported_hash": "2b13d45dfdc2",
+              "current_hash": "2b13d45dfdc2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.refusal_loop_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/refusal_loop_notice.py",
+              "imported_mtime": 1795473299.897872,
+              "current_mtime": 1795473299.897872,
+              "imported_hash": "b467c4a168fd",
+              "current_hash": "b467c4a168fd",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.reload_launcher": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/reload_launcher.py",
+              "imported_mtime": 1795473179.7319872,
+              "current_mtime": 1795473179.7319872,
+              "imported_hash": "b9f59a3ffa51",
+              "current_hash": "b9f59a3ffa51",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.thread_delivery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/thread_delivery.py",
+              "imported_mtime": 1795617979.465015,
+              "current_mtime": 1795617979.465015,
+              "imported_hash": "608fb0534c87",
+              "current_hash": "608fb0534c87",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.daily_run_watchdog": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/daily_run_watchdog.py",
+              "imported_mtime": 1795538676.299722,
+              "current_mtime": 1795538676.299722,
+              "imported_hash": "c975c4412264",
+              "current_hash": "c975c4412264",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.codex_rollout": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/codex_rollout.py",
+              "imported_mtime": 1795295419.309191,
+              "current_mtime": 1795295419.309191,
+              "imported_hash": "e5b8253c1e1c",
+              "current_hash": "e5b8253c1e1c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.lifecycle_launch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/lifecycle_launch.py",
+              "imported_mtime": 1795823307.193772,
+              "current_mtime": 1795823307.193772,
+              "imported_hash": "65a45f239903",
+              "current_hash": "65a45f239903",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.remote_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/remote_notice.py",
+              "imported_mtime": 1794688823.6092708,
+              "current_mtime": 1794688823.6092708,
+              "imported_hash": "cc7070dd0dca",
+              "current_hash": "cc7070dd0dca",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.task_deferral": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/task_deferral.py",
+              "imported_mtime": 1795538678.7968678,
+              "current_mtime": 1795538678.7968678,
+              "imported_hash": "bd648c1b364d",
+              "current_hash": "bd648c1b364d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.slash_input": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/slash_input.py",
+              "imported_mtime": 1794699462.6053455,
+              "current_mtime": 1794699462.6053455,
+              "imported_hash": "8354eaec1530",
+              "current_hash": "8354eaec1530",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.context_compaction": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/context_compaction.py",
+              "imported_mtime": 1795885248.5738242,
+              "current_mtime": 1795885248.5738242,
+              "imported_hash": "268140f24456",
+              "current_hash": "268140f24456",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.detached_sessions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/detached_sessions.py",
+              "imported_mtime": 1795538677.9140334,
+              "current_mtime": 1795538677.9140334,
+              "imported_hash": "5fb338cad54f",
+              "current_hash": "5fb338cad54f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.registered_restart": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/registered_restart.py",
+              "imported_mtime": 1794794569.767516,
+              "current_mtime": 1794794569.767516,
+              "imported_hash": "97ca9db18ea4",
+              "current_hash": "97ca9db18ea4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.stall": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/stall.py",
+              "imported_mtime": 1794707959.7308397,
+              "current_mtime": 1794707959.7308397,
+              "imported_hash": "2c5a4d107f0a",
+              "current_hash": "2c5a4d107f0a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_observation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_observation.py",
+              "imported_mtime": 1795630730.226986,
+              "current_mtime": 1795630730.226986,
+              "imported_hash": "11d2f8a9b52c",
+              "current_hash": "11d2f8a9b52c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.event_router": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/event_router.py",
+              "imported_mtime": 1795473830.147188,
+              "current_mtime": 1795473830.147188,
+              "imported_hash": "704e3f9acae9",
+              "current_hash": "704e3f9acae9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.terminal_frames": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/terminal_frames.py",
+              "imported_mtime": 1795630737.5141652,
+              "current_mtime": 1795630737.5141652,
+              "imported_hash": "15ceb0f1081c",
+              "current_hash": "15ceb0f1081c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.churn_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/churn_notice.py",
+              "imported_mtime": 1795473263.3697119,
+              "current_mtime": 1795473263.3697119,
+              "imported_hash": "785c6a59c303",
+              "current_hash": "785c6a59c303",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.proving_grounds_launcher": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/proving_grounds_launcher.py",
+              "imported_mtime": 1795626086.1991003,
+              "current_mtime": 1795626086.1991003,
+              "imported_hash": "e59245356f5e",
+              "current_hash": "e59245356f5e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.stall_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/stall_notice.py",
+              "imported_mtime": 1795473327.494377,
+              "current_mtime": 1795473327.494377,
+              "imported_hash": "e5e594564549",
+              "current_hash": "e5e594564549",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.context_publisher": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/context_publisher.py",
+              "imported_mtime": 1795309374.3107252,
+              "current_mtime": 1795309374.3107252,
+              "imported_hash": "c19aa66a3d9e",
+              "current_hash": "c19aa66a3d9e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.notice_gate": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/notice_gate.py",
+              "imported_mtime": 1795473317.1842637,
+              "current_mtime": 1795473317.1842637,
+              "imported_hash": "aa6a4b8fe17e",
+              "current_hash": "aa6a4b8fe17e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.sweep": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/sweep.py",
+              "imported_mtime": 1795617995.3067827,
+              "current_mtime": 1795617995.3067827,
+              "imported_hash": "b7acb3c35c99",
+              "current_hash": "b7acb3c35c99",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.proving_grounds_stage": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/proving_grounds_stage.py",
+              "imported_mtime": 1795816305.5131042,
+              "current_mtime": 1795816305.5131042,
+              "imported_hash": "46a6b4eb4939",
+              "current_hash": "46a6b4eb4939",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_reader": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_reader.py",
+              "imported_mtime": 1796059758.2584958,
+              "current_mtime": 1796059758.2584958,
+              "imported_hash": "99cc7b5f4b29",
+              "current_hash": "99cc7b5f4b29",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.harness_nudge": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/harness_nudge.py",
+              "imported_mtime": 1795295074.777321,
+              "current_mtime": 1795295074.777321,
+              "imported_hash": "983c93aa31b9",
+              "current_hash": "983c93aa31b9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.idle_seat_release": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/idle_seat_release.py",
+              "imported_mtime": 1795473305.6558738,
+              "current_mtime": 1795473305.6558738,
+              "imported_hash": "3e13b3c392f9",
+              "current_hash": "3e13b3c392f9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.capacity_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/capacity_notice.py",
+              "imported_mtime": 1795360329.8243513,
+              "current_mtime": 1795360329.8243513,
+              "imported_hash": "50b624090de9",
+              "current_hash": "50b624090de9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.approval_refusal": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/approval_refusal.py",
+              "imported_mtime": 1793984628.91378,
+              "current_mtime": 1793984628.91378,
+              "imported_hash": "d7c64ac8e249",
+              "current_hash": "d7c64ac8e249",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.registered_sweeps": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/registered_sweeps.py",
+              "imported_mtime": 1795473326.8872375,
+              "current_mtime": 1795473326.8872375,
+              "imported_hash": "445f6e4da171",
+              "current_hash": "445f6e4da171",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.dispatch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/dispatch.py",
+              "imported_mtime": 1795473243.9646027,
+              "current_mtime": 1795473243.9646027,
+              "imported_hash": "165ed0d10a8a",
+              "current_hash": "165ed0d10a8a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.orphan_servers": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/orphan_servers.py",
+              "imported_mtime": 1795473268.12697,
+              "current_mtime": 1795473268.12697,
+              "imported_hash": "bf2d4a117cf1",
+              "current_hash": "bf2d4a117cf1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.codex_execution_state": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/codex_execution_state.py",
+              "imported_mtime": 1795883883.1573565,
+              "current_mtime": 1795883883.1573565,
+              "imported_hash": "6355bf30daa6",
+              "current_hash": "6355bf30daa6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.full_delivery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/full_delivery.py",
+              "imported_mtime": 1795618201.0134509,
+              "current_mtime": 1795618201.0134509,
+              "imported_hash": "2fba7dc33a5f",
+              "current_hash": "2fba7dc33a5f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.review_evidence_brief": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/review_evidence_brief.py",
+              "imported_mtime": 1794265445.7028787,
+              "current_mtime": 1794265445.7028787,
+              "imported_hash": "66323734f7c6",
+              "current_hash": "66323734f7c6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.idle_agent_relief": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/idle_agent_relief.py",
+              "imported_mtime": 1795473165.3425238,
+              "current_mtime": 1795473165.3425238,
+              "imported_hash": "6a4d4083626a",
+              "current_hash": "6a4d4083626a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.transmission": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/transmission.py",
+              "imported_mtime": 1795540574.2432168,
+              "current_mtime": 1795540574.2432168,
+              "imported_hash": "d6282b21b3c8",
+              "current_hash": "d6282b21b3c8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.stage_recovery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/stage_recovery.py",
+              "imported_mtime": 1795525625.8366613,
+              "current_mtime": 1795525625.8366613,
+              "imported_hash": "63f9ec79cfba",
+              "current_hash": "63f9ec79cfba",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.bridge_restart": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/bridge_restart.py",
+              "imported_mtime": 1795473175.6052992,
+              "current_mtime": 1795473175.6052992,
+              "imported_hash": "f3dac4227644",
+              "current_hash": "f3dac4227644",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.directive_once": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/directive_once.py",
+              "imported_mtime": 1794688823.604883,
+              "current_mtime": 1794688823.604883,
+              "imported_hash": "5edf39cb9d58",
+              "current_hash": "5edf39cb9d58",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.review_retry": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/review_retry.py",
+              "imported_mtime": 1795541272.818346,
+              "current_mtime": 1795541272.818346,
+              "imported_hash": "4d979491c0e3",
+              "current_hash": "4d979491c0e3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.board_reconcile": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/board_reconcile.py",
+              "imported_mtime": 1795473265.3797538,
+              "current_mtime": 1795473265.3797538,
+              "imported_hash": "404bdf91885b",
+              "current_hash": "404bdf91885b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.research_sync": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/research_sync.py",
+              "imported_mtime": 1795473277.6250668,
+              "current_mtime": 1795473277.6250668,
+              "imported_hash": "0173f0c2469f",
+              "current_hash": "0173f0c2469f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.tool_observation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/tool_observation.py",
+              "imported_mtime": 1794688823.6111224,
+              "current_mtime": 1794688823.6111224,
+              "imported_hash": "f63a0c81a4f8",
+              "current_hash": "f63a0c81a4f8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.phrasing": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/phrasing.py",
+              "imported_mtime": 1794688823.6083627,
+              "current_mtime": 1794688823.6083627,
+              "imported_hash": "6ac8a9832261",
+              "current_hash": "6ac8a9832261",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.token_burn_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/token_burn_notice.py",
+              "imported_mtime": 1795470658.883235,
+              "current_mtime": 1795470658.883235,
+              "imported_hash": "e3b3ae31c894",
+              "current_hash": "e3b3ae31c894",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/__init__.py",
+              "imported_mtime": 1791365146.7903852,
+              "current_mtime": 1791365146.7903852,
+              "imported_hash": "651a20f5b92c",
+              "current_hash": "651a20f5b92c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.severity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/severity.py",
+              "imported_mtime": 1794688823.6095707,
+              "current_mtime": 1794688823.6095707,
+              "imported_hash": "9b24474eae13",
+              "current_hash": "9b24474eae13",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.advisors": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/advisors.py",
+              "imported_mtime": 1794708029.731804,
+              "current_mtime": 1794708029.731804,
+              "imported_hash": "c90a83f959ef",
+              "current_hash": "c90a83f959ef",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.terminal_inventory": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/terminal_inventory.py",
+              "imported_mtime": 1795538674.6650589,
+              "current_mtime": 1795538674.6650589,
+              "imported_hash": "582b67d2bdd7",
+              "current_hash": "582b67d2bdd7",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.quiesce": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/quiesce.py",
+              "imported_mtime": 1794707967.3731382,
+              "current_mtime": 1794707967.3731382,
+              "imported_hash": "8061636c4b12",
+              "current_hash": "8061636c4b12",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.typed_line_state": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/typed_line_state.py",
+              "imported_mtime": 1795473412.5172298,
+              "current_mtime": 1795473412.5172298,
+              "imported_hash": "797f7ff799b2",
+              "current_hash": "797f7ff799b2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_profiles.codex": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_profiles/codex.py",
+              "imported_mtime": 1796060083.7860644,
+              "current_mtime": 1796061719.9864569,
+              "imported_hash": "8e274f2a331c",
+              "current_hash": "dab90258491a",
+              "is_diverged": true,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_profiles.claude_code": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_profiles/claude_code.py",
+              "imported_mtime": 1796057529.5865507,
+              "current_mtime": 1796057529.5865507,
+              "imported_hash": "13a3b47d83d2",
+              "current_hash": "13a3b47d83d2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_profiles.gemini": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_profiles/gemini.py",
+              "imported_mtime": 1796057507.8932345,
+              "current_mtime": 1796057507.8932345,
+              "imported_hash": "127abb70abe3",
+              "current_hash": "127abb70abe3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "wake.pane_profiles": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/wake/pane_profiles/__init__.py",
+              "imported_mtime": 1796056587.0300272,
+              "current_mtime": 1796056587.0300272,
+              "imported_hash": "c634448ac11f",
+              "current_hash": "c634448ac11f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon"
+              ]
+            },
+            "data.agents": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agents.py",
+              "imported_mtime": 1794688823.5754423,
+              "current_mtime": 1794688823.5754423,
+              "imported_hash": "e9efebc421e3",
+              "current_hash": "e9efebc421e3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.files": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/files.py",
+              "imported_mtime": 1794688823.5793223,
+              "current_mtime": 1794688823.5793223,
+              "imported_hash": "11e4d3da345b",
+              "current_hash": "11e4d3da345b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_wake": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_wake.py",
+              "imported_mtime": 1795477694.4186637,
+              "current_mtime": 1795477694.4186637,
+              "imported_hash": "b8ea241bc512",
+              "current_hash": "b8ea241bc512",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research_access": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research_access.py",
+              "imported_mtime": 1794688823.5836377,
+              "current_mtime": 1794688823.5836377,
+              "imported_hash": "ea35e5b153f5",
+              "current_hash": "ea35e5b153f5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_admission": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_admission.py",
+              "imported_mtime": 1795801421.1685686,
+              "current_mtime": 1795801421.1685686,
+              "imported_hash": "89d96624914a",
+              "current_hash": "89d96624914a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_measurements": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_measurements.py",
+              "imported_mtime": 1795470596.4094284,
+              "current_mtime": 1795470596.4094284,
+              "imported_hash": "aa642113146d",
+              "current_hash": "aa642113146d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_research": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_research.py",
+              "imported_mtime": 1794688823.587917,
+              "current_mtime": 1794688823.587917,
+              "imported_hash": "de5a83d3b216",
+              "current_hash": "de5a83d3b216",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_change_content": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_change_content.py",
+              "imported_mtime": 1795457978.7760797,
+              "current_mtime": 1795457978.7760797,
+              "imported_hash": "389cf91a4cac",
+              "current_hash": "389cf91a4cac",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_queue": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_queue.py",
+              "imported_mtime": 1794688823.591244,
+              "current_mtime": 1794688823.591244,
+              "imported_hash": "fb27a380082e",
+              "current_hash": "fb27a380082e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.project_quiesce_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/project_quiesce_schema.py",
+              "imported_mtime": 1794688823.5829918,
+              "current_mtime": 1794688823.5829918,
+              "imported_hash": "1bf3feb3b41f",
+              "current_hash": "1bf3feb3b41f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research_associations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research_associations.py",
+              "imported_mtime": 1794688823.5837128,
+              "current_mtime": 1794688823.5837128,
+              "imported_hash": "a847d8dbb6b6",
+              "current_hash": "a847d8dbb6b6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.message_presentation_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/message_presentation_schema.py",
+              "imported_mtime": 1792802131.7521574,
+              "current_mtime": 1792802131.7521574,
+              "imported_hash": "133ccd4ac657",
+              "current_hash": "133ccd4ac657",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.session_manifests": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/session_manifests.py",
+              "imported_mtime": 1794514073.1828518,
+              "current_mtime": 1794514073.1828518,
+              "imported_hash": "4cca44adae84",
+              "current_hash": "4cca44adae84",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_deferral_requests": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_deferral_requests.py",
+              "imported_mtime": 1795108747.9601493,
+              "current_mtime": 1795108747.9601493,
+              "imported_hash": "708519ee1048",
+              "current_hash": "708519ee1048",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_attribution": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_attribution.py",
+              "imported_mtime": 1795470686.0891006,
+              "current_mtime": 1795470686.0891006,
+              "imported_hash": "172f660c8630",
+              "current_hash": "172f660c8630",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_assignment_supersession": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_assignment_supersession.py",
+              "imported_mtime": 1794514011.3265426,
+              "current_mtime": 1794514011.3265426,
+              "imported_hash": "6e117b963398",
+              "current_hash": "6e117b963398",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_page": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_page.py",
+              "imported_mtime": 1794688823.5948005,
+              "current_mtime": 1794688823.5948005,
+              "imported_hash": "97c7d2ba56d2",
+              "current_hash": "97c7d2ba56d2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.process_binding_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/process_binding_schema.py",
+              "imported_mtime": 1794578344.1622875,
+              "current_mtime": 1794578344.1622875,
+              "imported_hash": "29ef46592ae8",
+              "current_hash": "29ef46592ae8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_change_request_decisions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_change_request_decisions.py",
+              "imported_mtime": 1794514010.9360783,
+              "current_mtime": 1794514010.9360783,
+              "imported_hash": "49e3c811b9d9",
+              "current_hash": "49e3c811b9d9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.dispatch_controls": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/dispatch_controls.py",
+              "imported_mtime": 1794882281.7719603,
+              "current_mtime": 1794882281.7719603,
+              "imported_hash": "e49484943060",
+              "current_hash": "e49484943060",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.events": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/events.py",
+              "imported_mtime": 1794688823.5792322,
+              "current_mtime": 1794688823.5792322,
+              "imported_hash": "68ced2182a1f",
+              "current_hash": "68ced2182a1f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_delivery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_delivery.py",
+              "imported_mtime": 1795470570.1768477,
+              "current_mtime": 1795470570.1768477,
+              "imported_hash": "364cd9edd19e",
+              "current_hash": "364cd9edd19e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.advisor_fleet_views": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/advisor_fleet_views.py",
+              "imported_mtime": 1794776783.8221135,
+              "current_mtime": 1794776783.8221135,
+              "imported_hash": "628e993d324a",
+              "current_hash": "628e993d324a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_signal_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_signal_schema.py",
+              "imported_mtime": 1792806438.4947278,
+              "current_mtime": 1792806438.4947278,
+              "imported_hash": "e580a443339e",
+              "current_hash": "e580a443339e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_dispatch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_dispatch.py",
+              "imported_mtime": 1795625778.0884726,
+              "current_mtime": 1795625778.0884726,
+              "imported_hash": "93d3f7985b69",
+              "current_hash": "93d3f7985b69",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_review_confirmation_carry_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_review_confirmation_carry_schema.py",
+              "imported_mtime": 1794729091.0053756,
+              "current_mtime": 1794729091.0053756,
+              "imported_hash": "ba05a5e332c4",
+              "current_hash": "ba05a5e332c4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.quota_gate_settings": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/quota_gate_settings.py",
+              "imported_mtime": 1795541170.3548186,
+              "current_mtime": 1795541170.3548186,
+              "imported_hash": "b41aa78d0b7d",
+              "current_hash": "b41aa78d0b7d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_watchdog": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_watchdog.py",
+              "imported_mtime": 1794847818.166945,
+              "current_mtime": 1794847818.166945,
+              "imported_hash": "d57c3fd7456b",
+              "current_hash": "d57c3fd7456b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_owner": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_owner.py",
+              "imported_mtime": 1794688823.5911286,
+              "current_mtime": 1794688823.5911286,
+              "imported_hash": "497cce68975c",
+              "current_hash": "497cce68975c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_deliberations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_deliberations.py",
+              "imported_mtime": 1794688823.5866816,
+              "current_mtime": 1794688823.5866816,
+              "imported_hash": "79d1bb52f8d5",
+              "current_hash": "79d1bb52f8d5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_readiness": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_readiness.py",
+              "imported_mtime": 1794511818.6823013,
+              "current_mtime": 1794511818.6823013,
+              "imported_hash": "f3cc47a54041",
+              "current_hash": "f3cc47a54041",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_evidence_errors": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_evidence_errors.py",
+              "imported_mtime": 1794164174.9992151,
+              "current_mtime": 1794164174.9992151,
+              "imported_hash": "307766b91634",
+              "current_hash": "307766b91634",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_monitor_deploy": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_monitor_deploy.py",
+              "imported_mtime": 1794798195.81094,
+              "current_mtime": 1794798195.81094,
+              "imported_hash": "0d9c0eac4bee",
+              "current_hash": "0d9c0eac4bee",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_deferral": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_deferral.py",
+              "imported_mtime": 1794514050.538318,
+              "current_mtime": 1794514050.538318,
+              "imported_hash": "c2a6ca08790a",
+              "current_hash": "c2a6ca08790a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.mcp_reload_attempts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/mcp_reload_attempts.py",
+              "imported_mtime": 1794688823.5806637,
+              "current_mtime": 1794688823.5806637,
+              "imported_hash": "c81519d32e55",
+              "current_hash": "c81519d32e55",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_settings": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_settings.py",
+              "imported_mtime": 1795470538.541532,
+              "current_mtime": 1795470538.541532,
+              "imported_hash": "954bf1c1d519",
+              "current_hash": "954bf1c1d519",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_task_quick": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_task_quick.py",
+              "imported_mtime": 1794688823.5974257,
+              "current_mtime": 1794688823.5974257,
+              "imported_hash": "5a443a32195f",
+              "current_hash": "5a443a32195f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.attachment_import_cli": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/attachment_import_cli.py",
+              "imported_mtime": 1794856955.4821377,
+              "current_mtime": 1794856955.4821377,
+              "imported_hash": "b8480f1a4537",
+              "current_hash": "b8480f1a4537",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_read_report": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_read_report.py",
+              "imported_mtime": 1794688823.5951543,
+              "current_mtime": 1794688823.5951543,
+              "imported_hash": "8dcaa9a22928",
+              "current_hash": "8dcaa9a22928",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.serving_migration": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/serving_migration.py",
+              "imported_mtime": 1795631101.305985,
+              "current_mtime": 1795631101.305985,
+              "imported_hash": "5a745b3cf292",
+              "current_hash": "5a745b3cf292",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_operation_history": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_operation_history.py",
+              "imported_mtime": 1794514013.0712597,
+              "current_mtime": 1794514013.0712597,
+              "imported_hash": "adcec5a2d679",
+              "current_hash": "adcec5a2d679",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.stage_hold": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/stage_hold.py",
+              "imported_mtime": 1794688823.58956,
+              "current_mtime": 1794688823.58956,
+              "imported_hash": "739880a9db67",
+              "current_hash": "739880a9db67",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.project_registry_lookup": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/project_registry_lookup.py",
+              "imported_mtime": 1794688823.583256,
+              "current_mtime": 1794688823.583256,
+              "imported_hash": "a29be73a9107",
+              "current_hash": "a29be73a9107",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.operator_templates": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/operator_templates.py",
+              "imported_mtime": 1795477746.7278752,
+              "current_mtime": 1795477746.7278752,
+              "imported_hash": "a755984d8e4c",
+              "current_hash": "a755984d8e4c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_efficiency": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_efficiency.py",
+              "imported_mtime": 1794688823.59083,
+              "current_mtime": 1794688823.59083,
+              "imported_hash": "3f596042164e",
+              "current_hash": "3f596042164e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_advisor_recovery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_advisor_recovery.py",
+              "imported_mtime": 1795333166.7163894,
+              "current_mtime": 1795333166.7163894,
+              "imported_hash": "4b4f8862ae78",
+              "current_hash": "4b4f8862ae78",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_schema.py",
+              "imported_mtime": 1795470608.4627874,
+              "current_mtime": 1795470608.4627874,
+              "imported_hash": "79551ab876c8",
+              "current_hash": "79551ab876c8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_audience": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_audience.py",
+              "imported_mtime": 1792960808.1515617,
+              "current_mtime": 1792960808.1515617,
+              "imported_hash": "773e62b0c739",
+              "current_hash": "773e62b0c739",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_history_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_history_schema.py",
+              "imported_mtime": 1794801439.699037,
+              "current_mtime": 1794801439.699037,
+              "imported_hash": "90b45bc0b465",
+              "current_hash": "90b45bc0b465",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.advisor": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/advisor.py",
+              "imported_mtime": 1795197017.5651639,
+              "current_mtime": 1795197017.5651639,
+              "imported_hash": "cd95a22b0226",
+              "current_hash": "cd95a22b0226",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.rework_notice_delivery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/rework_notice_delivery.py",
+              "imported_mtime": 1794688823.5850637,
+              "current_mtime": 1794688823.5850637,
+              "imported_hash": "ac5a650be8c4",
+              "current_hash": "ac5a650be8c4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.system_directives": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/system_directives.py",
+              "imported_mtime": 1795477764.4671438,
+              "current_mtime": 1795477764.4671438,
+              "imported_hash": "ea8ecade1af5",
+              "current_hash": "ea8ecade1af5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.notify": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/notify.py",
+              "imported_mtime": 1794688823.5821917,
+              "current_mtime": 1794688823.5821917,
+              "imported_hash": "b53739277adf",
+              "current_hash": "b53739277adf",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.settings_catalog": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/settings_catalog.py",
+              "imported_mtime": 1795611187.8177736,
+              "current_mtime": 1795611187.8177736,
+              "imported_hash": "8cc25ff6f2dc",
+              "current_hash": "8cc25ff6f2dc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_advisor_reachability": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_advisor_reachability.py",
+              "imported_mtime": 1794688823.5866816,
+              "current_mtime": 1794688823.5866816,
+              "imported_hash": "29f263c0efd7",
+              "current_hash": "29f263c0efd7",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.mutation_admission": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/mutation_admission.py",
+              "imported_mtime": 1795458084.8904963,
+              "current_mtime": 1795458084.8904963,
+              "imported_hash": "05119ba622cf",
+              "current_hash": "05119ba622cf",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.dashboard_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/dashboard_schema.py",
+              "imported_mtime": 1794688823.5787945,
+              "current_mtime": 1794688823.5787945,
+              "imported_hash": "3800b8e996a7",
+              "current_hash": "3800b8e996a7",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_alerts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_alerts.py",
+              "imported_mtime": 1795470525.392671,
+              "current_mtime": 1795470525.392671,
+              "imported_hash": "922807daa74b",
+              "current_hash": "922807daa74b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.message_correlations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/message_correlations.py",
+              "imported_mtime": 1794688823.5811284,
+              "current_mtime": 1794688823.5811284,
+              "imported_hash": "409704695ea2",
+              "current_hash": "409704695ea2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.audit_mapping": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/audit_mapping.py",
+              "imported_mtime": 1794688823.5756996,
+              "current_mtime": 1794688823.5756996,
+              "imported_hash": "66478d4c9ae4",
+              "current_hash": "66478d4c9ae4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_evidence_v2": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_evidence_v2.py",
+              "imported_mtime": 1794514023.2415473,
+              "current_mtime": 1794514023.2415473,
+              "imported_hash": "319c15677a07",
+              "current_hash": "319c15677a07",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_review_fleet_scope_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_review_fleet_scope_schema.py",
+              "imported_mtime": 1794695623.0002267,
+              "current_mtime": 1794695623.0002267,
+              "imported_hash": "efa61165bc9c",
+              "current_hash": "efa61165bc9c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.approval_alerts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/approval_alerts.py",
+              "imported_mtime": 1794514340.1111536,
+              "current_mtime": 1794514340.1111536,
+              "imported_hash": "b14ae518081b",
+              "current_hash": "b14ae518081b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.response_dates": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/response_dates.py",
+              "imported_mtime": 1794688823.5844977,
+              "current_mtime": 1794688823.5844977,
+              "imported_hash": "34f5db4b2c2a",
+              "current_hash": "34f5db4b2c2a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_text_charge": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_text_charge.py",
+              "imported_mtime": 1795611498.273129,
+              "current_mtime": 1795611498.273129,
+              "imported_hash": "f989e9a64cd1",
+              "current_hash": "f989e9a64cd1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.database": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/database.py",
+              "imported_mtime": 1794688823.578958,
+              "current_mtime": 1794688823.578958,
+              "imported_hash": "c191551a47f8",
+              "current_hash": "c191551a47f8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.operator_task_control": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/operator_task_control.py",
+              "imported_mtime": 1794675770.2435944,
+              "current_mtime": 1794675770.2435944,
+              "imported_hash": "65fda87073fd",
+              "current_hash": "65fda87073fd",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_resolution": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_resolution.py",
+              "imported_mtime": 1795477716.9068372,
+              "current_mtime": 1795477716.9068372,
+              "imported_hash": "6b95ca951924",
+              "current_hash": "6b95ca951924",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.inbox_routing": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/inbox_routing.py",
+              "imported_mtime": 1794688823.5804393,
+              "current_mtime": 1794688823.5804393,
+              "imported_hash": "c69bee4c08dc",
+              "current_hash": "c69bee4c08dc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_revisions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_revisions.py",
+              "imported_mtime": 1794730603.7443595,
+              "current_mtime": 1794730603.7443595,
+              "imported_hash": "b53c5ee7fc5a",
+              "current_hash": "b53c5ee7fc5a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.control_center_settings": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/control_center_settings.py",
+              "imported_mtime": 1795537306.6716926,
+              "current_mtime": 1795537306.6716926,
+              "imported_hash": "28770917c017",
+              "current_hash": "28770917c017",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_tmux_sweep": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_tmux_sweep.py",
+              "imported_mtime": 1795632118.0329337,
+              "current_mtime": 1795632118.0329337,
+              "imported_hash": "9e3a2c2c7e3a",
+              "current_hash": "9e3a2c2c7e3a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.service_session_input": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/service_session_input.py",
+              "imported_mtime": 1794688823.5889204,
+              "current_mtime": 1794688823.5889204,
+              "imported_hash": "d9dfd2c1c9e8",
+              "current_hash": "d9dfd2c1c9e8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.revision_changes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/revision_changes.py",
+              "imported_mtime": 1795457984.2190187,
+              "current_mtime": 1795457984.2190187,
+              "imported_hash": "aca360fd3014",
+              "current_hash": "aca360fd3014",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_task_flow_links": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_task_flow_links.py",
+              "imported_mtime": 1794514008.3372893,
+              "current_mtime": 1794514008.3372893,
+              "imported_hash": "16bc3dc03cc4",
+              "current_hash": "16bc3dc03cc4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_presentation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_presentation.py",
+              "imported_mtime": 1795665903.587871,
+              "current_mtime": 1795665903.587871,
+              "imported_hash": "a82517ccc003",
+              "current_hash": "a82517ccc003",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_failure": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_failure.py",
+              "imported_mtime": 1794149138.161579,
+              "current_mtime": 1794149138.161579,
+              "imported_hash": "fa08522948d9",
+              "current_hash": "fa08522948d9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_references": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_references.py",
+              "imported_mtime": 1794688823.595384,
+              "current_mtime": 1794688823.595384,
+              "imported_hash": "dc4a19c72ec5",
+              "current_hash": "dc4a19c72ec5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.skill_invocations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/skill_invocations.py",
+              "imported_mtime": 1795648663.7127538,
+              "current_mtime": 1795648663.7127538,
+              "imported_hash": "e24f89b37298",
+              "current_hash": "e24f89b37298",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_review_authority_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_review_authority_schema.py",
+              "imported_mtime": 1794675411.3055344,
+              "current_mtime": 1794675411.3055344,
+              "imported_hash": "ff63f11d1b9a",
+              "current_hash": "ff63f11d1b9a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_metadata": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_metadata.py",
+              "imported_mtime": 1792154779.5904088,
+              "current_mtime": 1792154779.5904088,
+              "imported_hash": "2adbfd13f819",
+              "current_hash": "2adbfd13f819",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_evidence_v2_fields": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_evidence_v2_fields.py",
+              "imported_mtime": 1794688823.5761836,
+              "current_mtime": 1794688823.5761836,
+              "imported_hash": "82522ae138e3",
+              "current_hash": "82522ae138e3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_assignment_hold": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_assignment_hold.py",
+              "imported_mtime": 1794514008.7803183,
+              "current_mtime": 1794514008.7803183,
+              "imported_hash": "9c9a0f669938",
+              "current_hash": "9c9a0f669938",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.documentation_agent": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/documentation_agent.py",
+              "imported_mtime": 1792535525.6464376,
+              "current_mtime": 1792535525.6464376,
+              "imported_hash": "5af77132cce3",
+              "current_hash": "5af77132cce3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.knowledge": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/knowledge.py",
+              "imported_mtime": 1794688823.5805695,
+              "current_mtime": 1794688823.5805695,
+              "imported_hash": "68d380a2d07f",
+              "current_hash": "68d380a2d07f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_roster": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_roster.py",
+              "imported_mtime": 1795650018.8706818,
+              "current_mtime": 1795650018.8706818,
+              "imported_hash": "0b51b7524392",
+              "current_hash": "0b51b7524392",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.project_registry_projection": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/project_registry_projection.py",
+              "imported_mtime": 1792243401.7495801,
+              "current_mtime": 1792243401.7495801,
+              "imported_hash": "39769f4713fa",
+              "current_hash": "39769f4713fa",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.message_correlation_types": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/message_correlation_types.py",
+              "imported_mtime": 1794164407.1837685,
+              "current_mtime": 1794164407.1837685,
+              "imported_hash": "b2042079f8ef",
+              "current_hash": "b2042079f8ef",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.message_attachments": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/message_attachments.py",
+              "imported_mtime": 1794860068.1414325,
+              "current_mtime": 1794860068.1414325,
+              "imported_hash": "2f4c15cf15e6",
+              "current_hash": "2f4c15cf15e6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_edits": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_edits.py",
+              "imported_mtime": 1795472174.76758,
+              "current_mtime": 1795472174.76758,
+              "imported_hash": "773197f818d4",
+              "current_hash": "773197f818d4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_frames": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_frames.py",
+              "imported_mtime": 1795641989.7181628,
+              "current_mtime": 1795641989.7181628,
+              "imported_hash": "15663ff1c4bb",
+              "current_hash": "15663ff1c4bb",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_notes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_notes.py",
+              "imported_mtime": 1794688823.5910392,
+              "current_mtime": 1794688823.5910392,
+              "imported_hash": "dde5058279c9",
+              "current_hash": "dde5058279c9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.response_budget": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/response_budget.py",
+              "imported_mtime": 1795487395.885364,
+              "current_mtime": 1795487395.885364,
+              "imported_hash": "58958c5b9379",
+              "current_hash": "58958c5b9379",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_recovery_launch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_recovery_launch.py",
+              "imported_mtime": 1793747362.9350314,
+              "current_mtime": 1793747362.9350314,
+              "imported_hash": "5e25bcf61747",
+              "current_hash": "5e25bcf61747",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_context": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_context.py",
+              "imported_mtime": 1795971510.512082,
+              "current_mtime": 1795971510.512082,
+              "imported_hash": "6ccbcf688f21",
+              "current_hash": "6ccbcf688f21",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_creation_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_creation_schema.py",
+              "imported_mtime": 1794688823.590595,
+              "current_mtime": 1794688823.590595,
+              "imported_hash": "f3e56d7a9260",
+              "current_hash": "f3e56d7a9260",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.correlation_refs": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/correlation_refs.py",
+              "imported_mtime": 1794688823.5769756,
+              "current_mtime": 1794688823.5769756,
+              "imported_hash": "d75a60f6f194",
+              "current_hash": "d75a60f6f194",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.provider_sessions_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/provider_sessions_schema.py",
+              "imported_mtime": 1795308538.4854667,
+              "current_mtime": 1795308538.4854667,
+              "imported_hash": "74f7936f760f",
+              "current_hash": "74f7936f760f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.provider_sessions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/provider_sessions.py",
+              "imported_mtime": 1795307898.562795,
+              "current_mtime": 1795307898.562795,
+              "imported_hash": "5e850295826f",
+              "current_hash": "5e850295826f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_read_wake": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_read_wake.py",
+              "imported_mtime": 1795629750.8980384,
+              "current_mtime": 1795629750.8980384,
+              "imported_hash": "6f322e3869e3",
+              "current_hash": "6f322e3869e3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_links": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_links.py",
+              "imported_mtime": 1794688823.5909126,
+              "current_mtime": 1794688823.5909126,
+              "imported_hash": "143f0df159c3",
+              "current_hash": "143f0df159c3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_receipts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_receipts.py",
+              "imported_mtime": 1793047618.5612705,
+              "current_mtime": 1793047618.5612705,
+              "imported_hash": "22016cb09fad",
+              "current_hash": "22016cb09fad",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_operation_resources": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_operation_resources.py",
+              "imported_mtime": 1794270471.115169,
+              "current_mtime": 1794270471.115169,
+              "imported_hash": "c16042441a86",
+              "current_hash": "c16042441a86",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_token_intervals": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_token_intervals.py",
+              "imported_mtime": 1794514113.509891,
+              "current_mtime": 1794514113.509891,
+              "imported_hash": "dcf5d44344fc",
+              "current_hash": "dcf5d44344fc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.operator_asks": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/operator_asks.py",
+              "imported_mtime": 1794688823.5822642,
+              "current_mtime": 1794688823.5822642,
+              "imported_hash": "c3d2ca92baea",
+              "current_hash": "c3d2ca92baea",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.system_directive_wake_result": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/system_directive_wake_result.py",
+              "imported_mtime": 1795617954.8573072,
+              "current_mtime": 1795617954.8573072,
+              "imported_hash": "39aca8bad62e",
+              "current_hash": "39aca8bad62e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_text_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_text_schema.py",
+              "imported_mtime": 1795611166.2477868,
+              "current_mtime": 1795611166.2477868,
+              "imported_hash": "fad2e03e5a0e",
+              "current_hash": "fad2e03e5a0e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_fleet_operations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_fleet_operations.py",
+              "imported_mtime": 1794688823.5969458,
+              "current_mtime": 1794688823.5969458,
+              "imported_hash": "f13a2f276ccb",
+              "current_hash": "f13a2f276ccb",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.message_templates": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/message_templates.py",
+              "imported_mtime": 1795611170.3425477,
+              "current_mtime": 1795611170.3425477,
+              "imported_hash": "7a3cd5587e81",
+              "current_hash": "7a3cd5587e81",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_whisper_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_whisper_schema.py",
+              "imported_mtime": 1792788017.5088928,
+              "current_mtime": 1792788017.5088928,
+              "imported_hash": "0642c2a2995c",
+              "current_hash": "0642c2a2995c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_deferral_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_deferral_schema.py",
+              "imported_mtime": 1792783196.261837,
+              "current_mtime": 1792783196.261837,
+              "imported_hash": "e9fe67938dc5",
+              "current_hash": "e9fe67938dc5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research_errors": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research_errors.py",
+              "imported_mtime": 1794688823.5840018,
+              "current_mtime": 1794688823.5840018,
+              "imported_hash": "d33a4e846ed6",
+              "current_hash": "d33a4e846ed6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_status_retirement": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_status_retirement.py",
+              "imported_mtime": 1794688823.592682,
+              "current_mtime": 1794688823.592682,
+              "imported_hash": "b0aa2b77c62c",
+              "current_hash": "b0aa2b77c62c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_surface": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_surface.py",
+              "imported_mtime": 1792660988.750951,
+              "current_mtime": 1792660988.750951,
+              "imported_hash": "2f50c2c0e85d",
+              "current_hash": "2f50c2c0e85d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_review_evidence": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_review_evidence.py",
+              "imported_mtime": 1795477754.1339557,
+              "current_mtime": 1795477754.1339557,
+              "imported_hash": "b678c62787e4",
+              "current_hash": "b678c62787e4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.routing_suppression": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/routing_suppression.py",
+              "imported_mtime": 1794688823.5851343,
+              "current_mtime": 1794688823.5851343,
+              "imported_hash": "b8e824c42307",
+              "current_hash": "b8e824c42307",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_read": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_read.py",
+              "imported_mtime": 1794514024.944887,
+              "current_mtime": 1794514024.944887,
+              "imported_hash": "de28e203034a",
+              "current_hash": "de28e203034a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.rework_confirmation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/rework_confirmation.py",
+              "imported_mtime": 1795333168.47661,
+              "current_mtime": 1795333168.47661,
+              "imported_hash": "bd8d729b2d19",
+              "current_hash": "bd8d729b2d19",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_operational_rework": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_operational_rework.py",
+              "imported_mtime": 1795625720.8409612,
+              "current_mtime": 1795625720.8409612,
+              "imported_hash": "95b90197a3be",
+              "current_hash": "95b90197a3be",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.project_quiesce": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/project_quiesce.py",
+              "imported_mtime": 1794688823.5829186,
+              "current_mtime": 1794688823.5829186,
+              "imported_hash": "9641dba545ee",
+              "current_hash": "9641dba545ee",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_management_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_management_schema.py",
+              "imported_mtime": 1794688823.5778122,
+              "current_mtime": 1794688823.5778122,
+              "imported_hash": "38e29061f495",
+              "current_hash": "38e29061f495",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_review_escalation_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_review_escalation_schema.py",
+              "imported_mtime": 1794728682.5392692,
+              "current_mtime": 1794728682.5392692,
+              "imported_hash": "1f58c9a7f16a",
+              "current_hash": "1f58c9a7f16a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.stage_run": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/stage_run.py",
+              "imported_mtime": 1794514043.5160897,
+              "current_mtime": 1794514043.5160897,
+              "imported_hash": "4e895581199a",
+              "current_hash": "4e895581199a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.mcp_reload_targets": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/mcp_reload_targets.py",
+              "imported_mtime": 1794688823.5807679,
+              "current_mtime": 1794688823.5807679,
+              "imported_hash": "be161326b116",
+              "current_hash": "be161326b116",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.handoffs": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/handoffs.py",
+              "imported_mtime": 1794688823.5800476,
+              "current_mtime": 1794688823.5800476,
+              "imported_hash": "225948a8d239",
+              "current_hash": "225948a8d239",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_read_receipts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_read_receipts.py",
+              "imported_mtime": 1794730003.845439,
+              "current_mtime": 1794730003.845439,
+              "imported_hash": "606bebfba424",
+              "current_hash": "606bebfba424",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_frame_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_frame_schema.py",
+              "imported_mtime": 1794688823.594593,
+              "current_mtime": 1794688823.594593,
+              "imported_hash": "e1b990a9ad73",
+              "current_hash": "e1b990a9ad73",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_report_integrity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_report_integrity.py",
+              "imported_mtime": 1795383710.7678473,
+              "current_mtime": 1795383710.7678473,
+              "imported_hash": "440f4cd709d5",
+              "current_hash": "440f4cd709d5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_similarity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_similarity.py",
+              "imported_mtime": 1794514011.9802413,
+              "current_mtime": 1794514011.9802413,
+              "imported_hash": "45515cdbd50c",
+              "current_hash": "45515cdbd50c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_recall": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_recall.py",
+              "imported_mtime": 1794688823.595249,
+              "current_mtime": 1794688823.595249,
+              "imported_hash": "ccf057123f9d",
+              "current_hash": "ccf057123f9d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_registry": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_registry.py",
+              "imported_mtime": 1795477747.8199785,
+              "current_mtime": 1795477747.8199785,
+              "imported_hash": "1e66f91af2b9",
+              "current_hash": "1e66f91af2b9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.service_reload_notice": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/service_reload_notice.py",
+              "imported_mtime": 1794795412.01757,
+              "current_mtime": 1794795412.01757,
+              "imported_hash": "0549f550cb23",
+              "current_hash": "0549f550cb23",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.idle_agent_assessment_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/idle_agent_assessment_schema.py",
+              "imported_mtime": 1794979801.5558424,
+              "current_mtime": 1794979801.5558424,
+              "imported_hash": "d072aab5e5f8",
+              "current_hash": "d072aab5e5f8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.stage_notes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/stage_notes.py",
+              "imported_mtime": 1794688823.58956,
+              "current_mtime": 1794688823.58956,
+              "imported_hash": "ee64bed029e1",
+              "current_hash": "ee64bed029e1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.service_reload": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/service_reload.py",
+              "imported_mtime": 1795477753.0266294,
+              "current_mtime": 1795477753.0266294,
+              "imported_hash": "cb32abda45d2",
+              "current_hash": "cb32abda45d2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_disposition": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_disposition.py",
+              "imported_mtime": 1794688823.590769,
+              "current_mtime": 1794688823.590769,
+              "imported_hash": "829e71bceed2",
+              "current_hash": "829e71bceed2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.settings": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/settings.py",
+              "imported_mtime": 1794688823.5892823,
+              "current_mtime": 1794688823.5892823,
+              "imported_hash": "3737925d4d53",
+              "current_hash": "3737925d4d53",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_change_request_state": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_change_request_state.py",
+              "imported_mtime": 1794514012.1403854,
+              "current_mtime": 1794514012.1403854,
+              "imported_hash": "9c3ffd5a676c",
+              "current_hash": "9c3ffd5a676c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.telemetry_store": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/telemetry_store.py",
+              "imported_mtime": 1795477726.4946578,
+              "current_mtime": 1795477726.4946578,
+              "imported_hash": "338e7ca01f94",
+              "current_hash": "338e7ca01f94",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.phases": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/phases.py",
+              "imported_mtime": 1794688823.5824885,
+              "current_mtime": 1794688823.5824885,
+              "imported_hash": "b039303bdabe",
+              "current_hash": "b039303bdabe",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.service_reload_quiesce": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/service_reload_quiesce.py",
+              "imported_mtime": 1793982581.398409,
+              "current_mtime": 1793982581.398409,
+              "imported_hash": "053497dff34e",
+              "current_hash": "053497dff34e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.provider_capacity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/provider_capacity.py",
+              "imported_mtime": 1795360329.8243513,
+              "current_mtime": 1795360329.8243513,
+              "imported_hash": "661588595b89",
+              "current_hash": "661588595b89",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_templates": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_templates.py",
+              "imported_mtime": 1794688823.5968623,
+              "current_mtime": 1794688823.5968623,
+              "imported_hash": "d6a5db9402bc",
+              "current_hash": "d6a5db9402bc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_pane_reading": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_pane_reading.py",
+              "imported_mtime": 1796058650.0646522,
+              "current_mtime": 1796058650.0646522,
+              "imported_hash": "4c221411c123",
+              "current_hash": "4c221411c123",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_operation_reports": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_operation_reports.py",
+              "imported_mtime": 1795477745.374619,
+              "current_mtime": 1795477745.374619,
+              "imported_hash": "ceb8dd235d5c",
+              "current_hash": "ceb8dd235d5c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_full_system_reload": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_full_system_reload.py",
+              "imported_mtime": 1793982695.1812398,
+              "current_mtime": 1793982695.1812398,
+              "imported_hash": "0ed8f2d05af7",
+              "current_hash": "0ed8f2d05af7",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research_discovery": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research_discovery.py",
+              "imported_mtime": 1795477792.774679,
+              "current_mtime": 1795477792.774679,
+              "imported_hash": "5d3af0cedfe1",
+              "current_hash": "5d3af0cedfe1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_redispatch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_redispatch.py",
+              "imported_mtime": 1794688823.584745,
+              "current_mtime": 1794688823.584745,
+              "imported_hash": "b2fbcdd34045",
+              "current_hash": "b2fbcdd34045",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.restart_registry": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/restart_registry.py",
+              "imported_mtime": 1794794816.5402913,
+              "current_mtime": 1794794816.5402913,
+              "imported_hash": "88bbec267ce6",
+              "current_hash": "88bbec267ce6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.advisor_project_scope": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/advisor_project_scope.py",
+              "imported_mtime": 1794695559.1893559,
+              "current_mtime": 1794695559.1893559,
+              "imported_hash": "b7357a9f9fef",
+              "current_hash": "b7357a9f9fef",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_change_request_submission": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_change_request_submission.py",
+              "imported_mtime": 1795195337.0641325,
+              "current_mtime": 1795195337.0641325,
+              "imported_hash": "64834343f589",
+              "current_hash": "64834343f589",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.tasks": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/tasks.py",
+              "imported_mtime": 1795801142.2350776,
+              "current_mtime": 1795801142.2350776,
+              "imported_hash": "16f98278ac0c",
+              "current_hash": "16f98278ac0c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.notification_params": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/notification_params.py",
+              "imported_mtime": 1795117996.2891748,
+              "current_mtime": 1795117996.2891748,
+              "imported_hash": "5c5fbe9b0b56",
+              "current_hash": "5c5fbe9b0b56",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_review_escalation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_review_escalation.py",
+              "imported_mtime": 1795333178.2269108,
+              "current_mtime": 1795333178.2269108,
+              "imported_hash": "04eab7587e3b",
+              "current_hash": "04eab7587e3b",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_termination_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_termination_schema.py",
+              "imported_mtime": 1793747413.1758506,
+              "current_mtime": 1793747413.1758506,
+              "imported_hash": "8ac24d78f903",
+              "current_hash": "8ac24d78f903",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema.py",
+              "imported_mtime": 1795477706.2298617,
+              "current_mtime": 1795477706.2298617,
+              "imported_hash": "e7a6ad93b65c",
+              "current_hash": "e7a6ad93b65c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_restart_services": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_restart_services.py",
+              "imported_mtime": 1794793878.5544505,
+              "current_mtime": 1794793878.5544505,
+              "imported_hash": "e70015f7e8d5",
+              "current_hash": "e70015f7e8d5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.attachment_access": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/attachment_access.py",
+              "imported_mtime": 1794860100.963835,
+              "current_mtime": 1794860100.963835,
+              "imported_hash": "2422ec1f1d1e",
+              "current_hash": "2422ec1f1d1e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_episodes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_episodes.py",
+              "imported_mtime": 1794688823.5962706,
+              "current_mtime": 1794688823.5962706,
+              "imported_hash": "1b235d46a871",
+              "current_hash": "1b235d46a871",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.service_mutation_admission": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/service_mutation_admission.py",
+              "imported_mtime": 1794514046.189045,
+              "current_mtime": 1794514046.189045,
+              "imported_hash": "461f6ae49b1d",
+              "current_hash": "461f6ae49b1d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_axon_evidence": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_axon_evidence.py",
+              "imported_mtime": 1795486150.4888911,
+              "current_mtime": 1795486150.4888911,
+              "imported_hash": "6155ae772bec",
+              "current_hash": "6155ae772bec",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.wake_text_defaults": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/wake_text_defaults.py",
+              "imported_mtime": 1794688823.5979106,
+              "current_mtime": 1794688823.5979106,
+              "imported_hash": "7e9229d53080",
+              "current_hash": "7e9229d53080",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_lifecycle": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_lifecycle.py",
+              "imported_mtime": 1794688823.5964842,
+              "current_mtime": 1794688823.5964842,
+              "imported_hash": "195beb1af014",
+              "current_hash": "195beb1af014",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_audience_views": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_audience_views.py",
+              "imported_mtime": 1792960651.3910918,
+              "current_mtime": 1792960651.3910918,
+              "imported_hash": "413d6cbd65a8",
+              "current_hash": "413d6cbd65a8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_agent_task_claims": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_agent_task_claims.py",
+              "imported_mtime": 1794514030.5653236,
+              "current_mtime": 1794514030.5653236,
+              "imported_hash": "0d0899b578a3",
+              "current_hash": "0d0899b578a3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_post_gate": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_post_gate.py",
+              "imported_mtime": 1794688823.594978,
+              "current_mtime": 1794688823.594978,
+              "imported_hash": "7ae6dfd9ca90",
+              "current_hash": "7ae6dfd9ca90",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.foundation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/foundation.py",
+              "imported_mtime": 1795195516.7804193,
+              "current_mtime": 1795195516.7804193,
+              "imported_hash": "3cfa185e0377",
+              "current_hash": "3cfa185e0377",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_project_activity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_project_activity.py",
+              "imported_mtime": 1794688823.5970306,
+              "current_mtime": 1794688823.5970306,
+              "imported_hash": "12e98bcdd0f6",
+              "current_hash": "12e98bcdd0f6",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_page_receipts": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_page_receipts.py",
+              "imported_mtime": 1792960492.9574533,
+              "current_mtime": 1792960492.9574533,
+              "imported_hash": "05c5f8b17072",
+              "current_hash": "05c5f8b17072",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_termination": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_termination.py",
+              "imported_mtime": 1794688823.5779238,
+              "current_mtime": 1794688823.5779238,
+              "imported_hash": "e51e94c810d5",
+              "current_hash": "e51e94c810d5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_verifiers": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_verifiers.py",
+              "imported_mtime": 1794688823.5927694,
+              "current_mtime": 1794688823.5927694,
+              "imported_hash": "6d0671af059f",
+              "current_hash": "6d0671af059f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.session_input": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/session_input.py",
+              "imported_mtime": 1794688823.5889974,
+              "current_mtime": 1794688823.5889974,
+              "imported_hash": "f00d4e63bfde",
+              "current_hash": "f00d4e63bfde",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.pyidentity_host": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/pyidentity_host.py",
+              "imported_mtime": 1795820138.1287413,
+              "current_mtime": 1795820138.1287413,
+              "imported_hash": "1645696cd322",
+              "current_hash": "1645696cd322",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_task_stage_executor": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_task_stage_executor.py",
+              "imported_mtime": 1794688823.5975006,
+              "current_mtime": 1794688823.5975006,
+              "imported_hash": "7699441382d8",
+              "current_hash": "7699441382d8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.axon_script_effects": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/axon_script_effects.py",
+              "imported_mtime": 1794934831.70733,
+              "current_mtime": 1794934831.70733,
+              "imported_hash": "892da16241c2",
+              "current_hash": "892da16241c2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_disposition": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_disposition.py",
+              "imported_mtime": 1795470583.7333195,
+              "current_mtime": 1795470583.7333195,
+              "imported_hash": "102d894562e4",
+              "current_hash": "102d894562e4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.route_hits": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/route_hits.py",
+              "imported_mtime": 1795297281.2649992,
+              "current_mtime": 1795297281.2649992,
+              "imported_hash": "a0e2c4824848",
+              "current_hash": "a0e2c4824848",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.threads": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/threads.py",
+              "imported_mtime": 1795477743.5945103,
+              "current_mtime": 1795477743.5945103,
+              "imported_hash": "387ddb583084",
+              "current_hash": "387ddb583084",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_restart": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_restart.py",
+              "imported_mtime": 1794514010.0252411,
+              "current_mtime": 1794514010.0252411,
+              "imported_hash": "244c96b24bf5",
+              "current_hash": "244c96b24bf5",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research_import": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research_import.py",
+              "imported_mtime": 1795477695.5661545,
+              "current_mtime": 1795477695.5661545,
+              "imported_hash": "22ff89add000",
+              "current_hash": "22ff89add000",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.seat_relief": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/seat_relief.py",
+              "imported_mtime": 1795477707.2042582,
+              "current_mtime": 1795477707.2042582,
+              "imported_hash": "c0a5da24d47e",
+              "current_hash": "c0a5da24d47e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.approval_alert_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/approval_alert_schema.py",
+              "imported_mtime": 1794092463.436405,
+              "current_mtime": 1794092463.436405,
+              "imported_hash": "ba95d8876ce3",
+              "current_hash": "ba95d8876ce3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.sessions": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/sessions.py",
+              "imported_mtime": 1794688823.589143,
+              "current_mtime": 1794688823.589143,
+              "imported_hash": "bdc496117fa8",
+              "current_hash": "bdc496117fa8",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.token_burn_deadlines": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/token_burn_deadlines.py",
+              "imported_mtime": 1795470551.462354,
+              "current_mtime": 1795470551.462354,
+              "imported_hash": "fc0a33a063ae",
+              "current_hash": "fc0a33a063ae",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.fleet_dispatch_gates": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/fleet_dispatch_gates.py",
+              "imported_mtime": 1794688823.579436,
+              "current_mtime": 1794688823.579436,
+              "imported_hash": "3336b7f85f54",
+              "current_hash": "3336b7f85f54",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_whispers": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_whispers.py",
+              "imported_mtime": 1794514037.2031994,
+              "current_mtime": 1794514037.2031994,
+              "imported_hash": "0e3118158356",
+              "current_hash": "0e3118158356",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.coordinators": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/coordinators.py",
+              "imported_mtime": 1795195422.3271108,
+              "current_mtime": 1795195422.3271108,
+              "imported_hash": "601d7b067052",
+              "current_hash": "601d7b067052",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_references": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_references.py",
+              "imported_mtime": 1794688823.5847993,
+              "current_mtime": 1794688823.5847993,
+              "imported_hash": "817a3bf1b55c",
+              "current_hash": "817a3bf1b55c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.activity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/activity.py",
+              "imported_mtime": 1794688823.5738034,
+              "current_mtime": 1794688823.5738034,
+              "imported_hash": "6ca6be983f43",
+              "current_hash": "6ca6be983f43",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_management": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_management.py",
+              "imported_mtime": 1795477693.0713258,
+              "current_mtime": 1795477693.0713258,
+              "imported_hash": "05563ddcb90a",
+              "current_hash": "05563ddcb90a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_performance": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_performance.py",
+              "imported_mtime": 1795801094.6580415,
+              "current_mtime": 1795801094.6580415,
+              "imported_hash": "a7a5ec1438cd",
+              "current_hash": "a7a5ec1438cd",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_service_reload": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_service_reload.py",
+              "imported_mtime": 1794688823.5879986,
+              "current_mtime": 1794688823.5879986,
+              "imported_hash": "7d86e0d37577",
+              "current_hash": "7d86e0d37577",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_assignment_hold_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_assignment_hold_schema.py",
+              "imported_mtime": 1793311081.2511678,
+              "current_mtime": 1793311081.2511678,
+              "imported_hash": "403a8d7d169d",
+              "current_hash": "403a8d7d169d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_deferral_requests_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_deferral_requests_schema.py",
+              "imported_mtime": 1793899249.9812775,
+              "current_mtime": 1793899249.9812775,
+              "imported_hash": "e4948f8e4c6f",
+              "current_hash": "e4948f8e4c6f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_columns": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_columns.py",
+              "imported_mtime": 1794688823.5866816,
+              "current_mtime": 1794688823.5866816,
+              "imported_hash": "7c37ebb7ab82",
+              "current_hash": "7c37ebb7ab82",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_inventory_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_inventory_schema.py",
+              "imported_mtime": 1792806542.162902,
+              "current_mtime": 1792806542.162902,
+              "imported_hash": "d4368c13cb07",
+              "current_hash": "d4368c13cb07",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.guard_refusal": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/guard_refusal.py",
+              "imported_mtime": 1794869631.515128,
+              "current_mtime": 1794869631.515128,
+              "imported_hash": "ff7f5adaf43f",
+              "current_hash": "ff7f5adaf43f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run.py",
+              "imported_mtime": 1795477684.153614,
+              "current_mtime": 1795477684.153614,
+              "imported_hash": "48e9d79666f9",
+              "current_hash": "48e9d79666f9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daemon_policy": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daemon_policy.py",
+              "imported_mtime": 1794514052.1847334,
+              "current_mtime": 1794514052.1847334,
+              "imported_hash": "cd1d96c123fd",
+              "current_hash": "cd1d96c123fd",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_audience_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_audience_schema.py",
+              "imported_mtime": 1794514337.2183087,
+              "current_mtime": 1794514337.2183087,
+              "imported_hash": "9de9e81bb9ea",
+              "current_hash": "9de9e81bb9ea",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.agent_presence": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/agent_presence.py",
+              "imported_mtime": 1794688823.5747075,
+              "current_mtime": 1794688823.5747075,
+              "imported_hash": "b9aacf55216f",
+              "current_hash": "b9aacf55216f",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.stage_executor": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/stage_executor.py",
+              "imported_mtime": 1795820151.8626485,
+              "current_mtime": 1795820151.8626485,
+              "imported_hash": "52ad349e8b1d",
+              "current_hash": "52ad349e8b1d",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/__init__.py",
+              "imported_mtime": 1794688823.5736797,
+              "current_mtime": 1794688823.5736797,
+              "imported_hash": "7aa727e7e58a",
+              "current_hash": "7aa727e7e58a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.review_surface": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/review_surface.py",
+              "imported_mtime": 1794688823.584976,
+              "current_mtime": 1794688823.584976,
+              "imported_hash": "2e24ab39c37a",
+              "current_hash": "2e24ab39c37a",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.attachment_contents": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/attachment_contents.py",
+              "imported_mtime": 1794860051.8970125,
+              "current_mtime": 1794860051.8970125,
+              "imported_hash": "a0ddeeb7d0fb",
+              "current_hash": "a0ddeeb7d0fb",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.inbox": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/inbox.py",
+              "imported_mtime": 1794789972.9595826,
+              "current_mtime": 1794789972.9595826,
+              "imported_hash": "0ef7581b9a83",
+              "current_hash": "0ef7581b9a83",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_processes": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_processes.py",
+              "imported_mtime": 1794149196.5101166,
+              "current_mtime": 1794149196.5101166,
+              "imported_hash": "83007203bdc7",
+              "current_hash": "83007203bdc7",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.advisor_terminal": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/advisor_terminal.py",
+              "imported_mtime": 1795643019.0878582,
+              "current_mtime": 1795643019.0878582,
+              "imported_hash": "235132d5494c",
+              "current_hash": "235132d5494c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_authority": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_authority.py",
+              "imported_mtime": 1794688823.58956,
+              "current_mtime": 1794688823.58956,
+              "imported_hash": "c957f3a36e19",
+              "current_hash": "c957f3a36e19",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_seat_wake_state": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_seat_wake_state.py",
+              "imported_mtime": 1794688823.5972452,
+              "current_mtime": 1794688823.5972452,
+              "imported_hash": "bea4aa548191",
+              "current_hash": "bea4aa548191",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.daily_run_assignment_supersession_schema": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/daily_run_assignment_supersession_schema.py",
+              "imported_mtime": 1793310129.5249248,
+              "current_mtime": 1793310129.5249248,
+              "imported_hash": "c52d649393a1",
+              "current_hash": "c52d649393a1",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.thread_audience_guards": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/thread_audience_guards.py",
+              "imported_mtime": 1792960012.6344318,
+              "current_mtime": 1792960012.6344318,
+              "imported_hash": "82c69bb9bbcc",
+              "current_hash": "82c69bb9bbcc",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.schema_system_directives": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/schema_system_directives.py",
+              "imported_mtime": 1794688823.588081,
+              "current_mtime": 1794688823.588081,
+              "imported_hash": "96ae4eaf0ade",
+              "current_hash": "96ae4eaf0ade",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.startup_diagnostics": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/startup_diagnostics.py",
+              "imported_mtime": 1794514114.5096397,
+              "current_mtime": 1794514114.5096397,
+              "imported_hash": "d9e0a8650db9",
+              "current_hash": "d9e0a8650db9",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.terminal_inventory": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/terminal_inventory.py",
+              "imported_mtime": 1794801436.0165243,
+              "current_mtime": 1794801436.0165243,
+              "imported_hash": "fac6522465a2",
+              "current_hash": "fac6522465a2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.process_binding_cli": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/process_binding_cli.py",
+              "imported_mtime": 1794688823.5828414,
+              "current_mtime": 1794688823.5828414,
+              "imported_hash": "60d9931fceca",
+              "current_hash": "60d9931fceca",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.research": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/research.py",
+              "imported_mtime": 1794688823.5835664,
+              "current_mtime": 1794688823.5835664,
+              "imported_hash": "6c5a026498aa",
+              "current_hash": "6c5a026498aa",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.deliberations": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/deliberations.py",
+              "imported_mtime": 1794688823.579068,
+              "current_mtime": 1794688823.579068,
+              "imported_hash": "00bf71a6d721",
+              "current_hash": "00bf71a6d721",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.task_creation": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/task_creation.py",
+              "imported_mtime": 1794688823.5896814,
+              "current_mtime": 1794688823.5896814,
+              "imported_hash": "6d8fa6c5ed38",
+              "current_hash": "6d8fa6c5ed38",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.wake_suppression": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/wake_suppression.py",
+              "imported_mtime": 1794688823.5975754,
+              "current_mtime": 1794688823.5975754,
+              "imported_hash": "5de624ce7cd2",
+              "current_hash": "5de624ce7cd2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "data.views_task_accountability": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/data/views_task_accountability.py",
+              "imported_mtime": 1794688823.5973299,
+              "current_mtime": 1794688823.5973299,
+              "imported_hash": "004a705394b3",
+              "current_hash": "004a705394b3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.config": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/config.py",
+              "imported_mtime": 1794688823.5724437,
+              "current_mtime": 1794688823.5724437,
+              "imported_hash": "a56474ee6ac3",
+              "current_hash": "a56474ee6ac3",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.identity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/identity.py",
+              "imported_mtime": 1795525625.6798313,
+              "current_mtime": 1795525625.6798313,
+              "imported_hash": "2a1b62266186",
+              "current_hash": "2a1b62266186",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.execution": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/execution.py",
+              "imported_mtime": 1794853195.2681715,
+              "current_mtime": 1794853195.2681715,
+              "imported_hash": "fb04fbc9e3f2",
+              "current_hash": "fb04fbc9e3f2",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.quota_refresh": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/quota_refresh.py",
+              "imported_mtime": 1795541268.530197,
+              "current_mtime": 1795541268.530197,
+              "imported_hash": "1771b26e860c",
+              "current_hash": "1771b26e860c",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.capacity": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/capacity.py",
+              "imported_mtime": 1795541238.4052422,
+              "current_mtime": 1795541238.4052422,
+              "imported_hash": "2402899d353e",
+              "current_hash": "2402899d353e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.claude_adapter": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/claude_adapter.py",
+              "imported_mtime": 1795478212.2673965,
+              "current_mtime": 1795478212.2673965,
+              "imported_hash": "2f8a1380febf",
+              "current_hash": "2f8a1380febf",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.selection": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/selection.py",
+              "imported_mtime": 1795298962.8661392,
+              "current_mtime": 1795298962.8661392,
+              "imported_hash": "d9ea8174cc09",
+              "current_hash": "d9ea8174cc09",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.environment": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/environment.py",
+              "imported_mtime": 1794688823.5727088,
+              "current_mtime": 1794688823.5727088,
+              "imported_hash": "4fe29b779b3e",
+              "current_hash": "4fe29b779b3e",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch.codex_adapter": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/codex_adapter.py",
+              "imported_mtime": 1795478211.793035,
+              "current_mtime": 1795478211.793035,
+              "imported_hash": "820c62b5eeb4",
+              "current_hash": "820c62b5eeb4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            },
+            "agent_launch": {
+              "file_path": "/home/savage-henry/projects/cortex-plugins/myelindrite/synapse/src/agent_launch/__init__.py",
+              "imported_mtime": 1793306252.4109492,
+              "current_mtime": 1793306252.4109492,
+              "imported_hash": "ad50c0b3abd4",
+              "current_hash": "ad50c0b3abd4",
+              "is_diverged": false,
+              "affected_runtimes": [
+                "daemon",
+                "mcp_server",
+                "web_server"
+              ]
+            }
+          },
+          "affected_runtimes_summary": [
+            "daemon"
+          ]
+        },
+        "service_version": null
+      }
+    }
+  }
+}
