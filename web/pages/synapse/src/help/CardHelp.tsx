@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import helpConfig from '../../config/help.config.json'
+import { readCaptureRun } from '../data/postApi'
 import { InfoButton } from '../../../../../foundation/frontend/src/core/components/InfoButton'
 import {
   SourceDialog,
@@ -46,9 +47,9 @@ function entryTagTone(entry: HelpEntryConfig): SourceTone {
   return 'warning'
 }
 
-/** The capture files carry no run stamp (the sampler writes it to INDEX.md only), so a help text's run reads "not reported". */
-function fillRun(text: string): string {
-  return text.replaceAll('{run}', 'not reported')
+/** `{run}` reads the `capture.run` stamp of the entry's capture file, or "not reported" when the file records none. */
+function fillRun(text: string, capture: string | undefined): string {
+  return text.replaceAll('{run}', (capture ? readCaptureRun(capture) : null) ?? 'not reported')
 }
 
 /**
@@ -97,9 +98,9 @@ export function SynapseHelpDialog({
       sqlView={entry.sql_view}
       fields={fields}
       served={hasServed}
-      filters={fillRun(entry.filters)}
+      filters={fillRun(entry.filters, entry.capture)}
       formula={entry.formula}
-      freshness={fillRun(entry.freshness)}
+      freshness={fillRun(entry.freshness, entry.capture)}
       caveats={entry.caveats}
       foot={entry.foot}
       notReported="not reported"
