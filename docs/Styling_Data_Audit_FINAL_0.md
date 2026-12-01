@@ -66,7 +66,7 @@ Status 2026-12-01: checked items were confirmed in the built pages at
   - On the captured rows resolved reads quiet and active reads critical.
   - Open: the same two columns are missing live. Owner: palimpsest-v7.
 - [ ] `grok_updates` has no data at all (`null` across every field): confirm whether this is a hand-edited placeholder or a real adapter that's never run.
-  - Open: the all-null row is a hand-edited captured row. Live `GET /api/adapter/status` (06:59) serves `grok_updates` idle and current, 38 files, 43,939 indexed lines. Needs a capture refresh of the page's data; owner: Advisor to assign.
+  - Open: the all-null row is a deliberate illustrative fixture, hand-edited into `web/pages/palimpsest/config/operations.json` (changelog 2026.11.29.1291); the file's `illustrative.slices` lists `adapter-status`. Live `GET /api/adapter/status` (07:21) serves `grok_updates` idle and current, 38 files, 43,939 indexed lines. Replacing the row changes the protected Pipeline page; owner: Advisor to assign.
 - [x] Collectors panel: only 4 of 7 rows render in the compact card (confirm this is an intentional expand-affordance limit, not a bug).
   - Intentional: the card reads "4 of 7 shown · open for all". The 7 counts `anthropic_usage_cli` twice (palimpsest-v7 #3939).
 - [x] "Sweeps" stat card (3,481,391, raw row count) vs. Operations-evidence "18 of 18" (sweeps-summary): same underlying table, two different views, both labeled "sweeps"; invites confusion.
@@ -83,7 +83,7 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 - [x] Title-coverage panel: six ragged-width pills with no column alignment, and "Titles not served" (a capability gap) rendered with the same amber warning tone as a real ratio: use a muted tone for "not served" rows instead, and aligned plain-text columns (not a progress bar; the corrected recommendation in the source doc explicitly says bars would be *less* legible here since the real ratios are 0%/3.5%/0%).
   - Aligned columns; "titles not served" is muted.
 - [ ] Confirm whether `perplexity_export`, `cortex_session`, or `cortex_text` are retired/legacy sources (open question, not answerable from the dashboard's own data).
-  - Open: the page groups all three under "Legacy imports" from `lifecycle_state: "legacy"`, written by hand into `web/pages/palimpsest/config/operations.json`. Live `GET /api/adapter/status` (07:16) serves no `lifecycle_state` or schedule field for any of its 18 sources, so no view supports the answer. Owner: backend architect, #3941.
+  - Open: the page groups all three under "Legacy imports" from `lifecycle_state: "legacy"`, written by hand into `web/pages/palimpsest/config/operations.json`. Live `GET /api/adapter/status` (07:22) serves no `lifecycle_state` field for any of its 18 sources, so no view supports the answer; it serves `last_sweep_trigger: "periodic"` for all three, with sweeps finished at 07:22. The same file also hand-writes `lifecycle_state` and `titled_share_value_state` on `audit-title-coverage` rows, and the whole `import-runs` slice; live `GET /api/corpus/title-coverage` serves neither field and `GET /api/import/runs` answers 404. A row without `lifecycle_state` files as an active adapter. Owner: Advisor to assign (palimpsest-v7 lifecycle field and import-runs read).
 
 ## System (Palimpsest)
 
