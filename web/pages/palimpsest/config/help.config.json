@@ -1169,84 +1169,87 @@
     },
     "cost": {
       "title": "Est. generation cost",
-      "status": "proposed",
+      "status": "live",
       "route": "usage-summary",
-      "sql_view": null,
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "sql_view": "api.usage_summary",
+      "fields": [
+        { "name": "from_date", "meaning": "first local date of the range" },
+        { "name": "to_date", "meaning": "last local date of the range" },
+        { "name": "cost_usd", "meaning": "estimated USD at list price for priced usage" },
+        { "name": "priced_models", "meaning": "models with a price in the range" },
+        { "name": "unpriced_models", "meaning": "models left out because they have no price" }
+      ],
+      "formula": "Computed in api.usage_summary: tokens at list rates per million, summed over priced usage and rounded to four decimals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "shows": "What the selected usage would cost at list API prices, for models that have a price.",
-      "read": "Sodium (amber) = money. \"not reported\" means the server has no price table, not that the cost is zero.",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
+      "read": "Sodium (amber) = money. \"not reported\" means the view served no cost for the range, not that the cost is zero.",
+      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
       "caveats": [
-        "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: Show per-session cost as served, or wait for v7's planned cost views (views/index.md).",
-        "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
-        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+        "An estimate at list price, not a bill. Usage without a price is left out; unpriced_models counts those models."
       ],
-      "sql_file": null,
-      "reads_today": "api.usage_daily",
-      "needs": "cost_usd (estimated USD for priced rows); priced_models (models with a price in the range); unpriced_models (models left out because they have no price)"
+      "sql_file": "views/usage/85_usage_range.sql"
     },
     "tokens": {
       "title": "Tracked tokens",
-      "status": "proposed",
+      "status": "live",
       "route": "usage-summary",
-      "sql_view": null,
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "sql_view": "api.usage_summary",
+      "fields": [
+        { "name": "from_date", "meaning": "first local date of the range" },
+        { "name": "to_date", "meaning": "last local date of the range" },
+        { "name": "tracked_tokens", "meaning": "input plus output tokens in the range" },
+        { "name": "sources", "meaning": "sources with usage in the range" },
+        { "name": "projects", "meaning": "projects with usage in the range" }
+      ],
+      "formula": "Computed in api.usage_summary from the daily totals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-      "open": "Comes from the proposed usage-summary route. The sample shown is built from usage-daily rows to show the shape.",
       "shows": "Input plus output tokens recorded by every indexed source in the range.",
       "read": "Frost = tokens. Cache reads and writes are excluded here because they dwarf real work (one Claude row: 176,510 tracked vs 134,377,250 total).",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-      "caveats": [
-        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Show the rows as served (ledger), or drop the range total.",
-        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
-      ],
-      "sql_file": null,
-      "reads_today": "api.usage_daily",
-      "needs": "tracked_tokens (input_tokens + output_tokens, summed); sources (distinct sources with rows in range); projects (distinct projects with rows in range)"
+      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "caveats": [],
+      "sql_file": "views/usage/85_usage_range.sql"
     },
     "events": {
       "title": "Usage events",
-      "status": "proposed",
+      "status": "live",
       "route": "usage-summary",
-      "sql_view": null,
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
+      "sql_view": "api.usage_summary",
+      "fields": [
+        { "name": "from_date", "meaning": "first local date of the range" },
+        { "name": "to_date", "meaning": "last local date of the range" },
+        { "name": "events", "meaning": "token-usage entries in the range" },
+        { "name": "events_without_total", "meaning": "entries whose usage block had no total" }
+      ],
+      "formula": "Computed in api.usage_summary from the daily totals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-      "open": "Comes from the proposed usage-summary route. The sample shown is built from usage-daily rows to show the shape.",
       "shows": "How many token-usage entries the transcripts recorded in the range.",
       "read": "Violet = counts. One event is one assistant turn that reported a usage block.",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-      "caveats": [
-        "What v7 serves today: api.usage_daily (/api/usage/daily): one row per date, source, provider, model and project with events, tracked_tokens and every token kind. Open decision for the operator: Show the rows as served, or drop the range total.",
-        "api.usage_daily (views/usage/30_usage_events.sql) is the cross-provider union of the Claude, Codex, Grok, Gemini (Antigravity is served as source gemini, provider google), Cowork and Cortex lanes. The sample captured at palimpsest-v7@2411365 holds rows only for claude_code and codex in Nov 5–18 (deepseek-flash rows are source claude_code, provider deepseek). Why the other lanes have no rows in that range is for v7 to establish."
-      ],
-      "sql_file": null,
-      "reads_today": "api.usage_daily",
-      "needs": "events (count of usage entries); events_without_total (entries whose usage block had no total (counted, tokens unknown))"
+      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "caveats": [],
+      "sql_file": "views/usage/85_usage_range.sql"
     },
     "cache": {
       "title": "Cache savings",
-      "status": "proposed",
+      "status": "live",
       "route": "usage-summary",
-      "sql_view": null,
-      "fields": [],
-      "formula": "No view exists for this card. v7 names the view, its columns and its formula (database-standards: documentation first; palimpsest-v7 views/index.md). This mockup does not specify them.",
-      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
-      "open": "Same price table as cost. Shows \"not reported\" until it exists.",
-      "shows": "What cached reads saved compared with paying the normal input price for the same tokens.",
-      "read": "Green = savings. \"not reported\" means no price table, not zero savings.",
-      "filters": "Range, source and project from the filter bar, sent as from, to, source, project.",
-      "caveats": [
-        "What v7 serves today: /api/claude/sessions and /api/claude/context-sessions (cost_total_usd per Claude Code session); /api/corpus/cortex-sessions (source_cost_usd per Cortex session). Open decision for the operator: No savings figure is served.",
-        "Per-session cost that v7 already serves: cost_total_usd in /api/claude/sessions and /api/claude/context-sessions (Claude Code's own figure), source_cost_usd in /api/corpus/cortex-sessions. A range total needs v7's planned cost views.",
-        "v7 plans cost views next (model_pricing join, following v6 COST_CALCULATION.md; palimpsest-v7 views/index.md). Until then the mockup shows made-up prices from config/example-prices.json."
+      "sql_view": "api.usage_summary",
+      "fields": [
+        { "name": "from_date", "meaning": "first local date of the range" },
+        { "name": "to_date", "meaning": "last local date of the range" },
+        { "name": "cache_savings_usd", "meaning": "estimated USD saved by cache reads" },
+        { "name": "cache_read_tokens", "meaning": "tokens served from cache" },
+        { "name": "priced_models", "meaning": "models with a price in the range" },
+        { "name": "unpriced_models", "meaning": "models left out because they have no price" }
       ],
-      "sql_file": null,
-      "reads_today": "api.usage_daily",
-      "needs": "cache_savings_usd (USD saved by cache reads); cache_read_tokens (tokens served from cache)"
+      "formula": "Computed in api.usage_summary: cache-read tokens times the input rate less the cache-read rate, per million, summed over priced usage and rounded to four decimals. The page does no arithmetic.",
+      "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
+      "shows": "What cached reads saved compared with paying the normal input price for the same tokens.",
+      "read": "Green = savings. \"not reported\" means the view served no savings figure for the range, not zero savings.",
+      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "caveats": [
+        "An estimate at list price. Usage without a price or a cache-read rate is left out."
+      ],
+      "sql_file": "views/usage/85_usage_range.sql"
     },
     "trend": {
       "title": "Token usage",
@@ -3123,7 +3126,6 @@
     "quota_live": "Latest provider-reported live rate-limit window reading.",
     "corpus_coverage": "Indexed corpus lanes and counts from corpus-coverage.",
     "system_db": "Active database name and applied migration count from /api/health.",
-    "kpi_example": "No route sends this yet. Value is example data.",
     "hero_example": "No route sends this series yet. Chart shows example data.",
     "modal_meta": "Served units, captured range, row counts and completeness for this detail view."
   },
