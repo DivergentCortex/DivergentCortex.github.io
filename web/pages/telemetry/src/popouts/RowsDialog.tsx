@@ -45,7 +45,7 @@ export function RowsDialog({ spec, apiData, onClose }: { spec: RowsSpec | null; 
   const figureRow = figures ? firstRow(apiData, figures.route) : null
   const trend = spec.trend ? rowsOf<SeriesRow>(apiData, 'history').filter(row => row.metric === spec.trend) : []
   return (
-    <Dialog open onClose={onClose} title={spec.title}>
+    <Dialog open onClose={onClose} title={spec.title} focusPanel>
       {trend.map(row => (
         <DataCardEvidenceRow key={String(row.metric)}>
           <Figure row={row} spec={{ col: 'latest_value', unit: row.unit, state: 'latest_value_state' }} />

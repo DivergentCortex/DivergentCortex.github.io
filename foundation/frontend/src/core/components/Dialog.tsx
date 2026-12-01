@@ -48,12 +48,14 @@ export interface DialogProps {
   titleAccessory?: ReactNode
   description?: string
   returnFocus?: RefObject<HTMLElement | null>
+  /** Standard layout: open with the panel focused, so one Escape closes, and give focus back to the opener on close. */
+  focusPanel?: boolean
   className?: string
   closeLabel?: string
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, className, closeLabel = 'Close', children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   if (layout === 'custom') {
@@ -97,15 +99,22 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
         <Primitive.Overlay className="cortex-dialog-overlay" onClick={event => {
           if (event.target === event.currentTarget) onClose()
         }} />
-        <Primitive.Content className={className ? `cortex-dialog ${className}` : 'cortex-dialog'} {...(description ? {} : { 'aria-describedby': undefined })}
+        <Primitive.Content ref={panel} className={className ? `cortex-dialog ${className}` : 'cortex-dialog'} {...(description ? {} : { 'aria-describedby': undefined })}
+          onOpenAutoFocus={event => {
+            if (!focusPanel) return
+            event.preventDefault()
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+            panel.current?.focus({ preventScroll: true })
+          }}
           onPointerDownOutside={event => {
             if (event.detail.originalEvent.target instanceof HTMLElement &&
               event.detail.originalEvent.target.classList.contains('cortex-dialog-overlay')) event.preventDefault()
           }}
           onCloseAutoFocus={event => {
-            if (returnFocus?.current?.isConnected) {
+            const target = returnFocus?.current ?? (focusPanel ? opener.current : null)
+            if (target?.isConnected) {
               event.preventDefault()
-              returnFocus.current.focus()
+              target.focus()
             }
           }}>
           <header className="cortex-dialog-heading">
