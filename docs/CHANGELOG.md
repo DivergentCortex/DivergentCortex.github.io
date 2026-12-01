@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1352] - DESIGN.md records the Telemetry Overview orders and composition
+### DESIGN.md records the Telemetry Overview orders and composition
+
+- `docs/DESIGN.md`: new Telemetry Overview section quoting operator 92168 and 92169, with the built arrangement marked as a proposal.
+
 ## [2026.12.01.1351] - Audit checklist reopens items the live reads do not support
 ### Audit checklist reopens items the live reads do not support
 

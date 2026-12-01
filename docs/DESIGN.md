@@ -893,3 +893,17 @@ All icons live in one Foundation folder, `foundation/frontend/src/core/component
 - The provider symbols are derived from an operator-supplied sample and are not authenticated official marks. Replace them with verified, licensed artwork before presenting them as official branding.
 
 The folder was consolidated from `animated-icons/visage-icon-set-attempt-4`, which already contained every icon from attempts 0 to 3. The earlier attempts and their zips are archived in `.archive/`.
+
+## Telemetry Overview (operator, Dec 1)
+
+Operator (92168): "it should be all visualizations, and then where you drill down for the numbers. I don't want the numbers on the page. I want the visualizations, and then the numbers to drill down."
+
+Operator (92169): "Historical charts are good. I like historical charts for this kind of system for the telemetry page."
+
+The arrangement below is the Scenographer's proposal for carrying out those two orders, as built:
+
+- History leads: one card per served history series, an area trend with its time and value axes and no legend. The card's expand shows the latest value and the series with its keyboard list.
+- Now: dials, per-thread columns, ranked process bars and the GPU state, each chart named by a caption. A card face prints no measured figure; axis ticks on the history charts are scale. Each card's expand lists its served figures and rows.
+- The status strip is shared by the four Telemetry areas and keeps its readings.
+- A series the data does not hold is not drawn. History serves `vram_mb`, `gpu_temp_c`, `power_w` and `cpu_percent`; there is no GPU utilization, memory or per-thread history.
+- Foundation treatments used: bar plots with `display.density: 'thumbnail'`, `display.orientation` and `display.valueMax`; area trends with `display.legend: false`; `ServedTable` with `minWidth` for tables that scroll sideways in a narrow card.
