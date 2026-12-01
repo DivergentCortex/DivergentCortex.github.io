@@ -6,6 +6,7 @@ import { fieldLabel } from '@/core/data/fieldLabels'
 import { TrendChart } from '../controls/TrendChart'
 import { firstRow, rowsOf, stateOf, text } from '../data/served'
 import type { ApiData, ColumnSpec, Row, RowsSpec, SeriesRow } from '../data/types'
+import './RowsDialog.css'
 
 /** The served cells of one row under the columns named, each in its served band's ink. */
 function servedCells(row: Row, columns: readonly ColumnSpec[], aligns: readonly ('left' | 'right')[]): ServedTableCell[] {
@@ -46,7 +47,7 @@ export function RowsDialog({ spec, apiData, onClose }: { spec: RowsSpec | null; 
   const figureRow = figures ? firstRow(apiData, figures.route) : null
   const trend = spec.trend ? firstRow(apiData, spec.trend) as SeriesRow | null : null
   return (
-    <Dialog open onClose={onClose} title={spec.title} focusPanel>
+    <Dialog open onClose={onClose} title={spec.title} focusPanel className="cortex-rows-dialog">
       {trend && (
         <DataCardEvidenceRow>
           <Figure row={trend} spec={{ col: 'latest_value', unit: trend.unit, state: 'latest_value_state' }} />
