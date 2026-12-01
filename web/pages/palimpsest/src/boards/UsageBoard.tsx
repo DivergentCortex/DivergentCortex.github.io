@@ -18,7 +18,6 @@ import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd
 import { PageHeader } from '@/core/components/PageHeader'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
-import { UnservedNotice } from '@/core/components/UnservedNotice'
 import type {
   AgentActivityByAgentRow,
   BlockCompositionRow,
@@ -56,13 +55,6 @@ function isExampleCard(id: string): boolean {
   if (['trend', 'daily', 'costProv', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'claudeUsage', 'projects'].includes(id)) return false
   const entry = showcaseCards[id]
   return Boolean(entry && (entry.status === 'proposed' || entry.wired === false))
-}
-
-/** The card-face line for a card whose route has no view yet: the route it waits on and why its figures are samples. */
-function proposedLine(id: string): string | null {
-  const entry = showcaseCards[id]
-  if (!entry || entry.status !== 'proposed') return null
-  return `PROPOSED: ${entry.route ?? 'its route'} has no view yet, so these figures are example data built from usage-daily rows.`
 }
 
 function exampleReason(id: string): string {
@@ -562,7 +554,6 @@ export function UsageArea({
   const heads = [
     {
       id: 'cost',
-      example: isExampleCard('cost'),
       label: strings.showcase.headings.cost,
       value: summaryRow?.cost_usd != null ? formatUsd(summaryRow.cost_usd) : NOT_REPORTED,
       note: !summaryRow ? NOT_REPORTED : summaryRow.cost_usd == null ? 'needs a price table' : formatPricedCoverage(summaryRow.priced_models, summaryRow.unpriced_models),
@@ -571,7 +562,6 @@ export function UsageArea({
     },
     {
       id: 'tokens',
-      example: isExampleCard('tokens'),
       label: strings.showcase.headings.tokens,
       value: summaryRow?.tracked_tokens != null ? formatTokens(summaryRow.tracked_tokens) : NOT_REPORTED,
       note: summaryRow
@@ -582,7 +572,6 @@ export function UsageArea({
     },
     {
       id: 'events',
-      example: isExampleCard('events'),
       label: strings.showcase.headings.events,
       value: summaryRow?.events != null ? formatCount(summaryRow.events) : NOT_REPORTED,
       note: 'token-usage entries',
@@ -591,7 +580,6 @@ export function UsageArea({
     },
     {
       id: 'cache',
-      example: isExampleCard('cache'),
       label: strings.showcase.headings.cache,
       value: summaryRow?.cache_savings_usd != null ? formatUsd(summaryRow.cache_savings_usd) : NOT_REPORTED,
       note: !summaryRow ? NOT_REPORTED : summaryRow.cache_savings_usd == null ? 'needs a price table' : `vs uncached input price · ${formatPricedCoverage(summaryRow.priced_models, summaryRow.unpriced_models)}`,
@@ -661,9 +649,11 @@ export function UsageArea({
         {heads.map(h => (
           <BalancedCardGridItem key={h.id} size="compact">
             <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
-              {proposedLine(h.id)
-                ? <DataCardEvidenceRow><UnservedNotice tooltip={wellTips.kpi_example}>{proposedLine(h.id)}</UnservedNotice></DataCardEvidenceRow>
-                : h.example && <DataCardEvidenceRow><DataCardExample why={wellTips.kpi_example} /></DataCardEvidenceRow>}
+              <DataCardEvidenceRow>
+                <RecessedWell tone="frost" utilityIcon="dateRange">
+                  <span>{`usage-summary · ${rangeText}`}</span>
+                </RecessedWell>
+              </DataCardEvidenceRow>
               <DataCardReading>{h.value}</DataCardReading>
               <DataCardEvidenceRow>
                 <RecessedWell

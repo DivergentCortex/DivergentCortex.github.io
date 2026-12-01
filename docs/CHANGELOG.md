@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1373] - fix(usage): the four stat cards name the served usage summary
+fix(usage): the four stat cards name the served usage summary
+
+Est. generation cost, tracked tokens, usage events and cache savings show `usage-summary` and its served date range on the card face in place of the claim that no view exists. Their help names `api.usage_summary`, its served fields and the captured range. Figures are unchanged.
+
 ## [2026.12.01.1372] - Audit checklist: sidebar link items checked
 Audit checklist: sidebar link items checked
 
