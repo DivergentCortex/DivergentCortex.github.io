@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { ContentState } from '@/core/components/ContentState'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { StatusStrip, WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
@@ -68,13 +69,16 @@ export function TelemetryWorkspace() {
   const runtimes = rowsOf(apiData, 'runtimes')
   const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null
   const header = strings.header
+  // Nothing is drawn ahead of its data, so no reading shows as missing while it loads and nothing is pushed down.
+  const stripReady = apiData.summary !== undefined && apiData.runtimes !== undefined
+  const areaReady = AREA_ROUTES[area].every(routeId => apiData[routeId] !== undefined)
 
   return (
     <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={telemetryPages} sitePages={site.pages}
       currentDoor="telemetry" currentPage={area} homeHref={site.home} homeDoor={site.home_door} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
         {loadError && <RecessedWell tone="critical" role="alert">{loadError}</RecessedWell>}
-        <StatusStrip>
+        {stripReady && <StatusStrip>
           <RecessedWell tone="quiet" valueState={stateOf(summary, undefined, 'model_loaded')} tipPos="below"
             ariaLabel={`${header.model}: ${text(summary?.model_loaded ?? header.no_model)}`}>
             <span>{summary?.model_loaded ? text(summary.model_loaded) : header.no_model}</span>
@@ -98,12 +102,13 @@ export function TelemetryWorkspace() {
             valueState={stateOf(summary, 'sample_age_value_state', 'sample_age_seconds')} tooltip={illustrative ?? undefined} tipPos="below">
             <span>{header.sampled} {text(summary?.sample_age_seconds, 's')} ago{illustrative ? ' · illustrative data' : ''}</span>
           </RecessedWell>
-        </StatusStrip>
+        </StatusStrip>}
 
-        {area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
-        {area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
-        {area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
-        {area === 'lab' && <LabArea apiData={apiData} onHelp={openHelp} />}
+        {!areaReady && <ContentState status="loading" />}
+        {areaReady && area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {areaReady && area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {areaReady && area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {areaReady && area === 'lab' && <LabArea apiData={apiData} onHelp={openHelp} />}
 
         <HelpDialog helpId={help?.id ?? null} metric={help?.metric} apiData={apiData} onClose={() => setHelp(null)} />
         <RowsDialog spec={rowsSpec} apiData={apiData} onClose={() => setRowsSpec(null)} />

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.01.1355] - Telemetry waits for its data before drawing, with no layout jump
+### Telemetry waits for its data before drawing, with no layout jump
+
+- `TelemetryWorkspace.tsx` shows the Foundation loading state until an area's routes arrive, and the status strip once its two routes arrive.
+
+## [2026.12.01.1354] - Preserve active sidebar treatment
+Preserve active sidebar treatment
+
+Keep the current-page background when same-area navigation uses links.
+
+## [2026.12.01.1353] - Distinguish missing adapter state tones
+Distinguish missing adapter state tones
+
+Use the shared missing-state ink when adapter detail state is not served.
+
 ## [2026.12.01.1352] - DESIGN.md records the Telemetry Overview orders and composition
 ### DESIGN.md records the Telemetry Overview orders and composition
 
