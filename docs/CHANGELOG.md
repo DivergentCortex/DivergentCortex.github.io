@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1377] - Correct index freshness route status
+Correct index freshness route status
+
+The existing file-state route is configured while the aggregate count remains unserved.
+
 ## [2026.12.01.1376] - Reopen the task status text audit item
 Reopen the task status text audit item
 
