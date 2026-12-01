@@ -2403,7 +2403,7 @@
     },
     "audit_fresh": {
       "title": "Index freshness",
-      "status": "proposed",
+      "status": "live",
       "wired": false,
       "route": "ingest-file-state",
       "sql_view": "api.ingest_file_state",
