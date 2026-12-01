@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapse | Divergent Cortex Demo</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui;background:#110e19;color:#f3edff}
+body{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
+header{padding-bottom:2rem;border-bottom:1px solid #413650}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1;margin:.5rem 0 1rem;letter-spacing:-.05em}
+h2{font-size:1.25rem}p{max-width:65ch}small,.muted{color:#c6b9d7}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
+section{background:#1e172b;border:1px solid #413650;border-radius:.85rem;padding:1.25rem}
+button{font:inherit;color:#170d25;background:#cbb0ff;font-weight:650;border:0;border-radius:.45rem;padding:.6rem .9rem;margin:.15rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid white;outline-offset:3px}
+ol{padding-left:1.25rem}li{padding:.25rem 0}
+@media(max-width:650px){main{grid-template-columns:1fr}}
+</style>
+<header>
+  <small>Divergent Cortex · Interactive demo</small>
+  <h1>Synapse</h1>
+  <p>Synapse coordinates specialized AI agents through assignment, implementation, independent review, and closure. Walk a sample infrastructure task through that workflow.</p>
+  <p class="muted">This demo runs in your browser with synthetic data.</p>
+</header>
+<main>
+  <section aria-labelledby="task">
+    <h2 id="task">Investigate a patch deployment failure</h2>
+    <p id="state" role="status"></p>
+    <p id="detail"></p>
+    <button id="advance" type="button"></button>
+    <button id="reset" type="button">Reset demo</button>
+  </section>
+  <section aria-labelledby="activity">
+    <h2 id="activity">Task activity</h2>
+    <ol id="history"></ol>
+  </section>
+</main>
+<script>
+const stages = [
+  { state: 'Queued', detail: 'The operator reports a failed Windows update deployment.', action: 'Assign specialist', event: 'Operator opened the task.' },
+  { state: 'Assigned', detail: 'The Advisor routes the task to an infrastructure specialist.', action: 'Submit findings', event: 'Advisor assigned an infrastructure specialist.' },
+  { state: 'In review', detail: 'The specialist attaches the diagnosis and verification steps for an independent reviewer.', action: 'Request revision', event: 'Specialist submitted the diagnosis and evidence.' },
+  { state: 'Rework', detail: 'The reviewer asks for evidence from a second test client.', action: 'Submit revision', event: 'Reviewer requested a second-client check.' },
+  { state: 'In review', detail: 'The specialist attaches the second-client result.', action: 'Approve and close', event: 'Specialist attached the second-client result.' },
+  { state: 'Resolved', detail: 'The task closes with the diagnosis, verification evidence, and reviewer decision recorded.', action: 'Complete', event: 'Reviewer approved the revision. Task resolved.' }
+];
+let current = 0;
+const state = document.querySelector('#state');
+const detail = document.querySelector('#detail');
+const advance = document.querySelector('#advance');
+const history = document.querySelector('#history');
+function render() {
+  const stage = stages[current];
+  state.textContent = stage.state;
+  detail.textContent = stage.detail;
+  advance.textContent = stage.action;
+  advance.disabled = current === stages.length - 1;
+  history.replaceChildren(...stages.slice(0, current + 1).map(({ event }) => {
+    const item = document.createElement('li');
+    item.textContent = event;
+    return item;
+  }));
+}
+advance.addEventListener('click', () => {
+  current += 1;
+  render();
+  if (advance.disabled) document.querySelector('#reset').focus();
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  current = 0;
+  render();
+  advance.focus();
+});
+render();
+</script>
+</html>
