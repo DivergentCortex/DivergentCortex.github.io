@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.01.1336] - Quota help dialogs, Telemetry sidebar grouping and the audit checklist
+Quota help dialogs, Telemetry sidebar grouping and the audit checklist
+- The Provider quota buckets section help shows fields and meanings with no served value column; it no longer marks every field "not reported" when it has no single row to show. Each provider card's help is unchanged.
+- The quota help known issue about the Claude session reading states only what the capture holds.
+- Telemetry groups Portal under MyelinDrite in the sidebar, as the other pages do.
+- docs/Styling_Data_Audit_FINAL_0.md records each finding as confirmed or open with its owner.
+
+## [2026.12.01.1335] - Use served states for ingest failure detail tones
+Use served states for ingest failure detail tones
+
+Render the failure detail stripe and reason text with the captured 24-hour failure value state, consistent with the compact card.
+
 ## [2026.11.30.1334] - Trend charts draw; memory and VRAM processes read as a table
 
 Telemetry's VRAM history, GPU temperature, GPU power and CPU history cards, and the Thermals fan history
