@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1364] - fix(telemetry): show the unserved-history label beside the missing state
+fix(telemetry): show the unserved-history label beside the missing state
+
+The CPU, GPU and Memory cards name the history that is not served in one well and carry the Foundation missing treatment in the next.
+
 ## [2026.12.01.1363] - docs: bring the grok_updates and legacy-sources audit lines up to the pipeline data trace
 docs: bring the grok_updates and legacy-sources audit lines up to the pipeline data trace
 

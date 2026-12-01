@@ -27,8 +27,8 @@ export function TelemetryWorkspace() {
   const [area, setArea] = useState<AreaId>(readInitialArea)
   const [apiData, setApiData] = useState<Record<string, Envelope>>({})
   const [loadError, setLoadError] = useState('')
-  const [help, setHelp] = useState<{ id: string; metric?: string } | null>(null)
-  const openHelp = useCallback((id: string, metric?: string) => setHelp({ id, metric }), [])
+  const [help, setHelp] = useState<{ id: string; route?: string } | null>(null)
+  const openHelp = useCallback((id: string, route?: string) => setHelp({ id, route }), [])
   const [rowsSpec, setRowsSpec] = useState<RowsSpec | null>(null)
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export function TelemetryWorkspace() {
         {areaReady && area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'lab' && <LabArea apiData={apiData} onHelp={openHelp} />}
 
-        <HelpDialog helpId={help?.id ?? null} metric={help?.metric} apiData={apiData} onClose={() => setHelp(null)} />
+        <HelpDialog helpId={help?.id ?? null} route={help?.route} apiData={apiData} onClose={() => setHelp(null)} />
         <RowsDialog spec={rowsSpec} apiData={apiData} onClose={() => setRowsSpec(null)} />
       </WorkspaceFrame>
     </SiteShell>

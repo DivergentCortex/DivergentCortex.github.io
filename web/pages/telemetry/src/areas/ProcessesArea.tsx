@@ -41,13 +41,13 @@ export function ProcessesArea({ apiData, onHelp, onRows }: { apiData: ApiData; o
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.top_cpu} onInfo={() => onHelp('top_cpu')}>
               <ServedTable label={CARDS.top_cpu} {...servedTable(TOP_CPU, topCpu)}
-                grid="5rem minmax(0, 2fr) repeat(2, minmax(0, 1fr)) 7rem" minWidth="30rem" rowKey={index => `top-cpu-${index}`} />
+                grid="5rem minmax(0, 2fr) repeat(2, minmax(0, 1fr)) 7rem" minWidth="30rem" rowKey={index => String(topCpu[index].pid)} />
             </DataCard>
           </BalancedCardGridItem>
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.gpu_processes} onInfo={() => onHelp('gpu_processes')}>
               <ServedTable label={CARDS.gpu_processes} {...servedTable(GPU_PROCESSES, gpuProcesses)}
-                grid="5rem minmax(0, 2fr) repeat(2, minmax(0, 1fr))" minWidth="28rem" rowKey={index => `gpu-processes-${index}`} />
+                grid="5rem minmax(0, 2fr) repeat(2, minmax(0, 1fr))" minWidth="28rem" rowKey={index => String(gpuProcesses[index].pid)} />
             </DataCard>
           </BalancedCardGridItem>
         </BalancedCardGrid>

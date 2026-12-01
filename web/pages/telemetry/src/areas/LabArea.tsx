@@ -67,7 +67,7 @@ export function LabArea({ apiData, onHelp }: { apiData: ApiData; onHelp: OpenHel
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.models} onInfo={() => onHelp('models')}>
               <ServedTable label={CARDS.models} {...servedTable(MODELS, models)}
-                grid="minmax(0, 3fr) repeat(8, minmax(0, 1fr))" minWidth="60rem" rowKey={index => `models-${index}`} />
+                grid="minmax(0, 3fr) repeat(8, minmax(0, 1fr))" minWidth="60rem" rowKey={index => `${models[index].model_provider}/${models[index].model_name}`} />
             </DataCard>
           </BalancedCardGridItem>
         </BalancedCardGrid>

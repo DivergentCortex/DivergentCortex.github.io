@@ -36,8 +36,8 @@ export interface SeriesRow extends Row {
   values: (number | null)[]
 }
 
-/** Opens a card's help. A history card names its metric so the help shows that card's own served row. */
-export type OpenHelp = (helpId: string, metric?: string) => void
+/** Opens a card's help. A history card names its own read so the help shows that card's served row. */
+export type OpenHelp = (helpId: string, route?: string) => void
 export type OpenRows = (spec: RowsSpec) => void
 
 /** The served figures of one slice's first row, under the columns named. */
@@ -51,8 +51,10 @@ export interface RowsSpec {
   title: string
   helpId: string
   figures?: FigureSpec
-  /** The served metric of the history row to draw. */
+  /** The history read to draw large. */
   trend?: string
   route?: string
   columns?: readonly ColumnSpec[]
+  /** The served column that identifies a row of the route; a route that serves none keys its rows by position. */
+  rowId?: string
 }

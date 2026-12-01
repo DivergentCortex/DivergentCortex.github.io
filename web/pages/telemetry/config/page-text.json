@@ -47,5 +47,10 @@
     "llama_server": "llama-server",
     "models": "On-disk models"
   },
+  "unserved_history": {
+    "cpu_threads": "per-thread history",
+    "gpu_util": "utilisation history",
+    "memory": "memory history"
+  },
   "detail": "view details"
 }

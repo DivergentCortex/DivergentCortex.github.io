@@ -18,7 +18,10 @@
     "memory": "/api/telemetry/memory",
     "memory_processes": "/api/telemetry/processes?sort=rss&limit=5",
     "bottleneck": "/api/telemetry/bottleneck",
-    "history": "/api/telemetry/history?metric=vram_mb,gpu_temp_c,power_w,cpu_percent&window=15m"
+    "history_vram_mb": "/api/telemetry/history?metric=vram_mb&window=15m",
+    "history_gpu_temp_c": "/api/telemetry/history?metric=gpu_temp_c&window=15m",
+    "history_power_w": "/api/telemetry/history?metric=power_w&window=15m",
+    "history_cpu_percent": "/api/telemetry/history?metric=cpu_percent&window=15m"
   },
   "summary": {
     "service_version": "2026.11.29.0001",
@@ -410,7 +413,7 @@
     "complete": true,
     "next_offset": null
   },
-  "history": {
+  "history_vram_mb": {
     "service_version": "2026.11.29.0001",
     "ok": true,
     "rows": [
@@ -483,7 +486,18 @@
         ],
         "latest_value": 8221,
         "latest_value_state": "good"
-      },
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "history_gpu_temp_c": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
       {
         "metric": "gpu_temp_c",
         "unit": "\u00b0C",
@@ -553,7 +567,18 @@
         ],
         "latest_value": 40.0,
         "latest_value_state": "good"
-      },
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "history_power_w": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
       {
         "metric": "power_w",
         "unit": "W",
@@ -623,7 +648,18 @@
         ],
         "latest_value": 21.3,
         "latest_value_state": "good"
-      },
+      }
+    ],
+    "returned": 1,
+    "available": 1,
+    "offset": 0,
+    "complete": true,
+    "next_offset": null
+  },
+  "history_cpu_percent": {
+    "service_version": "2026.11.29.0001",
+    "ok": true,
+    "rows": [
       {
         "metric": "cpu_percent",
         "unit": "%",
@@ -695,8 +731,8 @@
         "latest_value_state": "good"
       }
     ],
-    "returned": 4,
-    "available": 4,
+    "returned": 1,
+    "available": 1,
     "offset": 0,
     "complete": true,
     "next_offset": null
@@ -714,7 +750,10 @@
       "memory",
       "memory_processes",
       "bottleneck",
-      "history"
+      "history_vram_mb",
+      "history_gpu_temp_c",
+      "history_power_w",
+      "history_cpu_percent"
     ]
   }
 }
