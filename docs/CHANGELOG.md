@@ -1,5 +1,35 @@
 # Changelog
 
+## [2026.12.01.1363] - docs: bring the grok_updates and legacy-sources audit lines up to the pipeline data trace
+docs: bring the grok_updates and legacy-sources audit lines up to the pipeline data trace
+
+`docs/Styling_Data_Audit_FINAL_0.md`: the all-null `grok_updates` row is recorded as a deliberate illustrative fixture whose replacement changes the protected Pipeline page, not as a capture awaiting refresh. The legacy-sources line names the other hand-written stand-ins (`audit-title-coverage` lifecycle and title-share state, the `import-runs` slice), what a row without `lifecycle_state` does, the served `last_sweep_trigger`, and leaves the owner for the Advisor to assign. Documentation only: no component source, capture or manifest changes.
+
+## [2026.12.01.1362] - Clarify the adapter indicator source
+Clarify the adapter indicator source
+
+Describe the served adapter counts and identify the indicator band as illustrative.
+
+## [2026.12.01.1361] - fix(telemetry): name the histories no view serves, history help per read
+fix(telemetry): name the histories no view serves, history help per read
+
+The CPU, GPU and Memory cards each carry a missing-state line for the history no view serves (per-thread, utilisation, memory). A history card's help shows its own read's row and request; the section help covers all four reads and shows no single served row. Fan history receives its response unchanged, and thermal tables key rows by sensor and fan label.
+
+## [2026.12.01.1360] - Clarify the open alerts indicator source
+Clarify the open alerts indicator source
+
+Distinguish the captured indicator band from live alert and health data.
+
+## [2026.12.01.1359] - fix(telemetry): one served history read per metric, served row identity
+fix(telemetry): one served history read per metric, served row identity
+
+History charts read `history_<metric>` slices, one request per metric, so the page selects no rows from a combined response, and each chart receives the response's own `returned`, `available`, `complete` and `offset`. `TrendChart` honors `observations`. Served tables key rows by `pid`, `thread_index`, `sensor_label`, `fan_label` or provider and model name where the route serves an identity.
+
+## [2026.12.01.1358] - Preserve reported adapter readings
+Preserve reported adapter readings
+
+Keep neutral ink for real readings without a served band and for an absent error, while distinguishing missing progress and an unbanded error state.
+
 ## [2026.12.01.1357] - docs: reopen the legacy-sources audit item
 docs: reopen the legacy-sources audit item
 
