@@ -108,7 +108,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   const titleEnvelope = apiData['audit-title-coverage'] as CaptureEnvelope<AuditTitleCoverageRow> | undefined
   const subagentEnvelope = apiData['audit-subagent-metadata'] as CaptureEnvelope<AuditSubagentRow> | undefined
   const adapterEngine = adapterRows[0]
-  // Served lifecycle decides which section a source sits in: active adapters, or retired ones under Legacy imports.
+  // The illustrative lifecycle field places sources in the active and Legacy imports sections.
   const activeAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state !== 'legacy'), [adapterRows])
   const legacyAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state === 'legacy'), [adapterRows])
   const titleRowsAll = useMemo(() => envelopeRows(titleEnvelope), [titleEnvelope])
@@ -587,14 +587,14 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'freshness', value: r.freshness ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
-        { label: 'done', value: r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED, color: valueStateInk[servedValueState(r.value_state) ?? 'missing'] },
+        { label: 'done', value: r.percent_done != null ? `${r.percent_done}%` : NOT_REPORTED, color: valueStateInk[r.percent_done == null ? 'missing' : servedValueState(r.value_state) ?? 'info'] },
         { label: 'files', value: `${r.files_done ?? NOT_REPORTED} of ${r.files_discovered ?? NOT_REPORTED}`, color: 'var(--cortex-text-primary)' },
         { label: 'indexed lines', value: r.indexed_lines == null ? NOT_REPORTED : formatCount(r.indexed_lines), color: 'var(--cortex-text-primary)' },
         { label: 'changes, 24h', value: r.changes_24h != null ? String(r.changes_24h) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'new keys', value: r.new_keys != null ? String(r.new_keys) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'missing keys', value: r.missing_keys != null ? String(r.missing_keys) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'failures since success', value: r.failures_since_success != null ? String(r.failures_since_success) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
-        { label: 'last error state', value: r.last_error_state ? formatLabel(r.last_error_state) : 'none', color: valueStateInk[servedValueState(r.last_error_value_state) ?? 'missing'] },
+        { label: 'last error state', value: r.last_error_state ? formatLabel(r.last_error_state) : 'none', color: valueStateInk[servedValueState(r.last_error_value_state) ?? (r.last_error_state ? 'missing' : 'info')] },
         { label: 'last error', value: r.last_error || 'none', color: 'var(--cortex-text-primary)' },
         { label: 'last failure', value: r.last_failure_at || 'none', color: 'var(--cortex-text-primary)' },
         { label: 'reading now', value: r.current_file_path || 'nothing', color: 'var(--cortex-text-primary)' },

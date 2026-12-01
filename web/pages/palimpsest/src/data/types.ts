@@ -490,9 +490,9 @@ export interface CortexSessionRow {
 
 export interface AdapterStatusRow {
   source: string
-  /** The served band of percent_done: good, warning, critical or missing. */
+  /** Illustrative progress band; api.adapter_status does not serve it. */
   value_state?: string | null
-  /** Served: active, or legacy for a retired one-time source shown under Legacy imports. */
+  /** Illustrative fixture classification; api.adapter_status does not serve it. */
   lifecycle_state?: string | null
   last_ingest_at?: string | null
   kind: string
@@ -855,7 +855,7 @@ export interface TileItem {
   onOpen: () => void
 }
 
-/** One adapter's on-demand import record (api.import_runs): what it supports and how its last run went. */
+/** Illustrative on-demand import record; no api.import_runs read is served. */
 export interface ImportRunRow {
   source: string
   kind?: string | null
