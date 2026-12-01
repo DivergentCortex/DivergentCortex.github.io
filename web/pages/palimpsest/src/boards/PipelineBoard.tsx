@@ -251,15 +251,15 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       ],
       rows: failureRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
-        stripe: `inset 2px 0 0 ${T.warn}`,
+        stripe: `inset 2px 0 0 ${valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing']}`,
         cells: [
           { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.reason_kind ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.reason_kind ?? NOT_REPORTED, color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'], align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failures_total), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failures_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.files_affected), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
           { t: r.last_failed_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.reason_pattern ?? NOT_REPORTED, color: T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.reason_pattern ?? NOT_REPORTED, color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'], align: 'left', bg: 'transparent', pad: '0' },
         ],
       })),
     }
