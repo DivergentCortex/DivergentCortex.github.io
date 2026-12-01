@@ -10,8 +10,8 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 
 ## Usage (Palimpsest)
 
-- [ ] Four top-strip stat cards (est. generation cost, tracked tokens, usage events, cache savings) are confirmed mockups with no backing view: either wire real views or mark them visibly as example data on the card face, not just in the info modal.
-  - Open: the premise "no backing view" is false. Live `GET http://127.0.0.1:7771/api/usage/summary?from=2026-10-31&to=2026-11-29` (2026-12-01 06:59) returns 1 complete row with cost, token, event and savings columns, and the card heads print the captured served row. The face still reads "PROPOSED ... example data" from `help.config.json` status `proposed`. Task #3950.
+- [x] Four top-strip stat cards (est. generation cost, tracked tokens, usage events, cache savings) are confirmed mockups with no backing view: either wire real views or mark them visibly as example data on the card face, not just in the info modal.
+  - They have a view. Live `GET http://127.0.0.1:7771/api/usage/summary?from=2026-10-31&to=2026-11-29` (2026-12-01 07:36) returns 1 complete row. At 9999734 (#3950) each face reads "usage-summary · 2026-10-31 → 2026-11-29" over the captured served figure, and each "?" names `api.usage_summary` and its fields. On an empty range the cost and savings cards still say "needs a price table", although nothing was used; the view serves no reason. Owner: palimpsest-v7.
 - [ ] "Daily breakdown" and "Top models by cost" render as unlabeled stacked/bare bars with no legend, dates, or values.
   - Open: both pop-outs show dates, legend and values. The Daily breakdown card has dates and no legend; the Top models card clips its values.
 - [ ] "Projects" list shows colored swatches with no percentages, unlike the adjacent "Claude usage breakdown" list which does; last entry is truncated with no way to see the full name.

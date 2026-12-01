@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1374] - Audit checklist: Usage stat cards checked
+Audit checklist: Usage stat cards checked
+
+The four Usage stat cards item is checked against the built page at 9999734, with the live usage summary read and the open empty-range wording.
+
 ## [2026.12.01.1373] - fix(usage): the four stat cards name the served usage summary
 fix(usage): the four stat cards name the served usage summary
 
