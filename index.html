@@ -64,9 +64,16 @@ const DOOR_STYLES = {
   sodium: { hue: 133, glow: '255,170,60' }
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-const portalLogger = import('./web/pages/portal/dist/browser-logger.js').then(logger => {
-  logger.initBrowserLog({ endpoint: '/api/client-log', context: 'portal.page' });
-  return logger;
+const portalLogger = import('./_modules/js/jslogger/browser.js').then(() => {
+  const logger = globalThis.JsLogger;
+  logger?.initBrowserLog?.({ endpoint: '/api/client-log', context: 'portal.page' });
+  return {
+    logError: (error, meta) => {
+      if (logger?.logError) logger.logError(error, meta);
+      else if (logger?.log) logger.log(String(error?.message || error), 'error');
+      else console.error(error, meta);
+    }
+  };
 });
 const backdropFilmModule = import('./foundation/frontend/src/core/layout/backdropFilm.js');
 class Component extends DCLogic {
