@@ -1,5 +1,45 @@
 # Changelog
 
+## [2026.12.01.1372] - Audit checklist: sidebar link items checked
+Audit checklist: sidebar link items checked
+
+The two sidebar `<button>`-versus-link items in `docs/Styling_Data_Audit_FINAL_0.md` are checked against the built pages after e206a7c: every sidebar entry is a link with an href, Enter switches in place, Ctrl-click and middle-click open a new tab.
+
+## [2026.12.01.1371] - Document the illustrative import record
+Document the illustrative import record
+
+Identify the import-runs model as fixture data without a served read.
+
+## [2026.12.01.1370] - Document the fixture progress band
+Document the fixture progress band
+
+Identify the adapter progress band as illustrative rather than served.
+
+## [2026.12.01.1369] - Describe the Pipeline fixture grouping
+Describe the Pipeline fixture grouping
+
+Identify lifecycle-based grouping as using the illustrative fixture field.
+
+## [2026.12.01.1368] - Document the fixture lifecycle field
+Document the fixture lifecycle field
+
+Identify the adapter lifecycle classification as illustrative rather than served.
+
+## [2026.12.01.1367] - Describe the unserved index freshness count
+Describe the unserved index freshness count
+
+Identify the audit count as proposed and distinguish it from the served per-file rows.
+
+## [2026.12.01.1366] - Clarify the legacy classification source
+Clarify the legacy classification source
+
+Describe the legacy grouping as fixture data rather than a live view decision.
+
+## [2026.12.01.1365] - Identify the illustrative lifecycle field
+Identify the illustrative lifecycle field
+
+Describe the legacy-source lifecycle field as a fixture rather than a served field.
+
 ## [2026.12.01.1364] - fix(telemetry): show the unserved-history label beside the missing state
 fix(telemetry): show the unserved-history label beside the missing state
 
