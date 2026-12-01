@@ -33,6 +33,13 @@
       "client_log": "web/pages/palimpsest/config/client-log.json",
       "dir": "web/pages/palimpsest/",
       "post_api": "web/pages/palimpsest/config/data/post_api/",
+      "capture_source": {
+        "source": "json",
+        "routes": {},
+        "json": "web/pages/palimpsest/config/data/post_api/",
+        "scenario": "web/pages/palimpsest/config/data/scenario/",
+        "api": "/api"
+      },
       "data": {
         "agent": "web/pages/palimpsest/config/agent.json",
         "claude": "web/pages/palimpsest/config/claude.json",
@@ -105,6 +112,13 @@
       "config": "web/pages/synapse/config/",
       "dir": "web/pages/synapse/",
       "post_api": "web/pages/synapse/config/data/post_api/",
+      "capture_source": {
+        "source": "json",
+        "routes": {},
+        "json": "web/pages/synapse/config/data/post_api/",
+        "scenario": null,
+        "api": "/api/synapse"
+      },
       "data": {
         "tasks": "web/pages/synapse/config/tasks.json"
       },

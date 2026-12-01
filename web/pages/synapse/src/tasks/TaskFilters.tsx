@@ -7,6 +7,7 @@ import { readTaskAttention } from './readers/taskAttentionReader'
 import { readTaskFilterOptions } from './readers/taskFilterOptionsReader'
 import { readTaskMatrix } from './readers/taskMatrixReader'
 import { statusText } from './taskPresentation'
+import { readCapturedProjectPaths, readProjectDisplayName } from '../data/postApi'
 import type { TaskBoardLaneTotal, TaskListRequest, TaskListResponse } from './types'
 
 interface TaskFiltersProps {
@@ -30,11 +31,14 @@ function BoardLane({ lane }: { lane: TaskBoardLaneTotal }) {
 
 /** The status filter, search and tick control of the list, with the served board lane and attention totals. */
 export function TaskFilters({ request, page, allShownTicked, onRequest, onTickShown }: TaskFiltersProps) {
-  const statusOptions: readonly RadioOption<string | null>[] = [{ id: null, label: 'all' }, ...readTaskFilterOptions().statuses.map(status => ({ id: status, label: statusText(status) }))]
-  const lanes = readTaskMatrix()?.board_lane_totals ?? null
-  const attention = Object.entries(readTaskAttention().counts)
+  const project = request.project_path
+  const projectOptions: readonly RadioOption<string | null>[] = readCapturedProjectPaths().map(path => ({ id: path, label: readProjectDisplayName(path) ?? path }))
+  const statusOptions: readonly RadioOption<string | null>[] = [{ id: null, label: 'all' }, ...(readTaskFilterOptions(project)?.statuses ?? []).map(status => ({ id: status, label: statusText(status) }))]
+  const lanes = readTaskMatrix(project)?.items ?? null
+  const attention = Object.entries(readTaskAttention(project)?.counts ?? {})
   return <>
     <div className="cortex-task-view__filters">
+      <RadioGroup label="Project" options={projectOptions} value={project} onChange={project_path => onRequest({ ...request, project_path, status: null })} />
       <RadioGroup label="Task status" options={statusOptions} value={request.status} onChange={status => onRequest({ ...request, status })} />
       <Well className="cortex-task-view__search">
         <span aria-hidden="true" className="cortex-task-view__search-mark">⌕</span>

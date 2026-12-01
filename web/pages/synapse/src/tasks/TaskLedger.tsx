@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { RadioGroup } from '../../../../../foundation/frontend/src/core/components/FormControls'
 import type { LedgerEntry, TaskReview } from './types'
 import { ledgerTypes } from './taskPresentation'
@@ -27,10 +28,10 @@ function LedgerRecord({ entry, expanded, onToggle }: { entry: LedgerEntry; expan
 function ReviewRecord({ review }: { review: TaskReview }) {
   return <details className="cortex-task-board__fact">
     <summary className="cortex-task-view__review-head">
-      <span className="cortex-tag" data-tone="frost">{review.verdict ?? 'no verdict'}</span>
+      <RecessedWell tone="frost">{review.verdict ?? 'no verdict'}</RecessedWell>
       <span>{review.reviewer_id ?? 'not reported'}</span>
       <time>{review.created_at}</time>
-      {review.in_current_cycle && <span className="cortex-tag">current cycle</span>}
+      {review.in_current_cycle && <RecessedWell>current cycle</RecessedWell>}
     </summary>
     <p className="cortex-task-view__prose">{review.review_text ?? 'Not reported'}</p>
   </details>

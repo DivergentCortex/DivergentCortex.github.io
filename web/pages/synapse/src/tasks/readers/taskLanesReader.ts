@@ -1,7 +1,6 @@
-import { showcaseCaptures } from '../../data/showcaseData'
-import { capturedSlice } from '../../data/slices'
+import { readProjectView } from '../../data/postApi'
 
-/** The task lanes response, which fills the lane choice. */
-export function readTaskLanes(): { lanes: string[] } {
-  return capturedSlice(showcaseCaptures, 'tasks', 'lanes') as { lanes: string[] }
+/** One project's `tasks?view=lanes` response, which fills the lane choice; null when the capture holds none for it. */
+export function readTaskLanes(project_path: string | null): { lanes: string[] } | null {
+  return readProjectView<{ lanes: string[] }>('tasks', 'lanes', project_path)
 }

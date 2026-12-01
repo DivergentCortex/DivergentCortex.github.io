@@ -1,4 +1,5 @@
 import { launcherExample } from '../data/launcherData'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import type { CardId } from '../data/types'
 import type { Launcher } from '../launcher/useLauncher'
 import { CardHelpButton } from './CardHelpButton'
@@ -15,7 +16,7 @@ export function InstructionsPanel({ launcherState: { plan }, onHelp }: Instructi
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Instructions</h2>
         <div className="cortex-launcher-section__tags">
-          <span className={'cortex-badge cortex-tone--' + (activePlan.prompt_over_warning ? 'warning' : 'ok')}>{label}</span>
+          <RecessedWell tone={(activePlan.prompt_over_warning ? 'warning' : 'ok')}>{label}</RecessedWell>
           <CardHelpButton card="instructions" onOpen={onHelp} />
         </div>
       </div>
@@ -26,7 +27,7 @@ export function InstructionsPanel({ launcherState: { plan }, onHelp }: Instructi
         <div className="cortex-share__key">
           {parts.map(part => (
             <span key={part.part_slot} className="cortex-share__entry" data-slot={part.part_slot}>
-              <span className="cortex-share__dot" />{part.part_name} <span className="cortex-share__value">{part.part_size}</span> <span className="cortex-tag" data-tone="warning" title="Example inputs, not live">example</span>
+              <span className="cortex-share__dot" />{part.part_name} <RecessedWell className="cortex-share__value">{part.part_size}</RecessedWell> <RecessedWell tone="warning" title="Example inputs, not live">example</RecessedWell>
             </span>
           ))}
         </div>

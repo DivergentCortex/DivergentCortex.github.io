@@ -6,5 +6,5 @@ export const allLedgerEntries = 'all'
 export function readLedgerView(detail: TaskDetailResponse | null, selection: string): readonly LedgerEntry[] | null {
   const bundle = detail?.ledger_bundle
   if (!bundle) return null
-  return selection === allLedgerEntries ? bundle.ledger : bundle.ledger_views[selection] ?? null
+  return selection === allLedgerEntries ? bundle.ledger : bundle.ledger_views?.[selection] ?? null
 }

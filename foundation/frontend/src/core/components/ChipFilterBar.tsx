@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { ProviderName, resolveProvider } from './ProviderName'
 import { Well } from './Surface'
+import { RecessedWell } from './RecessedWell'
 import './ChipFilterBar.css'
 
 export interface FilterChip {
@@ -46,7 +47,7 @@ export function ChipFilterBar({ chips, selected, onChange, allLabel, minSelected
             ? <ProviderName provider={chip.provider}>{chip.label}</ProviderName>
             : <>{chip.swatch && <span className="cortex-chip-bar__swatch" style={{ '--chip-swatch': chip.swatch } as CSSProperties} />}{chip.label}</>}
           {chip.counters?.slice(0, MAX_COUNTERS).map((counter) => (
-            <span key={counter.text} className="cortex-chip-bar__counter" data-tone={counter.tone}>{counter.text}</span>
+            <RecessedWell key={counter.text} tone={counter.tone} className="cortex-chip-bar__counter">{counter.text}</RecessedWell>
           ))}
         </button>
       ))}

@@ -5,8 +5,6 @@
 .cortex-tone--ok { --tone: var(--cortex-status-ok); --tone-deep: var(--cortex-status-ok-deep); }
 .cortex-tone--warning { --tone: var(--cortex-status-warning); --tone-deep: var(--cortex-status-warning-deep); }
 .cortex-tone--critical { --tone: var(--cortex-status-critical-bright); --tone-deep: var(--cortex-status-critical-deep); }
-.cortex-badge { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs) var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); color: var(--tone); background: var(--tone-deep); font: var(--cortex-text-label) var(--cortex-font-mono); font-variant-numeric: tabular-nums; }
-.cortex-badge svg { width: var(--cortex-space-md); height: var(--cortex-space-md); }
 /* Canonical recessed well (the Efficiency-row well, shared across all pages). */
 .cortex-metric-pill {
   position: relative;
