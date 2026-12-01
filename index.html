@@ -28,15 +28,15 @@
 
   <header style="position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:32px 36px 0;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
     <div style="display:flex;align-items:center;gap:16px;">
-      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:28px;height:28px;display:block;opacity:0.85;filter:drop-shadow(0 0 7px {{ titleColor }});transition:filter 900ms ease;"></img>
-      <span style="font-size:24px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:{{ titleColor }};text-shadow:{{ titleGlow }};transition:color 900ms ease, text-shadow 900ms ease;">{{ siteName }}</span>
-      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:28px;height:28px;display:block;opacity:0.85;filter:drop-shadow(0 0 7px {{ titleColor }});transition:filter 900ms ease;transform:scaleX(-1);"></img>
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:34px;height:34px;display:block;opacity:0.85;filter:drop-shadow(0 0 8px {{ titleColor }});transition:filter 1100ms ease;"></img>
+      <span style="font-size:30px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:{{ titleColor }};text-shadow:{{ titleGlow }};transition:color 1100ms ease, text-shadow 1100ms ease;">{{ siteName }}</span>
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:34px;height:34px;display:block;opacity:0.85;filter:drop-shadow(0 0 8px {{ titleColor }});transition:filter 1100ms ease;transform:scaleX(-1);"></img>
     </div>
-    <span style="font-size:13px;font-weight:400;letter-spacing:0.1em;text-transform:none;color:{{ taglineColor }};transition:color 900ms ease;">{{ tagline }}</span>
+    <span style="font-size:13px;font-weight:400;letter-spacing:0.1em;text-transform:none;color:{{ taglineColor }};transition:color 1100ms ease;">{{ tagline }}</span>
   </header>
 
   <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 28px;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
-    <h1 style="margin:0;font-size:clamp(30px,4.6vw,56px);font-weight:400;letter-spacing:0.02em;text-transform:none;line-height:1.1;color:{{ titleColor }};text-align:center;transition:text-shadow 700ms ease, color 700ms ease;text-shadow:{{ titleGlow }};">{{ activeName }}</h1>
+    <h1 style="margin:0;font-size:clamp(26px,3.8vw,46px);font-weight:400;letter-spacing:0.02em;text-transform:none;line-height:1.1;color:{{ titleColor }};text-align:center;transition:text-shadow 1100ms ease, color 1100ms ease;text-shadow:{{ titleGlow }};">{{ activeName }}</h1>
     <nav aria-label="Doorways" style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--cortex-space-sm);margin-top:10px;">
       <sc-for list="{{ doors }}" as="d" hint-placeholder-count="4">
         <button type="button" class="cortex-button" data-slot="button" data-variant="{{ d.variant }}" data-size="small" aria-pressed="{{ d.pressed }}" onClick="{{ d.select }}"><span class="cortex-button__face">{{ d.name }}</span></button>
@@ -61,6 +61,33 @@ const DOOR_STYLES = {
   sodium: { hue: 133, glow: '255,170,60' }
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+// Rotates an rgb(r,g,b) triple around the hue wheel by `deg`, keeping lightness - the true "opposite
+// spectrum color" (complementary hue), unlike inverting the channels, which just flips brightness and
+// turns anything pale into something near-black against a dark background.
+function hueRotateRgb(r, g, b, deg) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  let h = 0, s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h /= 6;
+  }
+  h = ((h * 360 + deg) % 360 + 360) % 360 / 360;
+  const hue2rgb = (p, q, t) => {
+    if (t < 0) t += 1; if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  if (s === 0) return [l, l, l].map(v => Math.round(v * 255));
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  return [hue2rgb(p, q, h + 1 / 3), hue2rgb(p, q, h), hue2rgb(p, q, h - 1 / 3)].map(v => Math.round(v * 255));
+}
 const portalLogger = import('./_modules/js/jslogger/browser.js').then(() => {
   const logger = globalThis.JsLogger;
   logger?.initBrowserLog?.({ endpoint: '/api/client-log', context: 'portal.page' });
@@ -265,14 +292,17 @@ class Component extends DCLogic {
       };
     });
     const cur = this.state.doors[active], glow = tint ? cur.glow : '155,123,255';
-    const titleRgb = glow.split(',').map(v => Math.round(+v + (255 - v) * 0.45));
+    const lighten = (arr, k) => arr.map(v => Math.round(v + (255 - v) * k));
+    const glowNums = glow.split(',').map(Number);
+    const titleRgb = lighten(glowNums, 0.22);
+    const taglineRgb = lighten(hueRotateRgb(...glowNums, 180), 0.22);
     return {
       doors, siteName, tagline,
       activeName: cur.name,
       counter: `${ROMAN[active]} / ${ROMAN[n - 1]}`,
       titleGlow: `0 0 18px rgba(${glow},0.55), 0 0 42px rgba(${glow},0.25)`,
       titleColor: `rgb(${titleRgb.join(',')})`,
-      taglineColor: `rgb(${titleRgb.map(v => 255 - v).join(',')})`,
+      taglineColor: `rgb(${taglineRgb.join(',')})`,
       enter: () => this.enter(),
       enterLabel: (() => {
         const l = this.props.enterLabel ?? 'Per door';
