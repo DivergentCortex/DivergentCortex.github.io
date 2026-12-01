@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1357] - docs: reopen the legacy-sources audit item
+docs: reopen the legacy-sources audit item
+
+`docs/Styling_Data_Audit_FINAL_0.md`: the question whether `perplexity_export`, `cortex_session` and `cortex_text` are retired sources is open. The page takes "legacy" from `lifecycle_state` values written by hand into `web/pages/palimpsest/config/operations.json`; live `GET /api/adapter/status` serves no lifecycle or schedule field for any source.
+
 ## [2026.12.01.1356] - Telemetry card expands close on one Escape and give focus back
 ### Telemetry card expands close on one Escape and give focus back
 
