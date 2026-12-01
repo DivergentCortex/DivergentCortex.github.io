@@ -1,5 +1,23 @@
 # Changelog
 
+## [2026.11.30.1332] - Trend charts draw; memory and VRAM processes read as a table
+
+Telemetry's VRAM history, GPU temperature, GPU power and CPU history cards, and the Thermals fan history
+chart, were rendering a correctly-sized blank box: `AreaTrendDrillChart` was given real served series data
+every time, but the shared `.cortex-chart-region` wrapper carried no height of its own, so the `height: 100%`
+on the chart canvas inside it had nothing definite to resolve against and collapsed to 0, and echarts never
+initialized. `ChartCanvas.css` now gives `.cortex-chart-region` `height: 100%; min-height: 0;` and lets
+`.cortex-chart` grow into it with `flex: 1 1 auto; min-height: 0;` instead of a fixed height alone, so a
+chart asked to stretch to its card's height actually gets one, while a chart using the default
+`--cortex-chart-trend-height` token elsewhere on the fleet is unaffected (percentage heights against an
+auto-height ancestor still compute as auto). Confirmed the four Telemetry history cards had 30 real sample
+points the whole time; this was a layout bug, not a missing data feed.
+
+Telemetry's Processes page also had the memory and VRAM process lists (`top_rss`, `top_vram`) rendering
+through `DataCardStatsGrid`/`DataCardStat`, a label-over-value tile meant for a handful of stats, one tile
+per process with no column alignment between tiles. `ProcessesArea.tsx` now serves both through `ServedTable`
+with explicit grid columns, matching the `top_cpu`/`gpu_processes` sections already on the same page.
+
 ## [2026.11.30.1331] - Give RecessedWell one canonical entry
 Give RecessedWell one canonical entry
 

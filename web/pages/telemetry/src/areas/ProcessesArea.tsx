@@ -1,12 +1,10 @@
 import { DataCard } from '@/core/components/DataCard'
-import { DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { PageHeader } from '@/core/components/PageHeader'
 import { ServedTable } from '@/core/components/ServedTable'
-import { valueStateInk } from '@/core/components/StateValue'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
-import { rowsOf, stateOf, text } from '../data/served'
+import { rowsOf } from '../data/served'
 import { servedCells, servedColumns } from '../popouts/RowsDialog'
 import type { ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
 
@@ -20,6 +18,12 @@ const TOP_CPU: readonly ColumnSpec[] = [
 ]
 const GPU_PROCESSES: readonly ColumnSpec[] = [
   { col: 'pid' }, { col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_relative_percent', unit: '%' },
+]
+const TOP_RSS: readonly ColumnSpec[] = [
+  { col: 'process_name' }, { col: 'rss_mb', unit: 'MB', state: 'rss_value_state' }, { col: 'rss_relative_percent', unit: '%' },
+]
+const TOP_VRAM: readonly ColumnSpec[] = [
+  { col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_share_percent', unit: '%' },
 ]
 
 export function ProcessesArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
@@ -55,25 +59,18 @@ export function ProcessesArea({ apiData, onHelp, onRows }: { apiData: ApiData; o
         <BalancedCardGrid>
           <BalancedCardGridItem>
             <DataCard title={CARDS.top_rss} onInfo={() => onHelp('top_rss')}
-              onOpen={() => onRows({ title: CARDS.top_rss, helpId: 'top_rss', route: 'memory_processes', columns: [
-                { col: 'process_name' }, { col: 'rss_mb', unit: 'MB', state: 'rss_value_state' }, { col: 'rss_relative_percent', unit: '%' }] })}>
-              <DataCardStatsGrid>
-                {topRss.map(row => (
-                  <DataCardStat key={String(row.process_name)} label={text(row.process_name)} value={text(row.rss_mb, 'MB')}
-                    ink={valueStateInk[stateOf(row, 'rss_value_state', 'rss_mb')]} />
-                ))}
-              </DataCardStatsGrid>
+              onOpen={() => onRows({ title: CARDS.top_rss, helpId: 'top_rss', route: 'memory_processes', columns: TOP_RSS })}>
+              <ServedTable label={CARDS.top_rss} columns={servedColumns(TOP_RSS)}
+                rows={topRss.map(row => ({ cells: servedCells(row, TOP_RSS) }))}
+                grid="minmax(0, 2fr) repeat(2, minmax(0, 1fr))" rowKey={index => `top-rss-${index}`} />
             </DataCard>
           </BalancedCardGridItem>
           <BalancedCardGridItem>
             <DataCard title={CARDS.top_vram} onInfo={() => onHelp('vram')}
-              onOpen={() => onRows({ title: CARDS.top_vram, helpId: 'vram', route: 'vram_processes', columns: [
-                { col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_share_percent', unit: '%' }] })}>
-              <DataCardStatsGrid>
-                {topVram.map(row => (
-                  <DataCardStat key={String(row.process_name)} label={text(row.process_name)} value={text(row.vram_mb, 'MB')} />
-                ))}
-              </DataCardStatsGrid>
+              onOpen={() => onRows({ title: CARDS.top_vram, helpId: 'vram', route: 'vram_processes', columns: TOP_VRAM })}>
+              <ServedTable label={CARDS.top_vram} columns={servedColumns(TOP_VRAM)}
+                rows={topVram.map(row => ({ cells: servedCells(row, TOP_VRAM) }))}
+                grid="minmax(0, 2fr) repeat(2, minmax(0, 1fr))" rowKey={index => `top-vram-${index}`} />
             </DataCard>
           </BalancedCardGridItem>
         </BalancedCardGrid>
