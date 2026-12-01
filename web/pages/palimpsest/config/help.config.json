@@ -355,7 +355,7 @@
     "checked_against": null,
     "caveats": [
       "Codex plan type disagrees between sources (API.md).",
-      "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time. An earlier note said the session row went unreported after Oct 31; whether that gap still exists is open with the backend owner."
+      "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time."
     ]
   },
   "live": {
@@ -1853,7 +1853,7 @@
       "freshness": "observation_age_minutes on each row.",
       "caveats": [
         "Codex plan type disagrees between sources (API.md).",
-        "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time. An earlier note said the session row went unreported after Oct 31; whether that gap still exists is open with the backend owner."
+        "This capture's latest Claude row carries a session reading (percent_used_session, last_observed_at) sampled at capture time."
       ],
       "sql_file": "views/usage/40_provider_usage_latest.sql",
       "wired": true

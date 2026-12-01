@@ -70,7 +70,7 @@ export function TelemetryWorkspace() {
 
   return (
     <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={telemetryPages} sitePages={site.pages}
-      currentDoor="telemetry" currentPage={area} homeHref={site.home} onPage={id => selectArea(id as AreaId)}>
+      currentDoor="telemetry" currentPage={area} homeHref={site.home} homeDoor={site.home_door} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
         {loadError && <RecessedWell tone="critical" role="alert">{loadError}</RecessedWell>}
         <StatusStrip>

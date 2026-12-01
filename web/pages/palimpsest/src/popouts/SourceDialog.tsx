@@ -86,6 +86,8 @@ export function SourceDialog({ sourceId, match, project, apiData, onClose }: Sou
   const routeWired = isLive && entry.wired !== false
   const statusLabel = dialogText[isLive ? (entry.wired === false ? 'route_unwired' : 'route_available') : 'route_proposed'] ?? ''
   const title = (entry.title ?? sourceId) + (match ? ' · ' + match.value : '')
+  // The section help covers every provider card, so it has no one served row to show.
+  const sectionOnly = sourceId === 'providers' && !match
 
   return (
     <SharedSourceDialog
@@ -96,7 +98,7 @@ export function SourceDialog({ sourceId, match, project, apiData, onClose }: Sou
       request={routeId ? formatRequestLine(routeId, project) : undefined}
       sqlView={entry.sql_view}
       fields={fields}
-      served
+      served={!sectionOnly}
       filters={entry.filters ?? 'None.'}
       formula={entry.formula ?? ''}
       freshness={entry.freshness ?? ''}
