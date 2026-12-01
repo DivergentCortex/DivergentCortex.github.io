@@ -113,6 +113,15 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('wheel', this.onWheel, { passive: true });
+    // Back/forward restores this exact page from memory instead of reloading it, frozen at whatever state it
+    // was in the instant it navigated away: mid-transition, overlay at full opacity, if that's where enter() was.
+    // Nothing else re-runs on that restore, so the entering state has to be reset here or Back shows a stuck flash.
+    this.onPageShow = e => {
+      if (!e.persisted) return;
+      clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
+      if (this.mounted) this.setState({ entering: false, arriving: false, notice: '' });
+    };
+    window.addEventListener('pageshow', this.onPageShow);
     this.backdropFilm = null;
     this.startBackdropFilm = () => {
       const root = document.querySelector('.portal-root');
@@ -148,6 +157,7 @@ class Component extends DCLogic {
     this.mounted = false;
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('pageshow', this.onPageShow);
     if (this.backdropFilm) { this.backdropFilm.stop(); this.backdropFilm = null; }
     clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
   }
