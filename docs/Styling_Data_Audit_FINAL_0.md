@@ -82,8 +82,8 @@ Status 2026-12-01: checked items were confirmed in the built pages at
   - Open: a meter needs a served percent. The view serves the linked share as the fraction "0.4101" and no percent for the subagent ratios. Owner: palimpsest-v7.
 - [x] Title-coverage panel: six ragged-width pills with no column alignment, and "Titles not served" (a capability gap) rendered with the same amber warning tone as a real ratio: use a muted tone for "not served" rows instead, and aligned plain-text columns (not a progress bar; the corrected recommendation in the source doc explicitly says bars would be *less* legible here since the real ratios are 0%/3.5%/0%).
   - Aligned columns; "titles not served" is muted.
-- [x] Confirm whether `perplexity_export`, `cortex_session`, or `cortex_text` are retired/legacy sources (open question, not answerable from the dashboard's own data).
-  - All three show under "Legacy imports" as retired one-time sources with scheduled ingest off.
+- [ ] Confirm whether `perplexity_export`, `cortex_session`, or `cortex_text` are retired/legacy sources (open question, not answerable from the dashboard's own data).
+  - Open: the page groups all three under "Legacy imports" from `lifecycle_state: "legacy"`, written by hand into `web/pages/palimpsest/config/operations.json`. Live `GET /api/adapter/status` (07:16) serves no `lifecycle_state` or schedule field for any of its 18 sources, so no view supports the answer. Owner: backend architect, #3941.
 
 ## System (Palimpsest)
 
