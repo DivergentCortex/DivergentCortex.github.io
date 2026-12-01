@@ -25,6 +25,8 @@ export interface ColumnSpec {
   unit?: string
   /** A served provider column: the cell takes that provider's colour and mark. */
   provider?: string
+  /** An identifier: shown as served, with no digit grouping. */
+  id?: boolean
 }
 
 /** A served series row: aligned clocks and values, one row per metric or fan. */
@@ -34,13 +36,23 @@ export interface SeriesRow extends Row {
   values: (number | null)[]
 }
 
-export type OpenHelp = (helpId: string) => void
+/** Opens a card's help. A history card names its metric so the help shows that card's own served row. */
+export type OpenHelp = (helpId: string, metric?: string) => void
 export type OpenRows = (spec: RowsSpec) => void
 
-/** What a card's expand shows: a slice's served rows under the columns named. */
+/** The served figures of one slice's first row, under the columns named. */
+export interface FigureSpec {
+  route: string
+  columns: readonly ColumnSpec[]
+}
+
+/** What a card's expand shows: the card's served figures, a history series drawn large, and a slice's served rows. */
 export interface RowsSpec {
   title: string
   helpId: string
-  route: string
-  columns: readonly ColumnSpec[]
+  figures?: FigureSpec
+  /** The served metric of the history row to draw. */
+  trend?: string
+  route?: string
+  columns?: readonly ColumnSpec[]
 }

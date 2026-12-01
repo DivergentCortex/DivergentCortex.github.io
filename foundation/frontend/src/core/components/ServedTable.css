@@ -6,3 +6,5 @@
 .cortex-served-table__cell > span { padding: var(--served-cell-pad, 0); border-radius: var(--cortex-radius-sm); background: var(--served-cell-bg, transparent); }
 .cortex-served-table [data-align='right'] { text-align: end; }
 .cortex-served-table [data-align='center'] { text-align: center; }
+.cortex-served-table[data-scroll] { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-steel) transparent; }
+.cortex-served-table[data-scroll] > [role='row'] { box-sizing: border-box; min-width: var(--served-min); }

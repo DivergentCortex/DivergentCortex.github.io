@@ -3,8 +3,9 @@ import { seriesTooltip } from '../tooltip'
 import { chartLabel } from '../chartLabels'
 import type { PlotInput } from '../chartTypes'
 
-/** Panel geometry of the page look: a titled frame sits above the plot and a legend below it. */
-const PANEL_GRID = { containLabel: true, left: '1%', right: '3%', top: 34, bottom: 40 }
+/** Panel geometry of the page look: a titled frame sits above the plot and a legend below it.
+ *  The right margin holds the half of the last time label that overhangs the final point. */
+const PANEL_GRID = { containLabel: true, left: '1%', right: 32, top: 34, bottom: 40 }
 /** Deck thumbnail geometry: no axes, no legend and no clearance. */
 const THUMBNAIL_GRID = { left: 0, right: 0, top: 4, bottom: 0 }
 
@@ -25,7 +26,8 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
   const categories = entries.length > 0 ? servedArray(entries[0].row[prepared.category]) : []
   const thumbnail = display?.density === 'thumbnail'
   const overlay = display?.areaMode === 'overlay'
-  const legend = thumbnail ? { show: false } : {
+  const legendHidden = thumbnail || display?.legend === false
+  const legend = legendHidden ? { show: false } : {
     type: 'scroll' as const, bottom: 0, left: 0,
     ...(overlay ? { data: entries.map(entry => entry.label) } : {}),
   }
