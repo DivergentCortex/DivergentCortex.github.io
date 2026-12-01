@@ -10,8 +10,8 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 
 ## Usage (Palimpsest)
 
-- [x] Four top-strip stat cards (est. generation cost, tracked tokens, usage events, cache savings) are confirmed mockups with no backing view: either wire real views or mark them visibly as example data on the card face, not just in the info modal.
-  - Each card face reads "PROPOSED: usage-summary has no view yet, so these figures are example data".
+- [ ] Four top-strip stat cards (est. generation cost, tracked tokens, usage events, cache savings) are confirmed mockups with no backing view: either wire real views or mark them visibly as example data on the card face, not just in the info modal.
+  - Open: the premise "no backing view" is false. Live `GET http://127.0.0.1:7771/api/usage/summary?from=2026-10-31&to=2026-11-29` (2026-12-01 06:59) returns 1 complete row with cost, token, event and savings columns, and the card heads print the captured served row. The face still reads "PROPOSED ... example data" from `help.config.json` status `proposed`. Task #3950.
 - [ ] "Daily breakdown" and "Top models by cost" render as unlabeled stacked/bare bars with no legend, dates, or values.
   - Open: both pop-outs show dates, legend and values. The Daily breakdown card has dates and no legend; the Top models card clips its values.
 - [ ] "Projects" list shows colored swatches with no percentages, unlike the adjacent "Claude usage breakdown" list which does; last entry is truncated with no way to see the full name.
@@ -51,7 +51,7 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 - [x] Pluralization bug: "1 files" should read "1 file" (`perplexity_export` lane).
   - Reads "1 file".
 - [x] Three of six corpus lanes show a file count + date range, the other three show file count only, with no label explaining whether that's structural (tail/log source) or missing data.
-  - The tail lanes read "no fixed span".
+  - The tail lanes read "no fixed span". The wording is the page's: `corpus_coverage` selects NULL dates for every tail source and serves no reason.
 
 ## Pipeline (Palimpsest)
 
@@ -59,22 +59,25 @@ Status 2026-12-01: checked items were confirmed in the built pages at
   - Expected: five paged reads (collector-runs, ingest-failures, source-file-changes, source-keys, sweeps) hold the first 100 rows of a larger total, each marked `complete: false`.
 - [x] "2,941 usage rows" vs. the Usage page's "324,008 usage events": different real aggregations, but the similar labels invite confusion; a label tweak would help.
   - The header and card read "daily usage rows".
-- [x] **Adapter evidence pill hardcodes `cortex-tone--sodium`** regardless of whether the error is resolved or active: Foundation already has the right tones (`--warning`, `--critical`, `--quiet`); branch on `failures_since_success` / `last_success_at` vs. `last_failure_at` instead. *(No new Foundation component needed: this is the single highest-value, lowest-risk fix in this document.)*
-  - "resolved · last error N ago" is quiet; gemini's "failing now" is critical.
-- [x] Five "current" adapters carry a stale `last_failure_at` with no visual distinction from `gemini`'s genuinely active failure.
-  - Same treatment: resolved reads quiet, active reads critical.
-- [x] `grok_updates` has no data at all (`null` across every field): confirm whether this is a hand-edited placeholder or a real adapter that's never run.
-  - A real served row for an adapter that has never swept.
+- [ ] **Adapter evidence pill hardcodes `cortex-tone--sodium`** regardless of whether the error is resolved or active: Foundation already has the right tones (`--warning`, `--critical`, `--quiet`); branch on `failures_since_success` / `last_success_at` vs. `last_failure_at` instead. *(No new Foundation component needed: this is the single highest-value, lowest-risk fix in this document.)*
+  - On the captured rows (build at 8fa5424) "resolved · last error N ago" is quiet and gemini's "failing now" is critical.
+  - Open: the pill reads `last_error_state` and `last_error_value_state`, and live `GET /api/adapter/status` (06:59) serves neither column; it serves `failures_since_success`, `last_success_at`, `last_failure_at` and `last_error`. Owner: palimpsest-v7.
+- [ ] Five "current" adapters carry a stale `last_failure_at` with no visual distinction from `gemini`'s genuinely active failure.
+  - On the captured rows resolved reads quiet and active reads critical.
+  - Open: the same two columns are missing live. Owner: palimpsest-v7.
+- [ ] `grok_updates` has no data at all (`null` across every field): confirm whether this is a hand-edited placeholder or a real adapter that's never run.
+  - Open: the all-null row is a hand-edited captured row. Live `GET /api/adapter/status` (06:59) serves `grok_updates` idle and current, 38 files, 43,939 indexed lines. Needs a capture refresh of the page's data; owner: Advisor to assign.
 - [x] Collectors panel: only 4 of 7 rows render in the compact card (confirm this is an intentional expand-affordance limit, not a bug).
-  - Intentional: the card reads "4 of 7 shown · open for all".
+  - Intentional: the card reads "4 of 7 shown · open for all". The 7 counts `anthropic_usage_cli` twice (palimpsest-v7 #3939).
 - [x] "Sweeps" stat card (3,481,391, raw row count) vs. Operations-evidence "18 of 18" (sweeps-summary): same underlying table, two different views, both labeled "sweeps"; invites confusion.
   - Labels read "sweep runs · every sweep run on record" and "Sweeps by source and kind".
 - [x] Engine-commands panel: four rows render with identical visible text (all "capture · anthropic_usage / completed") even though they're four distinct real runs: surface `finished_at` or `command_id` per row.
   - Each row shows its command id and finish time.
-- [x] **Ingest-failures panel uses the identical neutral tone (`cortex-tone--quiet`) for every row**, including `gemini`'s genuinely active failure (52 in the last 24h): branch on `failures_24h > 0` vs. `=== 0`, same fix pattern as the adapter pill above.
-  - Card and pop-out tone each row by the served 24-hour state: gemini critical, the nine zero rows neutral.
+- [ ] **Ingest-failures panel uses the identical neutral tone (`cortex-tone--quiet`) for every row**, including `gemini`'s genuinely active failure (52 in the last 24h): branch on `failures_24h > 0` vs. `=== 0`, same fix pattern as the adapter pill above.
+  - At 8fa5424 card and pop-out tone each captured row by `failures_24h_value_state`: gemini critical, the nine zero rows neutral, a missing value muted "not reported" (#3936, in-flight fixture).
+  - Open: that column is hand-written in the capture. Live `GET /api/ingest/failures/summary` (06:59) returns 9 rows without it, so live rows would all read as missing. Owner: palimpsest-v7 (#3949).
 - [x] "Index freshness" reads "not reported · audit view not captured": confirm whether that view exists server-side and was left out of this capture, or doesn't exist yet at all.
-  - Per-file rows exist (`api.ingest_file_state`, 43,703 captured in `health.json`). The count by `parse_version` the card needs has no view yet. Backend ask for palimpsest-v7.
+  - Per-file rows exist (`api.ingest_file_state`, 43,703 captured in `health.json`). The count by `parse_version` the card needs has no view yet: `api.audit_index_freshness` is unbuilt (palimpsest-v7 spec 5d), and its table needs operator approval.
 - [ ] Session-to-agent binding / Subagent metadata panels are proportional data (41% linked, ratios) rendered as plain stacked text: reuse the adapter cards' percent-done meter.
   - Open: a meter needs a served percent. The view serves the linked share as the fraction "0.4101" and no percent for the subagent ratios. Owner: palimpsest-v7.
 - [x] Title-coverage panel: six ragged-width pills with no column alignment, and "Titles not served" (a capability gap) rendered with the same amber warning tone as a real ratio: use a muted tone for "not served" rows instead, and aligned plain-text columns (not a progress bar; the corrected recommendation in the source doc explicitly says bars would be *less* legible here since the real ratios are 0%/3.5%/0%).
@@ -127,9 +130,9 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 - [x] **No "?" / data-lineage info modal anywhere on this page**: add one, especially since the page shows real agent-status numbers with no stated source or capture time.
   - The "?" beside the title names the request, views, fields and capture run.
 - [ ] **Fix you can assign directly:** for the two `terminal_frame_unavailable` agent cards, render `activity_reason.summary` when it's non-empty instead of falling back to "Task not reported": the real summary text exists in the export but never reaches the card. Page-local template condition, no new Foundation component needed.
-  - Open: "Task not reported" is gone; a "Not monitored" card still omits the served summary.
+  - Open: "Task not reported" is gone; a "Not monitored" card shows the served summary "Terminal observation unavailable." only on status hover. Owner: horologist, Fleet task.
 - [ ] "Assigned tokens not reported" on all 11 cards is a confirmed backend gap (token-aggregation pass resolves 0 of 11 agents this run): not a frontend fix, but worth tracking as an open ask to whoever owns the Synapse telemetry export.
-  - Open: the ask to the Synapse export owner is not filed yet.
+  - Open: captured rows serve NULL with `measured_sessions` 0, and NULL is not zero. The live roster serves no token, context or per-minute fields and no snapshot stamp (2026-12-01 06:56); `GET /api/synapse/agents?view=tokens` answers 403 without an operator session. Owner: Synapse.
 
 ## Tasks (Synapse)
 
@@ -147,7 +150,7 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 ## Roadmap (Synapse)
 
 - [ ] "Blocking forward movement" panel discloses a wrong-meaning field: `blocking_items` actually lists tasks in rework, not what blocks forward movement; no real blocker read exists yet.
-  - Open: disclosed on the panel. A blocker read is Synapse work.
+  - Open: disclosed on the panel. Live blockers (06:56) are all rework tasks: palimpsest-v7 10, myelindrite 6; the item list is capped at 10. A blocker read is Synapse work.
 - [ ] "Recent decisions" (20 of 168 shown) has no keyword search or filter by project/agent on a feed that size.
   - Open: project tabs filter the feed; there is no keyword or agent filter. Search needs a served read.
 
@@ -172,7 +175,7 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 ## Operations (Axon)
 
 - [x] Emptiest page in the app: "No operations capture is available" appears twice, all four summary stats read "Unavailable," no change record. Confirm whether this is a capture gap or a deeper wiring issue.
-  - A wiring gap, named on the page: Axon posts each operation to Synapse and no read of those posts is served.
+  - A wiring gap: Axon posts each operation to Synapse. Per-task reads exist (`GET /api/tasks/{task_id}/axon-operations` and `/{report_id}/resources`); no project-wide read does, so the page's note is broader than the gap.
 - [ ] **No "?" info modal at all**: no way to check whether the missing data is a wiring gap, an unrun capture, or something else.
   - Open: no "?" yet.
 - [ ] Fourth distinct heading style (plain bold sans, no serif, no pipes): see "Recommendations #1."

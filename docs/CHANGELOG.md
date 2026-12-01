@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1351] - Audit checklist reopens items the live reads do not support
+### Audit checklist reopens items the live reads do not support
+
+- `docs/Styling_Data_Audit_FINAL_0.md`: Usage stat cards, adapter pill, stale-failure distinction, `grok_updates` and ingest-failure tones are unchecked with the live route observed; Fleet, Roadmap, Axon and Pipeline notes carry the current facts.
+
 ## [2026.12.01.1350] - Foundation scrolling table shows its scrollbar
 ### Foundation scrolling table shows its scrollbar
 
