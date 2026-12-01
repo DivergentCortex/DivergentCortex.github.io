@@ -27,12 +27,12 @@
   </div>
 
   <header style="position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:32px 36px 0;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
-    <div style="display:flex;align-items:center;gap:14px;">
-      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:24px;height:24px;display:block;opacity:0.85;filter:drop-shadow(0 0 6px {{ titleColor }});transition:filter 700ms ease;"></img>
-      <span style="font-size:20px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:{{ titleColor }};text-shadow:{{ titleGlow }};transition:color 700ms ease, text-shadow 700ms ease;">{{ siteName }}</span>
-      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:24px;height:24px;display:block;opacity:0.85;filter:drop-shadow(0 0 6px {{ titleColor }});transition:filter 700ms ease;transform:scaleX(-1);"></img>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:28px;height:28px;display:block;opacity:0.85;filter:drop-shadow(0 0 7px {{ titleColor }});transition:filter 900ms ease;"></img>
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:{{ titleColor }};text-shadow:{{ titleGlow }};transition:color 900ms ease, text-shadow 900ms ease;">{{ siteName }}</span>
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:28px;height:28px;display:block;opacity:0.85;filter:drop-shadow(0 0 7px {{ titleColor }});transition:filter 900ms ease;transform:scaleX(-1);"></img>
     </div>
-    <span style="font-size:13px;font-weight:400;letter-spacing:0.1em;text-transform:none;color:#a1a1aa;">{{ tagline }}</span>
+    <span style="font-size:13px;font-weight:400;letter-spacing:0.1em;text-transform:none;color:{{ taglineColor }};transition:color 900ms ease;">{{ tagline }}</span>
   </header>
 
   <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 28px;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
@@ -230,7 +230,7 @@ class Component extends DCLogic {
     const { pos, entering, siteName, tagline } = this.state;
     if (!n) return {
       doors: [], siteName, tagline, activeName: '', counter: '', titleGlow: 'none',
-      titleColor: 'inherit', enter: () => {}, enterLabel: '', uiOpacity: 1,
+      titleColor: 'inherit', taglineColor: 'inherit', enter: () => {}, enterLabel: '', uiOpacity: 1,
       ...this.entryLayers('155,123,255', false), fogLayer: null,
       backdropVideo: this.backdropVideoLayer(),
       hasNotice: !!this.state.notice, notice: this.state.notice
@@ -265,12 +265,14 @@ class Component extends DCLogic {
       };
     });
     const cur = this.state.doors[active], glow = tint ? cur.glow : '155,123,255';
+    const titleRgb = glow.split(',').map(v => Math.round(+v + (255 - v) * 0.45));
     return {
       doors, siteName, tagline,
       activeName: cur.name,
       counter: `${ROMAN[active]} / ${ROMAN[n - 1]}`,
       titleGlow: `0 0 18px rgba(${glow},0.55), 0 0 42px rgba(${glow},0.25)`,
-      titleColor: `rgb(${glow.split(',').map(v => Math.round(+v + (255 - v) * 0.45)).join(',')})`,
+      titleColor: `rgb(${titleRgb.join(',')})`,
+      taglineColor: `rgb(${titleRgb.map(v => 255 - v).join(',')})`,
       enter: () => this.enter(),
       enterLabel: (() => {
         const l = this.props.enterLabel ?? 'Per door';
