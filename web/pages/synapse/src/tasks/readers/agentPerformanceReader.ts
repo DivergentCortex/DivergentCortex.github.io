@@ -1,8 +1,7 @@
-import { showcaseCaptures } from '../../data/showcaseData'
-import { capturedSlice } from '../../data/slices'
+import { readProjectView } from '../../data/postApi'
 import type { AgentPerformanceResponse } from '../types'
 
-/** The agent performance response behind task efficiency, with its returned, available and complete fields. */
-export function readAgentPerformance(): AgentPerformanceResponse {
-  return capturedSlice(showcaseCaptures, 'agents', 'performance') as AgentPerformanceResponse
+/** One project's `agents?view=performance` response behind task efficiency, as served; null when the capture holds none for it. */
+export function readAgentPerformance(project_path: string | null): AgentPerformanceResponse | null {
+  return readProjectView<AgentPerformanceResponse>('agents', 'performance', project_path)
 }

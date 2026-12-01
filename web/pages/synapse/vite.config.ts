@@ -32,5 +32,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     lib: { entry: 'src/main.tsx', formats: ['es'], fileName: () => 'synapse.js', cssFileName: 'synapse' },
+    // main.tsx awaits the capture load at the top level, then imports the workspace; both stay in synapse.js.
+    target: 'es2022',
+    rollupOptions: { output: { inlineDynamicImports: true } },
   },
 })

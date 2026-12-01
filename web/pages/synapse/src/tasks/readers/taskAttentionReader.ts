@@ -1,8 +1,7 @@
-import { showcaseCaptures } from '../../data/showcaseData'
-import { capturedSlice } from '../../data/slices'
+import { readProjectView } from '../../data/postApi'
 import type { TaskAttentionResponse } from '../types'
 
-/** The task attention response: counts exactly as served. */
-export function readTaskAttention(): TaskAttentionResponse {
-  return capturedSlice(showcaseCaptures, 'tasks', 'attention') as TaskAttentionResponse
+/** One project's `tasks?view=attention` response, counts exactly as served; null when the capture holds none for it. */
+export function readTaskAttention(project_path: string | null): TaskAttentionResponse | null {
+  return readProjectView<TaskAttentionResponse>('tasks', 'attention', project_path)
 }

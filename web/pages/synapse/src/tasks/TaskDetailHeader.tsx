@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
 import type { TaskRow } from './types'
 import { statusText } from './taskPresentation'
@@ -22,9 +23,9 @@ export function TaskDetailHeader({ task, project_tone, revision, onBack, onStep 
         <span className="cortex-task-view__meta-id">#{task.task_id}</span>
         <span className="cortex-task-board__flag cortex-task-view__status" data-status={task.status}>{statusText(task.status)}</span>
         <span className="cortex-task-board__flag" title={task.project_path} style={{ '--cell-tone': project_tone } as CSSProperties}>{task.project_name ?? task.project_path}</span>
-        <span className="cortex-tag">lane {task.lane ?? 'none'}</span>
-        <span className="cortex-tag">milestone {task.milestone ?? 'unassigned'}</span>
-        <span className="cortex-tag" data-tone="violet" title="Current specification revision">spec {revision}</span>
+        <RecessedWell>lane {task.lane ?? 'none'}</RecessedWell>
+        <RecessedWell>milestone {task.milestone ?? 'unassigned'}</RecessedWell>
+        <RecessedWell tone="violet" title="Current specification revision">spec {revision}</RecessedWell>
         {task.needs_operator && <span className="cortex-task-board__flag" data-tone="critical">operator action</span>}
         {task.age_severity_label && <span className="cortex-task-board__flag" data-severity={task.age_severity} title={`Age severity: ${task.age_severity_label}`}>{task.age_severity_label}</span>}
       </div>

@@ -5,11 +5,6 @@
 .cortex-chip-bar__chip:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: calc(-1 * var(--cortex-stripe)); }
 .cortex-chip-bar__swatch { flex: none; width: var(--cortex-space-sm); height: var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); background: var(--chip-swatch); box-shadow: 0 0 var(--cortex-space-sm) var(--chip-swatch); }
 .cortex-chip-bar__counter { font-variant-numeric: tabular-nums; }
-.cortex-chip-bar__counter[data-tone='ok'] { color: var(--cortex-status-ok); }
-.cortex-chip-bar__counter[data-tone='warning'] { color: var(--cortex-status-warning); }
-.cortex-chip-bar__counter[data-tone='critical'] { color: var(--cortex-status-critical-bright); }
-.cortex-chip-bar__counter[data-tone='quiet'] { color: var(--cortex-steel); }
-.cortex-chip-bar__counter[data-tone='sodium'] { padding-inline: calc(var(--cortex-space-xs) + var(--cortex-stripe)); border-radius: var(--cortex-radius-pill); background: var(--cortex-far-sodium-quiet); color: var(--cortex-far-sodium); }
 
 @media (prefers-reduced-motion: no-preference) {
   .cortex-chip-bar__chip { transition: color var(--cortex-motion-fast) var(--cortex-ease-out), background var(--cortex-motion-fast) var(--cortex-ease-out), opacity var(--cortex-motion-fast) var(--cortex-ease-out); }
