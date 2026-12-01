@@ -95,12 +95,24 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
         <nav className="app-shell__sidebar" id="site-nav" aria-label="Site navigation" hidden={!open}>
           <div className="app-shell__group" data-light={current?.light}>
             <span className="app-shell__group-heading">{current?.display_name}</span>
-            {pages.map(page => (
-              <button type="button" className="app-shell__link" key={page.id}
-                aria-current={page.id === currentPage ? 'page' : undefined} onClick={() => onPage(page.id)}>
-                {page.title}
-              </button>
-            ))}
+            {pages.map(page => {
+              const destination = sitePages?.find(item => item.door === currentDoor && item.id === page.id)
+              return destination ? (
+                <a className="app-shell__link" data-current-area="" href={destination.href} key={page.id}
+                  aria-current={page.id === currentPage ? 'page' : undefined} onClick={event => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                    event.preventDefault()
+                    onPage(page.id)
+                  }}>
+                  {page.title}
+                </a>
+              ) : (
+                <button type="button" className="app-shell__link" key={page.id}
+                  aria-current={page.id === currentPage ? 'page' : undefined} onClick={() => onPage(page.id)}>
+                  {page.title}
+                </button>
+              )
+            })}
             {homeGroup === currentDoor && portalLink}
           </div>
           <div className="app-shell__site">
