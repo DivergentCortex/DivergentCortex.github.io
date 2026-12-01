@@ -104,8 +104,8 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 
 - [x] **Portal's sidebar parent reparents to whichever top-level section is currently active**, instead of staying fixed under MyelinDrite next to "Launch": confirmed on all four sections (Palimpsest, Synapse, MyelinDrite, Axon). One bug, not four.
   - Portal sits under MyelinDrite on Palimpsest, Synapse, MyelinDrite, Axon and Telemetry.
-- [ ] Whichever section is active renders its own sidebar pages as `<button>` (no href, can't open in new tab / middle-click); every other section's pages are real `<a href>` links: confirm this is intentional and not an accidental accessibility regression.
-  - Open: confirmed in the live page; the active section's pages are buttons with no `href`. Task #3938.
+- [x] Whichever section is active renders its own sidebar pages as `<button>` (no href, can't open in new tab / middle-click); every other section's pages are real `<a href>` links: confirm this is intentional and not an accidental accessibility regression.
+  - Fixed in e206a7c (#3938). On the built pages (07:31) every sidebar entry on Palimpsest, Synapse, MyelinDrite, Axon and Telemetry is an `<a href>`; Enter switches in place and Ctrl-click or middle-click opens a new tab.
 
 ## Launch (MyelinDrite)
 
@@ -202,4 +202,5 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 - [ ] **8. Minor polish:**
   - [x] MyelinDrite Launch progress tracker's clipped last-step label.
   - [x] Synapse Plexus's unindicated ~1s black-screen load flash.
-  - [ ] Confirm the active-section `<button>`-vs-`<a href>` sidebar item difference isn't accidentally breaking middle-click/screen-reader expectations.
+  - [x] Confirm the active-section `<button>`-vs-`<a href>` sidebar item difference isn't accidentally breaking middle-click/screen-reader expectations.
+    - It was a defect, fixed in e206a7c: the entries are links, the current one carries `aria-current="page"`, and middle-click opens a new tab.
