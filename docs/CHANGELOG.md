@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1376] - Reopen the task status text audit item
+Reopen the task status text audit item
+
+The Synapse tasks capture holds no row for task #3573, so its Status cell has not been seen rendered. The item is unchecked and names the capture owner; the equivalent "in review" row on task #1445 stays as the recorded observation.
+
 ## [2026.12.01.1375] - Audit checklist: time of the usage summary read
 Audit checklist: time of the usage summary read
 

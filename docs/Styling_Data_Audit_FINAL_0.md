@@ -136,8 +136,8 @@ Status 2026-12-01: checked items were confirmed in the built pages at
 
 ## Tasks (Synapse)
 
-- [x] **Task #3573's Status cell renders no text, only an icon**: every other row's status renders as a readable pill. Accessibility tree confirms the data ("in review"/"reviewing") is present; looks like a missing text node or a color token resolving to the background for this one status value.
-  - #3573 is not in the current capture. The same renderer shows "in review" beside its icon on #1445.
+- [ ] **Task #3573's Status cell renders no text, only an icon**: every other row's status renders as a readable pill. Accessibility tree confirms the data ("in review"/"reviewing") is present; looks like a missing text node or a color token resolving to the background for this one status value.
+  - Open: #3573 is not in the current Synapse tasks capture (run 20261130T212039Z), so its cell has not been seen. The same renderer shows "in review" beside its icon on #1445, a different row. Capture owner: github-demo-backend-architect-claude.
 - [ ] Board lane totals row is the same label:count plain-text pattern seen elsewhere (less bad here since it's one compact row).
   - Open: counts now sit in wells; no bars. A bar needs a served share.
 - [ ] Efficiency tab's first-pass-rate column (100+ agent rows) is a plain percentage with no bar/sparkline, despite being the one obviously chartable column on the strongest-backed table in the audit.
