@@ -12,7 +12,6 @@
     "brand-media/site/portal-master.png"
   ],
   "builds": {
-    "portal": { "dir": "web/pages/portal", "output_dir": "dist", "version": "web/pages/portal/dist/version.json" },
     "palimpsest": { "dir": "web/pages/palimpsest", "output_dir": "dist", "version": "web/pages/palimpsest/dist/version.json" },
     "synapse": { "dir": "web/pages/synapse", "output_dir": "dist", "version": "web/pages/synapse/dist/version.json" },
     "myelindrite": { "dir": "web/pages/myelindrite", "output_dir": "dist", "version": "web/pages/myelindrite/dist/version.json" },
