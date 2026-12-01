@@ -8,7 +8,7 @@ import './ArrivalVeil.css'
  */
 const PARAM = 'portal'
 const HOLD_MS = 120
-const FADE_MS = 1300
+const FADE_MS = 700
 
 function arrivalLight(): string | null {
   return new URL(window.location.href).searchParams.get(PARAM)
