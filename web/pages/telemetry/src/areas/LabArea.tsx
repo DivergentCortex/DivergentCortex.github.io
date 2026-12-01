@@ -7,7 +7,7 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { firstRow, rowsOf, stateOf, text } from '../data/served'
-import { servedCells, servedColumns } from '../popouts/RowsDialog'
+import { servedTable } from '../popouts/RowsDialog'
 import type { ApiData, ColumnSpec, OpenHelp } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
@@ -66,9 +66,8 @@ export function LabArea({ apiData, onHelp }: { apiData: ApiData; onHelp: OpenHel
         <BalancedCardGrid>
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.models} onInfo={() => onHelp('models')}>
-              <ServedTable label={CARDS.models} columns={servedColumns(MODELS)}
-                rows={models.map(row => ({ cells: servedCells(row, MODELS) }))}
-                grid="minmax(0, 3fr) repeat(8, minmax(0, 1fr))" rowKey={index => `models-${index}`} />
+              <ServedTable label={CARDS.models} {...servedTable(MODELS, models)}
+                grid="minmax(0, 3fr) repeat(8, minmax(0, 1fr))" minWidth="60rem" rowKey={index => `models-${index}`} />
             </DataCard>
           </BalancedCardGridItem>
         </BalancedCardGrid>

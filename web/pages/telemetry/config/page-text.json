@@ -42,6 +42,7 @@
     "gpu_processes": "GPU processes",
     "top_rss": "Top resident memory",
     "top_vram": "Top VRAM",
+    "cpu_threads": "Per thread",
     "runtimes": "Runtimes",
     "llama_server": "llama-server",
     "models": "On-disk models"

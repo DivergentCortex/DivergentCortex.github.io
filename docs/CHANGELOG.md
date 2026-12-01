@@ -1,5 +1,85 @@
 # Changelog
 
+## [2026.12.01.1350] - Foundation scrolling table shows its scrollbar
+### Foundation scrolling table shows its scrollbar
+
+- `ServedTable.css`: a table that scrolls sideways draws a thin visible scrollbar.
+
+## [2026.12.01.1349] - Telemetry process and model tables stay readable on a phone
+### Telemetry process and model tables stay readable on a phone
+
+- The CPU process, GPU process and models tables scroll sideways in a narrow card.
+
+## [2026.12.01.1348] - Foundation served table can hold a readable width and scroll sideways
+### Foundation served table can hold a readable width and scroll sideways
+
+- `ServedTable` takes an optional `minWidth`; a narrower card scrolls the table, and the scroll region takes keyboard focus. Tables without it render as before.
+
+## [2026.12.01.1347] - Trend panels keep the last time label inside the card
+### Trend panels keep the last time label inside the card
+
+- `stackedArea.ts`: the overlay panel grid leaves room for the final x label.
+- Processes: the GPU MB column holds "not reported" on one line.
+
+## [2026.12.01.1346] - Telemetry history help shows the opening card's own row
+### Telemetry history help shows the opening card's own row
+
+- Each history card's `?` serves that metric's row; the models table uses `servedTable`.
+
+## [2026.12.01.1345] - Telemetry tables align headers with their columns and show process IDs as served
+### Telemetry tables align headers with their columns and show process IDs as served
+
+- `servedTable` aligns a numeric column's header and missing cells with its figures; process IDs print with no digit grouping.
+- Card help takes the metric of the history card that opened it.
+
+## [2026.12.01.1344] - Telemetry card help describes the dials, bars and expands
+### Telemetry card help describes the dials, bars and expands
+
+- `web/pages/telemetry/config/help.config.json`: the CPU, GPU, VRAM, memory, bottleneck and history entries say what each card draws and what its expand lists.
+
+## [2026.12.01.1343] - Telemetry Overview captions, VRAM bars and card detail layout
+### Telemetry Overview captions, VRAM bars and card detail layout
+
+- Each chart on a CPU, VRAM and Memory card is named by a caption; VRAM processes draw as ranked bars like Memory.
+- The GPU throttle state sits in a state well instead of a stretched stat box.
+- In a card's expand, the figure grid keeps its full height, so the table header below it is visible.
+- `foundation/frontend/src/core/components/Meter.tsx` and `Meter.css` are unchanged from before 2026.12.01.1341: the share-bar change that slot names was withdrawn before commit.
+
+## [2026.12.01.1342] - Telemetry Overview draws history first, with figures in each card's detail
+### Telemetry Overview draws history first, with figures in each card's detail
+
+- The Overview leads with the 15-minute history charts at full size; each card's expand shows its latest value and the series with its keyboard list.
+- Card faces draw dials, per-thread columns, top-process bars and the GPU state; the figures they printed are listed in each card's expand, and GPU and Bottleneck gain an expand.
+- Foundation: a dial at zero draws one start mark instead of a second one at the end of the arc, and area trends accept `display.legend: false`.
+
+## [2026.12.01.1341] - Foundation: card bar plots, named-only share keys and visible card thumbnails
+### Foundation: card bar plots, named-only share keys and visible card thumbnails
+
+- `charts/shared/builders/bars.ts` and `chartTypes.ts`: bar plots honor `display.density: 'thumbnail'` (marks without a value axis or value text), `display.orientation: 'columns'` and `display.valueMax`.
+- `charts/ChartFrame.css`: a chart thumbnail passes its height to the plot's wrapper, so a plot sized in percent draws instead of collapsing to zero height.
+- `components/Meter.tsx` and `Meter.css`: a share bar's value text is optional, and a fifth part takes a visible steel fill.
+- `charts/shared/index.md` records the bar display options.
+
+## [2026.12.01.1340] - Remove unserved token-check severity label
+Remove unserved token-check severity label
+
+Token-check alert rows no longer state a warning severity that the response does not supply.
+
+## [2026.12.01.1339] - Apply current-area navigation dimensions
+Apply current-area navigation dimensions
+
+Mark current-area anchors for the shared navigation treatment.
+
+## [2026.12.01.1338] - Preserve current navigation link dimensions
+Preserve current navigation link dimensions
+
+Give current-area anchor controls the same width and line height as their button predecessors.
+
+## [2026.12.01.1337] - Support new-tab navigation for current area pages
+Support new-tab navigation for current area pages
+
+Render configured current-area destinations as links while keeping in-place navigation for ordinary activation.
+
 ## [2026.12.01.1336] - Quota help dialogs, Telemetry sidebar grouping and the audit checklist
 Quota help dialogs, Telemetry sidebar grouping and the audit checklist
 - The Provider quota buckets section help shows fields and meanings with no served value column; it no longer marks every field "not reported" when it has no single row to show. Each provider card's help is unchanged.

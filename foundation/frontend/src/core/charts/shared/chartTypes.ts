@@ -52,6 +52,12 @@ export interface ChartDisplay {
   tooltip?: 'surface' | 'native'
   /** Whether a click selects a series. False leaves the plot read-only. */
   selectable?: boolean
+  /** Area trends: false drops the legend, for a plot whose one series its card already names. */
+  legend?: boolean
+  /** Bar plots: `columns` stands the bars upright in served order; rows lie flat by default. */
+  orientation?: 'rows' | 'columns'
+  /** Bar plots: the fixed top of the value axis, such as 100 for a percentage. The axis then starts at zero. */
+  valueMax?: number
 }
 export interface PlotInput<Row extends object> {
   rows: Row[]

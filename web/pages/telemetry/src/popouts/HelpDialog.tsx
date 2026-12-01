@@ -1,7 +1,7 @@
 import { SourceDialog, type SourceValue } from '@/core/components/SourceDialog'
 import helpConfig from '@telemetry/help'
 import { illustrativeNote, requestLine } from '../data/load'
-import { firstRow, NOT_REPORTED } from '../data/served'
+import { firstRow, NOT_REPORTED, rowsOf } from '../data/served'
 import type { ApiData } from '../data/types'
 
 interface HelpEntry {
@@ -17,11 +17,13 @@ interface HelpEntry {
 
 const HELP = helpConfig as unknown as Record<string, HelpEntry>
 
-/** A card's help: the Foundation source dialog, fed from help.config.json and the route's first served row. */
-export function HelpDialog({ helpId, apiData, onClose }: { helpId: string | null; apiData: ApiData; onClose: () => void }) {
+/** A card's help: the Foundation source dialog, fed from help.config.json and the served row the card draws. */
+export function HelpDialog({ helpId, metric, apiData, onClose }: { helpId: string | null; metric?: string; apiData: ApiData; onClose: () => void }) {
   const entry = helpId ? HELP[helpId] : undefined
   if (!entry) return null
-  const sample = firstRow(apiData, entry.route)
+  const sample = metric
+    ? rowsOf(apiData, entry.route).find(row => row.metric === metric) ?? null
+    : firstRow(apiData, entry.route)
   const note = illustrativeNote(entry.route)
   const fields = Object.entries(entry.fields).map(([name, meaning]) => ({
     name,

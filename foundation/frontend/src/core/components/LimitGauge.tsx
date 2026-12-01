@@ -33,7 +33,7 @@ export function LimitGauge({ label, percent = null, display, valueState, notes =
           <path d={TICKS} pathLength={100} className="cortex-limit-gauge__ticks" />
           {reading !== null && (
             <path d={ARC} pathLength={100} className="cortex-limit-gauge__fill"
-              style={{ stroke: valueStateInk[state ?? 'info'], strokeDasharray: `${reading} 100` }} />
+              style={{ stroke: valueStateInk[state ?? 'info'], strokeDasharray: `${reading} 200` }} />
           )}
         </svg>
         <span className="cortex-limit-gauge__value">{display}</span>

@@ -22,7 +22,7 @@
     "route": "cpu",
     "sql_view": "telemetry.v_cpu",
     "shows": "Average utilisation across all threads, the current clock and the load averages.",
-    "read": "The reading is the average utilisation. The chart is the last 15 minutes of the same value. Expand for every thread.",
+    "read": "The dial is average utilisation. The columns are each thread now and the line is the last 15 minutes of the average. Hover for a value, or expand for every figure.",
     "fields": {
       "cpu_threads": "logical threads",
       "util_percent": "average utilisation across threads",
@@ -40,7 +40,7 @@
     "route": "gpu",
     "sql_view": "telemetry.v_gpu",
     "shows": "The GPU's engines, clocks, power, temperature and PCIe link, from NVML.",
-    "read": "The dials are served percentages. Power is drawn against the card's limit.",
+    "read": "The dials are served percentages. Power is drawn against the card's limit. Expand for their values, temperature, clocks, power draw and the PCIe link.",
     "fields": {
       "gpu_model": "the card",
       "sm_util_percent": "streaming multiprocessor utilisation",
@@ -70,7 +70,7 @@
     "route": "vram",
     "sql_view": "telemetry.v_vram",
     "shows": "VRAM in use and which processes hold it.",
-    "read": "The dial is used over total. The bar splits the used VRAM by process; small holders are grouped by the view.",
+    "read": "The dial is used over total. The bars are what each process holds; small holders are grouped by the view. Expand for the figures.",
     "fields": {
       "vram_total_gb": "VRAM on the card",
       "vram_used_gb": "VRAM in use",
@@ -88,7 +88,7 @@
     "route": "memory",
     "sql_view": "telemetry.v_memory",
     "shows": "System memory and swap.",
-    "read": "The first bar is memory in use, the second is swap in use. Swap in steady use means memory is short.",
+    "read": "The first dial is memory in use, the second is swap in use. The bars are the largest resident processes. Swap in steady use means memory is short. Expand for the figures.",
     "fields": {
       "mem_total_gb": "installed memory",
       "mem_used_gb": "memory in use",
@@ -109,7 +109,7 @@
     "route": "bottleneck",
     "sql_view": "telemetry.v_bottleneck",
     "shows": "Which resource is limiting work right now.",
-    "read": "The reading names the limit the view picks. The bars are the four inputs it weighs.",
+    "read": "The reading names the limit the view picks. The dials are the four inputs it weighs. Expand for their values.",
     "fields": {
       "bottleneck": "the limiting resource, or idle",
       "compute_percent": "GPU compute in use",
@@ -125,7 +125,7 @@
     "route": "history",
     "sql_view": "telemetry.v_history",
     "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
-    "read": "Hover a point for its value. The newest value takes its served band.",
+    "read": "Hover a point for its value. Expand for the newest value in its served band and every point.",
     "fields": {
       "metric": "the metric drawn",
       "unit": "its unit",

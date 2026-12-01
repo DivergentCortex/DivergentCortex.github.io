@@ -26,7 +26,8 @@ export function TelemetryWorkspace() {
   const [area, setArea] = useState<AreaId>(readInitialArea)
   const [apiData, setApiData] = useState<Record<string, Envelope>>({})
   const [loadError, setLoadError] = useState('')
-  const [helpId, setHelpId] = useState<string | null>(null)
+  const [help, setHelp] = useState<{ id: string; metric?: string } | null>(null)
+  const openHelp = useCallback((id: string, metric?: string) => setHelp({ id, metric }), [])
   const [rowsSpec, setRowsSpec] = useState<RowsSpec | null>(null)
 
   useEffect(() => {
@@ -99,12 +100,12 @@ export function TelemetryWorkspace() {
           </RecessedWell>
         </StatusStrip>
 
-        {area === 'overview' && <OverviewArea apiData={apiData} onHelp={setHelpId} onRows={setRowsSpec} />}
-        {area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={setHelpId} onRows={setRowsSpec} />}
-        {area === 'processes' && <ProcessesArea apiData={apiData} onHelp={setHelpId} onRows={setRowsSpec} />}
-        {area === 'lab' && <LabArea apiData={apiData} onHelp={setHelpId} />}
+        {area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {area === 'lab' && <LabArea apiData={apiData} onHelp={openHelp} />}
 
-        <HelpDialog helpId={helpId} apiData={apiData} onClose={() => setHelpId(null)} />
+        <HelpDialog helpId={help?.id ?? null} metric={help?.metric} apiData={apiData} onClose={() => setHelp(null)} />
         <RowsDialog spec={rowsSpec} apiData={apiData} onClose={() => setRowsSpec(null)} />
       </WorkspaceFrame>
     </SiteShell>

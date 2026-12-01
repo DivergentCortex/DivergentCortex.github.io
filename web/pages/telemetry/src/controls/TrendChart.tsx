@@ -4,19 +4,25 @@ import { NOT_REPORTED, text } from '../data/served'
 import type { SeriesRow } from '../data/types'
 
 /** Served series rows (aligned sample clocks and values) drawn by the Foundation area-trend harness. */
-export function TrendChart({ title, rows, series, unit, mini = false, height }: {
+export function TrendChart({ title, rows, series, unit, mini = false, height, name, observations = !mini }: {
   title: string
   rows: SeriesRow[]
   /** The served column that names each series, such as metric or fan_label. */
   series: string
   unit: string
   mini?: boolean
-  height: string
+  /** Left out, the plot takes the Foundation trend height. */
+  height?: string
+  /** The reading name of a single series whose served identity is a column name. */
+  name?: string
+  /** Renders the keyboard list of every drawn point. */
+  observations?: boolean
 }) {
-  if (rows.length === 0) return <ChartPlaceholder height={height} />
+  if (rows.length === 0) return <ChartPlaceholder height={height ?? 'var(--cortex-chart-trend-height)'} />
   const plot = <AreaTrendDrillChart<SeriesRow>
     title={title}
     units={unit}
+    series={name ? [{ id: String(rows[0][series]), label: name }] : undefined}
     rows={{ rows, returned: rows.length, complete: true }}
     columns={{ category: 'sample_clocks', series, value: 'values' }}
     prepared={{ category: 'sample_clocks', id: series, values: 'values', rows }}
@@ -27,6 +33,7 @@ export function TrendChart({ title, rows, series, unit, mini = false, height }: 
     height={height}
     display={{
       density: mini ? 'thumbnail' : 'panel',
+      legend: rows.length > 1,
       areaMode: 'overlay',
       tooltip: 'native',
       formatValue: value => text(value as number | null, unit),
