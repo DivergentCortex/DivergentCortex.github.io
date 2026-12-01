@@ -177,7 +177,7 @@ class Component extends DCLogic {
       this.setState({ entering: false, arriving: true });
       this.t2 = setTimeout(() => this.setState({ arriving: false, notice: door.name + ' · destination not set, showing the arrival fade' }), 1400);
       this.t3 = setTimeout(() => this.setState({ notice: '' }), 4200);
-    }, 1400);
+    }, 950);
   }
   entryLayers(glow, entering) {
     const style = this.props.entryStyle ?? 'passage';
@@ -198,9 +198,9 @@ class Component extends DCLogic {
     };
     return {
       consumeSolid: `radial-gradient(ellipse 90% 85% at 50% 46%, rgb(${mix(0.35)}) 0%, rgb(${glow}) 35%, rgb(${mix(-0.45)}) 80%, rgb(${mix(-0.2)}) 100%)`,
-      consumeSolidTransition: entering ? 'opacity 750ms cubic-bezier(0.4,0,0.2,1) 300ms' : off,
+      consumeSolidTransition: entering ? 'opacity 800ms cubic-bezier(0.4,0,0.2,1) 150ms' : off,
       consumeEdgeBg: 'radial-gradient(ellipse 75% 70% at 50% 46%, rgba(4,4,6,0) 25%, rgba(4,4,6,0.75) 75%, #040406 100%)',
-      consumeEdgeTransition: entering ? 'opacity 500ms ease-in 900ms' : offEdge
+      consumeEdgeTransition: entering ? 'opacity 450ms ease-in 500ms' : offEdge
     };
   }
   renderVals() {
@@ -227,7 +227,7 @@ class Component extends DCLogic {
       return {
         name: d.name, transform,
         transition: passing
-          ? 'transform 1300ms cubic-bezier(0.55,0,0.85,0.35), filter 1300ms ease-in, opacity 400ms ease 900ms'
+          ? 'transform 900ms cubic-bezier(0.55,0,0.85,0.35), filter 900ms ease-in, opacity 300ms ease 600ms'
           : this.state.arriving ? 'none'
           : 'transform 1000ms cubic-bezier(0.16,1,0.3,1), opacity 700ms ease, filter 700ms ease',
         opacity: hidden || (entering && !isActive) || passing ? 0 : 1,
