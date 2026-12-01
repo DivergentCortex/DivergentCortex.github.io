@@ -7,14 +7,13 @@ import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { TrendChart } from '../controls/TrendChart'
 import { rowsOf, stateOf, text } from '../data/served'
-import type { ApiData, OpenHelp, OpenRows, SeriesRow } from '../data/types'
+import type { ApiData, OpenHelp, OpenRows } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
 
 export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
   const sensors = rowsOf(apiData, 'sensors')
   const fans = rowsOf(apiData, 'fans')
-  const fanHistory = rowsOf<SeriesRow>(apiData, 'fan_history')
 
   return (
     <Page>
@@ -24,7 +23,7 @@ export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
         <BalancedCardGrid>
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.sensors} onInfo={() => onHelp('sensors')}
-              onOpen={() => onRows({ title: CARDS.sensors, helpId: 'sensors', route: 'sensors', columns: [
+              onOpen={() => onRows({ title: CARDS.sensors, helpId: 'sensors', route: 'sensors', rowId: 'sensor_label', columns: [
                 { col: 'sensor_label' }, { col: 'sensor_group' }, { col: 'temp_c', unit: '°C', state: 'temp_value_state' }] })}>
               <DataCardStatsGrid>
                 {sensors.map(row => (
@@ -41,7 +40,7 @@ export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
         <BalancedCardGrid>
           <BalancedCardGridItem>
             <DataCard title={CARDS.fans} onInfo={() => onHelp('fans')}
-              onOpen={() => onRows({ title: CARDS.fans, helpId: 'fans', route: 'fans', columns: [
+              onOpen={() => onRows({ title: CARDS.fans, helpId: 'fans', route: 'fans', rowId: 'fan_label', columns: [
                 { col: 'fan_label' }, { col: 'rpm', unit: 'RPM', state: 'rpm_value_state' }, { col: 'duty_percent', unit: '%' }] })}>
               <DataCardStatsGrid>
                 {fans.map(row => (
@@ -54,7 +53,7 @@ export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.fan_history} onInfo={() => onHelp('fan_history')}>
               <DataCardChart>
-                <TrendChart title={CARDS.fan_history} rows={fanHistory} series="fan_label" unit="RPM" height="100%" />
+                <TrendChart title={CARDS.fan_history} envelope={apiData.fan_history} series="fan_label" unit="RPM" height="100%" />
               </DataCardChart>
             </DataCard>
           </BalancedCardGridItem>

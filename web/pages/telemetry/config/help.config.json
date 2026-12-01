@@ -123,6 +123,8 @@
   },
   "history": {
     "route": "history",
+    "request": "/api/telemetry/history?metric={metric}&window=15m",
+    "reads": ["history_vram_mb", "history_gpu_temp_c", "history_power_w", "history_cpu_percent"],
     "sql_view": "telemetry.v_history",
     "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
     "read": "Hover a point for its value. Expand for the newest value in its served band and every point.",

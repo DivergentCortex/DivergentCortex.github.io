@@ -41,17 +41,18 @@ function Figure({ row, spec }: { row: Row | null; spec: ColumnSpec }) {
 /** A card's expand: its served figures, its history drawn large, and every served row of its route. */
 export function RowsDialog({ spec, apiData, onClose }: { spec: RowsSpec | null; apiData: ApiData; onClose: () => void }) {
   if (!spec) return null
-  const { route, columns, figures } = spec
+  const { route, columns, figures, rowId } = spec
+  const routeRows = route ? rowsOf(apiData, route) : []
   const figureRow = figures ? firstRow(apiData, figures.route) : null
-  const trend = spec.trend ? rowsOf<SeriesRow>(apiData, 'history').filter(row => row.metric === spec.trend) : []
+  const trend = spec.trend ? firstRow(apiData, spec.trend) as SeriesRow | null : null
   return (
     <Dialog open onClose={onClose} title={spec.title} focusPanel>
-      {trend.map(row => (
-        <DataCardEvidenceRow key={String(row.metric)}>
-          <Figure row={row} spec={{ col: 'latest_value', unit: row.unit, state: 'latest_value_state' }} />
+      {trend && (
+        <DataCardEvidenceRow>
+          <Figure row={trend} spec={{ col: 'latest_value', unit: trend.unit, state: 'latest_value_state' }} />
         </DataCardEvidenceRow>
-      ))}
-      {trend.length > 0 && <TrendChart title={spec.title} rows={trend} series="metric" unit={trend[0].unit} name={spec.title} observations />}
+      )}
+      {trend && <TrendChart title={spec.title} envelope={apiData[spec.trend!]} series="metric" unit={trend.unit} name={spec.title} observations />}
       {figures && (
         // The plain wrapper keeps the grid at its content height inside the dialog's column.
         <div>
@@ -63,9 +64,9 @@ export function RowsDialog({ spec, apiData, onClose }: { spec: RowsSpec | null; 
       {route && columns && (
         <ServedTable
           label={spec.title}
-          {...servedTable(columns, rowsOf(apiData, route))}
+          {...servedTable(columns, routeRows)}
           grid={`repeat(${columns.length}, minmax(0, 1fr))`}
-          rowKey={index => `${route}-${index}`}
+          rowKey={index => rowId ? String(routeRows[index][rowId]) : `${route}-${index}`}
         />
       )}
     </Dialog>

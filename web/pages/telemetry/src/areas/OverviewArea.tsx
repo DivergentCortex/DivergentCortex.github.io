@@ -9,7 +9,8 @@ import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { BarsChart } from '../controls/BarsChart'
 import { TrendChart } from '../controls/TrendChart'
-import { firstRow, NOT_REPORTED, percentOf, rowsOf, stateOf, text } from '../data/served'
+import { HISTORY_ROUTES } from '../data/load'
+import { firstRow, NOT_REPORTED, percentOf, stateOf, text } from '../data/served'
 import type { ApiData, ColumnSpec, OpenHelp, OpenRows, Row, SeriesRow } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
@@ -52,14 +53,17 @@ function Caption({ children }: { children: string }) {
   return <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{children}</span></RecessedWell></DataCardEvidenceRow>
 }
 
+/** A history no view serves: the card that would draw it says so. */
+function Unserved({ label }: { label: string }) {
+  return <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{label}</span></RecessedWell><RecessedWell valueState="missing" /></DataCardEvidenceRow>
+}
+
 export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
   const cpu = firstRow(apiData, 'cpu')
   const gpu = firstRow(apiData, 'gpu')
   const vram = firstRow(apiData, 'vram')
   const memory = firstRow(apiData, 'memory')
   const bottleneck = firstRow(apiData, 'bottleneck')
-  const history = rowsOf<SeriesRow>(apiData, 'history')
-  const cpuHistory = history.filter(row => row.metric === 'cpu_percent')
 
   return (
     <Page>
@@ -67,14 +71,14 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
 
       <PageSection title={strings.sections.history} onInfo={() => onHelp('history')}>
         <BalancedCardGrid>
-          {history.map(row => {
-            const metric = String(row.metric)
-            const title = CARDS[`history_${metric}`] ?? metric
+          {HISTORY_ROUTES.map(route => {
+            const row = firstRow(apiData, route) as SeriesRow | null
+            const title = CARDS[route]
             return (
-              <BalancedCardGridItem key={metric}>
-                <DataCard title={title} onInfo={() => onHelp('history', metric)}
-                  onOpen={() => onRows({ title, helpId: 'history', trend: metric })}>
-                  <TrendChart title={title} rows={[row]} series="metric" unit={row.unit} name={title} observations={false} />
+              <BalancedCardGridItem key={route}>
+                <DataCard title={title} onInfo={() => onHelp('history', route)}
+                  onOpen={() => onRows({ title, helpId: 'history', trend: route })}>
+                  <TrendChart title={title} envelope={apiData[route]} series="metric" unit={row?.unit ?? ''} name={title} observations={false} />
                 </DataCard>
               </BalancedCardGridItem>
             )
@@ -87,7 +91,7 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
           <BalancedCardGridItem>
             <DataCard title={CARDS.cpu} onInfo={() => onHelp('cpu')}
               onOpen={() => onRows({ title: CARDS.cpu, helpId: 'cpu', figures: { route: 'cpu', columns: CPU_FIGURES },
-                route: 'cpu_threads', columns: [{ col: 'thread_index' }, { col: 'util_percent', unit: '%', state: 'util_value_state' }] })}>
+                route: 'cpu_threads', rowId: 'thread_index', columns: [{ col: 'thread_index' }, { col: 'util_percent', unit: '%', state: 'util_value_state' }] })}>
               <LimitGauges>
                 <Gauge row={cpu} col="util_percent" state="util_value_state" />
               </LimitGauges>
@@ -97,8 +101,9 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
               </DataCardChart>
               <Caption>{strings.sections.history}</Caption>
               <DataCardChart>
-                <TrendChart title={CARDS.history_cpu_percent} rows={cpuHistory} series="metric" unit="%" name={CARDS.history_cpu_percent} mini height="100%" />
+                <TrendChart title={CARDS.history_cpu_percent} envelope={apiData.history_cpu_percent} series="metric" unit="%" name={CARDS.history_cpu_percent} mini height="100%" />
               </DataCardChart>
+              <Unserved label={strings.unserved_history.cpu_threads} />
             </DataCard>
           </BalancedCardGridItem>
 
@@ -119,6 +124,7 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
                   <span>{fieldLabel('throttle_reason')} {text(gpu?.throttle_reason)}</span>
                 </RecessedWell>
               </DataCardEvidenceRow>
+              <Unserved label={strings.unserved_history.gpu_util} />
             </DataCard>
           </BalancedCardGridItem>
 
@@ -148,6 +154,7 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
               <DataCardChart>
                 <BarsChart title={CARDS.top_rss} units="MB" envelope={apiData.memory_processes} category="process_name" value="rss_mb" />
               </DataCardChart>
+              <Unserved label={strings.unserved_history.memory} />
             </DataCard>
           </BalancedCardGridItem>
 

@@ -1,12 +1,13 @@
 import { ChartPlaceholder, ChartThumbnail } from '@/core/charts/ChartFrame'
 import { AreaTrendDrillChart } from '@/core/charts/area-trend-drill/AreaTrendDrillChart'
 import { NOT_REPORTED, text } from '../data/served'
-import type { SeriesRow } from '../data/types'
+import type { Envelope, SeriesRow } from '../data/types'
 
 /** Served series rows (aligned sample clocks and values) drawn by the Foundation area-trend harness. */
-export function TrendChart({ title, rows, series, unit, mini = false, height, name, observations = !mini }: {
+export function TrendChart({ title, envelope, series, unit, mini = false, height, name, observations = !mini }: {
   title: string
-  rows: SeriesRow[]
+  /** The route's response as served; its completeness fields reach the harness unchanged. */
+  envelope?: Envelope
   /** The served column that names each series, such as metric or fan_label. */
   series: string
   unit: string
@@ -18,18 +19,21 @@ export function TrendChart({ title, rows, series, unit, mini = false, height, na
   /** Renders the keyboard list of every drawn point. */
   observations?: boolean
 }) {
-  if (rows.length === 0) return <ChartPlaceholder height={height ?? 'var(--cortex-chart-trend-height)'} />
+  if (!envelope?.rows?.length || envelope.returned === undefined || envelope.complete === undefined) {
+    return <ChartPlaceholder height={height ?? 'var(--cortex-chart-trend-height)'} />
+  }
+  const rows = envelope.rows as SeriesRow[]
   const plot = <AreaTrendDrillChart<SeriesRow>
     title={title}
     units={unit}
     series={name ? [{ id: String(rows[0][series]), label: name }] : undefined}
-    rows={{ rows, returned: rows.length, complete: true }}
+    rows={{ rows, returned: envelope.returned, available: envelope.available, complete: envelope.complete, offset: envelope.offset }}
     columns={{ category: 'sample_clocks', series, value: 'values' }}
     prepared={{ category: 'sample_clocks', id: series, values: 'values', rows }}
     selectionKeys={[series]}
     levels={[]}
     frame="plain"
-    observations={!mini}
+    observations={observations}
     height={height}
     display={{
       density: mini ? 'thumbnail' : 'panel',
