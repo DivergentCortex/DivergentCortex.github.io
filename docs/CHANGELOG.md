@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.01.1375] - Audit checklist: time of the usage summary read
+Audit checklist: time of the usage summary read
+
+Records the time of the live usage summary read on the Usage stat cards item.
+
 ## [2026.12.01.1374] - Audit checklist: Usage stat cards checked
 Audit checklist: Usage stat cards checked
 
