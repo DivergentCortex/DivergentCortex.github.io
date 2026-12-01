@@ -302,7 +302,6 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                   >
                     <div className="cortex-row__head">
                       <div className="cortex-row__chips">
-                        <RecessedWell tone="warning" statusIcon="attention"><span>warning</span></RecessedWell>
                         <span className="cortex-row__name">
                           {a.exact_model ?? NOT_REPORTED} · {formatLabel(a.alert_kind)}
                         </span>
