@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.01.1356] - Telemetry card expands close on one Escape and give focus back
+### Telemetry card expands close on one Escape and give focus back
+
+- Foundation `Dialog` takes `focusPanel`: the standard layout opens with the panel focused and returns focus to the opener. Other dialogs behave as before.
+- `RowsDialog` uses it.
+
 ## [2026.12.01.1355] - Telemetry waits for its data before drawing, with no layout jump
 ### Telemetry waits for its data before drawing, with no layout jump
 
