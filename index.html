@@ -27,20 +27,17 @@
   </div>
 
   <header style="position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:32px 36px 0;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:17px;height:17px;display:block;opacity:0.8;"></img>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:20px;height:20px;display:block;opacity:0.8;"></img>
       <span style="font-size:14px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#d4d4d8;">{{ siteName }}</span>
+      <img src="brand-media/DivergentCortex_Media/masters/divergent-cortex-glyph-white.svg" alt="" style="width:20px;height:20px;display:block;opacity:0.8;transform:scaleX(-1);"></img>
     </div>
     <span style="font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:none;color:#71717a;">{{ tagline }}</span>
   </header>
 
   <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 28px;transition:opacity 500ms ease;opacity:{{ uiOpacity }};">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-      <span style="font-family:var(--cortex-font-mono);font-size:12px;letter-spacing:0.2em;color:#a1a1aa;">{{ counter }}</span>
-      <h1 style="margin:0;font-size:clamp(30px,4.6vw,56px);font-weight:400;letter-spacing:0.02em;text-transform:none;line-height:1.1;color:{{ titleColor }};text-align:center;transition:text-shadow 700ms ease, color 700ms ease;text-shadow:{{ titleGlow }};">{{ activeName }}</h1>
-    </div>
-    <button type="button" class="cortex-button" data-slot="button" data-variant="ghost" data-size="medium" onClick="{{ enter }}"><span class="cortex-button__face">{{ enterLabel }}</span></button>
-    <nav aria-label="Doorways" style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--cortex-space-sm);margin-top:6px;">
+    <h1 style="margin:0;font-size:clamp(30px,4.6vw,56px);font-weight:400;letter-spacing:0.02em;text-transform:none;line-height:1.1;color:{{ titleColor }};text-align:center;transition:text-shadow 700ms ease, color 700ms ease;text-shadow:{{ titleGlow }};">{{ activeName }}</h1>
+    <nav aria-label="Doorways" style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--cortex-space-sm);margin-top:10px;">
       <sc-for list="{{ doors }}" as="d" hint-placeholder-count="4">
         <button type="button" class="cortex-button" data-slot="button" data-variant="{{ d.variant }}" data-size="small" aria-pressed="{{ d.pressed }}" onClick="{{ d.select }}"><span class="cortex-button__face">{{ d.name }}</span></button>
       </sc-for>
@@ -51,8 +48,8 @@
     <div style="position:absolute;top:84px;left:50%;transform:translateX(-50%);font-family:var(--cortex-font-mono);font-size:12px;color:#a1a1aa;padding:8px 14px;background:rgba(10,12,16,0.8);border-radius:4px;">{{ notice }}</div>
   </sc-if>
 
-  <div style="position:absolute;inset:0;pointer-events:none;background:{{ consumeSolid }};opacity:{{ consumeSolidOpacity }};transition:{{ consumeSolidTransition }};"></div>
-  <div style="position:absolute;inset:0;pointer-events:none;background:{{ consumeEdgeBg }};opacity:{{ consumeSolidOpacity }};transition:{{ consumeEdgeTransition }};"></div>
+  <div data-portal-overlay="solid" style="position:absolute;inset:0;pointer-events:none;background:{{ consumeSolid }};opacity:{{ consumeSolidOpacity }};transition:{{ consumeSolidTransition }};"></div>
+  <div data-portal-overlay="edge" style="position:absolute;inset:0;pointer-events:none;background:{{ consumeEdgeBg }};opacity:{{ consumeSolidOpacity }};transition:{{ consumeEdgeTransition }};"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;enterLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Per door&quot;,&quot;Transcend&quot;,&quot;Discover&quot;,&quot;Ignite&quot;,&quot;Converge&quot;,&quot;Diverge&quot;],&quot;default&quot;:&quot;Per door&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;entryStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;passage&quot;,&quot;edge&quot;,&quot;black&quot;],&quot;default&quot;:&quot;passage&quot;,&quot;tsType&quot;:&quot;'passage' | 'edge' | 'black'&quot;},&quot;revolveOn&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;click&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;'hover' | 'click'&quot;},&quot;tintDoors&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;palimpsestUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;synapseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;myelindriteUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;axonUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Destinations&quot;},&quot;backgroundVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;brand-media/portal-revolver-fog.mp4&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Background&quot;}}">
@@ -114,13 +111,21 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('wheel', this.onWheel, { passive: true });
     // Back/forward restores this exact page from memory instead of reloading it, frozen at whatever state it
-    // was in the instant it navigated away: mid-transition, overlay at full opacity, if that's where enter() was.
-    // Nothing else re-runs on that restore, so the entering state has to be reset here or Back shows a stuck flash.
-    this.onPageShow = e => {
-      if (!e.persisted) return;
+    // was in the instant it navigated away. Resetting on restore (pageshow) is too late to avoid a flash: the
+    // browser paints the frozen DOM before our handler runs. So reset on the way OUT (pagehide) instead, straight
+    // on the DOM, so whatever gets frozen into the cache is already clean. pageshow stays as a belt-and-braces
+    // resync for the odd case where pagehide didn't fire (e.g. the tab was killed outright, not cached).
+    const resetOverlay = () => {
       clearTimeout(this.dwell); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
+      document.querySelectorAll('[data-portal-overlay]').forEach(el => {
+        el.style.transition = 'none';
+        el.style.opacity = '0';
+      });
       if (this.mounted) this.setState({ entering: false, arriving: false, notice: '' });
     };
+    this.onPageHide = resetOverlay;
+    this.onPageShow = e => { if (e.persisted) resetOverlay(); };
+    window.addEventListener('pagehide', this.onPageHide);
     window.addEventListener('pageshow', this.onPageShow);
     this.backdropFilm = null;
     this.startBackdropFilm = () => {
