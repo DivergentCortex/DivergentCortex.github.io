@@ -7,18 +7,6 @@
   "shared_inputs_ref": "build_inputs",
   "builds": [
     {
-      "id": "portal",
-      "dir_ref": "builds.portal.dir",
-      "output_dir_ref": "builds.portal.output_dir",
-      "build_args": [],
-      "outputs": [
-        "portal.js",
-        "portal.css",
-        "browser-logger.js",
-        "version.json"
-      ]
-    },
-    {
       "id": "palimpsest",
       "dir_ref": "builds.palimpsest.dir",
       "output_dir_ref": "builds.palimpsest.output_dir",
@@ -108,14 +96,6 @@
       "path_ref": "pages.telemetry.dir",
       "expect": "status",
       "endpoint": "site"
-    },
-    {
-      "label": "portal_build",
-      "path_ref": "builds.portal.version",
-      "expect": "file",
-      "file_ref": "builds.portal.version",
-      "endpoint": "site",
-      "parse": "json"
     },
     {
       "label": "palimpsest_build",
