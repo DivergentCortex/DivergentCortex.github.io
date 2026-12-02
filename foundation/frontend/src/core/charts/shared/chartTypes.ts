@@ -40,16 +40,16 @@ export type ChartSizing = 'trend' | 'composition' | 'gauge' | 'gaugeRow' | 'rank
 export type Plot = 'stackedBars' | 'bars' | 'line' | 'areaLine' | 'stackedArea' | 'pie' | 'donut' | 'rose' | 'ringGauge'
 /** Display-only treatment of a plotted chart. Rows, values and encodings stay unchanged. */
 export interface ChartDisplay {
-  /** `thumbnail` draws a compact plot without axes, legend or tooltip clearance. */
-  density?: 'panel' | 'thumbnail'
+  /** `compact` reduces area-trend insets. `thumbnail` drops axes, legend and tooltip clearance. */
+  density?: 'panel' | 'compact' | 'thumbnail'
   /** Area trends draw stacked bands, or one unstacked line per distinct series value. */
   areaMode?: 'stacked' | 'overlay'
   /** Display formatting for value-axis labels and the native tooltip. */
   formatValue?: (value: unknown) => string
   /** Display text for null or undefined categories, series and observations. */
   missingText?: string
-  /** The chart tooltip: the shared DOM surface (default) or the library's native axis tooltip. */
-  tooltip?: 'surface' | 'native'
+  /** Use the shared surface, the native axis tooltip, or omit hover values. */
+  tooltip?: 'surface' | 'native' | 'none'
   /** Whether a click selects a series. False leaves the plot read-only. */
   selectable?: boolean
   /** Area trends: false drops the legend, for a plot whose one series its card already names. */

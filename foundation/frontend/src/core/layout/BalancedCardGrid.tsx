@@ -10,10 +10,10 @@ export function BalancedCardGridItem({ size = 'normal', ...props }: BalancedCard
   return <div {...props} data-size={size} />
 }
 
-export function BalancedCardGrid({ children }: { children: ReactNode }) {
+export function BalancedCardGrid({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   const { frame, grid, probe } = useBalancedColumns([children])
 
-  return <div ref={frame} className="cortex-balanced-card-frame">
+  return <div ref={frame} className="cortex-balanced-card-frame" data-compact={compact || undefined}>
     <div ref={probe} className="cortex-balanced-card-probe" aria-hidden="true" />
     <div ref={grid} className="cortex-balanced-card-grid">{children}</div>
   </div>

@@ -10,15 +10,19 @@ interface DataCardProps extends Omit<ComponentProps<'section'>, 'title'> {
   onInfo: () => void
   /** Opens the card's detail. Leave it out for a card with no detail view, and no expand button shows. */
   onOpen?: () => void
+  /** The destination name when the open action leads to another view. */
+  openSubject?: string
+  /** Lets a chart fill a card with a transparent surface and minimal insets. */
+  chartSurface?: 'transparent'
   /** A served provider, agent or collector name: the title takes its identity colour and animated mark. */
   provider?: string | null
 }
 
-export function DataCard({ title, provider, onInfo, onOpen, children, 'aria-label': label, ...section }: DataCardProps) {
+export function DataCard({ title, provider, onInfo, onOpen, openSubject = title, chartSurface, children, 'aria-label': label, ...section }: DataCardProps) {
   return (
-    <Card {...section} title={title} provider={provider} aria-label={label ?? title} data-card-treatment="data" actions={<>
+    <Card {...section} title={title} provider={provider} aria-label={label ?? title} data-card-treatment="data" data-chart-surface={chartSurface} actions={<>
       <HelpButton subject={title} onClick={onInfo} />
-      {onOpen && <OpenButton subject={title} onClick={onOpen} />}
+      {onOpen && <OpenButton subject={openSubject} onClick={onOpen} />}
     </>}>
       {children}
     </Card>

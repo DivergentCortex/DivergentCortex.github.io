@@ -36,6 +36,15 @@
 .cortex-dialog-heading__title { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-dialog-heading__title h2 { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display); }
 .cortex-dialog-heading__notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); }
+.cortex-dialog__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--cortex-space-md);
+  min-block-size: 0;
+  overflow: auto;
+}
+.cortex-dialog__body > * { flex-shrink: 0; }
 @media (width < 48rem) {
   .cortex-dialog { inset: var(--cortex-space-sm); padding: var(--cortex-space-md); }
 }

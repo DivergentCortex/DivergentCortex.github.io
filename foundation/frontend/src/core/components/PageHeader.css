@@ -3,3 +3,6 @@
 .cortex-page-header h1 { margin: 0; font-family: var(--cortex-font-display); font-weight: var(--cortex-weight-regular); font-size: 2.25rem; line-height: var(--cortex-leading-display); color: var(--cortex-panel-ink); }
 .cortex-page-header p { margin: 0; color: var(--cortex-steel); max-width: 70ch; }
 .cortex-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-page-header[data-inline] { align-items: center; gap: var(--cortex-space-sm) var(--cortex-space-lg); }
+.cortex-page-header[data-inline] .cortex-page-header__text { flex: 0 0 auto; }
+.cortex-page-header[data-inline] .cortex-page-header__actions { display: block; flex: 1 1 36rem; min-inline-size: 0; }
