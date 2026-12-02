@@ -419,7 +419,8 @@
         "thermals": "web/pages/telemetry/config/thermals.json",
         "processes": "web/pages/telemetry/config/processes.json",
         "lab": "web/pages/telemetry/config/lab.json",
-        "gpu": "web/pages/telemetry/config/gpu.json"
+        "gpu": "web/pages/telemetry/config/gpu.json",
+        "cpu": "web/pages/telemetry/config/cpu.json"
       },
       "captures": {
         "summary": [
@@ -477,6 +478,46 @@
         "history_cpu_percent": [
           "overview",
           "history_cpu_percent"
+        ],
+        "history_cpu_threads": [
+          "cpu",
+          "history_cpu_threads"
+        ],
+        "cpu_now": [
+          "cpu",
+          "cpu_now"
+        ],
+        "cpu_cores": [
+          "cpu",
+          "cpu_cores"
+        ],
+        "history_cpu_total": [
+          "cpu",
+          "history_cpu_total"
+        ],
+        "history_cpu_time": [
+          "cpu",
+          "history_cpu_time"
+        ],
+        "history_cpu_load": [
+          "cpu",
+          "history_cpu_load"
+        ],
+        "history_cpu_pressure": [
+          "cpu",
+          "history_cpu_pressure"
+        ],
+        "history_cpu_events": [
+          "cpu",
+          "history_cpu_events"
+        ],
+        "history_cpu_forks": [
+          "cpu",
+          "history_cpu_forks"
+        ],
+        "history_cpu_run_queue": [
+          "cpu",
+          "history_cpu_run_queue"
         ],
         "sensors": [
           "thermals",
