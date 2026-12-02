@@ -4,7 +4,7 @@ import { NOT_REPORTED, text } from '../data/served'
 import type { Envelope, SeriesRow } from '../data/types'
 
 /** Served series rows (aligned sample clocks and values) drawn by the Foundation area-trend harness. */
-export function TrendChart({ title, envelope, series, unit, mini = false, height, name, observations = !mini }: {
+export function TrendChart({ title, envelope, series, unit, mini = false, compact = false, height, name, observations = !mini }: {
   title: string
   /** The route's response as served; its completeness fields reach the harness unchanged. */
   envelope?: Envelope
@@ -12,6 +12,7 @@ export function TrendChart({ title, envelope, series, unit, mini = false, height
   series: string
   unit: string
   mini?: boolean
+  compact?: boolean
   /** Left out, the plot takes the Foundation trend height. */
   height?: string
   /** The reading name of a single series whose served identity is a column name. */
@@ -26,7 +27,7 @@ export function TrendChart({ title, envelope, series, unit, mini = false, height
   const plot = <AreaTrendDrillChart<SeriesRow>
     title={title}
     units={unit}
-    series={name ? [{ id: String(rows[0][series]), label: name }] : undefined}
+    series={name && rows.length === 1 ? [{ id: String(rows[0][series]), label: name }] : undefined}
     rows={{ rows, returned: envelope.returned, available: envelope.available, complete: envelope.complete, offset: envelope.offset }}
     columns={{ category: 'sample_clocks', series, value: 'values' }}
     prepared={{ category: 'sample_clocks', id: series, values: 'values', rows }}
@@ -36,10 +37,10 @@ export function TrendChart({ title, envelope, series, unit, mini = false, height
     observations={observations}
     height={height}
     display={{
-      density: mini ? 'thumbnail' : 'panel',
-      legend: rows.length > 1,
+      density: mini ? 'thumbnail' : compact ? 'compact' : 'panel',
+      legend: !compact && rows.length > 1,
       areaMode: 'overlay',
-      tooltip: 'native',
+      tooltip: compact ? 'none' : 'native',
       formatValue: value => text(value as number | null, unit),
       missingText: NOT_REPORTED,
       selectable: false,

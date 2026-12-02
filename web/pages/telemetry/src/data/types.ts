@@ -42,8 +42,18 @@ export type OpenRows = (spec: RowsSpec) => void
 
 /** The served figures of one slice's first row, under the columns named. */
 export interface FigureSpec {
+  title?: string
   route: string
   columns: readonly ColumnSpec[]
+}
+
+/** A named table of served rows, optionally filtered by one served field. */
+export interface DetailTableSpec {
+  title: string
+  route: string
+  columns: readonly ColumnSpec[]
+  rowId?: string
+  filter?: { col: string; value: string }
 }
 
 /** What a card's expand shows: the card's served figures, a history series drawn large, and a slice's served rows. */
@@ -51,6 +61,9 @@ export interface RowsSpec {
   title: string
   helpId: string
   figures?: FigureSpec
+  relatedFigures?: FigureSpec
+  readingsTable?: DetailTableSpec
+  tables?: readonly DetailTableSpec[]
   /** The history read to draw large. */
   trend?: string
   route?: string
