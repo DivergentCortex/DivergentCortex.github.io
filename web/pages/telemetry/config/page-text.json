@@ -27,7 +27,11 @@
     "cpu_processes": "By CPU",
     "memory_gpu": "By memory and GPU",
     "runtimes": "Runtimes",
-    "models": "Models on disk"
+    "models": "Models on disk",
+    "gpu": "GPU",
+    "cpu": "CPU",
+    "ram": "RAM",
+    "storage_network": "Storage & network"
   },
   "header": {
     "model": "model",
@@ -58,7 +62,11 @@
     "runtimes": "Runtimes",
     "llama_server": "llama-server",
     "models": "On-disk models",
-    "history_memory_mb": "RAM history"
+    "history_memory_mb": "RAM history",
+    "disk": "Disk",
+    "network": "Network",
+    "history_disk_mb_s": "Disk history",
+    "history_network_mbps": "Network history"
   },
   "unserved_history": {
     "gpu_util": "utilisation history"
