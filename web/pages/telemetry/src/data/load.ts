@@ -21,15 +21,17 @@ const LIVE_ROUTES: Record<string, { chart: string; labels: Record<string, string
   history_pcie_bandwidth: { chart: 'nvidia_smi.pci_bandwidth', labels: {} },
 }
 
-/** One history read per metric the view holds, in the order the page draws them. */
-export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent', 'history_memory_mb', 'history_disk_mb_s', 'history_network_mbps'] as const
+/** One history read per metric the view holds, in the order the page draws them. GPU's own temp
+ * and power history moved to the GPU page's own route list below - Overview keeps only VRAM, as
+ * a glance at what is held, not a second copy of the GPU page's detail. */
+export const HISTORY_ROUTES = ['history_vram_mb', 'history_cpu_percent', 'history_memory_mb', 'history_disk_mb_s', 'history_network_mbps'] as const
 
 /** The GPU-detail page's own history reads, beyond the ones Overview already carries. */
 const GPU_HISTORY_ROUTES = ['history_gpu_sm_percent', 'history_gpu_mem_ctrl_percent', 'history_gpu_encoder_percent', 'history_gpu_decoder_percent', 'history_pcie_bandwidth', 'history_pcie_bandwidth_percent'] as const
 
 /** The routes each area reads. The header reads summary and runtimes on every area. */
 export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
-  overview: ['summary', 'runtimes', 'cpu', 'cpu_threads', 'gpu', 'vram', 'vram_processes', 'memory', 'memory_processes', 'bottleneck', 'disk', 'network', ...HISTORY_ROUTES],
+  overview: ['summary', 'runtimes', 'cpu', 'cpu_threads', 'memory', 'memory_processes', 'bottleneck', 'disk', 'network', ...HISTORY_ROUTES],
   gpu: ['summary', 'runtimes', 'gpu', 'vram', 'vram_processes', 'gpu_spec', 'history_gpu_temp_c', 'history_power_w', 'history_vram_mb', ...GPU_HISTORY_ROUTES],
   thermals: ['summary', 'runtimes', 'sensors', 'fans', 'fan_history'],
   processes: ['summary', 'runtimes', 'top_cpu', 'gpu_processes', 'memory_processes', 'vram_processes'],

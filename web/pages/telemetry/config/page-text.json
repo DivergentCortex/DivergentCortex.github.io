@@ -34,6 +34,7 @@
     "models": "Models on disk",
     "gpu": "GPU",
     "cpu": "CPU",
+    "bottleneck": "Bottleneck",
     "ram": "RAM",
     "storage_network": "Storage & network",
     "gpu_specs": "Specifications",

@@ -7,7 +7,7 @@ import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { TrendChart } from '../controls/TrendChart'
 import { firstRow, NOT_REPORTED, percentOf, stateOf, text } from '../data/served'
-import type { ApiData, ColumnSpec, OpenHelp, OpenRows, Row, RowsSpec, SeriesRow } from '../data/types'
+import type { AreaId, ApiData, ColumnSpec, OpenHelp, OpenRows, Row, RowsSpec, SeriesRow } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
 
@@ -16,19 +16,6 @@ const CPU_FIGURES: readonly ColumnSpec[] = [
   { col: 'util_percent', unit: '%', state: 'util_value_state' }, { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' },
   { col: 'cpu_threads' }, { col: 'load_1m', state: 'load_value_state' }, { col: 'load_5m', state: 'load_value_state' },
   { col: 'load_15m', state: 'load_value_state' }]
-const GPU_FIGURES: readonly ColumnSpec[] = [
-  { col: 'gpu_model' },
-  { col: 'sm_util_percent', unit: '%', state: 'sm_util_value_state' }, { col: 'mem_ctrl_percent', unit: '%', state: 'mem_ctrl_value_state' },
-  { col: 'power_percent', unit: '%', state: 'power_value_state' }, { col: 'temp_c', unit: '°C', state: 'temp_value_state' },
-  { col: 'fan_percent', unit: '%', state: 'fan_value_state' }, { col: 'power_w', unit: 'W', state: 'power_value_state' },
-  { col: 'power_limit_w', unit: 'W' }, { col: 'sm_clock_mhz', unit: 'MHz', state: 'clock_value_state' },
-  { col: 'mem_clock_mhz', unit: 'MHz', state: 'clock_value_state' }, { col: 'encoder_percent', unit: '%', state: 'encoder_value_state' },
-  { col: 'decoder_percent', unit: '%', state: 'decoder_value_state' }, { col: 'pcie_gen', state: 'pcie_link_value_state' },
-  { col: 'pcie_width', state: 'pcie_link_value_state' }, { col: 'pcie_tx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' },
-  { col: 'pcie_rx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' }, { col: 'throttle_reason', state: 'throttle_value_state' }]
-const VRAM_FIGURES: readonly ColumnSpec[] = [
-  { col: 'vram_used_percent', unit: '%', state: 'vram_value_state' }, { col: 'vram_used_gb', unit: 'GB', state: 'vram_value_state' },
-  { col: 'vram_free_gb', unit: 'GB' }, { col: 'vram_total_gb', unit: 'GB' }]
 const MEMORY_FIGURES: readonly ColumnSpec[] = [
   { col: 'mem_used_percent', unit: '%', state: 'mem_value_state' }, { col: 'swap_used_percent', unit: '%', state: 'swap_value_state' },
   { col: 'mem_used_gb', unit: 'GB', state: 'mem_value_state' }, { col: 'mem_cached_gb', unit: 'GB' },
@@ -55,14 +42,17 @@ function Gauge({ row, col, state }: { row: Row | null; col: string; state: strin
 
 /** A route's full-size trend card, spread across the section as its one dominant face. Whatever a paired
  * "now" snapshot used to show lives in this card's drill-down instead of a second, smaller copy beside it -
- * pass `drill` with that snapshot's figures/rows and they ride along with the enlarged trend in the same modal. */
-function HistoryCard({ route, apiData, onHelp, onRows, wide = true, drill }: {
+ * pass `drill` with that snapshot's figures/rows and they ride along with the enlarged trend in the same modal.
+ * For a card whose real detail lives on another page rather than in a modal here, pass `navigateTo` instead:
+ * it replaces the open action with that navigation, and `drill` is ignored. */
+function HistoryCard({ route, apiData, onHelp, onRows, wide = true, drill, navigateTo }: {
   route: string
   apiData: ApiData
   onHelp: OpenHelp
   onRows: OpenRows
   wide?: boolean
   drill?: Omit<RowsSpec, 'title' | 'trend'>
+  navigateTo?: () => void
 }) {
   const rows = apiData[route]?.rows as SeriesRow[] | undefined
   const row = firstRow(apiData, route) as SeriesRow | null
@@ -72,14 +62,19 @@ function HistoryCard({ route, apiData, onHelp, onRows, wide = true, drill }: {
   return (
     <BalancedCardGridItem size={wide ? 'wide' : undefined}>
       <DataCard title={title} onInfo={() => onHelp(helpId, route)}
-        onOpen={() => onRows({ title, trend: route, ...drill, helpId })}>
+        onOpen={navigateTo ?? (() => onRows({ title, trend: route, ...drill, helpId }))}>
         <TrendChart title={title} envelope={apiData[route]} series="metric" unit={row?.unit ?? ''} name={brokenDown ? undefined : title} observations={false} />
       </DataCard>
     </BalancedCardGridItem>
   )
 }
 
-export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
+export function OverviewArea({ apiData, onHelp, onRows, onSelectArea }: {
+  apiData: ApiData
+  onHelp: OpenHelp
+  onRows: OpenRows
+  onSelectArea: (area: AreaId) => void
+}) {
   const bottleneck = firstRow(apiData, 'bottleneck')
 
   return (
@@ -94,15 +89,17 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
         </BalancedCardGrid>
       </PageSection>
 
+      {/* Everything else the card is doing - cores, engines, PCIe, the fixed spec sheet - lives on its
+          own GPU page now. This section is only a glance at what VRAM is holding; opening it goes there. */}
       <PageSection title={strings.sections.gpu} onInfo={() => onHelp('gpu')}>
         <BalancedCardGrid>
-          <HistoryCard route="history_gpu_temp_c" apiData={apiData} onHelp={onHelp} onRows={onRows}
-            drill={{ helpId: 'gpu', figures: { route: 'gpu', columns: GPU_FIGURES } }} />
-          <HistoryCard route="history_power_w" apiData={apiData} onHelp={onHelp} onRows={onRows} />
           <HistoryCard route="history_vram_mb" apiData={apiData} onHelp={onHelp} onRows={onRows}
-            drill={{ helpId: 'vram', figures: { route: 'vram', columns: VRAM_FIGURES },
-              route: 'vram_processes', columns: [{ col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_share_percent', unit: '%' }] }} />
+            navigateTo={() => onSelectArea('gpu')} />
+        </BalancedCardGrid>
+      </PageSection>
 
+      <PageSection title={strings.sections.bottleneck} onInfo={() => onHelp('bottleneck')}>
+        <BalancedCardGrid>
           <BalancedCardGridItem>
             <DataCard title={CARDS.bottleneck} onInfo={() => onHelp('bottleneck')}
               onOpen={() => onRows({ title: CARDS.bottleneck, helpId: 'bottleneck', figures: { route: 'bottleneck', columns: BOTTLENECK_FIGURES } })}>
