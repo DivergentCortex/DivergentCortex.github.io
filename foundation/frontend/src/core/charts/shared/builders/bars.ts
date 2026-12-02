@@ -3,12 +3,17 @@ import { chartTooltip } from '../tooltip'
 import { chartLabel } from '../chartLabels'
 import type { PlotInput } from '../chartTypes'
 
+const PERCENT_CEILING = 100
+const PERCENT_STEP = 25
+
 export function bars<Row extends object>({ rows, columns, units, display }: PlotInput<Row>): EChartsOption {
   // A card thumbnail draws marks alone: no value axis and no value text. The pointer tooltip still names each value.
   const thumbnail = display?.density === 'thumbnail'
   const upright = display?.orientation === 'columns'
-  const valueAxis = { type: 'value' as const, show: !thumbnail,
-    ...(display?.valueMax !== undefined ? { min: 0, max: display.valueMax } : {}) }
+  // Upright columns stand side by side with no room for value text, so their unit sits once at the axis top.
+  const valueAxis = { type: 'value' as const, show: !thumbnail, ...(upright ? { name: units } : {}),
+    ...(display?.valueMax !== undefined ? { min: 0, max: display.valueMax } : {}),
+    ...(display?.valueMax === PERCENT_CEILING && units === '%' ? { interval: PERCENT_STEP } : {}) }
   const categoryAxis = { type: 'category' as const, inverse: !upright, show: !(thumbnail && upright),
     ...(thumbnail ? { axisLine: { show: false }, axisTick: { show: false } } : {}),
     axisLabel: { formatter: (_value: string, index: number) => chartLabel(rows[index]?.[columns.category], 'category') } }
@@ -23,8 +28,9 @@ export function bars<Row extends object>({ rows, columns, units, display }: Plot
     series: [{
       type: 'bar', encode: upright ? { x: columns.category, y: columns.value, itemName: columns.category }
         : { x: columns.value, y: columns.category, itemName: columns.category },
-      label: { show: !thumbnail, position: 'right', formatter: '{@' + (columns.valueText ?? columns.value) + '}' },
+      label: { show: !thumbnail && !upright, position: 'right', formatter: '{@' + (columns.valueText ?? columns.value) + '}' },
       emphasis: { focus: 'series' },
+      ...(columns.state ? { cortexStateColumn: columns.state } : {}),
     }],
   }
 }

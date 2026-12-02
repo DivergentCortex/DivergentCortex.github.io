@@ -9,6 +9,8 @@ export interface ChartColumns<Row> {
   value: Column<Row>
   series?: Column<Row>
   valueText?: Column<Row>
+  /** Served band of each row's value; a warning or critical row draws in that band's ink. */
+  state?: Column<Row>
 }
 export interface SeriesConfig { id: string; label: string }
 /** Categories and series as the data owner served them, aligned and ready to draw. */
@@ -21,6 +23,8 @@ export interface PreparedPlot<Row extends object> {
   values: Column<Row>
   /** One served row per drawn series. */
   rows: readonly Row[]
+  /** Served band of each series' latest value; a warning or critical series draws in that band's ink. */
+  state?: Column<Row>
 }
 /** The point a prepared plot click selects: its served series row and aligned index. */
 export interface PreparedPoint<Row extends object> {

@@ -9,6 +9,8 @@ const PANEL_GRID = { containLabel: true, left: '1%', right: 32, top: 34, bottom:
 const COMPACT_GRID = { ...PANEL_GRID, top: 24, bottom: 24 }
 /** Deck thumbnail geometry: no axes, no legend and no clearance. */
 const THUMBNAIL_GRID = { left: 0, right: 0, top: 4, bottom: 0 }
+const PERCENT_CEILING = 100
+const PERCENT_STEP = 25
 
 /** A served aligned array; anything else is an empty series. */
 function servedArray(value: unknown): (string | number | null)[] {
@@ -49,6 +51,8 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
     xAxis: { type: 'category', boundaryGap: false, show: !thumbnail, data: categories as (string | number)[] },
     yAxis: {
       type: 'value', show: !thumbnail, name: units,
+      // A percentage reading tops out at 100; stacked bands sum past it, so only overlaid lines take the ceiling.
+      ...(overlay && units === '%' ? { min: 0, max: PERCENT_CEILING, interval: PERCENT_STEP } : {}),
       ...(display?.formatValue ? {
         axisLabel: { formatter: (value: number) => display.formatValue!(value) },
       } : {}),
@@ -57,6 +61,7 @@ export function stackedArea<Row extends object>({ series = [], units, display, p
       type: 'line' as const, id: entry.id, name: entry.label,
       data: entry.values as (number | null)[],
       ...(overlay ? { cortexColorIndex: index } : {}),
+      ...(prepared.state ? { cortexValueState: entry.row[prepared.state] } : {}),
       stack: overlay ? undefined : 'observations',
       smooth: overlay ? 0.35 : 0.4,
       showSymbol: false,
