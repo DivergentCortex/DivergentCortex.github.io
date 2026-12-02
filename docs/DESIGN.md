@@ -894,16 +894,16 @@ All icons live in one Foundation folder, `foundation/frontend/src/core/component
 
 The folder was consolidated from `animated-icons/visage-icon-set-attempt-4`, which already contained every icon from attempts 0 to 3. The earlier attempts and their zips are archived in `.archive/`.
 
-## Telemetry Overview (operator, Dec 1)
+## Telemetry
 
 Operator (92168): "it should be all visualizations, and then where you drill down for the numbers. I don't want the numbers on the page. I want the visualizations, and then the numbers to drill down."
 
 Operator (92169): "Historical charts are good. I like historical charts for this kind of system for the telemetry page."
 
-The arrangement below is the Scenographer's proposal for carrying out those two orders, as built:
+At the illustrated desktop width, CPU and VRAM split the first row equally. RAM, disk and network share the second row. Each row uses a Foundation balanced grid to reflow at narrower widths. Overview and GPU use transparent chart cards with reduced card padding and plot insets. High-contrast displays retain the card surface. Overview charts grow with viewport height up to 260px, while GPU charts keep the 180 to 204px compact size. Expanded charts use the regular trend size and insets.
 
-- History leads: one card per served history series, an area trend with its time and value axes and no legend. The card's expand shows the latest value and the series with its keyboard list.
-- Now: dials, per-thread columns, ranked process bars and the GPU state, each chart named by a caption. A card face prints no measured figure; axis ticks on the history charts are scale. Each card's expand lists its served figures and rows.
-- The status strip is shared by the four Telemetry areas and keeps its readings.
-- A series the data does not hold is not drawn. History serves `vram_mb`, `gpu_temp_c`, `power_w` and `cpu_percent`; there is no GPU utilization, memory or per-thread history.
-- Foundation treatments used: bar plots with `display.density: 'thumbnail'`, `display.orientation` and `display.valueMax`; area trends with `display.legend: false`; `ServedTable` with `minWidth` for tables that scroll sideways in a narrow card.
+Overview places the title and a row of Foundation fact wells together where space permits. Each well has its label above the value, with VRAM utilization and the illustrative-data note below their respective readings. Model and token rate appear there when the capture supplies them. The other Telemetry areas keep the status strip above their headers.
+
+The VRAM card's Open GPU action navigates to the GPU page and lets visitors return with Back. The GPU page groups nine history charts by engines, thermal and power, and VRAM and interconnect. Each chart opens its own history and served details. The CPU dialog opens to History, with the full-size chart and latest CPU total. Its view selector stays above the scrolling body. Readings shows current CPU metrics, temperatures and bottleneck readings. Threads and Processes each show their own table. The GPU core utilization detail holds the GPU specifications.
+
+The chart cards retain their served series and axes. Legends and hover values appear in the expanded plots, alongside the related figures and tables. A missing series stays in the chart's missing state.
