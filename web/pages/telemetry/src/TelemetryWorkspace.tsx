@@ -116,7 +116,7 @@ export function TelemetryWorkspace() {
         </StatusStrip>}
 
         {!areaReady && <ContentState status="loading" />}
-        {areaReady && area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {areaReady && area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} onSelectArea={selectArea} />}
         {areaReady && area === 'gpu' && <GpuArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
