@@ -1,4 +1,4 @@
-export type AreaId = 'overview' | 'gpu' | 'thermals' | 'processes' | 'lab'
+export type AreaId = 'overview' | 'cpu' | 'gpu' | 'thermals' | 'processes' | 'lab'
 
 /** One served record, keyed by the view's own column names. */
 export type Row = Record<string, unknown>
@@ -54,6 +54,8 @@ export interface DetailTableSpec {
   columns: readonly ColumnSpec[]
   rowId?: string
   filter?: { col: string; value: string }
+  /** The served columns drawn as one bar per row above the table. */
+  chart?: { category: string; value: string; units: string; upright?: boolean; max?: number }
 }
 
 /** What a card's expand shows: the card's served figures, a history series drawn large, and a slice's served rows. */
