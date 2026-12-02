@@ -17,6 +17,10 @@
     "lab": {
       "title": "Model lab",
       "description": "Local model runtimes, the llama-server settings and the models on disk."
+    },
+    "gpu": {
+      "title": "GPU",
+      "description": "Every engine on the card, the PCIe link, and the fixed specs behind the numbers."
     }
   },
   "sections": {
@@ -31,7 +35,11 @@
     "gpu": "GPU",
     "cpu": "CPU",
     "ram": "RAM",
-    "storage_network": "Storage & network"
+    "storage_network": "Storage & network",
+    "gpu_specs": "Specifications",
+    "gpu_engines": "Engines",
+    "gpu_thermal_power": "Thermal & power",
+    "gpu_vram_io": "VRAM & interconnect"
   },
   "header": {
     "model": "model",
@@ -66,7 +74,14 @@
     "disk": "Disk",
     "network": "Network",
     "history_disk_mb_s": "Disk history",
-    "history_network_mbps": "Network history"
+    "history_network_mbps": "Network history",
+    "gpu_spec": "GPU specifications",
+    "history_gpu_sm_percent": "Core (SM) utilization",
+    "history_gpu_mem_ctrl_percent": "Memory controller utilization",
+    "history_gpu_encoder_percent": "Encoder (NVENC) utilization",
+    "history_gpu_decoder_percent": "Decoder (NVDEC) utilization",
+    "history_pcie_bandwidth": "PCIe bandwidth",
+    "history_pcie_bandwidth_percent": "PCIe bandwidth, percent of link"
   },
   "unserved_history": {
     "gpu_util": "utilisation history"

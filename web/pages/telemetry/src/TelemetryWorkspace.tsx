@@ -5,6 +5,7 @@ import { SiteShell } from '@/core/layout/SiteShell'
 import { StatusStrip, WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
 import site from '@telemetry/site'
 import strings from '@telemetry/strings'
+import { GpuArea } from './areas/GpuArea'
 import { LabArea } from './areas/LabArea'
 import { OverviewArea } from './areas/OverviewArea'
 import { ProcessesArea } from './areas/ProcessesArea'
@@ -15,7 +16,7 @@ import { HelpDialog } from './popouts/HelpDialog'
 import { RowsDialog } from './popouts/RowsDialog'
 import type { AreaId, Envelope, RowsSpec } from './data/types'
 
-const VALID_AREAS: readonly AreaId[] = ['overview', 'thermals', 'processes', 'lab']
+const VALID_AREAS: readonly AreaId[] = ['overview', 'gpu', 'thermals', 'processes', 'lab']
 const telemetryPages = site.pages.filter(page => page.door === 'telemetry')
 
 function readInitialArea(): AreaId {
@@ -116,6 +117,7 @@ export function TelemetryWorkspace() {
 
         {!areaReady && <ContentState status="loading" />}
         {areaReady && area === 'overview' && <OverviewArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
+        {areaReady && area === 'gpu' && <GpuArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'thermals' && <ThermalsArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'processes' && <ProcessesArea apiData={apiData} onHelp={openHelp} onRows={setRowsSpec} />}
         {areaReady && area === 'lab' && <LabArea apiData={apiData} onHelp={openHelp} />}

@@ -418,7 +418,8 @@
         "overview": "web/pages/telemetry/config/overview.json",
         "thermals": "web/pages/telemetry/config/thermals.json",
         "processes": "web/pages/telemetry/config/processes.json",
-        "lab": "web/pages/telemetry/config/lab.json"
+        "lab": "web/pages/telemetry/config/lab.json",
+        "gpu": "web/pages/telemetry/config/gpu.json"
       },
       "captures": {
         "summary": [
@@ -524,6 +525,34 @@
         "history_network_mbps": [
           "overview",
           "history_network_mbps"
+        ],
+        "gpu_spec": [
+          "gpu",
+          "gpu_spec"
+        ],
+        "history_gpu_sm_percent": [
+          "gpu",
+          "history_gpu_sm_percent"
+        ],
+        "history_gpu_mem_ctrl_percent": [
+          "gpu",
+          "history_gpu_mem_ctrl_percent"
+        ],
+        "history_gpu_encoder_percent": [
+          "gpu",
+          "history_gpu_encoder_percent"
+        ],
+        "history_gpu_decoder_percent": [
+          "gpu",
+          "history_gpu_decoder_percent"
+        ],
+        "history_pcie_bandwidth": [
+          "gpu",
+          "history_pcie_bandwidth"
+        ],
+        "history_pcie_bandwidth_percent": [
+          "gpu",
+          "history_pcie_bandwidth_percent"
         ]
       }
     },
