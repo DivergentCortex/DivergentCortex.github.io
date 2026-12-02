@@ -24,6 +24,10 @@
     "cpu": {
       "title": "CPU",
       "description": "CPU utilization, each core's load and clock, run queue, pressure and scheduler activity."
+    },
+    "disk": {
+      "title": "Disk",
+      "description": "How full the root disk is, what fills it, every time it ran out of space, and how hard it is working."
     }
   },
   "sections": {
@@ -47,7 +51,11 @@
     "cpu_utilization": "Utilization",
     "cpu_cores": "Cores",
     "cpu_load": "Load & pressure",
-    "cpu_scheduler": "Scheduler"
+    "cpu_scheduler": "Scheduler",
+    "disk_space": "Space",
+    "disk_filling": "What fills it",
+    "disk_incidents": "Out of space",
+    "disk_activity": "Activity"
   },
   "header": {
     "model": "model",
@@ -64,6 +72,7 @@
     "cpu": "CPU",
     "cpu_temperature": "CPU temperature",
     "ram": "RAM",
+    "disk": "Disk",
     "vram": "VRAM",
     "gpu_temperature": "GPU temperature",
     "last_sample": "Last sample",
@@ -127,7 +136,18 @@
     "history_cpu_pressure": "CPU pressure",
     "history_cpu_run_queue": "Run queue",
     "history_cpu_events": "Context switches & interrupts",
-    "history_cpu_forks": "Processes started"
+    "history_cpu_forks": "Processes started",
+    "disk_now": "Root disk now",
+    "disk_space": "Root disk space",
+    "disk_folders_root": "Largest top-level folders",
+    "disk_folders_home": "Largest folders in home",
+    "disk_incidents_daily": "\"No space left on device\" errors per day",
+    "disk_incident_sources": "Programs that hit a full disk",
+    "history_disk_io": "Read & write",
+    "history_disk_util": "Disk busy",
+    "history_disk_latency": "Operation time",
+    "history_disk_backlog": "Backlog",
+    "history_disk_daily": "Data moved per day, last 6 months"
   },
   "unserved_history": {
     "gpu_util": "utilisation history"
