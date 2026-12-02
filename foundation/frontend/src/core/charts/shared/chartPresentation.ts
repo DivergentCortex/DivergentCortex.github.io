@@ -10,9 +10,11 @@ export function chartPresentation(option: EChartsOption, theme: ReturnType<typeo
   const legendKind = series.some(entry => entry.type === 'pie') ? 'category' : 'series'
   // A builder may name the palette slot each series keeps when empty series are not drawn.
   const hints = series.map(entry => (entry as typeof entry & { cortexColorIndex?: number }).cortexColorIndex)
-  const palette = hints.some(hint => typeof hint === 'number') ? series.map((_entry, index) => {
+  // A series whose served band is warning or critical takes that band's ink; a healthy one keeps its palette slot.
+  const banded = series.map(entry => theme.stateColor[String((entry as typeof entry & { cortexValueState?: unknown }).cortexValueState)])
+  const palette = hints.some(hint => typeof hint === 'number') || banded.some(Boolean) ? series.map((_entry, index) => {
     const hint = hints[index]
-    return typeof hint === 'number' ? theme.color[hint % theme.color.length] : theme.color[index] ?? theme.color[3]
+    return banded[index] ?? (typeof hint === 'number' ? theme.color[hint % theme.color.length] : theme.color[index] ?? theme.color[3])
   }) : undefined
   return { ...option,
     ...(palette ? { color: palette } : {}),
@@ -22,9 +24,17 @@ export function chartPresentation(option: EChartsOption, theme: ReturnType<typeo
     ...(grids && { grid: grids.map(grid => ({ ...grid,
       top: typeof grid.top === 'number' ? grid.top : theme.grid.top,
     })) }), series: series.map((rawEntry, index) => {
-    const { cortexColorIndex, ...entry } = rawEntry as typeof rawEntry & { cortexColorIndex?: number }
-    const selectable = { ...entry, selectedMode: entry.selectedMode ?? 'single' as const }
+    const { cortexColorIndex, cortexValueState, cortexStateColumn, ...entry } = rawEntry as typeof rawEntry
+      & { cortexColorIndex?: number; cortexValueState?: unknown; cortexStateColumn?: string }
     const tone = palette ? palette[index] : theme.color[index] ?? theme.color[3]
+    // A bar whose served row band is warning or critical takes that band's ink; the rest keep the series tone.
+    const barInk = cortexStateColumn ? { itemStyle: { ...(entry as { itemStyle?: object }).itemStyle,
+      color: (params: { data?: unknown }) => {
+        const row = params.data as Record<string, unknown> | undefined
+        return theme.stateColor[String(row?.[cortexStateColumn])] ?? tone
+      } } } : {}
+    // ECharts accepts a callback for a bar's colour; its series union types the field as a plain colour.
+    const selectable = { ...entry, ...barInk, selectedMode: entry.selectedMode ?? 'single' as const } as typeof entry
     if (entry.type !== 'line' || !entry.areaStyle) return selectable
     return { ...selectable, areaStyle: { ...entry.areaStyle, color: {
       type: 'linear', x: 0, y: 0, x2: 0, y2: 1,

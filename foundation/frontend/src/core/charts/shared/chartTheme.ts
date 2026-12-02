@@ -38,6 +38,8 @@ export function chartTheme(element: HTMLElement) {
     lineStyle: { opacity: highContrast ? 1 : number('chart-receded-opacity'), shadowBlur: 0 } }
   return {
     color: palette,
+    // The inks a served warning or critical band takes on a chart, the same tokens a figure or table cell uses.
+    stateColor: { warning: color('status-warning'), critical: color('status-critical-bright') } as Readonly<Record<string, string>>,
     backgroundColor: token('surface-atmospheric'),
     textStyle: label,
     categoryAxis: { ...axis, axisLabel: { ...label, formatter: (value: unknown) => chartLabel(value, 'category') } },
