@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.02.1380] - Separate the CPU detail views
+
+The CPU dialog opens to the history chart and latest total. Readings, threads and processes each have their own view, with the selector above the scrolling body.
+
+## [2026.12.02.1379] - Give Overview charts more height and align heading readouts
+
+The Overview charts grow into the available desktop space. Heading readouts use equal-width wells with labels above their values and source notes below.
+
+## [2026.12.02.1378] - Telemetry Overview fits into a compact chart grid
+
+The Overview title and status readings share a row at desktop widths. CPU and VRAM split the first chart row equally, with RAM, disk and network below. Transparent cards leave more room for the plots. Legends and hover values move into the expanded charts. The CPU detail adds temperatures and top processes. The VRAM card opens the GPU page, where each chart has a drill-down.
+
 ## [2026.12.01.1377] - Correct index freshness route status
 Correct index freshness route status
 
