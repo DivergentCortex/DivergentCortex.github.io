@@ -20,6 +20,10 @@
     "gpu": {
       "title": "GPU",
       "description": "GPU engines, temperature, power, VRAM and PCIe history."
+    },
+    "cpu": {
+      "title": "CPU",
+      "description": "CPU utilization, each core's load and clock, run queue, pressure and scheduler activity."
     }
   },
   "sections": {
@@ -39,7 +43,11 @@
     "gpu_specs": "Specifications",
     "gpu_engines": "Engines",
     "gpu_thermal_power": "Thermal & power",
-    "gpu_vram_io": "VRAM & interconnect"
+    "gpu_vram_io": "VRAM & interconnect",
+    "cpu_utilization": "Utilization",
+    "cpu_cores": "Cores",
+    "cpu_load": "Load & pressure",
+    "cpu_scheduler": "Scheduler"
   },
   "header": {
     "model": "model",
@@ -48,6 +56,18 @@
     "vram": "VRAM",
     "gpu_temp": "GPU",
     "sampled": "sampled"
+  },
+  "header_readouts": {
+    "label": "Machine readings",
+    "model": "Loaded model",
+    "tokens_per_second": "tok/s",
+    "cpu": "CPU",
+    "cpu_temperature": "CPU temperature",
+    "ram": "RAM",
+    "vram": "VRAM",
+    "gpu_temperature": "GPU temperature",
+    "last_sample": "Last sample",
+    "illustrative": "Illustrative data"
   },
   "overview_readouts": {
     "gpu_temperature": "GPU temperature",
@@ -95,7 +115,19 @@
     "history_gpu_encoder_percent": "Encoder (NVENC) utilization",
     "history_gpu_decoder_percent": "Decoder (NVDEC) utilization",
     "history_pcie_bandwidth": "PCIe bandwidth",
-    "history_pcie_bandwidth_percent": "PCIe bandwidth, percent of link"
+    "history_pcie_bandwidth_percent": "PCIe bandwidth, percent of link",
+    "cpu_now": "CPU now",
+    "cpu_cores": "Cores",
+    "cpu_core_util": "Utilization per core",
+    "cpu_core_clock": "Clock per core",
+    "history_cpu_threads": "CPU, all 24 threads",
+    "history_cpu_total": "CPU utilization",
+    "history_cpu_time": "CPU time by type",
+    "history_cpu_load": "Load average",
+    "history_cpu_pressure": "CPU pressure",
+    "history_cpu_run_queue": "Run queue",
+    "history_cpu_events": "Context switches & interrupts",
+    "history_cpu_forks": "Processes started"
   },
   "unserved_history": {
     "gpu_util": "utilisation history"

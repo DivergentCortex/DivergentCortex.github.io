@@ -153,6 +153,12 @@
     },
     {
       "door": "telemetry",
+      "id": "cpu",
+      "title": "CPU",
+      "href": "../telemetry/?area=cpu"
+    },
+    {
+      "door": "telemetry",
       "id": "gpu",
       "title": "GPU",
       "href": "../telemetry/?area=gpu"
