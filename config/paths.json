@@ -508,6 +508,22 @@
         "history_memory_mb": [
           "overview",
           "history_memory_mb"
+        ],
+        "disk": [
+          "overview",
+          "disk"
+        ],
+        "network": [
+          "overview",
+          "network"
+        ],
+        "history_disk_mb_s": [
+          "overview",
+          "history_disk_mb_s"
+        ],
+        "history_network_mbps": [
+          "overview",
+          "history_network_mbps"
         ]
       }
     },

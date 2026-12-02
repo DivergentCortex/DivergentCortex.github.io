@@ -8,11 +8,11 @@ const requestLines = new Map<string, string>()
 const illustrativeRoutes = new Map<string, string>()
 
 /** One history read per metric the view holds, in the order the page draws them. */
-export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent', 'history_memory_mb'] as const
+export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent', 'history_memory_mb', 'history_disk_mb_s', 'history_network_mbps'] as const
 
 /** The routes each area reads. The header reads summary and runtimes on every area. */
 export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
-  overview: ['summary', 'runtimes', 'cpu', 'cpu_threads', 'gpu', 'vram', 'vram_processes', 'memory', 'memory_processes', 'bottleneck', ...HISTORY_ROUTES],
+  overview: ['summary', 'runtimes', 'cpu', 'cpu_threads', 'gpu', 'vram', 'vram_processes', 'memory', 'memory_processes', 'bottleneck', 'disk', 'network', ...HISTORY_ROUTES],
   thermals: ['summary', 'runtimes', 'sensors', 'fans', 'fan_history'],
   processes: ['summary', 'runtimes', 'top_cpu', 'gpu_processes', 'memory_processes', 'vram_processes'],
   lab: ['summary', 'runtimes', 'llama_server', 'models'],
