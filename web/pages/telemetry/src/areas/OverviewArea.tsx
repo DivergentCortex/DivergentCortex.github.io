@@ -72,13 +72,15 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
       <PageSection title={strings.sections.history} onInfo={() => onHelp('history')}>
         <BalancedCardGrid>
           {HISTORY_ROUTES.map(route => {
+            const rows = apiData[route]?.rows as SeriesRow[] | undefined
             const row = firstRow(apiData, route) as SeriesRow | null
             const title = CARDS[route]
+            const brokenDown = (rows?.length ?? 0) > 1
             return (
               <BalancedCardGridItem key={route}>
                 <DataCard title={title} onInfo={() => onHelp('history', route)}
                   onOpen={() => onRows({ title, helpId: 'history', trend: route })}>
-                  <TrendChart title={title} envelope={apiData[route]} series="metric" unit={row?.unit ?? ''} name={title} observations={false} />
+                  <TrendChart title={title} envelope={apiData[route]} series="metric" unit={row?.unit ?? ''} name={brokenDown ? undefined : title} observations={false} />
                 </DataCard>
               </BalancedCardGridItem>
             )
@@ -101,9 +103,8 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
               </DataCardChart>
               <Caption>{strings.sections.history}</Caption>
               <DataCardChart>
-                <TrendChart title={CARDS.history_cpu_percent} envelope={apiData.history_cpu_percent} series="metric" unit="%" name={CARDS.history_cpu_percent} mini height="100%" />
+                <TrendChart title={CARDS.history_cpu_percent} envelope={apiData.history_cpu_percent} series="metric" unit="%" mini height="100%" />
               </DataCardChart>
-              <Unserved label={strings.unserved_history.cpu_threads} />
             </DataCard>
           </BalancedCardGridItem>
 
@@ -154,7 +155,6 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
               <DataCardChart>
                 <BarsChart title={CARDS.top_rss} units="MB" envelope={apiData.memory_processes} category="process_name" value="rss_mb" />
               </DataCardChart>
-              <Unserved label={strings.unserved_history.memory} />
             </DataCard>
           </BalancedCardGridItem>
 

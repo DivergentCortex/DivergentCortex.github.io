@@ -12,10 +12,26 @@
     "brand-media/site/portal-master.png"
   ],
   "builds": {
-    "palimpsest": { "dir": "web/pages/palimpsest", "output_dir": "dist", "version": "web/pages/palimpsest/dist/version.json" },
-    "synapse": { "dir": "web/pages/synapse", "output_dir": "dist", "version": "web/pages/synapse/dist/version.json" },
-    "myelindrite": { "dir": "web/pages/myelindrite", "output_dir": "dist", "version": "web/pages/myelindrite/dist/version.json" },
-    "telemetry": { "dir": "web/pages/telemetry", "output_dir": "dist", "version": "web/pages/telemetry/dist/version.json" }
+    "palimpsest": {
+      "dir": "web/pages/palimpsest",
+      "output_dir": "dist",
+      "version": "web/pages/palimpsest/dist/version.json"
+    },
+    "synapse": {
+      "dir": "web/pages/synapse",
+      "output_dir": "dist",
+      "version": "web/pages/synapse/dist/version.json"
+    },
+    "myelindrite": {
+      "dir": "web/pages/myelindrite",
+      "output_dir": "dist",
+      "version": "web/pages/myelindrite/dist/version.json"
+    },
+    "telemetry": {
+      "dir": "web/pages/telemetry",
+      "output_dir": "dist",
+      "version": "web/pages/telemetry/dist/version.json"
+    }
   },
   "pages": {
     "palimpsest": {
@@ -53,57 +69,216 @@
         "usage": "web/pages/palimpsest/config/usage.json"
       },
       "captures": {
-        "usage-summary": ["usage", "summary"],
-        "usage-daily-state": ["usage", "daily-state"],
-        "projects": ["usage", "projects"],
-        "usage-project-daily-by-scope": ["usage", "project-daily-by-scope"],
-        "usage-calendar": ["usage", "calendar"],
-        "usage-flow": ["usage", "flow"],
-        "usage-models": ["usage", "models"],
-        "usage-model-prices": ["usage", "model-prices"],
-        "usage-daily-by-lane": ["usage", "daily-by-lane"],
-        "usage-daily-by-lane-series": ["usage", "daily-by-lane-series"],
-        "usage-cost-by-provider": ["usage", "cost-by-provider"],
-        "usage-cost-by-provider-series": ["usage", "cost-by-provider-series"],
-        "usage-day-models": ["usage", "day-models"],
-        "usage-day-models-by-date": ["usage", "day-models-by-date"],
-        "usage-daily": ["usage", "daily"],
-        "usage-burn": ["usage", "burn"],
-        "adapter-status": ["operations", "adapter-status"],
-        "import-runs": ["operations", "import-runs"],
-        "component-health": ["operations", "component-health"],
-        "sweeps": ["operations", "sweeps"],
-        "agent-sessions": ["agent", "sessions"],
-        "provider-usage-latest": ["provider-usage", "latest"],
-        "claude-rate-limits-live": ["cli", "rate-limits-live", "claude"],
-        "claude-context-sessions": ["cli", "context-sessions", "claude"],
-        "claude-token-check-alerts": ["forensics", "token-check-alerts"],
-        "health": ["health", "health"],
-        "codex-rate-limits-live": ["cli", "rate-limits-live", "codex"],
-        "claude-session-windows": ["cli", "session-windows", "claude"],
-        "collector-status": ["operations", "collector-status"],
-        "engine-runs": ["operations", "engine-runs"],
-        "ingest-failures": ["operations", "ingest-failures"],
-        "ingest-file-state": ["operations", "ingest-file-state"],
-        "corpus-cortex-sessions": ["corpus", "cortex-sessions"],
-        "corpus-coverage": ["corpus", "coverage"],
-        "block-composition": ["forensics", "block-composition"],
-        "activity-by-agent": ["agent", "activity-by-agent"],
-        "cap-forensics-daily": ["forensics", "cap-forensics-daily"],
-        "cap-forensics-weekly": ["forensics", "cap-forensics-weekly"],
-        "cap-forensics-intervals": ["forensics", "cap-forensics-intervals"],
-        "quota-capture-gaps": ["forensics", "quota-capture-gaps"],
-        "claude-usage-latest": ["cli", "usage-latest", "claude"],
-        "claude-alerts": ["cli", "alerts", "claude"],
-        "engine-commands": ["operations", "engine-commands"],
-        "source-file-changes": ["operations", "source-file-changes"],
-        "source-keys": ["operations", "source-keys"],
-        "sweeps-summary": ["operations", "sweeps-summary"],
-        "ingest-failures-summary": ["operations", "ingest-failures-summary"],
-        "audit-session-agent-binding": ["operations", "audit-session-agent-binding"],
-        "audit-session-agent-binding-totals": ["operations", "audit-session-agent-binding-totals"],
-        "audit-title-coverage": ["operations", "audit-title-coverage"],
-        "audit-subagent-metadata": ["operations", "audit-subagent-metadata"]
+        "usage-summary": [
+          "usage",
+          "summary"
+        ],
+        "usage-daily-state": [
+          "usage",
+          "daily-state"
+        ],
+        "projects": [
+          "usage",
+          "projects"
+        ],
+        "usage-project-daily-by-scope": [
+          "usage",
+          "project-daily-by-scope"
+        ],
+        "usage-calendar": [
+          "usage",
+          "calendar"
+        ],
+        "usage-flow": [
+          "usage",
+          "flow"
+        ],
+        "usage-models": [
+          "usage",
+          "models"
+        ],
+        "usage-model-prices": [
+          "usage",
+          "model-prices"
+        ],
+        "usage-daily-by-lane": [
+          "usage",
+          "daily-by-lane"
+        ],
+        "usage-daily-by-lane-series": [
+          "usage",
+          "daily-by-lane-series"
+        ],
+        "usage-cost-by-provider": [
+          "usage",
+          "cost-by-provider"
+        ],
+        "usage-cost-by-provider-series": [
+          "usage",
+          "cost-by-provider-series"
+        ],
+        "usage-day-models": [
+          "usage",
+          "day-models"
+        ],
+        "usage-day-models-by-date": [
+          "usage",
+          "day-models-by-date"
+        ],
+        "usage-daily": [
+          "usage",
+          "daily"
+        ],
+        "usage-burn": [
+          "usage",
+          "burn"
+        ],
+        "adapter-status": [
+          "operations",
+          "adapter-status"
+        ],
+        "import-runs": [
+          "operations",
+          "import-runs"
+        ],
+        "component-health": [
+          "operations",
+          "component-health"
+        ],
+        "sweeps": [
+          "operations",
+          "sweeps"
+        ],
+        "agent-sessions": [
+          "agent",
+          "sessions"
+        ],
+        "provider-usage-latest": [
+          "provider-usage",
+          "latest"
+        ],
+        "claude-rate-limits-live": [
+          "cli",
+          "rate-limits-live",
+          "claude"
+        ],
+        "claude-context-sessions": [
+          "cli",
+          "context-sessions",
+          "claude"
+        ],
+        "claude-token-check-alerts": [
+          "forensics",
+          "token-check-alerts"
+        ],
+        "health": [
+          "health",
+          "health"
+        ],
+        "codex-rate-limits-live": [
+          "cli",
+          "rate-limits-live",
+          "codex"
+        ],
+        "claude-session-windows": [
+          "cli",
+          "session-windows",
+          "claude"
+        ],
+        "collector-status": [
+          "operations",
+          "collector-status"
+        ],
+        "engine-runs": [
+          "operations",
+          "engine-runs"
+        ],
+        "ingest-failures": [
+          "operations",
+          "ingest-failures"
+        ],
+        "ingest-file-state": [
+          "operations",
+          "ingest-file-state"
+        ],
+        "corpus-cortex-sessions": [
+          "corpus",
+          "cortex-sessions"
+        ],
+        "corpus-coverage": [
+          "corpus",
+          "coverage"
+        ],
+        "block-composition": [
+          "forensics",
+          "block-composition"
+        ],
+        "activity-by-agent": [
+          "agent",
+          "activity-by-agent"
+        ],
+        "cap-forensics-daily": [
+          "forensics",
+          "cap-forensics-daily"
+        ],
+        "cap-forensics-weekly": [
+          "forensics",
+          "cap-forensics-weekly"
+        ],
+        "cap-forensics-intervals": [
+          "forensics",
+          "cap-forensics-intervals"
+        ],
+        "quota-capture-gaps": [
+          "forensics",
+          "quota-capture-gaps"
+        ],
+        "claude-usage-latest": [
+          "cli",
+          "usage-latest",
+          "claude"
+        ],
+        "claude-alerts": [
+          "cli",
+          "alerts",
+          "claude"
+        ],
+        "engine-commands": [
+          "operations",
+          "engine-commands"
+        ],
+        "source-file-changes": [
+          "operations",
+          "source-file-changes"
+        ],
+        "source-keys": [
+          "operations",
+          "source-keys"
+        ],
+        "sweeps-summary": [
+          "operations",
+          "sweeps-summary"
+        ],
+        "ingest-failures-summary": [
+          "operations",
+          "ingest-failures-summary"
+        ],
+        "audit-session-agent-binding": [
+          "operations",
+          "audit-session-agent-binding"
+        ],
+        "audit-session-agent-binding-totals": [
+          "operations",
+          "audit-session-agent-binding-totals"
+        ],
+        "audit-title-coverage": [
+          "operations",
+          "audit-title-coverage"
+        ],
+        "audit-subagent-metadata": [
+          "operations",
+          "audit-subagent-metadata"
+        ]
       }
     },
     "synapse": {
@@ -246,27 +421,94 @@
         "lab": "web/pages/telemetry/config/lab.json"
       },
       "captures": {
-        "summary": ["overview", "summary"],
-        "runtimes": ["overview", "runtimes"],
-        "cpu": ["overview", "cpu"],
-        "cpu_threads": ["overview", "cpu_threads"],
-        "gpu": ["overview", "gpu"],
-        "vram": ["overview", "vram"],
-        "vram_processes": ["overview", "vram_processes"],
-        "memory": ["overview", "memory"],
-        "memory_processes": ["overview", "memory_processes"],
-        "bottleneck": ["overview", "bottleneck"],
-        "history_vram_mb": ["overview", "history_vram_mb"],
-        "history_gpu_temp_c": ["overview", "history_gpu_temp_c"],
-        "history_power_w": ["overview", "history_power_w"],
-        "history_cpu_percent": ["overview", "history_cpu_percent"],
-        "sensors": ["thermals", "sensors"],
-        "fans": ["thermals", "fans"],
-        "fan_history": ["thermals", "fan_history"],
-        "top_cpu": ["processes", "top_cpu"],
-        "gpu_processes": ["processes", "gpu_processes"],
-        "llama_server": ["lab", "llama_server"],
-        "models": ["lab", "models"]
+        "summary": [
+          "overview",
+          "summary"
+        ],
+        "runtimes": [
+          "overview",
+          "runtimes"
+        ],
+        "cpu": [
+          "overview",
+          "cpu"
+        ],
+        "cpu_threads": [
+          "overview",
+          "cpu_threads"
+        ],
+        "gpu": [
+          "overview",
+          "gpu"
+        ],
+        "vram": [
+          "overview",
+          "vram"
+        ],
+        "vram_processes": [
+          "overview",
+          "vram_processes"
+        ],
+        "memory": [
+          "overview",
+          "memory"
+        ],
+        "memory_processes": [
+          "overview",
+          "memory_processes"
+        ],
+        "bottleneck": [
+          "overview",
+          "bottleneck"
+        ],
+        "history_vram_mb": [
+          "overview",
+          "history_vram_mb"
+        ],
+        "history_gpu_temp_c": [
+          "overview",
+          "history_gpu_temp_c"
+        ],
+        "history_power_w": [
+          "overview",
+          "history_power_w"
+        ],
+        "history_cpu_percent": [
+          "overview",
+          "history_cpu_percent"
+        ],
+        "sensors": [
+          "thermals",
+          "sensors"
+        ],
+        "fans": [
+          "thermals",
+          "fans"
+        ],
+        "fan_history": [
+          "thermals",
+          "fan_history"
+        ],
+        "top_cpu": [
+          "processes",
+          "top_cpu"
+        ],
+        "gpu_processes": [
+          "processes",
+          "gpu_processes"
+        ],
+        "llama_server": [
+          "lab",
+          "llama_server"
+        ],
+        "models": [
+          "lab",
+          "models"
+        ],
+        "history_memory_mb": [
+          "overview",
+          "history_memory_mb"
+        ]
       }
     },
     "axon": {

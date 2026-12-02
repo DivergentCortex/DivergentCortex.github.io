@@ -2,10 +2,22 @@
   "page_title": "Telemetry",
   "not_reported": "not reported",
   "areas": {
-    "overview": { "title": "Overview", "description": "CPU, GPU, memory and where the machine is held back, from one sample." },
-    "thermals": { "title": "Thermals", "description": "Every temperature sensor and fan, each in the band the view serves." },
-    "processes": { "title": "Processes", "description": "What is using the CPU, the memory and the GPU right now." },
-    "lab": { "title": "Model lab", "description": "Local model runtimes, the llama-server settings and the models on disk." }
+    "overview": {
+      "title": "Overview",
+      "description": "CPU, GPU, memory and where the machine is held back, from one sample."
+    },
+    "thermals": {
+      "title": "Thermals",
+      "description": "Every temperature sensor and fan, each in the band the view serves."
+    },
+    "processes": {
+      "title": "Processes",
+      "description": "What is using the CPU, the memory and the GPU right now."
+    },
+    "lab": {
+      "title": "Model lab",
+      "description": "Local model runtimes, the llama-server settings and the models on disk."
+    }
   },
   "sections": {
     "now": "Now",
@@ -45,12 +57,11 @@
     "cpu_threads": "Per thread",
     "runtimes": "Runtimes",
     "llama_server": "llama-server",
-    "models": "On-disk models"
+    "models": "On-disk models",
+    "history_memory_mb": "RAM history"
   },
   "unserved_history": {
-    "cpu_threads": "per-thread history",
-    "gpu_util": "utilisation history",
-    "memory": "memory history"
+    "gpu_util": "utilisation history"
   },
   "detail": "view details"
 }
