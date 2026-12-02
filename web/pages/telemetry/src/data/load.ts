@@ -10,14 +10,14 @@ const illustrativeRoutes = new Map<string, string>()
 const liveRoutesTried = new Set<string>()
 
 /**
- * Routes with a real Netdata chart behind them. A route here is tried live first; failing that
- * (agent unreachable, chart missing, CORS blocked), it falls through to the illustrative fixture
- * below so the page still renders. `labels` renames Netdata's own dimension names to the reading
- * names the page already shows for this route.
+ * Routes with a real Netdata chart behind them, by Netdata's own chart id, taken as-is from what
+ * Curt's own Netdata dashboard already shows - nothing discovered or guessed. A route here is
+ * tried live first; failing that (agent unreachable, chart missing, CORS blocked), it falls
+ * through to the illustrative fixture below so the page still renders. `labels` renames Netdata's
+ * own dimension names to the reading names the page already shows for this route.
  */
-const LIVE_ROUTES: Record<string, { context: string; labels: Record<string, string> }> = {
-  history_disk_mb_s: { context: 'disk.io', labels: { reads: 'Read', writes: 'Write' } },
-  history_network_mbps: { context: 'net', labels: { received: 'Download', sent: 'Upload' } },
+const LIVE_ROUTES: Record<string, { chart: string; labels: Record<string, string> }> = {
+  history_disk_mb_s: { chart: 'disk.io', labels: { reads: 'Read', writes: 'Write' } },
 }
 
 /** One history read per metric the view holds, in the order the page draws them. */
@@ -62,7 +62,7 @@ export async function loadRoute(routeId: string): Promise<Envelope> {
   const live = LIVE_ROUTES[routeId]
   if (live) {
     try {
-      const envelope = await fetchNetdataHistory(live.context, live.labels)
+      const envelope = await fetchNetdataHistory(live.chart, live.labels)
       liveRoutesTried.add(routeId)
       return envelope
     } catch {
