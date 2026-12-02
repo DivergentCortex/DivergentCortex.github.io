@@ -1,9 +1,10 @@
 import { DataCard } from '@/core/components/DataCard'
-import { DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
+import { FactWell } from '@/core/components/OverviewModal'
 import { PageHeader } from '@/core/components/PageHeader'
-import { valueStateInk } from '@/core/components/StateValue'
+import type { ValueState } from '@/core/components/StateValue'
 import { fieldLabel } from '@/core/data/fieldLabels'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { FactStrip } from '@/core/layout/FactStrip'
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { BarsChart } from '../controls/BarsChart'
@@ -12,6 +13,9 @@ import { firstRow, stateOf, text } from '../data/served'
 import type { ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
+const factTone: Partial<Record<ValueState, 'ok' | 'warning' | 'critical'>> = {
+  ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical',
+}
 
 const CPU_NOW: readonly ColumnSpec[] = [
   { col: 'util_percent', unit: '%', state: 'util_value_state' }, { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' },
@@ -38,15 +42,12 @@ export function CpuArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp:
         <BalancedCardGrid compact>
           <HistoryCard route="history_cpu_threads" {...chart} drill={{ helpId: 'cpu' }} height="var(--cortex-chart-modal-height)" />
         </BalancedCardGrid>
+        {/* The current readings sit in one strip above the charts, so the charts beneath share one height. */}
+        <FactStrip role="group" aria-label={CARDS.cpu_now}>
+          {CPU_NOW.map(spec => <FactWell key={spec.col} label={fieldLabel(spec.col)}
+            tone={spec.state ? factTone[stateOf(now, spec.state, spec.col)] : undefined}>{text(now?.[spec.col], spec.unit)}</FactWell>)}
+        </FactStrip>
         <BalancedCardGrid compact>
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.cpu_now} onInfo={() => onHelp('cpu')}>
-              <DataCardStatsGrid>
-                {CPU_NOW.map(spec => <DataCardStat key={spec.col} label={fieldLabel(spec.col)} value={text(now?.[spec.col], spec.unit)}
-                  ink={spec.state ? valueStateInk[stateOf(now, spec.state, spec.col)] : undefined} />)}
-              </DataCardStatsGrid>
-            </DataCard>
-          </BalancedCardGridItem>
           <HistoryCard route="history_cpu_total" {...chart} drill={{ helpId: 'cpu' }} />
           <HistoryCard route="history_cpu_time" {...chart} drill={{ helpId: 'cpu' }} />
         </BalancedCardGrid>

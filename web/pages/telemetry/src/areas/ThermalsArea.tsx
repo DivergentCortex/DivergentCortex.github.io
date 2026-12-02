@@ -1,11 +1,13 @@
 import { useState, type CSSProperties } from 'react'
 import { DataCard } from '@/core/components/DataCard'
-import { DataCardChart, DataCardExample, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
+import { DataCardChart, DataCardExample, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { Input } from '@/core/components/FormControls'
+import { FactWell } from '@/core/components/OverviewModal'
 import { PageHeader } from '@/core/components/PageHeader'
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { valueStateInk } from '@/core/components/StateValue'
+import { valueStateInk, type ValueState } from '@/core/components/StateValue'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { FactStrip } from '@/core/layout/FactStrip'
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
 import { TrendChart } from '../controls/TrendChart'
@@ -13,6 +15,9 @@ import { rowsOf, stateOf, text } from '../data/served'
 import type { ApiData, OpenHelp, OpenRows, Row } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
+const factTone: Partial<Record<ValueState, 'ok' | 'warning' | 'critical'>> = {
+  ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical',
+}
 
 /** One fan's served RPM reading plus a duty slider. The slider is a local preview only: nothing here calls a controller yet, so moving it changes no hardware. */
 function FanControl({ fan }: { fan: Row }) {
@@ -41,20 +46,13 @@ export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
       <PageHeader title={strings.areas.thermals.title} description={strings.areas.thermals.description} />
 
       <PageSection title={strings.sections.sensors} onInfo={() => onHelp('sensors')}>
-        <BalancedCardGrid>
-          <BalancedCardGridItem size="wide">
-            <DataCard title={CARDS.sensors} onInfo={() => onHelp('sensors')}
-              onOpen={() => onRows({ title: CARDS.sensors, helpId: 'sensors', route: 'sensors', rowId: 'sensor_label', columns: [
-                { col: 'sensor_label' }, { col: 'sensor_group' }, { col: 'temp_c', unit: '°C', state: 'temp_value_state' }] })}>
-              <DataCardStatsGrid>
-                {sensors.map(row => (
-                  <DataCardStat key={String(row.sensor_label)} label={text(row.sensor_label)} value={text(row.temp_c, '°C')}
-                    ink={valueStateInk[stateOf(row, 'temp_value_state', 'temp_c')]} />
-                ))}
-              </DataCardStatsGrid>
-            </DataCard>
-          </BalancedCardGridItem>
-        </BalancedCardGrid>
+        {/* Every sensor as a compact well in its served band, many to a row, rather than two tall columns. */}
+        <FactStrip role="group" aria-label={CARDS.sensors}>
+          {sensors.map(row => (
+            <FactWell key={String(row.sensor_label)} label={text(row.sensor_label)}
+              tone={factTone[stateOf(row, 'temp_value_state', 'temp_c')]}>{text(row.temp_c, '°C')}</FactWell>
+          ))}
+        </FactStrip>
       </PageSection>
 
       <PageSection title={strings.sections.cooling} onInfo={() => onHelp('fans')}>

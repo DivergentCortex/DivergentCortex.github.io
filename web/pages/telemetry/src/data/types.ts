@@ -1,4 +1,4 @@
-export type AreaId = 'overview' | 'cpu' | 'gpu' | 'thermals' | 'processes' | 'lab'
+export type AreaId = 'overview' | 'cpu' | 'gpu' | 'disk' | 'thermals' | 'processes' | 'lab'
 
 /** One served record, keyed by the view's own column names. */
 export type Row = Record<string, unknown>

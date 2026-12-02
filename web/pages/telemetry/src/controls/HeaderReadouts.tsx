@@ -17,6 +17,7 @@ export function HeaderReadouts({ apiData, illustrative }: { apiData: ApiData; il
   const summary = firstRow(apiData, 'summary')
   const cpu = firstRow(apiData, 'cpu_now')
   const memory = firstRow(apiData, 'memory')
+  const disk = firstRow(apiData, 'disk_now')
   const cpuTemperature = rowsOf(apiData, 'sensors').find(row => row.sensor_label === CPU_TEMPERATURE_SENSOR) ?? null
   const labels = strings.header_readouts
   const pair = (used: unknown, total: unknown, unit: string) =>
@@ -35,6 +36,10 @@ export function HeaderReadouts({ apiData, illustrative }: { apiData: ApiData; il
     <FactWell label={labels.ram} tone={factTone[stateOf(memory, 'mem_value_state', 'mem_used_percent')]}
       note={memory?.mem_used_percent == null ? undefined : text(memory.mem_used_percent, '%')}>
       {pair(memory?.mem_used_gb, memory?.mem_total_gb, 'GB')}
+    </FactWell>
+    <FactWell label={labels.disk} tone={factTone[stateOf(disk, 'disk_value_state', 'disk_used_percent')]}
+      note={disk?.disk_used_percent == null ? undefined : text(disk.disk_used_percent, '%')}>
+      {pair(disk?.disk_used_gb, disk?.disk_total_gb, 'GB')}
     </FactWell>
     <FactWell label={labels.vram} tone={factTone[stateOf(summary, 'vram_value_state', 'vram_used_percent')]}
       note={summary?.vram_used_percent == null ? undefined : text(summary.vram_used_percent, '%')}>
