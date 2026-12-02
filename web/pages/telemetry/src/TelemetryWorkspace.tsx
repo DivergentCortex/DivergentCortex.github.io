@@ -41,9 +41,9 @@ export function TelemetryWorkspace() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  useEffect(() => {
+  const refreshArea = useCallback((activeArea: AreaId) => {
     let cancelled = false
-    Promise.all(AREA_ROUTES[area].map(routeId => loadRoute(routeId).then(
+    Promise.all(AREA_ROUTES[activeArea].map(routeId => loadRoute(routeId).then(
       body => [routeId, body] as const,
       error => [routeId, { error: { code: 'fetch_failed', message: error instanceof Error ? error.message : String(error) } }] as const,
     ))).then(entries => {
@@ -55,7 +55,17 @@ export function TelemetryWorkspace() {
     return () => {
       cancelled = true
     }
-  }, [area])
+  }, [])
+
+  useEffect(() => refreshArea(area), [area, refreshArea])
+
+  // Charts are a read of the moment, not a drawing of one: a fresh pull every few seconds lets each
+  // trend animate into its new values instead of sitting frozen - real movement wherever the route is
+  // live (Netdata-backed), a steady heartbeat on the rest until more routes are wired live too.
+  useEffect(() => {
+    const timer = window.setInterval(() => refreshArea(area), 5000)
+    return () => window.clearInterval(timer)
+  }, [area, refreshArea])
 
   const selectArea = useCallback((next: AreaId) => {
     setArea(next)
