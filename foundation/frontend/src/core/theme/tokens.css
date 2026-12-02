@@ -268,6 +268,8 @@
 
   /* Family proportions, bounded by the existing gauge and spacing scales. */
   --cortex-chart-trend-height: clamp(var(--cortex-gauge-height), 24cqi, calc(var(--cortex-gauge-height) * 2));
+  --cortex-chart-compact-trend-height: clamp(var(--cortex-gauge-height), 21dvh, calc(var(--cortex-gauge-height) + var(--cortex-space-lg)));
+  --cortex-chart-overview-trend-height: clamp(var(--cortex-gauge-height), 29dvh, calc(var(--cortex-gauge-height) + var(--cortex-space-xxl) + var(--cortex-space-md)));
   --cortex-chart-composition-height: clamp(calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)), 65cqi, calc(var(--cortex-gauge-height) * 2));
   --cortex-chart-gauge-height: clamp(var(--cortex-gauge-height), 65cqi, calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)));
   --cortex-chart-gauge-row-height: clamp(var(--cortex-gauge-height), 35cqi, calc(var(--cortex-gauge-height) + var(--cortex-space-xl)));

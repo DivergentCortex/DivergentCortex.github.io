@@ -1,11 +1,15 @@
 .cortex-balanced-card-frame {
+  --cortex-balanced-card-gap: var(--cortex-space-sm);
   container: balanced-cards / inline-size;
   min-inline-size: 0;
+}
+.cortex-balanced-card-frame[data-compact='true'] {
+  --cortex-balanced-card-gap: var(--cortex-space-xs);
 }
 .cortex-balanced-card-probe {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--cortex-space-sm);
+  gap: var(--cortex-balanced-card-gap);
   block-size: 0;
   overflow: hidden;
   visibility: hidden;
@@ -13,7 +17,7 @@
 .cortex-balanced-card-grid {
   display: grid;
   grid-template-columns: repeat(var(--balanced-columns, 1), minmax(0, 1fr));
-  gap: var(--cortex-space-sm);
+  gap: var(--cortex-balanced-card-gap);
 }
 .cortex-balanced-card-grid > * {
   display: flex;

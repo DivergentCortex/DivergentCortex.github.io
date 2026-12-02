@@ -46,6 +46,8 @@ export interface DialogProps {
   onClose: () => void
   title: string
   titleAccessory?: ReactNode
+  /** Controls that stay above the scrolling content in a standard dialog. */
+  toolbar?: ReactNode
   description?: string
   returnFocus?: RefObject<HTMLElement | null>
   /** Standard layout: open with the panel focused, so one Escape closes, and give focus back to the opener on close. */
@@ -55,7 +57,7 @@ export interface DialogProps {
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, toolbar, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   if (layout === 'custom') {
@@ -122,7 +124,8 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
             <Tooltip text={closeLabel}><Primitive.Close asChild><Button compact iconOnly variant="quiet" aria-label={closeLabel}><X aria-hidden="true" /></Button></Primitive.Close></Tooltip>
           </header>
           {description && <Primitive.Description>{description}</Primitive.Description>}
-          {children}
+          {toolbar}
+          {toolbar ? <div className="cortex-dialog__body">{children}</div> : children}
         </Primitive.Content>
       </Primitive.Portal>
     </Primitive.Root>
