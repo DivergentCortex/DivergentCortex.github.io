@@ -3,8 +3,7 @@
   "not_reported": "not reported",
   "areas": {
     "overview": {
-      "title": "Overview",
-      "description": "CPU, GPU, memory and where the machine is held back, from one sample."
+      "title": "Overview"
     },
     "thermals": {
       "title": "Thermals",
@@ -20,7 +19,7 @@
     },
     "gpu": {
       "title": "GPU",
-      "description": "Every engine on the card, the PCIe link, and the fixed specs behind the numbers."
+      "description": "GPU engines, temperature, power, VRAM and PCIe history."
     }
   },
   "sections": {
@@ -50,6 +49,19 @@
     "gpu_temp": "GPU",
     "sampled": "sampled"
   },
+  "overview_readouts": {
+    "gpu_temperature": "GPU temperature",
+    "model": "Loaded model",
+    "last_sample": "Last sample",
+    "illustrative": "Illustrative data"
+  },
+  "detail_views": {
+    "label": "Details",
+    "history": "History",
+    "readings": "Readings",
+    "cpu_threads": "Threads",
+    "top_cpu": "Processes"
+  },
   "cards": {
     "cpu": "CPU",
     "gpu": "GPU",
@@ -68,6 +80,7 @@
     "top_rss": "Top resident memory",
     "top_vram": "Top VRAM",
     "cpu_threads": "Per thread",
+    "cpu_temperatures": "CPU temperatures",
     "runtimes": "Runtimes",
     "llama_server": "llama-server",
     "models": "On-disk models",
