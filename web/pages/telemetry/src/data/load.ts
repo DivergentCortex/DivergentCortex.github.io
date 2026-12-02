@@ -8,7 +8,7 @@ const requestLines = new Map<string, string>()
 const illustrativeRoutes = new Map<string, string>()
 
 /** One history read per metric the view holds, in the order the page draws them. */
-export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent'] as const
+export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent', 'history_memory_mb'] as const
 
 /** The routes each area reads. The header reads summary and runtimes on every area. */
 export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
