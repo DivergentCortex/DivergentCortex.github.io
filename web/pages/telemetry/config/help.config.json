@@ -128,14 +128,10 @@
       "history_vram_mb",
       "history_gpu_temp_c",
       "history_power_w",
-<<<<<<< HEAD
       "history_cpu_percent",
       "history_memory_mb",
       "history_disk_mb_s",
       "history_network_mbps"
-=======
-      "history_cpu_percent"
->>>>>>> 13c4d3a (style(tapestry): format JSON for better readability)
     ],
     "sql_view": "telemetry.v_history",
     "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
