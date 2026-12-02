@@ -440650,7 +440650,7 @@
         {
           "session_id": "019e9424-6e3b-75e2-af2f-ccb51a358e6e",
           "exact_model": "gpt-5.4",
-          "cwd": "/media/example-user/EMTEC B110/scripts",
+          "cwd": "/media/operator/EMTEC B110/scripts",
           "agent_id": null,
           "attribution_state": "unbound",
           "attribution_basis": "exact_native_session_external_binding_required",
