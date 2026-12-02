@@ -10,7 +10,7 @@ const illustrativeRoutes = new Map<string, string>()
 /** One history read per metric the view holds, in the order the page draws them. GPU's own temp
  * and power history moved to the GPU page's own route list below - Overview keeps only VRAM, as
  * a glance at what is held, not a second copy of the GPU page's detail. */
-export const HISTORY_ROUTES = ['history_vram_mb', 'history_cpu_threads', 'history_memory_mb', 'history_disk_mb_s', 'history_network_mbps'] as const
+export const HISTORY_ROUTES = ['history_vram_mb', 'history_cpu_threads', 'history_memory_mb', 'history_disk_io', 'history_network_mbps'] as const
 
 /** The CPU page's own reads, captured from Netdata. */
 const CPU_ROUTES = ['cpu_now', 'cpu_cores', 'history_cpu_threads', 'history_cpu_total', 'history_cpu_time', 'history_cpu_load', 'history_cpu_pressure', 'history_cpu_run_queue', 'history_cpu_events', 'history_cpu_forks'] as const
@@ -18,13 +18,18 @@ const CPU_ROUTES = ['cpu_now', 'cpu_cores', 'history_cpu_threads', 'history_cpu_
 /** The GPU-detail page's own history reads, beyond the ones Overview already carries. */
 const GPU_HISTORY_ROUTES = ['history_gpu_sm_percent', 'history_gpu_mem_ctrl_percent', 'history_gpu_encoder_percent', 'history_gpu_decoder_percent', 'history_pcie_bandwidth', 'history_pcie_bandwidth_percent'] as const
 
-/** The reads behind the header every area shows: CPU, its temperature, RAM, VRAM, GPU temperature and runtimes. */
-export const HEADER_ROUTES = ['summary', 'runtimes', 'cpu_now', 'sensors', 'memory'] as const
+/** The Disk page's own reads: df, du and journal captures, and Netdata's disk I/O. */
+const DISK_ROUTES = ['disk_space', 'disk_folders_root', 'disk_folders_home', 'disk_incidents_daily', 'disk_incident_sources',
+  'history_disk_daily', 'history_disk_io', 'history_disk_util', 'history_disk_latency', 'history_disk_backlog'] as const
+
+/** The reads behind the header every area shows: CPU, its temperature, RAM, disk, VRAM, GPU temperature and runtimes. */
+export const HEADER_ROUTES = ['summary', 'runtimes', 'cpu_now', 'sensors', 'memory', 'disk_now'] as const
 
 /** The routes each area reads, the header's reads first. */
 export const AREA_ROUTES: Record<AreaId, readonly string[]> = {
-  overview: [...HEADER_ROUTES, 'disk', 'network', ...HISTORY_ROUTES],
+  overview: [...HEADER_ROUTES, 'network', ...HISTORY_ROUTES],
   cpu: [...HEADER_ROUTES, ...CPU_ROUTES],
+  disk: [...HEADER_ROUTES, ...DISK_ROUTES],
   gpu: [...HEADER_ROUTES, 'gpu', 'vram', 'vram_processes', 'gpu_spec', 'history_gpu_temp_c', 'history_power_w', 'history_vram_mb', ...GPU_HISTORY_ROUTES],
   thermals: [...HEADER_ROUTES, 'fans', 'fan_history'],
   processes: [...HEADER_ROUTES, 'top_cpu', 'gpu_processes', 'memory_processes', 'vram_processes'],

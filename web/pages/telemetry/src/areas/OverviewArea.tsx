@@ -11,10 +11,6 @@ const MEMORY_FIGURES: readonly ColumnSpec[] = [
   { col: 'mem_used_gb', unit: 'GB', state: 'mem_value_state' }, { col: 'mem_cached_gb', unit: 'GB' },
   { col: 'mem_buffers_gb', unit: 'GB' }, { col: 'mem_available_gb', unit: 'GB' }, { col: 'mem_total_gb', unit: 'GB' },
   { col: 'swap_used_gb', unit: 'GB', state: 'swap_value_state' }, { col: 'swap_total_gb', unit: 'GB' }]
-const DISK_FIGURES: readonly ColumnSpec[] = [
-  { col: 'disk_used_percent', unit: '%', state: 'disk_value_state' }, { col: 'disk_used_gb', unit: 'GB', state: 'disk_value_state' },
-  { col: 'disk_free_gb', unit: 'GB' }, { col: 'disk_total_gb', unit: 'GB' },
-  { col: 'read_mb_s', unit: 'MB/s' }, { col: 'write_mb_s', unit: 'MB/s' }]
 const NETWORK_FIGURES: readonly ColumnSpec[] = [
   { col: 'interface_label' }, { col: 'link_speed_mbps', unit: 'Mbps' },
   { col: 'rx_mbps', unit: 'Mbps', state: 'rx_value_state' }, { col: 'tx_mbps', unit: 'Mbps', state: 'tx_value_state' },
@@ -41,8 +37,8 @@ export function OverviewArea({ apiData, onHelp, onRows, onSelectArea }: {
         <BalancedCardGrid compact>
           <HistoryCard route="history_memory_mb" {...chart}
             drill={{ helpId: 'top_rss', figures: { route: 'memory', columns: MEMORY_FIGURES } }} />
-          <HistoryCard route="history_disk_mb_s" {...chart}
-            drill={{ helpId: 'disk', figures: { route: 'disk', columns: DISK_FIGURES } }} />
+          <HistoryCard route="history_disk_io" {...chart} drill={{ helpId: 'disk' }}
+            destination={{ title: strings.areas.disk.title, open: () => onSelectArea('disk') }} />
           <HistoryCard route="history_network_mbps" {...chart}
             drill={{ helpId: 'network', figures: { route: 'network', columns: NETWORK_FIGURES } }} />
         </BalancedCardGrid>
