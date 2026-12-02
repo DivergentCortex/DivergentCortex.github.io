@@ -9,6 +9,7 @@ import { ServedTable, type ServedTableCell } from '@/core/components/ServedTable
 import { valueStateInk } from '@/core/components/StateValue'
 import { fieldLabel } from '@/core/data/fieldLabels'
 import strings from '@telemetry/strings'
+import { BarsChart } from '../controls/BarsChart'
 import { TrendChart } from '../controls/TrendChart'
 import { firstRow, rowsOf, stateOf, text } from '../data/served'
 import type { ApiData, ColumnSpec, DetailTableSpec, Row, RowsSpec, SeriesRow } from '../data/types'
@@ -46,12 +47,16 @@ function Figure({ row, spec }: { row: Row | null; spec: ColumnSpec }) {
 }
 
 function DetailTable({ table, apiData }: { table: DetailTableSpec; apiData: ApiData }) {
-  const { title, route, columns, rowId, filter } = table
+  const { title, route, columns, rowId, filter, chart } = table
   const served = rowsOf(apiData, route)
   const rows = filter ? served.filter(row => row[filter.col] === filter.value) : served
-  return <ServedTable label={title} {...servedTable(columns, rows)}
-    grid={`repeat(${columns.length}, minmax(0, 1fr))`}
-    rowKey={index => rowId ? String(rows[index][rowId]) : `${route}-${index}`} />
+  return <>
+    {chart && <BarsChart title={title} units={chart.units} envelope={apiData[route]} category={chart.category} value={chart.value}
+      upright={chart.upright} max={chart.max} height="var(--cortex-chart-trend-height)" />}
+    <ServedTable label={title} {...servedTable(columns, rows)}
+      grid={`repeat(${columns.length}, minmax(0, 1fr))`}
+      rowKey={index => rowId ? String(rows[index][rowId]) : `${route}-${index}`} />
+  </>
 }
 
 /** A card's expand: its served figures, its history drawn large, and every served row of its route. */
