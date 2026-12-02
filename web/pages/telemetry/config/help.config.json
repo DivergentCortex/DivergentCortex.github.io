@@ -131,7 +131,11 @@
       "history_cpu_percent",
       "history_memory_mb",
       "history_disk_mb_s",
-      "history_network_mbps"
+      "history_network_mbps",
+      "history_gpu_sm_percent",
+      "history_gpu_mem_ctrl_percent",
+      "history_gpu_encoder_percent",
+      "history_gpu_decoder_percent"
     ],
     "sql_view": "telemetry.v_history",
     "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
@@ -332,5 +336,51 @@
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
+  },
+  "gpu_spec": {
+    "route": "gpu_spec",
+    "sql_view": "none - fixed hardware specification, not read from a view",
+    "shows": "The card's fixed hardware specification - CUDA cores, Tensor cores, RT cores, clocks, peak compute and VRAM - from NVIDIA's published RTX 4080 SUPER spec sheet, not sampled from the card.",
+    "read": "Every figure here is a fixed spec, not a live reading. For what the card is doing right now, see the engine and thermal cards on this page.",
+    "fields": {
+      "gpu_model": "the card",
+      "architecture": "GPU architecture and chip",
+      "cuda_cores": "CUDA core count",
+      "tensor_cores": "Tensor core count",
+      "tensor_core_gen": "Tensor core generation",
+      "rt_cores": "ray tracing core count",
+      "rt_core_gen": "RT core generation",
+      "boost_clock_ghz": "published boost clock",
+      "fp32_tflops": "peak FP32 compute, published",
+      "tensor_ai_tops": "peak Tensor (INT8) throughput, published",
+      "vram_total_gb": "VRAM on the card",
+      "vram_type": "memory type",
+      "memory_bus_bits": "memory bus width",
+      "memory_bandwidth_gbs": "peak memory bandwidth, published",
+      "total_board_power_w": "rated total board power"
+    },
+    "filters": "none",
+    "freshness": "fixed hardware specification; does not change between samples",
+    "caveats": [
+      "Published figures, not measured from this card - two cards of the same model can differ slightly in practice."
+    ]
+  },
+  "pcie": {
+    "route": "gpu",
+    "sql_view": "telemetry.v_gpu",
+    "shows": "The PCIe link's bandwidth over the last 15 minutes: how much the card is sending and receiving across the slot.",
+    "read": "Receive and transmit are mirrored, receive above the line and transmit below, the way the card's own monitoring shows it. Expand for the current link generation, width and percent of that link in use.",
+    "fields": {
+      "pcie_gen": "current PCIe generation",
+      "pcie_width": "current PCIe lanes",
+      "pcie_tx_kbps": "PCIe transmit, KB/s",
+      "pcie_rx_kbps": "PCIe receive, KB/s",
+      "pcie_bw_percent": "percent of the current link in use"
+    },
+    "filters": "window 15m",
+    "freshness": "live from this machine's Netdata agent (nvidia_smi.pci_bandwidth) where reachable; an illustrative fallback otherwise",
+    "caveats": [
+      "An idle card drops its PCIe link to save power, so generation and width read low until it works."
+    ]
   }
 }
