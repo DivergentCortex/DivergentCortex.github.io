@@ -11,7 +11,7 @@ import { SystemArea } from './boards/SystemBoard'
 import { UsageArea } from './boards/UsageBoard'
 import { AREA_ROUTES, illustrativeNote, loadCaptureRoute } from './data/captureLoader'
 import { DetailModal } from './popouts/DetailModal'
-import { formatCount, NOT_REPORTED } from './format/format'
+import { formatAgeSince, formatCount, NOT_REPORTED } from './format/format'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { displayLabel, type LabelMap } from '@/core/format/labels'
 import site from '@palimpsest/site'
@@ -126,7 +126,7 @@ export function PalimpsestWorkspace() {
   const tokenAlertEnvelope = apiData['claude-token-check-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
 
   const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : NOT_REPORTED
-  const headerLastIndexed = health?.last_tick_at ? `last tick ${health.last_tick_at}` : NOT_REPORTED
+  const headerLastIndexed = health?.last_tick_at ? `last tick ${formatAgeSince(health.last_tick_at)}` : NOT_REPORTED
   const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
   const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} ${displayLabel(LABELS, 'usage_rows')}` : NOT_REPORTED
   const illustrative = Object.keys(apiData).map(illustrativeNote).find(note => note != null) ?? null

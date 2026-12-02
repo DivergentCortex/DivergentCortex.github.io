@@ -14,7 +14,7 @@ import { ServedTable, type ServedTableColumn, type ServedTableRow } from '@/core
 import helpConfig from '@palimpsest/help'
 import strings from '@palimpsest/strings'
 import { DeckSection } from '../controls/DeckSection'
-import { formatAge, formatCount, formatLabel, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
+import { formatAge, formatAgeSince, formatCount, formatLabel, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import type {
   AdapterStatusRow,
@@ -632,7 +632,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             <span>{health?.engine_state ?? NOT_REPORTED}</span>
           </RecessedWell>
           <RecessedWell tone="quiet" utilityIcon="session">
-            <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {health?.last_tick_at ?? NOT_REPORTED} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
+            <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {formatAgeSince(health?.last_tick_at)} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
           </RecessedWell>
           {rebuildArmed && (
             <RecessedWell tone="critical" statusIcon="attention" role="alert">
