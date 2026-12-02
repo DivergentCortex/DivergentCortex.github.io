@@ -1,16 +1,13 @@
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
-import { DataCardChart, DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { LimitGauge, LimitGauges } from '@/core/components/LimitGauge'
 import { PageHeader } from '@/core/components/PageHeader'
-import { RecessedWell } from '@/core/components/RecessedWell'
 import { fieldLabel } from '@/core/data/fieldLabels'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '@telemetry/strings'
-import { BarsChart } from '../controls/BarsChart'
 import { TrendChart } from '../controls/TrendChart'
 import { firstRow, NOT_REPORTED, percentOf, stateOf, text } from '../data/served'
-import type { ApiData, ColumnSpec, OpenHelp, OpenRows, Row, SeriesRow } from '../data/types'
+import type { ApiData, ColumnSpec, OpenHelp, OpenRows, Row, RowsSpec, SeriesRow } from '../data/types'
 
 const CARDS: Record<string, string> = strings.cards
 
@@ -20,6 +17,7 @@ const CPU_FIGURES: readonly ColumnSpec[] = [
   { col: 'cpu_threads' }, { col: 'load_1m', state: 'load_value_state' }, { col: 'load_5m', state: 'load_value_state' },
   { col: 'load_15m', state: 'load_value_state' }]
 const GPU_FIGURES: readonly ColumnSpec[] = [
+  { col: 'gpu_model' },
   { col: 'sm_util_percent', unit: '%', state: 'sm_util_value_state' }, { col: 'mem_ctrl_percent', unit: '%', state: 'mem_ctrl_value_state' },
   { col: 'power_percent', unit: '%', state: 'power_value_state' }, { col: 'temp_c', unit: '°C', state: 'temp_value_state' },
   { col: 'fan_percent', unit: '%', state: 'fan_value_state' }, { col: 'power_w', unit: 'W', state: 'power_value_state' },
@@ -55,38 +53,26 @@ function Gauge({ row, col, state }: { row: Row | null; col: string; state: strin
   return <LimitGauge label={fieldLabel(col)} percent={percent} display={percent === null ? NOT_REPORTED : null} valueState={stateOf(row, state, col)} />
 }
 
-/** Names what the chart under it draws. */
-function Caption({ children }: { children: string }) {
-  return <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{children}</span></RecessedWell></DataCardEvidenceRow>
-}
-
-/** A history no view serves: the card that would draw it says so. */
-function Unserved({ label }: { label: string }) {
-  return <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{label}</span></RecessedWell><RecessedWell valueState="missing" /></DataCardEvidenceRow>
-}
-
-/** A mini trend sitting inside a "now" card, labelled the same as the full card it previews. */
-function MiniHistory({ route, apiData }: { route: string; apiData: ApiData }) {
-  return (
-    <>
-      <Caption>{strings.sections.history}</Caption>
-      <DataCardChart>
-        <TrendChart title={CARDS[route]} envelope={apiData[route]} series="metric" unit="" mini height="100%" />
-      </DataCardChart>
-    </>
-  )
-}
-
-/** A route's full-size trend card: legended multi-series when the route carries a breakdown, a single named line otherwise. */
-function HistoryCard({ route, apiData, onHelp, onRows, wide = true }: { route: string; apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows; wide?: boolean }) {
+/** A route's full-size trend card, spread across the section as its one dominant face. Whatever a paired
+ * "now" snapshot used to show lives in this card's drill-down instead of a second, smaller copy beside it -
+ * pass `drill` with that snapshot's figures/rows and they ride along with the enlarged trend in the same modal. */
+function HistoryCard({ route, apiData, onHelp, onRows, wide = true, drill }: {
+  route: string
+  apiData: ApiData
+  onHelp: OpenHelp
+  onRows: OpenRows
+  wide?: boolean
+  drill?: Omit<RowsSpec, 'title' | 'trend'>
+}) {
   const rows = apiData[route]?.rows as SeriesRow[] | undefined
   const row = firstRow(apiData, route) as SeriesRow | null
   const title = CARDS[route]
+  const helpId = drill?.helpId ?? 'history'
   const brokenDown = (rows?.length ?? 0) > 1
   return (
     <BalancedCardGridItem size={wide ? 'wide' : undefined}>
-      <DataCard title={title} onInfo={() => onHelp('history', route)}
-        onOpen={() => onRows({ title, helpId: 'history', trend: route })}>
+      <DataCard title={title} onInfo={() => onHelp(helpId, route)}
+        onOpen={() => onRows({ title, trend: route, ...drill, helpId })}>
         <TrendChart title={title} envelope={apiData[route]} series="metric" unit={row?.unit ?? ''} name={brokenDown ? undefined : title} observations={false} />
       </DataCard>
     </BalancedCardGridItem>
@@ -94,13 +80,7 @@ function HistoryCard({ route, apiData, onHelp, onRows, wide = true }: { route: s
 }
 
 export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
-  const cpu = firstRow(apiData, 'cpu')
-  const gpu = firstRow(apiData, 'gpu')
-  const vram = firstRow(apiData, 'vram')
-  const memory = firstRow(apiData, 'memory')
   const bottleneck = firstRow(apiData, 'bottleneck')
-  const disk = firstRow(apiData, 'disk')
-  const network = firstRow(apiData, 'network')
 
   return (
     <Page>
@@ -108,61 +88,20 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
 
       <PageSection title={strings.sections.cpu} onInfo={() => onHelp('cpu')}>
         <BalancedCardGrid>
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.cpu} onInfo={() => onHelp('cpu')}
-              onOpen={() => onRows({ title: CARDS.cpu, helpId: 'cpu', figures: { route: 'cpu', columns: CPU_FIGURES },
-                route: 'cpu_threads', rowId: 'thread_index', columns: [{ col: 'thread_index' }, { col: 'util_percent', unit: '%', state: 'util_value_state' }] })}>
-              <LimitGauges>
-                <Gauge row={cpu} col="util_percent" state="util_value_state" />
-              </LimitGauges>
-              <Caption>{CARDS.cpu_threads}</Caption>
-              <DataCardChart>
-                <BarsChart title={CARDS.cpu_threads} units="%" envelope={apiData.cpu_threads} category="thread_index" value="util_percent" upright max={100} />
-              </DataCardChart>
-              <MiniHistory route="history_cpu_percent" apiData={apiData} />
-            </DataCard>
-          </BalancedCardGridItem>
-          <HistoryCard route="history_cpu_percent" apiData={apiData} onHelp={onHelp} onRows={onRows} />
+          <HistoryCard route="history_cpu_percent" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'cpu', figures: { route: 'cpu', columns: CPU_FIGURES },
+              route: 'cpu_threads', rowId: 'thread_index', columns: [{ col: 'thread_index' }, { col: 'util_percent', unit: '%', state: 'util_value_state' }] }} />
         </BalancedCardGrid>
       </PageSection>
 
       <PageSection title={strings.sections.gpu} onInfo={() => onHelp('gpu')}>
         <BalancedCardGrid>
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.gpu} onInfo={() => onHelp('gpu')}
-              onOpen={() => onRows({ title: CARDS.gpu, helpId: 'gpu', figures: { route: 'gpu', columns: GPU_FIGURES } })}>
-              <DataCardReading valueState={stateOf(gpu, undefined, 'gpu_model')}>{text(gpu?.gpu_model)}</DataCardReading>
-              <LimitGauges>
-                <Gauge row={gpu} col="sm_util_percent" state="sm_util_value_state" />
-                <Gauge row={gpu} col="mem_ctrl_percent" state="mem_ctrl_value_state" />
-                <Gauge row={gpu} col="power_percent" state="power_value_state" />
-                <Gauge row={gpu} col="fan_percent" state="fan_value_state" />
-                <Gauge row={gpu} col="encoder_percent" state="encoder_value_state" />
-                <Gauge row={gpu} col="decoder_percent" state="decoder_value_state" />
-              </LimitGauges>
-              <DataCardEvidenceRow>
-                <RecessedWell valueState={stateOf(gpu, 'throttle_value_state', 'throttle_reason')}>
-                  <span>{fieldLabel('throttle_reason')} {text(gpu?.throttle_reason)}</span>
-                </RecessedWell>
-              </DataCardEvidenceRow>
-              <Unserved label={strings.unserved_history.gpu_util} />
-            </DataCard>
-          </BalancedCardGridItem>
-
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.vram} onInfo={() => onHelp('vram')}
-              onOpen={() => onRows({ title: CARDS.vram, helpId: 'vram', figures: { route: 'vram', columns: VRAM_FIGURES },
-                route: 'vram_processes', columns: [{ col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_share_percent', unit: '%' }] })}>
-              <LimitGauges>
-                <Gauge row={vram} col="vram_used_percent" state="vram_value_state" />
-              </LimitGauges>
-              <Caption>{CARDS.top_vram}</Caption>
-              <DataCardChart>
-                <BarsChart title={CARDS.top_vram} units="MB" envelope={apiData.vram_processes} category="process_name" value="vram_mb" />
-              </DataCardChart>
-              <MiniHistory route="history_vram_mb" apiData={apiData} />
-            </DataCard>
-          </BalancedCardGridItem>
+          <HistoryCard route="history_gpu_temp_c" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'gpu', figures: { route: 'gpu', columns: GPU_FIGURES } }} />
+          <HistoryCard route="history_power_w" apiData={apiData} onHelp={onHelp} onRows={onRows} />
+          <HistoryCard route="history_vram_mb" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'vram', figures: { route: 'vram', columns: VRAM_FIGURES },
+              route: 'vram_processes', columns: [{ col: 'process_name' }, { col: 'vram_mb', unit: 'MB' }, { col: 'vram_share_percent', unit: '%' }] }} />
 
           <BalancedCardGridItem>
             <DataCard title={CARDS.bottleneck} onInfo={() => onHelp('bottleneck')}
@@ -176,59 +115,23 @@ export function OverviewArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
               </LimitGauges>
             </DataCard>
           </BalancedCardGridItem>
-
-          <HistoryCard route="history_gpu_temp_c" apiData={apiData} onHelp={onHelp} onRows={onRows} wide={false} />
-          <HistoryCard route="history_power_w" apiData={apiData} onHelp={onHelp} onRows={onRows} wide={false} />
-          <HistoryCard route="history_vram_mb" apiData={apiData} onHelp={onHelp} onRows={onRows} />
         </BalancedCardGrid>
       </PageSection>
 
       <PageSection title={strings.sections.ram} onInfo={() => onHelp('memory')}>
         <BalancedCardGrid>
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.memory} onInfo={() => onHelp('memory')}
-              onOpen={() => onRows({ title: CARDS.memory, helpId: 'top_rss', figures: { route: 'memory', columns: MEMORY_FIGURES },
-                route: 'memory_processes', columns: [{ col: 'process_name' }, { col: 'rss_mb', unit: 'MB', state: 'rss_value_state' }, { col: 'rss_relative_percent', unit: '%' }] })}>
-              <LimitGauges>
-                <Gauge row={memory} col="mem_used_percent" state="mem_value_state" />
-                <Gauge row={memory} col="swap_used_percent" state="swap_value_state" />
-              </LimitGauges>
-              <Caption>{CARDS.top_rss}</Caption>
-              <DataCardChart>
-                <BarsChart title={CARDS.top_rss} units="MB" envelope={apiData.memory_processes} category="process_name" value="rss_mb" />
-              </DataCardChart>
-              <MiniHistory route="history_memory_mb" apiData={apiData} />
-            </DataCard>
-          </BalancedCardGridItem>
-          <HistoryCard route="history_memory_mb" apiData={apiData} onHelp={onHelp} onRows={onRows} />
+          <HistoryCard route="history_memory_mb" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'top_rss', figures: { route: 'memory', columns: MEMORY_FIGURES },
+              route: 'memory_processes', columns: [{ col: 'process_name' }, { col: 'rss_mb', unit: 'MB', state: 'rss_value_state' }, { col: 'rss_relative_percent', unit: '%' }] }} />
         </BalancedCardGrid>
       </PageSection>
 
       <PageSection title={strings.sections.storage_network} onInfo={() => onHelp('disk')}>
         <BalancedCardGrid>
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.disk} onInfo={() => onHelp('disk')}
-              onOpen={() => onRows({ title: CARDS.disk, helpId: 'disk', figures: { route: 'disk', columns: DISK_FIGURES } })}>
-              <LimitGauges>
-                <Gauge row={disk} col="disk_used_percent" state="disk_value_state" />
-              </LimitGauges>
-              <MiniHistory route="history_disk_mb_s" apiData={apiData} />
-            </DataCard>
-          </BalancedCardGridItem>
-          <HistoryCard route="history_disk_mb_s" apiData={apiData} onHelp={onHelp} onRows={onRows} />
-
-          <BalancedCardGridItem>
-            <DataCard title={CARDS.network} onInfo={() => onHelp('network')}
-              onOpen={() => onRows({ title: CARDS.network, helpId: 'network', figures: { route: 'network', columns: NETWORK_FIGURES } })}>
-              <DataCardReading valueState={stateOf(network, undefined, 'interface_label')}>{text(network?.interface_label)}</DataCardReading>
-              <LimitGauges>
-                <Gauge row={network} col="rx_percent" state="rx_value_state" />
-                <Gauge row={network} col="tx_percent" state="tx_value_state" />
-              </LimitGauges>
-              <MiniHistory route="history_network_mbps" apiData={apiData} />
-            </DataCard>
-          </BalancedCardGridItem>
-          <HistoryCard route="history_network_mbps" apiData={apiData} onHelp={onHelp} onRows={onRows} />
+          <HistoryCard route="history_disk_mb_s" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'disk', figures: { route: 'disk', columns: DISK_FIGURES } }} />
+          <HistoryCard route="history_network_mbps" apiData={apiData} onHelp={onHelp} onRows={onRows}
+            drill={{ helpId: 'network', figures: { route: 'network', columns: NETWORK_FIGURES } }} />
         </BalancedCardGrid>
       </PageSection>
     </Page>
