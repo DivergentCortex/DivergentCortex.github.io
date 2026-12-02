@@ -2,27 +2,27 @@
   "legacy": [],
   "pre_api": {
     "tasks.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/tasks.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/tasks.json",
       "service_version": null
     },
     "agents.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/agents.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/agents.json",
       "service_version": null
     },
     "projects.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/projects.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/projects.json",
       "service_version": null
     },
     "sessions.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/sessions.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/sessions.json",
       "service_version": null
     },
     "fleet.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/fleet.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/fleet.json",
       "service_version": null
     },
     "messages.json": {
-      "source": "/home/savage-henry/projects/DivergentCortex.github.io/web/pages/synapse/config/messages.json",
+      "source": "/srv/fleet/DivergentCortex.github.io/web/pages/synapse/config/messages.json",
       "service_version": null
     }
   },

@@ -24706,7 +24706,7 @@
       {
         "local_date": "2026-11-28",
         "source": "codex",
-        "agent_label": "codex-tui@DivergentCortex.github.io",
+        "agent_label": "operator@example.invalid",
         "agent_id": null,
         "project": "~/projects/DivergentCortex.github.io",
         "surface": "codex-tui",
@@ -25396,7 +25396,7 @@
       {
         "local_date": "2026-11-27",
         "source": "codex",
-        "agent_label": "codex-tui@DivergentCortex.github.io",
+        "agent_label": "operator@example.invalid",
         "agent_id": null,
         "project": "~/projects/DivergentCortex.github.io",
         "surface": "codex-tui",

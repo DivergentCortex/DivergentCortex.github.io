@@ -496,7 +496,7 @@
   },
   "curts_resumes": {
     "section": "Cortex",
-    "description": "Career Vulture candidate root: resumes, cover letters, application folders, reports, and the pipeline database. Paired with the career-vulture plugin.",
+    "description": "Holding this until the collector finishes its backfill, otherwise the totals double-count.",
     "modules": [],
     "name": "Curts Resumes",
     "path": "/home/operator/projects/curts_resumes",

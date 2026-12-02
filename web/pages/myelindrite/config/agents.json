@@ -27,7 +27,7 @@
     "persona": "livery-marshal",
     "authority_role": "builder",
     "name": "Livery Marshal",
-    "description": "Use when the candidate needs a full job hunt, verified pipeline advance, opportunity strategy, or specialist coordination. Hidden-employer research routes to career-vulture:livery-scout; applications route to Runtime Pursuivant through the project Advisor.",
+    "description": "Found the cause: the wake bridge read a stale session id after the restart. Fix is one line plus a test.",
     "plugin": "career-vulture",
     "definition": "agents/livery-marshal.md",
     "providers": {
@@ -79,7 +79,7 @@
     "persona": "livery-scrivener",
     "authority_role": "builder",
     "name": "Livery Scrivener",
-    "description": "Use when candidate-facing writing needs editorial judgment, voice integrity, revision, or cover-letter adaptation from approved evidence. Resume review routes to career-vulture:livery-assayer; employer forms route to Runtime Pursuivant through the project Advisor.",
+    "description": "Rework landed. Attempt counts now persist and the test covers the second retry.",
     "plugin": "career-vulture",
     "definition": "agents/livery-scrivener.md",
     "providers": {
@@ -439,7 +439,7 @@
     "persona": "livery-assayer",
     "authority_role": "builder",
     "name": "Livery Assayer",
-    "description": "Use when a resume needs ATS compatibility review, structural parsing validation, keyword-gap analysis, or PDF readiness verification before submission. Candidate-facing writing routes to career-vulture:livery-scrivener; employer applications route to Runtime Pursuivant through the project Advisor.",
+    "description": "Rework landed. Attempt counts now persist and the test covers the second retry.",
     "plugin": "career-vulture",
     "definition": "agents/livery-assayer.md",
     "providers": {
@@ -454,7 +454,7 @@
     "persona": "livery-herald",
     "authority_role": "builder",
     "name": "Livery Herald",
-    "description": "Use when the candidate needs free or discounted proctored certification exams found, verified, and tracked, either in the fast daily watch for newly announced capped offers or in the full registry sweep. Job hunting routes to career-vulture:livery-marshal; hidden employers route to career-vulture:livery-scout.",
+    "description": "Token burn for the fleet is within budget today; two seats account for most of it.",
     "plugin": "career-vulture",
     "definition": "agents/livery-herald.md",
     "providers": {

@@ -65,7 +65,7 @@ service_version `2026.11.21.387`, run `20261121T165139Z`, API `http://127.0.0.1:
 | `synapse.json` | `/api/synapse` | tool-calls | claude | `/api/synapse?view=tool-calls&source=claude` |
 | `synapse.json` | `/api/synapse` | tool-calls | codex | `/api/synapse?view=tool-calls&source=codex` |
 | `usage.json` | `/api/usage` | projects |  | `/api/usage?view=projects&from=2026-10-23&to=2026-11-21` |
-| `usage.json` | `/api/usage` | burn |  | `/api/usage?view=burn&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
+| `usage.json` | `/api/usage` | burn |  | `/api/usage?view=burn&project_path=%2Fhome%2Foperator%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
 | `usage.json` | `/api/usage` | calendar |  | `/api/usage?view=calendar&to=2026-11-21` |
 | `usage.json` | `/api/usage` | cost-by-provider |  | `/api/usage?view=cost-by-provider&from=2026-10-23&to=2026-11-21` |
 | `usage.json` | `/api/usage` | daily |  | `/api/usage?view=daily` |
@@ -145,7 +145,7 @@ service_version `2026.11.22.588`, run `20261123T031250Z`, API `http://127.0.0.1:
 | `usage.json` | `/api/usage` | cost-by-provider-series |  | `/api/usage?view=cost-by-provider-series&from=2026-10-24&to=2026-11-22` |
 | `usage.json` | `/api/usage` | agent-dispatch |  | `/api/usage?view=agent-dispatch&from=2026-10-24&to=2026-11-22` |
 | `usage.json` | `/api/usage` | agent-dispatch-daily |  | `/api/usage?view=agent-dispatch-daily&from=2026-10-24&to=2026-11-22` |
-| `usage.json` | `/api/usage` | burn |  | `/api/usage?view=burn&project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
+| `usage.json` | `/api/usage` | burn |  | `/api/usage?view=burn&project_path=%2Fhome%2Foperator%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
 | `usage.json` | `/api/usage` | calendar |  | `/api/usage?view=calendar&to=2026-11-22` |
 | `usage.json` | `/api/usage` | daily |  | `/api/usage?view=daily` |
 | `usage.json` | `/api/usage` | daily-state |  | `/api/usage?view=daily-state` |
@@ -210,7 +210,7 @@ service_version `2026.11.22.588`, run `20261123T031250Z`, API `http://127.0.0.1:
 | `sessions.json` | `/api/codex/session-daily` | codex_session_daily |  | `/api/codex/session-daily` |
 | `sessions.json` | `/api/codex/session-interval` | codex_session_interval |  | `/api/codex/session-interval?session_id=01a0a601-131d-75b2-8daa-5fea74985e78&since_epoch=0` |
 | `usage.json` | `/api/usage/projects` | usage_projects |  | `/api/usage/projects?from=2026-10-23&to=2026-11-21` |
-| `usage.json` | `/api/usage/burn` | usage_burn |  | `/api/usage/burn?project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
+| `usage.json` | `/api/usage/burn` | usage_burn |  | `/api/usage/burn?project_path=%2Fhome%2Foperator%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
 | `usage.json` | `/api/usage/calendar` | usage_calendar |  | `/api/usage/calendar?to=2026-11-21` |
 | `usage.json` | `/api/usage/cost-by-provider` | usage_cost_by_provider |  | `/api/usage/cost-by-provider?from=2026-10-23&to=2026-11-21` |
 | `usage.json` | `/api/usage/daily` | usage_daily |  | `/api/usage/daily` |
@@ -276,7 +276,7 @@ service_version `2026.11.22.588`, run `20261123T031250Z`, API `http://127.0.0.1:
 | `synapse-conversation-bounds-codex.json` | `/api/synapse/conversation-bounds` |  | codex | `/api/synapse/conversation-bounds?source=codex&conversation_id=01a0a601-131d-75b2-8daa-5fea74985e78` |
 | `synapse-tool-calls-claude.json` | `/api/synapse/tool-calls` |  | claude | `/api/synapse/tool-calls?source=claude` |
 | `synapse-tool-calls-codex.json` | `/api/synapse/tool-calls` |  | codex | `/api/synapse/tool-calls?source=codex` |
-| `usage-burn.json` | `/api/usage/burn` |  |  | `/api/usage/burn?project_path=%2Fhome%2Fsavage-henry%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
+| `usage-burn.json` | `/api/usage/burn` |  |  | `/api/usage/burn?project_path=%2Fhome%2Foperator%2Fprojects%2Fcortex-plugins%2Fmyelindrite` |
 | `usage-calendar.json` | `/api/usage/calendar` |  |  | `/api/usage/calendar?to=2026-11-21` |
 | `usage-cost-by-provider.json` | `/api/usage/cost-by-provider` |  |  | `/api/usage/cost-by-provider?from=2026-10-23&to=2026-11-21` |
 | `usage-daily.json` | `/api/usage/daily` |  |  | `/api/usage/daily` |
