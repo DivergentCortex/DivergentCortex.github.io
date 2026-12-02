@@ -6,81 +6,168 @@
   "cards": {
     "fleet": {
       "title": "Fleet now",
-      "sample": ["post_api_agents.agents.0"],
+      "sample": [
+        "post_api_agents.agents.0"
+      ],
       "status": "Five agent cards captured from Synapse list_project_agents(project_path, only_online=true) on 2026-11-21 17:30 (config/data/post_api/agents.json). Advisor line uses example input from config/data/example/launcher.json. Not live.",
-      "tag": { "label": "cards: post_api/agents.json · advisor: example", "tone": "frost" },
+      "tag": {
+        "label": "cards: post_api/agents.json · advisor: example",
+        "tone": "frost"
+      },
       "shows": "Captured agent rows and an independent example advisor card.",
       "read": "The agent tiles show the captured persona, activity, status, model provider and first tool time. The advisor card is example input, not live.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "agent_id", "meaning": "Captured agent identity." },
-        { "name": "persona", "meaning": "Captured persona." },
-        { "name": "activity", "meaning": "Captured activity." },
-        { "name": "status", "meaning": "Captured status." },
-        { "name": "model_provider", "meaning": "Captured model provider." },
-        { "name": "first_tool_at", "meaning": "Captured first tool time." }
+        {
+          "name": "agent_id",
+          "meaning": "Captured agent identity."
+        },
+        {
+          "name": "persona",
+          "meaning": "Captured persona."
+        },
+        {
+          "name": "activity",
+          "meaning": "Captured activity."
+        },
+        {
+          "name": "status",
+          "meaning": "Captured status."
+        },
+        {
+          "name": "model_provider",
+          "meaning": "Captured model provider."
+        },
+        {
+          "name": "first_tool_at",
+          "meaning": "Captured first tool time."
+        }
       ],
       "filters": "None.",
       "formula": "The captured returned field supplies the count.",
       "freshness": "Captured 2026-11-21 17:30; not live.",
-      "caveats": ["The advisor card uses example inputs and is not live."]
+      "caveats": [
+        "The advisor card uses example inputs and is not live."
+      ]
     },
     "launch": {
       "title": "Launch",
-      "sample": ["example_launcher.launcher.projects.0", "example_launcher.launcher.providers.0", "example_launcher.launcher", "example_launcher.plans.sample-tracker.agent_choices.0"],
+      "sample": [
+        "example_launcher.launcher.projects.0",
+        "example_launcher.launcher.providers.0",
+        "example_launcher.launcher",
+        "example_launcher.plans.sample-tracker.agent_choices.0"
+      ],
       "status": "Projects and agents are read from the served config files. Providers, models, effort levels and execution modes are the example launcher response.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "The launch settings: the advisor provider or the project, agent and provider steps, then model, effort, execution mode and the option switches.",
       "read": "Numbered steps show the current choice and open a dialog of tiles. Model, effort and execution mode are dropdowns. Effort is dimmed for providers that do not use it. Custom Runtime and Claude debug are for claude only.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "project_slug", "meaning": "A key of config/projects.json." },
-        { "name": "agent_choice", "meaning": "roster, or an agent key of config/agents.json." },
-        { "name": "provider_name", "meaning": "Provider the agent starts on." },
-        { "name": "models", "meaning": "The accepted models of the chosen provider." },
-        { "name": "effort_levels", "meaning": "Effort values the launcher accepts." },
-        { "name": "execution_modes", "meaning": "Terminal modes the launcher accepts." }
+        {
+          "name": "project_slug",
+          "meaning": "A key of config/projects.json."
+        },
+        {
+          "name": "agent_choice",
+          "meaning": "roster, or an agent key of config/agents.json."
+        },
+        {
+          "name": "provider_name",
+          "meaning": "Provider the agent starts on."
+        },
+        {
+          "name": "models",
+          "meaning": "The accepted models of the chosen provider."
+        },
+        {
+          "name": "effort_levels",
+          "meaning": "Effort values the launcher accepts."
+        },
+        {
+          "name": "execution_modes",
+          "meaning": "Terminal modes the launcher accepts."
+        }
       ],
       "filters": "The agent list is the project's roster first, then every other enabled agent. The advisor is never offered.",
       "formula": "None in the page. Roster membership and counts are computed by the endpoint.",
       "freshness": "Projects and agents are read from the served config files; providers and models are the example response.",
-      "caveats": ["Model lists are the table recorded Nov 17 2026 in the MyelinDrite README; the live page reads each provider's accepted-model list."]
+      "caveats": [
+        "Model lists are the table recorded Nov 17 2026 in the MyelinDrite README; the live page reads each provider's accepted-model list."
+      ]
     },
     "log": {
       "title": "Launch log",
-      "sample": ["example_launcher.launch_runs.advisor.0", "example_launcher.launch_runs.advisor.0.log_lines.0"],
+      "sample": [
+        "example_launcher.launch_runs.advisor.0",
+        "example_launcher.launch_runs.advisor.0.log_lines.0"
+      ],
       "status": "Example data: the log is an example launch written by the stand-in endpoint, not a line from logs/srv.launcher_*.log.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "The launcher's log for the current launch, one line per entry with its time, severity and message.",
       "read": "INFO is frost, SUCCESS green, WARNING amber, ERROR red, VERBOSE grey, and the severity is always written out. The log is read only and follows the launch while it runs.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "log_file", "meaning": "The launcher log file for the day." },
-        { "name": "log_time", "meaning": "Time of the line, as written by the launcher." },
-        { "name": "log_severity", "meaning": "Info, Success, Warning, Error or Verbose." },
-        { "name": "log_message", "meaning": "The launcher's message text." }
+        {
+          "name": "log_file",
+          "meaning": "The launcher log file for the day."
+        },
+        {
+          "name": "log_time",
+          "meaning": "Time of the line, as written by the launcher."
+        },
+        {
+          "name": "log_severity",
+          "meaning": "Info, Success, Warning, Error or Verbose."
+        },
+        {
+          "name": "log_message",
+          "meaning": "The launcher's message text."
+        }
       ],
       "filters": "Lines of the current launch only.",
       "formula": "None in the page. Lines are shown in the order the launcher wrote them.",
       "freshness": "Example inputs, not live.",
-      "caveats": ["No launcher log is served to this page; the dialog does not simulate a launch."]
+      "caveats": [
+        "No launcher log is served to this page; the dialog does not simulate a launch."
+      ]
     },
     "ready": {
       "title": "Ready to launch",
-      "sample": ["example_launcher.advisor_plan"],
+      "sample": [
+        "example_launcher.advisor_plan"
+      ],
       "status": "Example data: sizes and counts come from the example launch plan.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "Whether the project, agent, provider and instructions are chosen, and the one Launch control.",
       "read": "A filled green circle is done, an open circle is pending, an amber triangle is a warning and a red diamond is blocked. Launch is enabled once project, agent and provider are chosen and nothing is blocked.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "launch_agent_count", "meaning": "How many agents the chosen option launches." },
-        { "name": "prompt_total_size", "meaning": "Size of the composed instructions as the endpoint formats it." },
-        { "name": "prompt_over_warning", "meaning": "True when the instructions are over the warning line." }
+        {
+          "name": "launch_agent_count",
+          "meaning": "How many agents the chosen option launches."
+        },
+        {
+          "name": "prompt_total_size",
+          "meaning": "Size of the composed instructions as the endpoint formats it."
+        },
+        {
+          "name": "prompt_over_warning",
+          "meaning": "True when the instructions are over the warning line."
+        }
       ],
       "filters": "None.",
       "formula": "None in the page. The size, the count and the over-warning flag come from the launch plan.",
@@ -89,37 +176,71 @@
     },
     "instructions": {
       "title": "Instructions",
-      "sample": ["example_launcher.advisor_plan"],
+      "sample": [
+        "example_launcher.advisor_plan"
+      ],
       "status": "Example data: part sizes are example values, not the real baseline and append files.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "The composed instructions for the launch as a bar of its four parts: baseline, project append, agent identity and launch context.",
       "read": "Each part's width is its share of the whole. The badge is the total and turns amber when the total is over the warning line.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "prompt_parts", "meaning": "Name, bytes, slot and size of each part." },
-        { "name": "prompt_total_size", "meaning": "Total size as the endpoint formats it." },
-        { "name": "prompt_warning_label", "meaning": "The warning line, as text." }
+        {
+          "name": "prompt_parts",
+          "meaning": "Name, bytes, slot and size of each part."
+        },
+        {
+          "name": "prompt_total_size",
+          "meaning": "Total size as the endpoint formats it."
+        },
+        {
+          "name": "prompt_warning_label",
+          "meaning": "The warning line, as text."
+        }
       ],
       "filters": "The chosen project's append.",
       "formula": "None in the page. The endpoint sums the parts and sets the over-warning flag.",
       "freshness": "Example: sizes were set when the example response was generated.",
-      "caveats": ["Project append sizes are example values until the endpoint reads the real append file."]
+      "caveats": [
+        "Project append sizes are example values until the endpoint reads the real append file."
+      ]
     },
     "progress": {
       "title": "Launch progress",
-      "sample": ["example_launcher.launch_runs.advisor.0", "example_launcher.launch_runs.advisor.0.stages.0"],
+      "sample": [
+        "example_launcher.launch_runs.advisor.0",
+        "example_launcher.launch_runs.advisor.0.stages.0"
+      ],
       "status": "Example data: stages come from the example launch plan and an example run.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "The five launch stages: identity enrolled, instructions composed, terminal opened, provider started, on the Synapse fleet.",
       "read": "The mark shows each stage's state: open circle pending, lit violet active, filled green done. The badge says not started, launching or on the fleet.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "stage_name", "meaning": "Name of the stage." },
-        { "name": "stage_value", "meaning": "What the stage reports, for example the agent count." },
-        { "name": "stage_state", "meaning": "pending, active or done." },
-        { "name": "launch_state", "meaning": "running, complete or failed." }
+        {
+          "name": "stage_name",
+          "meaning": "Name of the stage."
+        },
+        {
+          "name": "stage_value",
+          "meaning": "What the stage reports, for example the agent count."
+        },
+        {
+          "name": "stage_state",
+          "meaning": "pending, active or done."
+        },
+        {
+          "name": "launch_state",
+          "meaning": "running, complete or failed."
+        }
       ],
       "filters": "The current launch.",
       "formula": "None in the page. Each stage's state is set by the launcher.",
@@ -128,25 +249,50 @@
     },
     "history": {
       "title": "Session history",
-      "sample": ["example_launcher.launcher.sessions.0"],
+      "sample": [
+        "example_launcher.launcher.sessions.0"
+      ],
       "status": "Example inputs, not live. Resume rows are independent of the captured fleet rows.",
-      "tag": { "label": "example", "tone": "warning" },
+      "tag": {
+        "label": "example",
+        "tone": "warning"
+      },
       "shows": "Recent seats with their agent, provider, project, start time and state, each with a Resume button.",
       "read": "State is green when running and grey when ended. Resume loads that seat into the launch settings.",
       "route": null,
       "sql_view": null,
       "fields": [
-        { "name": "seat_id", "meaning": "Identifier of the seat; sent as the resume target." },
-        { "name": "agent_persona", "meaning": "The agent's persona from config/agents.json." },
-        { "name": "provider_name", "meaning": "Provider of the seat." },
-        { "name": "project_slug", "meaning": "Project the seat ran in." },
-        { "name": "session_started_at", "meaning": "Start time, shown as sent." },
-        { "name": "session_state", "meaning": "running or ended." }
+        {
+          "name": "seat_id",
+          "meaning": "Identifier of the seat; sent as the resume target."
+        },
+        {
+          "name": "agent_persona",
+          "meaning": "The agent's persona from config/agents.json."
+        },
+        {
+          "name": "provider_name",
+          "meaning": "Provider of the seat."
+        },
+        {
+          "name": "project_slug",
+          "meaning": "Project the seat ran in."
+        },
+        {
+          "name": "session_started_at",
+          "meaning": "Start time, shown as sent."
+        },
+        {
+          "name": "session_state",
+          "meaning": "running or ended."
+        }
       ],
       "filters": "None.",
       "formula": "None in the page. Rows are shown in the order the endpoint sends them.",
       "freshness": "Example inputs, not live.",
-      "caveats": ["Resume uses independent example inputs; it does not launch a seat."]
+      "caveats": [
+        "Resume uses independent example inputs; it does not launch a seat."
+      ]
     }
   }
 }

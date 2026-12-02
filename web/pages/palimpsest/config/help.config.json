@@ -1173,11 +1173,26 @@
       "route": "usage-summary",
       "sql_view": "api.usage_summary",
       "fields": [
-        { "name": "from_date", "meaning": "first local date of the range" },
-        { "name": "to_date", "meaning": "last local date of the range" },
-        { "name": "cost_usd", "meaning": "estimated USD at list price for priced usage" },
-        { "name": "priced_models", "meaning": "models with a price in the range" },
-        { "name": "unpriced_models", "meaning": "models left out because they have no price" }
+        {
+          "name": "from_date",
+          "meaning": "first local date of the range"
+        },
+        {
+          "name": "to_date",
+          "meaning": "last local date of the range"
+        },
+        {
+          "name": "cost_usd",
+          "meaning": "estimated USD at list price for priced usage"
+        },
+        {
+          "name": "priced_models",
+          "meaning": "models with a price in the range"
+        },
+        {
+          "name": "unpriced_models",
+          "meaning": "models left out because they have no price"
+        }
       ],
       "formula": "Computed in api.usage_summary: tokens at list rates per million, summed over priced usage and rounded to four decimals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
@@ -1195,11 +1210,26 @@
       "route": "usage-summary",
       "sql_view": "api.usage_summary",
       "fields": [
-        { "name": "from_date", "meaning": "first local date of the range" },
-        { "name": "to_date", "meaning": "last local date of the range" },
-        { "name": "tracked_tokens", "meaning": "input plus output tokens in the range" },
-        { "name": "sources", "meaning": "sources with usage in the range" },
-        { "name": "projects", "meaning": "projects with usage in the range" }
+        {
+          "name": "from_date",
+          "meaning": "first local date of the range"
+        },
+        {
+          "name": "to_date",
+          "meaning": "last local date of the range"
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "input plus output tokens in the range"
+        },
+        {
+          "name": "sources",
+          "meaning": "sources with usage in the range"
+        },
+        {
+          "name": "projects",
+          "meaning": "projects with usage in the range"
+        }
       ],
       "formula": "Computed in api.usage_summary from the daily totals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
@@ -1215,10 +1245,22 @@
       "route": "usage-summary",
       "sql_view": "api.usage_summary",
       "fields": [
-        { "name": "from_date", "meaning": "first local date of the range" },
-        { "name": "to_date", "meaning": "last local date of the range" },
-        { "name": "events", "meaning": "token-usage entries in the range" },
-        { "name": "events_without_total", "meaning": "entries whose usage block had no total" }
+        {
+          "name": "from_date",
+          "meaning": "first local date of the range"
+        },
+        {
+          "name": "to_date",
+          "meaning": "last local date of the range"
+        },
+        {
+          "name": "events",
+          "meaning": "token-usage entries in the range"
+        },
+        {
+          "name": "events_without_total",
+          "meaning": "entries whose usage block had no total"
+        }
       ],
       "formula": "Computed in api.usage_summary from the daily totals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
@@ -1234,12 +1276,30 @@
       "route": "usage-summary",
       "sql_view": "api.usage_summary",
       "fields": [
-        { "name": "from_date", "meaning": "first local date of the range" },
-        { "name": "to_date", "meaning": "last local date of the range" },
-        { "name": "cache_savings_usd", "meaning": "estimated USD saved by cache reads" },
-        { "name": "cache_read_tokens", "meaning": "tokens served from cache" },
-        { "name": "priced_models", "meaning": "models with a price in the range" },
-        { "name": "unpriced_models", "meaning": "models left out because they have no price" }
+        {
+          "name": "from_date",
+          "meaning": "first local date of the range"
+        },
+        {
+          "name": "to_date",
+          "meaning": "last local date of the range"
+        },
+        {
+          "name": "cache_savings_usd",
+          "meaning": "estimated USD saved by cache reads"
+        },
+        {
+          "name": "cache_read_tokens",
+          "meaning": "tokens served from cache"
+        },
+        {
+          "name": "priced_models",
+          "meaning": "models with a price in the range"
+        },
+        {
+          "name": "unpriced_models",
+          "meaning": "models left out because they have no price"
+        }
       ],
       "formula": "Computed in api.usage_summary: cache-read tokens times the input rate less the cache-read rate, per million, summed over priced usage and rounded to four decimals. The page does no arithmetic.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
@@ -1466,18 +1526,54 @@
       "shows": "Every agent active in the last hour, one row per agent: tool calls and tokens per minute at 5, 30 and 60 minutes, and its last activity.",
       "read": "Each row is one agent from api.agent_activity_by_agent; the 5, 30 and 60 minute values sit on that row.",
       "fields": [
-        { "name": "agent_label", "meaning": "agent name" },
-        { "name": "source", "meaning": "claude_code or codex" },
-        { "name": "agent_id", "meaning": "Synapse agent id when bound, NULL when not" },
-        { "name": "attribution_states", "meaning": "bound, reconstructed or unbound" },
-        { "name": "tool_calls_5m", "meaning": "tool calls in the 5 minute window" },
-        { "name": "tool_calls_30m", "meaning": "tool calls in the 30 minute window" },
-        { "name": "tool_calls_60m", "meaning": "tool calls in the 60 minute window" },
-        { "name": "tokens_per_minute_5m", "meaning": "tokens per minute over the 5 minute window" },
-        { "name": "tokens_per_minute_30m", "meaning": "tokens per minute over the 30 minute window" },
-        { "name": "tokens_per_minute_60m", "meaning": "tokens per minute over the 60 minute window" },
-        { "name": "last_activity_local", "meaning": "last activity in local time" },
-        { "name": "source_window_rows", "meaning": "window rows this row was pivoted from" }
+        {
+          "name": "agent_label",
+          "meaning": "agent name"
+        },
+        {
+          "name": "source",
+          "meaning": "claude_code or codex"
+        },
+        {
+          "name": "agent_id",
+          "meaning": "Synapse agent id when bound, NULL when not"
+        },
+        {
+          "name": "attribution_states",
+          "meaning": "bound, reconstructed or unbound"
+        },
+        {
+          "name": "tool_calls_5m",
+          "meaning": "tool calls in the 5 minute window"
+        },
+        {
+          "name": "tool_calls_30m",
+          "meaning": "tool calls in the 30 minute window"
+        },
+        {
+          "name": "tool_calls_60m",
+          "meaning": "tool calls in the 60 minute window"
+        },
+        {
+          "name": "tokens_per_minute_5m",
+          "meaning": "tokens per minute over the 5 minute window"
+        },
+        {
+          "name": "tokens_per_minute_30m",
+          "meaning": "tokens per minute over the 30 minute window"
+        },
+        {
+          "name": "tokens_per_minute_60m",
+          "meaning": "tokens per minute over the 60 minute window"
+        },
+        {
+          "name": "last_activity_local",
+          "meaning": "last activity in local time"
+        },
+        {
+          "name": "source_window_rows",
+          "meaning": "window rows this row was pivoted from"
+        }
       ],
       "formula": "One row per agent: the 5, 30 and 60 minute rows of api.agent_activity_windows pivoted into columns (sessions_, usage_events_, tool_calls_, tool_kinds_, total_tokens_, tokens_per_minute_ with suffix 5m, 30m, 60m) plus last_activity_local and source_window_rows. The page does no arithmetic; formulas are in the file header.",
       "filters": "None; the capture is the served response.",
@@ -1539,19 +1635,58 @@
       "shows": "Tracked tokens per project in the range, ranked, with the served clean project name.",
       "read": "Longest bar = busiest project. Each bar is one served row labelled with project_name; Unattributed and Other projects are served rows, not projects. The Unattributed row's served unattributed_note and unattributed_sources render as wells on the card and in its pop-out.",
       "fields": [
-        { "name": "project_name", "meaning": "served clean project name" },
-        { "name": "project", "meaning": "project path as served" },
-        { "name": "tracked_tokens", "meaning": "tokens in range" },
-        { "name": "events", "meaning": "usage events in range" },
-        { "name": "cost_usd", "meaning": "cost in range" },
-        { "name": "share_pct", "meaning": "served share of range tokens" },
-        { "name": "project_rank", "meaning": "served rank" },
-        { "name": "is_unattributed", "meaning": "true on the Unattributed row" },
-        { "name": "unattributed_sources", "meaning": "sources whose transcripts record no project" },
-        { "name": "unattributed_note", "meaning": "served explanation of the Unattributed row" },
-        { "name": "is_remainder", "meaning": "true on the Other projects remainder row" },
-        { "name": "projects", "meaning": "projects folded into the remainder" },
-        { "name": "top_projects", "meaning": "top count the remainder follows" }
+        {
+          "name": "project_name",
+          "meaning": "served clean project name"
+        },
+        {
+          "name": "project",
+          "meaning": "project path as served"
+        },
+        {
+          "name": "tracked_tokens",
+          "meaning": "tokens in range"
+        },
+        {
+          "name": "events",
+          "meaning": "usage events in range"
+        },
+        {
+          "name": "cost_usd",
+          "meaning": "cost in range"
+        },
+        {
+          "name": "share_pct",
+          "meaning": "served share of range tokens"
+        },
+        {
+          "name": "project_rank",
+          "meaning": "served rank"
+        },
+        {
+          "name": "is_unattributed",
+          "meaning": "true on the Unattributed row"
+        },
+        {
+          "name": "unattributed_sources",
+          "meaning": "sources whose transcripts record no project"
+        },
+        {
+          "name": "unattributed_note",
+          "meaning": "served explanation of the Unattributed row"
+        },
+        {
+          "name": "is_remainder",
+          "meaning": "true on the Other projects remainder row"
+        },
+        {
+          "name": "projects",
+          "meaning": "projects folded into the remainder"
+        },
+        {
+          "name": "top_projects",
+          "meaning": "top count the remainder follows"
+        }
       ],
       "formula": "One row per project for the range: tracked_tokens, events, cost_usd and unpriced_tracked_tokens as served, share_pct of range_tracked_tokens and project_rank computed in the view. project_name is the served clean name and project the path. An is_unattributed row carries unattributed_sources and unattributed_note; an is_remainder row folds the projects below top_projects and serves projects and top_projects. Formulas in views/usage/85_usage_range.sql.",
       "filters": "Range, sources and project from the filter bar, sent as from, to, sources and project; top comes from config/api.json.",
