@@ -1,4 +1,5 @@
 import paths from '../../../../../config/paths.json'
+import { fetchNetdataHistory } from './netdata'
 import type { AreaId, Envelope } from './types'
 
 const captures: Record<string, string[]> = paths.pages.telemetry.captures
@@ -6,6 +7,18 @@ const dataPaths: Record<string, string> = paths.pages.telemetry.data
 const fileCache = new Map<string, Promise<unknown>>()
 const requestLines = new Map<string, string>()
 const illustrativeRoutes = new Map<string, string>()
+const liveRoutesTried = new Set<string>()
+
+/**
+ * Routes with a real Netdata chart behind them. A route here is tried live first; failing that
+ * (agent unreachable, chart missing, CORS blocked), it falls through to the illustrative fixture
+ * below so the page still renders. `labels` renames Netdata's own dimension names to the reading
+ * names the page already shows for this route.
+ */
+const LIVE_ROUTES: Record<string, { context: string; labels: Record<string, string> }> = {
+  history_disk_mb_s: { context: 'disk.io', labels: { reads: 'Read', writes: 'Write' } },
+  history_network_mbps: { context: 'net', labels: { received: 'Download', sent: 'Upload' } },
+}
 
 /** One history read per metric the view holds, in the order the page draws them. */
 export const HISTORY_ROUTES = ['history_vram_mb', 'history_gpu_temp_c', 'history_power_w', 'history_cpu_percent', 'history_memory_mb', 'history_disk_mb_s', 'history_network_mbps'] as const
@@ -39,8 +52,24 @@ function fetchDocument(group: string): Promise<unknown> {
   return promise
 }
 
-/** A route's served envelope from its registered fixture, keys and values untouched. */
+/** Whether this route's last load came from a live Netdata read rather than the illustrative fixture. */
+export function isLiveRoute(routeId: string): boolean {
+  return liveRoutesTried.has(routeId)
+}
+
+/** A route's served envelope: a live Netdata read when one is registered and reachable, otherwise its fixture, keys and values untouched. */
 export async function loadRoute(routeId: string): Promise<Envelope> {
+  const live = LIVE_ROUTES[routeId]
+  if (live) {
+    try {
+      const envelope = await fetchNetdataHistory(live.context, live.labels)
+      liveRoutesTried.add(routeId)
+      return envelope
+    } catch {
+      liveRoutesTried.delete(routeId)
+      // Netdata unreachable, chart missing, or CORS blocked: fall through to the fixture below.
+    }
+  }
   const location = captures[routeId]
   if (!location) return { error: { code: 'not_configured', message: `Route ${routeId} has no configured capture` } }
   const [group, slice] = location
