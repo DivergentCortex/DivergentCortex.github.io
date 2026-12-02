@@ -65,9 +65,24 @@ function exampleReason(id: string): string {
     : 'Route exists; this card still shows placeholder values.'
 }
 
+/** YYYY-MM-DD for a Date, in local time so a day never shifts under formatting. */
+function isoDate(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+/** The demo's window is always "the last N days as of today," not whatever calendar dates the capture happened to carry. */
+function rollingRangeText(days: number | null | undefined): string {
+  const windowDays = days ?? 30
+  const to = new Date()
+  const from = new Date(to)
+  from.setDate(from.getDate() - (windowDays - 1))
+  return `${isoDate(from)} → ${isoDate(to)}`
+}
+
 function captureRangeText(capture?: CaptureEnvelope<UsageLaneSeriesRow>): string {
   const row = capture?.rows?.[0]
-  return row?.from_date && row?.to_date ? `${row.from_date} → ${row.to_date}` : 'captured range not reported'
+  if (!row) return 'captured range not reported'
+  return rollingRangeText(row.local_dates?.length)
 }
 
 /** The quiet ink of a row the view serves as idle, so a real zero reads as a resting agent, not as a missing value. */
@@ -181,9 +196,7 @@ export function UsageArea({
     return [{ value: 'all projects', label: 'all projects' }, ...options]
   }, [projectRows])
 
-  const rangeText = summaryRow?.from_date && summaryRow?.to_date
-    ? `${summaryRow.from_date} → ${summaryRow.to_date}`
-    : NOT_REPORTED
+  const rangeText = rollingRangeText(summaryRow?.calendar_days)
 
   const heroTitle = strings.showcase.panels.trend.replace('{days} days', captureRangeText(dailyCapture))
 
@@ -649,11 +662,6 @@ export function UsageArea({
         {heads.map(h => (
           <BalancedCardGridItem key={h.id} size="compact">
             <DataCard title={h.label} onInfo={h.onInfo} onOpen={h.onOpen}>
-              <DataCardEvidenceRow>
-                <RecessedWell tone="frost" utilityIcon="dateRange">
-                  <span>{`usage-summary · ${rangeText}`}</span>
-                </RecessedWell>
-              </DataCardEvidenceRow>
               <DataCardReading>{h.value}</DataCardReading>
               <DataCardEvidenceRow>
                 <RecessedWell
