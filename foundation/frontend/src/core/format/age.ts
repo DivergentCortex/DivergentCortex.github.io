@@ -23,15 +23,3 @@ export function formatAgeMinutes(minutes: number | null | undefined): string {
   if (minutes == null || Number.isNaN(Number(minutes))) return NOT_REPORTED
   return formatAge(Number(minutes) * 60)
 }
-
-/**
- * How long ago a served timestamp was, read against the clock right now.
- * For a captured instant rather than a pre-computed age: a demo fixture frozen on
- * the day it was captured would otherwise print that exact date forever.
- */
-export function formatAgeSince(iso: string | null | undefined): string {
-  if (!iso) return NOT_REPORTED
-  const then = new Date(iso).getTime()
-  if (Number.isNaN(then)) return NOT_REPORTED
-  return formatAge((Date.now() - then) / 1000)
-}
