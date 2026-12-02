@@ -39,7 +39,7 @@
     "total_tasks": 464,
     "current_work": [
       {
-        "title": "[OPERATOR] AXON TEAM, WE NEED TO BE MORE CAREFUL ABOUT WHAT THE FUCK WE'RE ADDING TO THE SYSTEM.",
+        "title": "Collector backfill after the outage",
         "status": "open",
         "task_id": 3257,
         "owner_id": null,
@@ -130,7 +130,7 @@
       }
     ],
     "display_name": "Cortex Axon",
-    "project_path": "/home/savage-henry/projects/cortex-mcp/cortex-axon",
+    "project_path": "/srv/fleet/cortex-mcp/cortex-axon",
     "resolved_pct": 51,
     "blocker_count": 5,
     "blocking_items": [
@@ -249,7 +249,7 @@
       }
     ],
     "display_name": "Career Vulture",
-    "project_path": "/home/savage-henry/projects/cortex-plugins/career-vulture",
+    "project_path": "/srv/fleet/cortex-plugins/career-vulture",
     "resolved_pct": 38,
     "blocker_count": 0,
     "blocking_items": [],
@@ -285,7 +285,7 @@
         "decision_id": 398
       },
       {
-        "summary": "Hold #3142 and #3149 at their current rework candidates. W7 and W15 are the current remediation evidence; no third blind raven run or source retry is authorized. Resume each only through the required Advisor-authored rework handoff and conf",
+        "summary": "Rework landed. Attempt counts now persist and the test covers the second retry.",
         "author_id": "career-vulture-synapse-advisor-i4-codex",
         "truncated": true,
         "created_at": "2026-11-07T08:27:25.220157-08:00",
@@ -401,7 +401,7 @@
       }
     ],
     "display_name": "Cortex Toolbox",
-    "project_path": "/home/savage-henry/projects/cortex-plugins/cortex-toolbox",
+    "project_path": "/srv/fleet/cortex-plugins/cortex-toolbox",
     "resolved_pct": 68,
     "blocker_count": 0,
     "blocking_items": [],
@@ -805,7 +805,7 @@
       }
     ],
     "display_name": "myelindrite",
-    "project_path": "/home/savage-henry/projects/cortex-plugins/myelindrite",
+    "project_path": "/srv/fleet/cortex-plugins/myelindrite",
     "resolved_pct": 51,
     "blocker_count": 0,
     "blocking_items": [],
@@ -975,7 +975,7 @@
       }
     ],
     "display_name": "Cortex Modules",
-    "project_path": "/home/savage-henry/projects/modules",
+    "project_path": "/srv/fleet/modules",
     "resolved_pct": 65,
     "blocker_count": 0,
     "blocking_items": [],
@@ -1355,7 +1355,7 @@
       }
     ],
     "display_name": "Palimpsest",
-    "project_path": "/home/savage-henry/projects/palimpsest",
+    "project_path": "/srv/fleet/palimpsest",
     "resolved_pct": 61,
     "blocker_count": 21,
     "blocking_items": [

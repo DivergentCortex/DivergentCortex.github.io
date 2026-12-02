@@ -21,11 +21,11 @@
     "source_details": "Source and limitations",
     "title": "Task efficiency",
     "status": "captured sample",
-    "route": "GET /api/synapse/agents?view=performance&project_path=/home/savage-henry/projects/cortex-plugins/myelindrite",
+    "route": "GET /api/synapse/agents?view=performance&project_path=/srv/fleet/cortex-plugins/myelindrite",
     "sql_view": "public.v_agent_performance",
     "shows": "The agent performance response supplies every figure and the first-pass rate. A dash means the response did not report the figure. The page calculates nothing.",
     "read": "Captured agent performance, not a live reading.",
-    "filters": "One row per agent_persona, project_path and model_provider. This capture is narrowed to project_path /home/savage-henry/projects/cortex-plugins/myelindrite.",
+    "filters": "One row per agent_persona, project_path and model_provider. This capture is narrowed to project_path /srv/fleet/cortex-plugins/myelindrite.",
     "formula": "first_pass_rate_pct = round(100.0 * first_pass_tasks / NULLIF(reviewed_completed_tasks, 0), 1)\navg_review_iterations = round(review_rounds_total / NULLIF(reviewed_completed_tasks, 0), 2)\navg_completion_seconds = round(completion_seconds_total / NULLIF(completion_timed_tasks, 0))::bigint\navg_completion_time = fn_humanize_seconds(avg_completion_seconds)\nobserved_runtime = fn_humanize_seconds(observed_seconds)",
     "freshness": "Captured 2026-11-21.",
     "caveats": [

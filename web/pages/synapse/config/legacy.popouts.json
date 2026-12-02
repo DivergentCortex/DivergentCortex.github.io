@@ -60,7 +60,7 @@
         "tone": "plain",
         "hasShot": true,
         "time": "2026-11-15 16:36:32",
-        "body": "How is this agent eating 1.6 million tokens for what?"
+        "body": "Index rework for the session archive"
       },
       {
         "sender": "operator",
@@ -68,7 +68,7 @@
         "kind": "message",
         "tone": "plain",
         "time": "2026-11-15 16:39:05",
-        "body": "Are you getting your notifications to get these agents compacted properly? Is this all working? I see nobody's over 60% right now, but I do see that Maestro Was right on the edge. Looks like you might have just now taken care of that."
+        "body": "Revision posted. The change is limited to the view and its index; the API contract is unchanged."
       }
     ],
     "attention": [

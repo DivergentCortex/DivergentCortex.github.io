@@ -855,7 +855,7 @@
     "rows": [
       {
         "metric": "gpu_temp_c",
-        "unit": "\u00b0C",
+        "unit": "°C",
         "sample_clocks": [
           "23:15:00",
           "23:15:30",
