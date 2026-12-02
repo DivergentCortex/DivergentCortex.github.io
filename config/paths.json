@@ -420,7 +420,8 @@
         "processes": "web/pages/telemetry/config/processes.json",
         "lab": "web/pages/telemetry/config/lab.json",
         "gpu": "web/pages/telemetry/config/gpu.json",
-        "cpu": "web/pages/telemetry/config/cpu.json"
+        "cpu": "web/pages/telemetry/config/cpu.json",
+        "disk": "web/pages/telemetry/config/disk.json"
       },
       "captures": {
         "summary": [
@@ -479,6 +480,17 @@
           "overview",
           "history_cpu_percent"
         ],
+        "disk_now": ["disk", "disk_now"],
+        "disk_space": ["disk", "disk_space"],
+        "disk_folders_root": ["disk", "disk_folders_root"],
+        "disk_folders_home": ["disk", "disk_folders_home"],
+        "disk_incidents_daily": ["disk", "disk_incidents_daily"],
+        "disk_incident_sources": ["disk", "disk_incident_sources"],
+        "history_disk_io": ["disk", "history_disk_io"],
+        "history_disk_util": ["disk", "history_disk_util"],
+        "history_disk_latency": ["disk", "history_disk_latency"],
+        "history_disk_backlog": ["disk", "history_disk_backlog"],
+        "history_disk_daily": ["disk", "history_disk_daily"],
         "history_cpu_threads": [
           "cpu",
           "history_cpu_threads"

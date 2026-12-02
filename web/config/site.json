@@ -165,6 +165,12 @@
     },
     {
       "door": "telemetry",
+      "id": "disk",
+      "title": "Disk",
+      "href": "../telemetry/?area=disk"
+    },
+    {
+      "door": "telemetry",
       "id": "thermals",
       "title": "Thermals",
       "href": "../telemetry/?area=thermals"
