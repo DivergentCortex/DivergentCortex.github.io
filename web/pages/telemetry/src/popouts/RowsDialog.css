@@ -7,3 +7,20 @@
   color: var(--cortex-panel-ink);
   font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display);
 }
+
+/* A card's expand holds a handful of readings and one chart, so it sits centred at the size of its
+   content rather than filling the window the way Foundation's full dialog does. */
+.cortex-dialog.cortex-rows-dialog {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(72rem, calc(100vw - 2 * var(--cortex-space-lg)));
+  max-height: calc(100dvh - 2 * var(--cortex-space-lg));
+}
+@media (width < 48rem) {
+  .cortex-dialog.cortex-rows-dialog {
+    width: calc(100vw - 2 * var(--cortex-space-sm));
+    max-height: calc(100dvh - 2 * var(--cortex-space-sm));
+  }
+}
