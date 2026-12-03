@@ -1,6 +1,6 @@
 /**
  * The Synapse API captures, read through the Foundation read switch. config/paths.json names the page's source
- * (`capture_source`): the route files in config/data/post_api are fetched once, before the page renders, and every
+ * (`capture_source`): the route files in the page's config folder are fetched once, before the page renders, and every
  * view is then answered from them with readViewFromFile, exactly as served. One file per route; under `views` each
  * view holds the request it was read with (`query`), the response (`response`), the same request for the other captured
  * projects (`captures`, each naming its `project_path`) and keyed reads such as `by_task_id` or `all_projects`.
@@ -18,7 +18,7 @@ import {
 } from '../../../../../foundation/frontend/src/core/data/captureSource'
 
 /** The routes the Synapse page reads. */
-export const CAPTURE_ROUTES = ['projects', 'agents', 'fleet', 'tasks', 'sessions', 'thread', 'research'] as const
+export const CAPTURE_ROUTES = ['projects', 'agents', 'fleet', 'tasks', 'sessions', 'thread', 'research', 'advisor'] as const
 export type CaptureRoute = typeof CAPTURE_ROUTES[number]
 
 type Query = Readonly<Record<string, unknown>>
