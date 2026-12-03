@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.03.1389] - demo(tasks): ids rise with creation time; #3120 verdicts and #3125 R1 come from the thread
+demo(tasks): ids rise with creation time; #3120 verdicts and #3125 R1 come from the thread
+
+Renumbered the overnight tasks so ids rise with created_at across the whole demo: #3128 -> #3147, #3127 -> #3148, #3142 -> #3149, in the thread rows, the task batches and build-tasks.mjs (captures/demo/renumber-tasks.mjs, 166 replacements). Added the thread message showing #3120's huginn 2094 and muninn 2095 PASS verdicts (rows/12-office-3120-verdicts.json); build-tasks.mjs now takes every story verdict's text and time from the thread's review.verdict messages and fails on any story verdict without one. #3125's midnight split is revision R1 (reduced scope); the submission, both verdicts and the resolution in the thread name R1. The id-order check now covers every task. Thread is 320 messages.
+
 ## [2026.12.03.1388] - demo(tasks): match template shape exactly; add normalized shape check
 demo(tasks): match template shape exactly; add normalized shape check
 
