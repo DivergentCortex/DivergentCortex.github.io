@@ -1,0 +1,73 @@
+{
+  "status": "captured",
+  "$note": "Synapse list_project_agents(project_path, only_online=true) as served on 2026-11-21 17:30 local, reduced to the fields the launcher uses. Home path replaced with ~. Response keys unchanged.",
+  "returned": 5,
+  "complete": true,
+  "agents": [
+    {
+      "agent_id": "github-demo-the-scenographer-i2-claude",
+      "status": "online",
+      "project_path": "~/projects/DivergentCortex.github.io",
+      "model_provider": "anthropic/claude",
+      "display_name": "github-demo-the-scenographer-i2-claude",
+      "role": "exhibition",
+      "seat_key": "github-demo-the-scenographer-claude",
+      "instance_no": 2,
+      "persona": "the-scenographer",
+      "activity": "working",
+      "first_tool_at": "2026-11-21T17:17:08.445218-08:00"
+    },
+    {
+      "agent_id": "github-demo-synapse-advisor-claude",
+      "status": "online",
+      "project_path": "~/projects/DivergentCortex.github.io",
+      "model_provider": "anthropic/claude",
+      "display_name": "github-demo-synapse-advisor-claude",
+      "role": "advisor",
+      "seat_key": "github-demo-synapse-advisor-claude",
+      "instance_no": 1,
+      "persona": "synapse-advisor",
+      "activity": "working",
+      "first_tool_at": "2026-11-20T17:25:35.308764-08:00"
+    },
+    {
+      "agent_id": "github-demo-the-horologist-i2-claude",
+      "status": "online",
+      "project_path": "~/projects/DivergentCortex.github.io",
+      "model_provider": "anthropic/claude",
+      "display_name": "github-demo-the-horologist-i2-claude",
+      "role": "exhibition",
+      "seat_key": "github-demo-the-horologist-claude",
+      "instance_no": 2,
+      "persona": "the-horologist",
+      "activity": "working",
+      "first_tool_at": "2026-11-21T17:18:48.184479-08:00"
+    },
+    {
+      "agent_id": "github-demo-the-scenographer-i6-codex",
+      "status": "online",
+      "project_path": "~/projects/DivergentCortex.github.io",
+      "model_provider": "openai/codex",
+      "display_name": "github-demo-the-scenographer-i6-codex",
+      "role": "exhibition",
+      "seat_key": "github-demo-the-scenographer-codex",
+      "instance_no": 6,
+      "persona": "the-scenographer",
+      "activity": "working",
+      "first_tool_at": "2026-11-21T17:18:56.113238-08:00"
+    },
+    {
+      "agent_id": "github-demo-the-horologist-i2-gemini",
+      "status": "online",
+      "project_path": "~/projects/DivergentCortex.github.io",
+      "model_provider": "google/gemini-4-neon-high",
+      "display_name": "github-demo-the-horologist-i2-gemini",
+      "role": "exhibition",
+      "seat_key": "github-demo-the-horologist-gemini",
+      "instance_no": 2,
+      "persona": "the-horologist",
+      "activity": "working",
+      "first_tool_at": null
+    }
+  ]
+}
