@@ -289,7 +289,7 @@
       "capture_source": {
         "source": "json",
         "routes": {},
-        "json": "web/pages/synapse/config/data/post_api/",
+        "json": "web/pages/synapse/config/",
         "scenario": null,
         "api": "/api/synapse"
       },
