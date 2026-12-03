@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.03.1391] - demo(synapse): demo projects.json; served-format mismatch found
+demo(synapse): demo projects.json; served-format mismatch found
+
+Added captures/demo/build-projects.mjs, which builds projects.json for the four demo projects from the built demo tasks and thread, and served it at web/pages/synapse/config/projects.json (original backed up by Axon). The page now lists only the demo projects, but the story tasks and thread still do not render: the served tasks.json and thread.json use a views envelope ({route, capture, views: {<view>: {query, response, captures}}}, 19 views for tasks), while the demo files were built to the flat capture-template structure. The demo tasks.json and thread.json copied earlier are in the wrong format for the page.
+
+## [2026.12.03.1390] - demo(synapse): serve the demo tasks and thread files
+demo(synapse): serve the demo tasks and thread files
+
+Copied captures/demo/tasks.json to web/pages/synapse/config/tasks.json and captures/demo/messages.json to web/pages/synapse/config/thread.json at the operator's request. The previous captured files are backed up by Axon. The page bundle was not rebuilt: reboot.sh is refused by Axon script policy (it sources shell modules), so the rebuild is left to the operator. The other Synapse config files (projects, agents, sessions, fleet) still hold the real captures.
+
 ## [2026.12.03.1389] - demo(tasks): ids rise with creation time; #3120 verdicts and #3125 R1 come from the thread
 demo(tasks): ids rise with creation time; #3120 verdicts and #3125 R1 come from the thread
 
