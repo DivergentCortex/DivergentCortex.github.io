@@ -1,5 +1,35 @@
 # Changelog
 
+## [2026.12.03.1386] - Demo Synapse thread: deeper history and overnight replies
+Demo Synapse thread: deeper history and overnight replies
+
+Rewrote the bodies in captures/demo/rows/00-earlier-history.json, 06-overnight-threads.json and 11-overnight-office-threat.json, with keys, times and reply links unchanged. Status posts and answers now carry the commands, file paths, counts and reasoning; short acknowledgements stay short. Review result after the rebuild: 319 messages, 299 replies, 0 dangling, every story checkpoint present, average body 469 characters.
+
+## [2026.12.03.1385] - Demo Synapse thread: deeper evening, morning and myelindrite posts
+Demo Synapse thread: deeper evening, morning and myelindrite posts
+
+Rewrote the bodies in captures/demo/rows/01-evening-directives.json, 05-morning-recap.json and 08-myel-evening.json, with keys, times and reply links unchanged. The morning recap now lists every pilot machine by name, the time each pilot answer takes to put into effect, and the axon numbers. The 31-of-48 checkpoint now says the 17 unchecked machines include WS-FIN-014 itself, and the morning DP post carries the updated content count (1,415 files).
+
+## [2026.12.03.1384] - Demo Synapse thread: late-evening, after-midnight and early-morning posts at full depth
+Demo Synapse thread: late-evening, after-midnight and early-morning posts at full depth
+
+Rewrote the bodies in captures/demo/rows/02-late-evening.json, 03-after-midnight.json and 04-early-morning.json. Keys, times, senders and reply links are unchanged. Status posts, review verdicts, decisions and handoffs now carry the files, commands, results and numbers, and what is next or blocking. Fixed one reply key typo and made the three machines that woke at the patch window and went back to sleep stay unchecked, so the sweep count stays at 31 of 48.
+
+## [2026.12.03.1383] - Demo Synapse thread: advisor-run myelindrite thread and 55 more overnight replies
+Demo Synapse thread: advisor-run myelindrite thread and 55 more overnight replies
+
+Added captures/demo/rows/08-myel-evening.json and 09-myel-night.json: the advisor's fleet coordination posted in the myelindrite thread (acknowledging the three directives, routing and splitting the malware ticket, the pilot hold, the 21:30 fleet check, the nudge and split of powershell-7-expert, settling the axon reviewer split, forwarding the macro finding, the queued mail search starting when a Gemini seat freed, and the axon handoff), with the seats replying there. Added 10-overnight-axon.json and 11-overnight-office-threat.json with overnight replies across the three projects. One reply was repointed so no message answers a later one.
+
+## [2026.12.03.1382] - Demo Synapse thread: overnight replies, advisor-home rows and shape fixes
+Demo Synapse thread: overnight replies, advisor-home rows and shape fixes
+
+Added captures/demo/rows/06-overnight-threads.json (41 overnight replies) and 07-advisor-home.json (provider-cap queue records and the advisor's morning orders). Attached the detection export to the first evening directive. Moved the axon handoff line to 80% so it matches the 81% handoff. The build script now writes topics continuation as an object, as the template does. Result: 228 messages, 208 replies, 0 dangling replies, every story checkpoint present.
+
+## [2026.12.03.1381] - Demo Synapse thread: row batches and build script under captures/demo
+Demo Synapse thread: row batches and build script under captures/demo
+
+Added captures/demo/build-messages.mjs, which reads the conversation batches in captures/demo/rows/*.json and writes captures/demo/messages.json in the structure of captures/templates/messages.template.json. The script assigns message ids and reply links and works out recipient and read state, counts, copy projections, topics, transcripts and the per-project maps from the rows. Added the row batches covering the made-up away-and-back night (Dec 1 history, evening directives, late evening, after midnight, early morning, morning recap). Working files only; nothing served changes.
+
 ## [2026.12.02.1380] - Separate the CPU detail views
 
 The CPU dialog opens to the history chart and latest total. Readings, threads and processes each have their own view, with the selector above the scrolling body.
