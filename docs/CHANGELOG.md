@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.03.1388] - demo(tasks): match template shape exactly; add normalized shape check
+demo(tasks): match template shape exactly; add normalized shape check
+
+build-tasks.mjs now serves list continuations as objects, stage_executor_presentation as a string, and Axon evidence one revision per page with a continuation, as the template does. Added captures/demo/shape-check-normalized.mjs, which folds task-id and view-name keys so only real structural differences are reported (0 in the data). Fixed a duplicate review id in the threat history batch, and the builder now refuses duplicate review ids.
+
+## [2026.12.03.1387] - demo(tasks): build the demo Synapse tasks file from batches
+demo(tasks): build the demo Synapse tasks file from batches
+
+Adds captures/demo/build-tasks.mjs, which assembles captures/demo/tasks.json from task batches in captures/demo/tasks/*.json (20 story tasks matching the demo thread, 46 history tasks from Nov 10). It derives ids, ledgers, Axon operations, every list and view, attention, filter options and capture, then runs consistency checks. Also adds small read-only helpers for inspecting the template (inspect-template.mjs, survey-template.mjs, extract-task-mentions.mjs). Everything is under captures/; no served file changed.
+
 ## [2026.12.03.1386] - Demo Synapse thread: deeper history and overnight replies
 Demo Synapse thread: deeper history and overnight replies
 
