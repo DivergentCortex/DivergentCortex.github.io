@@ -26,7 +26,7 @@ test('every card has a complete help entry', () => {
 })
 
 test('the example launcher response is marked example and names only configured projects', () => {
-  const example = read('config/data/example/launcher.json')
+  const example = read('config/launcher.json')
   const projects = read('config/projects.json')
   assert.equal(example.status, 'example')
   for (const row of example.launcher.projects) assert.ok(row.project_slug in projects, row.project_slug)
@@ -35,7 +35,7 @@ test('the example launcher response is marked example and names only configured 
 })
 
 test('the advisor is never offered as a specialist', () => {
-  const example = read('config/data/example/launcher.json')
+  const example = read('config/launcher.json')
   const advisor = example.launcher.fleet_advisor_key
   for (const plan of Object.values(example.plans)) {
     assert.ok(!plan.agent_choices.some(choice => choice.agent_choice === advisor))
@@ -50,7 +50,7 @@ test('page source holds no colour literals', () => {
 })
 
 test('every plan supplies precomputed instruction total and warning fields with valid provider defaults', () => {
-  const example = read('config/data/example/launcher.json')
+  const example = read('config/launcher.json')
   for (const [name, plan] of [['advisor_plan', example.advisor_plan], ...Object.entries(example.plans)]) {
     assert.equal(typeof plan.prompt_total_size, 'string', `${name}.prompt_total_size`)
     assert.ok(plan.prompt_total_size.length > 0, `${name}.prompt_total_size non-empty`)
@@ -66,7 +66,7 @@ test('every plan supplies precomputed instruction total and warning fields with 
 })
 
 test('project rows keep the configuration keys, runs carry their display words, and load failures reach the logger', () => {
-  const example = read('config/data/example/launcher.json')
+  const example = read('config/launcher.json')
   const projects = read('config/projects.json')
   for (const row of example.launcher.projects) {
     const cfg = projects[row.project_slug]
