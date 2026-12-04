@@ -70,26 +70,26 @@ var t = 0, { configureLogging: n, reportLogFailure: r, configuredContext: i, con
 		}
 	},
 	inSinkScope: () => t > 0
-}), s = "[REDACTED]", c = /* @__PURE__ */ RegExp("(?:gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN[ A-Z]*PRIVATE KEY(?:-----[^-]{0,4096})?|Bearer\\s+[A-Za-z0-9._~+/-]{20,})", "g"), l = "[a-zA-Z][a-zA-Z0-9+.\\-]{0,31}://", u = RegExp("(" + l + ")([^/\\s:@]+):([^/\\s@]+)@", "g"), d = RegExp("(" + l + ")([^/\\s:@]{20,})@", "g");
-function f(e) {
-	return e.replace(u, (e, t, n) => `${t}${n}:${s}@`).replace(d, (e, t) => `${t}${s}@`).replace(c, s);
+}), s = "[REDACTED]", c = /* @__PURE__ */ RegExp("(?:gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN[ A-Z]*PRIVATE KEY(?:-----[^-]{0,4096})?|Bearer\\s+[A-Za-z0-9._~+/-]{20,})", "g"), l = "[a-zA-Z][a-zA-Z0-9+.\\-]{0,31}://", u = RegExp("(" + l + ")([^/\\s:@]+):([^/\\s@]+)@", "g"), d = RegExp("(" + l + ")([^/\\s:@]{20,})@", "g"), f = /* @__PURE__ */ RegExp("(password|passwd|pwd|secret|token|api_key)(\\s*=\\s*)(?:'(?:\\\\[^\\n]|[^'\\\\])*'?|\"(?:\\\\[^\\n]|[^\"\\\\])*\"?|[^\\s'\"]+)", "gi");
+function p(e) {
+	return e.replace(u, (e, t, n) => `${t}${n}:${s}@`).replace(d, (e, t) => `${t}${s}@`).replace(f, (e, t, n) => `${t}${n}${s}`).replace(c, s);
 }
-var p = "[unserializable]";
-function m(e) {
+var m = "[unserializable]";
+function h(e) {
 	try {
-		return JSON.parse(JSON.stringify(e, (e, t) => typeof t == "string" ? f(t) : typeof t == "bigint" ? f(t.toString()) : t));
+		return JSON.parse(JSON.stringify(e, (e, t) => typeof t == "string" ? p(t) : typeof t == "bigint" ? p(t.toString()) : t));
 	} catch {
-		return p;
+		return m;
 	}
 }
-var h = /^\s*at\s+(?:(.+?)\s+\()?(?:.*?):(\d+):\d+\)?\s*$/, g = /^(.*?)@.*?:(\d+):\d+\s*$/;
-function _(e) {
-	let t = h.exec(e);
+var g = /^\s*at\s+(?:(.+?)\s+\()?(?:.*?):(\d+):\d+\)?\s*$/, _ = /^(.*?)@.*?:(\d+):\d+\s*$/;
+function v(e) {
+	let t = g.exec(e);
 	if (t) return {
 		func: (t[1] || "anonymous").trim(),
 		line: parseInt(t[2], 10) || 0
 	};
-	let n = g.exec(e);
+	let n = _.exec(e);
 	return n ? {
 		func: (n[1] || "anonymous").trim(),
 		line: parseInt(n[2], 10) || 0
@@ -98,18 +98,18 @@ function _(e) {
 		line: 0
 	};
 }
-function v(e) {
+function y(e) {
 	let t = (/* @__PURE__ */ Error()).stack;
 	if (!t) return {
 		func: "Unknown",
 		line: 0
 	};
 	let n = t.split("\n").filter((e) => e.trim() !== "");
-	return n.length > 0 && !/^\s*at\s/.test(n[0]) && !n[0].includes("@") && n.shift(), _(n[3 + e] ?? n[n.length - 1] ?? "");
+	return n.length > 0 && !/^\s*at\s/.test(n[0]) && !n[0].includes("@") && n.shift(), v(n[3 + e] ?? n[n.length - 1] ?? "");
 }
-function y(e, t, n) {
+function b(e, t, n) {
 	try {
-		let r = f(String(e)), { func: a, line: s } = v(n.depth ?? 0), c = n.context || i() || "browser";
+		let r = p(String(e)), { func: a, line: s } = y(n.depth ?? 0), c = n.context || i() || "browser";
 		o(Object.freeze({
 			message: r,
 			level: t,
@@ -124,11 +124,11 @@ function y(e, t, n) {
 		r("record delivery");
 	}
 }
-function b(e, t = "info", n = {}) {
-	y(e, t, n);
+function x(e, t = "info", n = {}) {
+	b(e, t, n);
 }
 // ../../../../modules/ts/tslogger/dist/levels.js
-var x = {
+var S = {
 	info: "info",
 	success: "success",
 	warning: "warning",
@@ -139,19 +139,19 @@ var x = {
 	emergency: "error",
 	alert: "error",
 	critical: "error"
-}, S = {
+}, C = {
 	debug: 10,
 	verbose: 15,
 	info: 20,
 	success: 25,
 	warning: 30,
 	error: 40
-}, C = [
+}, w = [
 	"debug",
 	"verbose",
 	"info"
-], w = 1e3, T = 6e4;
-function E(e, t) {
+], T = 1e3, E = 6e4;
+function D(e, t) {
 	let n = globalThis;
 	return n.navigator?.sendBeacon && n.Blob && n.navigator.sendBeacon(e, new n.Blob([t], { type: "application/json" })) ? !0 : n.fetch ? (n.fetch(e, {
 		method: "POST",
@@ -160,12 +160,12 @@ function E(e, t) {
 		body: t
 	}).catch(() => r("beacon fetch")), !0) : !1;
 }
-function D(e) {
-	if (e === void 0) return S.info;
-	if (!C.includes(e)) throw RangeError("Unknown sink log level.");
-	return S[e];
+function O(e) {
+	if (e === void 0) return C.info;
+	if (!w.includes(e)) throw RangeError("Unknown sink log level.");
+	return C[e];
 }
-function O(e, t) {
+function k(e, t) {
 	let n = {
 		level: t,
 		context: e.context,
@@ -173,26 +173,26 @@ function O(e, t) {
 		source: e.source,
 		line: e.line,
 		target: e.target,
-		message: e.message.slice(0, w)
+		message: e.message.slice(0, T)
 	};
 	if (e.data) {
 		let t = JSON.stringify({
 			...n,
-			data: m(e.data)
+			data: h(e.data)
 		});
-		if (t.length <= T) return t;
+		if (t.length <= E) return t;
 	}
 	return JSON.stringify(n);
 }
-function k(e) {
+function A(e) {
 	if (typeof e.endpoint != "string" || !e.endpoint) throw TypeError("endpoint must be a non-empty string.");
-	let t = D(e.level), n = e.transport ?? E;
+	let t = O(e.level), n = e.transport ?? D;
 	return (i) => {
-		let a = x[i.level];
-		S[a] < t || n(e.endpoint, O(i, a)) === !1 && r("beacon transport");
+		let a = S[i.level];
+		C[a] < t || n(e.endpoint, k(i, a)) === !1 && r("beacon transport");
 	};
 }
-var A = {
+var j = {
 	info: "info",
 	success: "info",
 	warning: "warn",
@@ -200,18 +200,18 @@ var A = {
 	verbose: "debug",
 	debug: "debug"
 };
-function j() {
+function M() {
 	return (e) => {
-		let t = x[e.level];
-		console[A[t]](`[${e.component}] ${t.toUpperCase()}: ${e.message}`);
+		let t = S[e.level];
+		console[j[t]](`[${e.component}] ${t.toUpperCase()}: ${e.message}`);
 	};
 }
-function M(e) {
-	let t = [k({
+function N(e) {
+	let t = [A({
 		endpoint: e.endpoint,
 		level: e.level
 	})];
-	e.console && t.push(j());
+	e.console && t.push(M());
 	let r = e.context || "browser";
 	n({
 		context: () => r,
@@ -219,7 +219,7 @@ function M(e) {
 	});
 }
 // ../../../../modules/ts/tslogger/dist/browser-errors.js
-function N(e) {
+function P(e) {
 	if (typeof e == "object" && e && "message" in e) {
 		let t = e;
 		return {
@@ -233,41 +233,41 @@ function N(e) {
 		message: String(e)
 	};
 }
-function P(e, t = {}) {
-	let n = N(e), r = {
+function F(e, t = {}) {
+	let n = P(e), r = {
 		...t.data,
 		error_name: n.name
 	};
-	n.stack && (r.stack = f(n.stack)), t.componentStack && (r.component_stack = f(t.componentStack)), y(`${n.name}: ${n.message}`, t.level ?? "error", {
+	n.stack && (r.stack = p(n.stack)), t.componentStack && (r.component_stack = p(t.componentStack)), b(`${n.name}: ${n.message}`, t.level ?? "error", {
 		component: t.source ?? "browser",
 		target: t.target,
 		data: r
 	});
 }
-var F = /* @__PURE__ */ new WeakMap();
-function I(e = globalThis) {
-	let t = F.get(e);
+var I = /* @__PURE__ */ new WeakMap();
+function L(e = globalThis) {
+	let t = I.get(e);
 	if (t) return t;
 	let n = (e) => {
-		P(e.error ?? e.message ?? "Script error", {
+		F(e.error ?? e.message ?? "Script error", {
 			source: "window.onerror",
 			data: {
-				filename: typeof e.filename == "string" ? f(e.filename) : void 0,
+				filename: typeof e.filename == "string" ? p(e.filename) : void 0,
 				lineno: e.lineno,
 				colno: e.colno
 			}
 		});
 	}, r = (e) => {
-		P(e.reason ?? "Unhandled promise rejection", { source: "window.unhandledrejection" });
+		F(e.reason ?? "Unhandled promise rejection", { source: "window.unhandledrejection" });
 	};
 	e.addEventListener("error", n), e.addEventListener("unhandledrejection", r);
 	let i = () => {
-		e.removeEventListener("error", n), e.removeEventListener("unhandledrejection", r), F.delete(e);
+		e.removeEventListener("error", n), e.removeEventListener("unhandledrejection", r), I.delete(e);
 	};
-	return F.set(e, i), i;
+	return I.set(e, i), i;
 }
-var L = {
+var R = {
 	endpoint: "/api/client-log",
 	context: "myelindrite.page"
 };
-export { b as a, M as i, I as n, P as r, L as t };
+export { x as a, N as i, L as n, F as r, R as t };
