@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.12.03.1392] - Added captures/demo/build-served-tasks.mjs, which writes the demo tasks file in the served layout (route, capture, and 19 views with per-project captures, by_status, by_agent_id and by_task_id maps). Served tasks.json is now the demo build. The real thread.json was restored from its backup. Added three read-only helpers: summarize-served, summarize-flat and probe-json.
+Added captures/demo/build-served-tasks.mjs, which writes the demo tasks file in the served layout (route, capture, and 19 views with per-project captures, by_status, by_agent_id and by_task_id maps). Served tasks.json is now the demo build. The real thread.json was restored from its backup. Added three read-only helpers: summarize-served, summarize-flat and probe-json.
+
 ## [2026.12.03.1391] - demo(synapse): demo projects.json; served-format mismatch found
 demo(synapse): demo projects.json; served-format mismatch found
 
