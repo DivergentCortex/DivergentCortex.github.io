@@ -1,0 +1,141 @@
+[
+{
+  "id": 3140, "p": "threat", "lane": "incident", "pri": 10, "status": "reviewing", "exec": "huginn",
+  "title": "Investigate malware detection on WS-FIN-014 and confirm containment",
+  "owner": "sec", "creator": "sys", "created": "2026-12-02 17:15:40", "claimed": "2026-12-02 17:21:14",
+  "rev": [
+    { "kind": "initial", "by": "sys", "artifact": "evidence/3140/",
+      "desc": "Created from service desk ticket SD-4412, assigned for investigation: confirm the threat is contained and under control.\nDetection DET-77031, severity high, verdict 'blocked'. Host WS-FIN-014 (finance). Endpoint protection detected an unsigned scheduled task launching encoded PowerShell that attempted to contact an unknown external host; it killed the process at 16:42 and network-contained the host at 16:44 (management channel only).\nASSIGNMENT FROM THE TICKET: investigate, confirm containment and establish scope." },
+    { "kind": "scope", "at": "2026-12-02 17:44:20", "by": "adv", "artifact": "evidence/3140/; findings/3140-interim.md",
+      "desc": "Scope after the indicators (17:39) and the split. #3140 keeps the root cause and the finding that the malware did or did not spread; the work around it is split out: #3141 VLAN sweep of 10.40.12.0/23 (48 workstations), #3143 mail search for the delivery message (queued for a Gemini slot), #3144 reimage and release of WS-FIN-014 after the sweep and this review, #3145 close-out report for SD-4412.\nINDICATORS: `C:\\Users\\Public\\Libraries\\syncsvc.ps1` SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64; scheduled task `\\UpdaterTasks\\OfficeSyncCheck` (unsigned action, every 30 min as the logged-on user, registered 16:41:52); `powershell.exe -NoP -W Hidden -EncodedCommand ...`; external host 198.51.100.44:8443.\nRULES: WS-FIN-014 stays contained and is not reimaged until the sweep and this review allow; no remediation tonight; questions to the advisor, not the operator.\nDONE MEANS: a reviewed finding stating what happened, how it arrived, and whether it spread, with every claim traceable to evidence, and its coverage stated in the conclusion line." }
+  ],
+  "work": [
+    { "at": "2026-12-02 17:39:47", "by": "sec", "rev": 0, "artifact": "evidence/3140/indicators.md",
+      "summary": "Indicators from DET-77031 and the quarantined artifacts: file C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0...2f64); scheduled task \\UpdaterTasks\\OfficeSyncCheck, unsigned, every 30 min as the logged-on user, registered 16:41:52 by the user's own account; command line powershell.exe -NoP -W Hidden -EncodedCommand (decodes to a download-and-run); external host 198.51.100.44:8443, literal IP, no reverse DNS, first seen on the proxy today. Timeline: registered 16:41:52, first run 16:42:03 killed; proxy shows the attempt blocked with 0 bytes returned. Containment confirmed active at 17:35.",
+      "tests": "Console queries: process tree 16:41-16:45, task XML export, proxy log lookup for 198.51.100.44; containment state read from the console at 17:35." },
+    { "at": "2026-12-02 18:52:36", "by": "sec", "rev": 1, "artifact": "evidence/3140/WS-FIN-014-triage.zip",
+      "summary": "Triage package collected at 18:49 under containment, before any reimage could destroy it: Security, System, PowerShell Operational and Task Scheduler logs (7 days), the OfficeSyncCheck task XML, prefetch for powershell.exe and WINWORD.EXE, the AmCache hive, the user's recent files list and the quarantined syncsvc.ps1. evidence/3140/WS-FIN-014-triage.zip, 184 MB. Script block logging captured the decoded script in event 4104.",
+      "tests": "SHA-256 of the triage package recorded on the task; archive listing verified against the collection manifest." },
+    { "at": "2026-12-02 22:40:11", "by": "sec", "rev": 1, "artifact": "evidence/3140/payload-analysis.md",
+      "summary": "Spread checks: proxy logs for 14 days show 198.51.100.44 exactly once (WS-FIN-014 at 16:42:03, blocked, 0 bytes); perimeter firewall has no direct 8443 rule for workstations and its deny log shows the same single attempt; the user is a standard user with no local admin anywhere; DCs show zero 4624 type 3 or 10 and zero 4625 from WS-FIN-014 since 16:00; SMB/WinRM only to FS-02 and PRN-01, both before 16:41, both clean on hash, task and new files. Payload from event 4104: downloads https://198.51.100.44:8443/s/upd.bin to %TEMP% and runs it with rundll32; the download was blocked, so nothing beyond the first stage ran. upd.bin deliberately not fetched.",
+      "tests": "Proxy and firewall queries 14 days; directory group membership and console local-group inventory; DC security log queries; live queries on FS-02 and PRN-01; AmCache and process tree for rundll32 children: none." },
+    { "at": "2026-12-03 00:31:47", "by": "sec", "rev": 1, "artifact": "samples/3140/Q4_Invoice_Adjustments.docm.zip",
+      "summary": "Retrieved the single delivery message from the WS-FIN-014 mail cache under containment (about 2h 40m at the management channel rate; scope approved by the advisor at 19:12: one message by received time and sender, nothing else listed or opened). Received 16:38:20 from accounts@invoice-portal-billing.example (external, first contact, sender domain registered 6 days ago, SPF and DKIM pass), subject 'Q4 invoice adjustments - action required'. Attachment Q4_Invoice_Adjustments.docm, 184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35. Stored as samples/3140/Q4_Invoice_Adjustments.docm.zip.",
+      "tests": "Message-id <7f3a9c21.4410@invoice-portal-billing.example>; attachment hash computed on the retrieved file." },
+    { "at": "2026-12-03 01:31:51", "by": "sec", "rev": 1, "artifact": "evidence/3140/sandbox-report.md",
+      "summary": "Delivery vector confirmed. Isolated VM, production Office build, default macro settings, internet zone mark kept, scripted Enable Content click: nothing happens until Enable Content; then the VBA AutoOpen macro decodes a base64 blob from a document variable, writes C:\\Users\\Public\\Libraries\\syncsvc.ps1 byte-identical to the file on WS-FIN-014, registers \\UpdaterTasks\\OfficeSyncCheck and starts it once; the script tries https://198.51.100.44:8443/s/upd.bin. No other payload, no credential access, no discovery. Forwarded to office-2026 as #3148.",
+      "tests": "Procmon and script block logging captured; VM snapshot kept for review; syncsvc.ps1 hash from the sandbox equals 4e7a19c0...2f64." },
+    { "at": "2026-12-03 03:10:02", "by": "sec", "rev": 1, "artifact": "findings/3140-interim.md; findings/3140-evidence-index.csv",
+      "summary": "Interim finding submitted. Conclusion line: 'No evidence of spread beyond WS-FIN-014. Basis: payload stage 1 blocked before stage 2 arrived; no egress to the host from any other machine (proxy and firewall, 14 days); no remote logons or admin rights from WS-FIN-014; 23 of 24 checked VLAN machines clean and 1 under second look; 24 not yet checked. The conclusion will be restated when the sweep completes.' (coverage stated in the line itself at the advisor's request, 03:18).",
+      "tests": "Evidence index: each claim mapped to its source (triage package hash, event 4104 ids, proxy and firewall query ids, sweep sheet rows, sandbox report)." },
+    { "at": "2026-12-03 05:04:20", "by": "sec", "rev": 1, "artifact": "findings/3140-interim.md",
+      "summary": "Addendum from #3143 added before review: the message reached 4 mailboxes at 16:38:20-16:38:24; opened only on WS-FIN-014; 3 copies purged unopened (purge job 7781, 3 of 3); sender domain blocked at the gateway; no other message from it in 7 days.",
+      "tests": "Gateway query ids and purge job 7781 added to the evidence index." }
+  ],
+  "xfer": [ { "at": "2026-12-02 17:16:58", "to": "sec", "by": "adv", "note": "SD-4412 routed to threat-analysis-security-engineer-i1-gemini (second Gemini slot, launched 17:02). Indicators first, then the sweep plan, then the delivery vector." } ],
+  "hist": [
+    ["2026-12-02 17:21:14", "in_progress", "sec", "Claimed; pulling the detection artifacts. Duplicate SD-4419 (#3146) merged into this task at 19:06."],
+    ["2026-12-03 03:10:40", "review", "sec", "Interim finding R1 submitted; investigation continues under #3141, #3149, #3143."],
+    ["2026-12-03 06:45:12", "reviewing", "sys", "Review 2117 started by huginn, with the #3143 addendum. Queue after this: #3149, then #3112 R1."]
+  ]
+},
+{
+  "id": 3141, "p": "threat", "lane": "incident", "pri": 10, "status": "in_progress",
+  "title": "Sweep finance/HR VLAN for WS-FIN-014 indicators",
+  "owner": "sec", "creator": "adv", "created": "2026-12-02 17:44:58", "claimed": "2026-12-02 17:58:09",
+  "rev": [ { "kind": "initial", "by": "adv", "artifact": "sweep/vlan-10.40.12.csv",
+    "desc": "Split from #3140. Precautionary sweep of the 48 workstations on 10.40.12.0/23 (WS-FIN-001..030, WS-HR-001..018) for the #3140 indicators: (a) scheduled task path under `\\UpdaterTasks\\` created after 16:00; (b) SHA-256 4e7a19c0...2f64 on any fixed disk; (c) network events to 198.51.100.44 in 14 days; (d) 4624 type 3 and type 10 logons sourced from WS-FIN-014 in 7 days.\nSTATUSES, exactly these: not checked, clean, needs a second look, contained, offline. Nothing is 'probably clean'.\nRECORD: `sweep/vlan-10.40.12.csv`, one row per machine with status, time and console query ids; a checkpoint on this task at each batch or at least every two hours, naming the machines. The 6 Office pilot machines on the VLAN (WS-FIN-003, -008, -011, -021, WS-HR-002, -007) are tagged `pilot=1` and reported on a separate line, because the #3126 pilot decision rests on them." } ],
+  "work": [
+    { "at": "2026-12-02 19:30:18", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 6/48: clean WS-FIN-001, -002, -005, -006, WS-HR-001, -004 (all four checks negative). 11 more online machines queued (4 in parallel, about 25 minutes per batch); 30 powered off since the 17:30 shutdown policy, checked as they wake for the 02:00 patch window. Pilot machines: none checked, all 6 powered off. WS-FIN-014 contained.",
+      "tests": "Console live query ids recorded per row in sweep/vlan-10.40.12.csv." },
+    { "at": "2026-12-02 20:58:22", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 12/48, all clean: new WS-FIN-009, -010, -017, WS-HR-005, -010, -012. WS-HR-007 (pilot) last checked in 2026-11-23 17:12, user on leave until Monday: not on the network at 16:41, so no network path from WS-FIN-014. Advisor ruled at 21:04: do not wake it; marked offline with console rule SWEEP-3141-ON-CHECKIN to run the four checks on first check-in and alert this task. Counts as not cleared for the pilot.",
+      "tests": "Console last-seen record for WS-HR-007; check-in rule created and verified armed." },
+    { "at": "2026-12-02 23:40:12", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 18/48, all clean: new WS-FIN-012, -016, -024, WS-HR-008, -011, -015. Online queue empty: every machine powered on tonight is checked. Remaining 28 unchecked (powered off), WS-HR-007 offline, WS-FIN-014 contained. Queue armed for the 02:00 patch window. Also checked FS-02 and PRN-01 as additional hosts: clean.",
+      "tests": "Sweep sheet rows with query ids; FS-02 and PRN-01 rows marked 'additional, clean'." },
+    { "at": "2026-12-03 02:15:06", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 24/48: 23 clean (new WS-FIN-003, -004, -007, -008, -011), WS-FIN-021 needs a second look: unsigned task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe; not the malware hash, no traffic to 198.51.100.44, no logons from WS-FIN-014, but the name is too close to dismiss: opened #3149. Pilot: WS-FIN-003, -008, -011 clean; WS-FIN-021 second look; WS-HR-002 not checked; WS-HR-007 offline. WS-FIN-018, -022, -026 powered down after patching before the hash search reached them: not checked.",
+      "tests": "Four live queries per host; WS-FIN-021 task XML and file hash exported to #3149." },
+    { "at": "2026-12-03 04:50:31", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 27/48: 26 clean (new WS-FIN-015, WS-FIN-019, WS-HR-003), WS-FIN-021 under #3149. WS-FIN-019 and WS-HR-003 are two of the other mail recipients from #3143; both clean. No hit on any indicator anywhere on the VLAN so far. Patch window ended; the rest come in with morning logons from about 07:30.",
+      "tests": "Sweep sheet rows with query ids." },
+    { "at": "2026-12-03 05:40:18", "by": "sec", "rev": 0, "artifact": "sweep/vlan-10.40.12.csv",
+      "summary": "Checkpoint 31 of 48 checked: 29 clean, 1 needs a second look (WS-FIN-021, #3149 in review), 1 offline (WS-HR-007, check-in rule armed). 17 not checked: 16 powered off overnight (including pilot WS-HR-002) plus WS-FIN-014 itself, status contained and excluded as the source. Breakdown put at the top of the sweep sheet. Pilot: 3 cleared (WS-FIN-003, -008, -011), 1 cleared pending review (WS-FIN-021), 2 not cleared (WS-HR-002, WS-HR-007).",
+      "tests": "Counts recomputed from sweep/vlan-10.40.12.csv: 29 + 1 + 1 + 16 + 1 = 48." }
+  ],
+  "xfer": [ { "at": "2026-12-02 17:44:58", "to": "sec", "by": "adv", "note": "Split from #3140; the sweep is the critical path tonight because the pilot decision and the operator's question both depend on it." } ],
+  "hist": [ ["2026-12-02 17:58:09", "in_progress", "sec", "Claimed; method and statuses approved by the advisor at 18:01."] ]
+},
+{
+  "id": 3149, "p": "threat", "lane": "incident", "pri": 9, "status": "review",
+  "title": "Second look: PrintSyncCheck scheduled task on WS-FIN-021",
+  "owner": "sec", "creator": "sec", "created": "2026-12-03 02:16:30", "claimed": "2026-12-03 02:16:30",
+  "rev": [ { "kind": "initial", "by": "sec", "artifact": "findings/3149-printsynccheck.md",
+    "desc": "Created from #3141. WS-FIN-021 (accounts payable, Office pilot machine) has an unsigned scheduled task `\\UpdaterTasks\\PrintSyncCheck`, same folder and naming pattern as the malicious `\\UpdaterTasks\\OfficeSyncCheck`, launching `C:\\Program Files\\PrintBridge\\spool_helper.exe`. Not the malware hash, no traffic to 198.51.100.44, no logons from WS-FIN-014.\nCONFIRM either way: registration date and author, file version info, installer record, fleet prevalence (task and hash against the software inventory for the PrintBridge label driver), behavior. Not contained on name similarity alone (agreed with the advisor at 02:19). The machine's sweep status stays 'needs a second look' until this is reviewed." } ],
+  "work": [
+    { "at": "2026-12-03 02:28:31", "by": "sec", "rev": 0, "artifact": "findings/3149-printsynccheck.md",
+      "summary": "Task registered 2025-10-02 09:14, 14 months ago, by the software deployment service account, not a user. spool_helper.exe sits in the PrintBridge label printer driver's install directory; WS-FIN-021 has a label printer attached. \\UpdaterTasks\\ is shared by four other vendor updaters on that machine, so the attacker chose a folder name legitimate software already uses. Last run 01:00 today, exit 0, network only to the print server. No containment needed.",
+      "tests": "Task XML RegistrationInfo; directory listing of the install path; task run history." },
+    { "at": "2026-12-03 05:44:37", "by": "sec", "rev": 0, "artifact": "findings/3149-printsynccheck.md; findings/3149-prevalence.csv",
+      "summary": "Confirmation packet: version info 'PrintBridge Spooler Helper 4.2.1' (installer signed, helper unsigned as the vendor's 4.2 release notes acknowledge); installer record 'PrintBridge Label Driver 4.2' deployed 2025-10-02 by the software deployment service, same day and minute as the task; fleet prevalence: same task and identical hash on 37 machines across 4 subnets, every one with the driver, none without; behavior: network only to PRN-01, no children beyond spoolsv.exe interaction, last 30 runs exit 0. Conclusion: legitimate printer utility; proposed status for WS-FIN-021: clean, pending review.",
+      "tests": "Fleet prevalence query (about 40 minutes across the estate) joined against software inventory: 37 of 37 with driver, 0 without." }
+  ],
+  "xfer": [ { "at": "2026-12-03 02:16:30", "to": "sec", "by": "sec", "note": "Opened from the #3141 sweep at the 02:15 checkpoint." } ],
+  "hist": [
+    ["2026-12-03 02:16:30", "in_progress", "sec", "Second look opened from #3141."],
+    ["2026-12-03 05:45:10", "review", "sec", "Confirmation packet submitted to huginn; queued behind the #3140 interim finding."]
+  ]
+},
+{
+  "id": 3143, "p": "threat", "lane": "incident", "pri": 8, "status": "resolved",
+  "title": "Mail search for the delivery attachment",
+  "owner": "sec", "creator": "adv", "created": "2026-12-02 17:44:58", "claimed": "2026-12-03 04:13:01", "completed": "2026-12-03 05:04:55",
+  "rev": [ { "kind": "initial", "by": "adv", "artifact": "findings/3143-mail-search.md",
+    "desc": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened." } ],
+  "work": [
+    { "at": "2026-12-03 01:45:16", "by": "sec", "rev": 0, "artifact": "findings/3143-mail-search.md",
+      "summary": "Search parameters recorded while queued, so the search starts without another round of questions: sender accounts@invoice-portal-billing.example (domain registered 6 days ago); subject 'Q4 invoice adjustments - action required'; received window 16:30-16:45; attachment Q4_Invoice_Adjustments.docm SHA-256 b91d27e4...4c19b35; message-id <7f3a9c21.4410@invoice-portal-billing.example>. Method: gateway logs by hash and message-id over 7 days, plus any other message from the sender domain.",
+      "tests": "Parameters cross-checked against the retrieved message on #3140." },
+    { "at": "2026-12-03 04:36:07", "by": "sec", "rev": 0, "artifact": "findings/3143-mail-search.md",
+      "summary": "Gateway search (session 21, released from the provider queue at 04:12 after waiting from 17:46): 4 deliveries of the message-id at 16:38:20-16:38:24, same attachment hash on all four, to the users of WS-FIN-014, WS-FIN-004, WS-FIN-019 and WS-HR-003. No other message from the sender domain in 7 days.",
+      "tests": "Gateway query by SHA-256 and by message-id over 7 days of inbound mail; sender-domain query." },
+    { "at": "2026-12-03 04:55:12", "by": "sec", "rev": 0, "artifact": "findings/3143-mail-search.md",
+      "summary": "Complete. Mailbox audit logs show no open, preview or attachment download for the 3 other copies; client telemetry on WS-FIN-004, -019 and HR-003 shows WINWORD.EXE never started on a .docm from the mail cache; all three machines are clean in the sweep. All 3 copies purged including recoverable items (purge job 7781, 3 of 3 succeeded). Sender domain blocked at the gateway. Only opened copy: WS-FIN-014.",
+      "tests": "Purge job 7781 result 3/3; gateway block rule verified with a test lookup." }
+  ],
+  "xfer": [ { "at": "2026-12-03 04:12:05", "to": "sec", "by": "adv", "note": "Queued #3143 released when office-2026-powershell-7-expert-i1-gemini stood down at 04:08; runs as a second session (21) of the security seat. Waited 2h 26m; the six-seat cap held." } ],
+  "hist": [
+    ["2026-12-03 04:13:01", "in_progress", "sec", "Released from the provider queue (queued 17:46 to 04:12: 2 of 2 Gemini seats busy). Session 21."],
+    ["2026-12-03 05:04:55", "resolved", "sec", "3 additional recipients, none opened, 3 messages purged, sender domain blocked; addendum on #3140. Session 21 closed, Gemini slot back to the pool."]
+  ]
+},
+{
+  "id": 3144, "p": "threat", "lane": "incident", "pri": 7, "status": "open",
+  "title": "Reimage and release WS-FIN-014",
+  "owner": "sec", "creator": "adv", "created": "2026-12-02 17:44:58",
+  "rev": [ { "kind": "initial", "by": "adv", "artifact": "runbooks/3144-reimage-WS-FIN-014.md",
+    "desc": "Split from #3140. Reimage WS-FIN-014 and release it from network containment, then return it to the user.\nBLOCKED BY: #3141 sweep finishing and the #3140 finding passing review. Not before.\nBEFORE ANYTHING HAPPENS TO THE DISK: collect what a reimage would destroy (event logs, the scheduled task XML, prefetch, the user's recent files list) under containment.\nAFTER REIMAGE: confirm the endpoint protection agent reports healthy, the indicators from #3140 are absent, then lift containment and record the time on SD-4412." } ],
+  "work": [ { "at": "2026-12-02 18:52:36", "by": "sec", "rev": 0, "artifact": "evidence/3140/WS-FIN-014-triage.zip",
+    "summary": "Pre-reimage evidence collected at 18:49 under containment at the advisor's request (18:44): Security, System, PowerShell Operational and Task Scheduler logs (7 days), task XML for \\UpdaterTasks\\OfficeSyncCheck, prefetch for powershell.exe and WINWORD.EXE, AmCache hive, recent files list, quarantined syncsvc.ps1. Nothing on the disk is needed after this; #3144 can proceed when the sweep and review allow.",
+    "tests": "evidence/3140/WS-FIN-014-triage.zip, 184 MB, SHA-256 recorded on #3140." } ],
+  "hist": []
+},
+{
+  "id": 3145, "p": "threat", "lane": "incident", "pri": 6, "status": "open",
+  "title": "Close-out report for SD-4412",
+  "owner": null, "creator": "adv", "created": "2026-12-02 17:44:58",
+  "rev": [ { "kind": "initial", "by": "adv", "artifact": "reports/SD-4412-closeout.md",
+    "desc": "Split from #3140. Close-out report for service desk ticket SD-4412 (and the linked duplicate SD-4419): what was detected, how it arrived, what was done, the evidence that it did not spread, and what changed as a result (the #3148 macro block in the Office 2026 package, the gateway block on the sender domain). Written after #3141 completes and the #3140 finding is reviewed and restated with full sweep coverage; #3144 release time included." } ],
+  "hist": []
+},
+{
+  "id": 3146, "p": "threat", "lane": "incident", "pri": 5, "status": "retired",
+  "title": "User reports pop-up window then lost network on WS-FIN-014",
+  "owner": null, "creator": "sys", "created": "2026-12-02 19:03:44",
+  "rev": [ { "kind": "initial", "by": "sys",
+    "desc": "Created from service desk ticket SD-4419. Reporter: finance user on WS-FIN-014. Ticket text: 'A black window popped up for a second after I opened an invoice, then my email and the shared drive stopped working.' Priority: normal." } ],
+  "hist": [ ["2026-12-02 19:06:40", "retired", "adv", "Duplicate of #3140 (SD-4412): same host and moment. The pop-up is powershell.exe from the scheduled task at 16:42:03 before endpoint protection killed it; the lost network is the containment at 16:44. Merged into #3140, SD-4419 linked to SD-4412, user statement copied to #3140.", 3140] ]
+}
+]
