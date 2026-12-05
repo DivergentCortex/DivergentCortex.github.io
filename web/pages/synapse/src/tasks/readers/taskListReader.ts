@@ -19,6 +19,15 @@ export function readTaskList(request: TaskListRequest): { response: TaskListResp
   return result.ok ? { response: result.response, reason: null } : { response: null, reason: result.message }
 }
 
+/** Projects with a captured unfiltered task list, in capture order. */
+export function readTaskListProjects(): readonly string[] {
+  return readViewReads('tasks', 'list').flatMap(read =>
+    read.project_path !== null && read.query.status == null && readTaskList({
+      project_path: read.project_path, status: null, query: '',
+    }).response !== null ? [read.project_path] : [],
+  )
+}
+
 /** Every task row the captured per-project lists hold, in file order, so a task opened from elsewhere can be found by id. */
 export function readCapturedTaskRows(): readonly TaskRow[] {
   return readViewReads('tasks', 'list').flatMap(read => (read.response as TaskListResponse | null)?.items ?? [])
