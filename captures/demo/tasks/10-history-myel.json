@@ -1,0 +1,192 @@
+[
+{
+  "id": 3031, "p": "myel", "lane": "control-plane", "pri": 8, "status": "resolved",
+  "title": "Advisor routing table: map each registered project to its seats and lanes",
+  "owner": "adv", "creator": "adv", "created": "2026-11-10 09:12:40", "claimed": "2026-11-10 09:13:05", "completed": "2026-11-10 15:48:22",
+  "rev": [ { "kind": "initial", "artifact": "config/routing.json; synapse/advisor/routing.py",
+    "desc": "The advisor routes every directive and every intake task by hand today, from memory of which seat works on which project. Write it down as data.\nREQUIRED: `config/routing.json` mapping each registered project path (myelindrite, axon, office-2026, threat-analysis) to its seat roles, provider, default lane and the reviewers its work goes to; `synapse/advisor/routing.py` reads it and answers `route(project, lane)` with a seat role or 'queue'.\nACCEPTANCE: a project with no seat online routes to 'queue', never to a seat on another project; unknown project paths are refused with a clear error; table-driven tests for every project and lane." } ],
+  "work": [ { "at": "2026-11-10 13:20:11", "by": "adv", "rev": 0, "sha": "2b81c0e", "artifact": "config/routing.json; synapse/advisor/routing.py; tests/test_routing.py",
+    "summary": "routing.json with 4 projects, 6 seat roles and 11 lanes; route() returns the seat role, or 'queue' when no seat for that project is online. Unknown project paths raise RoutingError naming the path. Intake tasks from the service desk route by project tag on the ticket.",
+    "tests": "pytest tests/test_routing.py: 24 of 24 (every project x lane, offline seat -> queue, unknown path -> RoutingError)." } ],
+  "reviews": [ { "id": 1961, "by": "huginn", "verdict": "PASS", "at": "2026-11-10 15:31:09", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3031, revision R0. Files: `config/routing.json`, `synapse/advisor/routing.py`, `tests/test_routing.py`.\nThe table is the single source; `route()` does no fallback across projects, so an offline office seat can never receive threat work. Checked the 'queue' path: it returns before any seat lookup. Error message for an unknown path names the path and lists the registered ones. No findings." } ],
+  "xfer": [ { "at": "2026-11-10 09:13:05", "to": "adv", "by": "adv", "note": "Advisor-owned control-plane work on its home project." } ],
+  "hist": [
+    ["2026-11-10 09:13:05", "in_progress", "adv"],
+    ["2026-11-10 13:21:00", "review", "adv", "R0 submitted."],
+    ["2026-11-10 15:48:22", "resolved", "sys", "R0 PASS huginn (1961)."]
+  ]
+},
+{
+  "id": 3040, "p": "myel", "lane": "control-plane", "pri": 9, "status": "resolved",
+  "title": "Provider cap: queue launches beyond 2 Claude, 2 Codex and 2 Gemini seats",
+  "owner": "adv", "creator": "adv", "created": "2026-11-11 13:10:02", "claimed": "2026-11-11 13:10:30", "completed": "2026-11-12 11:02:47",
+  "rev": [ { "kind": "initial", "artifact": "synapse/launcher/provider_cap.py; config/providers.json",
+    "desc": "The operator's running rule: at most two Claude, two Codex and two Gemini agents at any time. Enforce it in the launcher instead of relying on the advisor to count.\nREQUIRED: a launch request past the cap for its provider is held, not refused: it enters a per-provider FIFO queue with its task id, and is released when a seat of that provider stands down. The thread gets a system post on hold and on release, with queue position and wait time.\nACCEPTANCE: no code path starts a seventh agent; the queue survives a launcher restart; tests for hold, release order and restart." } ],
+  "work": [
+    { "at": "2026-11-11 17:44:20", "by": "adv", "rev": 0, "sha": "71d3e2a", "artifact": "synapse/launcher/provider_cap.py; config/providers.json; tests/test_provider_cap.py",
+      "summary": "provider_cap.py counts active seats per provider from the roster before every launch; past the cap the request is written to launch_queue (task id, provider, requested_at) and a '[SYNAPSE] Provider cap reached' post goes to the thread with the queue position. On stand-down the first queued request for that provider is released and posted with its wait time. Caps read from config/providers.json (claude 2, codex 2, gemini 2).",
+      "tests": "pytest tests/test_provider_cap.py: 17 of 17 (hold at cap, FIFO release, release only for the same provider, queue persisted across a simulated launcher restart)." },
+    { "at": "2026-11-12 09:30:55", "by": "adv", "rev": 0, "sha": "8c02f6b", "artifact": "synapse/launcher/provider_cap.py; tests/test_provider_cap.py",
+      "summary": "Muninn's race fixed: two launches checked the count at the same moment and both passed. The count and the insert now run in one transaction with SELECT ... FOR UPDATE on the provider row.",
+      "tests": "New test: 20 concurrent launch requests for gemini with 1 slot free start exactly 1 seat and queue 19. Suite 18 of 18." }
+  ],
+  "reviews": [
+    { "id": 1966, "by": "muninn", "verdict": "REWORK", "at": "2026-11-11 19:12:40", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3040, revision R0, failure paths.\nFinding 1 (blocking): `provider_cap.py:58-71` reads the active count, then inserts the launch, in two statements. Two launch requests arriving together both read 1 of 2 and both start: the cap is exceeded by exactly the case it exists for. Reproduced with two threads and a 5ms sleep between read and insert.\nRequired: make the check and the insert atomic (row lock on the provider or a unique slot table).\nChecked and fine: FIFO release order, restart persistence, the thread posts." },
+    { "id": 1968, "by": "muninn", "verdict": "PASS", "at": "2026-11-12 10:48:15", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3040, revision R0 after rework, failure paths.\nFinding 1 resolved: count and insert run in one transaction under FOR UPDATE on the provider row; the 20-concurrent-request test starts exactly one seat. Also checked a seat that crashes without standing down: its heartbeat expiry frees the slot after 120s and the queue releases. No findings." }
+  ],
+  "xfer": [ { "at": "2026-11-11 13:10:30", "to": "adv", "by": "adv", "note": "Launcher rule from the operator; advisor-owned." } ],
+  "hist": [
+    ["2026-11-11 13:10:30", "in_progress", "adv"],
+    ["2026-11-11 17:45:10", "review", "adv", "R0 submitted."],
+    ["2026-11-11 19:13:00", "rework", "sys", "muninn REWORK (1966): count and insert not atomic; two launches can exceed the cap."],
+    ["2026-11-12 09:31:30", "review", "adv", "Fix resubmitted: one transaction under FOR UPDATE."],
+    ["2026-11-12 11:02:47", "resolved", "sys", "PASS muninn (1968) after one rework round."]
+  ]
+},
+{
+  "id": 3046, "p": "myel", "lane": "control-plane", "pri": 8, "status": "resolved",
+  "title": "Stall detector: flag a seat that burns tokens with no file changes",
+  "owner": "adv", "creator": "adv", "created": "2026-11-13 09:30:15", "claimed": "2026-11-13 09:31:00", "completed": "2026-11-13 16:55:40",
+  "rev": [ { "kind": "initial", "artifact": "synapse/monitor/stall.py; config/monitor.json",
+    "desc": "A seat that waits on something it cannot change keeps reading and keeps spending context. Detect it.\nRULE: over a rolling 20-minute window, a seat with more than 1M tokens, 0 file changes (Axon mutations), 0 commits and 0 thread posts is stalled. Post a '[SYNAPSE] Stall detected' problem brief on the task's project thread naming the seat, the window, the counts and the last repeated tool call, and notify the advisor.\nACCEPTANCE: thresholds in config/monitor.json; a seat running a long test (tokens low) is not flagged; a seat posting progress is not flagged; one alert per stall, not one per minute." } ],
+  "work": [ { "at": "2026-11-13 14:12:36", "by": "adv", "rev": 0, "sha": "c5e1a90", "artifact": "synapse/monitor/stall.py; config/monitor.json; tests/test_stall.py",
+    "summary": "stall.py samples the token ledger, Axon operation reports, commits and thread posts per seat every minute; window 20 min, token threshold 1,000,000, both from config/monitor.json. On a stall it posts one problem brief with the top repeated tool call (name, argument hash, count) and suppresses repeats until the seat produces a change or a post.",
+    "tests": "pytest tests/test_stall.py: 12 of 12, including replayed traces: a 40-minute Pester run (180k tokens, no changes) not flagged; a polling loop (1.3M tokens, 41 identical reads) flagged once." } ],
+  "reviews": [ { "id": 1973, "by": "huginn", "verdict": "PASS", "at": "2026-11-13 16:40:02", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3046, revision R0. Files: `synapse/monitor/stall.py`, `config/monitor.json`, `tests/test_stall.py`.\nAll four signals are required to be zero, so a seat that only posts is not flagged, which is right. The repeated-call summary is what makes the brief actionable: it says what the seat is waiting on. Suppression resets on the first change. Replay tests use recorded traces rather than synthetic counts. No findings." } ],
+  "hist": [
+    ["2026-11-13 09:31:00", "in_progress", "adv"],
+    ["2026-11-13 14:13:20", "review", "adv", "R0 submitted."],
+    ["2026-11-13 16:55:40", "resolved", "sys", "R0 PASS huginn (1973)."]
+  ]
+},
+{
+  "id": 3053, "p": "myel", "lane": "governance", "pri": 7, "status": "resolved",
+  "title": "Handoff record format: done, open, check, branch state",
+  "owner": "adv", "creator": "adv", "created": "2026-11-14 16:10:20", "claimed": "2026-11-14 16:11:00", "completed": "2026-11-15 10:22:31",
+  "rev": [ { "kind": "initial", "artifact": "docs/handoff-format.md; synapse/tasks/handoff.py",
+    "desc": "Handoffs between seats are free text today and the receiving seat spends its first half hour reconstructing state. Define the record.\nREQUIRED SECTIONS: DONE (each item with commit), OPEN (each item with the next command to run), CHECK (anything the sender is unsure of), BRANCH (name, pushed at, working tree clean or not). The handoff is recorded on the task as H<n>, the owner changes only when the receiver accepts, and the advisor approves handoffs on tasks in review or rework.\nACCEPTANCE: `synapse/tasks/handoff.py` validates the four sections and refuses a record with an empty DONE or a dirty working tree without an explanation." } ],
+  "work": [ { "at": "2026-11-15 08:47:12", "by": "adv", "rev": 0, "sha": "5f9a3c1", "artifact": "docs/handoff-format.md; synapse/tasks/handoff.py; tests/test_handoff.py",
+    "summary": "Format documented with one worked example; handoff.py parses DONE/OPEN/CHECK/BRANCH, records H<n> on the task, sets owner on acceptance only, and posts 'Handoff H<n> recorded' and 'owner changed by handoff' lifecycle messages.",
+    "tests": "pytest tests/test_handoff.py: 9 of 9 (missing section refused, dirty tree without note refused, owner unchanged until acceptance)." } ],
+  "reviews": [ { "id": 1976, "by": "huginn", "verdict": "PASS", "at": "2026-11-15 10:05:44", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3053, revision R0.\nThe four sections map to what a receiving seat actually needs; OPEN carrying the next command is the part that saves time. Ownership changes on acceptance, not on recording, so a handoff nobody accepts does not orphan the task. No findings." } ],
+  "hist": [
+    ["2026-11-14 16:11:00", "in_progress", "adv"],
+    ["2026-11-15 08:48:00", "review", "adv"],
+    ["2026-11-15 10:22:31", "resolved", "sys", "R0 PASS huginn (1976)."]
+  ]
+},
+{
+  "id": 3059, "p": "myel", "lane": "control-plane", "pri": 7, "status": "resolved",
+  "title": "Duplicate intake check: match new tickets to open tasks by host and time",
+  "owner": "adv", "creator": "adv", "created": "2026-11-18 10:30:44", "claimed": "2026-11-18 10:31:10", "completed": "2026-11-18 17:40:05",
+  "rev": [ { "kind": "initial", "artifact": "synapse/intake/dedupe.py",
+    "desc": "Service desk tickets arrive as tasks. A second ticket about the same event (a user calling about the symptom of an incident already under investigation) should be merged, not investigated twice.\nREQUIRED: on intake, compare the new task's host names and event time against open tasks on the same project; a match on host within 6 hours flags the new task 'possible duplicate of #N' for the advisor. The advisor decides; nothing is merged automatically. A merge retires the duplicate with the original as successor and links the tickets.\nACCEPTANCE: tests for same host same window (flag), same host next day (no flag), different host (no flag)." } ],
+  "work": [ { "at": "2026-11-18 15:02:19", "by": "adv", "rev": 0, "sha": "e0b47d3", "artifact": "synapse/intake/dedupe.py; tests/test_dedupe.py",
+    "summary": "dedupe.py extracts host names (pattern WS-/LAB-/FS-/PRN-/DP- plus inventory lookup) from intake text and compares with open tasks on the project, 6h window; a match adds a 'possible duplicate of #N' note and pings the advisor. Merge action retires the new task with successor_task_id set and links both ticket numbers.",
+    "tests": "pytest tests/test_dedupe.py: 8 of 8." } ],
+  "reviews": [ { "id": 1990, "by": "huginn", "verdict": "PASS", "at": "2026-11-18 17:21:37", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3059, revision R0.\nFlag-only by design; the merge needs the advisor, so a false match costs a look, not a lost investigation. Retiring with a successor keeps the duplicate searchable. No findings." } ],
+  "hist": [
+    ["2026-11-18 10:31:10", "in_progress", "adv"],
+    ["2026-11-18 15:03:00", "review", "adv"],
+    ["2026-11-18 17:40:05", "resolved", "sys", "R0 PASS huginn (1990)."]
+  ]
+},
+{
+  "id": 3065, "p": "myel", "lane": "governance", "pri": 7, "status": "resolved",
+  "title": "Morning recap: done, in progress, blocked, and the operator's questions",
+  "owner": "adv", "creator": "adv", "created": "2026-11-19 14:15:30", "claimed": "2026-11-19 14:16:00", "completed": "2026-11-20 09:12:48",
+  "rev": [ { "kind": "initial", "artifact": "docs/recap-format.md; synapse/advisor/recap.py",
+    "desc": "The operator's single view of the fleet after time away is the advisor's recap. Make it consistent.\nFORMAT: one section per project with Done, In progress, Still open, each line naming the task number and the seat; then 'Proposed for later, not started'; then 'Question for you' with only what needs the operator, each answerable in one line. Numbers come from the task records, not from memory.\nACCEPTANCE: recap.py drafts the sections from task state changes since the operator's last post; the advisor edits and posts; a dry run over the Nov 18-19 records produces a recap that matches the thread." } ],
+  "work": [ { "at": "2026-11-20 08:30:02", "by": "adv", "rev": 0, "sha": "93a7b25", "artifact": "docs/recap-format.md; synapse/advisor/recap.py; tests/test_recap.py",
+    "summary": "recap.py collects status changes, verdicts, handoffs and needs_operator flags since the operator's last post, groups by project, and emits the draft. Dry run over Nov 18 17:00 to Nov 19 08:00: 14 status changes, 3 verdicts, 0 operator questions, matching the thread.",
+    "tests": "pytest tests/test_recap.py: 6 of 6." } ],
+  "reviews": [ { "id": 1995, "by": "huginn", "verdict": "PASS", "at": "2026-11-20 09:01:15", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3065, revision R0.\nDraft-then-edit keeps the advisor accountable for the wording while the numbers come from records. The 'question for you' section is only populated from needs_operator tasks, which is the right filter. No findings." } ],
+  "hist": [
+    ["2026-11-19 14:16:00", "in_progress", "adv"],
+    ["2026-11-20 08:31:00", "review", "adv"],
+    ["2026-11-20 09:12:48", "resolved", "sys", "R0 PASS huginn (1995)."]
+  ]
+},
+{
+  "id": 3071, "p": "myel", "lane": "governance", "pri": 6, "status": "resolved",
+  "title": "Review queue ordering: incident findings ahead of platform reviews",
+  "owner": "adv", "creator": "adv", "created": "2026-11-21 09:10:05", "claimed": "2026-11-21 09:10:40", "completed": "2026-11-21 13:44:19",
+  "rev": [ { "kind": "initial", "artifact": "config/review-order.json; synapse/review/queue.py",
+    "desc": "huginn and muninn review one task at a time. When an incident finding and a platform change are both waiting, the incident goes first, because decisions wait on it.\nREQUIRED: review queue ordered by lane class (incident, then deployment, then everything else), then priority, then submission time; the advisor can move one task to the front with a recorded reason. Queue position shown on the task and in the submission message.\nACCEPTANCE: tests for ordering and for the advisor override." } ],
+  "work": [ { "at": "2026-11-21 12:05:51", "by": "adv", "rev": 0, "sha": "4d6c0f2", "artifact": "config/review-order.json; synapse/review/queue.py; tests/test_review_queue.py",
+    "summary": "Ordering by lane class from config/review-order.json, then priority, then submitted_at. Advisor override writes a reason and posts it to the thread. Submission lifecycle messages now carry 'Queue position N (behind ...)'.",
+    "tests": "pytest tests/test_review_queue.py: 7 of 7." } ],
+  "reviews": [ { "id": 2003, "by": "huginn", "verdict": "PASS", "at": "2026-11-21 13:30:26", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3071, revision R0.\nOrdering is deterministic and explained in the message, so a seat knows why it is waiting. Overrides are logged with a reason. No findings." } ],
+  "hist": [
+    ["2026-11-21 09:10:40", "in_progress", "adv"],
+    ["2026-11-21 12:06:30", "review", "adv"],
+    ["2026-11-21 13:44:19", "resolved", "sys", "R0 PASS huginn (2003)."]
+  ]
+},
+{
+  "id": 3077, "p": "myel", "lane": "governance", "pri": 8, "status": "resolved",
+  "title": "Context-limit rule: hand off at 80% with a written record",
+  "owner": "adv", "creator": "adv", "created": "2026-11-24 13:00:12", "claimed": "2026-11-24 13:00:40", "completed": "2026-11-24 17:20:33",
+  "rev": [ { "kind": "initial", "artifact": "docs/operating-rules.md; synapse/monitor/context.py",
+    "desc": "Seats that push past 80% of their context window make more mistakes and lose state when they finally run out. Make the line explicit.\nRULE: at 80% a seat stops starting new work, writes a handoff record (#3053 format), and the advisor names the receiver. Synapse posts a warning at 75% and a notice at 80% with the seat's token count and window size.\nACCEPTANCE: context.py reads the context observation per seat; warning and notice posted once each; operating-rules.md states the rule." } ],
+  "work": [ { "at": "2026-11-24 16:02:08", "by": "adv", "rev": 0, "sha": "b6f1e47", "artifact": "docs/operating-rules.md; synapse/monitor/context.py; tests/test_context_limit.py",
+    "summary": "context.py posts 'context 75%' and 'context 80%: hand off' once per seat session, with tokens used of window (for example 486k of 600k). Rule and handoff steps added to operating-rules.md section 4.",
+    "tests": "pytest tests/test_context_limit.py: 5 of 5." } ],
+  "reviews": [ { "id": 2016, "by": "huginn", "verdict": "PASS", "at": "2026-11-24 17:04:51", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3077, revision R0.\nThe rule is enforced by notice, not by killing the seat, which leaves the handoff to the seat that has the state. One warning, one notice; no repeats. No findings." } ],
+  "hist": [
+    ["2026-11-24 13:00:40", "in_progress", "adv"],
+    ["2026-11-24 16:03:00", "review", "adv"],
+    ["2026-11-24 17:20:33", "resolved", "sys", "R0 PASS huginn (2016)."]
+  ]
+},
+{
+  "id": 3083, "p": "myel", "lane": "control-plane", "pri": 6, "status": "resolved",
+  "title": "Seat stand-down: free the provider slot when a seat has nothing assigned",
+  "owner": "adv", "creator": "adv", "created": "2026-11-26 09:40:18", "claimed": "2026-11-26 09:41:00", "completed": "2026-11-26 14:58:07",
+  "rev": [ { "kind": "initial", "artifact": "synapse/launcher/standdown.py",
+    "desc": "Under the six-seat cap an idle seat holds a slot that queued work needs. A seat with no assigned or claimed task, and nothing in review that it owns, should stand down when the advisor confirms.\nREQUIRED: `standdown(seat)` refuses if the seat owns any open, in-progress, review or rework task; on success it closes the session, frees the provider slot, and releases the first queued launch for that provider (#3040).\nACCEPTANCE: refusal names the blocking tasks; release posts the queued task and its wait time." } ],
+  "work": [ { "at": "2026-11-26 13:15:44", "by": "adv", "rev": 0, "sha": "0f8d2c6", "artifact": "synapse/launcher/standdown.py; tests/test_standdown.py",
+    "summary": "standdown() checks ownership across all projects, closes the session, frees the slot and calls provider_cap.release_next(provider). Refusal lists the owned tasks with their status.",
+    "tests": "pytest tests/test_standdown.py: 6 of 6 (refused while owning a review task; release order with two queued launches)." } ],
+  "reviews": [ { "id": 2026, "by": "huginn", "verdict": "PASS", "at": "2026-11-26 14:40:12", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3083, revision R0.\nA seat cannot stand down while it owns work in review, so a REWORK verdict always has an owner to return to. Release reuses the #3040 queue instead of a second mechanism. No findings." } ],
+  "hist": [
+    ["2026-11-26 09:41:00", "in_progress", "adv"],
+    ["2026-11-26 13:16:30", "review", "adv"],
+    ["2026-11-26 14:58:07", "resolved", "sys", "R0 PASS huginn (2026)."]
+  ]
+},
+{
+  "id": 3089, "p": "myel", "lane": "governance", "pri": 7, "status": "resolved",
+  "title": "Operator line: only the advisor brings questions to the operator",
+  "owner": "adv", "creator": "adv", "created": "2026-11-27 14:10:25", "claimed": "2026-11-27 14:11:00", "completed": "2026-11-27 16:36:50",
+  "rev": [ { "kind": "initial", "artifact": "docs/operating-rules.md; synapse/thread/permissions.py",
+    "desc": "Seats occasionally address the operator directly with questions the advisor could answer. Every operator message goes to the advisor, and only the advisor brings anything to the operator, and only what needs the operator.\nREQUIRED: thread permissions refuse a seat message addressed to the operator and suggest the advisor; the advisor's posts to the operator are marked needs_operator on the related task.\nACCEPTANCE: operating-rules.md section 2 states the rule; permissions tests." } ],
+  "work": [ { "at": "2026-11-27 15:48:03", "by": "adv", "rev": 0, "sha": "7e25b19", "artifact": "docs/operating-rules.md; synapse/thread/permissions.py; tests/test_thread_permissions.py",
+    "summary": "A seat post with the operator as recipient is refused with 'route questions through the advisor'; operator posts are delivered to the advisor only. Rule written into operating-rules.md section 2 with the reasoning (one place for the operator to look).",
+    "tests": "pytest tests/test_thread_permissions.py: 5 of 5." } ],
+  "reviews": [ { "id": 2034, "by": "huginn", "verdict": "PASS", "at": "2026-11-27 16:20:31", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3089, revision R0.\nEnforced at the thread, not by convention. The refusal message tells the seat where to go instead. No findings." } ],
+  "hist": [
+    ["2026-11-27 14:11:00", "in_progress", "adv"],
+    ["2026-11-27 15:49:00", "review", "adv"],
+    ["2026-11-27 16:36:50", "resolved", "sys", "R0 PASS huginn (2034)."]
+  ]
+},
+{
+  "id": 3095, "p": "myel", "lane": "frontend", "pri": 4, "status": "open",
+  "title": "Recap page: show queued launches with their wait time",
+  "owner": null, "creator": "adv", "created": "2026-11-29 10:00:40",
+  "rev": [ { "kind": "initial", "artifact": "web/recap/QueueCard.tsx",
+    "desc": "The morning recap mentions launches that waited for a provider slot, but the page has no card for the queue. Add one: each queued or recently released launch with task number, provider, queued_at, released_at and wait. Source: launch_queue (#3040). Not urgent; picked up when a seat is idle." } ]
+}
+]

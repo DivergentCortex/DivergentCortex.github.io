@@ -1,0 +1,174 @@
+[
+{
+  "id": 3035, "p": "office", "lane": "inventory", "pri": 6, "status": "resolved",
+  "title": "Inventory Office 2024 installs and versions across managed workstations",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-10 14:05:18", "claimed": "2026-11-10 14:20:00", "completed": "2026-11-11 10:40:26",
+  "rev": [ { "kind": "initial", "artifact": "reports/office-inventory-2026-11.csv",
+    "desc": "Before packaging Office 2026, know what is installed today. From hardware inventory: every managed workstation's Office product, platform, channel and VersionToReport, grouped by department and subnet, plus machines with no Office. ACCEPTANCE: one CSV, counts per version and channel, and the list of machines on builds older than the current supported build." } ],
+  "work": [ { "at": "2026-11-11 09:12:44", "by": "sccm", "rev": 0, "artifact": "reports/office-inventory-2026-11.csv; sccm/queries/office-c2r-inventory.wql",
+    "summary": "1,184 managed workstations: 1,121 Office 2024 x64 Monthly Enterprise, 38 Office 2024 x86 (all in operations, legacy add-in), 19 with no Office (kiosks and lab), 6 on Semi-Annual channel. 47 machines more than two builds behind, 31 of them in finance. WQL query saved for reuse by the 'Installed' collection later.",
+    "tests": "Query cross-checked against 20 machines read directly from the registry: 20 of 20 match." } ],
+  "reviews": [ { "id": 1964, "by": "huginn", "verdict": "PASS", "at": "2026-11-11 10:21:33", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3035, revision R0.\nCounts add up to the managed total (1,121 + 38 + 19 + 6 = 1,184). The x86 group in operations is called out with its reason, which the package plan needs. Spot-check evidence attached. No findings." } ],
+  "xfer": [ { "at": "2026-11-10 14:20:00", "to": "sccm", "by": "adv", "note": "Groundwork for office-2026." } ],
+  "hist": [
+    ["2026-11-10 14:20:00", "in_progress", "sccm"],
+    ["2026-11-11 09:13:30", "review", "sccm"],
+    ["2026-11-11 10:40:26", "resolved", "sys", "R0 PASS huginn (1964)."]
+  ]
+},
+{
+  "id": 3041, "p": "office", "lane": "lab", "pri": 6, "status": "resolved",
+  "title": "Lab VMs LAB-W11-01..05 for Office 2026 packaging",
+  "owner": "ps7", "creator": "adv", "created": "2026-11-11 16:00:47", "claimed": "2026-11-11 16:10:00", "completed": "2026-11-12 14:22:09",
+  "rev": [ { "kind": "initial", "artifact": "lab/Build-LabVM.ps1; lab/README.md",
+    "desc": "Five Windows 11 lab VMs for packaging and test, isolated from the production network except the management point and the build share: LAB-W11-01 clean, LAB-W11-02 with Office 2024 (upgrade path), LAB-W11-03 x86 Office with the operations add-in, LAB-W11-04 shared-kiosk image, LAB-W11-05 in branch boundary group 'Branch-07'. Each with a clean snapshot. ACCEPTANCE: build script, snapshots named, client registered and reporting." } ],
+  "work": [ { "at": "2026-11-12 11:40:31", "by": "ps7", "rev": 0, "sha": "0a9c4e5", "artifact": "lab/Build-LabVM.ps1; lab/README.md",
+    "summary": "Build-LabVM.ps1 creates each VM from the golden image, joins the lab OU, installs the client and takes snapshot 'clean'. LAB-W11-02 and -03 get their Office baseline before the snapshot. All five reporting to the site within 25 minutes of build. Network isolated except MP and build share; analysis share reachable only from LAB-W11-02 for sample testing.",
+    "tests": "Client health check on all 5: policy received, hardware inventory submitted; firewall test from each VM to a production file server: refused." } ],
+  "reviews": [ { "id": 1970, "by": "huginn", "verdict": "PASS", "at": "2026-11-12 14:05:50", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3041, revision R0.\nFive VMs cover the clean, upgrade, x86, kiosk and branch cases the package must handle. Isolation verified by test, not assumed. No findings." } ],
+  "xfer": [ { "at": "2026-11-11 16:10:00", "to": "ps7", "by": "adv", "note": "powershell-7-expert builds the lab." } ],
+  "hist": [
+    ["2026-11-11 16:10:00", "in_progress", "ps7"],
+    ["2026-11-12 11:41:20", "review", "ps7"],
+    ["2026-11-12 14:22:09", "resolved", "sys", "R0 PASS huginn (1970)."]
+  ]
+},
+{
+  "id": 3047, "p": "office", "lane": "inventory", "pri": 5, "status": "resolved",
+  "title": "Add-in compatibility report for Office 2026 (finance and HR)",
+  "owner": "ps7", "creator": "adv", "created": "2026-11-13 11:50:26", "claimed": "2026-11-13 12:02:00", "completed": "2026-11-14 15:30:51",
+  "rev": [ { "kind": "initial", "artifact": "reports/addin-compat-2026-11.md",
+    "desc": "List the COM and web add-ins loaded in Word, Excel and Outlook on finance and HR machines (from inventory and the add-in load-time logs), and test each on LAB-W11-02 with the Office 2026 build. ACCEPTANCE: per add-in: machines using it, loads on 2026 yes or no, action needed." } ],
+  "work": [ { "at": "2026-11-14 13:05:12", "by": "ps7", "rev": 0, "artifact": "reports/addin-compat-2026-11.md",
+    "summary": "14 add-ins found on 212 finance and HR machines. 12 load cleanly on the 2026 build. 1 (an old PDF export add-in on 9 machines) fails to register under x64 and has a supported replacement. 1 (the operations x86 add-in) is not used in finance or HR and is out of scope here. No blocker for the finance/HR pilot machines.",
+    "tests": "Each add-in installed and loaded on LAB-W11-02 with the 2026 build; load-time log captured per add-in." } ],
+  "reviews": [ { "id": 1975, "by": "huginn", "verdict": "PASS", "at": "2026-11-14 15:12:38", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3047, revision R0.\nEvery add-in has a tested result and an action. The failing one names its replacement and the 9 affected machines. No findings." } ],
+  "xfer": [ { "at": "2026-11-13 12:02:00", "to": "ps7", "by": "adv", "note": "Compatibility testing on the lab." } ],
+  "hist": [
+    ["2026-11-13 12:02:00", "in_progress", "ps7"],
+    ["2026-11-14 13:06:00", "review", "ps7"],
+    ["2026-11-14 15:30:51", "resolved", "sys", "R0 PASS huginn (1975)."]
+  ]
+},
+{
+  "id": 3052, "p": "office", "lane": "packaging", "pri": 6, "status": "superseded",
+  "title": "Detection by MSI product code for Office 2026",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-14 13:30:09", "claimed": "2026-11-14 13:41:00",
+  "rev": [ { "kind": "initial",
+    "desc": "Use an MSI product code detection rule for the Office 2026 deployment type, as the older Office packages did." } ],
+  "work": [ { "at": "2026-11-14 15:58:40", "by": "sccm", "rev": 0, "artifact": "notes/office2026-detection.md",
+    "summary": "Not possible as specified: Click-to-Run installs register no MSI product code for the suite; the only stable markers are the ClickToRun Configuration key (Platform, VersionToReport) and the binaries. Recommend a script detection with a version compare, tested under the client's PowerShell 5.1 as SYSTEM.",
+    "tests": "LAB-W11-02 with the 2026 build: no Office suite product code under the uninstall keys; Configuration key present." } ],
+  "xfer": [ { "at": "2026-11-14 13:41:00", "to": "sccm", "by": "adv", "note": "Detection approach for the new package." } ],
+  "hist": [
+    ["2026-11-14 13:41:00", "in_progress", "sccm"],
+    ["2026-11-14 16:05:22", "deferred", "adv", "MSI detection not possible for Click-to-Run; approach to be decided with the package task order."],
+    ["2026-12-01 09:03:30", "superseded", "adv", "Replaced by #3120 (script detection and install command) in the office-2026 kickoff task order.", 3120]
+  ]
+},
+{
+  "id": 3058, "p": "office", "lane": "deployment", "pri": 6, "status": "resolved",
+  "title": "Maintenance window 'Workstations 19:00-23:00' for pilot collections",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-17 14:00:31", "claimed": "2026-11-17 14:12:00", "completed": "2026-11-18 10:02:44",
+  "rev": [ { "kind": "initial", "artifact": "sccm/MaintenanceWindows.json",
+    "desc": "Required software deployments to workstations run in a fixed evening window so users are not interrupted. Define 'Workstations 19:00-23:00' (daily, local time, software updates and applications) and apply it to the pilot and required collections. ACCEPTANCE: window visible on a lab client; a required deployment outside the window waits." } ],
+  "work": [ { "at": "2026-11-18 08:31:17", "by": "sccm", "rev": 0, "artifact": "sccm/MaintenanceWindows.json",
+    "summary": "Window created daily 19:00-23:00, type 'All deployments', on the lab collection and the (empty) pilot and required collections. Test required deployment of a small lab package at 15:00 waited until 19:00 and installed at 19:02.",
+    "tests": "Client log on LAB-W11-01: 'Waiting for maintenance window' at 15:01, install at 19:02." } ],
+  "reviews": [ { "id": 1987, "by": "huginn", "verdict": "PASS", "at": "2026-11-18 09:48:19", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3058, revision R0.\nWindow applies to applications as well as updates, so the Office install will honor it. Tested on a client, not only configured. No findings." } ],
+  "xfer": [ { "at": "2026-11-17 14:12:00", "to": "sccm", "by": "adv", "note": "Site configuration for the pilot." } ],
+  "hist": [
+    ["2026-11-17 14:12:00", "in_progress", "sccm"],
+    ["2026-11-18 08:32:00", "review", "sccm"],
+    ["2026-11-18 10:02:44", "resolved", "sys", "R0 PASS huginn (1987)."]
+  ]
+},
+{
+  "id": 3064, "p": "office", "lane": "distribution", "pri": 5, "status": "resolved",
+  "title": "Branch DP boundary groups: review fallback times",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-19 09:50:52", "claimed": "2026-11-19 10:02:00", "completed": "2026-11-19 16:18:30",
+  "rev": [ { "kind": "initial", "artifact": "reports/boundary-groups-2026-11.md",
+    "desc": "Before distributing a 2.4 GB package, confirm each branch boundary group points at its branch DP and that fallback to the site server is delayed long enough to stop clients pulling over the WAN while the branch DP is merely slow. ACCEPTANCE: table of 11 branch groups with DP, fallback time and WAN link speed; changes made where fallback is under 120 minutes." } ],
+  "work": [ { "at": "2026-11-19 14:40:05", "by": "sccm", "rev": 0, "artifact": "reports/boundary-groups-2026-11.md",
+    "summary": "11 branch boundary groups reviewed. 8 already had 120-minute fallback; 3 (Branch-04, -09, -12) had 10 minutes and were raised to 120. WAN links 20-50 Mbps; DP-BR-04, -09, -12 also carry a 64 kbps rate limit from 22:00 to 06:00 for backups, noted for distribution planning.",
+    "tests": "Boundary group export before and after; content location request from LAB-W11-05 returns DP-BR-07 first." } ],
+  "reviews": [ { "id": 1994, "by": "huginn", "verdict": "PASS", "at": "2026-11-19 16:02:41", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3064, revision R0.\nThe three short fallbacks are fixed and the overnight rate limit on the same three DPs is recorded where the distribution task will see it. No findings." } ],
+  "xfer": [ { "at": "2026-11-19 10:02:00", "to": "sccm", "by": "adv", "note": "Distribution readiness." } ],
+  "hist": [
+    ["2026-11-19 10:02:00", "in_progress", "sccm"],
+    ["2026-11-19 14:41:00", "review", "sccm"],
+    ["2026-11-19 16:18:30", "resolved", "sys", "R0 PASS huginn (1994)."]
+  ]
+},
+{
+  "id": 3070, "p": "office", "lane": "inventory", "pri": 5, "status": "resolved",
+  "title": "License check: Office 2026 entitlement for the pilot users",
+  "owner": "ps7", "creator": "adv", "created": "2026-11-20 15:40:14", "claimed": "2026-11-20 15:51:00", "completed": "2026-11-21 10:14:27",
+  "rev": [ { "kind": "initial", "artifact": "reports/pilot-licensing.csv",
+    "desc": "Confirm every primary user of the planned pilot machines holds an Office 2026 entitlement, so activation does not fail on the first install. ACCEPTANCE: list of users with entitlement yes or no; any 'no' raised before the pilot collection is final." } ],
+  "work": [ { "at": "2026-11-21 08:52:40", "by": "ps7", "rev": 0, "artifact": "reports/pilot-licensing.csv",
+    "summary": "24 candidate machines, 26 primary users (2 shared kiosks have device-based activation, handled separately). 25 of 26 users entitled; 1 contractor in HR without entitlement, so that machine was dropped from the pilot candidates, leaving 22 machines.",
+    "tests": "Entitlement export joined to primary-user data from the site; 26 rows." } ],
+  "reviews": [ { "id": 1997, "by": "huginn", "verdict": "PASS", "at": "2026-11-21 09:58:02", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3070, revision R0.\nThe one gap was resolved by changing the candidate list, not by assuming activation would work. Kiosks correctly excluded to their own activation mode. No findings." } ],
+  "xfer": [ { "at": "2026-11-20 15:51:00", "to": "ps7", "by": "adv", "note": "Pre-pilot check." } ],
+  "hist": [
+    ["2026-11-20 15:51:00", "in_progress", "ps7"],
+    ["2026-11-21 08:53:30", "review", "ps7"],
+    ["2026-11-21 10:14:27", "resolved", "sys", "R0 PASS huginn (1997)."]
+  ]
+},
+{
+  "id": 3076, "p": "office", "lane": "deployment", "pri": 4, "status": "deferred",
+  "title": "Office 2024 removal plan for machines receiving Office 2026",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-24 09:20:44",
+  "rev": [ { "kind": "initial", "artifact": "docs/office2024-retirement.md",
+    "desc": "When Office 2026 installs over Office 2024 the old version is replaced in place, but the Office 2024 application, its deployments and its 'Installed' collection remain in the site. Plan their retirement: supersedence in the console, removal of the old deployment from Software Center, and a cut-off date. Depends on the pilot result." } ],
+  "hist": [ ["2026-11-24 09:35:10", "deferred", "adv", "Waits for the Office 2026 pilot (#3126) result; nothing to retire before the new package is proven.", null, "Office 2026 pilot completes without rollback."] ]
+},
+{
+  "id": 3082, "p": "office", "lane": "chore", "pri": 3, "status": "retired",
+  "title": "Remove the legacy Office 2019 package from Software Center",
+  "owner": null, "creator": "adv", "created": "2026-11-25 14:20:05",
+  "rev": [ { "kind": "initial", "desc": "The Office 2019 application still appears as available in Software Center for some users. Remove its deployment and retire the application." } ],
+  "hist": [ ["2026-11-25 15:02:48", "retired", "adv", "Already done: sccm-engineer found the Office 2019 deployment was removed on 2026-09-30 and the entries users see are a cached client catalog that clears on the next policy cycle. No work needed."] ]
+},
+{
+  "id": 3088, "p": "office", "lane": "deployment", "pri": 6, "status": "resolved",
+  "title": "Pilot collection 'Office 2026 - Pilot': 22 machines across four departments",
+  "owner": "sccm", "creator": "adv", "created": "2026-11-27 10:00:38", "claimed": "2026-11-27 10:11:00", "completed": "2026-11-27 15:44:16",
+  "rev": [ { "kind": "initial", "artifact": "sccm/Collection-Office2026-Pilot.json",
+    "desc": "Build the pilot collection from the licensed candidate list (#3070): direct membership, 22 machines across finance, HR, IT and operations, limited to 'All Managed Workstations', with the 'Workstations 19:00-23:00' window (#3058). ACCEPTANCE: 22 members, window applied, members listed by department." } ],
+  "work": [ { "at": "2026-11-27 13:20:55", "by": "sccm", "rev": 0, "artifact": "sccm/Collection-Office2026-Pilot.json",
+    "summary": "'Office 2026 - Pilot' created with 22 direct members: finance 5, HR 4, IT 7, operations 6 (2 kiosks excluded to their own deployment type later). Window 'Workstations 19:00-23:00' applied.",
+    "tests": "Collection membership count 22; member list exported with department and subnet." } ],
+  "reviews": [ { "id": 2032, "by": "huginn", "verdict": "PASS", "at": "2026-11-27 15:30:20", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3088, revision R0.\nMembership matches the licensed list; window applied. Every department is represented, so the pilot exercises the finance and HR add-ins from #3047. No findings." } ],
+  "xfer": [ { "at": "2026-11-27 10:11:00", "to": "sccm", "by": "adv", "note": "Pilot preparation." } ],
+  "hist": [
+    ["2026-11-27 10:11:00", "in_progress", "sccm"],
+    ["2026-11-27 13:21:40", "review", "sccm"],
+    ["2026-11-27 15:44:16", "resolved", "sys", "R0 PASS huginn (2032)."]
+  ]
+},
+{
+  "id": 3092, "p": "office", "lane": "packaging", "pri": 4, "status": "deferred",
+  "title": "Shared computer activation deployment type for the 2 operations kiosks",
+  "owner": "ps7", "creator": "adv", "created": "2026-11-28 11:00:22",
+  "rev": [ { "kind": "initial", "artifact": "src/Configuration-Office2026-Kiosk.xml",
+    "desc": "The two operations kiosks (LAB-W11-04 image) need shared computer activation, which the per-user main package will not carry. Second deployment type on the same application with its own configuration XML and a requirement rule on the kiosk device collection." } ],
+  "hist": [ ["2026-11-28 11:20:06", "deferred", "adv", "After the main package passes review end to end; the kiosks are not in the pilot.", null, "Office 2026 main package resolved through #3129."] ]
+},
+{
+  "id": 3098, "p": "office", "lane": "packaging", "pri": 4, "status": "open",
+  "title": "Drift check for the Office 2026 update channel and UpdatePath",
+  "owner": null, "creator": "adv", "created": "2026-11-30 13:00:15",
+  "rev": [ { "kind": "initial", "artifact": "sccm/Baseline-Office2026-Updates.json",
+    "desc": "After installation, a user or another tool can change the Click-to-Run update channel or UpdatePath, moving a machine off the pinned build line. Configuration baseline on 'Office 2026 - Installed' that reports and remediates channel and UpdatePath. Picked up after the pilot." } ]
+}
+]

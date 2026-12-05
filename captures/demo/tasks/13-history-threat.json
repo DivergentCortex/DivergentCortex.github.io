@@ -1,0 +1,211 @@
+[
+{
+  "id": 3036, "p": "threat", "lane": "hardening", "pri": 6, "status": "resolved",
+  "title": "Review endpoint protection prevention policy for finance and HR workstations",
+  "owner": "sec", "creator": "adv", "created": "2026-11-10 15:30:27", "claimed": "2026-11-10 15:41:00", "completed": "2026-11-11 12:05:39",
+  "rev": [ { "kind": "initial", "artifact": "reports/ep-policy-review-2026-11.md",
+    "desc": "Compare the prevention policy applied to the finance and HR workstation group with the baseline policy: script-based execution monitoring, suspicious scheduled task creation, network containment on high-severity detections, and the exclusions list. ACCEPTANCE: one table of settings, differences with a recommendation each, and any exclusion without an owner flagged." } ],
+  "work": [ { "at": "2026-11-11 10:18:50", "by": "sec", "rev": 0, "artifact": "reports/ep-policy-review-2026-11.md",
+    "summary": "Finance/HR policy matches the baseline on 41 of 44 settings. Differences: automatic network containment on high-severity detections was off (now recommended on, matching baseline); script-based execution monitoring in 'detect' not 'prevent' (recommend prevent); 3 path exclusions without an owner, including C:\\Program Files\\PrintBridge\\ for a label printer driver (owner found: desktop team). Containment and prevent mode changed after advisor approval on the thread; exclusions now have owners.",
+    "tests": "Policy export before and after; test detection on LAB-W11-01 with a harmless encoded command: blocked and host contained within 90s." } ],
+  "reviews": [ { "id": 1974, "by": "huginn", "verdict": "PASS", "at": "2026-11-11 11:49:04", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3036, revision R0.\nThe two changes that matter (automatic containment, prevent mode for script execution) are applied and tested on a lab host with a timed result. Every exclusion now has an owner. No findings." } ],
+  "xfer": [ { "at": "2026-11-10 15:41:00", "to": "sec", "by": "adv", "note": "Routine hardening review for threat-analysis." } ],
+  "hist": [
+    ["2026-11-10 15:41:00", "in_progress", "sec"],
+    ["2026-11-11 10:19:40", "review", "sec"],
+    ["2026-11-11 12:05:39", "resolved", "sys", "R0 PASS huginn (1974)."]
+  ]
+},
+{
+  "id": 3043, "p": "threat", "lane": "detection", "pri": 5, "status": "resolved",
+  "title": "Import the weekly indicator feed into endpoint protection custom indicators",
+  "owner": "sec", "creator": "adv", "created": "2026-11-12 10:15:03", "claimed": "2026-11-12 10:26:00", "completed": "2026-11-12 16:47:12",
+  "rev": [ { "kind": "initial", "artifact": "scripts/Import-IndicatorFeed.ps1",
+    "desc": "Load the weekly shared indicator feed (hashes, domains, IPs) into the endpoint protection custom indicator list with a 30-day expiry, de-duplicated, and report how many were added, refreshed and expired. ACCEPTANCE: idempotent rerun; no indicator without an expiry; feed source and date recorded on each entry." } ],
+  "work": [ { "at": "2026-11-12 15:02:36", "by": "sec", "rev": 0, "sha": "b04d7e1", "artifact": "scripts/Import-IndicatorFeed.ps1; reports/ioc-import-2026-11-12.csv",
+    "summary": "Import-IndicatorFeed.ps1 parses the feed, normalizes hashes to lower-case SHA-256, skips private IP ranges, and upserts with a 30-day expiry and the feed date in the description. First run: 1,206 added, 0 refreshed, 0 expired; second run: 0 added, 1,206 refreshed.",
+    "tests": "Rerun on the same feed changes only expiry dates; a feed entry for 10.40.12.5 skipped and logged." } ],
+  "reviews": [ { "id": 1972, "by": "huginn", "verdict": "PASS", "at": "2026-11-12 16:30:48", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3043, revision R0.\nIdempotent, every indicator expires, and private ranges are excluded so a bad feed entry cannot block an internal host. No findings." } ],
+  "xfer": [ { "at": "2026-11-12 10:26:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-12 10:26:00", "in_progress", "sec"],
+    ["2026-11-12 15:03:20", "review", "sec"],
+    ["2026-11-12 16:47:12", "resolved", "sys", "R0 PASS huginn (1972)."]
+  ]
+},
+{
+  "id": 3049, "p": "threat", "lane": "awareness", "pri": 4, "status": "resolved",
+  "title": "November phishing simulation: results and follow-up training list",
+  "owner": "sec", "creator": "adv", "created": "2026-11-13 15:20:11", "claimed": "2026-11-13 15:31:00", "completed": "2026-11-14 11:52:03",
+  "rev": [ { "kind": "initial", "artifact": "reports/phish-sim-2026-11.md",
+    "desc": "Summarize the November simulation (an invoice-themed message with a macro-enabled attachment): delivered, opened, attachment opened, content enabled, reported, by department. Produce the follow-up training list. No individual names in the thread; the list goes to the training system only." } ],
+  "work": [ { "at": "2026-11-14 10:05:26", "by": "sec", "rev": 0, "artifact": "reports/phish-sim-2026-11.md",
+    "summary": "Delivered 1,140; opened 402; attachment opened 96; 'enable content' clicked 23 (finance 9, HR 5, operations 6, IT 3); reported 211. Finance had the highest enable rate on invoice themes. 23 users added to the training list in the training system; report recommends blocking macros in internet-origin documents rather than relying on training alone.",
+    "tests": "Counts reconciled with the simulation platform export; department totals sum to the overall figures." } ],
+  "reviews": [ { "id": 1977, "by": "huginn", "verdict": "PASS", "at": "2026-11-14 11:38:40", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3049, revision R0.\nNumbers reconcile. The recommendation is the useful part: 23 people clicked enable content on an invoice lure, and a technical control removes the click entirely. No personal data in the report. No findings." } ],
+  "xfer": [ { "at": "2026-11-13 15:31:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-13 15:31:00", "in_progress", "sec"],
+    ["2026-11-14 10:06:10", "review", "sec"],
+    ["2026-11-14 11:52:03", "resolved", "sys", "R0 PASS huginn (1977)."]
+  ]
+},
+{
+  "id": 3055, "p": "threat", "lane": "hardening", "pri": 5, "status": "resolved",
+  "title": "USB storage control audit on finance workstations",
+  "owner": "sec", "creator": "adv", "created": "2026-11-17 09:40:50", "claimed": "2026-11-17 09:52:00", "completed": "2026-11-17 16:11:34",
+  "rev": [ { "kind": "initial", "artifact": "reports/usb-audit-2026-11.md",
+    "desc": "Finance workstations should block USB mass storage except the two approved encrypted models. Check device control policy state and the last 30 days of device events on WS-FIN-001..030. ACCEPTANCE: per machine: policy applied yes or no; any allowed mass-storage device that is not an approved model listed." } ],
+  "work": [ { "at": "2026-11-17 14:30:17", "by": "sec", "rev": 0, "artifact": "reports/usb-audit-2026-11.md",
+    "summary": "30 of 30 finance machines report the device control policy applied. 30-day events: 112 blocked mass-storage insertions, 19 allowed (all approved encrypted models). WS-FIN-014 and WS-FIN-021: blocked insertions only. No exceptions needed.",
+    "tests": "Device control event export filtered to WS-FIN-*; policy state per host from the console." } ],
+  "reviews": [ { "id": 1981, "by": "huginn", "verdict": "PASS", "at": "2026-11-17 15:58:09", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3055, revision R0.\nAll machines covered; allowed devices checked against the approved model list by hardware id, not by name. No findings." } ],
+  "xfer": [ { "at": "2026-11-17 09:52:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-17 09:52:00", "in_progress", "sec"],
+    ["2026-11-17 14:31:00", "review", "sec"],
+    ["2026-11-17 16:11:34", "resolved", "sys", "R0 PASS huginn (1981)."]
+  ]
+},
+{
+  "id": 3061, "p": "threat", "lane": "hardening", "pri": 6, "status": "resolved",
+  "title": "Vulnerable driver blocklist rollout to the workstation policy",
+  "owner": "sec", "creator": "adv", "created": "2026-11-18 13:45:21", "claimed": "2026-11-18 13:56:00", "completed": "2026-11-19 15:20:48",
+  "rev": [ { "kind": "initial", "artifact": "policy/driver-blocklist.json; reports/driver-blocklist-audit.csv",
+    "desc": "Enable the vulnerable driver blocklist on workstations, audit mode for 24 hours first, then enforce. ACCEPTANCE: audit results reviewed for any driver in legitimate use before enforcement; rollback steps written." } ],
+  "work": [
+    { "at": "2026-11-19 08:22:14", "by": "sec", "rev": 0, "artifact": "policy/driver-blocklist.json; reports/driver-blocklist-audit.csv",
+      "summary": "24h audit across 1,184 workstations: 0 would-be blocks except 37 machines loading a label printer driver helper flagged by an older blocklist entry. Proposed enforcement with no exceptions.",
+      "tests": "Audit event export, 24h." },
+    { "at": "2026-11-19 13:40:52", "by": "sec", "rev": 0, "artifact": "policy/driver-blocklist.json; reports/driver-blocklist-audit.csv",
+      "summary": "Rework per muninn: the 37 flags are the PrintBridge label driver 4.2 helper, which the blocklist entry matched by an old version range that the vendor fixed in 4.2. Verified the 37 machines run 4.2.1 (outside the vulnerable range) and narrowed the rule to the vulnerable versions. Enforcement on; label printing tested on WS-FIN-021.",
+      "tests": "Re-audit 2h after the narrowed rule: 0 would-be blocks. Label print test on WS-FIN-021: success." }
+  ],
+  "reviews": [
+    { "id": 1991, "by": "muninn", "verdict": "REWORK", "at": "2026-11-19 09:40:33", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3061, revision R0, failure paths.\nFinding 1 (blocking): enforcement with no exceptions would block the label printer driver helper on 37 machines that print invoices and shipping labels. The audit shows it; the proposal ignores it. Required: identify the driver version, confirm whether it is actually vulnerable, and either narrow the rule or record an exception with an owner before enforcing." },
+    { "id": 1992, "by": "muninn", "verdict": "PASS", "at": "2026-11-19 15:05:12", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3061 after rework.\nThe 37 machines run a fixed version; the rule now matches only vulnerable versions; label printing tested on an affected machine. Rollback steps present. No findings." }
+  ],
+  "xfer": [ { "at": "2026-11-18 13:56:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-18 13:56:00", "in_progress", "sec"],
+    ["2026-11-19 08:23:00", "review", "sec"],
+    ["2026-11-19 09:41:00", "rework", "sys", "muninn REWORK (1991): enforcement would block the label printer helper on 37 machines."],
+    ["2026-11-19 13:41:30", "review", "sec"],
+    ["2026-11-19 15:20:48", "resolved", "sys", "PASS muninn (1992) after one rework round."]
+  ]
+},
+{
+  "id": 3067, "p": "threat", "lane": "incident", "pri": 7, "status": "resolved",
+  "title": "Close-out: blocked credential-phishing link on WS-HR-011 (SD-4307)",
+  "owner": "sec", "creator": "sys", "created": "2026-11-20 10:00:14", "claimed": "2026-11-20 10:06:00", "completed": "2026-11-20 14:48:55",
+  "rev": [ { "kind": "initial", "artifact": "reports/SD-4307-closeout.md",
+    "desc": "Created from service desk ticket SD-4307: the web proxy blocked a credential-phishing page opened from an email link on WS-HR-011. Confirm no credentials were submitted, check other recipients, and close out." } ],
+  "work": [ { "at": "2026-11-20 13:22:40", "by": "sec", "rev": 0, "artifact": "reports/SD-4307-closeout.md",
+    "summary": "Proxy blocked the page before it rendered (0 bytes returned, category 'phishing'); no POST to the domain from any host. The message reached 6 mailboxes; 2 others opened it, neither clicked. Messages purged (6 of 6); domain blocked at the gateway. No sign-in anomalies for the 6 users in 72 hours. Closed with the ticket.",
+    "tests": "Proxy query 72h for the domain; sign-in log review for the 6 accounts; purge job 7604 result 6/6." } ],
+  "reviews": [ { "id": 1996, "by": "huginn", "verdict": "PASS", "at": "2026-11-20 14:30:02", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3067, revision R0.\nEach claim has its query: proxy, mailbox, sign-in logs. Coverage stated (6 recipients, 72 hours). No findings." } ],
+  "xfer": [ { "at": "2026-11-20 10:06:00", "to": "sec", "by": "adv", "note": "Intake from SD-4307, routed to threat-analysis." } ],
+  "hist": [
+    ["2026-11-20 10:06:00", "in_progress", "sec"],
+    ["2026-11-20 13:23:30", "review", "sec"],
+    ["2026-11-20 14:48:55", "resolved", "sys", "R0 PASS huginn (1996); ticket SD-4307 closed."]
+  ]
+},
+{
+  "id": 3073, "p": "threat", "lane": "hardening", "pri": 4, "status": "resolved",
+  "title": "Retire stale endpoint protection exclusions for the old print spooler path",
+  "owner": "sec", "creator": "adv", "created": "2026-11-21 11:30:39", "claimed": "2026-11-21 11:41:00", "completed": "2026-11-21 16:02:18",
+  "rev": [ { "kind": "initial", "artifact": "reports/ep-exclusions-2026-11.md",
+    "desc": "Two exclusions reference a print spooler path from a driver removed in 2025. Confirm no machine has the path, remove the exclusions, record the change." } ],
+  "work": [ { "at": "2026-11-21 14:40:44", "by": "sec", "rev": 0, "artifact": "reports/ep-exclusions-2026-11.md",
+    "summary": "Live query: the excluded path exists on 0 of 1,184 workstations. Both exclusions removed; change recorded with the query id. The PrintBridge exclusion from #3036 is current and kept.",
+    "tests": "Console live query for the path: 0 results; policy export after change." } ],
+  "reviews": [ { "id": 2004, "by": "huginn", "verdict": "PASS", "at": "2026-11-21 15:44:51", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3073, revision R0.\nRemoval backed by a fleet-wide query showing the path is gone. No findings." } ],
+  "xfer": [ { "at": "2026-11-21 11:41:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-21 11:41:00", "in_progress", "sec"],
+    ["2026-11-21 14:41:30", "review", "sec"],
+    ["2026-11-21 16:02:18", "resolved", "sys", "R0 PASS huginn (2004)."]
+  ]
+},
+{
+  "id": 3079, "p": "threat", "lane": "runbook", "pri": 6, "status": "resolved",
+  "title": "Sweep runbook: four live queries and five per-machine statuses",
+  "owner": "sec", "creator": "adv", "created": "2026-11-24 15:45:07", "claimed": "2026-11-24 15:56:00", "completed": "2026-11-25 11:30:40",
+  "rev": [ { "kind": "initial", "artifact": "runbooks/vlan-sweep.md; sweep/template.csv",
+    "desc": "Write the runbook for a precautionary sweep around a detection: which live queries to run per host (scheduled task, file hash, network events to the indicator host, logons from the source host), how to batch them, which statuses a machine can have (not checked, clean, needs a second look, contained, offline) and how to record each with its query id. ACCEPTANCE: dry run on the lab VLAN." } ],
+  "work": [ { "at": "2026-11-25 09:48:23", "by": "sec", "rev": 0, "artifact": "runbooks/vlan-sweep.md; sweep/template.csv",
+    "summary": "Runbook with the four queries, 4 hosts in parallel, the five statuses and their meaning ('needs a second look' until confirmed and reviewed; 'offline' is not 'clean'), checkpoint cadence every batch or 2 hours, and a CSV template with status, time and query ids per machine. Dry run on the 5 lab VMs: 22 minutes, 5 clean.",
+    "tests": "Dry run on LAB-W11-01..05 with a planted test task on LAB-W11-03: flagged 'needs a second look' as expected." } ],
+  "reviews": [ { "id": 2018, "by": "huginn", "verdict": "PASS", "at": "2026-11-25 11:12:06", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3079, revision R0.\nThe status set is closed and each status has a definition, so counts in a morning report mean the same thing to everyone. Dry run caught the planted task. No findings." } ],
+  "xfer": [ { "at": "2026-11-24 15:56:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-24 15:56:00", "in_progress", "sec"],
+    ["2026-11-25 09:49:10", "review", "sec"],
+    ["2026-11-25 11:30:40", "resolved", "sys", "R0 PASS huginn (2018)."]
+  ]
+},
+{
+  "id": 3085, "p": "threat", "lane": "detection", "pri": 5, "status": "resolved",
+  "title": "Mailbox audit logging for finance and HR mailboxes",
+  "owner": "sec", "creator": "adv", "created": "2026-11-26 13:00:29", "claimed": "2026-11-26 13:11:00", "completed": "2026-11-26 17:25:12",
+  "rev": [ { "kind": "initial", "artifact": "reports/mailbox-audit-2026-11.md",
+    "desc": "Mail investigations need to know whether a recipient opened, previewed or downloaded an attachment. Confirm mailbox audit logging records those events for all finance and HR mailboxes with 90-day retention. ACCEPTANCE: per mailbox: audit on, actions logged, retention; a test message proves open and attachment download are recorded." } ],
+  "work": [ { "at": "2026-11-26 15:52:33", "by": "sec", "rev": 0, "artifact": "reports/mailbox-audit-2026-11.md",
+    "summary": "214 finance and HR mailboxes: audit on for 214, but 'attachment download' was not in the logged actions for 61 created before 2025; added. Retention 90 days on all. Test message to a lab mailbox: open, preview and attachment download each recorded within 3 minutes.",
+    "tests": "Audit configuration export before and after; test events found in the audit search." } ],
+  "reviews": [ { "id": 2027, "by": "huginn", "verdict": "PASS", "at": "2026-11-26 17:08:44", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3085, revision R0.\nThe gap in 61 older mailboxes would have made a later 'nobody opened it' claim unprovable for those users; fixed and tested. No findings." } ],
+  "xfer": [ { "at": "2026-11-26 13:11:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-26 13:11:00", "in_progress", "sec"],
+    ["2026-11-26 15:53:20", "review", "sec"],
+    ["2026-11-26 17:25:12", "resolved", "sys", "R0 PASS huginn (2027)."]
+  ]
+},
+{
+  "id": 3091, "p": "threat", "lane": "detection", "pri": 6, "status": "resolved",
+  "title": "PowerShell script block logging on all workstations",
+  "owner": "sec", "creator": "adv", "created": "2026-11-28 09:30:16", "claimed": "2026-11-28 09:41:00", "completed": "2026-11-28 16:40:29",
+  "rev": [ { "kind": "initial", "artifact": "policy/ps-logging.json; reports/ps-logging-rollout.csv",
+    "desc": "Encoded PowerShell is unreadable in process command lines. Turn on script block logging (event 4104) on all workstations so the decoded script is recorded when it runs, with the operational log sized at 256 MB. ACCEPTANCE: policy applied on all workstations; a test encoded command on a lab VM produces a readable 4104 event." } ],
+  "work": [ { "at": "2026-11-28 14:55:02", "by": "sec", "rev": 0, "artifact": "policy/ps-logging.json; reports/ps-logging-rollout.csv",
+    "summary": "Script block logging enabled by policy on 1,184 workstations; PowerShell Operational log 256 MB. Rollout status: 1,171 applied within 4 hours, 13 offline (applied on next check-in). Test on LAB-W11-01: an -EncodedCommand run produced event 4104 with the decoded text.",
+    "tests": "Policy compliance report; 4104 event captured on the lab VM." } ],
+  "reviews": [ { "id": 2036, "by": "huginn", "verdict": "PASS", "at": "2026-11-28 16:22:47", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3091, revision R0.\nLog size is large enough to keep a week on a typical workstation. The 13 offline machines are listed and apply on check-in. Tested with an encoded command, which is the case that matters. No findings." } ],
+  "xfer": [ { "at": "2026-11-28 09:41:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-28 09:41:00", "in_progress", "sec"],
+    ["2026-11-28 14:55:50", "review", "sec"],
+    ["2026-11-28 16:40:29", "resolved", "sys", "R0 PASS huginn (2036)."]
+  ]
+},
+{
+  "id": 3097, "p": "threat", "lane": "runbook", "pri": 4, "status": "resolved",
+  "title": "Quarterly review of the network containment playbook",
+  "owner": "sec", "creator": "adv", "created": "2026-11-30 10:20:09", "claimed": "2026-11-30 10:31:00", "completed": "2026-11-30 15:12:44",
+  "rev": [ { "kind": "initial", "artifact": "runbooks/containment.md",
+    "desc": "Review the containment playbook: who may contain and release a host, what evidence is collected before any reimage, how file retrieval works under containment over the management channel, and how release is recorded on the ticket. Update for the automatic containment enabled in #3036." } ],
+  "work": [ { "at": "2026-11-30 13:44:18", "by": "sec", "rev": 0, "artifact": "runbooks/containment.md",
+    "summary": "Playbook updated: automatic containment on high-severity detections (#3036); evidence collected under containment before any reimage (event logs, task XML, prefetch, AmCache, recent files); file retrieval through the console works under containment at about 256 kbps, so plan hours for large files; release only after the sweep and the finding review, recorded on the ticket with the time.",
+    "tests": "Tabletop walk-through against SD-4307 (#3067) records: steps match." } ],
+  "reviews": [ { "id": 2049, "by": "huginn", "verdict": "PASS", "at": "2026-11-30 14:58:30", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3097, revision R0.\nThe evidence-before-reimage step and the realistic retrieval rate are the two changes that will matter during an incident. No findings." } ],
+  "xfer": [ { "at": "2026-11-30 10:31:00", "to": "sec", "by": "adv", "note": "threat-analysis." } ],
+  "hist": [
+    ["2026-11-30 10:31:00", "in_progress", "sec"],
+    ["2026-11-30 13:45:00", "review", "sec"],
+    ["2026-11-30 15:12:44", "resolved", "sys", "R0 PASS huginn (2049)."]
+  ]
+}
+]

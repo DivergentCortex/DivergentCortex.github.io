@@ -1,0 +1,205 @@
+[
+{
+  "id": 3033, "p": "axon", "lane": "security", "pri": 9, "status": "resolved",
+  "title": "Path policy: deny agent writes outside the project root",
+  "owner": "max", "creator": "adv", "created": "2026-11-10 10:40:11", "claimed": "2026-11-10 10:52:30", "completed": "2026-11-11 09:18:44",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/path-rules.ts; config/policy.json",
+    "desc": "Axon admits a write anywhere the daemon's user can write. Agent seats must be confined to their project root.\nREQUIRED: every mutation tool (commit_file, surgical_edit, relocate_path, ensure_dir) resolves the target with symlinks followed and denies it when the real path is outside the calling seat's registered project root, with denial reason `path_outside_project`. Allowed exceptions are listed in config/policy.json (the shared captures folder, the seat's scratchpad).\nACCEPTANCE: tests for `..` traversal, a symlink pointing out of the root, an absolute path outside, and the listed exceptions; denial counted in `axon_policy_decisions_total{decision=\"deny\"}`." } ],
+  "work": [
+    { "at": "2026-11-10 16:31:09", "by": "max", "rev": 0, "sha": "a3e7714", "artifact": "src/policy/path-rules.ts; src/tools/mutation-guard.ts; tests/policy_path_rules.test.ts",
+      "summary": "path-rules.ts resolves the target with fs.realpath on the deepest existing ancestor, then compares against the seat's root from the routing table; deny with `path_outside_project` and the resolved path in the reason. Wired into the four mutation tools through mutation-guard.ts.",
+      "tests": "npx vitest run tests/policy_path_rules.test.ts: 14 of 14 (.. traversal, symlink out, absolute outside, scratchpad exception, captures exception)." },
+    { "at": "2026-11-11 08:40:27", "by": "max", "rev": 0, "sha": "f19c0d8", "artifact": "src/policy/path-rules.ts; tests/policy_path_rules.test.ts",
+      "summary": "Muninn's case fixed: a new file in a directory that does not exist yet was resolved against the nonexistent path, so a symlinked parent created in the same call slipped through. The guard now resolves the deepest existing ancestor and rejects any later component that is a symlink.",
+      "tests": "New case 'symlinked parent created mid-call' denied. 15 of 15." }
+  ],
+  "reviews": [
+    { "id": 1962, "by": "huginn", "verdict": "PASS", "at": "2026-11-10 18:02:55", "rev": 0,
+      "text": "### HUGINN\nReviewed: task #3033, revision R0. Files: `src/policy/path-rules.ts`, `src/tools/mutation-guard.ts`, tests.\nOne guard for all four mutation tools instead of four copies. Denial reasons are stable strings. Exceptions are data, not code. No findings." },
+    { "id": 1963, "by": "muninn", "verdict": "REWORK", "at": "2026-11-10 18:40:21", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3033, revision R0, failure paths.\nFinding 1 (blocking): `path-rules.ts:41` calls realpath on the full target; for a target whose parent does not exist it falls back to the literal path. `ensure_dir a/link` followed by `commit_file a/link/x` where `link` is created as a symlink out of the root between the two checks is admitted. Required: resolve the deepest existing ancestor and refuse symlink components below it." },
+    { "id": 1965, "by": "muninn", "verdict": "PASS", "at": "2026-11-11 09:05:12", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3033 after rework.\nFinding 1 resolved; the mid-call symlink case is denied with `path_outside_project`. Checked Windows-style separators passed through the MCP layer: normalized before resolution. No findings." }
+  ],
+  "xfer": [ { "at": "2026-11-10 10:52:30", "to": "max", "by": "adv", "note": "Axon internals go to the axon team only." } ],
+  "hist": [
+    ["2026-11-10 10:52:30", "in_progress", "max"],
+    ["2026-11-10 16:32:00", "review", "max"],
+    ["2026-11-10 18:41:00", "rework", "sys", "muninn REWORK (1963): symlinked parent created mid-call escapes the root."],
+    ["2026-11-11 08:41:10", "review", "max"],
+    ["2026-11-11 09:18:44", "resolved", "sys", "PASS huginn (1962), muninn (1965)."]
+  ]
+},
+{
+  "id": 3038, "p": "axon", "lane": "backend", "pri": 7, "status": "resolved",
+  "title": "Audit journal rotation at 256 MB with a checksum chain",
+  "owner": "dev", "creator": "adv", "created": "2026-11-11 09:20:33", "claimed": "2026-11-11 09:35:00", "completed": "2026-11-11 17:52:16",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/journal-rotation.ts",
+    "desc": "The audit journal grows without bound on the dev daemon (11 GB after 3 weeks). Rotate it.\nREQUIRED: rotate at 256 MB (`policy.journal.rotateBytes`); each new segment starts with the SHA-256 of the previous segment's last record, so a removed or edited segment breaks the chain; keep 30 segments, compress older ones. Rotation must not drop or reorder a record written during the switch.\nACCEPTANCE: `axon journal verify` walks the chain and reports the first break; tests for rotation under concurrent appends." } ],
+  "work": [ { "at": "2026-11-11 15:10:48", "by": "dev", "rev": 0, "sha": "6d0a2f3", "artifact": "src/policy/journal-rotation.ts; src/cli/journal-verify.ts; tests/journal_rotation.test.ts",
+    "summary": "Rotation under the journal's append lock: the last record of segment N is hashed, segment N+1 opens with a header carrying that hash and the segment number, then the lock is released. 30 segments kept, gzip for segments older than 2. `axon journal verify` reports segment and offset of the first broken link.",
+    "tests": "npx vitest run tests/journal_rotation.test.ts: 9 of 9, including 10,000 concurrent appends across 3 forced rotations with 0 lost and 0 reordered records; verify detects an edited byte in segment 2." } ],
+  "reviews": [
+    { "id": 1967, "by": "huginn", "verdict": "PASS", "at": "2026-11-11 17:21:30", "rev": 0,
+      "text": "### HUGINN\nReviewed: task #3038, revision R0.\nRotation happens under the same lock as append, so no record straddles segments. The chain header makes deletion detectable. Retention and compression are settings. No findings." },
+    { "id": 1969, "by": "muninn", "verdict": "PASS", "at": "2026-11-11 17:40:02", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3038, failure paths.\nDisk full during rotation: the new segment fails to open, the lock is released, and appends continue on the old segment with a logged error; nothing is lost. Crash between header write and lock release: on restart the half-written header is detected and the segment rewritten. No findings." }
+  ],
+  "xfer": [ { "at": "2026-11-11 09:35:00", "to": "dev", "by": "adv", "note": "axon-mcp-developer takes the journal rotation." } ],
+  "hist": [
+    ["2026-11-11 09:35:00", "in_progress", "dev"],
+    ["2026-11-11 15:11:30", "review", "dev"],
+    ["2026-11-11 17:52:16", "resolved", "sys", "PASS huginn (1967), muninn (1969)."]
+  ]
+},
+{
+  "id": 3044, "p": "axon", "lane": "security", "pri": 8, "status": "resolved",
+  "title": "axon_run_script: resolve the interpreter from the extension, block direct interpreter calls",
+  "owner": "dev", "creator": "adv", "created": "2026-11-12 14:40:09", "claimed": "2026-11-12 14:55:21", "completed": "2026-11-13 10:31:40",
+  "rev": [ { "kind": "initial", "artifact": "src/tools/run-script.ts; config/interpreters.json",
+    "desc": "Seats run code by calling interpreters directly through the process tool, which bypasses script policy and leaves no record of what ran. Route it through one tool.\nREQUIRED: `axon_run_script(path, args)` picks the interpreter from the extension via config/interpreters.json (.py python3, .ps1 pwsh, .sh bash, .js/.mjs node), applies script policy, backs up the script before execution and returns stdout, stderr, exit code and duration. `axon_launch_process` refuses commands that start with a listed interpreter and points to run_script.\nACCEPTANCE: tests for each extension, refusal of `python3 x.py` via launch_process, and the backup copy." } ],
+  "work": [ { "at": "2026-11-13 08:44:37", "by": "dev", "rev": 0, "sha": "9b5e061", "artifact": "src/tools/run-script.ts; src/tools/launch-process.ts; config/interpreters.json; tests/run_script.test.ts",
+    "summary": "run-script.ts resolves the interpreter from the extension, writes a backup copy under ~/.axon/backups/execute_<path>{n}, runs with the configured timeout (default 30s), and reports interpreter, exit code and duration. launch-process.ts refuses a command whose first token is a configured interpreter, naming axon_run_script.",
+    "tests": "npx vitest run tests/run_script.test.ts: 13 of 13." } ],
+  "reviews": [ { "id": 1971, "by": "huginn", "verdict": "PASS", "at": "2026-11-13 10:12:58", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3044, revision R0.\nOne path for running code means one place for policy and one backup per run. The refusal message names the replacement tool. Checked `env python3` and `/usr/bin/python3` prefixes: both refused. No findings." } ],
+  "xfer": [ { "at": "2026-11-12 14:55:21", "to": "dev", "by": "adv", "note": "Tooling change on Axon; axon-mcp-developer." } ],
+  "hist": [
+    ["2026-11-12 14:55:21", "in_progress", "dev"],
+    ["2026-11-13 08:45:30", "review", "dev"],
+    ["2026-11-13 10:31:40", "resolved", "sys", "R0 PASS huginn (1971)."]
+  ]
+},
+{
+  "id": 3050, "p": "axon", "lane": "performance", "pri": 5, "status": "superseded",
+  "title": "Prototype an async audit writer behind a feature flag",
+  "owner": "dev", "creator": "adv", "created": "2026-11-14 10:05:51", "claimed": "2026-11-14 10:20:00",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/async-audit.ts",
+    "desc": "Tool calls feel slow on the dev daemon and the audit write is suspected. Prototype an asynchronous audit writer behind `policy.audit.async` (default off) to see whether it helps, without changing durability for mutations." } ],
+  "work": [ { "at": "2026-11-14 16:48:30", "by": "dev", "rev": 0, "artifact": "src/policy/async-audit.ts",
+    "summary": "Prototype writes audit records from a queue on a worker; mutations still await their record. Local benchmark shows a large drop in mean gate time, but there is no production measurement to compare against and no answer for a full queue or a reload during a pending write. Recommend measuring first and designing properly rather than shipping the prototype.",
+    "tests": "Local benchmark only (synthetic 500 calls/s): mean gate time 7.9ms -> 1.6ms. No failure-mode tests." } ],
+  "xfer": [ { "at": "2026-11-14 10:20:00", "to": "dev", "by": "adv", "note": "Exploratory prototype, not for review." } ],
+  "hist": [
+    ["2026-11-14 10:20:00", "in_progress", "dev"],
+    ["2026-11-14 17:02:11", "deferred", "adv", "Prototype parked: measure the real gate before designing. No production numbers yet."],
+    ["2026-12-01 08:43:05", "superseded", "adv", "Replaced by #3104 (measure) and #3108 (design two-phase policy evaluation with the three durability constraints).", 3108]
+  ]
+},
+{
+  "id": 3056, "p": "axon", "lane": "backend", "pri": 8, "status": "resolved",
+  "title": "File leases: one seat edits a file at a time, others queue",
+  "owner": "max", "creator": "adv", "created": "2026-11-17 11:20:15", "claimed": "2026-11-17 11:31:02", "completed": "2026-11-18 09:44:51",
+  "rev": [ { "kind": "initial", "artifact": "src/locks/file-lease.ts; src/tools/mutation-guard.ts",
+    "desc": "Two seats on the same project can edit the same file at once and the second write silently wins. Add file leases.\nREQUIRED: the first mutation of a path takes a lease (30 minutes, renewed on each write); a second seat's mutation is denied with the holder, the holder's task and the lease age, and the requester is queued. On release (explicit or expiry) the lease is granted to the first queued seat and both events are posted to the project thread ('File lock: X held', 'File lock: X granted', with wait time).\nACCEPTANCE: tests for deny, queue order, expiry, and that a release posts the grant." } ],
+  "work": [ { "at": "2026-11-17 18:20:42", "by": "max", "rev": 0, "sha": "1e6b9d4", "artifact": "src/locks/file-lease.ts; src/tools/mutation-guard.ts; src/thread/lock-posts.ts; tests/file_lease.test.ts",
+    "summary": "Leases keyed by resolved path in the daemon's SQLite store; 30-minute lease renewed per write; denial carries holder seat, task id and lease start; FIFO queue per path; release or expiry grants the next requester and posts both messages with the wait time. `axon_lock_release(path)` for explicit release.",
+    "tests": "npx vitest run tests/file_lease.test.ts: 11 of 11 (deny with holder, FIFO grant, expiry at 30m on FakeClock, thread posts)." } ],
+  "reviews": [
+    { "id": 1983, "by": "huginn", "verdict": "PASS", "at": "2026-11-18 08:50:30", "rev": 0,
+      "text": "### HUGINN\nReviewed: task #3056, revision R0.\nThe denial tells the requester who holds the file and for what task, which is what lets two seats agree on an order on the thread. Grant on release is automatic. No findings." },
+    { "id": 1985, "by": "muninn", "verdict": "PASS", "at": "2026-11-18 09:31:07", "rev": 0,
+      "text": "### MUNINN\nReviewed: task #3056, failure paths.\nHolder crashes: lease expires after 30m and the queue proceeds. Daemon restart: leases persist in SQLite and are honored. Same seat, two sessions: treated as one holder, which is correct for a handoff. No findings." }
+  ],
+  "xfer": [ { "at": "2026-11-17 11:31:02", "to": "max", "by": "adv", "note": "Axon internals, axon-maestro." } ],
+  "hist": [
+    ["2026-11-17 11:31:02", "in_progress", "max"],
+    ["2026-11-17 18:21:30", "review", "max"],
+    ["2026-11-18 09:44:51", "resolved", "sys", "PASS huginn (1983), muninn (1985)."]
+  ]
+},
+{
+  "id": 3062, "p": "axon", "lane": "infrastructure", "pri": 5, "status": "resolved",
+  "title": "Metrics endpoint for the Axon daemon",
+  "owner": "dev", "creator": "adv", "created": "2026-11-18 16:20:30", "claimed": "2026-11-18 16:31:44", "completed": "2026-11-19 11:06:20",
+  "rev": [ { "kind": "initial", "artifact": "src/metrics/server.ts",
+    "desc": "Expose daemon metrics in text exposition format on 127.0.0.1:9464/metrics: tool calls by tool and outcome, policy decisions, journal size and segment count, lease count and queue depth. Localhost only. ACCEPTANCE: scrape succeeds, all series documented in docs/metrics.md, endpoint refuses non-loopback connections." } ],
+  "work": [ { "at": "2026-11-19 09:02:15", "by": "dev", "rev": 0, "sha": "5a71e3c", "artifact": "src/metrics/server.ts; docs/metrics.md; tests/metrics_server.test.ts",
+    "summary": "Endpoint on 127.0.0.1:9464 with 14 series documented in docs/metrics.md; bound to loopback, a request from another address is refused at accept.",
+    "tests": "npx vitest run tests/metrics_server.test.ts: 6 of 6; manual scrape of the dev daemon returns all 14 series." } ],
+  "reviews": [ { "id": 1993, "by": "huginn", "verdict": "PASS", "at": "2026-11-19 10:50:39", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3062, revision R0.\nLoopback bind plus refusal; label sets are bounded (tool names and outcomes, no paths), so cardinality stays small. No findings." } ],
+  "xfer": [ { "at": "2026-11-18 16:31:44", "to": "dev", "by": "adv", "note": "axon-mcp-developer." } ],
+  "hist": [
+    ["2026-11-18 16:31:44", "in_progress", "dev"],
+    ["2026-11-19 09:03:00", "review", "dev"],
+    ["2026-11-19 11:06:20", "resolved", "sys", "R0 PASS huginn (1993)."]
+  ]
+},
+{
+  "id": 3068, "p": "axon", "lane": "test", "pri": 6, "status": "resolved",
+  "title": "Test hooks module, compiled out of production builds",
+  "owner": "dev", "creator": "adv", "created": "2026-11-20 13:30:48", "claimed": "2026-11-20 13:41:00", "completed": "2026-11-21 08:58:12",
+  "rev": [ { "kind": "initial", "artifact": "src/test-hooks/index.ts; build/strip-test-hooks.mjs",
+    "desc": "Failure-mode tests need to pause the daemon at named points (before a swap, before a flush). Add a test hooks module that registers only when AXON_TEST_HOOKS=1 and is stripped from production builds, so no hook can be reached in a deployed daemon. ACCEPTANCE: the production bundle contains no reference to the module; a test proves registration is a no-op without the variable." } ],
+  "work": [ { "at": "2026-11-21 07:40:19", "by": "dev", "rev": 0, "sha": "c08e4a7", "artifact": "src/test-hooks/index.ts; build/strip-test-hooks.mjs; tests/test_hooks.test.ts",
+    "summary": "`__testHooks` registry with named points; registration is a no-op unless AXON_TEST_HOOKS=1; the build step replaces the module with an empty stub and fails the build if any 'testHooks' string remains in dist/.",
+    "tests": "npx vitest run tests/test_hooks.test.ts: 4 of 4; `grep -c testHooks dist/axon.js` = 0 after build." } ],
+  "reviews": [ { "id": 1998, "by": "huginn", "verdict": "PASS", "at": "2026-11-21 08:40:55", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3068, revision R0.\nDouble guard: environment variable at runtime, stripping at build, and the build fails if stripping missed anything. No findings." } ],
+  "xfer": [ { "at": "2026-11-20 13:41:00", "to": "dev", "by": "adv", "note": "axon-mcp-developer." } ],
+  "hist": [
+    ["2026-11-20 13:41:00", "in_progress", "dev"],
+    ["2026-11-21 07:41:00", "review", "dev"],
+    ["2026-11-21 08:58:12", "resolved", "sys", "R0 PASS huginn (1998)."]
+  ]
+},
+{
+  "id": 3074, "p": "axon", "lane": "performance", "pri": 5, "status": "superseded",
+  "title": "Investigate p99 spikes on tool calls during the afternoon peak",
+  "owner": null, "creator": "adv", "created": "2026-11-21 15:00:27",
+  "rev": [ { "kind": "initial",
+    "desc": "Seats report occasional 50-60ms tool calls in the afternoon on the dev daemon. Find out where the time goes before anyone changes the gate. Probably the audit write; confirm." } ],
+  "hist": [ ["2026-12-01 08:41:12", "superseded", "adv", "Folded into #3104, which measures the evaluation and audit-write halves of PolicyGate.check() separately over 24 hours.", 3104] ]
+},
+{
+  "id": 3080, "p": "axon", "lane": "backend", "pri": 7, "status": "resolved",
+  "title": "Policy reload validates the new file before replacing the active policy",
+  "owner": "max", "creator": "adv", "created": "2026-11-25 10:10:33", "claimed": "2026-11-25 10:21:40", "completed": "2026-11-25 17:14:58",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/reload.ts",
+    "desc": "A malformed policy file on reload is parsed partially and replaces the active policy, leaving rules missing until the next good reload. Validate first.\nREQUIRED: reload parses and validates the new file completely; on any error the active policy stays in place, the error is logged with file and line, and `axon_policy_reload_total{outcome=\"rejected\"}` increments.\nACCEPTANCE: tests with a truncated file, a schema error and a valid file." } ],
+  "work": [ { "at": "2026-11-25 15:22:01", "by": "max", "rev": 0, "sha": "3f4c8e2", "artifact": "src/policy/reload.ts; tests/policy_reload_validate.test.ts",
+    "summary": "reload() parses into a new object, validates against the schema, and only then replaces the active policy; a rejected file leaves the active policy untouched and logs file, line and reason.",
+    "tests": "npx vitest run tests/policy_reload_validate.test.ts: 6 of 6 (truncated file, schema error, valid file, reload during a call)." } ],
+  "reviews": [ { "id": 2021, "by": "muninn", "verdict": "PASS", "at": "2026-11-25 17:01:44", "rev": 0,
+    "text": "### MUNINN\nReviewed: task #3080, failure paths.\nTruncated and invalid files are rejected and the active policy stays. Note for later work: the active policy is still replaced by reassigning a field that callers read without a generation check; any future change that clears it before replacement would open a window. Not a finding against this change." } ],
+  "xfer": [ { "at": "2026-11-25 10:21:40", "to": "max", "by": "adv", "note": "axon-maestro." } ],
+  "hist": [
+    ["2026-11-25 10:21:40", "in_progress", "max"],
+    ["2026-11-25 15:23:00", "review", "max"],
+    ["2026-11-25 17:14:58", "resolved", "sys", "R0 PASS muninn (2021)."]
+  ]
+},
+{
+  "id": 3086, "p": "axon", "lane": "backend", "pri": 6, "status": "resolved",
+  "title": "Stable denial codes for every PolicyGate deny",
+  "owner": "dev", "creator": "adv", "created": "2026-11-26 16:30:12", "claimed": "2026-11-26 16:41:00", "completed": "2026-11-27 11:20:35",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/denials.ts; docs/denials.md",
+    "desc": "Denials carry free-text reasons that change between versions, so seats and dashboards cannot match on them. Give every deny a stable code (`path_outside_project`, `lease_held`, `script_policy`, ...) plus the human text, list them in docs/denials.md, and label the decisions counter by code." } ],
+  "work": [ { "at": "2026-11-27 09:18:26", "by": "dev", "rev": 0, "sha": "8e9a0b5", "artifact": "src/policy/denials.ts; docs/denials.md; tests/policy_denials.test.ts",
+    "summary": "17 denial codes in one enum; PolicyDenied carries code and text; docs/denials.md lists each with an example; metrics label by code.",
+    "tests": "npx vitest run tests/policy_denials.test.ts: 17 of 17 (one per code); a lint check fails if a deny is raised without a code." } ],
+  "reviews": [ { "id": 2031, "by": "huginn", "verdict": "PASS", "at": "2026-11-27 11:02:10", "rev": 0,
+    "text": "### HUGINN\nReviewed: task #3086, revision R0.\nCodes are an enum, the lint check prevents new uncoded denials, and the docs list every code. No findings." } ],
+  "xfer": [ { "at": "2026-11-26 16:41:00", "to": "dev", "by": "adv", "note": "axon-mcp-developer." } ],
+  "hist": [
+    ["2026-11-26 16:41:00", "in_progress", "dev"],
+    ["2026-11-27 09:19:10", "review", "dev"],
+    ["2026-11-27 11:20:35", "resolved", "sys", "R0 PASS huginn (2031)."]
+  ]
+},
+{
+  "id": 3094, "p": "axon", "lane": "infrastructure", "pri": 4, "status": "open",
+  "title": "Alert on journal disk latency on the dev daemon",
+  "owner": null, "creator": "adv", "created": "2026-11-28 14:00:55",
+  "rev": [ { "kind": "initial", "artifact": "ops/alerts/axon-journal-disk.yaml",
+    "desc": "The audit journal's fsync latency drives tool-call tails (suspected; #3104 will measure). Add an alert when the journal disk's p99 write latency exceeds 50ms for 5 minutes, posted to the axon thread. Waits for #3104's numbers to set the threshold." } ]
+},
+{
+  "id": 3101, "p": "axon", "lane": "backend", "pri": 5, "status": "open",
+  "title": "Policy file schema: reject unknown keys at load",
+  "owner": null, "creator": "adv", "created": "2026-12-01 08:20:40",
+  "rev": [ { "kind": "initial", "artifact": "src/policy/schema.ts",
+    "desc": "A misspelled rule key in the policy file is ignored silently, so the rule the author meant does not apply. Make the schema strict: unknown keys fail validation at load and reload with file, line and the closest known key. After #3112 lands, because it touches the same load path." } ]
+}
+]
