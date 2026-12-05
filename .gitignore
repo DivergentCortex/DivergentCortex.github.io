@@ -16,4 +16,4 @@ dist.next/
 dist.previous/
 dist.failed/
 # Real page captures and the samples cut from them; never published (docs/DEMO_DATA_PLAN.md)
-captures/
+
