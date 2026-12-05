@@ -5,9 +5,10 @@ import { Well } from '../../../../../foundation/frontend/src/core/components/Sur
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
 import { readTaskAttention } from './readers/taskAttentionReader'
 import { readTaskFilterOptions } from './readers/taskFilterOptionsReader'
+import { readTaskListProjects } from './readers/taskListReader'
 import { readTaskMatrix } from './readers/taskMatrixReader'
 import { statusText } from './taskPresentation'
-import { readCapturedProjectPaths, readProjectDisplayName } from '../data/postApi'
+import { readProjectDisplayName } from '../data/postApi'
 import type { TaskBoardLaneTotal, TaskListRequest, TaskListResponse } from './types'
 
 interface TaskFiltersProps {
@@ -32,7 +33,7 @@ function BoardLane({ lane }: { lane: TaskBoardLaneTotal }) {
 /** The status filter, search and tick control of the list, with the served board lane and attention totals. */
 export function TaskFilters({ request, page, allShownTicked, onRequest, onTickShown }: TaskFiltersProps) {
   const project = request.project_path
-  const projectOptions: readonly RadioOption<string | null>[] = readCapturedProjectPaths().map(path => ({ id: path, label: readProjectDisplayName(path) ?? path }))
+  const projectOptions: readonly RadioOption<string | null>[] = readTaskListProjects().map(path => ({ id: path, label: readProjectDisplayName(path) ?? path }))
   const statusOptions: readonly RadioOption<string | null>[] = [{ id: null, label: 'all' }, ...(readTaskFilterOptions(project)?.statuses ?? []).map(status => ({ id: status, label: statusText(status) }))]
   const lanes = readTaskMatrix(project)?.items ?? null
   const attention = Object.entries(readTaskAttention(project)?.counts ?? {})

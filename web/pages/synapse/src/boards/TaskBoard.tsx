@@ -9,8 +9,7 @@ import { TaskFilters } from '../tasks/TaskFilters'
 import { TaskListRow } from '../tasks/TaskListRow'
 import { readProjectAgents } from '../tasks/readers/agentRosterReader'
 import { readTaskDetail } from '../tasks/readers/taskDetailReader'
-import { readCapturedTaskRows, readTaskList } from '../tasks/readers/taskListReader'
-import { readCapturedProjectPaths } from '../data/postApi'
+import { readCapturedTaskRows, readTaskList, readTaskListProjects } from '../tasks/readers/taskListReader'
 import { taskLabels } from '../tasks/taskPresentation'
 import type { TaskListRequest, TaskRow } from '../tasks/types'
 import { useEscapeLayer } from '@/core/components/useEscapeLayer'
@@ -20,8 +19,6 @@ export type { TaskRow } from '../tasks/types'
 
 type View = 'tasks' | 'efficiency'
 const views: readonly RadioOption<View>[] = [{ id: 'tasks', label: 'Tasks' }, { id: 'efficiency', label: 'Efficiency' }]
-/** The list opens on the first project the capture read, since the service serves task lists per project. */
-const firstProject: TaskListRequest = { status: null, project_path: readCapturedProjectPaths()[0] ?? null, query: '' }
 const listedSelection = 6
 
 function isTextEntry(target: EventTarget): boolean {
@@ -32,7 +29,11 @@ function isTextEntry(target: EventTarget): boolean {
 export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | null; onClose: () => void }) {
   const [view, setView] = useState<View>('tasks')
   const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
-  const [request, setRequest] = useState<TaskListRequest>(() => initialTask ? { ...firstProject, project_path: initialTask.project_path } : firstProject)
+  const [request, setRequest] = useState<TaskListRequest>(() => ({
+    project_path: initialTask?.project_path ?? readTaskListProjects()[0] ?? null,
+    status: null,
+    query: '',
+  }))
   const [ticked, setTicked] = useState<ReadonlySet<number>>(() => new Set())
   const [action, setAction] = useState<TaskActionMode | null>(null)
   const [result, setResult] = useState('')
@@ -78,7 +79,7 @@ export function TaskBoard({ initialTask, onClose }: { initialTask: TaskRow | nul
     if (input.mode === 'remove') setSelectedId(null)
   }
   function showProject(project_path: string) {
-    setRequest({ ...firstProject, project_path })
+    setRequest({ project_path, status: null, query: '' })
     setView('tasks')
     setResult('')
   }

@@ -21069,16 +21069,55 @@ function uT(e) {
 var dT = o((() => {
 	St();
 }));
-// src/tasks/readers/taskMatrixReader.ts
+// src/tasks/readers/taskListReader.ts
 function fT(e) {
+	if (e.query.trim() !== "") return {
+		response: null,
+		reason: "Not captured: the capture reads no task search."
+	};
+	if (e.project_path === null) return {
+		response: null,
+		reason: "Not captured: the service serves task lists per project. Choose a project."
+	};
+	let t = ot("tasks", "list", e.status === null ? { project_path: e.project_path } : {
+		project_path: e.project_path,
+		status: e.status,
+		...hT
+	});
+	return t.ok ? {
+		response: t.response,
+		reason: null
+	} : {
+		response: null,
+		reason: t.message
+	};
+}
+function pT() {
+	return lt("tasks", "list").flatMap((e) => e.project_path !== null && e.query.status == null && fT({
+		project_path: e.project_path,
+		status: null,
+		query: ""
+	}).response !== null ? [e.project_path] : []);
+}
+function mT() {
+	return lt("tasks", "list").flatMap((e) => e.response?.items ?? []);
+}
+var hT, gT = o((() => {
+	St(), hT = {
+		page: 1,
+		page_size: 10
+	};
+}));
+// src/tasks/readers/taskMatrixReader.ts
+function _T(e) {
 	return ut("tasks", "board", e);
 }
-var pT = o((() => {
+var vT = o((() => {
 	St();
 }));
 // src/tasks/TaskFilters.tsx
-function mT({ name: e, value: t, warn: n = !1 }) {
-	return /* @__PURE__ */ (0, _T.jsxs)(j, {
+function yT({ name: e, value: t, warn: n = !1 }) {
+	return /* @__PURE__ */ (0, ST.jsxs)(j, {
 		tone: n && t !== 0 ? "warning" : "quiet",
 		title: "Total as served",
 		children: [
@@ -21088,14 +21127,14 @@ function mT({ name: e, value: t, warn: n = !1 }) {
 		]
 	});
 }
-function hT({ lane: e }) {
-	return /* @__PURE__ */ (0, _T.jsx)(mT, {
+function bT({ lane: e }) {
+	return /* @__PURE__ */ (0, ST.jsx)(yT, {
 		name: e.board_lane,
 		value: e.task_count
 	});
 }
-function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown: i }) {
-	let a = e.project_path, o = ft().map((e) => ({
+function xT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown: i }) {
+	let a = e.project_path, o = pT().map((e) => ({
 		id: e,
 		label: mt(e) ?? e
 	})), s = [{
@@ -21104,11 +21143,11 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 	}, ...(uT(a)?.statuses ?? []).map((e) => ({
 		id: e,
 		label: _C(e)
-	}))], c = fT(a)?.items ?? null, l = Object.entries(cT(a)?.counts ?? {});
-	return /* @__PURE__ */ (0, _T.jsxs)(_T.Fragment, { children: [/* @__PURE__ */ (0, _T.jsxs)("div", {
+	}))], c = _T(a)?.items ?? null, l = Object.entries(cT(a)?.counts ?? {});
+	return /* @__PURE__ */ (0, ST.jsxs)(ST.Fragment, { children: [/* @__PURE__ */ (0, ST.jsxs)("div", {
 		className: "cortex-task-view__filters",
 		children: [
-			/* @__PURE__ */ (0, _T.jsx)(pC, {
+			/* @__PURE__ */ (0, ST.jsx)(pC, {
 				label: "Project",
 				options: o,
 				value: a,
@@ -21118,7 +21157,7 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 					status: null
 				})
 			}),
-			/* @__PURE__ */ (0, _T.jsx)(pC, {
+			/* @__PURE__ */ (0, ST.jsx)(pC, {
 				label: "Task status",
 				options: s,
 				value: e.status,
@@ -21127,13 +21166,13 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 					status: t
 				})
 			}),
-			/* @__PURE__ */ (0, _T.jsxs)(p_, {
+			/* @__PURE__ */ (0, ST.jsxs)(p_, {
 				className: "cortex-task-view__search",
-				children: [/* @__PURE__ */ (0, _T.jsx)("span", {
+				children: [/* @__PURE__ */ (0, ST.jsx)("span", {
 					"aria-hidden": "true",
 					className: "cortex-task-view__search-mark",
 					children: "⌕"
-				}), /* @__PURE__ */ (0, _T.jsx)(dh, {
+				}), /* @__PURE__ */ (0, ST.jsx)(dh, {
 					id: "synapse-task-search",
 					compact: !0,
 					value: e.query,
@@ -21145,7 +21184,7 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 					"aria-label": "Search tasks"
 				})]
 			}),
-			/* @__PURE__ */ (0, _T.jsx)(U, {
+			/* @__PURE__ */ (0, ST.jsx)(U, {
 				variant: "quiet",
 				size: "small",
 				onClick: i,
@@ -21153,22 +21192,22 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 				children: n ? "untick shown" : "tick shown"
 			})
 		]
-	}), /* @__PURE__ */ (0, _T.jsxs)("div", {
+	}), /* @__PURE__ */ (0, ST.jsxs)("div", {
 		className: "cortex-task-view__totals",
 		"aria-label": "Board lane totals and attention counts as served",
 		children: [
-			c !== null && c.map((e) => /* @__PURE__ */ (0, _T.jsx)(hT, { lane: e }, e.board_lane)),
-			c === null && /* @__PURE__ */ (0, _T.jsx)(j, {
+			c !== null && c.map((e) => /* @__PURE__ */ (0, ST.jsx)(bT, { lane: e }, e.board_lane)),
+			c === null && /* @__PURE__ */ (0, ST.jsx)(j, {
 				tone: "quiet",
 				title: "Not supplied by this capture",
 				children: "Board lane totals · not reported"
 			}),
-			l.map(([e, t]) => /* @__PURE__ */ (0, _T.jsx)(mT, {
+			l.map(([e, t]) => /* @__PURE__ */ (0, ST.jsx)(yT, {
 				name: e.replaceAll("_", " "),
 				value: t,
-				warn: vT.has(e)
+				warn: CT.has(e)
 			}, e)),
-			t !== null && /* @__PURE__ */ (0, _T.jsxs)("span", {
+			t !== null && /* @__PURE__ */ (0, ST.jsxs)("span", {
 				className: "cortex-task-view__served",
 				children: [
 					"Captured page ",
@@ -21183,33 +21222,33 @@ function gT({ request: e, page: t, allShownTicked: n, onRequest: r, onTickShown:
 		]
 	})] });
 }
-var _T, vT, yT = o((() => {
-	jm(), _h(), Wt(), h_(), gC(), lT(), dT(), pT(), CC(), St(), _T = A(), vT = /* @__PURE__ */ new Set([
+var ST, CT, wT = o((() => {
+	jm(), _h(), Wt(), h_(), gC(), lT(), dT(), gT(), vT(), CC(), St(), ST = A(), CT = /* @__PURE__ */ new Set([
 		"needs_attention",
 		"operator_action",
 		"blocked_rework"
 	]);
 }));
 // src/tasks/TaskListRow.tsx
-function bT(e) {
+function TT(e) {
 	return (t) => {
 		(t.key === "Enter" || t.key === " ") && t.target === t.currentTarget && (t.preventDefault(), e());
 	};
 }
-function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
-	let i = vC(e.status), a = `#${e.task_id}`, o = Fx(e.project_name), s = e.owner_presentation?.display_name ?? e.owner_id, c = bT(r);
-	return /* @__PURE__ */ (0, ST.jsx)("article", {
+function ET({ task: e, selected: t, onToggle: n, onOpen: r }) {
+	let i = vC(e.status), a = `#${e.task_id}`, o = Fx(e.project_name), s = e.owner_presentation?.display_name ?? e.owner_id, c = TT(r);
+	return /* @__PURE__ */ (0, DT.jsx)("article", {
 		className: "cortex-row cortex-metric-list__row cortex-task-board__row cortex-task-view__row",
 		"data-plain": "",
 		"data-selected": t,
 		"data-status": e.status,
 		style: { "--row-hue": o },
-		children: /* @__PURE__ */ (0, ST.jsx)("div", {
+		children: /* @__PURE__ */ (0, DT.jsx)("div", {
 			className: "cortex-metric-list__jamb",
-			children: /* @__PURE__ */ (0, ST.jsxs)("div", {
+			children: /* @__PURE__ */ (0, DT.jsxs)("div", {
 				className: "cortex-metric-list__face cortex-task-board__face",
 				children: [
-					/* @__PURE__ */ (0, ST.jsx)(lm, {
+					/* @__PURE__ */ (0, DT.jsx)(lm, {
 						state: t ? "staged" : "empty",
 						onToggle: n,
 						labels: {
@@ -21218,7 +21257,7 @@ function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
 							done: `Select task ${a}`
 						}
 					}),
-					/* @__PURE__ */ (0, ST.jsxs)("div", {
+					/* @__PURE__ */ (0, DT.jsxs)("div", {
 						role: "button",
 						tabIndex: 0,
 						className: "cortex-task-board__open",
@@ -21226,43 +21265,43 @@ function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
 						onClick: r,
 						onKeyDown: c,
 						children: [
-							/* @__PURE__ */ (0, ST.jsxs)("span", {
+							/* @__PURE__ */ (0, DT.jsxs)("span", {
 								className: "cortex-task-board__identity",
-								children: [/* @__PURE__ */ (0, ST.jsx)("span", {
+								children: [/* @__PURE__ */ (0, DT.jsx)("span", {
 									className: "cortex-task-board__id",
 									children: a
-								}), /* @__PURE__ */ (0, ST.jsx)("span", {
+								}), /* @__PURE__ */ (0, DT.jsx)("span", {
 									className: "cortex-task-board__title",
 									children: e.title
 								})]
 							}),
-							/* @__PURE__ */ (0, ST.jsxs)("span", {
+							/* @__PURE__ */ (0, DT.jsxs)("span", {
 								className: "cortex-task-board__cell cortex-task-view__status",
 								"data-label": yC.status,
 								"aria-label": _C(e.status),
 								title: _C(e.status),
-								children: [i && /* @__PURE__ */ (0, ST.jsx)(Mt, { status: i }), /* @__PURE__ */ (0, ST.jsx)("span", { children: _C(e.status) })]
+								children: [i && /* @__PURE__ */ (0, DT.jsx)(Mt, { status: i }), /* @__PURE__ */ (0, DT.jsx)("span", { children: _C(e.status) })]
 							}),
-							/* @__PURE__ */ (0, ST.jsx)("span", {
+							/* @__PURE__ */ (0, DT.jsx)("span", {
 								className: "cortex-task-board__cell",
 								"data-label": yC.project,
 								title: e.project_path,
 								style: { "--cell-tone": o },
 								children: e.project_name ?? e.project_path
 							}),
-							/* @__PURE__ */ (0, ST.jsx)("span", {
+							/* @__PURE__ */ (0, DT.jsx)("span", {
 								className: "cortex-task-board__cell cortex-task-view__owner",
 								"data-label": yC.owner,
 								"data-unassigned": s ? void 0 : "",
-								children: s ? /* @__PURE__ */ (0, ST.jsx)(s_, {
+								children: s ? /* @__PURE__ */ (0, DT.jsx)(s_, {
 									provider: e.owner_presentation?.provider,
 									children: s
 								}) : "unassigned"
 							}),
-							/* @__PURE__ */ (0, ST.jsxs)("span", {
+							/* @__PURE__ */ (0, DT.jsxs)("span", {
 								className: "cortex-task-board__cell cortex-task-board__activity",
 								"data-label": yC.activity,
-								children: [e.last_activity_age, /* @__PURE__ */ (0, ST.jsx)("span", {
+								children: [e.last_activity_age, /* @__PURE__ */ (0, DT.jsx)("span", {
 									className: "cortex-task-board__chevron",
 									"aria-hidden": "true",
 									children: "›"
@@ -21270,7 +21309,7 @@ function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, ST.jsxs)("div", {
+					/* @__PURE__ */ (0, DT.jsxs)("div", {
 						className: "cortex-task-board__context",
 						role: "button",
 						tabIndex: 0,
@@ -21278,27 +21317,27 @@ function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
 						onClick: r,
 						onKeyDown: c,
 						children: [
-							/* @__PURE__ */ (0, ST.jsxs)(j, {
+							/* @__PURE__ */ (0, DT.jsxs)(j, {
 								tone: "violet",
 								children: ["Priority ", e.priority]
 							}),
-							e.lane && /* @__PURE__ */ (0, ST.jsx)(j, {
+							e.lane && /* @__PURE__ */ (0, DT.jsx)(j, {
 								tone: "frost",
 								children: e.lane
 							}),
-							e.milestone && /* @__PURE__ */ (0, ST.jsx)(j, { children: e.milestone }),
-							e.needs_operator && /* @__PURE__ */ (0, ST.jsx)("span", {
+							e.milestone && /* @__PURE__ */ (0, DT.jsx)(j, { children: e.milestone }),
+							e.needs_operator && /* @__PURE__ */ (0, DT.jsx)("span", {
 								className: "cortex-task-board__flag",
 								"data-tone": "critical",
 								children: "operator action"
 							}),
-							e.age_severity_label && /* @__PURE__ */ (0, ST.jsx)("span", {
+							e.age_severity_label && /* @__PURE__ */ (0, DT.jsx)("span", {
 								className: "cortex-task-board__flag",
 								"data-severity": e.age_severity,
 								title: `Age severity: ${e.age_severity_label}`,
 								children: e.age_severity_label
 							}),
-							e.review_attempts !== 0 && /* @__PURE__ */ (0, ST.jsxs)("span", {
+							e.review_attempts !== 0 && /* @__PURE__ */ (0, DT.jsxs)("span", {
 								className: "cortex-task-board__flag",
 								children: ["review attempts ", e.review_attempts]
 							})
@@ -21309,25 +21348,25 @@ function xT({ task: e, selected: t, onToggle: n, onOpen: r }) {
 		})
 	});
 }
-var ST, CT = o((() => {
-	Wt(), zt(), zx(), l_(), dm(), CC(), ST = A();
+var DT, OT = o((() => {
+	Wt(), zt(), zx(), l_(), dm(), CC(), DT = A();
 }));
 // src/data/seatSignals.ts
-function wT(e, t) {
+function kT(e, t) {
 	for (let n of t ?? []) n.agent_id && !e.has(n.agent_id) && e.set(n.agent_id, n);
 }
-function TT() {
+function AT() {
 	let e = /* @__PURE__ */ new Map();
-	for (let t of lt("fleet", "terminal-frames")) wT(e, t.response?.items);
-	for (let t of lt("fleet", "terminal-inventory")) wT(e, t.response?.sessions);
+	for (let t of lt("fleet", "terminal-frames")) kT(e, t.response?.items);
+	for (let t of lt("fleet", "terminal-inventory")) kT(e, t.response?.sessions);
 	let t = /* @__PURE__ */ new Map();
-	for (let e of lt("fleet", "summary")) wT(t, e.response?.seats);
+	for (let e of lt("fleet", "summary")) kT(t, e.response?.seats);
 	return {
 		watched: e,
 		seats: t
 	};
 }
-function ET(e, t) {
+function jT(e, t) {
 	let n = e, r = t.watched.get(e.agent_id), i = t.seats.get(e.agent_id), a = st("agents", "context", { agent_id: e.agent_id })?.rows?.[0] ?? null, o = a && a.context_state !== "missing" ? a.percent_used : null, s = e.activity_reason?.task_id ?? null;
 	return {
 		...e,
@@ -21346,27 +21385,27 @@ function ET(e, t) {
 		context_used_percent_display: o === null ? null : `${o}%`
 	};
 }
-var DT = o((() => {
+var MT = o((() => {
 	St();
 }));
 // src/data/rosterViews.ts
-function OT(e, t) {
+function NT(e, t) {
 	return `activity=${e}` + (t ? `&project_path=${t}` : "");
 }
-function kT() {
-	let e = {}, t = TT();
+function PT() {
+	let e = {}, t = AT();
 	for (let n of lt("agents", "roster")) {
 		let r = n.response;
 		n.project_path !== null && (e[n.project_path] = {
 			...r,
-			items: (r.items ?? []).map((e) => ET(e, t))
+			items: (r.items ?? []).map((e) => jT(e, t))
 		});
 	}
 	return e;
 }
-function AT() {
+function FT() {
 	let e = {};
-	for (let [t, n] of Object.entries(kT())) n.returned !== void 0 && (e[OT("all", t)] = {
+	for (let [t, n] of Object.entries(PT())) n.returned !== void 0 && (e[NT("all", t)] = {
 		ok: n.ok,
 		groups: [{
 			project_path: t,
@@ -21381,27 +21420,27 @@ function AT() {
 	});
 	return e;
 }
-function jT() {
+function IT() {
 	let e = st("agents", "roster", xt);
 	if (e === null) return null;
-	let t = TT();
+	let t = AT();
 	return {
 		...e,
-		items: (e.items ?? []).map((e) => ET(e, t))
+		items: (e.items ?? []).map((e) => jT(e, t))
 	};
 }
-var MT = o((() => {
-	St(), DT();
+var LT = o((() => {
+	St(), MT();
 }));
 // src/tasks/readers/agentRosterReader.ts
-function NT(e) {
-	return kT()[e]?.items ?? [];
+function RT(e) {
+	return PT()[e]?.items ?? [];
 }
-var PT = o((() => {
-	MT();
+var zT = o((() => {
+	LT();
 }));
 // src/tasks/readers/taskDetailReader.ts
-function FT(e, t) {
+function BT(e, t) {
 	let n = {
 		task_id: e,
 		project_path: t
@@ -21416,45 +21455,13 @@ function FT(e, t) {
 		reviews: st("tasks", "reviews", n)
 	};
 }
-var IT = o((() => {
+var VT = o((() => {
 	St();
 }));
-// src/tasks/readers/taskListReader.ts
-function LT(e) {
-	if (e.query.trim() !== "") return {
-		response: null,
-		reason: "Not captured: the capture reads no task search."
-	};
-	if (e.project_path === null) return {
-		response: null,
-		reason: "Not captured: the service serves task lists per project. Choose a project."
-	};
-	let t = ot("tasks", "list", e.status === null ? { project_path: e.project_path } : {
-		project_path: e.project_path,
-		status: e.status,
-		...zT
-	});
-	return t.ok ? {
-		response: t.response,
-		reason: null
-	} : {
-		response: null,
-		reason: t.message
-	};
-}
-function RT() {
-	return lt("tasks", "list").flatMap((e) => e.response?.items ?? []);
-}
-var zT, BT = o((() => {
-	St(), zT = {
-		page: 1,
-		page_size: 10
-	};
-}));
 // ../../../foundation/frontend/src/core/components/useEscapeLayer.ts
-function VT(e, t) {
-	let n = (0, HT.useRef)(t);
-	n.current = t, (0, HT.useEffect)(() => {
+function HT(e, t) {
+	let n = (0, UT.useRef)(t);
+	n.current = t, (0, UT.useEffect)(() => {
 		if (!e) return;
 		let t = new AbortController();
 		return document.addEventListener("keydown", (e) => {
@@ -21465,22 +21472,22 @@ function VT(e, t) {
 		}), () => t.abort();
 	}, [e]);
 }
-var HT, UT = o((() => {
-	HT = /* @__PURE__ */ u(m());
+var UT, WT = o((() => {
+	UT = /* @__PURE__ */ u(m());
 }));
 // src/tasks/useShowcaseTasks.ts
-function WT(e, t) {
+function GT(e, t) {
 	return {
 		type: "B",
 		label: "B",
-		created_at: qT,
+		created_at: JT,
 		author_id: "you",
 		title: `Operator · ${e}`,
 		summary: t
 	};
 }
-function GT() {
-	let [e, t] = (0, KT.useState)(() => /* @__PURE__ */ new Map()), [n, r] = (0, KT.useState)(() => /* @__PURE__ */ new Map()), [i, a] = (0, KT.useState)(() => /* @__PURE__ */ new Map());
+function KT() {
+	let [e, t] = (0, qT.useState)(() => /* @__PURE__ */ new Map()), [n, r] = (0, qT.useState)(() => /* @__PURE__ */ new Map()), [i, a] = (0, qT.useState)(() => /* @__PURE__ */ new Map());
 	function o(e, n) {
 		t((t) => new Map(t).set(e, {
 			...t.get(e),
@@ -21518,9 +21525,9 @@ function GT() {
 					let t = e.mode === "release" ? null : e.owner_id;
 					o(n, e.mode === "release" ? {
 						owner_id: t,
-						status: YT
-					} : { owner_id: t }), s(n, WT(`owner ${r.owner_id ?? "unassigned"} → ${t ?? "unassigned"}`, e.reason));
-				} else o(n, { status: e.status }), s(n, WT(`${_C(r.status)} → ${_C(e.status)}`, e.reason));
+						status: XT
+					} : { owner_id: t }), s(n, GT(`owner ${r.owner_id ?? "unassigned"} → ${t ?? "unassigned"}`, e.reason));
+				} else o(n, { status: e.status }), s(n, GT(`${_C(r.status)} → ${_C(e.status)}`, e.reason));
 			}
 		}
 		return `${{
@@ -21528,20 +21535,20 @@ function GT() {
 			reassign: `Reassigned ${n} to ${e.owner_id}.`,
 			release: `Released ${n} back to the queue.`,
 			reconcile: `Set ${n} to ${_C(e.status)}.`
-		}[e.mode]} ${JT}`;
+		}[e.mode]} ${YT}`;
 	}
 	function u(e, t) {
 		return o(e, {
 			title: t.title,
 			description: t.description,
 			artifact_path: t.artifact_path
-		}), a((n) => new Map(n).set(e, t)), s(e, WT("Specification revised", t.description)), `Revised the specification of #${e}. ${JT}`;
+		}), a((n) => new Map(n).set(e, t)), s(e, GT("Specification revised", t.description)), `Revised the specification of #${e}. ${YT}`;
 	}
 	function d(e, t, n) {
 		return o(e, {
 			lane: t,
 			milestone: n
-		}), `Saved lane and milestone for #${e}. ${JT}`;
+		}), `Saved lane and milestone for #${e}. ${YT}`;
 	}
 	return {
 		apply: c,
@@ -21552,29 +21559,30 @@ function GT() {
 		specFor: (e) => i.get(e)
 	};
 }
-var KT, qT, JT, YT, XT = o((() => {
-	KT = /* @__PURE__ */ u(m(), 1), CC(), uw(), qT = "showcase action", JT = "Showcase action: kept for this session only.", YT = "open";
+var qT, JT, YT, XT, ZT = o((() => {
+	qT = /* @__PURE__ */ u(m(), 1), CC(), uw(), JT = "showcase action", YT = "Showcase action: kept for this session only.", XT = "open";
 }));
 // src/boards/TaskBoard.tsx
-function ZT(e) {
+function QT(e) {
 	return e instanceof HTMLElement && [
 		"INPUT",
 		"TEXTAREA",
 		"SELECT"
 	].includes(e.tagName);
 }
-function QT({ initialTask: e, onClose: t }) {
-	let [n, r] = (0, $T.useState)("tasks"), [i, a] = (0, $T.useState)(e?.task_id ?? null), [o, s] = (0, $T.useState)(() => e ? {
-		...nE,
-		project_path: e.project_path
-	} : nE), [c, l] = (0, $T.useState)(() => /* @__PURE__ */ new Set()), [u, d] = (0, $T.useState)(null), [f, p] = (0, $T.useState)(""), m = GT(), h = (0, $T.useRef)(null), { response: g, reason: _ } = LT(o), v = (g?.items ?? []).flatMap((e) => m.apply(e) ?? []), y = [
-		...RT(),
+function $T({ initialTask: e, onClose: t }) {
+	let [n, r] = (0, eE.useState)("tasks"), [i, a] = (0, eE.useState)(e?.task_id ?? null), [o, s] = (0, eE.useState)(() => ({
+		project_path: e?.project_path ?? pT()[0] ?? null,
+		status: null,
+		query: ""
+	})), [c, l] = (0, eE.useState)(() => /* @__PURE__ */ new Set()), [u, d] = (0, eE.useState)(null), [f, p] = (0, eE.useState)(""), m = KT(), h = (0, eE.useRef)(null), { response: g, reason: _ } = fT(o), v = (g?.items ?? []).flatMap((e) => m.apply(e) ?? []), y = [
+		...mT(),
 		...g?.items ?? [],
 		...e ? [e] : []
 	], b = new Map(y.flatMap((e) => m.apply(e) ?? []).map((e) => [e.task_id, e])), x = i === null ? null : b.get(i) ?? null, S = v.map((e) => e.task_id), C = x ? [x.task_id] : [...c].filter((e) => b.has(e)), w = v.length > 0 && v.every((e) => c.has(e.task_id));
-	(0, $T.useEffect)(() => {
+	(0, eE.useEffect)(() => {
 		i !== null && h.current?.focus({ preventScroll: !0 });
-	}, [i]), VT(x !== null && u === null, () => {
+	}, [i]), HT(x !== null && u === null, () => {
 		a(null), p("");
 	});
 	function T(e) {
@@ -21604,32 +21612,33 @@ function QT({ initialTask: e, onClose: t }) {
 	}
 	function te(e) {
 		s({
-			...nE,
-			project_path: e
+			project_path: e,
+			status: null,
+			query: ""
 		}), r("tasks"), p("");
 	}
 	function ne(e) {
-		ZT(e.target) || u !== null || (e.key === "ArrowLeft" && (e.preventDefault(), E("previous")), e.key === "ArrowRight" && (e.preventDefault(), E("next")));
+		QT(e.target) || u !== null || (e.key === "ArrowLeft" && (e.preventDefault(), E("previous")), e.key === "ArrowRight" && (e.preventDefault(), E("next")));
 	}
-	let re = x ? `#${x.task_id} · ${x.owner_id ?? "unassigned"}` : `${C.length} selected: ${C.slice(0, rE).map((e) => `#${e}`).join(" ")}${C.length > rE ? " and more" : ""}`, ie = x ? NT(x.project_path) : [], ae = x ? FT(x.task_id, x.project_path) : null, oe = x !== null || n === "tasks";
-	return /* @__PURE__ */ (0, eE.jsxs)("div", {
+	let re = x ? `#${x.task_id} · ${x.owner_id ?? "unassigned"}` : `${C.length} selected: ${C.slice(0, rE).map((e) => `#${e}`).join(" ")}${C.length > rE ? " and more" : ""}`, ie = x ? RT(x.project_path) : [], ae = x ? BT(x.task_id, x.project_path) : null, oe = x !== null || n === "tasks";
+	return /* @__PURE__ */ (0, tE.jsxs)("div", {
 		ref: h,
 		className: "cortex-task-view",
 		tabIndex: -1,
 		onKeyDown: x ? ne : void 0,
 		children: [
-			x === null && /* @__PURE__ */ (0, eE.jsx)("div", {
+			x === null && /* @__PURE__ */ (0, tE.jsx)("div", {
 				className: "cortex-task-view__bar",
-				children: /* @__PURE__ */ (0, eE.jsx)(pC, {
+				children: /* @__PURE__ */ (0, tE.jsx)(pC, {
 					label: "Tasks view",
-					options: tE,
+					options: nE,
 					value: n,
 					onChange: (e) => {
 						r(e), p("");
 					}
 				})
 			}),
-			x !== null && /* @__PURE__ */ (0, eE.jsx)(Iw, {
+			x !== null && /* @__PURE__ */ (0, tE.jsx)(Iw, {
 				task: x,
 				detail: ae,
 				showcase: m,
@@ -21640,47 +21649,47 @@ function QT({ initialTask: e, onClose: t }) {
 				onRevise: (e) => p(m.reviseSpecification(x.task_id, e)),
 				onSaveMeta: (e, t) => p(m.saveMeta(x.task_id, e, t))
 			}),
-			x === null && n === "efficiency" && /* @__PURE__ */ (0, eE.jsx)("div", {
+			x === null && n === "efficiency" && /* @__PURE__ */ (0, tE.jsx)("div", {
 				className: "cortex-task-view__scroll",
-				children: /* @__PURE__ */ (0, eE.jsx)(eT, {
+				children: /* @__PURE__ */ (0, tE.jsx)(eT, {
 					project_path: o.project_path,
 					onShowProject: te
 				})
 			}),
-			x === null && n === "tasks" && /* @__PURE__ */ (0, eE.jsxs)(eE.Fragment, { children: [/* @__PURE__ */ (0, eE.jsx)(gT, {
+			x === null && n === "tasks" && /* @__PURE__ */ (0, tE.jsxs)(tE.Fragment, { children: [/* @__PURE__ */ (0, tE.jsx)(xT, {
 				request: o,
 				page: g,
 				allShownTicked: w,
 				onRequest: s,
 				onTickShown: ee
-			}), /* @__PURE__ */ (0, eE.jsx)("div", {
+			}), /* @__PURE__ */ (0, tE.jsx)("div", {
 				className: "cortex-task-view__scroll",
-				children: /* @__PURE__ */ (0, eE.jsxs)("div", {
+				children: /* @__PURE__ */ (0, tE.jsxs)("div", {
 					className: "cortex-task-board",
 					"aria-label": "Tasks",
 					children: [
-						/* @__PURE__ */ (0, eE.jsxs)("div", {
+						/* @__PURE__ */ (0, tE.jsxs)("div", {
 							className: "cortex-task-board__columns",
 							"aria-hidden": "true",
 							children: [
-								/* @__PURE__ */ (0, eE.jsx)("span", {}),
-								/* @__PURE__ */ (0, eE.jsx)("span", { children: yC.task }),
-								/* @__PURE__ */ (0, eE.jsx)("span", { children: yC.status }),
-								/* @__PURE__ */ (0, eE.jsx)("span", { children: yC.project }),
-								/* @__PURE__ */ (0, eE.jsx)("span", { children: yC.owner }),
-								/* @__PURE__ */ (0, eE.jsx)("span", { children: yC.activity })
+								/* @__PURE__ */ (0, tE.jsx)("span", {}),
+								/* @__PURE__ */ (0, tE.jsx)("span", { children: yC.task }),
+								/* @__PURE__ */ (0, tE.jsx)("span", { children: yC.status }),
+								/* @__PURE__ */ (0, tE.jsx)("span", { children: yC.project }),
+								/* @__PURE__ */ (0, tE.jsx)("span", { children: yC.owner }),
+								/* @__PURE__ */ (0, tE.jsx)("span", { children: yC.activity })
 							]
 						}),
-						g === null && /* @__PURE__ */ (0, eE.jsx)(j, {
+						g === null && /* @__PURE__ */ (0, tE.jsx)(j, {
 							tone: "quiet",
 							title: _ ?? void 0,
 							children: _ ?? yC.no_response
 						}),
-						g !== null && v.length === 0 && /* @__PURE__ */ (0, eE.jsx)(j, {
+						g !== null && v.length === 0 && /* @__PURE__ */ (0, tE.jsx)(j, {
 							tone: "quiet",
 							children: yC.no_matches
 						}),
-						v.map((e) => /* @__PURE__ */ (0, eE.jsx)(xT, {
+						v.map((e) => /* @__PURE__ */ (0, tE.jsx)(ET, {
 							task: e,
 							selected: c.has(e.task_id),
 							onToggle: () => D(e.task_id),
@@ -21689,7 +21698,7 @@ function QT({ initialTask: e, onClose: t }) {
 					]
 				})
 			})] }),
-			oe && /* @__PURE__ */ (0, eE.jsx)(wC, {
+			oe && /* @__PURE__ */ (0, tE.jsx)(wC, {
 				selectionLine: re,
 				selectionCount: C.length,
 				detail: x !== null,
@@ -21699,7 +21708,7 @@ function QT({ initialTask: e, onClose: t }) {
 					l(/* @__PURE__ */ new Set()), p("");
 				}
 			}),
-			u !== null && /* @__PURE__ */ (0, eE.jsx)(PC, {
+			u !== null && /* @__PURE__ */ (0, tE.jsx)(PC, {
 				mode: u,
 				ids: C,
 				selectionLine: re,
@@ -21711,18 +21720,14 @@ function QT({ initialTask: e, onClose: t }) {
 		]
 	});
 }
-var $T, eE, tE, nE, rE, iE = o((() => {
-	$T = /* @__PURE__ */ u(m(), 1), Wt(), gC(), OC(), zC(), Rw(), sT(), yT(), CT(), PT(), IT(), BT(), St(), CC(), UT(), XT(), eE = A(), tE = [{
+var eE, tE, nE, rE, iE = o((() => {
+	eE = /* @__PURE__ */ u(m(), 1), Wt(), gC(), OC(), zC(), Rw(), sT(), wT(), OT(), zT(), VT(), gT(), CC(), WT(), ZT(), tE = A(), nE = [{
 		id: "tasks",
 		label: "Tasks"
 	}, {
 		id: "efficiency",
 		label: "Efficiency"
-	}], nE = {
-		status: null,
-		project_path: ft()[0] ?? null,
-		query: ""
-	}, rE = 6;
+	}], rE = 6;
 })), aE = o((() => {}));
 // ../../../foundation/frontend/src/core/components/ActivityStrip.tsx
 function oE({ values: e, tone: t, label: n, compact: r = !1 }) {
@@ -22009,10 +22014,10 @@ var xE, SE, CE = o((() => {
 // src/data/fleetDetail.ts
 function wE(e) {
 	let t = st("agents", "roster", xt)?.items?.find((t) => t.agent_id === e);
-	if (t) return ET(t, TT());
+	if (t) return jT(t, AT());
 	for (let t of lt("agents", "roster")) {
 		let n = t.response.items?.find((t) => t.agent_id === e);
-		if (n) return ET(n, TT());
+		if (n) return jT(n, AT());
 	}
 	return null;
 }
@@ -22030,7 +22035,7 @@ function TE(e, t) {
 	};
 }
 var EE = o((() => {
-	St(), DT();
+	St(), MT();
 }));
 // src/format/count.ts
 function DE(e) {
@@ -22851,7 +22856,7 @@ function lD(e) {
 	].filter(Boolean).join(" · ");
 }
 function uD({ roster: e, rosterViews: t, scope: n, initialAgent: r = null, onClearScope: i, onOpenTask: a, onClose: o }) {
-	let [s, c] = (0, dD.useState)(r), [l, u] = (0, dD.useState)(n?.activity ?? "all"), [d, f] = (0, dD.useState)(!1), p = t[OT(l, n?.project_path ?? null)], m = l === "all" && n === null ? e : null, h = m ? [{
+	let [s, c] = (0, dD.useState)(r), [l, u] = (0, dD.useState)(n?.activity ?? "all"), [d, f] = (0, dD.useState)(!1), p = t[NT(l, n?.project_path ?? null)], m = l === "all" && n === null ? e : null, h = m ? [{
 		project_path: "",
 		display_name: "Online at capture",
 		items: m.items
@@ -23018,13 +23023,13 @@ function uD({ roster: e, rosterViews: t, scope: n, initialAgent: r = null, onCle
 	] });
 }
 var dD, fD, pD, mD, hD = o((() => {
-	dD = /* @__PURE__ */ u(m(), 1), zx(), _E(), jm(), Eh(), CE(), UE(), eD(), nD(), a_(), MT(), Bh(), cD(), Gw(), St(), fD = A(), pD = i_.strings.fleet.actions, mD = tD();
+	dD = /* @__PURE__ */ u(m(), 1), zx(), _E(), jm(), Eh(), CE(), UE(), eD(), nD(), a_(), LT(), Bh(), cD(), Gw(), St(), fD = A(), pD = i_.strings.fleet.actions, mD = tD();
 }));
 // src/data/activeProjects.ts
 function gD() {
 	let e = pt();
 	if (e.length === 0 && lt("projects", "list").length === 0) return null;
-	let t = kT();
+	let t = PT();
 	return e.filter((e) => t[e.project_path] !== void 0).map((e) => ({
 		project_path: e.project_path,
 		display_name: e.display_name,
@@ -23035,7 +23040,7 @@ function gD() {
 	}));
 }
 var _D = o((() => {
-	zx(), St(), MT();
+	zx(), St(), LT();
 }));
 // src/format/duration.ts
 function vD(e) {
@@ -23373,7 +23378,7 @@ function UD({ projects: e, rosterViews: t, messageViews: n, onOpen: r, onOpenAge
 			className: "cortex-overview__empty",
 			children: "Project lanes are not supplied by this capture."
 		}), e.map((e) => {
-			let o = t[OT("all", e.project_path)], s = n[g_("all", "newest", e.project_path, null)];
+			let o = t[NT("all", e.project_path)], s = n[g_("all", "newest", e.project_path, null)];
 			return /* @__PURE__ */ (0, WD.jsxs)("section", {
 				className: "cortex-lane",
 				style: { "--lane-hue": e.project_color },
@@ -23443,7 +23448,7 @@ function UD({ projects: e, rosterViews: t, messageViews: n, onOpen: r, onOpenAge
 	});
 }
 var WD, GD = o((() => {
-	Wt(), jm(), l_(), b_(), MT(), mw(), WD = A();
+	Wt(), jm(), l_(), b_(), LT(), mw(), WD = A();
 }));
 // src/threads/ThreadComposer.tsx
 function KD({ projects: e, topics: t, openFleet: n, labels: r }) {
@@ -24450,7 +24455,7 @@ function HO() {
 				body: /* @__PURE__ */ (0, $.jsx)(Rm, {
 					title: "This view could not render",
 					children: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-						e === "tasks" && /* @__PURE__ */ (0, $.jsx)(QT, {
+						e === "tasks" && /* @__PURE__ */ (0, $.jsx)($T, {
 							initialTask: o,
 							onClose: _
 						}),
@@ -24492,7 +24497,7 @@ function HO() {
 	});
 }
 var UO, WO, $, GO, KO, qO, JO, YO, XO, ZO, QO, $O, ek, tk, nk, rk = o((() => {
-	UO = /* @__PURE__ */ u(m(), 1), Wt(), WO = /* @__PURE__ */ u(g(), 1), fn(), Cm(), jm(), zm(), _h(), zt(), Eh(), Bh(), Jh(), a_(), St(), cS(), pS(), lC(), fC(), b_(), DS(), iE(), hD(), _D(), MT(), zD(), HD(), GD(), aO(), sO(), gO(), gx(), xO(), FE(), jO(), PO(), l_(), mw(), RO(), $ = A(), GO = jT(), KO = AT(), qO = gD(), JO = dt("fleet", "health")?.health_status?.overall, YO = dt("fleet", "services")?.services ?? null, XO = qO ?? [], ZO = [], QO = y_(), $O = v_(), ek = ES().topics?.topics ?? [], tk = qh.pages.filter((e) => e.door === "synapse"), nk = qh.portal.doors;
+	UO = /* @__PURE__ */ u(m(), 1), Wt(), WO = /* @__PURE__ */ u(g(), 1), fn(), Cm(), jm(), zm(), _h(), zt(), Eh(), Bh(), Jh(), a_(), St(), cS(), pS(), lC(), fC(), b_(), DS(), iE(), hD(), _D(), LT(), zD(), HD(), GD(), aO(), sO(), gO(), gx(), xO(), FE(), jO(), PO(), l_(), mw(), RO(), $ = A(), GO = IT(), KO = FT(), qO = gD(), JO = dt("fleet", "health")?.health_status?.overall, YO = dt("fleet", "services")?.services ?? null, XO = qO ?? [], ZO = [], QO = y_(), $O = v_(), ek = ES().topics?.topics ?? [], tk = qh.pages.filter((e) => e.door === "synapse"), nk = qh.portal.doors;
 }));
 Fe(), St();
 var ik = A();
