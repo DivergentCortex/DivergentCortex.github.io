@@ -1,14 +1,44 @@
 .cortex-chart-observations {
+  position: relative;
   font-family: var(--cortex-font-mono);
   font-size: var(--cortex-text-data);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.cortex-chart-observations ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cortex-space-sm);
+.cortex-chart-observations summary {
+  display: grid;
+  place-items: center;
+  inline-size: var(--cortex-space-xl);
+  block-size: var(--cortex-space-xl);
+  margin-inline-start: auto;
+  border: var(--cortex-hairline) solid var(--cortex-control-edge);
+  border-radius: var(--cortex-radius-sm);
+  background: var(--cortex-control-recess);
+  color: var(--cortex-steel-bright);
+  box-shadow: var(--cortex-control-bevel);
+  cursor: pointer;
   list-style: none;
-  padding: var(--cortex-space-sm) 0;
+}
+.cortex-chart-observations summary::-webkit-details-marker { display: none; }
+.cortex-chart-observations summary svg { inline-size: var(--cortex-space-md); block-size: var(--cortex-space-md); }
+.cortex-chart-observations summary:is(:hover, :focus-visible),
+.cortex-chart-observations[open] summary { color: var(--cortex-threshold-bloom); border-color: var(--cortex-threshold-luminous); }
+.cortex-chart-observations__panel {
+  position: absolute;
+  inset: auto 0 calc(100% + var(--cortex-space-xs));
+  z-index: 1;
+  border-radius: var(--cortex-radius-panel);
+  background: var(--cortex-surface);
+  box-shadow: var(--cortex-panel-depth);
+  padding: var(--cortex-space-sm);
+}
+.cortex-chart-observations ul {
+  display: grid;
+  gap: var(--cortex-space-sm);
+  max-block-size: var(--cortex-gauge-height);
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: var(--cortex-space-xs);
 }
 .cortex-chart-observations button { white-space: normal; overflow-wrap: anywhere; }
