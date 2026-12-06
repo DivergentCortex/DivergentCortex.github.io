@@ -1,3 +1,4 @@
+import { readShowcaseResponse, writeShowcaseResponse } from './showcaseTransport'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 /** The list envelope the API serves. Key names are the SQL view column names (Rule 0). */
@@ -28,10 +29,23 @@ async function responseError(path: string, response: Response): Promise<ApiRespo
       return new ApiResponseError(error.message, error.code)
     }
   }
+  if (body && typeof body === 'object' && 'detail' in body) {
+    const detail = body.detail
+    if (typeof detail === 'string' && detail) return new ApiResponseError(detail)
+    if (detail && typeof detail === 'object') {
+      if ('message' in detail && typeof detail.message === 'string') {
+        return new ApiResponseError(detail.message, 'code' in detail && typeof detail.code === 'string' ? detail.code : undefined)
+      }
+      if ('status' in detail && typeof detail.status === 'string') {
+        return new ApiResponseError(detail.status.replaceAll('_', ' '), detail.status)
+      }
+    }
+  }
   return new ApiResponseError(`${path} responded ${response.status}`)
 }
 
 export async function fetchResponse<Payload>(path: string, signal: AbortSignal): Promise<Payload> {
+  if (import.meta.env.VITE_SHOWCASE) return await readShowcaseResponse(path) as Payload
   const response = await fetch(path, { signal, headers: { Accept: 'application/json' } })
   if (!response.ok) throw await responseError(path, response)
   return (await response.json()) as Payload
@@ -45,6 +59,7 @@ export interface SendOptions {
 
 /** Sends a JSON body to a write endpoint and returns its JSON answer. Rejects with the API's error when the write is refused. */
 export async function sendJson<Payload>(path: string, body: object, options: SendOptions = {}): Promise<Payload> {
+  if (import.meta.env.VITE_SHOWCASE) return await writeShowcaseResponse(path, body, options.method ?? 'POST') as Payload
   const response = await fetch(path, {
     method: options.method ?? 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers },
@@ -56,6 +71,7 @@ export async function sendJson<Payload>(path: string, body: object, options: Sen
 
 /** Sends one file as the request body, under the file's own type, and returns the JSON answer. Rejects with the API's error when it is refused. */
 export async function sendFile<Payload>(path: string, file: Blob, options: Pick<SendOptions, 'headers'> = {}): Promise<Payload> {
+  if (import.meta.env.VITE_SHOWCASE) throw new ApiResponseError('This action is unavailable in the demo.')
   const response = await fetch(path, {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': file.type, ...options.headers },

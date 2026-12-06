@@ -7,11 +7,18 @@ function subscribe(onChange: () => void): () => void {
 }
 
 function readPath(): string {
-  return window.location.pathname
+  // The static server adds a trailing slash to directory URLs.
+  return window.location.pathname.replace(/\/+$/, '') || '/'
 }
 
 export function navigate(path: string): void {
   window.history.pushState(null, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
+/** Swaps the current history entry for `path` instead of adding a new one. For a redirect: the page that sent the visitor here never sits in back-history. */
+export function replace(path: string): void {
+  window.history.replaceState(null, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 

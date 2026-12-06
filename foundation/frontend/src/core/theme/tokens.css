@@ -1,6 +1,5 @@
-/* Copied from visage: sites/foundation/frontend/src/core/theme/tokens.css (Nov 17, 2026). The Tailwind @theme block is removed; values are unchanged. */
 /*
- * Cortex tokens. Values are taken from design/DESIGN.md and this is the only
+ * Cortex tokens. Values are taken from docs/DESIGN.md and this is the only
  * file in the tree that holds raw colour values. Components read var(--cortex-*).
  */
 :root {
@@ -13,6 +12,10 @@
   --cortex-surface-atmospheric: transparent;
   --cortex-surface-elevated: #1f1f2b;
   --cortex-cold-slate: #2a2a3a;
+  --cortex-fleet-card-top: rgb(28 29 38);
+  --cortex-fleet-card-bottom: rgb(14 15 21);
+  --cortex-fleet-card-stalled-top: rgb(46 16 25);
+  --cortex-fleet-card-stalled-bottom: rgb(22 10 16);
   --cortex-blue-ash: #3b3b50;
   --cortex-mist: #5c5c78;
   --cortex-control-edge: #6e6b85;
@@ -56,18 +59,16 @@
   /* Typography */
   --cortex-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --cortex-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  /* Monolithic Portal kit: docs/design/buttons/monolithic_portal_design_system_multimedia_kit.html.
+  /* Monolithic Portal kit: the Buttons section of docs/DESIGN.md.
      The glow values are space-separated RGB channels so components can write rgb(var(--x) / alpha). */
   --cortex-font-display: 'Almendra', 'Palatino Linotype', Palatino, Georgia, serif;
   /* Panel: the translucent raised card every dashboard surface sits on, over the shared backdrop. */
   --cortex-panel-alpha: 0.45;
   --cortex-panel-blur: 7px;
   --cortex-panel-backdrop: blur(var(--cortex-panel-blur));
-  --cortex-panel-surface: linear-gradient(160deg, rgb(18 18 27 / var(--cortex-panel-alpha)), rgb(8 8 13 / calc(var(--cortex-panel-alpha) + 0.04)));
-  /* The solid ground a dialog keeps beneath the panel surface, so page content never reads through dialog text. */
   --cortex-panel-ground: color-mix(in srgb, var(--cortex-surface) 92%, transparent);
-  /* The film behind the shell: the share of the void laid over it so charts and text stay readable. */
   --cortex-backdrop-dim: 15%;
+  --cortex-panel-surface: linear-gradient(160deg, rgb(18 18 27 / 0.93), rgb(8 8 13 / 0.95));
   --cortex-panel-depth: 0 18px 40px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.05);
   --cortex-panel-ink: #ece6ff;
   --cortex-radius-panel: 10px;
@@ -82,17 +83,13 @@
   --cortex-seat-codex: #c4a8ff;
   --cortex-seat-gemini: #6fd6a5;
   --cortex-seat-grok: #f38fb2;
-  --cortex-seat-deepseek: #4d6bfe;
-  /* Project identity: a swatch on chips, tags and lane tops. Never status.
-     Each project in the launcher has a shade; a project with none takes the fallback.
-     The first six keep their original values. */
+  /* Project identity: a swatch on chips, tags and lane tops. Never status. */
   --cortex-project-myelindrite: #9b6bff;
   --cortex-project-cortex-axon: #5ee7ff;
   --cortex-project-sample-tracker: #7fd9a8;
   --cortex-project-cortex-pg-mcp: #c4a8ff;
   --cortex-project-cortex-toolbox: #a8a5c4;
   --cortex-project-dowser-vscode: #8fb8ff;
-  /* Cortex: one hue band, light and deep shades alternating so neighbours stay apart. */
   --cortex-project-chrome-devtools-mcp: #4ebb9c;
   --cortex-project-cortex-caledon: #3ebbad;
   --cortex-project-cortex-codex: #58d4cf;
@@ -116,14 +113,12 @@
   --cortex-project-reckoner: #dfa6e8;
   --cortex-project-sample-reservations-demo: #ca8bc7;
   --cortex-project-warden: #eaa3da;
-  /* LocalTools: one hue band, light and deep shades alternating so neighbours stay apart. */
   --cortex-project-comfyui: #fba587;
   --cortex-project-cortex-murmur: #dc9063;
   --cortex-project-local-commit: #f1ad71;
   --cortex-project-number-predictions: #ce9951;
   --cortex-project-rig-dashboard: #dfb866;
   --cortex-project-transcript-inventory: #baa44d;
-  /* PowerShell: one hue band, light and deep shades alternating so neighbours stay apart. */
   --cortex-project-dbdowser: #c8c26b;
   --cortex-project-general-scripts: #b6c874;
   --cortex-project-sccm-client-health: #94b162;
@@ -133,9 +128,7 @@
   --cortex-project-script-mgmt: #6bb984;
   --cortex-project-write-log: #7ad4a5;
   --cortex-project-fallback: var(--cortex-steel-bright);
-  /* Doorway lights: the light of each project door and the hue rotation that tints the shared door artwork to it. Every consumer reads these. */
-  /* Layers: one stacking scale for the whole site (proposed, handoff). Every component reads these; none sets its own number.
-     Overlays sit above the shell, so nothing from the bar, sidebar or page shows through a dialog. */
+  /* Shared stacking order and overlay scrim. */
   --cortex-layer-page: 0;
   --cortex-layer-shell: 2;
   --cortex-layer-sticky: 5;
@@ -146,6 +139,7 @@
   --cortex-layer-skip: 140;
   --cortex-layer-veil: 1000;
   --cortex-scrim: color-mix(in srgb, var(--cortex-void) 88%, transparent);
+  /* Doorway lights: the light of each project door and the hue rotation that tints the shared door artwork to it. Every consumer reads these. */
   --cortex-door-light-threshold: var(--cortex-threshold-luminous);
   --cortex-door-hue-threshold: 0deg;
   --cortex-door-light-frost: var(--cortex-data-frost);
@@ -154,8 +148,8 @@
   --cortex-door-hue-verdant: -140deg;
   --cortex-door-light-sodium: var(--cortex-far-sodium);
   --cortex-door-hue-sodium: 133deg;
-  --cortex-door-light-nebula: var(--cortex-series-2);
-  --cortex-door-hue-nebula: 70deg;
+  --cortex-door-light-nebula: var(--cortex-portal-accent-rose);
+  --cortex-door-hue-nebula: 60deg;
   --cortex-portal-violet: 192 132 252;
   --cortex-portal-amber: 245 158 11;
   --cortex-portal-rose: 244 63 94;
@@ -179,9 +173,6 @@
   --cortex-portal-ink-lit: #ffffff;
   --cortex-text-display: 2rem;
   --cortex-text-metric: 1.75rem;
-  --cortex-metric-tile-edge: 3px;
-  --cortex-metric-tile-value: 1.625rem;
-  --cortex-metric-tile-leading: 1.25;
   --cortex-text-heading: 1.0625rem;
   --cortex-text-body: 0.9375rem;
   --cortex-text-data: 0.8125rem;
@@ -192,8 +183,6 @@
   --cortex-stripe-slate: #4a5470;
   --cortex-tile-top: #1c1d26;
   --cortex-tile-bottom: #0e0f15;
-  --cortex-tile-stuck-top: #2e1019;
-  --cortex-tile-stuck-bottom: #160a10;
   --cortex-text-label: 0.75rem;
   --cortex-weight-regular: 400;
   --cortex-weight-medium: 500;
@@ -228,7 +217,7 @@
   --cortex-radius-pill: 999px;
   --cortex-hairline: 1px;
   --cortex-stripe: 2px;
-  --cortex-card-min-width: 11.5rem;
+  --cortex-card-min-width: 16rem;
   --cortex-spinner-size: 20px;
   --cortex-control-height: 40px;
   --cortex-control-compact: 32px;
@@ -258,18 +247,19 @@
   --cortex-text-advisor-title: 1.5rem;
   --cortex-advisor-width: 1320px;
   --cortex-launcher-width: 1480px;
-  --cortex-page-width-wide: 1440px;
   --cortex-launcher-column-min: 520px;
   --cortex-dialog-run-width: 920px;
-  --cortex-chart-hero-height: 300px;
-  --cortex-chart-modal-height: 440px;
-  --cortex-pick-list-height: 620px;
+  --cortex-message-preview-width: 72rem;
   --cortex-gauge-height: 180px;
+  --cortex-source-dialog-width: 760px;
+  --cortex-source-label-width: 110px;
+  --cortex-source-text: 0.875rem;
+  --cortex-metric-tile-edge: 3px;
+  --cortex-metric-tile-value: 1.625rem;
+  --cortex-metric-tile-leading: 1.25;
 
   /* Family proportions, bounded by the existing gauge and spacing scales. */
-  --cortex-chart-trend-height: clamp(var(--cortex-gauge-height), 24cqi, calc(var(--cortex-gauge-height) * 2));
-  --cortex-chart-compact-trend-height: clamp(var(--cortex-gauge-height), 21dvh, calc(var(--cortex-gauge-height) + var(--cortex-space-lg)));
-  --cortex-chart-overview-trend-height: clamp(var(--cortex-gauge-height), 29dvh, calc(var(--cortex-gauge-height) + var(--cortex-space-xxl) + var(--cortex-space-md)));
+  --cortex-chart-trend-height: clamp(calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)), 30cqi, calc(var(--cortex-gauge-height) * 2));
   --cortex-chart-composition-height: clamp(calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)), 65cqi, calc(var(--cortex-gauge-height) * 2));
   --cortex-chart-gauge-height: clamp(var(--cortex-gauge-height), 65cqi, calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)));
   --cortex-chart-gauge-row-height: clamp(var(--cortex-gauge-height), 35cqi, calc(var(--cortex-gauge-height) + var(--cortex-space-xl)));
@@ -278,17 +268,15 @@
   --cortex-chart-flow-height: clamp(calc(var(--cortex-gauge-height) + var(--cortex-space-xxl)), 40cqi, calc(var(--cortex-gauge-height) * 2));
   --cortex-card-loading-height: 180px;
   --cortex-shell-header-height: 64px;
-  --cortex-shell-content-width: 100%;
   --cortex-textarea-height: 128px;
   --cortex-motion-fast: 160ms;
   --cortex-motion-control: 260ms;
+  --cortex-motion-meter: 400ms;
   --cortex-motion-shine: 650ms;
   --cortex-motion-spin: 800ms;
   --cortex-motion-pulse: 1400ms;
-  --cortex-motion-breathe: 3200ms;
   --cortex-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --cortex-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
-  --cortex-ease-breathe: cubic-bezier(0.45, 0, 0.55, 1);
+  --cortex-ease-meter: cubic-bezier(0.22, 1, 0.36, 1);
   --cortex-ease-release: cubic-bezier(0.34, 1.56, 0.64, 1);
   --cortex-glow-size: 20px;
   --cortex-glow-compact: 10px;
@@ -324,4 +312,28 @@
     --cortex-series-3: Highlight;
     --cortex-series-4: GrayText;
   }
+}
+
+/* Tailwind exposes only the canonical token vocabulary. */
+@theme inline {
+  --color-*: initial;
+  --color-void: var(--cortex-void);
+  --color-background: var(--cortex-background);
+  --color-surface: var(--cortex-surface);
+  --color-elevated: var(--cortex-surface-elevated);
+  --color-foreground: var(--cortex-text-primary);
+  --color-muted: var(--cortex-steel);
+  --color-ring: var(--cortex-threshold-luminous);
+  --font-sans: var(--cortex-font-sans);
+  --font-mono: var(--cortex-font-mono);
+  --spacing-*: initial;
+  --spacing-xs: var(--cortex-space-xs);
+  --spacing-sm: var(--cortex-space-sm);
+  --spacing-md: var(--cortex-space-md);
+  --spacing-lg: var(--cortex-space-lg);
+  --spacing-xl: var(--cortex-space-xl);
+  --radius-*: initial;
+  --radius-sm: var(--cortex-radius-sm);
+  --radius-md: var(--cortex-radius-md);
+  --radius-pill: var(--cortex-radius-pill);
 }

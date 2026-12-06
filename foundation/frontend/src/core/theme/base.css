@@ -1,4 +1,6 @@
-/* Copied from visage: sites/foundation/frontend/src/core/theme/base.css. Tailwind and token imports removed. */
+@import "tailwindcss" theme(static);
+@import "./tokens.css";
+
 /* Almendra Regular (SIL Open Font License), self-hosted; the family behind --cortex-font-display. Latin subset. */
 @font-face { font-family: 'Almendra'; src: url('./fonts/Almendra-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 
@@ -7,15 +9,6 @@
 *::after {
   box-sizing: border-box;
 }
-
-html {
-  background: var(--cortex-void);
-  color: var(--cortex-text-primary);
-}
-
-a { color: var(--cortex-threshold-bloom); }
-a:hover { color: var(--cortex-text-primary); }
-.cortex-links-plain a { text-decoration: none; }
 
 body {
   margin: 0;
@@ -36,19 +29,15 @@ optgroup {
 option:disabled {
   color: var(--cortex-mist);
 }
+select option, select optgroup {
+  background: var(--cortex-surface-elevated);
+  color: var(--cortex-text-primary);
+  font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-mono);
+}
+select option:checked { background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); }
+select option:disabled { color: var(--cortex-mist); }
 
 :focus-visible {
   outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous);
   outline-offset: var(--cortex-stripe);
 }
-
-/* Proposed (handoff): native pickers follow the dark system everywhere. color-scheme makes the browser draw its own popups, scrollbars and
-   date pickers dark; the option rules cover the list a native <select> opens, which otherwise renders white. */
-:root { color-scheme: dark; }
-select option, select optgroup { background: var(--cortex-surface-elevated); color: var(--cortex-text-primary); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-mono); }
-select option:checked { background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); }
-select option:disabled { color: var(--cortex-mist); }
-
-.cortex-type-label, .cortex-field-label, .cortex-step__label, .cortex-source__label, .cortex-field > label, .cortex-source__table thead th, .cortex-task-action__eyebrow { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label, 0.04em); text-transform: uppercase; }
-.cortex-type-label--group, .app-shell__group-heading { color: color-mix(in srgb, var(--cortex-steel-bright) 70%, transparent); font: 400 var(--cortex-text-label) / 1.4 var(--cortex-font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
-.cortex-type-label--quiet, .status-card__label { color: var(--cortex-steel); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-label); letter-spacing: var(--cortex-tracking-label); }
