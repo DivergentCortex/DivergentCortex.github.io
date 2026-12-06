@@ -5,25 +5,14 @@ The checkout contains local JSON and captured responses. Some configuration cont
 | Area | Files | Purpose |
 | --- | --- | --- |
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
-| Synapse | [`web/pages/synapse/config/`](../web/pages/synapse/config/README.md) | Six consolidated response files plus page labels and help configuration. The area guide describes the responses Watch and Fleet read. `web/pages/synapse/src/data/postApi.ts` lists the slices the page imports from `config/data/post_api/`. |
+| Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Eight API response files plus help, labels, popouts, and client logging settings. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
 | Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
 | Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
 
 ## Synapse response files
 
-The consolidated files contain the following top-level response keys. Presence of a key does not establish that a page consumes it or that a corresponding live route exists.
-
-| File | Response keys |
-| --- | --- |
-| `tasks.json` | The file's top-level keys are the inventory; `web/pages/synapse/src/tasks/readers/` names those Tasks reads |
-| `projects.json` | `list`, `settings` |
-| `agents.json` | The file's top-level keys are the list; the [Synapse area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses) names those Watch and Fleet read |
-| `messages.json` | `messages`, `message_views`, `transcript`, `topics`, `read_state`, `advisor_message_views` |
-| `sessions.json` | `list`, `active`, `summary`, `detail` |
-| `fleet.json` | `health`, `services`, `locks`, `events`, `terminal_frames`, `token_burn`, `decisions`, `telemetry`, `fleet_operations` |
-
-The captured `work_status` response is nested at `fleet.events.work_status`, while the intended API also exposes it as a view. Agent slices can be null or populated as captures are refreshed; the frontend must not fabricate values. Customizable help currently lives in `help.config.json`, with existing labels in `legacy.strings.json`. As the views and captures are completed, bind available supporting data and operands from their responses while keeping page wording in help configuration. View compliance has not yet been established.
+Synapse loads eight route files from `web/pages/synapse/config/` on startup. The source setting is `pages.synapse.capture_source` in [config/paths.json](../config/paths.json). See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
 
 Palimpsest's `api.json` currently selects `mock` mode. The endpoint constructs sample paths from the route name and `samples_dir`; a route without a sample reports a missing sample. The file also describes a live mode used by the original handoff. This showcase is intended to use mock data and does not require a private API.
 

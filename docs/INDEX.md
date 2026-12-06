@@ -1,5 +1,8 @@
 # Documentation index
 
+[Local showcase setup](SETUP.md) covers the build, server, and reboot commands.
+
+
 ## Showcase
 
 - [README](README.md): what the public demo shows and how to open it.
