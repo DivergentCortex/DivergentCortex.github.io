@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1409] - INDEX.md maps the Synapse demo fleet data generators (#4028)
+INDEX.md maps the Synapse demo fleet data generators (#4028)
+
+Added a Synapse demo fleet data generators section to docs/INDEX.md covering build-supporting-routes.mjs (fleet clock from the newest thread message, resolved-task done_24h, generator-derived tool_activity fields), build-demo-agents.mjs (7-seat roster, offline presence from online-seats.json, agent metrics and bands), online-seats.json, seat-observations.json, the regeneration order, and the fields left null for lack of an authored basis. No manifest moves: the repository carries no changelog-versioned manifest for this change.
+
 ## [2026.12.06.1408] - Docs: portal side panels, overview and search metadata
 Docs: portal side panels, overview and search metadata
 

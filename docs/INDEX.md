@@ -187,6 +187,19 @@ The entry point is [`src/main.tsx`](../web/pages/synapse/src/main.tsx): it loads
 
 The mockup's prose and quiet inks, slate stripe, tile gradient stops and caption and subhead sizes are Foundation tokens in [`theme/tokens.css`](../foundation/frontend/src/core/theme/tokens.css); [Design](DESIGN.md) lists their values.
 
+## Synapse demo fleet data generators
+
+Node scripts under `captures/demo/` write the Synapse demo captures from authored story facts. Run `build-messages.mjs`, `build-thread.mjs`, `build-projects.mjs`, `build-demo-agents.mjs` and `build-supporting-routes.mjs` in that order; each regenerates its served JSON, so hand edits to the served files do not survive.
+
+| File | What it does |
+|---|---|
+| [`build-supporting-routes.mjs`](../captures/demo/build-supporting-routes.mjs) | Writes `web/pages/synapse/config/data/post_api/fleet.json`. The fleet clock (`health.server_time`, `summary.as_of`, terminal-inventory `sampled_at`, `done_24h` window end) comes from `messages[0]`, the newest thread message (2026-12-03 07:15:00); the script asserts the thread is newest-first. `done_24h` counts resolved tasks completed in the 24 hours before that clock. `tool_activity_state`, `tool_activity_label` and `tool_activity_value_state` are derived here, so a regenerate keeps them. `terminal_frame_samples` and `tool_call_samples` stay null |
+| [`build-demo-agents.mjs`](../captures/demo/build-demo-agents.mjs) | Writes `web/pages/synapse/config/data/post_api/agents.json` for the 7-seat roster: roster presence (a seat absent from `online-seats.json` reads offline), `last_activity_tool`, `rework_submissions`, `tasks_reviewed`, `active_work_seconds`, `avg_review_iterations`, `avg_completion_time`, `first_pass_band` and `no_task_band`. `running_version` and `diverged_count` stay null |
+| [`online-seats.json`](../captures/demo/online-seats.json) | The 5 online seats; the stood-down axon-maestro seat (06:55:20, thread #41633) and office-2026 powershell-7-expert seat (04:08:14, #41532) are not listed |
+| [`seat-observations.json`](../captures/demo/seat-observations.json) | Per-seat terminal movement ages read by the fleet and agents builders |
+
+Fields with no authored basis stay null or empty rather than filled with sample values (operator 85435, decision 464).
+
 ## Preserved originals
 
 The retired handoff sources are in the local `.archive/` directory and in Git history. The archive is ignored by Git and is not included in a fresh checkout. The historical Palimpsest screen inventory and area changelogs are in [CHANGELOG.md](CHANGELOG.md#historical-design-handoffs). The originals are retained as records, not evidence that unfinished work is complete.
