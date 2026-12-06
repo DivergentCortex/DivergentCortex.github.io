@@ -55,6 +55,10 @@ The Quotas provider group calls `BalancedCardGrid` and `ProviderQuotaCard`. The 
 
 The GitHub Pages workflow assembles the site from the repository and deploys only when started manually. A push to `main` does not start it. The operator controls deployment. Source inspection establishes the workflow configuration, not the state of a deployed site.
 
+## Repository history
+
+The git history was rewritten once for public release (operator 97197, task 3750). All refs were rewritten in one pass and force-pushed: raw operational captures, private material and personal filesystem paths were removed, and personal author and committer addresses were mapped to the GitHub noreply address with names kept. A verified private recovery bundle of the pre-rewrite refs is held outside the repository. Every SHA recorded before the rewrite, in changelog entries, task records or messages, is obsolete; the filter-repo commit map in `.git/filter-repo/commit-map` translates old SHAs to new ones. A clone or checkout that predates the rewrite must be re-cloned or reset to origin, not merged, because merging reintroduces the removed history. At the time of this entry local `main` and `origin/main` are both `af615a5`, and the `docs/engineering-library-draft` branch was rewritten consistently with `main`. Palimpsest `post_api/cli.json` and `operations.json` remain byte-identical on disk (operator 81869).
+
 ## Design and handoff material
 
 Page design is settled in this repository and then promoted to the private Visage repository. Promotion copies the approved page with the styles, components, assets and interactions it actually uses, and preserves how it looks and behaves. When shared pieces are promoted into Visage Foundation, the working implementation is the source. The page code and its dependencies carry the design, so no separate recreation guide is kept. The showcase's [design](DESIGN.md) is the current design contract, and the [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md) and [harness mapping](FOUNDATION_HARNESS_MAPPING.md) record how the pages use Foundation today and which harness fits each element.

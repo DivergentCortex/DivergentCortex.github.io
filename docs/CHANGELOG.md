@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1466] - Document the public-release history rewrite in docs/ARCHITECTURE.md
+Document the public-release history rewrite in docs/ARCHITECTURE.md
+
+Added a Repository history section to docs/ARCHITECTURE.md: single-pass rewrite and force-push of all refs, removal of operational captures and personal paths, author and committer address mapping to the GitHub noreply address, private recovery bundle kept outside the repository, old SHAs obsolete with the filter-repo commit map as the translation, and the instruction to re-clone or reset rather than merge a pre-rewrite checkout.
+
 ## [2026.12.06.1465] - Rebuild pages-release showcase bundle and refresh .github/pages-public.sha256 manifest
 Rebuild pages-release showcase bundle and refresh .github/pages-public.sha256 manifest
 
