@@ -63,7 +63,7 @@ export function ThreadsPanel({ title, label, view, pending, error, selection, pa
       titleMeta={count && <RecessedWell tone="frost" className="cortex-message-list__count"
         ariaLabel={`${count} messages shown`}>{systemHidden ? `${count} shown` : count}</RecessedWell>} scroll
       actions={<>
-        <Button variant="primary" size="small" onClick={event => onCompose(event.currentTarget)}>New message</Button>
+        <Button data-walkthrough-target="new-message" variant="primary" size="small" onClick={event => onCompose(event.currentTarget)}>New message</Button>
         <ThreadHandoffBar messages={visible} staged={staged} sent={sent} unsent={unsent} unread={unread} counts={counts} clearStaged={selection.clearStaged}
           onCopied={selection.copied} onRead={selection.markRead} onResetSent={selection.resetSent} />
 
