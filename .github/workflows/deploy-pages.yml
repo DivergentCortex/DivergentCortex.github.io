@@ -29,18 +29,14 @@ jobs:
             asset=${BASH_REMATCH[2]}
             [[ -z "${included[$asset]+x}" && -f "$asset" ]]
             [[ "$(realpath -e -- "$asset")" == "$PWD/$asset" ]]
-            install -D -m 0644 -- "$asset" "_site/$asset"
-            printf '%s  %s\n' "$digest" "_site/$asset" | sha256sum --check --strict
+            [[ "$asset" == pages-release/* ]]
+            relative="${asset#pages-release/}"
+            install -D -m 0644 -- "$asset" "_site/$relative"
+            printf '%s  %s\n' "$digest" "_site/$relative" | sha256sum --check --strict
             included["$asset"]=1
           done < "$manifest"
-          for asset in index.html support.js web/config/site.json web/pages/axon/index.html; do
-            [[ -n "${included[$asset]+x}" ]] || { echo "Missing required Pages file: $asset" >&2; exit 1; }
-          done
-          for page in palimpsest synapse myelindrite; do
-            for relative in index.html dist/version.json "dist/$page.js" "dist/$page.css"; do
-              asset="web/pages/$page/$relative"
-              [[ -n "${included[$asset]+x}" ]] || { echo "Missing required Pages file: $asset" >&2; exit 1; }
-            done
+          for route in index.html overview/index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html; do
+            [[ -n "${included[pages-release/$route]+x}" ]] || { echo "Missing required Pages file: $route" >&2; exit 1; }
           done
       - uses: actions/upload-pages-artifact@v5
         with:
