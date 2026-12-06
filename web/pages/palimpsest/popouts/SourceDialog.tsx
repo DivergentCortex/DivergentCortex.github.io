@@ -1,8 +1,8 @@
-import helpConfig from '@palimpsest/help'
+import helpConfig from '../config/help.config.json'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { Dialog } from '@/core/components/Dialog'
 import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue } from '@/core/components/SourceDialog'
-import { formatRequestLine } from '../data/captureLoader'
+import { formatRequestLine } from '../data/liveRequests'
 import { NOT_REPORTED } from '../format/format'
 import type { CaptureEnvelope } from '../data/types'
 
@@ -29,7 +29,9 @@ interface SourceDialogProps {
   sourceId: string | null
   match?: { field: string; value: string } | null
   project: string
+  range?: { from: string; to: string }
   apiData: Record<string, unknown>
+  pendingRoutes?: Readonly<Record<string, boolean>>
   onClose: () => void
 }
 
@@ -43,7 +45,7 @@ function MissingEntryDialog({ sourceId, onClose }: { sourceId: string; onClose: 
   )
 }
 
-/** The card's served row: the same capture the card draws from; the dialog picks it, it never computes it. */
+/** The card's served row: the same live response the card draws from; the dialog picks it, it never computes it. */
 function servedRow(sourceId: string, routeId: string, match: { field: string; value: string } | null | undefined, apiData: Record<string, unknown>): Record<string, unknown> | null {
   const envelope = (apiData[routeId] as CaptureEnvelope<Record<string, unknown>> | undefined) ?? undefined
   const rows = Array.isArray(envelope?.rows) ? envelope.rows : []
@@ -51,6 +53,9 @@ function servedRow(sourceId: string, routeId: string, match: { field: string; va
   if (sourceId === 'claudeUsage' && routeId === 'claude-usage-latest') {
     const latest = (envelope as unknown as { latest?: Record<string, unknown> } | undefined)?.latest
     return latest ?? null
+  }
+  if (match && !(sourceId === 'providers' && routeId === 'provider-usage-latest')) {
+    return rows.find(r => String(r[match.field] ?? '') === match.value) ?? null
   }
   if (sourceId === 'calendar' && routeId === 'usage-calendar') return rows.find(r => Boolean(r.is_busiest_day)) ?? null
   if (
@@ -63,13 +68,12 @@ function servedRow(sourceId: string, routeId: string, match: { field: string; va
     const limits = (envelope as unknown as { quota_limits?: { rows?: Record<string, unknown>[] } } | undefined)?.quota_limits?.rows ?? []
     return limits.find(r => String(r.provider ?? '') === (match?.value ?? '') && r.is_primary_bucket === true) ?? null
   }
-  if (match) return rows.find(r => String(r[match.field] ?? '') === match.value) ?? rows[0] ?? null
   if (rows.length > 0) return rows[0]
   if (envelope && !envelope.rows && typeof envelope === 'object') return envelope as unknown as Record<string, unknown>
   return null
 }
 
-export function SourceDialog({ sourceId, match, project, apiData, onClose }: SourceDialogProps) {
+export function SourceDialog({ sourceId, match, project, range, apiData, pendingRoutes, onClose }: SourceDialogProps) {
   if (!sourceId) return null
 
   const entry = showcaseCards[sourceId]
@@ -79,12 +83,12 @@ export function SourceDialog({ sourceId, match, project, apiData, onClose }: Sou
   const row = servedRow(sourceId, routeId, match, apiData)
   const fields: SourceField[] = (entry.fields ?? [])
     .map(item => (typeof item === 'string' ? { name: item, meaning: '' } : { name: item.name, meaning: item.meaning ?? '' }))
-    .map(item => ({ ...item, value: row && item.name in row ? (row[item.name] ?? null) as SourceValue : null }))
+    .map(item => ({ ...item, value: row && item.name in row ? row[item.name] as SourceValue : undefined }))
 
   const caveats = [...(entry.caveats ?? []), ...(entry.open ? [entry.open] : [])]
-  const isLive = entry.status === 'live'
-  const routeWired = isLive && entry.wired !== false
-  const statusLabel = dialogText[isLive ? (entry.wired === false ? 'route_unwired' : 'route_available') : 'route_proposed'] ?? ''
+  const request = routeId ? formatRequestLine(routeId, project, range) : undefined
+  const routeWired = Boolean(request)
+  const statusLabel = routeWired ? 'Live Palimpsest' : 'Unavailable'
   const title = (entry.title ?? sourceId) + (match ? ' · ' + match.value : '')
   // The section help covers every provider card, so it has no one served row to show.
   const sectionOnly = sourceId === 'providers' && !match
@@ -95,15 +99,16 @@ export function SourceDialog({ sourceId, match, project, apiData, onClose }: Sou
       tag={{ label: statusLabel, tone: routeWired ? 'ok' : 'warning' }}
       shows={entry.shows ?? ''}
       read={entry.read ?? ''}
-      request={routeId ? formatRequestLine(routeId, project) : undefined}
+      request={request}
       sqlView={entry.sql_view}
       fields={fields}
       served={!sectionOnly}
+      loading={pendingRoutes?.[routeId] === true}
       filters={entry.filters ?? 'None.'}
       formula={entry.formula ?? ''}
       freshness={entry.freshness ?? ''}
       caveats={caveats}
-      foot={dialogText[routeWired ? 'reported_footer' : 'example_footer'] ?? ''}
+      foot={routeWired ? dialogText.reported_footer ?? '' : undefined}
       notReported={NOT_REPORTED}
       onClose={onClose}
     />

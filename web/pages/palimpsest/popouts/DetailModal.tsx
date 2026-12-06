@@ -5,16 +5,20 @@ import { FactWell } from '@/core/components/OverviewModal'
 import { InkText } from '@/core/components/PickList'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { ServedTable } from '@/core/components/ServedTable'
-import { useModalLayer } from '@/core/components/useModalLayer'
+import { useModalLayer } from '@/core/hooks/useModalLayer'
+import { useModalHistory } from '@/core/runtime/modalHistory'
 import { FactStrip } from '@/core/layout/FactStrip'
-import helpConfig from '@palimpsest/help'
-import { CHART_KINDS } from '@/core/charts/spec/specChartOptions'
-import { SpecChart } from '@/core/charts/spec/SpecChart'
+import helpConfig from '../config/help.config.json'
+import { SpecChart } from '../charts/SpecChart'
+import { LiveUsageDrill } from './LiveUsageDrill'
 import { CostProviderChart } from '../controls/CostProviderChart'
 import { formatCount, formatLabel, formatSharePercent, NOT_REPORTED } from '../format/format'
 import type { BreakdownRow, ChartOrModalSpec } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
+
+/** The kinds SpecChart actually draws on this page; every other declared kind renders as a table or fields. */
+const CHART_KINDS = new Set<ChartOrModalSpec['kind']>(['area', 'hstack', 'hbars', 'sankey', 'calendar', 'rose'])
 
 interface SectionRowView {
   key: string
@@ -98,6 +102,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
   }, [chain.length, onBack, onClose])
 
   const panel = useModalLayer(closeOrBack)
+  useModalHistory(chain.length, closeOrBack)
 
   useEffect(() => {
     setArmed(false)
@@ -184,13 +189,14 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           </div>
         <div className="cortex-overview__body">
           <p className="cortex-well cortex-overview__help">{spec.help}</p>
-          {isChart && (spec.harnessChart ? (
+          {isChart && (spec.liveDrill ? (
+            <LiveUsageDrill spec={{ ...spec, liveDrill: spec.liveDrill }} />
+          ) : spec.harnessChart ? (
             <div className="cortex-overview__chart">
               <CostProviderChart
                 title={spec.title}
                 units={spec.units}
                 data={spec.harnessChart}
-                height={spec.height ?? '440px'}
                 onSelect={spec.next ? point => {
                   const next = spec.next?.({ name: point.category, series: point.row.provider ?? NOT_REPORTED, data: point })
                   if (next) onDrill(next)
@@ -200,8 +206,7 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           ) : (
             <SpecChart
               spec={spec}
-              size="modal"
-              height={spec.height}
+              modalObservationWells={spec.sig === 'daily:series'}
               onPointClick={spec.next ? point => { const next = spec.next?.(point); if (next) onDrill(next) } : undefined}
             />
           ))}
