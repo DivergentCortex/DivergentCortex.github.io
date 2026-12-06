@@ -3,8 +3,28 @@ export { NOT_REPORTED }
 /** The quiet fill on every other row of a served table; a token, never a raw colour. */
 export const ROW_STRIPE = 'color-mix(in srgb, var(--cortex-surface-elevated) 35%, transparent)'
 
-export { MONO, PAL, T } from '@/core/charts/spec/specPalette'
 export const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+
+/** The handful of named chart/field-value colors boards reach for directly, as Visage's own design tokens. */
+export const T = {
+  luminous: 'var(--cortex-threshold-luminous)',
+  steelBright: 'var(--cortex-steel-bright)',
+  steel: 'var(--cortex-steel)',
+  text: 'var(--cortex-text-primary)',
+  ok: 'var(--cortex-status-ok)',
+  warn: 'var(--cortex-status-warning)',
+  crit: 'var(--cortex-status-critical)',
+  critBright: 'var(--cortex-status-critical-bright)',
+} as const
+
+/** The series rotation a board cycles through by index for an unlabeled set (sankey node colors, swatches). */
+export const PAL = [
+  'var(--cortex-series-1)',
+  'var(--cortex-series-2)',
+  'var(--cortex-series-3)',
+  'var(--cortex-series-4)',
+  'var(--cortex-far-sodium)',
+] as const
 
 export function formatTokens(v: number | null | undefined): string {
   if (v == null || Number.isNaN(v)) return NOT_REPORTED
