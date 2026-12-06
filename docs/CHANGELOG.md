@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1470] - Document the fictional 7-seat Synapse demo roster and Codex 33-field rows in docs/INDEX.md (task 4018)
+Document the fictional 7-seat Synapse demo roster and Codex 33-field rows in docs/INDEX.md (task 4018)
+
+docs/INDEX.md build-demo-agents.mjs row now states: 7 fictional seats across the 4 projects in projects.json, output path as argument, contract read from the served agents.json or SYNAPSE_DEMO_CONTRACT_DIR, captures/demo/served/agents.json as the staged copy identical to the served file, no original fleet agent id anywhere, and the 31-field Claude/Gemini/Grok rows against the 33-field Codex rows (model, codex_controls). Code documented: commit 744993c2 (captures/demo/build-demo-agents.mjs and both agents.json copies). Open operator ruling 97365: whether the seventh seat, threat-analysis-api-engineer-i1-grok, stays beside the six seats listed in 96065. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1469] - Give the Codex demo roster seats the 33-field row shape
 Give the Codex demo roster seats the 33-field row shape
 
