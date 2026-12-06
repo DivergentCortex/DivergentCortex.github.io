@@ -33,6 +33,18 @@ The operator's normative contract for ledgers and value states is the CSV set in
 - [Build order](contracts/ledger/build-order.csv): build steps, dependencies and proof.
 - [Backend needs](contracts/ledger/backend-needs.csv): what the views must serve before a consumer moves.
 
+## Portal
+
+| File | What it does | Entry point | Callers |
+| --- | --- | --- | --- |
+| [`PortalPage.tsx`](../web/pages/portal/PortalPage.tsx) | Default export for `/`. | `PortalPage` | The portal page entry |
+| [`Portal.tsx`](../web/pages/portal/Portal.tsx) | Revolving doorways and, when `VITE_SHOWCASE` is set, the side panels and overview well. | `Portal` | `PortalPage.tsx` |
+| [`doors.ts`](../web/pages/portal/doors.ts) | Reads `portal` in `web/config/site.json`; throws when `portal.doors` is empty. | `doors`, `tagline`, `title`, `PortalDoor` | `Portal.tsx` |
+| [`showcase.json`](../web/pages/portal/showcase.json) | Overview and per-product side-panel copy: purpose, fit, scenarios, capabilities, what to try, tour link. | Top-level keys `overview` and one per door id | `Portal.tsx` |
+| [`Portal.css`](../web/pages/portal/Portal.css) | Portal-only styling. | n/a | `Portal.tsx` |
+| [`index.html`](../index.html) | Portal title, description, canonical and Open Graph tags, and the overview as static text with links to each product. | n/a | Static host |
+| [`synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/` `index.html`](../synapse/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. | n/a | Static host |
+
 ## Synapse Watch and Fleet code
 
 | File | What it does | Entry point | Callers |

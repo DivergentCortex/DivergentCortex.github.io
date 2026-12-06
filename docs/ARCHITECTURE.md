@@ -4,7 +4,7 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 
 ## Pages and data
 
-The checkout contains a root HTML portal and React and TypeScript page sources under `web/pages/`. The portal configuration in `web/config/site.json` names four areas and their destinations. The approved direction is a React, TypeScript and Vite site; the presence of page sources does not establish that this checkout builds or deploys that site.
+The checkout contains a root HTML portal and React and TypeScript page sources under `web/pages/`. The portal configuration in `web/config/site.json` (`portal.doors`) names five doorways and their destinations: Palimpsest, Synapse, MyelinDrite, Axon and Telemetry. The [portal](#portal) page is documented below. The approved direction is a React, TypeScript and Vite site; the presence of page sources does not establish that this checkout builds or deploys that site.
 
 - **Palimpsest** loads page, source, and route configuration from `web/pages/palimpsest/config/`. In the checked-in mock mode, its endpoint stand-in reads captured responses from `mockup/samples/`. Missing samples produce an error rather than a live response. Run `npm ci` and `npm run build` in `web/pages/palimpsest/` before serving the repository with a static server.
 - **Synapse** is designed and built first in this checkout using React, TypeScript, Vite and shared Foundation, reading the six consolidated files in `web/pages/synapse/config/`. After verification, the same page code is copied to Visage, where it consumes the corresponding `/api/synapse` views. The React implementation includes a Watch interface, but its migration and visual and interaction parity with the reference mockups remain unfinished. Run `npm ci` and `npm run build` in `web/pages/synapse/` before serving the repository with a static server. The existing mockups are the visual and interaction baseline to preserve during the React migration. The operational captures must not be published before sanitization. `src/data/postApi.ts` lists the slices read unchanged from the captured route responses in `web/pages/synapse/config/data/post_api/`, among them the Fleet agent detail's roster, token and readiness responses. `config/data/NOT_SHOWN.md` records capture coverage. Fleet looks a roster response up by its request key and renders the supplied groups without filtering rows or mapping activities; a key with no response shows an unavailable state. The [area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses) states each lookup.
@@ -17,9 +17,21 @@ Synapse's `src/styles/` holds page stylesheets, including the mockup declaration
 
 The repository includes a Foundation snapshot under `foundation/frontend/src/core/`. That snapshot began as a copy of Visage Foundation (`~/projects/visage/sites/foundation/frontend/src/core`) and is not a link: this public repository builds on its own. Foundation is formed here now. Nothing is copied from Visage into this repository, and the snapshot changes only through work done in this repository. Promotion runs the other way: when this repository's Foundation and pages go to Visage, a file present in both trees takes this repository's version, and a Visage file with no counterpart here stays in Visage. Pages reach the shared code through the `@/core` alias configured in each page build, or by relative import. The approved frontend direction uses Visage tokens and Foundation primitives with Tailwind CSS, Radix UI, TanStack Query, Zustand for ephemeral UI state, ECharts and Lucide React. The intended Pages artifact is a compiled static React bundle. That build and promotion into Visage remain targets, not verified properties of the current deployment workflow.
 
-## Foundation layout
+## Portal
 
-Portal passes its configured doors, artwork and navigation callback to `ArtworkDoorScene` in `foundation/frontend/src/core/layout/`. The scene handles focusable artwork links, selection, hover dwell and the departure animation. The page callback adds the selected light to the destination URL and navigates.
+`web/pages/portal/Portal.tsx` renders the revolving doorways itself (wheel, arrow keys, Enter, hover dwell, departure animation) over Foundation `Backdrop`. Entering adds `?portal=<light>` to the door's `href` and calls `window.location.assign`. `doors.ts` reads `portal` in `web/config/site.json` and throws when `portal.doors` is empty.
+
+When the build sets `VITE_SHOWCASE`, the portal also renders, from `web/pages/portal/showcase.json`:
+
+- Left panel: a "What is <product>?" card (`purpose`, `fits`) and, where the product has `scenarios`, a "Where it is used" card. A scenario with `featured: true` carries a Featured tag; Synapse leads with the security threat investigation (DET-77031), then the Office 2026 SCCM deployment, and `also` names the other kinds of work it serves.
+- Right panel: a "What you can do" card (`capabilities`) and a "What to try" card (`try`) whose footer holds "Open <product> demo" and, when `tour_href` is set, "Start guided tour" (Synapse only: `/synapse/?tour=1`).
+- Below the doorway chips: a `RecessedWell` carrying the `overview` text.
+
+All of these change with the active doorway. Every block sits in a card or well.
+
+Search metadata: the repository-root `index.html` carries the portal title, meta description, canonical link and Open Graph tags, plus the overview text and a link to each product as static markup inside `#root`, so it is indexable before any script runs. Each of `synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/` and `axon/` `index.html` carries its own title, description, canonical and Open Graph tags. The files under `web/pages/<area>/index.html` are redirect stubs and carry none. The overview text in `index.html` is a hand copy of `showcase.json` `overview`; the two are not generated from one another.
+
+## Foundation layout
 
 Card collections have one layout requirement: Foundation chooses the tracks from the container width and the sizes of the items. Pages supply the items, not column counts or grid templates. At widths that support multiple cards per row, nine ordinary cards should form three rows of three or two rows of five and four, not six and three. A wide card consumes two tracks. At phone widths the cards can stack. Usage, Quotas, the adapters grid and Synapse Fleet are the first consumers to verify; this rule does not establish that they already use it.
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.06.1408] - Docs: portal side panels, overview and search metadata
+Docs: portal side panels, overview and search metadata
+
+ARCHITECTURE.md gains a Portal section (five doorways, showcase.json side panels, overview well, static overview and Open Graph metadata in the root and product index.html files) and drops the stale ArtworkDoorScene description. README.md names Telemetry and the portal panels. INDEX.md maps the portal files. The portal README lists showcase.json.
+
+## [2026.12.06.1407] - Reconcile demo fleet clock, live seat signals, stood-down presence, and agent metrics (#4028)
+Reconcile demo fleet clock, live seat signals, stood-down presence, and agent metrics (#4028)
+
+Fixed captures/demo/build-supporting-routes.mjs to read the newest-first thread clock (2026-12-03 07:15:00) for fleet health, summary, and 24-hour work-status counts, moved tool_activity state/label/value_state generation into the builder so regeneration preserves it, populated terminal-panes state and returned/available counts, and added story-derived tool_last_name and terminal_movement_age_display. Marked the stood-down seats (axon-axon-maestro-i1-claude at 06:55:20 and office-2026-powershell-7-expert-i1-gemini at 04:08:14) offline across online-seats.json, seat-observations.json, build-messages.mjs, build-demo-agents.mjs, and served agents/fleet/projects/thread fixtures while keeping all 7 roster seats represented. Computed story-backed agent metrics (last_activity_tool, seat_key, instance_no, rework_submissions, active_work_seconds, tasks_reviewed, avg_review_iterations, avg_completion_time, and SQL-contract first_pass_band and no_task_band) and left fields without authored story basis honestly null.
+
+## [2026.12.06.1406] - Portal: richer Axon, MyelinDrite and Telemetry panels, Featured tag only where set
+Portal: richer Axon, MyelinDrite and Telemetry panels, Featured tag only where set
+
+The Axon, MyelinDrite and Telemetry side panels now match Synapse in depth: each gets a Where it is used card with real situations from the demo (the Axon safety fix #3112, staffing a team, finding a bottleneck, running local models), a longer What you can do list that names each real page area, and a What to try line that says when the demo data is an example or illustrative. The Featured tag now shows only on a scenario that sets it, so it no longer appears on every product's first card. The overview note under the doorway chips reads as one line of prose.
+
 ## [2026.12.06.1405] - Portal overview as page text, tour stories and tour labels in config
 Portal overview as page text, tour stories and tour labels in config
 
