@@ -105,6 +105,7 @@ export function SynapseWorkspace() {
   const [playing, setPlaying] = useState(false)
   const [playbackSpeed, setPlaybackSpeed] = useState(1)
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
+  const [tourSkipToken, setTourSkipToken] = useState(0)
   const [restoredOverview, setRestoredOverview] = useState(0)
   const [profileReading, setProfileReading] = useState(0)
   const [orientation, setOrientation] = useState<number | null>(null)
@@ -197,6 +198,15 @@ export function SynapseWorkspace() {
   const lastStory = storyStop !== null && storyStop === walkthrough.stories.length - 1
   const activeCue = storyCue ?? taskCue ?? orientationCue ?? (analysisFinish ? walkthrough.analysis_finish : handoffCue ?? (arrivalVisible ? walkthrough.steps[3] : tourStep))
   const composingHandoff = tourIndex === 4 && dialog.request?.open && dialog.request.mode === 'new'
+  const tourViewKey = storyStop !== null ? 'plexus:stories'
+    : reviewingTask ? 'tasks:3140'
+    : composingHandoff ? 'dialog:compose'
+    : orientation === 6 ? 'dialog:skill'
+    : orientation === 8 ? 'dialog:whisper'
+    : orientation === 1 || orientation === 2 || orientation === 3 ? 'fleet:detail'
+    : modal === 'fleet' ? 'fleet:roster'
+    : project_path === walkthrough.project_path ? 'plexus:threat-analysis'
+    : 'plexus:all'
   const [tourCopyText, setTourCopyText] = useState<string | null>(null)
   const pausePlayback = useCallback(() => setPlaying(false), [])
   const pointerTarget = useTourAutoplay({
@@ -222,6 +232,7 @@ export function SynapseWorkspace() {
   function restoreStop(index: number) {
     const stop = tourHistory.stops[index]
     if (!stop) return
+    setTourSkipToken(value => value + 1)
     setTourHistory(previous => ({ ...previous, index }))
     setOrientation(stop.orientation)
     setProfileReading(stop.profileReading)
@@ -395,6 +406,7 @@ export function SynapseWorkspace() {
         </div>
       </Dialog>}
       {activeCue && (modal === null || orientationCue || taskCue) && (!dialog.request?.open || composingHandoff) && <WalkthroughCallout cue={activeCue}
+        viewKey={tourViewKey} skipToken={tourSkipToken}
         inDialog={modal !== null || Boolean(composingHandoff)}
         step={tourStepNumber({ orientation, profileReading, tourIndex, arrivalVisible: Boolean(arrivalVisible),
           handoffPosted: handoffId !== null, reviewingTask, taskVerified, analysisFinish, storyStop })} total={TOUR_STEP_COUNT}

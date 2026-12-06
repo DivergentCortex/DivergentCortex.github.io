@@ -29,10 +29,10 @@ export function useTourAutoplay({ enabled, playing, speed, copy, orientation, se
   const read = useRef<string | null>(null)
 
   useEffect(() => {
-    if (!enabled || !playing || !selector) return
+    if (!enabled || !playing || !selector || copy === null) return
     const timers: number[] = []
     // Words the visitor has already had time to read do not hold the next action back a second time.
-    const unread = copy !== null && copy !== read.current
+    const unread = copy !== read.current
     const wait = searches.current > 0 || !unread ? retryMilliseconds(speed) : typingMilliseconds(copy, speed) + dwellMilliseconds(copy, speed)
     timers.push(window.setTimeout(() => {
       const plan = planTourStep(orientation, selector, project)

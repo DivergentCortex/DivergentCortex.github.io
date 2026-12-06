@@ -8,19 +8,28 @@ interface GuideTextProps {
   delay?: number
   /** Milliseconds each character takes to appear; the tour's normal speed when left out. */
   pace?: number
+  /** False while the overlay is still animating in; typing begins once true. */
+  active?: boolean
 }
 
 /** Types guide copy out character by character; assistive technology and reduced-motion readers get it whole at once. */
-export function GuideText({ text, delay = 0, pace = typingPace(1) }: GuideTextProps) {
-  return <GuideLine key={text} text={text} delay={delay} pace={pace} />
+export function GuideText({ text, delay = 0, pace = typingPace(1), active = true }: GuideTextProps) {
+  return <GuideLine key={text} text={text} delay={delay} pace={pace} active={active} />
 }
 
-function GuideLine({ text, delay, pace }: Required<GuideTextProps>) {
+function GuideLine({ text, delay, pace, active }: Required<GuideTextProps>) {
   const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const [shown, setShown] = useState(instant ? text.length : 0)
+  const [shown, setShown] = useState(instant && active ? text.length : 0)
 
   useEffect(() => {
-    if (instant) return
+    if (!active) {
+      setShown(0)
+      return
+    }
+    if (instant) {
+      setShown(text.length)
+      return
+    }
     const begin = performance.now() + delay
     let frame = 0
     function type(now: number) {
@@ -30,7 +39,7 @@ function GuideLine({ text, delay, pace }: Required<GuideTextProps>) {
     }
     frame = requestAnimationFrame(type)
     return () => cancelAnimationFrame(frame)
-  }, [text, delay, pace, instant])
+  }, [text, delay, pace, instant, active])
 
   return <span>
     <span className="synapse-guide-text__spoken">{text}</span>

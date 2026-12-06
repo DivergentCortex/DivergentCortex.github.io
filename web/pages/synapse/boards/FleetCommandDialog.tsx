@@ -12,7 +12,6 @@ import { SectionHeader } from '@/core/components/SectionHeader'
 import { ProviderName } from '@/core/components/ProviderName'
 import { sendJson, useLiveResponse, useRefreshResponse } from '@/core/runtime/useApiRows'
 import { SKILL_USAGE_PATH, useCommandOptions, type CommandOption } from '../data/commandOptions'
-import { compactSeatName } from '../data/rosterViews'
 import { seatModelLabel, type SeatModel } from '../data/seatModels'
 import { OPERATOR_SESSION_PATH, OperatorSession, operatorWriteHeaders } from './OperatorSession'
 import type { AgentRow } from './FleetBoard'
@@ -73,12 +72,11 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
 
   return <MessageDialog open title={title} onClose={() => { if (!sending.current) onClose() }}>
     <SectionHeader title="Recipients" meta={<RecessedWell>{agents.length} selected</RecessedWell>} />
-    <ul className="synapse-command-targets" aria-label="Selected agents">
-      {agents.map(agent => <li key={agent.agent_id}>
-        <ProviderName provider={agent.model_provider} live={false}>{compactSeatName(agent, agent.name_project)}</ProviderName>
-        {models.has(agent.agent_id) && <span>{seatModelLabel(models.get(agent.agent_id))}</span>}
-      </li>)}
-    </ul>
+    <div className="cortex-respond__details" aria-label="Selected agents">
+      {agents.map(agent => <ProviderName key={agent.agent_id} provider={agent.model_provider} live={false}>
+        {agent.display_name ?? agent.agent_id} · {seatModelLabel(models.get(agent.agent_id))}
+      </ProviderName>)}
+    </div>
     {action === 'mcp' && pending && <div className="synapse-reconnect-status" role="status">
       <RefreshCw aria-hidden="true" className="synapse-reconnect-spinner" /> Reconnecting {picked?.option_name}…
     </div>}

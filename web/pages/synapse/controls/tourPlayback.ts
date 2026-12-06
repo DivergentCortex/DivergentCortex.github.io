@@ -22,7 +22,7 @@ function press(element: HTMLElement): TourStepPlan {
 export function planTourStep(orientation: number | null, selector: string, handoffProject: string): TourStepPlan | null {
   const dialogs = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].filter(visible)
   const root = dialogs.at(-1) ?? document.body
-  const guide = root.querySelector('[data-tour-layer]')
+  const guide = document.querySelector('[data-tour-layer]')
   const button = (label: string, scope: ParentNode = root) =>
     Array.from(scope.querySelectorAll<HTMLButtonElement>('button')).find(item => visible(item) && item.textContent?.trim() === label)
 
@@ -38,8 +38,8 @@ export function planTourStep(orientation: number | null, selector: string, hando
     if (done) return usable(done) ? press(done) : null
     const invoke = button('Invoke skill')
     if (usable(invoke)) return press(invoke)
-    const summarize = button('Summarize handoff')
-    return usable(summarize) ? press(summarize) : null
+    const skill = button('cortex-toolbox:api-standards')
+    return usable(skill) ? press(skill) : null
   }
   if (orientation === 8) {
     const field = root.querySelector<HTMLTextAreaElement>('textarea')
