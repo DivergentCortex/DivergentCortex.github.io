@@ -1,0 +1,9 @@
+{
+  "myelindrite-synapse-advisor-i1-claude": { "model": "Opus 5.5", "harness": "claude_code", "percent_used": 83, "context_window": "600k", "used": "496k", "movement": "fresh", "movement_age": 39.351154 },
+  "axon-axon-maestro-i1-claude": { "model": "Opus 5.5", "harness": "claude_code", "percent_used": 81, "context_window": "600k", "used": "486k", "movement": "stale", "movement_age": 380.844021 },
+  "axon-mcp-developer-i1-codex": { "model": "GPT-6.1 Terra", "harness": "codex", "effort": "low", "percent_left": 60, "context_window": "475K", "movement": "fresh", "movement_age": 8.360903 },
+  "office-2026-sccm-engineer-i1-codex": { "model": "GPT-6.1 Terra", "harness": "codex", "effort": "low", "percent_left": 48, "context_window": "475K", "movement": "fresh", "movement_age": 54.994261 },
+  "office-2026-powershell-7-expert-i1-gemini": { "model": "Gemini", "harness": "gemini", "percent_used": 40, "context_window": "600k", "used": "242k", "movement": "stale", "movement_age": 5195.997677 },
+  "threat-analysis-security-engineer-i1-gemini": { "model": "Gemini", "harness": "gemini", "percent_used": 74, "context_window": "600k", "used": "443k", "movement": "fresh", "movement_age": 54.994261 },
+  "threat-analysis-api-engineer-i1-grok": { "model": "Grok", "harness": "grok", "percent_used": 66, "context_window": "600k", "used": "393k", "movement": "fresh", "movement_age": 39.351154 }
+}
