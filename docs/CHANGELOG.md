@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1468] - Document the Axon page "Axon data coming soon." empty state and correct the Axon page description (task 4064)
+Document the Axon page "Axon data coming soon." empty state and correct the Axon page description (task 4064)
+
+docs/ARCHITECTURE.md: the Axon Operations entry described a static page with no build and a mockup directory; it now describes the React page (AxonWorkspace.tsx, registration.ts, config/operations.json with status example), the empty Operation journal notice "Axon data coming soon." on a sodium RecessedWell with role="status", and that no web/pages/axon/mockup/ directory exists. docs/INDEX.md: the Axon line under Area configuration replaces "standalone mockup" with the page files, their config and callers. Code change documented: commit 1025d3e4 (web/pages/axon/AxonWorkspace.tsx, web/pages/axon/config/operations.json). Not done in that commit: pages-release/ and .github/pages-public.sha256 were not rebuilt, so no new PAGES_APPROVED_MANIFEST_SHA256 digest exists. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1467] - Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
 Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
 

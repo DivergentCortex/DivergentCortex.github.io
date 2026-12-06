@@ -140,7 +140,7 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 - Palimpsest (`web/pages/palimpsest/config/`): screens, sources, routes and captured samples.
 - [Synapse](../web/pages/synapse/config/README.md): captured responses and page configuration. See also [configuration](CONFIGURATION.md#synapse-response-files).
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): mock registry, projects and agents.
-- Axon is a standalone mockup. Its page has no separate configuration guide in this checkout.
+- Axon (`web/pages/axon/`): `AxonWorkspace.tsx` renders the Operation journal page and `AxonSummary.tsx` the summary table, both from `config/operations.json` (example data; `strings.empty` is the "Axon data coming soon." notice); `registration.ts` registers the area. Called from the showcase area registry and the `axon/index.html` entry. It has no separate configuration guide.
 
 ## Synapse Tasks surface
 
