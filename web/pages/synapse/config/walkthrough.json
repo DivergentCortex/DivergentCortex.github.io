@@ -17,6 +17,7 @@
   "whisper_note": "Please send a short summary of the current handoff.",
   "stories": [
     {
+      "clock": "17:22",
       "selector": "[data-walkthrough-target='message-41122']",
       "title": "Holding a rollout (Office 2026)",
       "before": "The advisor put the Office 2026 pilot, task #3126, on hold while the threat investigation runs.",
@@ -24,13 +25,95 @@
       "after": "The pilot may include machines on the affected network. The Office team keeps building but creates no deployment, and a machine counts as cleared only when threat-analysis marks it clean. The release itself stays the operator's decision."
     },
     {
-      "selector": "[data-walkthrough-target='message-41399']",
-      "title": "Opposing reviewers: Huginn and Muninn (Axon)",
-      "before": "Each task in review goes to two independent reviewers who read the same change and write separate reports, with no shared findings channel. Huginn and Muninn take their names from the two ravens of Norse myth, thought and memory. Huginn is the inventor: it hunts opportunity, simplification and stronger architecture. Muninn is the skeptic: it hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions.",
-      "why": "A gap between their verdicts is signal, not failure. An inventor and a skeptic notice different things in the same change, and the advisor reads the split. Which AI provider runs each reviewer is kept apart from who the reviewer is, and randomizing it is planned work, so review evidence can later compare models.",
-      "after": "Both reviewers read #3112. Huginn passed it: hot path, durability and back-pressure verified, p95 4.2ms against a 5ms target. Muninn sent it back: reloading policy cleared the active lease before the next snapshot loaded, so a tool call in a window of about 40ms was allowed with no policy evaluated, and the Codex developer reproduced it independently. The advisor overrode neither. Huginn's pass stands for what it covered, and R1 made one change so both reviewers see the fix."
+      "clock": "17:44",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41142']",
+      "title": "The advisor splits an investigation",
+      "before": "Once the indicators arrived, the advisor accepted them and split #3140 into four tasks: a sweep, a mail search, a reimage and a close-out report.",
+      "why": "Each piece has one owner, and the record shows which work blocks which. The reimage waits on the sweep.",
+      "after": "#3141, the sweep, is assigned to the security engineer. #3143, the mail search, is queued because no Gemini slot is free. #3144, the reimage, is blocked by #3141, and #3145, the close-out report, is open."
     },
     {
+      "clock": "17:46",
+      "selector": "[data-walkthrough-target='message-41145']",
+      "title": "A provider limit holds a launch",
+      "before": "Synapse held a launch request because both Gemini seats were already in use.",
+      "why": "The system enforces provider limits, so no person has to remember them. The advisor queued the mail search instead of starting a third Gemini agent.",
+      "after": "The request sits at position 1 and is released when a Gemini seat stands down. The wait costs time, not safety: the mail cannot spread anything while it sits unopened."
+    },
+    {
+      "clock": "18:04",
+      "selector": "[data-walkthrough-target='message-41160']",
+      "title": "Two teams share one fact",
+      "before": "The Office 2026 engineer matched the pilot machine list against the investigation's network range, and the advisor passed the result to the security seat.",
+      "why": "The two teams have different goals but depend on the same fact: which pilot machines sit on the swept network.",
+      "after": "Of 22 pilot machines, 6 are on the swept network, so the hold covers those 6. The security engineer tags them in the sweep sheet. The pilot stays whole and held."
+    },
+    {
+      "clock": "19:06",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41190']",
+      "title": "A duplicate ticket is merged",
+      "before": "A second service desk ticket, SD-4419, arrived at 19:03 and became task #3146 automatically. The advisor recognized it as the same event as #3140.",
+      "why": "One investigation keeps the evidence in one place. Two tasks would give two answers to the same ticket.",
+      "after": "#3146 was merged into #3140 and SD-4419 was linked to SD-4412, so the service desk can close both. The user's words match the timeline: the black window is PowerShell starting at 16:42:03, and the lost network is the containment at 16:44."
+    },
+    {
+      "clock": "19:14",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41201']",
+      "title": "New evidence points at email",
+      "before": "The security engineer read the new ticket statement against the console timeline and proposed a working theory: a macro document delivered by email.",
+      "why": "Everyone adds to the same thread, so the theory forms where the advisor and the operator can see it and can steer it.",
+      "after": "The user opened an invoice attachment at about 16:40, the scheduled task was registered at 16:41:52, and PowerShell ran at 16:42:03. The advisor answered yes to retrieving the one message."
+    },
+    {
+      "clock": "19:30",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41212']",
+      "title": "The first sweep results",
+      "before": "The security engineer posted its first sweep checkpoint: 6 of 48 machines checked, all clean.",
+      "why": "Fixed checkpoints turn a long job into receipts the advisor can read without asking.",
+      "after": "Each host gets the same four checks: no matching scheduled task, no matching file hash, no network events to the external address in 14 days, and no logons from WS-FIN-014 in 7 days. 11 more online machines are queued."
+    },
+    {
+      "clock": "20:29",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41243']",
+      "title": "The advisor challenges the evidence",
+      "before": "The advisor asked whether the firewall allows direct outbound port 8443, because the proxy log alone would not settle whether anything left the network.",
+      "why": "A clean proxy log proves less than it seems when traffic can bypass the proxy. The question goes to the agent that can check.",
+      "after": "The advisor does not accept a clean result that leaves the other path open. The question stays on #3140 until the firewall evidence answers it."
+    },
+    {
+      "clock": "21:04",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41262']",
+      "title": "The advisor decides against waking a laptop",
+      "before": "The advisor ruled against waking WS-HR-007 for the sweep.",
+      "why": "The machine has been off the network since 2026-11-23, nine days before the detection, so it could not have received anything. Waking an absent user's laptop at night would also raise a question the operator would have to answer.",
+      "after": "WS-HR-007 is marked offline in the sweep sheet. A console rule runs the four checks the first time it reports in, with an alert on the task."
+    },
+    {
+      "clock": "22:15",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41309']",
+      "title": "The advisor asks for more evidence",
+      "before": "The advisor asked whether the hash and the scheduled task are on the file server and the print server too.",
+      "why": "A standard user can write a file to a share, and a share is how a document reaches other people.",
+      "after": "The request is one live query on each server. The question closes on evidence, not on assumption."
+    },
+    {
+      "clock": "23:25",
+      "project": "/srv/fleet/it-ops/office-2026",
+      "selector": "[data-walkthrough-target='message-41337']",
+      "title": "One specialist warns another",
+      "before": "The Office 2026 engineer warned the PowerShell specialist, who had started a distribution at 23:12, that three branch distribution points limit their links to 64 kbps from 22:00 to 06:00.",
+      "why": "The warning comes from the specialist who holds that knowledge, before the advisor has to step in. A peer correction catches a problem early.",
+      "after": "A 1.9 GB file cannot finish at 64 kbps before 06:00, and a cut transfer leaves a partial that fails validation. The suggestion is to exclude DP-BR-04, DP-BR-09 and DP-BR-12 tonight and send to them after 06:00."
+    },
+    {
+      "clock": "23:52",
       "selector": "[data-walkthrough-target='message-41346']",
       "title": "Behavioral specialists: Doctor and Mentor (illustrative)",
       "before": "Illustrative scenario: the demo data records no Doctor or Mentor intervention, so this one is told in words. An agent keeps sending work back to review incomplete, with the same clear feedback each time, and the advisor sees the pattern. The highlighted row is a real advisor catch of that kind, powershell-7-expert repeating one status read 37 times with zero edits. Behavioral cases go to Doctor or Mentor.",
@@ -38,6 +121,15 @@
       "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The highlighted row is real: the advisor caught powershell-7-expert after 37 repeated reads with zero edits and redirected the work. Comparing corrections like these across models is part of our engineering direction."
     },
     {
+      "clock": "01:21",
+      "selector": "[data-walkthrough-target='message-41399']",
+      "title": "Opposing reviewers: Huginn and Muninn (Axon)",
+      "before": "Each task in review goes to two independent reviewers who read the same change and write separate reports, with no shared findings channel. Huginn and Muninn take their names from the two ravens of Norse myth, thought and memory. Huginn is the inventor: it hunts opportunity, simplification and stronger architecture. Muninn is the skeptic: it hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions.",
+      "why": "A gap between their verdicts is signal, not failure. An inventor and a skeptic notice different things in the same change, and the advisor reads the split. Which AI provider runs each reviewer is kept apart from who the reviewer is, and randomizing it is planned work, so review evidence can later compare models.",
+      "after": "Both reviewers read #3112. Huginn passed it: hot path, durability and back-pressure verified, p95 4.2ms against a 5ms target. Muninn sent it back: reloading policy cleared the active lease before the next snapshot loaded, so a tool call in a window of about 40ms was allowed with no policy evaluated, and the Codex developer reproduced it independently. The advisor overrode neither. Huginn's pass stands for what it covered, and R1 made one change so both reviewers see the fix."
+    },
+    {
+      "clock": "06:38",
       "selector": "[data-walkthrough-target='message-41617']",
       "title": "Specialist families and cross-provider handoff",
       "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
