@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.06.1419] - Document the Synapse replay clock and the Axon and Office tour stories
+Document the Synapse replay clock and the Axon and Office tour stories
+Added the replay clock (useReplayClock.ts, replay-clock.json, showcaseReplay.ts) and the Office 2026 #3126, Axon #3112 ruling and Axon H1 tour stories to INDEX.md (Synapse guided tour) and VISITOR_WALKTHROUGHS.md. Code landed in commit 45fc1d1.
+
+## [2026.12.06.1418] - Demo fill E: research dossiers, system telemetry, session recaps, and fleet event records (#4031)
+Demo fill E: research dossiers, system telemetry, session recaps, and fleet event records (#4031)
+
+Updated captures/demo/build-supporting-routes.mjs and rebuilt web/pages/synapse/config/data/post_api/{research,telemetry,sessions,fleet}.json. Authored 5 story-sourced research dossiers for real-work projects (threat-analysis DET-77031 #41137 and WS-FIN-021 #41579; axon #3104 #41047 and #3108 #41062; office-2026 #3148 #41487; myelindrite left empty per Operator 96319 and Advisor DM 131009). Populated illustrative telemetry readings in telemetry.json (Postgres 14/100 pooled, event bus 3% full with 6 listeners, module integrity 0/12 diverged, delivery latency left null) and service transport/memory_mb plus daemon-status in fleet.json. Filled status, phase, recap_summary, recaps, active pointers, and agent records across all 7 sessions (12, 14, 15, 16, 17, 18, 21) in sessions.json. Added the #3126 approval alert (#41122/#41650), #3125 1.18M-token burn episode (#41345/#41346), and #3121 released file-lock record (#41168/#41178) in fleet.json.
+
 ## [2026.12.06.1417] - Portal.css comment states the panel surface truthfully (#4037)
 ### Portal.css comment states the panel surface truthfully (#4037)
 

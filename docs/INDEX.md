@@ -103,7 +103,7 @@ Paths in the Callers column are under `web/pages/synapse/src/`. Showcase actions
 
 ## Synapse guided tour
 
-The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). The Walkthrough button in the Watch tray, or a `tour` query parameter, opens the intro dialog; its Start button plays the tour automatically and its manual button leaves each click to the visitor. The tour layer is page-local and changes no Foundation component. Paths are under `web/pages/synapse/`. [`config/walkthrough.json`](../web/pages/synapse/config/walkthrough.json) holds the intro, every step's copy, the context and identity readings, the terminal example and the `pacing` values (typing, reading, pointer and retry milliseconds).
+The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). The Walkthrough button in the Watch tray, or a `tour` query parameter, opens the intro dialog; its Start button plays the tour automatically and its manual button leaves each click to the visitor. The tour layer is page-local and changes no Foundation component. Paths are under `web/pages/synapse/`. [`config/walkthrough.json`](../web/pages/synapse/config/walkthrough.json) holds the intro, every step's copy, the context and identity readings, the terminal example and the `pacing` values (typing, reading, pointer and retry milliseconds). Its `stories` array holds the extra tour stories, each a thread message target with before, why and after copy: Holding a rollout (Office 2026, #3126, message 41122), Settling a review split (Axon, #3112, message 41399) and Handing work to another agent (Axon, handoff H1, message 41617); `labels` carries the `More stories`, `Next story` and `Finish tour` controls.
 
 | File | What it does | Callers |
 |---|---|---|
@@ -120,6 +120,9 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 | `controls/tourCopy.ts` | Chooses the words a step shows: introduction, opened state or result | `controls/WalkthroughCallout.tsx` |
 | `controls/tourOutline.ts` | `TOUR_STEP_COUNT` and `tourStepNumber`, the visitor's position counted from one | `SynapseWorkspace.tsx` |
 | `controls/tourPlacement.ts` | Chooses the side of the target where the step panel fits and the edge the controls use | `controls/WalkthroughCallout.tsx` |
+| `controls/useReplayClock.ts` | `useReplayClock(running)`: in the showcase build, steps the replay cursor through `config/replay-clock.json` beats and invalidates the `api-response` queries after each step; restarts at the first beat on every mount and releases the cursor after the last | `SynapseWorkspace.tsx` |
+| `config/replay-clock.json` | `interval_ms` (4000) and `beats`, 24 thread message ids in time order, all existing fixture rows | `controls/useReplayClock.ts` |
+| `foundation/frontend/src/core/runtime/showcaseReplay.ts` | The replay point: `setReplayCursor`, `replayCursor`, `rememberMessageTimes`, `replayTime`, `statusAsOf`. Withholds rows after the point; invents none | `controls/useReplayClock.ts`, `showcaseTransport.ts` |
 | `controls/tourTypes.ts` | `TourCue`, `TourLegendEntry`, `TerminalExample` and `TourRect` types | The other `controls/tour*` files |
 | `controls/*.css` | `ShowcaseWalkthrough`, `WalkthroughCallout`, `TourSpotlight`, `TourTransport` and `GuideText` styles | The matching components |
 

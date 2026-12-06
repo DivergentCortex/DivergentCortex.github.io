@@ -1,6 +1,6 @@
 # Public demo walkthroughs
 
-The portal’s five doorways switch the product explanation and suggested first action together. **Open [product] demo** opens the workspace. Synapse also has **Start guided tour**. The site overview at `/overview/` is an application directory with an **Open** link for each product.
+The portal’s five doorways switch the product explanation and suggested first action together. **Open [product] demo** opens the workspace. Synapse also has **Start guided tour**. On Synapse in the showcase build, with or without the tour, a replay clock plays 24 authored thread messages in time order, one every 4 seconds: thread rows arrive, task statuses move to the status recorded by that time, and seat activity changes. It restarts from the first beat on every load and releases after the last. After the Threat Analysis steps, the tour offers **More stories**: the Office 2026 pilot hold (#3126), the Axon review ruling on #3112, and Axon handoff H1. The site overview at `/overview/` is an application directory with an **Open** link for each product.
 
 ## Synapse
 
