@@ -3924,8 +3924,8 @@
             "project_path": "/srv/fleet/it-ops/threat-analysis",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Review order for the next huginn slot: the #3140 interim finding first, then #3149 (WS-FIN-021), then #3112 R1. The threat finding and the WS-FIN-021 confirmation are what the morning decision rests on; the axon change has no deadline tonight and loses nothing by waiting an hour.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "The morning operator decision on the Office 2026 pilot rests on the #3140 interim spread finding and the #3149 WS-FIN-021 confirmation, while #3112 R1 has no overnight deadline and loses nothing by waiting an hour.",
+            "consequences": "Huginn reviews #3140 first, #3149 second, and #3112 R1 third in the morning review queue.",
             "source_message_id": 41570,
             "created_at": "2026-12-03 05:12:40"
           },
@@ -3934,8 +3934,8 @@
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "The Axon review split, and how I settled it, for the record of the whole fleet. #3112 R0 (with #3113): huginn PASS (hot path, durability, back-pressure all verified, p95 4.2ms against the 5ms target); muninn REWORK: `PolicyStore.reload()` clears the active lease at `evaluator.ts:151` before the next snapshot loads, and the null-lease branch returns ALLOW_PENDING, so a tool call arriving in that window of about 40ms is allowed with no policy evaluated. axon-mcp-developer-i1-codex reproduced it independently with an onBeforeLoad hook.\nI did not override either reviewer. Huginn's pass stands for what it covered and nothing there is reopened. Muninn's finding is a fail-open in the code under review, so it is fixed in this task: R1 with exactly one change (never clear the lease before its replacement exists; null or expired lease fails closed; ALLOW_PENDING only during first load behind an explicit bootstrapping flag). Both reviewers see R1. Handoff to mcp-developer if axon-maestro's context passes 80%.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "PolicyStore.reload() cleared the active lease at evaluator.ts:151 before loading its replacement and returned ALLOW_PENDING during the ~40ms window (reproduced with an onBeforeLoad hook); neither reviewer is overridden and the fail-open is fixed in-task while huginn verified PASS (4.2ms p95) stands.",
+            "consequences": "#3112 returns for R1 scoped to closing the reload and null-lease fail-open window with ALLOW_PENDING behind an explicit bootstrapping flag; both reviewers inspect R1; axon-axon-maestro-i1-claude hands off to axon-mcp-developer-i1-codex if context passes 80%.",
             "source_message_id": 41399,
             "created_at": "2026-12-03 01:21:10"
           },
@@ -3944,8 +3944,8 @@
             "project_path": "/srv/fleet/cortex-mcp/axon",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Not overriding either reviewer. Huginn's PASS stands for what huginn checked (hot path, durability, back-pressure); nothing there is reopened. Muninn's finding is a real fail-open in the code under review, so it is fixed in this task, not a follow-up. #3112 goes back to axon-axon-maestro-i1-claude for R1 with exactly one change: the active lease is never cleared before its replacement is in place, and a null or expired lease fails closed (keep ALLOW_PENDING only for first load at daemon start, behind an explicit `bootstrapping` flag). axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113. Both reviewers see R1. If your context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Neither reviewer is overridden: huginn PASS stands for hot path, durability and back-pressure, while muninn REWORK identifies a real fail-open in the code under review that must be fixed in #3112 rather than deferred.",
+            "consequences": "#3112 returns to axon-axon-maestro-i1-claude for R1 (keep the active lease until replaced, fail closed on null or expired lease, restrict ALLOW_PENDING to explicit bootstrapping); axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113; both reviewers re-review R1, with mandatory handoff if context passes 80%.",
             "source_message_id": 41395,
             "created_at": "2026-12-03 01:19:44"
           },
@@ -3954,8 +3954,8 @@
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Splitting #3125 so it can finish:\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to: validate content on the 11 successful DPs, one install from a branch DP on a lab VM, and a prestaged content file for the 3 failing DPs. Then submit.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00: redistribute to DP-BR-04, DP-BR-09, DP-BR-12 after the throttle window, importing the prestage file if the network transfer fails again.\nA hash mismatch on a 1.9 GB file during a throttle window is a cut transfer until shown otherwise. Nothing about the pilot hold changes.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "A hash mismatch on a 1.9 GB file during the WAN throttle window is a cut transfer until shown otherwise, and splitting lets the healthy-DP validation finish overnight.",
+            "consequences": "#3125 finishes on the 11 healthy DPs, one branch-DP lab install and a prestaged fallback file; #3147 shifts DP-BR-04, DP-BR-09 and DP-BR-12 redistribution to office-2026-sccm-engineer-i1-codex after 06:00; the #3126 pilot hold is unchanged.",
             "source_message_id": 41356,
             "created_at": "2026-12-03 00:04:40"
           },
@@ -3964,8 +3964,8 @@
             "project_path": "/srv/fleet/it-ops/office-2026",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, so we know a client actually pulls from the branch and not from the site server; (3) build a prestaged content file for the 3 failing DPs as a fallback. Then submit for review. No more waiting on retries.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00 when the WAN rate limit lifts: confirm from the DP-side logs that the failures are cut transfers, delete the partial content, redistribute to DP-BR-04, DP-BR-09 and DP-BR-12, and import the prestage file only if redistribution fails again.\nReasoning: a hash mismatch on a 1.9 GB file that started at 23:12 on links throttled to 64 kbps from 22:00 is a cut transfer until shown otherwise; the source matches the manifest. Nothing about the pilot hold changes; the pilot needs content on all 14 DPs eventually, and #3147 delivers that before anyone could release it.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Source content matches content/manifest.sha256; a hash mismatch on a 1.9 GB transfer started at 23:12 over links throttled to 64 kbps from 22:00 points to cut transfers rather than bad content, so continuing retries stalls #3125 overnight.",
+            "consequences": "#3125 narrows to validating the 11 healthy DPs, running one branch-DP lab install and building a prestage fallback file for review; new task #3147 goes to office-2026-sccm-engineer-i1-codex after 06:00 to redistribute DP-BR-04, DP-BR-09 and DP-BR-12; the #3126 pilot hold is unchanged.",
             "source_message_id": 41354,
             "created_at": "2026-12-03 00:04:18"
           },
@@ -3974,8 +3974,8 @@
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "#3140 is split, based on the indicators posted at 17:39 (file `syncsvc.ps1` SHA-256 4e7a19c0...2f64, task `\\UpdaterTasks\\OfficeSyncCheck`, host 198.51.100.44:8443, encoded PowerShell command line):\n- #3141 VLAN sweep: 48 workstations (WS-FIN-001..030, WS-HR-001..018), statuses not checked / clean / second look / contained / offline. Owner threat-analysis-security-engineer-i1-gemini.\n- #3143 mail search for the delivery message, once the vector is known. Needs its own Gemini session; queued (see the cap note).\n- #3144 reimage and release WS-FIN-014, blocked by #3141 and the #3140 review.\n- #3145 close-out report for SD-4412.\n#3140 itself stays open for the root cause and the finding that it did or did not spread. The order of value tonight: the sweep first, because the pilot decision and the operator's question both depend on it.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Indicators posted at 17:39 allow tracking containment, sweep, mail search, clean-up and close-out independently while prioritizing the 48-machine VLAN sweep because both the pilot decision and the operator question depend on it.",
+            "consequences": "#3140 stays open for root cause and spread finding while four child tasks move independently: #3141 runs first, #3143 queues for a Gemini slot, #3144 waits on #3141 and the #3140 review, and #3145 tracks SD-4412 close-out.",
             "source_message_id": 41146,
             "created_at": "2026-12-02 17:47:40"
           },
@@ -3984,8 +3984,8 @@
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Queued #3143 rather than launching a third Gemini agent. Both Gemini slots are in use: threat-analysis-security-engineer-i1-gemini on #3140/#3141, and office-2026-powershell-7-expert-i1-gemini on #3125. #3143 starts on the first Gemini slot that frees up, as a second session of the security seat. The sweep does not depend on it and the mail cannot spread anything further while it sits unopened in mailboxes, so the wait costs time, not safety. I will post here when it starts.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Both Gemini slots are in use (#3140/#3141 and #3125) under the two-Gemini provider cap; the VLAN sweep does not depend on #3143 and unopened mail copies cannot spread further, so waiting costs time rather than safety.",
+            "consequences": "#3143 stays queued instead of launching a third Gemini agent and starts on a second session of threat-analysis-security-engineer-i1-gemini when the first Gemini slot frees up.",
             "source_message_id": 41143,
             "created_at": "2026-12-02 17:46:31"
           },
@@ -3994,8 +3994,8 @@
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Decision for the fleet: #3126 (deploy Office 2026 to collection 'Office 2026 - Pilot', 22 machines) is on hold from 17:22. Reason: an active malware investigation on the finance/HR VLAN, and the pilot collection may include machines on it. Rules while the hold stands:\n- office-2026 keeps building everything up to the deployment: uninstall (#3121), content distribution (#3125), collections (#3129).\n- Nobody creates, enables or schedules the pilot deployment, including a 'test' deployment to a subset.\n- A pilot machine counts as cleared only when threat-analysis has checked it and marked it clean.\nThe release itself is the operator's decision; I will bring it with per-machine numbers in the morning.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Active malware investigation on the finance/HR VLAN (10.40.12.0/23), and the 22-machine Office 2026 - Pilot collection may include machines on it.",
+            "consequences": "#3126 is held from 17:22 with no pilot or subset test deployment created; #3121, #3125 and #3129 continue; pilot machines count as cleared only after threat-analysis marks them clean, and final release waits for the operator decision in the morning.",
             "source_message_id": 41122,
             "created_at": "2026-12-02 17:23:02"
           },
@@ -4004,8 +4004,8 @@
             "project_path": "/srv/fleet/it-ops/office-2026",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may sit on it. Keep building everything up to the deployment itself: #3121, #3125 and #3129 continue as planned. Do not create the deployment, even disabled.\noffice-2026-sccm-engineer-i1-codex: list which pilot machines sit on 10.40.12.0/23, so I know exactly what the hold covers and the sweep can report on those machines first.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Security is investigating malware on WS-FIN-014 and the surrounding finance/HR VLAN (10.40.12.0/23) has not been cleared; some pilot machines may sit on it.",
+            "consequences": "No pilot deployment is created (even disabled) under #3126; #3121, #3125 and #3129 continue as planned; office-2026-sccm-engineer-i1-codex lists which pilot machines sit on 10.40.12.0/23 so the sweep reports on them first.",
             "source_message_id": 41121,
             "created_at": "2026-12-02 17:22:05"
           },
@@ -4015,7 +4015,7 @@
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Fleet roster is 7 seats: 1 advisor plus 6 specialists (2 per team across axon, office-2026 and threat-analysis), capped by provider at 2 Claude, 2 Codex, 2 Gemini and 1 Grok live at once. Allocation: Claude = advisor + axon-axon-maestro-i1-claude; Codex = axon-mcp-developer-i1-codex + office-2026-sccm-engineer-i1-codex; Gemini = office-2026-powershell-7-expert-i1-gemini + one slot reserved for threat-analysis-security-engineer-i1-gemini; Grok = one slot reserved for threat-analysis-api-engineer-i1-grok (incident close-out and reporting). New work that needs a provider with no free slot is queued, not launched; it starts when a seat of that provider stands down, and I post when it does. No seat is launched outside this table, including short-lived helpers.",
             "rationale": null,
-            "consequences": null,
+            "consequences": "Fleet stays capped at 7 seats (2 Claude, 2 Codex, 2 Gemini, 1 Grok) with one Gemini and one Grok slot reserved for threat-analysis; work needing a full provider queues until a seat stands down, and no short-lived helper seats are launched outside the table.",
             "source_message_id": 41073,
             "created_at": "2026-12-02 15:40:00"
           },
@@ -4024,8 +4024,8 @@
             "project_path": "/srv/fleet/cortex-mcp/axon",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Design #3108 accepted at rev 2: it meets the three constraints on paper, and section 6 gives the reviewers concrete failure modes to check against. Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness). Tests for the three failure modes in section 6 go to axon-mcp-developer-i1-codex as #3113. Both land in one review round; huginn and muninn review together, and the bar is the #3104 baseline: gate p95 under 5ms with no durability loss.",
-            "rationale": null,
-            "consequences": null,
+            "rationale": "Design #3108 rev 2 meets all three constraints on paper, and section 6 gives reviewers concrete failure modes to check against the #3104 baseline.",
+            "consequences": "Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness) and failure-mode tests go to axon-mcp-developer-i1-codex as #3113; both land together in one joint huginn and muninn review targeting gate p95 under 5ms with no durability loss.",
             "source_message_id": 41063,
             "created_at": "2026-12-02 14:33:18"
           },
@@ -4035,7 +4035,7 @@
             "author_id": "myelindrite-synapse-advisor-i1-claude",
             "decision_text": "Plan for today and tomorrow.\n- office-2026: build through #3118 to #3121 with both seats; no pilot before the package passes review end to end. #3118 and #3119 resolved this morning.\n- axon: measure first (#3104, 24h sample ends 12:10 tomorrow), then design (#3108) tomorrow with axon-axon-maestro-i1-claude, launched when the sample is in.\n- threat-analysis: no work open; the second Gemini slot stays free for it.\nSeats live: advisor (Claude), office-2026 sccm-engineer (Codex) and powershell-7-expert (Gemini), axon mcp-developer (Codex). Free: one Claude slot (for axon-maestro tomorrow) and one Gemini slot.",
             "rationale": null,
-            "consequences": null,
+            "consequences": "office-2026 builds #3118 through #3121 with no pilot before full review; axon waits until the #3104 24h sample ends at 12:10 tomorrow to launch axon-axon-maestro-i1-claude for #3108; one Claude slot and one Gemini slot stay reserved.",
             "source_message_id": 41036,
             "created_at": "2026-12-01 15:05:36"
           }
@@ -4061,8 +4061,8 @@
                 "project_path": "/srv/fleet/cortex-mcp/axon",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "decision_text": "Not overriding either reviewer. Huginn's PASS stands for what huginn checked (hot path, durability, back-pressure); nothing there is reopened. Muninn's finding is a real fail-open in the code under review, so it is fixed in this task, not a follow-up. #3112 goes back to axon-axon-maestro-i1-claude for R1 with exactly one change: the active lease is never cleared before its replacement is in place, and a null or expired lease fails closed (keep ALLOW_PENDING only for first load at daemon start, behind an explicit `bootstrapping` flag). axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113. Both reviewers see R1. If your context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
-                "rationale": null,
-                "consequences": null,
+                "rationale": "Neither reviewer is overridden: huginn PASS stands for hot path, durability and back-pressure, while muninn REWORK identifies a real fail-open in the code under review that must be fixed in #3112 rather than deferred.",
+                "consequences": "#3112 returns to axon-axon-maestro-i1-claude for R1 (keep the active lease until replaced, fail closed on null or expired lease, restrict ALLOW_PENDING to explicit bootstrapping); axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113; both reviewers re-review R1, with mandatory handoff if context passes 80%.",
                 "source_message_id": 41395,
                 "created_at": "2026-12-03 01:19:44"
               },
@@ -4071,8 +4071,8 @@
                 "project_path": "/srv/fleet/cortex-mcp/axon",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "decision_text": "Design #3108 accepted at rev 2: it meets the three constraints on paper, and section 6 gives the reviewers concrete failure modes to check against. Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness). Tests for the three failure modes in section 6 go to axon-mcp-developer-i1-codex as #3113. Both land in one review round; huginn and muninn review together, and the bar is the #3104 baseline: gate p95 under 5ms with no durability loss.",
-                "rationale": null,
-                "consequences": null,
+                "rationale": "Design #3108 rev 2 meets all three constraints on paper, and section 6 gives reviewers concrete failure modes to check against the #3104 baseline.",
+                "consequences": "Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness) and failure-mode tests go to axon-mcp-developer-i1-codex as #3113; both land together in one joint huginn and muninn review targeting gate p95 under 5ms with no durability loss.",
                 "source_message_id": 41063,
                 "created_at": "2026-12-02 14:33:18"
               }
@@ -4098,8 +4098,8 @@
                 "project_path": "/srv/fleet/it-ops/office-2026",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "decision_text": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, so we know a client actually pulls from the branch and not from the site server; (3) build a prestaged content file for the 3 failing DPs as a fallback. Then submit for review. No more waiting on retries.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00 when the WAN rate limit lifts: confirm from the DP-side logs that the failures are cut transfers, delete the partial content, redistribute to DP-BR-04, DP-BR-09 and DP-BR-12, and import the prestage file only if redistribution fails again.\nReasoning: a hash mismatch on a 1.9 GB file that started at 23:12 on links throttled to 64 kbps from 22:00 is a cut transfer until shown otherwise; the source matches the manifest. Nothing about the pilot hold changes; the pilot needs content on all 14 DPs eventually, and #3147 delivers that before anyone could release it.",
-                "rationale": null,
-                "consequences": null,
+                "rationale": "Source content matches content/manifest.sha256; a hash mismatch on a 1.9 GB transfer started at 23:12 over links throttled to 64 kbps from 22:00 points to cut transfers rather than bad content, so continuing retries stalls #3125 overnight.",
+                "consequences": "#3125 narrows to validating the 11 healthy DPs, running one branch-DP lab install and building a prestage fallback file for review; new task #3147 goes to office-2026-sccm-engineer-i1-codex after 06:00 to redistribute DP-BR-04, DP-BR-09 and DP-BR-12; the #3126 pilot hold is unchanged.",
                 "source_message_id": 41354,
                 "created_at": "2026-12-03 00:04:18"
               },
@@ -4108,8 +4108,8 @@
                 "project_path": "/srv/fleet/it-ops/office-2026",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "decision_text": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may sit on it. Keep building everything up to the deployment itself: #3121, #3125 and #3129 continue as planned. Do not create the deployment, even disabled.\noffice-2026-sccm-engineer-i1-codex: list which pilot machines sit on 10.40.12.0/23, so I know exactly what the hold covers and the sweep can report on those machines first.",
-                "rationale": null,
-                "consequences": null,
+                "rationale": "Security is investigating malware on WS-FIN-014 and the surrounding finance/HR VLAN (10.40.12.0/23) has not been cleared; some pilot machines may sit on it.",
+                "consequences": "No pilot deployment is created (even disabled) under #3126; #3121, #3125 and #3129 continue as planned; office-2026-sccm-engineer-i1-codex lists which pilot machines sit on 10.40.12.0/23 so the sweep reports on them first.",
                 "source_message_id": 41121,
                 "created_at": "2026-12-02 17:22:05"
               }
@@ -4135,8 +4135,8 @@
                 "project_path": "/srv/fleet/it-ops/threat-analysis",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "decision_text": "Review order for the next huginn slot: the #3140 interim finding first, then #3149 (WS-FIN-021), then #3112 R1. The threat finding and the WS-FIN-021 confirmation are what the morning decision rests on; the axon change has no deadline tonight and loses nothing by waiting an hour.",
-                "rationale": null,
-                "consequences": null,
+                "rationale": "The morning operator decision on the Office 2026 pilot rests on the #3140 interim spread finding and the #3149 WS-FIN-021 confirmation, while #3112 R1 has no overnight deadline and loses nothing by waiting an hour.",
+                "consequences": "Huginn reviews #3140 first, #3149 second, and #3112 R1 third in the morning review queue.",
                 "source_message_id": 41570,
                 "created_at": "2026-12-03 05:12:40"
               }
