@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1472] - Document the Axon portal entry structure in docs/ARCHITECTURE.md (task 4045)
+Document the Axon portal entry structure in docs/ARCHITECTURE.md (task 4045)
+
+docs/ARCHITECTURE.md Portal section gains a paragraph on the axon entry of web/pages/portal/showcase.json: governance-problem lead, seven depth.architecture items (Warden, Daemon, identity, five-family registry, admission and mutation queue, journal and evidence projection, policy management and Control Center), two engineering items, two explore links, and a status that separates enforced behavior from remaining migration limits. Code documented: commit 92105999 (showcase.json) under changelog slot 2026.12.06.1471. Source claims traced to cortex-axon docs/ARCHITECTURE.md and CORE-STRUCTURE.md by the builder's claim table. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1471] - Axon portal entry: remove invented task #3112 claims and tighten source-traced wording
 Axon portal entry: remove invented task #3112 claims and tighten source-traced wording
 
