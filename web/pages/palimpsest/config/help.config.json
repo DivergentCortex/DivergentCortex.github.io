@@ -1088,84 +1088,37 @@
     },
     "runImport": {
       "title": "Run import",
-      "status": "illustrative",
-      "route": "import-runs",
-      "sql_view": "api.import_runs",
-      "shows": "Adapters that support an on-demand, one-time import, with their last run, records imported, duplicates skipped and errors.",
-      "read": "Pick an adapter to see its last run. Scheduled ingest stays off for these sources; a rerun of the same export skips records already imported.",
-      "fields": [
-        {
-          "name": "source",
-          "meaning": ""
-        },
-        {
-          "name": "supports_on_demand_import",
-          "meaning": ""
-        },
-        {
-          "name": "scheduled_ingest",
-          "meaning": "stays off"
-        },
-        {
-          "name": "last_run_finished_at",
-          "meaning": ""
-        },
-        {
-          "name": "last_run_state",
-          "meaning": ""
-        },
-        {
-          "name": "records_imported",
-          "meaning": ""
-        },
-        {
-          "name": "records_skipped_duplicate",
-          "meaning": "rerun of the same export"
-        },
-        {
-          "name": "errors",
-          "meaning": ""
-        },
-        {
-          "name": "last_error",
-          "meaning": ""
-        }
-      ],
-      "formula": "None on this site.",
-      "filters": "supports_on_demand_import = true.",
-      "freshness": "As captured.",
-      "caveats": [
-        "The whole import-runs route is an illustrative stand-in; the backend does not serve it yet.",
-        "Run import is not wired on this site: the showcase reads captured data and starts nothing. Imports start from Palimpsest itself."
-      ],
-      "sql_file": "",
+      "status": "unavailable",
+      "sql_view": null,
+      "shows": "On-demand import history.",
+      "read": "Palimpsest does not expose on-demand import history over HTTP. Start imports in Palimpsest.",
       "wired": false
     },
     "range": {
       "title": "Date range",
-      "status": "proposed",
+      "status": "live",
       "route": "usage-summary",
-      "sql_view": null,
-      "shows": "The recorded range for the captured usage data.",
-      "read": "The range controls change the example panels. The captured usage sample is not refetched for the selected range.",
+      "sql_view": "api.usage_summary",
+      "shows": "The date range returned for the selected usage query.",
+      "read": "Changing the dates refetches range-bound usage views.",
       "fields": [
         {
-          "name": "from",
+          "name": "from_date",
           "meaning": ""
         },
         {
-          "name": "to",
+          "name": "to_date",
           "meaning": ""
         }
       ],
-      "formula": "The captured summary reports its recorded from and to dates. No range calculation is shown here.",
-      "filters": "The selected range does not currently filter the captured usage requests.",
+      "formula": "The usage summary returns its inclusive start and end dates.",
+      "filters": "Selected dates and project.",
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "caveats": [
-        "The displayed dates come from the example usage summary. Changing the range does not refetch captured data."
+        "Snapshot cards use the period shown on the card. The usage calendar ends on the selected To date."
       ],
       "sql_file": null,
-      "wired": false
+      "wired": true
     },
     "cost": {
       "title": "Est. generation cost",
@@ -1198,7 +1151,7 @@
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "shows": "What the selected usage would cost at list API prices, for models that have a price.",
       "read": "Sodium (amber) = money. \"not reported\" means the view served no cost for the range, not that the cost is zero.",
-      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "filters": "Selected dates and project.",
       "caveats": [
         "An estimate at list price, not a bill. Usage without a price is left out; unpriced_models counts those models."
       ],
@@ -1235,7 +1188,7 @@
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "shows": "Input plus output tokens recorded by every indexed source in the range.",
       "read": "Frost = tokens. Cache reads and writes are excluded here because they dwarf real work (one Claude row: 176,510 tracked vs 134,377,250 total).",
-      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "filters": "Selected dates and project.",
       "caveats": [],
       "sql_file": "views/usage/85_usage_range.sql"
     },
@@ -1266,7 +1219,7 @@
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "shows": "How many token-usage entries the transcripts recorded in the range.",
       "read": "Violet = counts. One event is one assistant turn that reported a usage block.",
-      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "filters": "Selected dates and project.",
       "caveats": [],
       "sql_file": "views/usage/85_usage_range.sql"
     },
@@ -1305,7 +1258,7 @@
       "freshness": "refreshed_at and store_state from usage-daily-state (the usage store rebuilds every few minutes; store_state = current when the last rebuild finished).",
       "shows": "What cached reads saved compared with paying the normal input price for the same tokens.",
       "read": "Green = savings. \"not reported\" means the view served no savings figure for the range, not zero savings.",
-      "filters": "The captured range from_date to to_date. The filter bar does not change this figure here.",
+      "filters": "Selected dates and project.",
       "caveats": [
         "An estimate at list price. Usage without a price or a cache-read rate is left out."
       ],
@@ -2858,8 +2811,8 @@
       "wired": true,
       "route": "corpus-cortex-sessions",
       "sql_view": "api.corpus_cortex_sessions",
-      "shows": "Every indexed conversation, newest first, filtered by source and scope; search matches every block.",
-      "read": "Each row: title, source, date, size. Click to open it in the reader.",
+      "shows": "Indexed Cortex sessions returned by Palimpsest.",
+      "read": "Select a session to open its metadata and counts.",
       "fields": [
         {
           "name": "first_local_date",
@@ -2886,23 +2839,21 @@
           "meaning": ""
         }
       ],
-      "formula": "No calculation. Other lanes: /api/corpus/claude-desktop-conversations, /api/corpus/chatgpt-conversations, /api/corpus/perplexity-conversations; Claude Code sessions: /api/claude/sessions.",
-      "filters": "source, scope and query are sent to the route; limit/offset paging.",
-      "freshness": "last_ts of the newest row.",
+      "filters": "Provider and search filter the loaded session metadata.",
+      "freshness": "The list refreshes while Archive is open.",
       "caveats": [
-        "corpus-cortex-sessions covers Cortex sessions only; claude-sessions is 6.5 MB with no paging and needs limit/offset.",
-        "The eight corpus message routes are left out of the samples on purpose (chat text)."
+        "The Cortex sessions view does not report session hierarchy or message block bodies."
       ],
       "sql_file": "views/corpus/10_corpus.sql"
     },
     "reader": {
       "title": "Reader",
       "status": "live",
-      "wired": false,
+      "wired": true,
       "route": "corpus-cortex-sessions",
       "sql_view": "api.corpus_cortex_sessions",
-      "shows": "The selected conversation, block by block, with filters for block type.",
-      "read": "Each block shows its type, time and text. Block chips filter by type; their counts come from the server.",
+      "shows": "Metadata and counts for the selected Cortex session.",
+      "read": "Block counts appear when Palimpsest reports them for the session.",
       "fields": [
         {
           "name": "session_id",
@@ -2917,13 +2868,12 @@
           "meaning": ""
         }
       ],
-      "formula": "Messages per lane: /api/corpus/claude-desktop-messages, /api/corpus/chatgpt-messages, /api/corpus/perplexity-entries. No calculation.",
-      "filters": "conversation id, block type.",
+      "filters": "The selected session in the loaded Cortex session list.",
       "freshness": "last_ts.",
       "caveats": [
-        "Cortex sessions have no messages route in v7. Message samples are withheld (conversation text)."
+        "Palimpsest does not expose Cortex message block bodies."
       ],
-      "sql_file": null
+      "sql_file": "views/corpus/10_corpus.sql"
     },
     "lanes": {
       "title": "Usage lanes",
@@ -3195,9 +3145,9 @@
       "route": "usage-summary",
       "sql_view": "api.usage_summary",
       "shows": "Each panel opens with its help, full chart and drill-downs.",
-      "read": "Every card shows its captured date span in a frost recessed well and pricing coverage in a separate amber well where pricing applies. Captured data keeps its recorded range.",
-      "formula": "No calculation in the page. Each card reads its own captured route.",
-      "filters": "Range, source and project filters apply to the hero chart; captured panel samples retain their recorded ranges.",
+      "read": "Cards show their reported periods and pricing coverage where applicable.",
+      "formula": "Each card reads its own live Palimpsest view.",
+      "filters": "Range and project apply to range-bound views. Snapshot cards show their own periods.",
       "freshness": "See usage-daily-state refreshed_at.",
       "caveats": [
         "The Agent dispatch card was removed by operator order 80701 until palimpsest-v7 #3664 serves real dispatch data."
@@ -3210,10 +3160,10 @@
       "route": "cap-forensics-daily",
       "sql_view": "api.cap_forensics_daily",
       "shows": "Anthropic weekly cap evidence and the CLI native /usage report. Each panel opens with its help, full chart and drill-downs.",
-      "read": "Each panel reads its own captured quota or forensics route; missing captures stay as gaps.",
+      "read": "Each panel reads its live quota or forensics view.",
       "formula": "No calculation in the page. Served directly from the cap-forensics and quota views.",
       "filters": "None.",
-      "freshness": "See each card's captured range well.",
+      "freshness": "See the period on each card.",
       "caveats": []
     },
     "deck_pipeline": {
@@ -3223,10 +3173,10 @@
       "route": "collector-status",
       "sql_view": "api.collector_status",
       "shows": "Collectors, sweeps, engine commands and ingest failures from operations.json. Each panel opens with its help and detail table.",
-      "read": "Values and states are as served by the operations capture.",
+      "read": "Values and states come from live Operations views.",
       "formula": "No calculation in the page.",
       "filters": "None.",
-      "freshness": "See each card's captured timestamps.",
+      "freshness": "See the timestamps on each card.",
       "caveats": []
     },
     "deck_system": {
@@ -3246,7 +3196,7 @@
   "$well_tooltips": {
     "range": "Captured date range: first and last local dates of the rows this card draws. Click to open its source, SQL view and fields.",
     "window_range": "Capture window span this card covers. Click to open its source, SQL view and fields.",
-    "coverage": "Pricing coverage in the captured range: priced models versus models without a price table entry.",
+    "coverage": "Pricing coverage for the displayed range: priced models versus models without a price table entry.",
     "note": "Served summary caption for this card's primary reading.",
     "status": "Served status state for this card.",
     "kpi_caption": "Served breakdown or coverage note for this headline metric.",
@@ -3255,14 +3205,14 @@
     "header_generations": "Open ingest generations reported by /api/health.",
     "header_rows": "Total rows held in the daily usage store from api.usage_daily_state.",
     "header_capture": "Capture health state reported by /api/health.",
-    "usage_range": "Recorded local date range of the captured daily usage series.",
+    "usage_range": "Local date range returned for the daily usage series.",
     "hero_meta": "Series definition: tracked tokens per indexed source per day, overlaid.",
     "quota_buckets": "Latest reading of each provider's quota buckets.",
     "quota_live": "Latest provider-reported live rate-limit window reading.",
     "corpus_coverage": "Indexed corpus lanes and counts from corpus-coverage.",
     "system_db": "Active database name and applied migration count from /api/health.",
     "hero_example": "No route sends this series yet. Chart shows example data.",
-    "modal_meta": "Served units, captured range, row counts and completeness for this detail view."
+    "modal_meta": "Units, period, row counts and completeness returned for this detail view."
   },
   "$dialog": {
     "details": "Technical details",

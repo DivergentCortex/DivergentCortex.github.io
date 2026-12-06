@@ -285,7 +285,7 @@
       "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
       "config": "web/pages/synapse/config/",
       "dir": "web/pages/synapse/",
-      "post_api": "web/pages/synapse/config/data/post_api/",
+      "post_api": "web/pages/synapse/config/",
       "capture_source": {
         "source": "json",
         "routes": {},
