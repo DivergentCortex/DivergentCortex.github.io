@@ -1,16 +1,20 @@
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardNote, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
+import { ContentState } from '@/core/components/ContentState'
 import { PageHeader } from '@/core/components/PageHeader'
 import { ServedTable } from '@/core/components/ServedTable'
-import { fieldLabel } from '@/core/data/fieldLabels'
+import { fieldLabel } from '../format/labels'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { Page, PageSection } from '@/core/layout/Page'
-import strings from '@telemetry/strings'
+import strings from '../config/page-text.json'
 import { firstRow, rowsOf, stateOf, text } from '../data/served'
 import { servedTable } from '../popouts/RowsDialog'
-import type { ApiData, ColumnSpec, OpenHelp } from '../data/types'
+import type { AreaId, ApiData, ColumnSpec, OpenHelp } from '../data/types'
 
-const CARDS: Record<string, string> = strings.cards
+type AreaLabels = Record<AreaId, { title: string; description?: string }>
+const areas = (strings as { areas: AreaLabels }).areas
+const CARDS: Record<string, string> = (strings as { cards: Record<string, string> }).cards
+const SECTIONS: Record<string, string> = (strings as { sections: Record<string, string> }).sections
 
 const MODELS: readonly ColumnSpec[] = [
   { col: 'model_name', provider: 'model_provider' },
@@ -31,9 +35,9 @@ export function LabArea({ apiData, onHelp }: { apiData: ApiData; onHelp: OpenHel
 
   return (
     <Page>
-      <PageHeader title={strings.areas.lab.title} description={strings.areas.lab.description} />
+      <PageHeader title={areas.lab.title} description={areas.lab.description ?? ""} />
 
-      <PageSection title={strings.sections.runtimes} onInfo={() => onHelp('runtimes')}>
+      <PageSection title={SECTIONS.runtimes} onInfo={() => onHelp('runtimes')}>
         <BalancedCardGrid>
           {runtimes.map(row => (
             <BalancedCardGridItem key={String(row.runtime)}>
@@ -48,6 +52,7 @@ export function LabArea({ apiData, onHelp }: { apiData: ApiData; onHelp: OpenHel
           ))}
           <BalancedCardGridItem>
             <DataCard title={CARDS.llama_server} provider="llama" onInfo={() => onHelp('llama_server')}>
+              {apiData.llama_server?.error && <ContentState status="unavailable" detail={apiData.llama_server.error.message} />}
               <DataCardReading valueState={stateOf(server, 'server_value_state', 'server_state')}>{text(server?.server_state)}</DataCardReading>
               <DataCardStatsGrid>
                 <DataCardStat label={fieldLabel('model_loaded')} value={text(server?.model_loaded)} />
@@ -62,10 +67,11 @@ export function LabArea({ apiData, onHelp }: { apiData: ApiData; onHelp: OpenHel
         </BalancedCardGrid>
       </PageSection>
 
-      <PageSection title={strings.sections.models} onInfo={() => onHelp('models')}>
+      <PageSection title={SECTIONS.models} onInfo={() => onHelp('models')}>
         <BalancedCardGrid>
           <BalancedCardGridItem size="wide">
             <DataCard title={CARDS.models} onInfo={() => onHelp('models')}>
+              {apiData.models?.error && <ContentState status="unavailable" detail={apiData.models.error.message} />}
               <ServedTable label={CARDS.models} {...servedTable(MODELS, models)}
                 grid="minmax(0, 3fr) repeat(8, minmax(0, 1fr))" minWidth="60rem" rowKey={index => `${models[index].model_provider}/${models[index].model_name}`} />
             </DataCard>
