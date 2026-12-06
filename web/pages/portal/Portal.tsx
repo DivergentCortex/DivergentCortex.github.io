@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Whee
 import { Button } from '@/core/components/Button'
 import { Card } from '@/core/components/Surface'
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { Dialog } from '@/core/components/Dialog'
 import showcase from './showcase.json'
 import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop, backdropArtwork as artwork } from '@/core/layout/Backdrop'
@@ -25,7 +24,7 @@ interface ProductCopy {
   capabilities: readonly { title: string; text: string }[]
   try: string
   tour_href?: string
-  scenarios?: readonly { title: string; text: string }[]
+  scenarios?: readonly { title: string; text: string; featured?: boolean }[]
   also?: string
 }
 
@@ -46,7 +45,6 @@ export function Portal() {
   const current = doors[active]
   const { overview, ...products } = showcase
   const product = (products as Record<string, ProductCopy>)[current.id]
-  const [overviewOpen, setOverviewOpen] = useState(false)
 
   const step = useCallback((delta: number) => {
     window.clearTimeout(dwell.current)
@@ -70,7 +68,7 @@ export function Portal() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (entering) return
-      if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [role="dialog"], [contenteditable="true"]')) return
+      if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return
       if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
       else if (event.key === 'Enter') enter()
@@ -149,8 +147,8 @@ export function Portal() {
             <p>{product.fits}</p>
           </Card>
           {product.scenarios && <Card className="portal__product-scenarios" title="Where it is used" headingTreatment="elevated">
-            {product.scenarios.map((scenario, index) => <p key={scenario.title}>
-              {index === 0 && <RecessedWell tone="frost">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
+            {product.scenarios.map(scenario => <p key={scenario.title}>
+              {scenario.featured && <RecessedWell tone="frost">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
             </p>)}
             {product.also && <p>{product.also}</p>}
           </Card>}
@@ -181,15 +179,11 @@ export function Portal() {
               {door.display_name}
             </Button>
           ))}
-          {import.meta.env.VITE_SHOWCASE && <Button variant="ghost" size="small" aria-haspopup="dialog" onClick={() => setOverviewOpen(true)}>
-            {overview.label}
-          </Button>}
         </nav>
+        {import.meta.env.VITE_SHOWCASE && <RecessedWell tone="frost" className="portal__overview">
+          <span><strong>{overview.title}.</strong> {overview.text}</span>
+        </RecessedWell>}
       </div>
-      {import.meta.env.VITE_SHOWCASE && <Dialog open={overviewOpen} onClose={() => setOverviewOpen(false)} focusPanel className="portal__overview"
-        title={overview.title} description={overview.description}>
-        {overview.pieces.map(piece => <p key={piece.title}><strong>{piece.title}.</strong> {piece.text}</p>)}
-      </Dialog>}
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>
   )

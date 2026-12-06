@@ -42,7 +42,7 @@ export default function OverviewPage() {
   return (
     <>
       <ExistingStatusCards />
-      <Workspace title="Applications" description="Project areas share this website and keep their independent backends.">
+      <Workspace title="Applications" description="Explore the tools for running a team of AI agents. Open a product to try its workspace with demo data.">
         {areas.map((area) => (
           <WorkspaceSection key={area.id} title={area.display_name}>
             <AreaSummary area={area} />

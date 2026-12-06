@@ -34,6 +34,7 @@ export function MyelinDriteWorkspace() {
           <header className="cortex-launcher__header">
             <h1 className="cortex-launcher__title">MyelinDrite</h1>
             <span className="cortex-field-label">agent launcher</span>
+            {import.meta.env.VITE_SHOWCASE && <p>Set up an AI agent for a project. Choose a project, agent, and provider, then preview the launch.</p>}
           </header>
           <FleetNow launcherState={launcherState} onHelp={setHelp} />
           <div className="cortex-launcher-columns">
