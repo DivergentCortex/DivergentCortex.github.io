@@ -343,6 +343,7 @@
 }
 
 .portal__depth-points {
+  list-style: disc;
   margin: 0;
   padding-block: 0 var(--cortex-space-sm);
   padding-inline: var(--cortex-space-xl) var(--cortex-space-md);
