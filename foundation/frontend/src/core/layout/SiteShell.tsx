@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { log } from '@modules/tslogger/browser'
+import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop } from './Backdrop'
-import brandMark from '../../../../../brand-media/site/brand-mark.png'
 import './AppShell.css'
 
 export interface SiteShellDoor {
@@ -33,6 +32,8 @@ export interface SiteShellProps {
   /** The area whose sidebar group holds the Portal link, the same on every page. Without it the link heads the other areas. */
   homeDoor?: string
   tray?: ReactNode
+  /** A viewport-sized workspace whose content owns its scroll regions. */
+  workspaceScroll?: 'panel'
   children: ReactNode
   onPage: (id: string) => void
 }
@@ -41,18 +42,14 @@ const SIDEBAR_STORAGE_KEY = 'cortex-shell.sidebar'
 
 function readInitialSidebarOpen(): boolean {
   try {
-    log('Reading sidebar preference', 'verbose')
-    const open = window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
-    log('Sidebar preference read', 'verbose')
-    return open
-  } catch (error) {
-    log(`Sidebar preference read failed: ${String(error)}`, 'warning')
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) !== 'hidden'
+  } catch {
     return true
   }
 }
 
 /** Shared project navigation: one shell for every page, with the door bar, the full site sidebar and the page tray. */
-export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '../portal/', homeDoor, tray, children, onPage }: SiteShellProps) {
+export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '/', homeDoor, tray, workspaceScroll, children, onPage }: SiteShellProps) {
   const [open, setOpen] = useState<boolean>(readInitialSidebarOpen)
   const current = doors.find(door => door.id === currentDoor)
   const homeGroup = homeDoor !== undefined && doors.some(door => door.id === homeDoor) ? homeDoor : null
@@ -60,13 +57,10 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
   const toggle = () => {
     setOpen(value => {
       const next = !value
-      const preference = next ? 'shown' : 'hidden'
       try {
-        log(`Writing sidebar preference ${preference}`, 'info')
-        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, preference)
-        log(`Sidebar preference written ${preference}`, 'success')
-      } catch (error) {
-        log(`Sidebar preference write failed: ${String(error)}`, 'warning')
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'shown' : 'hidden')
+      } catch {
+        // Storage is unavailable: the choice then lasts for this visit only.
       }
       return next
     })
@@ -78,7 +72,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
       <header className="app-shell__header">
         <button type="button" className="app-shell__brand" aria-expanded={open} aria-controls="site-nav"
           onClick={toggle} title="Show or hide the site navigation">
-          <span className="app-shell__mark"><img className="cortex-brand-mark" src={brandMark} alt="" draggable={false} /></span>
+          <span className="app-shell__mark"><BrandMark /></span>
           {siteName}<span className="app-shell__brand-caret" aria-hidden="true" />
         </button>
         <nav className="app-shell__doors" aria-label="Projects">
@@ -128,7 +122,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
             ))}
           </div>
         </nav>
-        <main id="workspace" tabIndex={-1} className="app-shell__main">{children}</main>
+        <main id="workspace" tabIndex={-1} className="app-shell__main" data-workspace-scroll={workspaceScroll}>{children}</main>
       </div>
     </div>
   )

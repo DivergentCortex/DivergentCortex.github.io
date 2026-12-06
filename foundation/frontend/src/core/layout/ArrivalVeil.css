@@ -10,22 +10,15 @@
 .arrival-veil[data-light='frost'] { --arrival-light: var(--cortex-door-light-frost); }
 .arrival-veil[data-light='verdant'] { --arrival-light: var(--cortex-door-light-verdant); }
 .arrival-veil[data-light='sodium'] { --arrival-light: var(--cortex-door-light-sodium); }
-.arrival-veil[data-light='nebula'] { --arrival-light: var(--cortex-door-light-nebula); }
 
 .arrival-veil::before,
 .arrival-veil::after { content: ''; position: absolute; inset: 0; }
+/* The portal already flashed its light and closed to black as it left; the page opens up out of that black, without lighting up again. */
 .arrival-veil::before {
-  background: radial-gradient(ellipse 90% 85% at 50% 46%,
-    color-mix(in srgb, var(--arrival-light) 65%, var(--cortex-text-primary)) 0%,
-    var(--arrival-light) 35%,
-    color-mix(in srgb, var(--arrival-light) 45%, var(--cortex-void)) 80%,
-    color-mix(in srgb, var(--arrival-light) 20%, var(--cortex-void)) 100%);
-  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1) 150ms;
+  background: var(--cortex-void);
+  transition: opacity 450ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.arrival-veil::after {
-  background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 25%, color-mix(in srgb, var(--cortex-void) 75%, transparent) 75%, var(--cortex-void) 100%);
-  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1) 150ms;
-}
+.arrival-veil::after { display: none; }
 .arrival-veil[data-phase='fading']::before,
 .arrival-veil[data-phase='fading']::after { opacity: 0; }
 

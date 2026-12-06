@@ -1,5 +1,5 @@
 /* The shell sits over the shared Backdrop scene: no slabs, the mark and name in the display face, and navigation as lit text links. */
-.app-shell { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: transparent; color: var(--cortex-text-primary); }
+.app-shell { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--cortex-void); color: var(--cortex-text-primary); }
 /* One row: mark and name, context, the page links, then the tray pushed to the far edge. It wraps only when the row runs out of width. */
 .app-shell__header { display: flex; flex-wrap: wrap; align-items: center; flex: none; column-gap: var(--cortex-space-lg); row-gap: var(--cortex-space-xs); padding: var(--cortex-space-sm) var(--cortex-space-md); border-bottom: var(--cortex-hairline) solid color-mix(in srgb, var(--cortex-threshold-luminous) 22%, transparent); font-family: var(--cortex-font-display, var(--cortex-font-sans)); letter-spacing: 0.04em; }
 .app-shell__header { position: relative; z-index: var(--cortex-layer-shell); }
@@ -14,9 +14,8 @@
 .app-shell__door[data-light='frost'] { --door-light: var(--cortex-door-light-frost); --door-hue: var(--cortex-door-hue-frost); }
 .app-shell__door[data-light='verdant'] { --door-light: var(--cortex-door-light-verdant); --door-hue: var(--cortex-door-hue-verdant); }
 .app-shell__door[data-light='sodium'] { --door-light: var(--cortex-door-light-sodium); --door-hue: var(--cortex-door-hue-sodium); }
-.app-shell__door[data-light='nebula'] { --door-light: var(--cortex-door-light-nebula); --door-hue: var(--cortex-door-hue-nebula); }
-.app-shell__door::before { content: ''; flex: none; width: 28px; aspect-ratio: 420 / 740; background: url('../../../../../brand-media/site/portal-master.png') 53.6% 31.1% / 166.7% auto no-repeat; filter: hue-rotate(var(--door-hue)) brightness(0.72) saturate(0.8); transition: filter 400ms var(--cortex-ease-out), transform 400ms var(--cortex-ease-out); }
-.app-shell__door-name { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 400ms var(--cortex-ease-out), margin 400ms var(--cortex-ease-out), opacity 300ms var(--cortex-ease-out); }
+.app-shell__door::before { content: ''; flex: none; width: 28px; aspect-ratio: 420 / 740; background: url('/brand-media/backdrop.png') 53.6% 31.1% / 166.7% auto no-repeat; filter: hue-rotate(var(--door-hue)) brightness(0.72) saturate(0.8); transition: filter var(--cortex-motion-meter) var(--cortex-ease-out), transform var(--cortex-motion-meter) var(--cortex-ease-out); }
+.app-shell__door-name { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--cortex-motion-meter) var(--cortex-ease-out), margin var(--cortex-motion-meter) var(--cortex-ease-out), opacity var(--cortex-motion-control) var(--cortex-ease-out); }
 .app-shell__door:is(:hover, :focus-visible, [aria-current]) .app-shell__door-name { max-width: 14ch; margin-inline: var(--cortex-space-sm) var(--cortex-space-xs); opacity: 1; }
 .app-shell__door:is(:hover, :focus-visible)::before { filter: hue-rotate(var(--door-hue)) brightness(1.1) drop-shadow(0 0 6px color-mix(in srgb, var(--door-light) 60%, transparent)); transform: translateY(-1px); }
 .app-shell__door:active::before { transform: translateY(1px); }
@@ -34,26 +33,17 @@
 .app-shell[data-light='frost'] { --shell-light: var(--cortex-door-light-frost); }
 .app-shell[data-light='verdant'] { --shell-light: var(--cortex-door-light-verdant); }
 .app-shell[data-light='sodium'] { --shell-light: var(--cortex-door-light-sodium); }
-.app-shell[data-light='nebula'] { --shell-light: var(--cortex-door-light-nebula); }
 /* The strip under the bar belongs to the page: it shows only what the page places in it and takes no room when empty. */
 .app-shell__strip { position: relative; z-index: calc(var(--cortex-layer-shell) - 1); display: flex; flex: none; flex-direction: column; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md) 0; }
 .app-shell__strip:empty { display: none; }
 .app-shell__body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .app-shell__sidebar { position: relative; z-index: calc(var(--cortex-layer-shell) - 1); display: flex; flex: none; gap: var(--cortex-space-lg); padding: var(--cortex-space-xs) var(--cortex-space-md); overflow-x: auto; scrollbar-width: none; border-bottom: var(--cortex-hairline) solid color-mix(in srgb, var(--shell-light) 16%, transparent); }
 .app-shell__group { display: flex; align-items: center; flex: none; gap: var(--cortex-space-xs); }
-.app-shell__group-heading { padding-inline: var(--cortex-space-sm); white-space: nowrap; }
-.app-shell__link { position: relative; display: flex; align-items: center; flex: none; min-height: var(--cortex-control-height); padding-inline: var(--cortex-space-md); font-family: var(--cortex-font-display, var(--cortex-font-sans)); font-size: var(--cortex-text-heading); letter-spacing: 0.03em; white-space: nowrap; color: var(--cortex-steel-bright); text-decoration: none; transition: color 300ms var(--cortex-ease-out), background 300ms var(--cortex-ease-out); }
-.app-shell__link::before { content: ''; position: absolute; inset-block: 22%; left: 0; width: 2px; background: var(--shell-light); box-shadow: 0 0 10px var(--shell-light); opacity: 0; transform: scaleY(0.4); transition: opacity 300ms var(--cortex-ease-out), transform 300ms var(--cortex-ease-out); }
-/* Sidebar links are controls: at rest a faint edge marks each as pressable; on hover the link rises onto the shared control face
-   (bevel, depth, lift) and its light bar shows; pressed it sinks into the recess. The current page stays lit. */
-.app-shell__sidebar .app-shell__link { margin-inline: var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); transition: color var(--cortex-motion-fast) var(--cortex-ease-out), background var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out), transform var(--cortex-motion-fast) var(--cortex-ease-out); }
-.app-shell__sidebar .app-shell__link + .app-shell__link { margin-block-start: var(--cortex-space-xs); }
-button.app-shell__link, a.app-shell__link[data-current-area] { width: 100%; border: 0; text-align: left; cursor: pointer; }
-button.app-shell__link { background: transparent; }
-a.app-shell__link[data-current-area] { line-height: normal; }
-.app-shell__link:hover { color: var(--cortex-text-primary); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth-hover); transform: translateY(var(--cortex-control-lift)); }
-.app-shell__link:hover::before { opacity: 0.7; transform: none; }
-.app-shell__link:active { background: var(--cortex-control-recess); box-shadow: var(--cortex-control-inset); transform: translateY(var(--cortex-control-press)); }
+.app-shell__group-heading { padding-inline: var(--cortex-space-sm); font: 400 var(--cortex-text-label) / 1.4 var(--cortex-font-mono); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--cortex-steel-bright) 70%, transparent); }
+.app-shell__link { position: relative; display: flex; align-items: center; flex: none; min-height: var(--cortex-control-height); padding-inline: var(--cortex-space-md); font-family: var(--cortex-font-display, var(--cortex-font-sans)); font-size: var(--cortex-text-heading); letter-spacing: 0.03em; white-space: nowrap; color: var(--cortex-steel-bright); text-decoration: none; transition: color var(--cortex-motion-control) var(--cortex-ease-out), background var(--cortex-motion-control) var(--cortex-ease-out); }
+.app-shell__link::before { content: ''; position: absolute; inset-block: 22%; left: 0; width: 2px; background: var(--shell-light); box-shadow: 0 0 10px var(--shell-light); opacity: 0; transform: scaleY(0.4); transition: opacity var(--cortex-motion-control) var(--cortex-ease-out), transform var(--cortex-motion-control) var(--cortex-ease-out); }
+.app-shell__link:hover { color: var(--cortex-text-primary); }
+.app-shell__link:hover::before { opacity: 0.5; transform: none; }
 .app-shell__link:focus-visible { outline: var(--cortex-hairline) solid var(--shell-light); outline-offset: calc(-1 * var(--cortex-hairline)); }
 .app-shell__link[aria-current='page'] { color: color-mix(in srgb, var(--shell-light) 35%, var(--cortex-text-primary)); background: linear-gradient(to right, color-mix(in srgb, var(--shell-light) 14%, transparent), transparent 85%); }
 .app-shell__link[aria-current='page']::before { opacity: 1; transform: none; }
@@ -72,11 +62,11 @@ a.app-shell__link[data-current-area] { line-height: normal; }
   flex: 1;
   min-width: 0;
   min-height: 0;
-  max-inline-size: var(--cortex-shell-content-width);
   overflow-y: auto;
   padding: var(--cortex-space-md);
 }
-.app-shell[data-bare] .app-shell__main { padding: 0; overflow: hidden; }
+.app-shell[data-bare] .app-shell__main { padding: 0; overflow-x: hidden; overflow-y: auto; }
+.app-shell__main[data-workspace-scroll='panel'] { display: flex; flex-direction: column; overflow: clip; }
 .app-shell__skip { position: absolute; z-index: var(--cortex-layer-skip); top: var(--cortex-space-sm); left: var(--cortex-space-sm); padding: var(--cortex-space-sm); background: var(--cortex-void); color: var(--cortex-threshold-bloom); transform: translateY(-200%); }
 .app-shell__skip:focus { transform: none; }
 @media (min-width: 768px) {
@@ -84,11 +74,20 @@ a.app-shell__link[data-current-area] { line-height: normal; }
   .app-shell__main { padding: var(--cortex-space-lg); }
 }
 
-/* Proposed (handoff): the door bar as one recessed well. Each project shows the dimensional mark tinted to its door light, with its name
-   always visible; the current project's door is raised and lit. Replaces the cropped door artwork with hidden names. */
-.app-shell__doors { gap: 2px; padding: 2px; border-radius: var(--cortex-radius-sm, 3px); background: var(--cortex-portal-plate); box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.9); }
-.app-shell__door { gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-md) var(--cortex-space-xs) var(--cortex-space-xs); border-radius: var(--cortex-radius-sm, 3px); font-family: var(--cortex-font-display); font-size: var(--cortex-text-body); letter-spacing: 0.03em; color: var(--cortex-steel-bright); transition: color 200ms var(--cortex-ease-out), background 200ms var(--cortex-ease-out); }
-.app-shell__door::before { width: 26px; aspect-ratio: auto; height: 26px; margin-block: -5px; background: url('../../../../../brand-media/site/brand-mark.png') center / contain no-repeat; filter: hue-rotate(var(--door-hue)) saturate(0.75) brightness(0.8); }
+/* Sidebar links are controls: at rest a faint edge marks each as pressable; on hover the link rises onto the shared control face
+   (bevel, depth, lift) and its light bar shows; pressed it sinks into the recess. The current page stays lit. */
+.app-shell__sidebar .app-shell__link { margin-inline: var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); transition: color var(--cortex-motion-fast) var(--cortex-ease-out), background var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out), transform var(--cortex-motion-fast) var(--cortex-ease-out); }
+.app-shell__sidebar .app-shell__link + .app-shell__link { margin-block-start: var(--cortex-space-xs); }
+button.app-shell__link { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.app-shell__link:hover { color: var(--cortex-text-primary); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth-hover); transform: translateY(var(--cortex-control-lift)); }
+.app-shell__link:hover::before { opacity: 0.7; transform: none; }
+.app-shell__link:active { background: var(--cortex-control-recess); box-shadow: var(--cortex-control-inset); transform: translateY(var(--cortex-control-press)); }
+
+/* The door bar as one recessed well. Each project shows the dimensional mark tinted to its door light, with its name
+   always visible; the current project's door is raised and lit. */
+.app-shell__doors { gap: 2px; padding: 2px; border-radius: var(--cortex-radius-sm, 3px); background: var(--cortex-portal-plate); box-shadow: inset 0 2px 8px var(--cortex-control-shadow); }
+.app-shell__door { gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-md) var(--cortex-space-xs) var(--cortex-space-xs); border-radius: var(--cortex-radius-sm, 3px); font-family: var(--cortex-font-display); font-size: var(--cortex-text-body); letter-spacing: 0.03em; color: var(--cortex-steel-bright); transition: color var(--cortex-motion-control) var(--cortex-ease-out), background var(--cortex-motion-control) var(--cortex-ease-out); }
+.app-shell__door::before { width: 26px; aspect-ratio: auto; height: 26px; margin-block: -5px; background: url('../components/brand-mark.png') center / contain no-repeat; filter: hue-rotate(var(--door-hue)) saturate(0.75) brightness(0.8); }
 .app-shell__door-name { max-width: none; opacity: 1; margin: 0; transition: none; }
 .app-shell__door:is(:hover, :focus-visible) { color: var(--cortex-text-primary); background: var(--cortex-portal-stone); }
 .app-shell__door:is(:hover, :focus-visible) .app-shell__door-name, .app-shell__door[aria-current] .app-shell__door-name { max-width: none; margin: 0; }
@@ -96,7 +95,7 @@ a.app-shell__link[data-current-area] { line-height: normal; }
 .app-shell__door[aria-current]::before { filter: hue-rotate(var(--door-hue)) drop-shadow(0 0 6px var(--door-light)); }
 .app-shell__door[aria-current]::after { display: none; }
 
-/* Proposed (handoff): the brand opens the full site navigation. The top bar switches between the main areas (the doors); the sidebar lists
+/* The brand opens the full site navigation. The top bar switches between the main areas (the doors); the sidebar lists
    the current area's pages; the site navigation lists every area and every page, opened from the brand and closed by Esc or the scrim. */
 button.app-shell__brand { padding: var(--cortex-space-xs) var(--cortex-space-sm) var(--cortex-space-xs) 0; border: 0; border-radius: var(--cortex-radius-sm); background: transparent; font: inherit; cursor: pointer; }
 button.app-shell__brand:hover { background: var(--cortex-portal-stone); }
@@ -109,12 +108,19 @@ button.app-shell__brand[aria-expanded='true'] .app-shell__brand-caret { transfor
 .app-shell__sidebar .app-shell__group[data-light='frost'] { --shell-light: var(--cortex-door-light-frost); }
 .app-shell__sidebar .app-shell__group[data-light='verdant'] { --shell-light: var(--cortex-door-light-verdant); }
 .app-shell__sidebar .app-shell__group[data-light='sodium'] { --shell-light: var(--cortex-door-light-sodium); }
-.app-shell__sidebar .app-shell__group[data-light='nebula'] { --shell-light: var(--cortex-door-light-nebula); }
 .app-shell__sidebar .app-shell__group[data-light='threshold'] { --shell-light: var(--cortex-door-light-threshold); }
 @media (min-width: 768px) {
   .app-shell__site > .app-shell__link { margin-block: var(--cortex-space-md) var(--cortex-space-sm); }
   .app-shell__site > .app-shell__group { margin-block-start: var(--cortex-space-md); }
 }
-/* The tray holds the page's global controls (slot="tray"), right-aligned; it takes the free width and wraps under the doors only when needed. */
+/* The tray holds the page's global controls, right-aligned; it takes the free width and wraps under the doors only when needed. */
 .app-shell__tray { flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; min-width: 0; }
-.app-shell__tray:not(:has(::slotted(*))) { display: none; }
+.app-shell__tray:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .app-shell__link,
+  .app-shell__sidebar .app-shell__link,
+  .app-shell__door,
+  .app-shell__door::before,
+  .app-shell__door-name,
+  .app-shell__brand-caret { transition-duration: 1ms; }
+}
