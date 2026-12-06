@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Button } from '@/core/components/Button'
 import type { TaskRow } from './types'
 import { statusText } from './taskPresentation'
 
@@ -9,7 +9,7 @@ interface TaskDetailHeaderProps {
   project_tone: string
   revision: string
   onBack: () => void
-  onStep: (direction: 'previous' | 'next') => void
+  onStep?: (direction: 'previous' | 'next') => void
 }
 
 const chevron = (path: string) => <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="cortex-task-view__chevron"><path d={path} /></svg>
@@ -31,9 +31,9 @@ export function TaskDetailHeader({ task, project_tone, revision, onBack, onStep 
       </div>
       <h2 className="cortex-task-view__title">{task.title}</h2>
     </div>
-    <div className="cortex-task-view__nav">
+    {onStep && <div className="cortex-task-view__nav">
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('previous')} title="Previous task (left arrow)" aria-label="Previous task">{chevron('M15 6l-6 6 6 6')}</Button>
       <Button variant="quiet" size="small" iconOnly onClick={() => onStep('next')} title="Next task (right arrow)" aria-label="Next task">{chevron('M9 6l6 6-6 6')}</Button>
-    </div>
+    </div>}
   </div>
 }

@@ -1,19 +1,24 @@
 import { useState, type CSSProperties } from 'react'
-import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { RecessedWell, type ValueState, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { servedValueState } from '../../../../../foundation/frontend/src/core/components/StateValue'
-import { showcasePageConfig } from '../data/showcaseData'
-import { projectColor } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
-import { readAgentPerformance } from './readers/agentPerformanceReader'
+import { ProviderName } from '@/core/components/ProviderName'
+import { Button } from '@/core/components/Button'
+import { RecessedWell, type ValueState, type WellTone } from '@/core/components/RecessedWell'
+import { servedValueState } from '@/core/components/StateValue'
+import helpConfig from '../config/help.config.json'
+import { projectColor } from '@/core/components/ProjectMark'
+import { useAgentPerformance } from './readers/agentPerformanceReader'
 import { EfficiencyHelp } from './EfficiencyHelp'
 import type { AgentPerformanceRow } from './types'
-import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
+import { Pressable } from '@/core/components/Pressable'
+import { ColumnHeading } from '@/core/components/ColumnHeading'
+import { ContentState } from '@/core/components/ContentState'
+import { SectionHeader } from '@/core/components/SectionHeader'
+import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { OPERATOR_SESSION_PATH, OperatorSession } from '../boards/OperatorSession'
 
 const columns = ['Agent', 'First-pass rate', 'Completed', 'Reviewed', 'First pass', 'Rework rounds', 'Avg. reviews', 'Avg. completion']
 const missing = '-'
 const gridColumns = { '--cortex-metric-list-columns': 'minmax(11rem, 1.7fr) repeat(7, minmax(0, 1fr))' } as CSSProperties
-const helpButton = showcasePageConfig.help.efficiency.button
+const helpButton = helpConfig.efficiency.button
 
 function Pill({ label, tone, value, valueState }: { label: string; tone: WellTone; value: string | number | null; valueState?: ValueState }) {
   return <RecessedWell tone={tone} valueState={valueState} dataLabel={label} ariaLabel={`${label}: ${value ?? 'not reported'}`}>{value ?? missing}</RecessedWell>
@@ -39,21 +44,22 @@ function EfficiencyRow({ row, onShowProject }: { row: AgentPerformanceRow; onSho
 
 /** Task outcomes by agent and provider, from the agent performance response, presented as the efficiency mockup does. */
 export function TaskEfficiencyView({ project_path, onShowProject }: { project_path: string | null; onShowProject: (project_path: string) => void }) {
-  const performance = readAgentPerformance(project_path)
+  const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
+  const authenticated = !session.isError && session.data?.authenticated === true
+  const performanceRead = useAgentPerformance(project_path, authenticated)
+  const performance = performanceRead.data
   const [helpOpen, setHelpOpen] = useState(false)
-  if (performance === null) return <section className="cortex-metric-list" aria-label="Task efficiency">
-    <RecessedWell tone="quiet">No agent performance response is captured for this project.</RecessedWell>
-  </section>
   return <section className="cortex-metric-list" aria-label="Task efficiency">
-    <div className="cortex-metric-list__toolbar">
-      <RecessedWell tone="quiet">Task outcomes by agent and provider</RecessedWell>
-      <RecessedWell tone="quiet">Compare review outcomes and completion times. Select an agent to see its project's tasks.</RecessedWell>
-      <RecessedWell tone="quiet">{performance.returned} of {performance.available} records{performance.complete ? '' : ' · more available'}</RecessedWell>
-      <Button variant="secondary" size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}>?</Button>
-    </div>
-    <div className="cortex-metric-list__columns" style={gridColumns} aria-hidden="true">{columns.map(column => <span key={column}>{column}</span>)}</div>
-    {performance.items.map((row, index) => <EfficiencyRow key={`${row.project_path}-${row.agent_persona}-${row.model_provider}-${index}`} row={row} onShowProject={onShowProject} />)}
-    {performance.items.length === 0 && <RecessedWell tone="quiet">No efficiency records in this capture.</RecessedWell>}
-    {helpOpen && <EfficiencyHelp performance={performance} onClose={() => setHelpOpen(false)} />}
+    <SectionHeader title="Task efficiency"
+      meta={performance && <RecessedWell tone="frost">{performance.returned} of {performance.available}</RecessedWell>}
+      actions={<Button variant="secondary" size="small" aria-label={helpButton} aria-haspopup="dialog" onClick={() => setHelpOpen(true)}>?</Button>} />
+    {!authenticated && !session.isPending && <OperatorSession />}
+    {performance ? <>
+      <div className="cortex-metric-list__columns" style={gridColumns} aria-hidden="true">{columns.map(column => <ColumnHeading key={column}>{column}</ColumnHeading>)}</div>
+      {performance.items.map((row, index) => <EfficiencyRow key={`${row.project_path}-${row.agent_persona}-${row.model_provider}-${index}`} row={row} onShowProject={onShowProject} />)}
+      {performance.items.length === 0 && <ContentState status="empty" detail="Synapse returned no efficiency records." />}
+    </> : <ContentState status={session.isPending || performanceRead.pending ? 'loading' : 'unavailable'}
+      detail={performanceRead.error ?? session.error?.message ?? 'Sign in to read task efficiency.'} />}
+    {helpOpen && <EfficiencyHelp performance={performance} project={project_path} onClose={() => setHelpOpen(false)} />}
   </section>
 }

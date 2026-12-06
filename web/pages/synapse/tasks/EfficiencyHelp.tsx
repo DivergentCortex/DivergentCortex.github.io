@@ -1,6 +1,7 @@
-import helpConfig from '../../config/help.config.json'
-import { SourceDialog, type SourceField, type SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
+import helpConfig from '../config/help.config.json'
+import { SourceDialog, type SourceField, type SourceValue } from '@/core/components/SourceDialog'
 import type { AgentPerformanceResponse } from './types'
+import { synapseRequest } from '../data/liveApi'
 
 interface EfficiencyFieldHelp {
   name: string
@@ -24,8 +25,8 @@ interface EfficiencyHelpEntry {
 const entry = (helpConfig as unknown as { efficiency: EfficiencyHelpEntry }).efficiency
 
 /** The efficiency card's help: configured text and the first served row, rendered by the shared Foundation dialog. */
-export function EfficiencyHelp({ performance, onClose }: { performance: AgentPerformanceResponse; onClose: () => void }) {
-  const row = performance.items[0] ?? null
+export function EfficiencyHelp({ performance, project, onClose }: { performance: AgentPerformanceResponse | null; project: string | null; onClose: () => void }) {
+  const row = performance?.items[0] ?? null
   const served = row as unknown as Record<string, SourceValue> | null
   const fields: SourceField[] = entry.fields.map(field => ({
     name: field.name,
@@ -37,10 +38,10 @@ export function EfficiencyHelp({ performance, onClose }: { performance: AgentPer
     tag={{ label: entry.status, tone: 'warning' }}
     shows={entry.shows}
     read={entry.read}
-    request={entry.route}
+    request={`GET ${synapseRequest('agents', 'performance', { project_path: project })}`}
     sqlView={entry.sql_view}
     fields={fields}
-    served
+    served={performance !== null}
     filters={entry.filters}
     formula={entry.formula}
     freshness={entry.freshness}
