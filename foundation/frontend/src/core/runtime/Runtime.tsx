@@ -4,8 +4,8 @@ import siteConfigModule from 'virtual:cortex-site'
 import { ErrorNotice } from '@/core/components/ErrorNotice'
 import { AppShell } from '@/core/layout/AppShell'
 import { Loader } from '@/core/loading/Loader'
-import { navigate, usePath } from './navigation'
-import type { SiteConfig } from './siteConfig'
+import { navigate, replace, usePath } from './navigation'
+import { SiteConfigContext, type SiteConfig } from './siteConfig'
 
 const siteConfig: SiteConfig = siteConfigModule
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } })
@@ -14,21 +14,35 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } 
 export function Runtime() {
   const path = usePath()
   const activePage = siteConfig.pages.find((page) => page.path === path)
+  const redirectTarget = activePage?.redirect
   const ActivePage = activePage?.component
   useEffect(() => { document.title = siteConfig.name }, [])
+  useEffect(() => { if (redirectTarget) replace(redirectTarget) }, [redirectTarget])
+
+  if (redirectTarget) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <SiteConfigContext.Provider value={siteConfig}>
+          <Loader />
+        </SiteConfigContext.Provider>
+      </QueryClientProvider>
+    )
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AppShell siteName={siteConfig.name} pages={siteConfig.pages} activePath={path} onNavigate={navigate}
-        context={siteConfig.context} systemTray={siteConfig.systemTray} doors={siteConfig.doors} bare={activePage?.bare}>
-        {ActivePage ? (
-          <Suspense fallback={<Loader />}>
-            <ActivePage />
-          </Suspense>
-        ) : (
-          <ErrorNotice title="Page not found" detail={path} />
-        )}
-      </AppShell>
+      <SiteConfigContext.Provider value={siteConfig}>
+        <AppShell siteName={siteConfig.name} pages={siteConfig.pages} activePath={path} onNavigate={navigate}
+          context={siteConfig.context} systemTray={siteConfig.systemTray} doors={siteConfig.doors} bare={activePage?.bare}>
+          {ActivePage ? (
+            <Suspense fallback={<Loader />}>
+              <ActivePage />
+            </Suspense>
+          ) : (
+            <ErrorNotice title="Page not found" detail={path} />
+          )}
+        </AppShell>
+      </SiteConfigContext.Provider>
     </QueryClientProvider>
   )
 }
