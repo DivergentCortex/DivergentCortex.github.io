@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1443] - Record the four Synapse tour stories by title in INDEX.md (#4050)
+Record the four Synapse tour stories by title in INDEX.md (#4050)
+
+docs/INDEX.md (Synapse guided tour) now lists the stories array as it stands in walkthrough.json: Holding a rollout, Opposing reviewers: Huginn and Muninn (#3112, message 41399), Behavioral specialists: Doctor and Mentor (message 41346, illustrative, fixtures record no such intervention) and Specialist families and cross-provider handoff (message 41617). This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1442] - Complete the Huginn, Muninn, Doctor and Mentor tour steps from their definitions (#4050 rework)
 Complete the Huginn, Muninn, Doctor and Mentor tour steps from their definitions (#4050 rework)
 
