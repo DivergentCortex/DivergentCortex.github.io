@@ -3,21 +3,21 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { ChipFilterBar } from '@/core/components/ChipFilterBar'
 import { SegmentedButtons } from '@/core/components/SegmentedButtons'
+import { Input } from '@/core/components/FormControls'
 import { HelpButton } from '@/core/components/CardButtons'
 import { Page } from '@/core/layout/Page'
 import { PageToolbar, ToolbarField, ToolbarSpacer } from '@/core/layout/PageToolbar'
-import helpConfig from '@palimpsest/help'
-import strings from '@palimpsest/strings'
-import { SpecChart } from '@/core/charts/spec/SpecChart'
+import helpConfig from '../config/help.config.json'
+import strings from '../config/page-text.json'
+import { SpecChart } from '../charts/SpecChart'
 import { CostProviderChart } from '../controls/CostProviderChart'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageNums, claudeUsageSections, claudeUsageTop } from '../controls/claudeUsageBreakdown'
-import { flowGraphFromRows } from '../controls/usageChartGrouping'
 import { dayModelsByDate, projectDaily } from '../controls/usageDrills'
 import { formatCount, formatLabel, formatPricedCoverage, formatTokens, formatUsd, formatUsdWithServed, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
-import { DataCardEvidenceRow, DataCardExample } from '@/core/components/DataCardRows'
+import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import type {
   AgentActivityByAgentRow,
   BlockCompositionRow,
@@ -34,55 +34,19 @@ import type {
   UsageCalendarRow,
   UsageCostByProviderRow,
   UsageCostByProviderSeriesRow,
-  UsageDayModelRow,
+  UsageFlowNodeRow,
   UsageFlowRow,
   UsageModelRow,
   UsageSummaryRow,
 } from '../data/types'
 
-interface ShowcaseCardMeta {
-  status?: string
-  route?: string
-  wired?: boolean
-}
-
-const showcaseCards = (helpConfig as unknown as { $showcase_cards?: Record<string, ShowcaseCardMeta> }).$showcase_cards ?? {}
 const panelHelp = (helpConfig as unknown as { $panel_descriptions?: Record<string, string> }).$panel_descriptions ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
-const emptyDayModels: Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>> = {}
-
-function isExampleCard(id: string): boolean {
-  if (['trend', 'daily', 'costProv', 'models', 'flow', 'calendar', 'blocks', 'activityWindows', 'claudeUsage', 'projects'].includes(id)) return false
-  const entry = showcaseCards[id]
-  return Boolean(entry && (entry.status === 'proposed' || entry.wired === false))
-}
-
-function exampleReason(id: string): string {
-  const entry = showcaseCards[id]
-  if (!entry) return ''
-  return entry.status === 'proposed'
-    ? 'No route sends this yet. Example data.'
-    : 'Route exists; this card still shows placeholder values.'
-}
-
-/** YYYY-MM-DD for a Date, in local time so a day never shifts under formatting. */
-function isoDate(date: Date): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
-
-/** The demo's window is always "the last N days as of today," not whatever calendar dates the capture happened to carry. */
-function rollingRangeText(days: number | null | undefined): string {
-  const windowDays = days ?? 30
-  const to = new Date()
-  const from = new Date(to)
-  from.setDate(from.getDate() - (windowDays - 1))
-  return `${isoDate(from)} → ${isoDate(to)}`
-}
 
 function captureRangeText(capture?: CaptureEnvelope<UsageLaneSeriesRow>): string {
   const row = capture?.rows?.[0]
-  if (!row) return 'captured range not reported'
-  return rollingRangeText(row.local_dates?.length)
+  if (!row?.from_date || !row.to_date) return 'range not reported'
+  return `${row.from_date} → ${row.to_date}`
 }
 
 /** The quiet ink of a row the view serves as idle, so a real zero reads as a resting agent, not as a missing value. */
@@ -100,8 +64,13 @@ function makeCell(text: string, opts: { color?: string; align?: 'left' | 'right'
 
 interface UsageAreaProps {
   apiData: Record<string, unknown>
-  range: number
-  onRange: (days: number) => void
+  preset: string
+  onPreset: (preset: string) => void
+  presetsAvailable: { current: boolean; last: boolean; four: boolean }
+  from?: string
+  to?: string
+  onFromChange?: (value: string) => void
+  onToChange?: (value: string) => void
   srcOff: Record<string, boolean>
   onToggleSource: (name: string) => void
   project: string
@@ -112,8 +81,13 @@ interface UsageAreaProps {
 
 export function UsageArea({
   apiData,
-  range,
-  onRange,
+  preset,
+  onPreset,
+  presetsAvailable,
+  from = '',
+  to = '',
+  onFromChange,
+  onToChange,
   srcOff,
   onToggleSource,
   project,
@@ -169,9 +143,9 @@ export function UsageArea({
       columns: { category: 'local_dates', series: 'provider', value: 'cost_usd_series' },
     }
   }, [costSeriesEnvelope])
-  const dayModelsCapture = (apiData['usage-day-models-by-date'] as Readonly<Record<string, CaptureEnvelope<UsageDayModelRow>>> | undefined) ?? emptyDayModels
-  const dayModelsSpec = useMemo(() => dayModelsByDate(dayModelsCapture, panelHelp.trend ?? ''), [dayModelsCapture])
-  const flowGraph = useMemo(() => flowGraphFromRows(flowRows), [flowRows])
+  const dayModelsSpec = useMemo(() => dayModelsByDate(panelHelp.trend ?? '', project === 'all projects' ? undefined : project), [project])
+  const flowNodeEnvelope = apiData['usage-flow-nodes'] as CaptureEnvelope<UsageFlowNodeRow> | undefined
+  const flowNodeRows = useMemo(() => flowNodeEnvelope?.rows ?? [], [flowNodeEnvelope])
   const blockEnvelope = apiData['block-composition'] as CaptureEnvelope<BlockCompositionRow> | undefined
   const blockRows = useMemo(
     () => (blockEnvelope && Array.isArray(blockEnvelope.rows) ? blockEnvelope.rows : []),
@@ -188,15 +162,9 @@ export function UsageArea({
   const dailyCapture = apiData['usage-daily-by-lane-series'] as CaptureEnvelope<UsageLaneSeriesRow> | undefined
   const seriesEntries = dailyCapture?.rows ?? []
 
-  const projectOptions = useMemo(() => {
-    const options = projectRows
-      .filter(r => !r.is_unattributed && !r.is_remainder)
-      .map(r => ({ value: r.project, label: r.project_name ?? NOT_REPORTED }))
-      .filter((o): o is { value: string; label: string } => typeof o.value === 'string' && o.value.length > 0)
-    return [{ value: 'all projects', label: 'all projects' }, ...options]
-  }, [projectRows])
+  const projectOptions = apiData['project-options'] as CaptureEnvelope<ProjectUsageRow> | undefined
 
-  const rangeText = rollingRangeText(summaryRow?.calendar_days)
+  const rangeText = summaryRow?.from_date && summaryRow.to_date ? `${summaryRow.from_date} → ${summaryRow.to_date}` : 'range not reported'
 
   const heroTitle = strings.showcase.panels.trend.replace('{days} days', captureRangeText(dailyCapture))
 
@@ -229,8 +197,9 @@ export function UsageArea({
     const modelRange = rangeText
 
     const calPts = calendarRows.map(r => [r.local_date, r.intensity_band, r.tracked_tokens])
-    const calRange = calendarRows.length > 0
-      ? [calendarRows[0].local_date, calendarRows[calendarRows.length - 1].local_date]
+    const calendarBounds = calendarRows[0]
+    const calRange = calendarBounds?.first_local_date && calendarBounds.last_local_date
+      ? [calendarBounds.first_local_date, calendarBounds.last_local_date]
       : []
 
     const built: Record<string, ChartOrModalSpec> = {
@@ -302,8 +271,8 @@ export function UsageArea({
         help: panelHelp.flow ?? '',
         harness: 'sankey',
         range: flowRange,
-        nodes: flowGraph.nodes,
-        links: flowGraph.links,
+        flowNodeRows,
+        flowRows,
         returned: flowEnvelope?.returned ?? null,
       },
       calendar: {
@@ -422,7 +391,7 @@ export function UsageArea({
         cats: projectRows.map(r => r.project_name ?? NOT_REPORTED),
         values: projectRows.map(r => r.tracked_tokens ?? null),
         servedNotes: unattributedNotes,
-        next: projectDaily(projectRows, (apiData['usage-project-daily-by-scope'] as Readonly<Record<string, CaptureEnvelope<import('../controls/usageDrills').ProjectDailyRow>>> | undefined) ?? {}),
+        next: projectDaily(projectRows, { from, to }),
         returned: projectsEnvelope?.returned ?? null,
         available: projectsEnvelope?.available ?? null,
       },
@@ -464,7 +433,7 @@ export function UsageArea({
     costRows,
     costChartData,
     costEnvelope,
-    flowGraph,
+    flowNodeRows,
     blockRows,
     blockEnvelope,
     activityRows,
@@ -480,6 +449,8 @@ export function UsageArea({
     unattributedNotes,
     projectsEnvelope,
     rangeText,
+    from,
+    to,
     summaryRow,
   ])
 
@@ -505,13 +476,13 @@ export function UsageArea({
       flow: [flowEnvelope?.returned != null ? formatCount(flowEnvelope.returned) : NOT_REPORTED, strings.showcase.flow_records],
       calendar: [
         peak?.busiest_day_tracked_tokens != null ? formatTokens(peak.busiest_day_tracked_tokens) : NOT_REPORTED,
-        peak ? `busiest day · ${peak.local_date}` : 'captured calendar unavailable',
+        peak ? `busiest day · ${peak.local_date}` : 'usage calendar unavailable',
       ],
       blocks: [
         topBlock?.total_blocks != null ? formatCount(topBlock.total_blocks) : NOT_REPORTED,
         topBlock
           ? `${formatLabel(topBlock.block_type)} · ${topBlock.block_share_percent ?? NOT_REPORTED}%`
-          : 'blocks not in capture',
+          : 'block composition unavailable',
       ],
       activityWindows: [
         activityEnvelope?.returned != null ? formatCount(activityEnvelope.returned) : NOT_REPORTED,
@@ -524,8 +495,8 @@ export function UsageArea({
       claudeUsage: [claudeUsageTopInfo.value, claudeUsageTopInfo.note],
     }
 
-    const activityNums = activityRows.slice(0, 4).map((r, idx) => ({
-      label: `${r.agent_label ?? NOT_REPORTED} · 5 · 30 · 60 min`,
+    const activityNums = activityRows.map((r, idx) => ({
+      label: `${r.agent_label ?? NOT_REPORTED} · 5 · 30 · 60 min · last activity ${r.last_activity_local ?? NOT_REPORTED}`,
       value: `${formatCount(r.tool_calls_5m)} · ${formatCount(r.tool_calls_30m)} · ${formatCount(r.tool_calls_60m)} calls`,
       color: T.text,
       stripe: PAL[idx % PAL.length],
@@ -535,30 +506,27 @@ export function UsageArea({
     return tileIds.map(id => {
       const s = specs[id]
       const v = tileValues[id] ?? [NOT_REPORTED, '']
-      const sourceId = id === 'cost' ? 'costProv' : id
       const isChartKind = !['fields', 'table'].includes(s.kind)
       return {
         id,
         title: s.title.replace(/ · \d+ days$/, ''),
-        range: id === 'calendar' ? '13 weeks' : (s.range ?? NOT_REPORTED),
+        range: id === 'calendar' ? '13 weeks' : id === 'blocks' || id === 'claudeUsage' ? `${s.range ?? NOT_REPORTED} · all projects` : (s.range ?? NOT_REPORTED),
         coverage: id === 'models' ? formatPricedCoverage(summaryRow?.priced_models, summaryRow?.unpriced_models) : undefined,
         value: v[0],
         note: v[1],
         help: s.help,
-        example: isExampleCard(sourceId),
-        exampleWhy: exampleReason(sourceId),
         hasMini: isChartKind,
         hasNums: id === 'activityWindows' || id === 'claudeUsage',
         wide: id === 'activityWindows',
         plot: id === 'cost'
-          ? <CostProviderChart title={s.title} units={s.units} data={costChartData} height="108px" mini />
+          ? <CostProviderChart title={s.title} units={s.units} data={costChartData} mini />
           : undefined,
         nums: id === 'claudeUsage' ? claudeUsageNums(claudeUsageCapture) : id === 'activityWindows' ? activityNums : [],
         servedNote: id === 'projects' && unattributedRow
           ? { label: unattributedRow.project_name ?? NOT_REPORTED, value: unattributedRow.unattributed_note ?? NOT_REPORTED }
           : undefined,
         spec: s,
-        onInfo: () => onOpenSource(sourceId),
+        onInfo: () => onOpenSource(id === 'cost' ? 'costProv' : id),
         onOpen: () => onOpenModal(s),
       }
     })
@@ -605,17 +573,22 @@ export function UsageArea({
     <Page>
       <PageHeader title={strings.screens.usage.title} description={strings.screens.usage.description} />
       <PageToolbar aria-label="Usage filters">
+        <ToolbarField label="from" htmlFor="usage-from">
+          <Input id="usage-from" type="date" value={from} onChange={event => onFromChange?.(event.target.value)} />
+        </ToolbarField>
+        <ToolbarField label="to" htmlFor="usage-to">
+          <Input id="usage-to" type="date" value={to} onChange={event => onToChange?.(event.target.value)} />
+        </ToolbarField>
         <ToolbarField label="range">
           <SegmentedButtons
             label="Range"
-            value={String(summaryRow?.calendar_days ?? '')}
-            onChange={id => onRange(Number(id))}
-            options={[7, 14, 30, 90].map(r => ({
-              id: String(r),
-              label: `${r}D`,
-              disabled: r !== summaryRow?.calendar_days,
-              title: r !== summaryRow?.calendar_days ? 'not in this capture' : undefined,
-            }))}
+            value={preset}
+            onChange={onPreset}
+            options={[
+              { id: 'current', label: 'This week', disabled: !presetsAvailable.current },
+              { id: 'last', label: 'Last week', disabled: !presetsAvailable.last },
+              { id: 'four', label: 'Last 4 weeks', disabled: !presetsAvailable.four },
+            ]}
           />
         </ToolbarField>
         <ToolbarField label="sources">
@@ -640,8 +613,11 @@ export function UsageArea({
             value={project}
             onChange={event => onProject(event.target.value)}
           >
-            {projectOptions.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+            <option value="all projects">all projects</option>
+            {projectOptions?.rows?.map(row => (
+              <option key={row.project ?? 'unattributed'} value={row.project ?? undefined} disabled={row.project == null}>
+                {row.project_name ?? NOT_REPORTED}
+              </option>
             ))}
           </select>
         </ToolbarField>
@@ -687,9 +663,8 @@ export function UsageArea({
           >
             <span>{strings.showcase.hero_meta}</span>
           </RecessedWell>
-          {isExampleCard('trend') && <DataCardExample why={wellTips.hero_example} />}
         </DataCardEvidenceRow>
-        <SpecChart spec={heroSpec} size="hero" label={heroTitle} onPointClick={point => onOpenModal(dayModelsSpec(point))} />
+        <SpecChart spec={heroSpec} label={heroTitle} compactTrend onPointClick={point => onOpenModal(dayModelsSpec(point))} />
         <DataCardEvidenceRow>
           <RecessedWell tone="quiet" utilityIcon="evidence">
             <span>click a day to see its models</span>

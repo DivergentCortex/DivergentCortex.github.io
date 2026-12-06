@@ -6,13 +6,12 @@ import { Meter } from '@/core/components/Meter'
 import { Button } from '@/core/components/Button'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { servedValueState, valueStateInk } from '@/core/components/StateValue'
-import { DataCardEvidenceRow, DataCardNote, DataCardReadingRow } from '@/core/components/DataCardRows'
-import { SegmentedButtons } from '@/core/components/SegmentedButtons'
+import { DataCardEvidenceRow, DataCardReadingRow } from '@/core/components/DataCardRows'
 import { displayLabel, type LabelMap } from '@/core/format/labels'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { ServedTable, type ServedTableColumn, type ServedTableRow } from '@/core/components/ServedTable'
-import helpConfig from '@palimpsest/help'
-import strings from '@palimpsest/strings'
+import helpConfig from '../config/help.config.json'
+import strings from '../config/page-text.json'
 import { DeckSection } from '../controls/DeckSection'
 import { formatAge, formatCount, formatLabel, formatLocalTimestamp, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
@@ -32,7 +31,6 @@ import type {
   SweepSummaryRow,
   TileItem,
   UsageDailyStateRow,
-  ImportRunRow,
 } from '../data/types'
 
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -60,7 +58,7 @@ interface AuditCard {
 }
 
 const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
-const NO_AUDIT_ROUTE = 'No post_api audit route provides this breakdown yet.'
+const NO_AUDIT_ROUTE = 'Palimpsest does not serve this audit breakdown.'
 
 /** An envelope's rows, or none when the slice was not captured. */
 function envelopeRows<R>(envelope: CaptureEnvelope<R> | undefined): R[] {
@@ -108,16 +106,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   const titleEnvelope = apiData['audit-title-coverage'] as CaptureEnvelope<AuditTitleCoverageRow> | undefined
   const subagentEnvelope = apiData['audit-subagent-metadata'] as CaptureEnvelope<AuditSubagentRow> | undefined
   const adapterEngine = adapterRows[0]
-  // The illustrative lifecycle field places sources in the active and Legacy imports sections.
+  // The served lifecycle field places sources in the active and Legacy imports sections.
   const activeAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state !== 'legacy'), [adapterRows])
   const legacyAdapterRows = useMemo(() => adapterRows.filter(r => r.lifecycle_state === 'legacy'), [adapterRows])
   const titleRowsAll = useMemo(() => envelopeRows(titleEnvelope), [titleEnvelope])
   const titleBySource = useMemo(() => new Map(titleRowsAll.map(r => [r.source ?? '', r])), [titleRowsAll])
-  const importEnvelope = apiData['import-runs'] as CaptureEnvelope<ImportRunRow> | undefined
-  const importRows = useMemo(() => envelopeRows(importEnvelope), [importEnvelope])
-  const importable = useMemo(() => importRows.filter(r => r.supports_on_demand_import === true), [importRows])
-  const [importSource, setImportSource] = useState<string | null>(null)
-  const importRow = importable.find(r => r.source === importSource) ?? importable[0] ?? null
 
   const opsTiles = useMemo<TileItem[]>(() => {
     const collectorSpec: ChartOrModalSpec = {
@@ -126,7 +119,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Collectors',
       units: 'collectors',
       range: 'latest status',
-      help: 'Served rows from api.collector_status (operations.json: collector-status).',
+      help: 'Served rows from api.collector_status (/upstream/palimpsest/api/operations?view=collector-status).',
       harness: '+ ledger-table',
       returned: collectorEnvelope?.returned ?? null,
       available: collectorEnvelope?.available ?? null,
@@ -160,7 +153,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Sweeps',
       units: 'sources',
       range: envelopeRange(sweepSummaryEnvelope, 'last 24 hours'),
-      help: 'Served rows from api.sweeps_summary (operations.json: sweeps-summary), one row per source and sweep kind, counted over the last 24 hours.',
+      help: 'Served rows from api.sweeps_summary (/upstream/palimpsest/api/operations?view=sweeps-summary), one row per source and sweep kind, counted over the last 24 hours.',
       harness: '+ ledger-table',
       returned: sweepSummaryEnvelope?.returned ?? null,
       available: sweepSummaryEnvelope?.available ?? null,
@@ -198,7 +191,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       range: commandEnvelope?.returned != null && commandEnvelope?.available != null
         ? `${formatCount(commandEnvelope.returned)} of ${formatCount(commandEnvelope.available)}${commandEnvelope.complete === false ? ' · incomplete' : ''}`
         : 'recent',
-      help: 'Served rows from api.engine_commands (operations.json: engine-commands).',
+      help: 'Served rows from api.engine_commands (/upstream/palimpsest/api/operations?view=engine-commands).',
       harness: '+ ledger-table',
       returned: commandEnvelope?.returned ?? null,
       available: commandEnvelope?.available ?? null,
@@ -234,7 +227,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Ingest failures',
       units: 'reasons',
       range: envelopeRange(failureEnvelope, 'by source and reason'),
-      help: 'Served rows from api.ingest_failures_summary (operations.json: ingest-failures-summary), one row per source and failure reason, with file paths removed from the reason.',
+      help: 'Served rows from api.ingest_failures_summary (/upstream/palimpsest/api/operations?view=ingest-failures-summary), one row per source and failure reason, with file paths removed from the reason.',
       harness: '+ ledger-table',
       returned: failureEnvelope?.returned ?? null,
       available: failureEnvelope?.available ?? null,
@@ -272,8 +265,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         value: collectorEnvelope?.available != null ? formatCount(collectorEnvelope.available) : NOT_REPORTED,
         note: collectorRows[0] ? `latest ${collectorRows[0].collector} · ${collectorRows[0].collector_state ?? NOT_REPORTED}` : NOT_REPORTED,
         help: collectorSpec.help,
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: collectorRows.length > 0,
         numsTotal: collectorEnvelope?.available ?? null,
@@ -295,8 +286,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         value: sweepSummaryEnvelope?.available != null ? formatCount(sweepSummaryEnvelope.available) : NOT_REPORTED,
         note: 'source and kind rows · last 24 hours',
         help: sweepsSpec.help,
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: sweepSummaryRows.length > 0,
         numsTotal: sweepSummaryEnvelope?.available ?? null,
@@ -318,8 +307,6 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         value: commandEnvelope?.available != null ? formatCount(commandEnvelope.available) : NOT_REPORTED,
         note: commandRows[0] ? `latest ${commandRows[0].command ?? NOT_REPORTED} · ${commandRows[0].command_state ?? NOT_REPORTED}` : 'no queued commands',
         help: commandsSpec.help,
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: commandRows.length > 0,
         numsTotal: commandEnvelope?.available ?? null,
@@ -339,10 +326,8 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         title: 'Ingest failures',
         range: failuresSpec.range ?? NOT_REPORTED,
         value: failureEnvelope?.available != null ? formatCount(failureEnvelope.available) : NOT_REPORTED,
-        note: failureEnvelope ? 'source and reason rows' : 'failure summary not captured',
+        note: failureEnvelope ? 'source and reason rows' : 'failure summary unavailable',
         help: failuresSpec.help,
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: failureRows.length > 0,
         numsTotal: failureEnvelope?.available ?? null,
@@ -374,7 +359,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Session-to-agent binding',
       units: 'sessions',
       range: envelopeRange(bindingEnvelope, NOT_REPORTED),
-      help: 'Served rows from api.audit_session_agent_binding (operations.json: audit-session-agent-binding), one row per provider, binding state and binding method.',
+      help: 'Served rows from api.audit_session_agent_binding (/upstream/palimpsest/api/operations?view=audit-session-agent-binding), one row per provider, binding state and binding method.',
       harness: '+ ledger-table',
       returned: bindingEnvelope?.returned ?? null,
       available: bindingEnvelope?.available ?? null,
@@ -406,7 +391,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Title coverage',
       units: 'conversations',
       range: envelopeRange(titleEnvelope, NOT_REPORTED),
-      help: 'Served rows from api.audit_title_coverage (operations.json: audit-title-coverage), one row per corpus source.',
+      help: 'Served rows from api.audit_title_coverage (/upstream/palimpsest/api/operations?view=audit-title-coverage), one row per corpus source.',
       harness: '+ ledger-table',
       returned: titleEnvelope?.returned ?? null,
       available: titleEnvelope?.available ?? null,
@@ -440,7 +425,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Subagent metadata',
       units: 'sessions',
       range: subagent?.newest_sampled_at ? `sampled ${subagent.newest_sampled_at}` : NOT_REPORTED,
-      help: 'Served row from api.audit_subagent_metadata (operations.json: audit-subagent-metadata).',
+      help: 'Served row from api.audit_subagent_metadata (/upstream/palimpsest/api/operations?view=audit-subagent-metadata).',
       harness: 'row-detail-drill',
       fields: [
         { label: 'cohort_sessions', value: formatCount(subagent?.cohort_sessions), color: 'var(--cortex-text-primary)' },
@@ -466,7 +451,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Index freshness · issue queue',
       units: 'conversations',
       range: NOT_REPORTED,
-      help: 'No audit route exists in the captured post_api set.',
+      help: 'Palimpsest does not serve this audit view.',
       harness: '+ ledger-table',
       fields: [{ label: 'Index freshness', value: NOT_REPORTED, color: T.steelBright }],
       action: {
@@ -482,7 +467,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'attr',
         title: 'Session-to-agent binding',
         reading: bindingTotals ? `${formatCount(bindingTotals.linked_sessions)} of ${formatCount(bindingTotals.sessions_total)}` : NOT_REPORTED,
-        note: bindingTotals ? `sessions linked · share ${bindingTotals.linked_share ?? NOT_REPORTED}` : 'binding totals not captured',
+        note: bindingTotals ? `sessions linked · share ${bindingTotals.linked_share ?? NOT_REPORTED}` : 'binding totals unavailable',
         facts: bindingTotals
           ? [
               { text: `${formatCount(bindingTotals.unresolved_sessions)} unresolved`, tone: 'warning' as const },
@@ -497,7 +482,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'titles',
         title: 'Title coverage',
         reading: titleEnvelope?.available != null ? formatCount(titleEnvelope.available) : NOT_REPORTED,
-        note: titleEnvelope ? 'corpus sources · retired ones under Legacy imports' : 'title coverage not captured',
+        note: titleEnvelope ? 'corpus sources · retired ones under Legacy imports' : 'title coverage unavailable',
         // Every served source, so sources with no titles are flagged too. Counts are api.audit_title_coverage's own; Archive fallback names never enter them.
         // A source that serves no titles is a capability gap, not a count: it reads as muted text where the count would be.
         facts: [],
@@ -521,7 +506,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'subagent',
         title: 'Subagent metadata',
         reading: subagent ? formatCount(subagent.subagent_sessions) : NOT_REPORTED,
-        note: subagent ? `subagent sessions of ${formatCount(subagent.cohort_sessions)} sampled` : 'subagent audit not captured',
+        note: subagent ? `subagent sessions of ${formatCount(subagent.cohort_sessions)} sampled` : 'subagent audit unavailable',
         facts: subagent
           ? [
               { text: `${formatCount(subagent.unclassified_sessions)} unclassified`, tone: 'warning' as const },
@@ -536,7 +521,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         id: 'fresh',
         title: 'Index freshness',
         reading: NOT_REPORTED,
-        note: 'audit view not captured',
+        note: 'audit view unavailable',
         facts: [],
         missing: NO_AUDIT_ROUTE,
         spec: freshSpec,
@@ -583,7 +568,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       units: r.kind,
       range: r.roots && r.roots.length > 0 ? r.roots.join(' · ') : 'read from captured documents',
       harness: 'row-detail-drill',
-      help: 'From GET /api/adapter/status. The view serves whether the last error is resolved or failing now.',
+      help: 'From /upstream/palimpsest/api/operations?view=adapter-status. The view serves whether the last error is resolved or failing now.',
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'freshness', value: r.freshness ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
@@ -750,35 +735,12 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           })}
           <BalancedCardGridItem key="run-import">
             <DataCard title="Run import" onInfo={() => onOpenSource('runImport')}>
-              {importable.length > 0 && importRow ? (<>
-                <SegmentedButtons<string>
-                  label="adapter to import with"
-                  options={importable.map(r => ({ id: r.source, label: r.source, provider: r.source }))}
-                  value={importRow.source}
-                  onChange={setImportSource}
-                />
-                <DataCardEvidenceRow>
-                  <RecessedWell tone="frost" utilityIcon="dateRange"><span>last run {importRow.last_run_finished_at ?? NOT_REPORTED}</span></RecessedWell>
-                  <RecessedWell tone="quiet" valueState={servedValueState(importRow.value_state)}>
-                    <span>{displayLabel(LABELS, importRow.last_run_state ?? NOT_REPORTED)}</span>
-                  </RecessedWell>
-                  <RecessedWell tone="quiet"><span>scheduled ingest {importRow.scheduled_ingest === false ? 'off' : importRow.scheduled_ingest ? 'on' : NOT_REPORTED}</span></RecessedWell>
-                </DataCardEvidenceRow>
-                <DataCardReadingRow>
-                  <DataCardReading valueState={servedValueState(importRow.value_state)}>{formatCount(importRow.records_imported)}</DataCardReading>
-                  <RecessedWell tone="quiet" utilityIcon="evidence">
-                    <span>records imported · {formatCount(importRow.records_skipped_duplicate)} duplicates skipped · {formatCount(importRow.errors)} errors</span>
-                  </RecessedWell>
-                </DataCardReadingRow>
-                {importRow.last_error && <DataCardNote label="last error">{importRow.last_error}</DataCardNote>}
-              </>) : (
-                <RecessedWell tone="quiet" valueState="missing"><span>no adapter reports on-demand import support</span></RecessedWell>
-              )}
+              <RecessedWell tone="quiet" valueState="missing"><span>On-demand import status is unavailable</span></RecessedWell>
               <DataCardEvidenceRow>
-                <Button variant="primary" size="small" disabled title="Not wired on this site: the showcase reads captured data and starts no imports.">
+                <Button variant="primary" size="small" disabled title="Imports start in Palimpsest.">
                   Run import
                 </Button>
-                <RecessedWell tone="quiet" statusIcon="idle"><span>not wired on this site · imports start from Palimpsest itself</span></RecessedWell>
+                <RecessedWell tone="quiet" statusIcon="idle"><span>Imports start in Palimpsest</span></RecessedWell>
               </DataCardEvidenceRow>
             </DataCard>
           </BalancedCardGridItem>
