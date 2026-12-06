@@ -31,6 +31,7 @@ import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { OPERATOR_SESSION_PATH, OperatorSession } from './OperatorSession'
 
 interface FactRowProps {
+  tourReading?: string
   label: string
   tone?: WellTone
   utilityIcon?: string
@@ -38,9 +39,9 @@ interface FactRowProps {
   children: ReactNode
 }
 
-function FactRow({ label, tone = 'quiet', utilityIcon, statusIcon, children }: FactRowProps) {
+function FactRow({ label, tone = 'quiet', utilityIcon, statusIcon, children, tourReading }: FactRowProps) {
   return (
-    <div className="cortex-agent-detail__row">
+    <div className="cortex-agent-detail__row" data-tour-reading={tourReading}>
       <span className="cortex-agent-detail__label cortex-field-label">{utilityIcon && <UtilityIcon name={utilityIcon} size={14} />}{label}</span>
       <RecessedWell tone={tone} statusIcon={statusIcon} className="cortex-agent-detail__value">{children}</RecessedWell>
     </div>
@@ -50,6 +51,7 @@ function FactRow({ label, tone = 'quiet', utilityIcon, statusIcon, children }: F
 /** A served value in the tone of its kind; a value the response does not report stays quiet. */
 function ValueRow({ label, value, kind, utilityIcon }: { label: string; value: string | number | null | undefined; kind: WellTone; utilityIcon: string }) {
   const reported = value !== null && value !== undefined
+  if (import.meta.env.VITE_SHOWCASE && !reported) return null
   return (
     <FactRow label={label} tone={reported ? kind : 'quiet'} utilityIcon={utilityIcon}>
       {reported ? value : NOT_REPORTED_TEXT}
@@ -80,7 +82,7 @@ function toRecord(value: unknown): Readonly<Record<string, SourceValue>> | null 
 function DetailTrail({ onBack, help }: { onBack: () => void; help: ReactNode }) {
   return (
     <nav className="cortex-agent-detail__nav" aria-label="Fleet breadcrumb">
-      <Button variant="quiet" size="small" onClick={onBack}>All agents</Button>
+      <Button variant="quiet" size="small" data-tour-all-agents onClick={onBack}>All agents</Button>
       <span className="cortex-agent-detail__separator" aria-hidden="true">›</span>
       <span className="cortex-agent-detail__here" aria-current="page">
         <UtilityIcon name="agent" size={14} />
@@ -172,30 +174,33 @@ export function FleetAgentDetail({ agent: seat, onBack, onOpenTask }: FleetAgent
 
       <BalancedCardGrid>
         <BalancedCardGridItem>
-          <Card title={<GroupHead icon="terminal" title="Terminal and context" />}>
+          <Card data-tour-context title={<GroupHead icon="terminal" title="Terminal and context" />}>
             <div className="cortex-agent-detail__facts">
-              <FactRow label="Context window" utilityIcon="tokens">{typeof context?.window === 'number' ? formatCount(context.window) : context?.window ?? NOT_REPORTED_TEXT}</FactRow>
-              <FactRow label="Context" utilityIcon="tokens">{context ? `${Math.round(context.percent)}% ${context.remaining ? 'left' : 'used'}` : NOT_REPORTED_TEXT}</FactRow>
-              <FactRow label="Terminal movement" utilityIcon="terminal" tone={terminal?.terminal_movement_state === 'fresh' ? 'ok' : 'quiet'}>
+              <FactRow tourReading="window" label="Context window" utilityIcon="tokens">{typeof context?.window === 'number' ? formatCount(context.window) : context?.window ?? NOT_REPORTED_TEXT}</FactRow>
+              <FactRow tourReading="usage" label="Context" utilityIcon="tokens">{context ? `${Math.round(context.percent)}% ${context.remaining ? 'left' : 'used'}` : NOT_REPORTED_TEXT}</FactRow>
+              <FactRow tourReading="movement" label="Terminal movement" utilityIcon="terminal" tone={terminal?.terminal_movement_state === 'fresh' ? 'ok' : 'quiet'}>
                 {terminal?.terminal_movement_label ?? NOT_REPORTED_TEXT}
               </FactRow>
-              <FactRow label="Tool activity" utilityIcon="evidence">{terminal?.tool_activity_label ?? NOT_REPORTED_TEXT}</FactRow>
+              <FactRow tourReading="tools" label="Tool activity" utilityIcon="evidence">{terminal?.tool_activity_label ?? NOT_REPORTED_TEXT}</FactRow>
             </div>
           </Card>
         </BalancedCardGridItem>
         <BalancedCardGridItem>
         <Card
-          title={<GroupHead icon="agent" title="Identity" />}
+          data-tour-identity title={<GroupHead icon="agent" title="Identity" />}
           actions={<CardHelpButton entryKey="fleet_detail_identity" served={agentRecord} />}
         >
           <div className="cortex-agent-detail__facts">
+            <FactRow tourReading="agent-name" label="Agent name" utilityIcon="agent">{agent.name_agent ?? seat.name_agent ?? agent.agent_id}</FactRow>
             <FactRow label="Agent ID" utilityIcon="agent">{agent.agent_id}</FactRow>
+            <FactRow tourReading="agent-project" label="Project" utilityIcon="agent">{agent.name_project ?? seat.name_project ?? NOT_REPORTED_TEXT}</FactRow>
             <FactRow label="Provider" utilityIcon="skill">
               <ProviderName provider={agent.model_provider}>{agent.model_provider ?? NOT_REPORTED_TEXT}</ProviderName>
             </FactRow>
-            <ValueRow label="Role" value={agent.role} kind="violet" utilityIcon={roleUtilityIcon(agent.role)} />
-            <FactRow label="Surface" tone={surfaceTone(agent.surface)} utilityIcon="terminal">{surface}</FactRow>
-            <FactRow label="Advisor reach" tone={agent.advisor_reachable ? 'ok' : 'quiet'} utilityIcon="advisor">{reach}</FactRow>
+            <FactRow tourReading="agent-role" label="Role" tone="violet" utilityIcon={roleUtilityIcon(agent.role)}>{agent.role ?? NOT_REPORTED_TEXT}</FactRow>
+            <FactRow tourReading="agent-surface" label="Surface" tone={surfaceTone(agent.surface)} utilityIcon="terminal">{surface}</FactRow>
+            {(!import.meta.env.VITE_SHOWCASE || agent.advisor_reachable != null) &&
+              <FactRow label="Advisor reach" tone={agent.advisor_reachable ? 'ok' : 'quiet'} utilityIcon="advisor">{reach}</FactRow>}
           </div>
         </Card>
         </BalancedCardGridItem>

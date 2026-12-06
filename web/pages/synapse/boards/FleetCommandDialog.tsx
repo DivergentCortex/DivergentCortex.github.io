@@ -1,3 +1,5 @@
+import { Check, RefreshCw } from 'lucide-react'
+import './FleetCommandDialog.css'
 import { useEffect, useRef, useState } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { Button } from '@/core/components/Button'
@@ -10,6 +12,7 @@ import { SectionHeader } from '@/core/components/SectionHeader'
 import { ProviderName } from '@/core/components/ProviderName'
 import { sendJson, useLiveResponse, useRefreshResponse } from '@/core/runtime/useApiRows'
 import { SKILL_USAGE_PATH, useCommandOptions, type CommandOption } from '../data/commandOptions'
+import { compactSeatName } from '../data/rosterViews'
 import { seatModelLabel, type SeatModel } from '../data/seatModels'
 import { OPERATOR_SESSION_PATH, OperatorSession, operatorWriteHeaders } from './OperatorSession'
 import type { AgentRow } from './FleetBoard'
@@ -70,13 +73,20 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
 
   return <MessageDialog open title={title} onClose={() => { if (!sending.current) onClose() }}>
     <SectionHeader title="Recipients" meta={<RecessedWell>{agents.length} selected</RecessedWell>} />
-    <div className="cortex-respond__details">
-      {agents.map(agent => <ProviderName key={agent.agent_id} provider={agent.model_provider} live={false}>
-        {agent.display_name ?? agent.agent_id} · {seatModelLabel(models.get(agent.agent_id))}
-      </ProviderName>)}
-    </div>
+    <ul className="synapse-command-targets" aria-label="Selected agents">
+      {agents.map(agent => <li key={agent.agent_id}>
+        <ProviderName provider={agent.model_provider} live={false}>{compactSeatName(agent, agent.name_project)}</ProviderName>
+        {models.has(agent.agent_id) && <span>{seatModelLabel(models.get(agent.agent_id))}</span>}
+      </li>)}
+    </ul>
+    {action === 'mcp' && pending && <div className="synapse-reconnect-status" role="status">
+      <RefreshCw aria-hidden="true" className="synapse-reconnect-spinner" /> Reconnecting {picked?.option_name}…
+    </div>}
     {result ? <>
-      <RecessedWell tone={result.failures.length ? 'warning' : 'ok'} role="status">{result.delivered} of {agents.length} delivered</RecessedWell>
+      {action === 'mcp' ? <div className="synapse-reconnect-status" role="status" data-failed={result.failures.length > 0 || undefined}>
+        {result.failures.length === 0 && <Check aria-hidden="true" />}
+        {result.delivered} of {agents.length} {import.meta.env.VITE_SHOWCASE ? 'demo reconnects confirmed' : 'reconnect requests delivered'}
+      </div> : <RecessedWell tone={result.failures.length ? 'warning' : 'ok'} role="status">{result.delivered} of {agents.length} delivered</RecessedWell>}
       {result.failures.length > 0 && <ul>{result.failures.map(failure => <li key={failure}>{failure}</li>)}</ul>}
     </> : <>
       {!authenticated && <OperatorSession />}
@@ -93,7 +103,7 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
       {error && <p role="alert">{error}</p>}
     </>}
     <div className="cortex-respond__actions">
-      <Button variant="quiet" size="small" disabled={pending} onClick={onClose}>{result ? 'Done' : 'Cancel'}</Button>
+      <Button data-tour-skill-done={action === 'skill' && result ? true : undefined} variant="quiet" size="small" disabled={pending} onClick={onClose}>{result ? 'Done' : 'Cancel'}</Button>
       {!result && <Button variant="primary" disabled={!authenticated || !picked || !agents.length || pending} onClick={() => void send()}>
         {pending ? 'Sending…' : title}
       </Button>}

@@ -21,7 +21,7 @@ interface PlexusProjectCardProps {
 export function PlexusProjectCard({ project, selected, onSelect, onOpenGroup, onOpenAgent }: PlexusProjectCardProps) {
   const name = project.display_name ?? project.project_path
   return <DataCard className="cortex-watch-project" title={name} density="compact"
-    heading={<Pressable treatment="card-heading" aria-pressed={selected} title={project.project_path}
+    heading={<Pressable treatment="card-heading" data-walkthrough-target={`project:${project.project_path}`} aria-pressed={selected} title={project.project_path}
       onClick={() => onSelect(project.project_path)}>
       <ProjectSwatch project={name} />
       <span>{name}</span>

@@ -27,7 +27,7 @@ function isTextEntry(target: EventTarget): boolean {
 }
 
 /** The Tasks overlay: list, filters, selection, efficiency and live task detail. */
-export function TaskBoard({ initialTask, onExit }: { initialTask: TaskRow | null; onExit: () => void }) {
+export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved }: { initialTask: TaskRow | null; onExit: () => void; revisionDraft?: string; onRevisionSaved?: () => void }) {
   const [view, setView] = useState<View>('tasks')
   const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
   const [selection, setSelection] = useState<TaskListRequest>(() => initialTask ? { ...initialRequest, project_path: initialTask.project_path } : initialRequest)
@@ -86,7 +86,7 @@ export function TaskBoard({ initialTask, onExit }: { initialTask: TaskRow | null
       <RadioGroup label="Tasks view" options={views} value={view} onChange={setView} />
     </div>}
     {selected !== null && <TaskDetailView key={selected.task_id} task={detail ? { ...selected, ...detail.task } : selected} detail={detail}
-      onBack={goBack} onStep={canStep ? step : undefined} />}
+      onBack={goBack} revisionDraft={revisionDraft} onRevisionSaved={onRevisionSaved} onStep={canStep ? step : undefined} />}
     {selected === null && view === 'efficiency' && <div className="cortex-task-view__scroll"><TaskEfficiencyView project_path={request.project_path} onShowProject={showProject} /></div>}
     {selected === null && view === 'tasks' && <>
       <TaskFilters request={request} page={response} projects={projects} allShownTicked={allShownTicked}
