@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1438] - Record the Telemetry doorway and How it fits together overview in portal docs (#4047)
+Record the Telemetry doorway and How it fits together overview in portal docs (#4047)
+
+docs/ARCHITECTURE.md (Portal section) now describes the telemetry depth object (five architecture items, two engineering items, status with current limits) and the five-piece overview, and notes "cryptographic" is omitted because the MyelinDrite audit did not confirm it. docs/INDEX.md showcase.json row names the overview pieces and Telemetry. Source change landed in 0399a6fe (web/pages/portal/showcase.json only). This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1437] - Record the MyelinDrite execution-control-plane doorway content in portal docs (#4046)
 Record the MyelinDrite execution-control-plane doorway content in portal docs (#4046)
 
