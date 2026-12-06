@@ -3,6 +3,7 @@ import { Dialog as Primitive } from 'radix-ui'
 import { X } from 'lucide-react'
 import { Button } from './Button'
 import { Tooltip } from './Tooltip'
+import { useModalHistory, type ModalView } from '../runtime/modalHistory'
 import './Dialog.css'
 
 /** The dialog close control: a quiet icon key with its name in a tooltip, as on the Panels cards. */
@@ -46,20 +47,22 @@ export interface DialogProps {
   onClose: () => void
   title: string
   titleAccessory?: ReactNode
-  /** Controls that stay above the scrolling content in a standard dialog. */
-  toolbar?: ReactNode
   description?: string
   returnFocus?: RefObject<HTMLElement | null>
   /** Standard layout: open with the panel focused, so one Escape closes, and give focus back to the opener on close. */
   focusPanel?: boolean
   className?: string
   closeLabel?: string
+  /** Number of logical modal levels, for drilldowns shown in the same dialog. */
+  historyDepth?: number
+  historyView?: ModalView
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, toolbar, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', historyDepth = 1, historyView, children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
+  useModalHistory(open ? historyDepth : 0, onClose, historyView)
   if (layout === 'custom') {
     const content = (
       <Primitive.Content ref={panel} className={['cortex-dialog', className].filter(Boolean).join(' ')}
@@ -99,7 +102,7 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
     <Primitive.Root open={open} onOpenChange={value => { if (!value) onClose() }}>
       <Primitive.Portal>
         <Primitive.Overlay className="cortex-dialog-overlay" onClick={event => {
-          if (event.target === event.currentTarget) onClose()
+          if (dismissOnBackdrop && event.target === event.currentTarget) onClose()
         }} />
         <Primitive.Content ref={panel} className={className ? `cortex-dialog ${className}` : 'cortex-dialog'} {...(description ? {} : { 'aria-describedby': undefined })}
           onOpenAutoFocus={event => {
@@ -111,6 +114,11 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
           onPointerDownOutside={event => {
             if (event.detail.originalEvent.target instanceof HTMLElement &&
               event.detail.originalEvent.target.classList.contains('cortex-dialog-overlay')) event.preventDefault()
+          }}
+          onEscapeKeyDown={event => {
+            if (dismissOnEscape && !onEscapeDismiss) return
+            event.preventDefault()
+            if (dismissOnEscape) onEscapeDismiss?.()
           }}
           onCloseAutoFocus={event => {
             const target = returnFocus?.current ?? (focusPanel ? opener.current : null)
@@ -124,8 +132,7 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
             <Tooltip text={closeLabel}><Primitive.Close asChild><Button compact iconOnly variant="quiet" aria-label={closeLabel}><X aria-hidden="true" /></Button></Primitive.Close></Tooltip>
           </header>
           {description && <Primitive.Description>{description}</Primitive.Description>}
-          {toolbar}
-          {toolbar ? <div className="cortex-dialog__body">{children}</div> : children}
+          {children}
         </Primitive.Content>
       </Primitive.Portal>
     </Primitive.Root>
