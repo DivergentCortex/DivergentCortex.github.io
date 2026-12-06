@@ -67,6 +67,7 @@ export interface AgentChoice {
 }
 
 export interface LaunchPlan {
+  launch_stages: StageRow[]
   agent_choices: AgentChoice[]
   agent_choices_count: number
   agent_choice_groups: AgentChoiceGroup[]

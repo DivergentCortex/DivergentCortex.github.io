@@ -31,7 +31,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
       <LaunchLog run={run} height="14rem" label="Launch log" />
       <div className="cortex-launcher-actions cortex-launcher-actions--end">
         {(done || !run) && <Button variant="quiet" size="small" onClick={onClose}>Close · log stays on the page</Button>}
-        {ok && <a className="cortex-button" data-slot="button" data-variant="primary" data-size="large" href="../synapse/"><span className="cortex-button__face">{goLabel}</span></a>}
+        {ok && <a className="cortex-button" data-slot="button" data-variant="primary" data-size="large" href="/synapse/?open=fleet"><span className="cortex-button__face">{goLabel}</span></a>}
         {failed && <Button variant="consequential" size="small" onClick={onClose}>Back to settings</Button>}
       </div>
   </Dialog>

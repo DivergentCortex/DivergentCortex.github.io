@@ -17,11 +17,26 @@ function titleFor(step: Step, advisor: boolean): string {
 
 function Groups({ step, l }: { step: Step; l: Launcher }) {
   const { projects, registry } = useLauncherInventory()
-  if (step !== 'project') return <p role="status">{l.refusal}</p>
+  if (step !== 'project' && !l.showcase) return <p role="status">{l.refusal}</p>
+  if (step === 'agent') return <ChoiceTileGroup label="Project seats" count={l.projectAgents.length}>
+    {!l.projectAgents.length && <p role="status">No specialist seats are registered for this project.</p>}
+    {l.projectAgents.length > 1 && <ChoiceTile label="All project agents" detail="Preview a launch for the project roster"
+      selected={l.sel.agent === 'roster'} onClick={() => l.pickAgent('roster')} />}
+    {l.projectAgents.map(seat => <ChoiceTile key={seat.agent_id} label={seat.name_agent ?? seat.display_name ?? seat.agent_id}
+      provider={seat.model_provider} detail={seat.role} selected={l.sel.agent === seat.agent_id} onClick={() => l.pickAgent(seat.agent_id)} />)}
+  </ChoiceTileGroup>
+  if (step === 'provider') return <ChoiceTileGroup label="Demo providers" count={l.providers.length}>
+    {l.providers.map(provider => <ChoiceTile key={provider.provider_name} label={provider.provider_name}
+      provider={provider.provider_name} detail={provider.provider_vendor} selected={l.sel.provider === provider.provider_name}
+      onClick={() => l.pickProvider(provider.provider_name)} />)}
+  </ChoiceTileGroup>
+  if (step === 'model') return <ChoiceTileGroup label="Models">
+    {l.provider?.models.map(model => <ChoiceTile key={model} label={model} selected={l.sel.model === model} onClick={() => { l.update({ model }); l.setDlg(null) }} />)}
+  </ChoiceTileGroup>
   if (registry.error) return <p role="status">{registry.error}</p>
   return <ChoiceTileGroup label="Synapse projects" count={projects.length}>
     {projects.map(project => (
-      <ChoiceTile key={project.project_path} label={project.display_name ?? project.project_path}
+      <ChoiceTile key={project.project_path} label={project.display_name ?? project.project_path} project={project.display_name}
         selected={l.sel.project === project.project_path} onClick={() => l.pickProject(project.project_path)} />
     ))}
   </ChoiceTileGroup>

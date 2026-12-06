@@ -11,7 +11,7 @@ interface SessionHistoryProps { launcherState: Launcher; onHelp: (card: CardId) 
 /** Session history: one row per seat, with Resume loading that seat into the launch settings. */
 export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps) {
   const history = useSessionHistory()
-  const { nameProject } = useLauncherInventory()
+  const { nameProject, agents } = useLauncherInventory()
   const rows = history.isError || !history.data?.ok ? [] : history.data.rows
   return (
     <section aria-label="Session history" className="cortex-launcher-section">
@@ -29,8 +29,10 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
                 <td><ProviderName provider={row.provider} /></td>
                 <td>{nameProject(row.project_path) ?? 'not reported'}</td>
                 <td className="cortex-nowrap">{row.started_at_local ?? 'not reported'}</td>
-                <td><RecessedWell>{row.ended_at_local ?? 'not reported'}</RecessedWell></td>
-                <td className="cortex-align-end"><Button variant="secondary" size="small" disabled title={l.refusal}>Resume</Button></td>
+                <td><RecessedWell>{row.ended_at_local ?? (l.showcase ? 'Open' : 'not reported')}</RecessedWell></td>
+                <td className="cortex-align-end"><Button variant="secondary" size="small"
+                  disabled={!l.showcase || !agents.some(seat => seat.agent_id === row.agent_id && seat.role !== 'advisor')}
+                  onClick={() => l.resumeSession(row)}>Resume</Button></td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={6}>{history.error?.message ?? (history.isPending ? 'Loading sessions…' : 'No sessions returned')}</td></tr>}

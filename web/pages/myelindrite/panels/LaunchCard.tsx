@@ -33,7 +33,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
   const claude = sel.provider === 'claude'
   const { projects, roster, agents } = useLauncherInventory()
   const project = projects.find(row => row.project_path === sel.project)
-  const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : sel.agent
+  const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : launcherState.agentName ?? sel.agent
   const agentMeta = !sel.agent
     ? (sel.project && plan && 'agent_choices_count' in plan ? FORMAT.count(plan.agent_choices_count, 'choice') : 'choose a project first')
     : sel.agent === 'roster' ? (launchCount != null ? FORMAT.count(launchCount, 'agent') : 'not reported') : ''
@@ -42,13 +42,13 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
       meta: project ? 'Synapse project' : 'Synapse project registry', open: () => setDlg('project') },
     { n: '2', label: 'Agent', value: agentValue, state: stepState(sel.agent, dlg === 'agent'), disabled: !sel.project || running, meta: agentMeta, open: () => setDlg('agent') },
     { n: '3', label: 'Provider', value: sel.provider || 'Choose a provider', state: stepState(sel.provider, dlg === 'provider'), disabled: running,
-      meta: provider ? provider.provider_vendor : 'Launcher unavailable', open: () => setDlg('provider') },
+      meta: provider ? provider.provider_vendor : launcherState.showcase ? 'Demo provider catalog' : 'Launcher unavailable', open: () => setDlg('provider') },
   ]
   const effortLocked = (provider && !provider.effort_supported) || (claude && sel.runtime)
   const selects: { key: 'model' | 'effort' | 'mode'; label: string; options: string[]; disabled: boolean }[] = [
     { key: 'model', label: 'model', options: provider ? provider.models : [], disabled: running },
-    { key: 'effort', label: !provider || provider.effort_supported ? 'effort' : 'effort · not used by ' + sel.provider, options: [], disabled: running || !!effortLocked },
-    { key: 'mode', label: 'execution mode', options: [], disabled: running },
+    { key: 'effort', label: !provider || provider.effort_supported ? 'effort' : 'effort · not used by ' + sel.provider, options: provider?.effort_supported ? launcherState.efforts : [], disabled: running || !!effortLocked },
+    { key: 'mode', label: 'execution mode', options: launcherState.modes, disabled: running },
   ]
 
   return (
@@ -66,7 +66,9 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
         {advisor && (
           <div className="cortex-launcher-field">
             <span className="cortex-field-label">provider</span>
-            <span><RecessedWell tone="warning" statusIcon="attention">{refusal}</RecessedWell></span>
+            <span>{launcherState.showcase
+              ? <Button variant="secondary" size="small" disabled={running} onClick={() => setDlg('provider')}>{provider?.provider_name ?? 'Choose a provider'}</Button>
+              : <RecessedWell tone="warning" statusIcon="attention">{refusal}</RecessedWell>}</span>
           </div>
         )}
         {!advisor && (

@@ -1,3 +1,4 @@
+import { isShowcaseLauncher } from '../data/liveInventory'
 import { LAUNCHER_UNAVAILABLE } from '../data/launcherData'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { FORMAT } from '../format/format'
@@ -11,13 +12,13 @@ export function LaunchLog({ run, height, label, showEmpty = false, action }: Lau
   return (
     <section className="cortex-terminal" aria-label={label} style={{ '--terminal-height': height } as React.CSSProperties}>
       <div className="cortex-terminal__bar">
-        <span className="cortex-nowrap">{run?.log_file ?? 'Log unavailable'}</span>
+        <span className="cortex-nowrap">{run?.log_file ?? (isShowcaseLauncher ? 'Demo launch log' : 'Log unavailable')}</span>
         <RecessedWell tone={termTone(run)}>{logState(run)}</RecessedWell>
         {action}
       </div>
       <div className="cortex-terminal__body">
         {showEmpty && !run && (
-          <div className="cortex-terminal__line" data-tone="verbose"><span className="cortex-terminal__tag" /><span>{LAUNCHER_UNAVAILABLE}</span></div>
+          <div className="cortex-terminal__line" data-tone="verbose"><span className="cortex-terminal__tag" /><span>{isShowcaseLauncher ? 'Preview a launch to see its receipt.' : LAUNCHER_UNAVAILABLE}</span></div>
         )}
         {run?.log_lines.map((line, index) => (
           <div key={index} className="cortex-terminal__line cortex-terminal__line--log" data-tone={FORMAT.logTone(line.log_severity)}>
