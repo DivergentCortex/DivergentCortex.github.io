@@ -9,10 +9,10 @@ The portal and product routes load one Visage bundle built from this repository'
 Build the local bundle from the repository root:
 
 ```bash
-foundation/frontend/node_modules/.bin/vite build --config web/vite.showcase.config.mts --outDir "$PWD/.runtime/showcase/site" --emptyOutDir false
+./ops/build-showcase.sh
 ```
 
-Run `node ops/install-showcase-entrypoints.mjs` to install the generated entry pages with the public titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`. The app uses an ignored local output directory. A GitHub Pages package needs its own approved assets and data.
+The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`. The app uses an ignored local output directory. A GitHub Pages package needs its own approved assets and data.
 
 ## Legacy reboot workflow
 
