@@ -1,5 +1,46 @@
 # Changelog
 
+## [2026.12.06.1399] - Synapse tour: step text types out; the reading progress bar is gone
+Synapse tour: step text types out; the reading progress bar is gone
+
+The step panel again types its words character by character (operator 96260), one line after another: what the control is, why it matters, then each reading's definition. Typing speed follows the Slower and Faster setting, and visitors who prefer reduced motion or use a screen reader get the whole text at once. The small progress bar under the panel is removed. The tour waits for the typing to finish before its reading pause. The tour bar is centred by its own width so it wraps correctly on a phone-width screen. The scratch folder used to test an old build path was archived.
+
+## [2026.12.06.1398] - Demo fill A (#4027): align decision #41073, evening dispatch, and #3143/#3145 with 7-seat roster (operator 96256)
+Demo fill A (#4027): align decision #41073, evening dispatch, and #3143/#3145 with 7-seat roster (operator 96256)
+
+- Updated provider-cap decision a12 (#41073), evening dispatch e06 (#41116), investigation split e10 (#41140), morning recap f11 (#41650), and threat tasks #3143/#3145 to state the 7-seat roster shape (1 advisor + 6 specialists, 2 per story team: 2 Claude, 2 Codex, 2 Gemini, 1 Grok) and two-Gemini queueing cap consistently.
+- Rebuilt captures/demo/{messages,thread,tasks,served/tasks,projects}.json and copied {thread,tasks,projects}.json into web/pages/synapse/config/data/post_api/.
+
+## [2026.12.06.1397] - Demo fill A (#4027): reconcile #3147 timeline, #3145 Grok roster shape, and decision #41073
+Demo fill A (#4027): reconcile #3147 timeline, #3145 Grok roster shape, and decision #41073
+
+- Reconciled #3147 DP transfer diagnosis in captures/demo/tasks/02-story-office.json and captures/demo/rows/04-early-morning.json (d27) with the 23:12 distribution start inside the 22:00-06:00 WAN rate-limit window.
+- Added #3145 morning handoff ownership transfer in captures/demo/tasks/03-story-threat.json and updated morning recap f11 (05-morning-recap.json) and provider cap decision a12 (#41073 in 01-evening-directives.json) for the 7-seat roster (1 advisor + 6 specialists, 2 per story team: 2 Claude, 2 Codex, 2 Gemini, 1 Grok) per operator 96256.
+- Regenerated served thread.json, tasks.json, and projects.json under web/pages/synapse/config/data/post_api/.
+
+## [2026.12.06.1396] - Demo story timeline and revision reconciliation (part 1, #4027)
+Demo story timeline and revision reconciliation (part 1, #4027)
+
+- Aligned #3125 review prose (reviews 2112, 2113) from R0 to R1 in captures/demo/tasks/02-story-office.json and #3140 interim review notices (c32, f01) from R0 to R1 in captures/demo/rows/03-after-midnight.json and 05-morning-recap.json.
+- Corrected #3143 provider-queue wait duration from 2h 25m/2h 26m to 10h 25m/10h 26m (17:46 to 04:12) across captures/demo/tasks/03-story-threat.json, captures/demo/rows/04-early-morning.json (d13), and captures/demo/rows/07-advisor-home.json (m02).
+- Aligned #3147 advisor reply (n37) in captures/demo/rows/06-overnight-threads.json with the 23:12 distribution start inside the 22:00-06:00 WAN rate-limit window and normalized smart apostrophes in captures/demo/rows/13-morning-coverage.json (g01).
+- Archived one startup verification capture (synapse-tour-startup.png) from earlier read-only audit #4024.
+
+## [2026.12.06.1395] - Synapse tour: layer follows the viewport inside transformed dialogs
+Synapse tour: layer follows the viewport inside transformed dialogs
+
+The tour layer now measures how far a transformed dialog (the skill and whisper dialogs) shifts fixed elements, and moves the spotlight, step panel and controls back by that amount, so the step panel for the skill step is no longer pushed off the bottom of the screen. The layer spans the viewport and sits in the tooltip layer. The tour controls now carry their screen edge so they move to the top when the highlighted control is at the bottom.
+
+## [2026.12.06.1394] - Synapse tour: tighter pacing and controls that never hide the highlighted control
+Synapse tour: tighter pacing and controls that never hide the highlighted control
+
+Tightened the existing ?tour=1 walkthrough after a full run in headless Chrome. The tour controls move to the top of the screen when the highlighted control sits at the bottom, so the Whisper button is no longer covered. The step panel stays hidden until it is measured, so it never flashes in the wrong place. Actions that follow words the visitor has already read now go ahead after a short pause instead of waiting for the full reading time again, which cuts the handoff steps from 33 seconds to a few. Stacked readings get tight rings that no longer overlap. The terminal example now shows on the context step.
+
+## [2026.12.06.1393] - Synapse tour: spotlight, readable pacing and always-visible controls
+Synapse tour: spotlight, readable pacing and always-visible controls
+
+Rebuilt the Synapse guided tour layer so a first-time visitor sees a professional product tour. The page is dimmed except the real control, which is ringed in its reading colour. Each step shows a callout with what the control is and why it matters, holds long enough to read (dwell scaled by text length and by the Slower and Faster speed), points at the control with a pointer, performs the real click, then shows what changed. The context-window step highlights Context Window, Context, Terminal Movement and Tool Activity in four colours with one-sentence definitions beside a kitty-style terminal example. The identity step does the same for name, project, role and surface. Pause, Back, Next, Slower, Faster and Exit sit in one always-visible control bar with a progress bar and a step counter. The intro dialog now names what Synapse is in plain language. Removed the typewriter reveal that left half sentences on screen. New modules: tourTypes, tourPacing, tourCopy, tourOutline, tourPlacement, useTourAnchors, useTourAutoplay, TourSpotlight, TourTerminal, TourTransport. Rewrote WalkthroughCallout, tourPlayback, GuideText and config/walkthrough.json (why lines, pacing, intro topics, combined reading steps). Tour layer and its config only; the approved Palimpsest and Synapse surfaces are untouched.
+
 ## [2026.12.03.1392] - Added captures/demo/build-served-tasks.mjs, which writes the demo tasks file in the served layout (route, capture, and 19 views with per-project captures, by_status, by_agent_id and by_task_id maps). Served tasks.json is now the demo build. The real thread.json was restored from its backup. Added three read-only helpers: summarize-served, summarize-flat and probe-json.
 Added captures/demo/build-served-tasks.mjs, which writes the demo tasks file in the served layout (route, capture, and 19 views with per-project captures, by_status, by_agent_id and by_task_id maps). Served tasks.json is now the demo build. The real thread.json was restored from its backup. Added three read-only helpers: summarize-served, summarize-flat and probe-json.
 
