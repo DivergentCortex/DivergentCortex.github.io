@@ -46,7 +46,7 @@
       "task": { "id": 3140, "project": "/srv/fleet/it-ops/threat-analysis" },
       "selector": "[aria-label=\"Specification\"]",
       "title": "The task, as the advisor assigns it",
-      "before": "Task #3140 holds the specification the intake wrote from the ticket, its owner and its status. The advisor reads it, takes it and routes it to threat-analysis.",
+      "before": "Task #3140 holds its specification, owner and status. The intake wrote the first version from the ticket, and the text shown is the latest, after the 17:44 split. The advisor reads it, takes it and routes it to threat-analysis.",
       "why": "One task record carries the specification, the owner and every later revision, so each specialist who picks it up starts from the same page."
     },
     {
@@ -103,7 +103,19 @@
       "selector": "section[aria-label=\"Fleet-wide automations\"]",
       "title": "A provider limit holds a launch",
       "before": "Synapse held a launch request because both Gemini seats were already in use, and the advisor queued the mail search instead of starting a third Gemini agent. Settings is where the operator sets the fleet-wide dispatch gates, and Operator configuration holds service access and quota policies.",
-      "why": "The system enforces provider limits, so no person has to remember them. The scenario message at 17:46 records that the request sits at position 1 and is released when a Gemini seat stands down; this demo's Settings page does not list that limit itself."
+      "why": "The system enforces provider limits, so no person has to remember them. The scenario message at 17:46 records that the request sits at position 1 and is released when a Gemini seat stands down; this demo's Settings page does not list that limit itself.",
+      "example": {
+        "window_title": "Dispatch",
+        "tab": "launch request",
+        "note": "Illustrative",
+        "caption": "The 17:46 scenario message records this request. The demo Settings page does not list it.",
+        "lines": [
+          { "kind": "prompt", "text": "> Launch request: security-engineer, provider gemini" },
+          { "kind": "tools", "text": "  Held: gemini seats 2 of 2 in use" },
+          { "kind": "movement", "text": "  Queue position 1" },
+          { "kind": "movement", "text": "  Released when a Gemini seat stands down" }
+        ]
+      }
     },
     {
       "clock": "18:04",
@@ -189,9 +201,24 @@
       "rows": ["23:52"],
       "selector": "[data-walkthrough-target='message-41346']",
       "title": "Behavioral specialists: Doctor and Mentor (illustrative)",
-      "before": "Illustrative scenario: the demo data records no Doctor or Mentor intervention, so this one is told in words. An agent keeps sending work back to review incomplete, with the same clear feedback each time, and the advisor sees the pattern. The highlighted row is a real advisor catch of that kind, powershell-7-expert repeating one status read 37 times with zero edits. Behavioral cases go to Doctor or Mentor.",
+      "before": "Illustrative scenario: the demo data records no Doctor or Mentor intervention, so the record beside this card is a representative one. An agent keeps sending work back to review incomplete, with the same clear feedback each time, and the advisor sees the pattern. The highlighted row is a real advisor catch of that kind, powershell-7-expert repeating one status read 37 times with zero edits. Behavioral cases go to Doctor or Mentor.",
       "why": "Doctor reads the record the agent left behind, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior. Mentor checks the diagnosis against the work the agent should have left and what it actually left. Neither is a gate: whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other. Telling a configuration problem from a model problem is where our evaluation work is heading.",
-      "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The demo data holds no such follow-up, so this part is told in words only. Comparing corrections like these across models is part of our engineering direction."
+      "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The demo data holds no such follow-up, so this part is told in words only. Comparing corrections like these across models is part of our engineering direction.",
+      "example": {
+        "window_title": "Doctor",
+        "tab": "powershell-7-expert",
+        "note": "Illustrative",
+        "caption": "A representative intervention record. The demo data holds no Doctor record, so this one is authored to the story.",
+        "lines": [
+          { "kind": "prompt", "text": "> Case: work returned to review incomplete, same feedback each time" },
+          { "kind": "movement", "text": "  Read: thread, task ledger, tool trace" },
+          { "kind": "tools", "text": "  Finding: one status read repeated 37 times, 0 edits" },
+          { "kind": "movement", "text": "  Cause: instructions say verify first, with no stop condition" },
+          { "kind": "movement", "text": "  Correction: stop after two reads and make the edit" },
+          { "kind": "prompt", "text": "> Mentor checks the diagnosis against the work left behind" },
+          { "kind": "movement", "text": "  Agrees. The next submission shows whether it held." }
+        ]
+      }
     },
     {
       "clock": "00:31",
@@ -233,7 +260,20 @@
       "title": "A second suspicious task, and a research question",
       "before": "At checkpoint 24 of 48 the security engineer flagged WS-FIN-021: an unsigned scheduled task named PrintSyncCheck, in the same folder and naming pattern as the malicious task.",
       "why": "The hash differs and there is no traffic to the external address, but the name is too close to dismiss. Illustrative: the demo data records no research request here. In Synapse a question like this can go out as a research request to a research specialist such as Verity Vulture, who returns sourced evidence.",
-      "after": "The advisor agreed not to contain the machine on a name similarity alone. A new task, #3149, was created from #3141 to confirm what the task is, and the pilot hold already covers WS-FIN-021."
+      "after": "The advisor agreed not to contain the machine on a name similarity alone. A new task, #3149, was created from #3141 to confirm what the task is, and the pilot hold already covers WS-FIN-021.",
+      "example": {
+        "window_title": "Verity Vulture",
+        "tab": "research request",
+        "note": "Illustrative",
+        "caption": "The demo data records no research request here. This shows the shape of one.",
+        "lines": [
+          { "kind": "prompt", "text": "> Question: what is PrintSyncCheck on WS-FIN-021?" },
+          { "kind": "tools", "text": "  Sources: vendor documentation, task naming, file signature" },
+          { "kind": "movement", "text": "  The name resembles OfficeSyncCheck, but the hash differs" },
+          { "kind": "movement", "text": "  No traffic to the external address" },
+          { "kind": "prompt", "text": "> Open: confirm what the task is, with sources" }
+        ]
+      }
     },
     {
       "clock": "02:38",
