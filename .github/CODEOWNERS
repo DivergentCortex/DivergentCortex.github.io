@@ -1,0 +1,7 @@
+# Default repository owner
+* @kizer88
+
+# Security, workflows, and release manifest
+/.github/ @kizer88
+/SECURITY.md @kizer88
+/pages-release/ @kizer88
