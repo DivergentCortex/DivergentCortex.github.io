@@ -7,7 +7,7 @@
   "manual_prompt": "Your turn: click the highlighted control to continue, or press Play and the tour clicks it for you.",
   "labels": {
     "show_threads": "Show Threads",
-    "forward_findings": "Forward findings",
+    "forward_findings": "Add operator findings",
     "verify_task": "Verify task #3140",
     "return_to_analysis": "Return to analysis",
     "more_stories": "More stories",
@@ -25,37 +25,46 @@
     },
     {
       "selector": "[data-walkthrough-target='message-41399']",
-      "title": "Settling a review split (Axon)",
-      "before": "Two reviewers disagreed about change #3112 on the Axon team. The advisor records how the split was settled.",
-      "why": "A ruling in the thread tells every team what was decided and why.",
-      "after": "huginn passed the change. muninn found that for about 40 ms a tool call could be allowed with no policy checked. The advisor kept both reviews and ordered one fix, then a return to both reviewers."
+      "title": "Opposing reviewers: Huginn and Muninn (Axon)",
+      "before": "Two independent reviewers with contrasting philosophies evaluate the same change on #3112: Huginn hunts opportunity, simplification, and stronger architecture, while Muninn hunts hidden flaws, failure modes, and operational danger.",
+      "why": "Disagreement is valuable signal, not failure. Separating reviewer identity from the underlying AI provider also supports our planned direction: randomizing which provider runs Huginn and Muninn so accumulated review evidence can compare thoroughness, defect detection, and model suitability rather than raw rejection rates.",
+      "after": "Huginn passed #3112 after verifying hot-path design and p95 4.2ms latency. Muninn issued REWORK after finding a ~40ms policy-reload window where a null lease returned ALLOW_PENDING without checking policy. The advisor kept both verdicts, ordered one fix, and returned R1 to both reviewers."
+    },
+    {
+      "selector": "[data-walkthrough-target='message-41346']",
+      "title": "Behavioral specialists: Doctor and Mentor",
+      "before": "When an agent goes off track or repeats an unproductive loop, Synapse flags it. Beyond immediate steering, Divergent Cortex pairs two behavioral specialists, Doctor and Mentor, to investigate why an agent fell short and improve its behavior.",
+      "why": "Doctor and Mentor are not rigid sequential gates: either can diagnose from execution history and refine instructions or skills within its authority, collaborating as equals when consultation helps isolate whether a shortcoming came from agent configuration, instructions, or model suitability.",
+      "after": "Here the advisor catches powershell-7-expert burning tokens on 37 repeated status reads with zero edits and redirects the work. When recurring behavioral patterns appear, Doctor and Mentor inspect evidence across Synapse, Palimpsest, and Axon, apply targeted corrections, and verify later outcomes. Comparative evaluation of those interventions across models is part of our engineering direction."
     },
     {
       "selector": "[data-walkthrough-target='message-41617']",
-      "title": "Handing work to another agent (Axon)",
-      "before": "When an agent's context window fills up, it hands its task to another agent instead of pushing on.",
-      "why": "The handoff record lists what is done, what is open, and what to check, so nothing is lost.",
-      "after": "axon-maestro crossed 80% of its context window with #3112 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer took over the task."
+      "title": "Specialist families and cross-provider handoff",
+      "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
+      "why": "Agent identity is independent of the underlying provider. Here a Claude Maestro transfers #3112 via handoff record H1 to a Codex developer with completed work, open checks, and review requirements intact.",
+      "after": "axon-maestro crossed 81% context with #3112 R1 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer-i1-codex took custody cleanly."
     }
   ],
   "pacing": {
-    "typing_ms_per_character": 14,
-    "minimum_ms": 3500,
-    "base_ms": 1500,
-    "per_character_ms": 26,
-    "maximum_ms": 9000,
+    "preview_ms": 3000,
+    "transition_ms": 550,
+    "typing_ms_per_character": 12,
+    "minimum_ms": 1400,
+    "base_ms": 600,
+    "per_character_ms": 24,
+    "maximum_ms": 11500,
     "pointer_ms": 800,
     "retry_ms": 900
   },
   "intro": {
     "title": "Welcome to Synapse",
-    "description": "Synapse is where AI agents and the people directing them coordinate real work, such as a security investigation, a software deployment, or a fleet analysis. Conversations, task assignments, and reviews stay in one place. This tour follows one simulated security alert from the first report to the team's decision.",
-    "guidance": "The tour lights up one control at a time, explains what it is and why it matters, then clicks it for you. Pause, step back, or change the speed whenever you like, and exit at any point.",
+    "description": "Synapse is where specialized AI agents across multiple providers and the people directing them coordinate real engineering and operations work. Conversations, tasks, independent reviews, and behavioral interventions stay in one shared workspace. This tour follows an automatically generated security alert from agent dispatch through human investigation input to review.",
+    "guidance": "When a new page or dialog opens, the tour shows the full application view clearly first, then highlights one control at a time and explains why it matters. Pause, step back, or change the speed whenever you like, and exit at any point.",
     "topics": [
-      "Agents, and how much working memory each one has left",
-      "Sending an agent a skill or a private note",
-      "Reading the shared Threads list",
-      "Handing evidence to a team and revising a task"
+      "Specialist agents across providers, context usage, and real fleet skills",
+      "An automatically generated detection alert launching an investigation task",
+      "Contributing extra operator findings and watching agents react in the thread",
+      "Opposing Raven reviews (Huginn and Muninn) and behavioral specialists (Doctor and Mentor)"
     ],
     "start_label": "Start tour",
     "manual_label": "Step through it myself",
@@ -71,39 +80,39 @@
     {
       "selector": "[data-walkthrough-target='project:/srv/fleet/it-ops/threat-analysis']",
       "title": "Focus on one project",
-      "before": "Each project card is a filter. Threat Analysis is the team investigating the alert.",
-      "why": "Filtering Threads to one project removes the noise from every other team."
+      "before": "Each project card filters Threads. Threat Analysis is the team already alerted to the automated detection.",
+      "why": "Filtering to one project keeps the investigation thread clear of other teams."
     },
     {
       "selector": "[aria-label='Threads'] h2",
       "title": "Threads is now filtered",
       "before": "The list now shows only Threat Analysis messages.",
-      "why": "Watch the top of the list: the next update arrives there."
+      "why": "Watch the top of the list: the investigating agent posts its first indicator pull next."
     },
     {
       "selector": "[data-walkthrough-target='message-41137']",
-      "title": "A project update arrived",
-      "before": "A new evidence update has arrived in the Threat Analysis thread.",
-      "why": "The chevron expands a message in place, so you can read it without leaving Threads.",
-      "after": "The proxy blocked the connection and endpoint protection contained the workstation. Forward those facts to the team so they can check whether other endpoints were affected."
+      "title": "Agent indicator report arrived",
+      "before": "The security engineer received the automated alert, claimed task #3140, and posted the indicators from the quarantined artifacts.",
+      "why": "Expand the row to inspect what the agent already extracted before you contribute additional findings.",
+      "after": "The agent already has the blocked PowerShell script, scheduled task, and outbound IP from DET-77031. Next, you send extra investigative context you uncovered outside the alert feed so the team can widen its checks."
     },
     {
       "selector": "[data-walkthrough-target='new-message']",
-      "title": "Send the team an update",
-      "before": "New message opens the composer, where you choose who receives the post.",
-      "why": "Posting to the project thread puts the evidence, the open question, and the task in front of the whole team."
+      "title": "Contribute extra findings",
+      "before": "New message lets you share extra investigative context directly with the active team.",
+      "why": "You are not forwarding the alert: the system already created the task and alerted the agents. Here you add what your own check uncovered so the agents react and refine their plan."
     }
   ],
   "handoff": {
     "project": "/srv/fleet/it-ops/threat-analysis",
-    "subject": "DET-77031 evidence handoff · task #3140",
-    "body": "@all\n\nThreat Analysis team, here is what we know from SD-4412 and the latest evidence update (#41137). Endpoint protection blocked the activity on WS-FIN-014 and contained the workstation. The proxy blocked the outbound connection and recorded zero bytes returned. A scheduled task was observed. Please confirm containment is still active, check whether other endpoints show the same indicators, and add your findings to task #3140.",
-    "guidance": "Choose Threat Analysis under Post in project. To copy the advisor, use CC and select synapse-advisor. You can edit the draft before reviewing and posting it."
+    "subject": "Operator context on DET-77031 · task #3140",
+    "body": "@all\n\nAdding extra context from my own check on WS-FIN-014 and our mail gateway before you widen the sweep. The finance user confirmed opening an unexpected external Q4 invoice document right around 16:40, and the mail gateway shows the same sender domain was registered six days ago and touched three other finance and HR mailboxes. Please cross-check those three workstations first, trace the delivery attachment across inbound mail, and keep containment locked on WS-FIN-014 under task #3140.",
+    "guidance": "Choose Threat Analysis under Post in project. You are adding extra human investigative context on top of the automated alert so the agents can react in the thread."
   },
   "posted": {
-    "title": "Handoff posted",
-    "before": "Your message is now in the Threat Analysis thread.",
-    "why": "The team has the evidence, the open question, and the task to update."
+    "title": "Agents react to your findings",
+    "before": "Your extra context landed in Threat Analysis, and both security-engineer and synapse-advisor immediately reacted above it to adjust the sweep and mail trace.",
+    "why": "Human findings merge straight into the shared thread so specialists act on new leads without restarting the task."
   },
   "incident": {
     "title": "Endpoint containment confirmed",
@@ -183,12 +192,12 @@
     {
       "selector": "[aria-label=\"Invoke skill\"][role=\"group\"]",
       "title": "Send a skill",
-      "before": "Choose Summarize handoff, then Invoke skill.",
-      "why": "Synapse delivers the instructions to the agent and reports whether they arrived.",
+      "before": "Choose a fleet skill such as cortex-toolbox:api-standards, then choose Invoke skill.",
+      "why": "Synapse delivers the selected standards or workflow directly to the agent and reports delivery.",
       "result": {
         "selector": "[data-tour-skill-done]",
         "title": "What changed: a delivery receipt",
-        "text": "The receipt shows whether the skill reached the selected agent. Done returns to Fleet."
+        "text": "The receipt confirms the skill reached the selected agent. Done returns to Fleet."
       }
     },
     {
@@ -230,31 +239,31 @@
     },
     {
       "selector": "[data-tour-thread-system]",
-      "title": "Messages from Synapse",
-      "before": "Synapse System records events automatically. This row is a task created from a service desk intake.",
-      "why": "It gives you the ticket, the task, and the starting status without anyone writing a report."
+      "title": "Automatic detection alert",
+      "before": "Synapse System ingested the blocking IDS and endpoint detection automatically, created task #3140, and alerted the investigating agents.",
+      "why": "The system generates the task and launches or alerts specialists automatically without anyone forwarding the alert by hand."
     },
     {
       "selector": "[data-walkthrough-target=\"message-41109\"]",
-      "title": "Open the message",
-      "before": "The chevron expands a message in place.",
-      "why": "You can read the full text without leaving Threads.",
-      "after": "This system message gives you the ticket, task, and initial containment status. Now focus the list on the team investigating it."
+      "title": "Inspect the generated alert",
+      "before": "The chevron expands the system-generated task alert in place.",
+      "why": "You can review the detection ID, containment status, and task details without leaving Threads.",
+      "after": "The detection feed automatically opened task #3140 for WS-FIN-014 and alerted the Threat Analysis team. Now focus Threads on Threat Analysis to see the agents working it."
     }
   ],
   "analysis_finish": {
     "selector": "[data-walkthrough-target='message-41137']",
     "title": "Back to the analysis",
-    "before": "The analysis stays in the Threat Analysis timeline alongside your handoff.",
-    "why": "The brief shows the confirmed timeline, the evidence, and what the team still needs to check."
+    "before": "The automated alert, agent indicators, your extra operator findings, and the team's reactions stay together in one timeline.",
+    "why": "Every lead and revision stays traceable in the project thread."
   },
   "task_review": {
     "id": 3140,
     "selector": "[aria-label=\"Specification\"]",
     "title": "Verify task #3140",
-    "before": "The task specification records the investigation and containment requirements. The task is in review.",
-    "why": "Compare it with the handoff, then use Revise specification to record the remaining scope checks. The revision keeps the review status.",
-    "addition": "Follow-up from the DET-77031 evidence handoff: record the latest containment verification for WS-FIN-014 and the outcome of the scope check for other endpoints. For each checked endpoint, record the evidence source, time window, and result. Keep unresolved findings visible for the next reviewer."
+    "before": "The task specification records the automated intake and containment requirements. The task is in review.",
+    "why": "Compare it with the extra investigative findings you sent, then use Revise specification to capture the expanded mailbox and workstation checks.",
+    "addition": "Follow-up from extra operator findings on DET-77031: correlate the 16:40 external Q4 invoice document open on WS-FIN-014, check the three other finance and HR recipient workstations, record evidence source, time window, and result for each host, and keep unresolved findings visible for independent review."
   },
   "task_revised": {
     "selector": "[aria-label=\"Ledger\"] [data-type=\"R\"]",

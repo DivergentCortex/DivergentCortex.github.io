@@ -1,10 +1,62 @@
 [
   {
-    "skill_id": "Summarize handoff",
-    "description": "Prepare a short handoff with the work completed, decisions, open questions, and next owner."
+    "skill_id": "cortex-toolbox:api-standards",
+    "description": "Contract standards for REST and WebSocket endpoints, field naming, response envelopes, completeness fields, and error handling."
   },
   {
-    "skill_id": "Review evidence",
-    "description": "Organize the evidence attached to an assignment and identify gaps for the next reviewer."
+    "skill_id": "cortex-toolbox:frontend-standards",
+    "description": "Foundation component composition, design token usage, accessibility, responsive layout, and frontend data-boundary verification."
+  },
+  {
+    "skill_id": "cortex-toolbox:mcp-standards",
+    "description": "Protocol compliance, tool schemas, discovery, and transport standards for fleet MCP servers."
+  },
+  {
+    "skill_id": "cortex-toolbox:module-standards",
+    "description": "Shared module wiring for logging, paths, configuration, validation, and subprocess execution across projects."
+  },
+  {
+    "skill_id": "cortex-toolbox:anti-slop-code",
+    "description": "Code and prose review discipline eliminating generic boilerplate, filler language, and unrequested configurability."
+  },
+  {
+    "skill_id": "cortex-toolbox:frontend-echarts",
+    "description": "Data visualization standards for ECharts panels, drilldowns, responsive sizing, and accessible tooltips."
+  },
+  {
+    "skill_id": "cortex-toolbox:logging-standards",
+    "description": "Canonical structured logging, causal correlation, severity mapping, and browser-to-server error reporting."
+  },
+  {
+    "skill_id": "cortex-toolbox:database-standards",
+    "description": "Schema migrations, indexing discipline, timestamp handling, and relational integrity rules."
+  },
+  {
+    "skill_id": "cortex-toolbox:versioning-standards",
+    "description": "Changelog slot tracking, manifest version parity, and runtime version reporting."
+  },
+  {
+    "skill_id": "liber-aerie:deep-research",
+    "description": "Multi-hop source investigation and evidence-backed technical synthesis."
+  },
+  {
+    "skill_id": "liber-aerie:web-research",
+    "description": "Primary-source web verification and cited technical lookup."
+  },
+  {
+    "skill_id": "caledon:commit-record-standards",
+    "description": "Commit message formatting, scope discipline, and attributed agent trailer rules."
+  },
+  {
+    "skill_id": "cortex-toolbox:testing-standards",
+    "description": "Deterministic test design, boundary verification, and failure-mode coverage."
+  },
+  {
+    "skill_id": "cortex-toolbox:view-standards",
+    "description": "Three-layer data flow enforcement keeping calculations in SQL views rather than API or UI code."
+  },
+  {
+    "skill_id": "cortex-toolbox:project-synapse",
+    "description": "Shared thread coordination, task specification revisions, work receipts, and handoff discipline."
   }
 ]
