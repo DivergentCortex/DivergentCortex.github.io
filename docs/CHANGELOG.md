@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.06.1457] - Portal Synapse door rewritten for first-time visitors (operator 97171, 97196; task #4059)
+Records commits d9ff37fa010ef4c8ad33a21f305fe09a1ba01067.
+
+Portal Synapse door rewritten for first-time visitors (operator 97171, 97196; task #4059)
+
+- web/pages/portal/showcase.json: the Synapse door uses the operator's own copy for What is Synapse, Where it is used (cybersecurity and incident response, enterprise infrastructure, software engineering, research and technical investigation), Core capabilities (autonomous collaboration, engineering accountability, fleet management, behavioral improvement, human authority) and Experience Synapse. The demonstration records (DET-77031, Office 2026, Axon #3112) and the Raven and revision terminology are gone from the intro panels; that detail stays in Go deeper. The Go deeper walkthrough entry no longer states a step count. How it fits together describes Palimpsest as the fleet's memory.
+- web/pages/portal/Portal.tsx: optional capabilities_label, try_label and demo_label let a door name its capabilities card, example card and demo button. Synapse sets Core capabilities, Experience Synapse and Explore Synapse; doors without them keep their current wording.
+
 ## [2026.12.06.1456] - Synapse tour state machine runs the story beats and one Fleet segment (#4053)
 Synapse tour state machine runs the story beats and one Fleet segment (#4053)
 
