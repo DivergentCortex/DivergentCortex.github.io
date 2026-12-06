@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Button } from '@/core/components/Button'
-import { ContentState } from '@/core/components/ContentState'
 import { Dialog } from '@/core/components/Dialog'
 import { FactWell } from '@/core/components/OverviewModal'
 import { PageHeader } from '@/core/components/PageHeader'
@@ -44,7 +43,7 @@ export function AxonWorkspace() {
           <PageSection title={data.section} onInfo={() => setHelpOpen(true)}
             actions={<RadioGroup label={data.selected_filter_label} options={data.filters} value={outcome} onValueChange={setOutcome} segmented />}>
             {records.length === 0
-              ? <ContentState status="empty" detail={data.strings.empty} />
+              ? <RecessedWell tone="sodium" role="status">{data.strings.empty}</RecessedWell>
               : <ServedTable label={data.section} columns={data.columns} grid={layout} minWidth="56rem"
                   rowKey={index => records[index].id}
                   rows={records.map(record => ({

@@ -73,7 +73,7 @@
   "strings": {
     "open": "Open",
     "details": "Operation record",
-    "empty": "The operation sample has no records for this outcome.",
+    "empty": "Axon data coming soon.",
     "tasks": "Browse Synapse tasks",
     "tasks_href": "/synapse/?open=tasks",
     "not_reported": "Not reported"
