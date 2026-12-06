@@ -26,9 +26,38 @@
           },
           "response": {
             "ok": true,
-            "items": [],
-            "returned": 0,
-            "available": 0,
+            "items": [
+              {
+                "research_id": 41047,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "axon-mcp-developer-i1-codex",
+                "created_by": "axon-mcp-developer-i1-codex",
+                "created_at": "2026-12-02 12:14:36",
+                "source_kind": "thread",
+                "source_path": "bench/policy-gate-24h-baseline.csv",
+                "title": "Axon PolicyGate 24h latency split baseline (#3104)",
+                "summary": "24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).",
+                "body": "Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().\n\n24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):\n- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.\n- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.\n- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).\n- Total PolicyGate.check(): p95 31.0ms.\n\nDecision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.",
+                "revision_count": 1,
+                "task_id": 3104
+              },
+              {
+                "research_id": 41062,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "axon-axon-maestro-i1-claude",
+                "created_by": "axon-axon-maestro-i1-claude",
+                "created_at": "2026-12-02 14:20:52",
+                "source_kind": "thread",
+                "source_path": "docs/design/two-phase-policy.md",
+                "title": "Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)",
+                "summary": "Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.",
+                "body": "Architecture (#41057, #41060, #41062, #41063):\n- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.\n- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).\n\nReview split and R1 hardening (#41387, #41399, #41640):\n- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.\n- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().\n- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.",
+                "revision_count": 2,
+                "task_id": 3108
+              }
+            ],
+            "returned": 2,
+            "available": 2,
             "complete": true,
             "continuation": null,
             "service_version": null
@@ -43,16 +72,18 @@
             "ok": true,
             "items": [
               {
-                "research_id": 41345,
+                "research_id": 41487,
                 "project_path": "/srv/fleet/it-ops/office-2026",
-                "created_by": "synapse-system",
-                "created_at": "2026-12-02 23:51:26",
+                "author_id": "office-2026-sccm-engineer-i1-codex",
+                "created_by": "office-2026-sccm-engineer-i1-codex",
+                "created_at": "2026-12-03 03:14:55",
                 "source_kind": "thread",
-                "source_path": null,
-                "title": "[SYNAPSE] Stall detected on #3125",
-                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+                "source_path": "src/OfficeSecurity.Values.psd1",
+                "title": "Office 2026 internet-origin macro security hardening (#3148)",
+                "summary": "Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.",
+                "body": "Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.\n\nPolicy implementation (#41453, #41487, #41499):\n- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.\n- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.\n\nVerification and review (#41499, #41515, #41516, #41521):\n- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.\n- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.",
                 "revision_count": 1,
-                "task_id": 3125
+                "task_id": 3148
               }
             ],
             "returned": 1,
@@ -69,9 +100,38 @@
           },
           "response": {
             "ok": true,
-            "items": [],
-            "returned": 0,
-            "available": 0,
+            "items": [
+              {
+                "research_id": 41137,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-02 17:39:47",
+                "source_kind": "thread",
+                "source_path": "evidence/3140/WS-FIN-014-triage.zip",
+                "title": "DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)",
+                "summary": "WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.",
+                "body": "Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.\n\nConfirmed indicators (#41137):\n- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).\n- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).\n- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).\n- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.\n\nDelivery and sandbox detonation (#41375, #41405):\n- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).\n- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).\n\nScope and mail purge (#41308, #41316, #41560, #41578):\n- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.\n- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.\n- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).",
+                "revision_count": 2,
+                "task_id": 3140
+              },
+              {
+                "research_id": 41579,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-03 05:44:37",
+                "source_kind": "thread",
+                "source_path": "sweep/vlan-10.40.12.csv",
+                "title": "WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)",
+                "summary": "Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.",
+                "body": "Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.\n\nVerification findings (#41451, #41466, #41579):\n- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).\n- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.\n- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.\n- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).",
+                "revision_count": 1,
+                "task_id": 3149
+              }
+            ],
+            "returned": 2,
+            "available": 2,
             "complete": true,
             "continuation": null,
             "service_version": null
@@ -79,25 +139,147 @@
         }
       ],
       "by_task_id": {
-        "3125": {
+        "3104": {
           "query": {
-            "project_path": "/srv/fleet/it-ops/office-2026",
-            "task_id": 3125
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "task_id": 3104
           },
           "response": {
             "ok": true,
             "items": [
               {
-                "research_id": 41345,
-                "project_path": "/srv/fleet/it-ops/office-2026",
-                "created_by": "synapse-system",
-                "created_at": "2026-12-02 23:51:26",
+                "research_id": 41047,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "axon-mcp-developer-i1-codex",
+                "created_by": "axon-mcp-developer-i1-codex",
+                "created_at": "2026-12-02 12:14:36",
                 "source_kind": "thread",
-                "source_path": null,
-                "title": "[SYNAPSE] Stall detected on #3125",
-                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+                "source_path": "bench/policy-gate-24h-baseline.csv",
+                "title": "Axon PolicyGate 24h latency split baseline (#3104)",
+                "summary": "24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).",
+                "body": "Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().\n\n24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):\n- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.\n- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.\n- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).\n- Total PolicyGate.check(): p95 31.0ms.\n\nDecision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.",
                 "revision_count": 1,
-                "task_id": 3125
+                "task_id": 3104
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        "3108": {
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "task_id": 3108
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41062,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "axon-axon-maestro-i1-claude",
+                "created_by": "axon-axon-maestro-i1-claude",
+                "created_at": "2026-12-02 14:20:52",
+                "source_kind": "thread",
+                "source_path": "docs/design/two-phase-policy.md",
+                "title": "Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)",
+                "summary": "Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.",
+                "body": "Architecture (#41057, #41060, #41062, #41063):\n- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.\n- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).\n\nReview split and R1 hardening (#41387, #41399, #41640):\n- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.\n- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().\n- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.",
+                "revision_count": 2,
+                "task_id": 3108
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        "3140": {
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis",
+            "task_id": 3140
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41137,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-02 17:39:47",
+                "source_kind": "thread",
+                "source_path": "evidence/3140/WS-FIN-014-triage.zip",
+                "title": "DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)",
+                "summary": "WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.",
+                "body": "Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.\n\nConfirmed indicators (#41137):\n- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).\n- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).\n- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).\n- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.\n\nDelivery and sandbox detonation (#41375, #41405):\n- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).\n- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).\n\nScope and mail purge (#41308, #41316, #41560, #41578):\n- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.\n- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.\n- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).",
+                "revision_count": 2,
+                "task_id": 3140
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        "3148": {
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "task_id": 3148
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41487,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "author_id": "office-2026-sccm-engineer-i1-codex",
+                "created_by": "office-2026-sccm-engineer-i1-codex",
+                "created_at": "2026-12-03 03:14:55",
+                "source_kind": "thread",
+                "source_path": "src/OfficeSecurity.Values.psd1",
+                "title": "Office 2026 internet-origin macro security hardening (#3148)",
+                "summary": "Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.",
+                "body": "Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.\n\nPolicy implementation (#41453, #41487, #41499):\n- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.\n- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.\n\nVerification and review (#41499, #41515, #41516, #41521):\n- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.\n- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.",
+                "revision_count": 1,
+                "task_id": 3148
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        "3149": {
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis",
+            "task_id": 3149
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41579,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-03 05:44:37",
+                "source_kind": "thread",
+                "source_path": "sweep/vlan-10.40.12.csv",
+                "title": "WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)",
+                "summary": "Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.",
+                "body": "Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.\n\nVerification findings (#41451, #41466, #41579):\n- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).\n- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.\n- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.\n- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).",
+                "revision_count": 1,
+                "task_id": 3149
               }
             ],
             "returned": 1,
@@ -111,54 +293,485 @@
     },
     "detail": {
       "by_research_id": {
-        "41345": {
+        "41047": {
           "query": {
-            "research_id": 41345,
+            "research_id": 41047,
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "record": {
+              "research_id": 41047,
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "author_id": "axon-mcp-developer-i1-codex",
+              "created_by": "axon-mcp-developer-i1-codex",
+              "created_at": "2026-12-02 12:14:36",
+              "source_kind": "thread",
+              "source_path": "bench/policy-gate-24h-baseline.csv",
+              "title": "Axon PolicyGate 24h latency split baseline (#3104)",
+              "summary": "24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).",
+              "body": "Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().\n\n24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):\n- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.\n- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.\n- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).\n- Total PolicyGate.check(): p95 31.0ms.\n\nDecision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.",
+              "revision_count": 1,
+              "task_id": 3104
+            },
+            "revision": {
+              "revision_id": 41047,
+              "revision_seq": 1,
+              "title": "Axon PolicyGate 24h latency split baseline (#3104)",
+              "summary": "24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).",
+              "body": "Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().\n\n24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):\n- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.\n- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.\n- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).\n- Total PolicyGate.check(): p95 31.0ms.\n\nDecision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.",
+              "author_id": "axon-mcp-developer-i1-codex",
+              "created_at": "2026-12-02 12:14:36"
+            },
+            "citations": [
+              {
+                "citation_id": 410471,
+                "research_id": 41047,
+                "source_kind": "thread_message",
+                "message_id": 41022,
+                "verified": true
+              },
+              {
+                "citation_id": 410472,
+                "research_id": 41047,
+                "source_kind": "thread_message",
+                "message_id": 41025,
+                "verified": true
+              },
+              {
+                "citation_id": 410473,
+                "research_id": 41047,
+                "source_kind": "thread_message",
+                "message_id": 41047,
+                "verified": true
+              },
+              {
+                "citation_id": 410474,
+                "research_id": 41047,
+                "source_kind": "thread_message",
+                "message_id": 41049,
+                "verified": true
+              }
+            ],
+            "associations": [
+              {
+                "association_id": 41047,
+                "research_id": 41047,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "target_kind": "task",
+                "task_id": 3104,
+                "message_id": 41047,
+                "created_by": "axon-mcp-developer-i1-codex",
+                "created_at": "2026-12-02 12:14:36"
+              }
+            ],
+            "history": [
+              {
+                "revision_id": 41047,
+                "revision_seq": 1,
+                "title": "Axon PolicyGate 24h latency split baseline (#3104)",
+                "summary": "24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).",
+                "body": "Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().\n\n24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):\n- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.\n- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.\n- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).\n- Total PolicyGate.check(): p95 31.0ms.\n\nDecision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.",
+                "author_id": "axon-mcp-developer-i1-codex",
+                "created_at": "2026-12-02 12:14:36"
+              }
+            ],
+            "returned_revisions": 1,
+            "available_revisions": 1,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        "41062": {
+          "query": {
+            "research_id": 41062,
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "record": {
+              "research_id": 41062,
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "author_id": "axon-axon-maestro-i1-claude",
+              "created_by": "axon-axon-maestro-i1-claude",
+              "created_at": "2026-12-02 14:20:52",
+              "source_kind": "thread",
+              "source_path": "docs/design/two-phase-policy.md",
+              "title": "Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)",
+              "summary": "Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.",
+              "body": "Architecture (#41057, #41060, #41062, #41063):\n- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.\n- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).\n\nReview split and R1 hardening (#41387, #41399, #41640):\n- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.\n- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().\n- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.",
+              "revision_count": 2,
+              "task_id": 3108
+            },
+            "revision": {
+              "revision_id": 41062,
+              "revision_seq": 2,
+              "title": "Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)",
+              "summary": "Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.",
+              "body": "Architecture (#41057, #41060, #41062, #41063):\n- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.\n- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).\n\nReview split and R1 hardening (#41387, #41399, #41640):\n- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.\n- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().\n- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.",
+              "author_id": "axon-axon-maestro-i1-claude",
+              "created_at": "2026-12-02 14:20:52"
+            },
+            "citations": [
+              {
+                "citation_id": 410621,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41057,
+                "verified": true
+              },
+              {
+                "citation_id": 410622,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41060,
+                "verified": true
+              },
+              {
+                "citation_id": 410623,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41062,
+                "verified": true
+              },
+              {
+                "citation_id": 410624,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41063,
+                "verified": true
+              },
+              {
+                "citation_id": 410625,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41399,
+                "verified": true
+              },
+              {
+                "citation_id": 410626,
+                "research_id": 41062,
+                "source_kind": "thread_message",
+                "message_id": 41640,
+                "verified": true
+              }
+            ],
+            "associations": [
+              {
+                "association_id": 41062,
+                "research_id": 41062,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "target_kind": "task",
+                "task_id": 3108,
+                "message_id": 41062,
+                "created_by": "axon-axon-maestro-i1-claude",
+                "created_at": "2026-12-02 14:20:52"
+              }
+            ],
+            "history": [
+              {
+                "revision_id": 41062,
+                "revision_seq": 2,
+                "title": "Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)",
+                "summary": "Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.",
+                "body": "Architecture (#41057, #41060, #41062, #41063):\n- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.\n- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).\n\nReview split and R1 hardening (#41387, #41399, #41640):\n- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.\n- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().\n- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.",
+                "author_id": "axon-axon-maestro-i1-claude",
+                "created_at": "2026-12-02 14:20:52"
+              }
+            ],
+            "returned_revisions": 1,
+            "available_revisions": 2,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        "41137": {
+          "query": {
+            "research_id": 41137,
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "record": {
+              "research_id": 41137,
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "author_id": "threat-analysis-security-engineer-i1-gemini",
+              "created_by": "threat-analysis-security-engineer-i1-gemini",
+              "created_at": "2026-12-02 17:39:47",
+              "source_kind": "thread",
+              "source_path": "evidence/3140/WS-FIN-014-triage.zip",
+              "title": "DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)",
+              "summary": "WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.",
+              "body": "Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.\n\nConfirmed indicators (#41137):\n- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).\n- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).\n- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).\n- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.\n\nDelivery and sandbox detonation (#41375, #41405):\n- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).\n- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).\n\nScope and mail purge (#41308, #41316, #41560, #41578):\n- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.\n- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.\n- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).",
+              "revision_count": 2,
+              "task_id": 3140
+            },
+            "revision": {
+              "revision_id": 41137,
+              "revision_seq": 2,
+              "title": "DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)",
+              "summary": "WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.",
+              "body": "Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.\n\nConfirmed indicators (#41137):\n- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).\n- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).\n- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).\n- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.\n\nDelivery and sandbox detonation (#41375, #41405):\n- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).\n- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).\n\nScope and mail purge (#41308, #41316, #41560, #41578):\n- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.\n- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.\n- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).",
+              "author_id": "threat-analysis-security-engineer-i1-gemini",
+              "created_at": "2026-12-02 17:39:47"
+            },
+            "citations": [
+              {
+                "citation_id": 411371,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41137,
+                "verified": true
+              },
+              {
+                "citation_id": 411372,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41222,
+                "verified": true
+              },
+              {
+                "citation_id": 411373,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41316,
+                "verified": true
+              },
+              {
+                "citation_id": 411374,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41405,
+                "verified": true
+              },
+              {
+                "citation_id": 411375,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41560,
+                "verified": true
+              },
+              {
+                "citation_id": 411376,
+                "research_id": 41137,
+                "source_kind": "thread_message",
+                "message_id": 41578,
+                "verified": true
+              }
+            ],
+            "associations": [
+              {
+                "association_id": 41137,
+                "research_id": 41137,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "target_kind": "task",
+                "task_id": 3140,
+                "message_id": 41137,
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-02 17:39:47"
+              }
+            ],
+            "history": [
+              {
+                "revision_id": 41137,
+                "revision_seq": 2,
+                "title": "DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)",
+                "summary": "WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.",
+                "body": "Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.\n\nConfirmed indicators (#41137):\n- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).\n- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).\n- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).\n- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.\n\nDelivery and sandbox detonation (#41375, #41405):\n- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).\n- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).\n\nScope and mail purge (#41308, #41316, #41560, #41578):\n- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.\n- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.\n- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-02 17:39:47"
+              }
+            ],
+            "returned_revisions": 1,
+            "available_revisions": 2,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        "41487": {
+          "query": {
+            "research_id": 41487,
             "project_path": "/srv/fleet/it-ops/office-2026"
           },
           "response": {
             "ok": true,
             "record": {
-              "research_id": 41345,
+              "research_id": 41487,
               "project_path": "/srv/fleet/it-ops/office-2026",
-              "created_by": "synapse-system",
-              "created_at": "2026-12-02 23:51:26",
+              "author_id": "office-2026-sccm-engineer-i1-codex",
+              "created_by": "office-2026-sccm-engineer-i1-codex",
+              "created_at": "2026-12-03 03:14:55",
               "source_kind": "thread",
-              "source_path": null,
-              "title": "[SYNAPSE] Stall detected on #3125",
-              "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+              "source_path": "src/OfficeSecurity.Values.psd1",
+              "title": "Office 2026 internet-origin macro security hardening (#3148)",
+              "summary": "Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.",
+              "body": "Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.\n\nPolicy implementation (#41453, #41487, #41499):\n- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.\n- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.\n\nVerification and review (#41499, #41515, #41516, #41521):\n- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.\n- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.",
               "revision_count": 1,
-              "task_id": 3125
+              "task_id": 3148
             },
             "revision": {
-              "revision_id": 41345,
+              "revision_id": 41487,
               "revision_seq": 1,
-              "title": "[SYNAPSE] Stall detected on #3125",
-              "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
-              "author_id": "synapse-system",
-              "created_at": "2026-12-02 23:51:26"
+              "title": "Office 2026 internet-origin macro security hardening (#3148)",
+              "summary": "Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.",
+              "body": "Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.\n\nPolicy implementation (#41453, #41487, #41499):\n- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.\n- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.\n\nVerification and review (#41499, #41515, #41516, #41521):\n- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.\n- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.",
+              "author_id": "office-2026-sccm-engineer-i1-codex",
+              "created_at": "2026-12-03 03:14:55"
             },
-            "citations": [],
+            "citations": [
+              {
+                "citation_id": 414871,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41411,
+                "verified": true
+              },
+              {
+                "citation_id": 414872,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41453,
+                "verified": true
+              },
+              {
+                "citation_id": 414873,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41487,
+                "verified": true
+              },
+              {
+                "citation_id": 414874,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41499,
+                "verified": true
+              },
+              {
+                "citation_id": 414875,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41515,
+                "verified": true
+              },
+              {
+                "citation_id": 414876,
+                "research_id": 41487,
+                "source_kind": "thread_message",
+                "message_id": 41516,
+                "verified": true
+              }
+            ],
             "associations": [
               {
-                "association_id": 41345,
-                "research_id": 41345,
+                "association_id": 41487,
+                "research_id": 41487,
                 "project_path": "/srv/fleet/it-ops/office-2026",
                 "target_kind": "task",
-                "task_id": 3125,
-                "message_id": 41345,
-                "created_by": "synapse-system",
-                "created_at": "2026-12-02 23:51:26"
+                "task_id": 3148,
+                "message_id": 41487,
+                "created_by": "office-2026-sccm-engineer-i1-codex",
+                "created_at": "2026-12-03 03:14:55"
               }
             ],
             "history": [
               {
-                "revision_id": 41345,
+                "revision_id": 41487,
                 "revision_seq": 1,
-                "title": "[SYNAPSE] Stall detected on #3125",
-                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
-                "author_id": "synapse-system",
-                "created_at": "2026-12-02 23:51:26"
+                "title": "Office 2026 internet-origin macro security hardening (#3148)",
+                "summary": "Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.",
+                "body": "Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.\n\nPolicy implementation (#41453, #41487, #41499):\n- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.\n- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.\n\nVerification and review (#41499, #41515, #41516, #41521):\n- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.\n- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.",
+                "author_id": "office-2026-sccm-engineer-i1-codex",
+                "created_at": "2026-12-03 03:14:55"
+              }
+            ],
+            "returned_revisions": 1,
+            "available_revisions": 1,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        "41579": {
+          "query": {
+            "research_id": 41579,
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "record": {
+              "research_id": 41579,
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "author_id": "threat-analysis-security-engineer-i1-gemini",
+              "created_by": "threat-analysis-security-engineer-i1-gemini",
+              "created_at": "2026-12-03 05:44:37",
+              "source_kind": "thread",
+              "source_path": "sweep/vlan-10.40.12.csv",
+              "title": "WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)",
+              "summary": "Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.",
+              "body": "Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.\n\nVerification findings (#41451, #41466, #41579):\n- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).\n- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.\n- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.\n- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).",
+              "revision_count": 1,
+              "task_id": 3149
+            },
+            "revision": {
+              "revision_id": 41579,
+              "revision_seq": 1,
+              "title": "WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)",
+              "summary": "Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.",
+              "body": "Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.\n\nVerification findings (#41451, #41466, #41579):\n- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).\n- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.\n- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.\n- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).",
+              "author_id": "threat-analysis-security-engineer-i1-gemini",
+              "created_at": "2026-12-03 05:44:37"
+            },
+            "citations": [
+              {
+                "citation_id": 415791,
+                "research_id": 41579,
+                "source_kind": "thread_message",
+                "message_id": 41435,
+                "verified": true
+              },
+              {
+                "citation_id": 415792,
+                "research_id": 41579,
+                "source_kind": "thread_message",
+                "message_id": 41451,
+                "verified": true
+              },
+              {
+                "citation_id": 415793,
+                "research_id": 41579,
+                "source_kind": "thread_message",
+                "message_id": 41466,
+                "verified": true
+              },
+              {
+                "citation_id": 415794,
+                "research_id": 41579,
+                "source_kind": "thread_message",
+                "message_id": 41579,
+                "verified": true
+              }
+            ],
+            "associations": [
+              {
+                "association_id": 41579,
+                "research_id": 41579,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "target_kind": "task",
+                "task_id": 3149,
+                "message_id": 41579,
+                "created_by": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-03 05:44:37"
+              }
+            ],
+            "history": [
+              {
+                "revision_id": 41579,
+                "revision_seq": 1,
+                "title": "WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)",
+                "summary": "Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.",
+                "body": "Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.\n\nVerification findings (#41451, #41466, #41579):\n- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).\n- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.\n- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.\n- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).",
+                "author_id": "threat-analysis-security-engineer-i1-gemini",
+                "created_at": "2026-12-03 05:44:37"
               }
             ],
             "returned_revisions": 1,

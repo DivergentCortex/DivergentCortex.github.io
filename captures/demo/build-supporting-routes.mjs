@@ -354,10 +354,85 @@ function fleetResponse(project, name) {
       }
     case 'services':
       return { services: [
-        { id: 'synapse-coordinator', name: 'Synapse coordinator', status: 'running', transport: null, memory_mb: null },
-        { id: 'terminal-watcher', name: 'Terminal watcher', status: 'running', transport: null, memory_mb: null },
-        { id: 'review-dispatch', name: 'Review dispatch', status: 'running', transport: null, memory_mb: null },
+        { id: 'synapse-coordinator', name: 'Synapse coordinator', status: 'running', transport: 'http+sse', memory_mb: 142 },
+        { id: 'terminal-watcher', name: 'Terminal watcher', status: 'running', transport: 'tmux-poll', memory_mb: 48 },
+        { id: 'review-dispatch', name: 'Review dispatch', status: 'running', transport: 'pg-notify', memory_mb: 64 },
       ] }
+    case 'daemon-status':
+      return { running: true, pids: [41012], log_path: '/var/log/synapse/synapse-demo.log' }
+    case 'approval-alerts': {
+      const officePath = '/srv/fleet/it-ops/office-2026'
+      const include = project === null || project === home || project === officePath
+      const items = include ? [{
+        alert_id: 41122,
+        task_id: 3126,
+        project_path: officePath,
+        title: "Pilot deployment of Office 2026 to collection 'Office 2026 - Pilot'",
+        status: 'awaiting_operator',
+        requested_by: advisor,
+        requested_at: end,
+        ref_thread_message_id: 41650,
+        hold_message_id: 41122,
+        summary: '31 of 48 VLAN workstations checked (29 clean; 6 pilot machines on VLAN: 3 clean, WS-FIN-021 pending #3149 review, WS-HR-002 unchecked, WS-HR-007 offline). Awaiting operator decision: release pilot to cleared machines now or wait for full sweep.',
+      }] : []
+      return { items, returned: items.length, available: items.length, complete: true, continuation: null }
+    }
+    case 'file-locks': {
+      const officePath = '/srv/fleet/it-ops/office-2026'
+      const include = project === null || project === home || project === officePath
+      const items = include ? [{
+        lock_id: 41168,
+        task_id: 3121,
+        queued_task_id: 3125,
+        project_path: officePath,
+        file_path: 'src/Detect-Office2026.ps1',
+        holder_id: 'office-2026-sccm-engineer-i1-codex',
+        queued_requester_id: 'office-2026-powershell-7-expert-i1-gemini',
+        status: 'released',
+        acquired_at: '2026-12-02 18:01:27',
+        denied_at: '2026-12-02 18:14:03',
+        released_at: '2026-12-02 18:38:14',
+        granted_to_queued_at: '2026-12-02 18:38:16',
+        lease_seconds: 1800,
+        ref_thread_message_id: 41168,
+        release_message_id: 41178,
+        summary: 'Lock on src/Detect-Office2026.ps1 held by sccm-engineer for #3121 (-Quiet switch, a91f3d0); request by powershell-7-expert (#3125) queued at 18:14 (#41168) and granted on release at 18:38 (#41178).',
+      }] : []
+      return { items, count: items.length }
+    }
+    case 'token-burn': {
+      const officePath = '/srv/fleet/it-ops/office-2026'
+      const include = project === null || project === home || project === officePath
+      const episodes = include ? [{
+        episode_id: 41345,
+        task_id: 3125,
+        project_path: officePath,
+        agent_id: 'office-2026-powershell-7-expert-i1-gemini',
+        status: 'resolved',
+        severity: 'warning',
+        tokens_burned: 1180000,
+        window_minutes: 20,
+        started_at: '2026-12-02 23:31:00',
+        detected_at: '2026-12-02 23:51:26',
+        resolved_at: '2026-12-03 00:04:18',
+        ref_thread_message_id: 41345,
+        advisor_message_id: 41346,
+        summary: '1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354).',
+      }] : []
+      return {
+        activated: true,
+        alerts: episodes,
+        legacy_presentations: [],
+        attention_alerts: [],
+        dashboard_alerts: episodes,
+        dashboard_legacy_presentations: [],
+        episodes,
+        dashboard_episodes: episodes,
+        panel_summary: include
+          ? { state: 'resolved', label: '1 resolved episode', episode_count: 1 }
+          : { state: 'clear', label: 'No active episodes', episode_count: 0 },
+      }
+    }
     case 'health':
       return { server_time: end, projects: projects.length, agents: onlineSeats.length, tasks: [...taskLists.values()].flat().length,
         thread_messages: messages.length, health_status: { overall: 'healthy' } }
@@ -438,32 +513,108 @@ function advisorResponse(project, name) {
   }
 }
 
+// Authored session metadata for the 7 story sessions (derived strictly from stand-down and recap thread rows).
+const sessionMeta = {
+  12: {
+    status: 'active', phase: 'consensus', is_paused: false,
+    proposal_to: 'synapse-operator', proposal_by: advisor, proposal_at: end,
+    recap_handoff_count: 1, recap_phase_at_close: null, closed_at: null,
+    recap_summary: 'Overnight fleet coordination across Threat (#3140/#3141/#3143/#3149), Office 2026 (#3118-#3129/#3147/#3148) and Axon (#3104/#3108/#3112/#3113). Provider cap held across the 7-seat roster; 2 seats stood down overnight; awaiting operator decision on #3126 pilot release (#41650).',
+  },
+  14: {
+    status: 'closed', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 1, recap_phase_at_close: 'consensus', closed_at: '2026-12-03 06:55:20',
+    recap_summary: 'Completed #3108 rev 2 design and #3112 R0/R1 PolicyGate implementation (p95 31.0ms to 4.4ms; closed reload fail-open). Crossed 81% context at 06:38, recorded Handoff H1 (#41613) to axon-mcp-developer-i1-codex, and stood down at 06:55:20 (#41633).',
+  },
+  15: {
+    status: 'active', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 1, recap_phase_at_close: null, closed_at: null,
+    recap_summary: 'Completed #3104 24h latency sample (418,212 calls) and #3113 failure-mode test suite (46/46). Accepted Handoff H1 on #3112 R1 at 06:52 (#41625), verified 2,000 calls/s harness (p95 4.4ms, 0 ALLOW_PENDING), and submitted R1 to huginn and muninn at 07:09 (#41643).',
+  },
+  16: {
+    status: 'active', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 0, recap_phase_at_close: null, closed_at: null,
+    recap_summary: 'Shipped #3120 detection/install, #3121 uninstall (fixed exit code 3010 in R1), #3129 collections, and #3148 internet macro blocking (29/29 Pester). Distributing final branch DP on #3147 and staged unlinked exclude collection for #3126 pilot decision (#41649).',
+  },
+  17: {
+    status: 'closed', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 0, recap_phase_at_close: 'consensus', closed_at: '2026-12-03 04:08:14',
+    recap_summary: 'Shipped #3118/#3119 config/content layout, shared Resolve-SetupExitCode helper, and reduced #3125 (11 healthy DPs validated, branch lab install, prestage fallback) after midnight split (#41354). Stood down at 04:08:14 (#41532), freeing Gemini slot for #3143.',
+  },
+  18: {
+    status: 'active', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 0, recap_phase_at_close: null, closed_at: null,
+    recap_summary: 'Confirmed WS-FIN-014 containment (#3140, DET-77031), detonated Q4_Invoice_Adjustments.docm in sandbox, swept 31/48 VLAN hosts (#3141: 29 clean, WS-FIN-021 second look #3149 in review, WS-HR-007 offline), and submitted #3140 interim finding to huginn (#41618).',
+  },
+  21: {
+    status: 'closed', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 0, recap_phase_at_close: 'consensus', closed_at: '2026-12-03 05:04:20',
+    recap_summary: 'Released from Gemini cap queue at 04:12 (#41537) for #3143 mail search. Located 4 deliveries, verified 3 unopened, purged 3 copies (job 7781), blocked invoice-portal-billing.example, folded addendum into #3140, and closed session 21 at 05:04 (#41567).',
+  },
+}
+const activeSessionByProject = {
+  '/srv/fleet/cortex-plugins/myelindrite': 12,
+  '/srv/fleet/cortex-mcp/axon': 15,
+  '/srv/fleet/it-ops/office-2026': 16,
+  '/srv/fleet/it-ops/threat-analysis': 18,
+}
+const rosterById = new Map(roster.map(seat => [seat.agent_id, seat]))
+
 const groupedSessions = Map.groupBy(messages.filter(row => row.session_id != null), row => row.session_id)
 const sessionDetails = {}, sessionRecaps = {}, sessionAgents = {}
+const sessionSummaryById = new Map()
 const sessionLists = new Map(projects.map(row => [row.project_path, []]))
 for (const [session_id, rows] of groupedSessions) {
-  const first = rows[0]
+  const newest = rows[0]
+  const oldest = rows.at(-1)
+  const meta = sessionMeta[session_id] ?? {
+    status: 'active', phase: 'consensus', is_paused: false,
+    proposal_to: null, proposal_by: null, proposal_at: null,
+    recap_handoff_count: 0, recap_phase_at_close: null, closed_at: null, recap_summary: null,
+  }
   const projectPaths = new Set(rows.map(row => row.project_path))
   const summary = {
-    session_id, project_path: first.project_path, created_at: first.created_at, label: first.topic,
-    status: null, phase: null, proposal_to: null, proposal_by: null, proposal_at: null,
-    proposal_votes_json: null, proposal_escalated: null, recap_summary: null, recap_json: null,
-    superseded_at: null, superseded_by: null, prior_phase: null, is_paused: null,
+    session_id, project_path: newest.project_path, created_at: oldest.created_at, label: newest.topic,
+    status: meta.status, phase: meta.phase, proposal_to: meta.proposal_to, proposal_by: meta.proposal_by,
+    proposal_at: meta.proposal_at, proposal_votes_json: null, proposal_escalated: false,
+    recap_summary: meta.recap_summary, recap_json: null,
+    superseded_at: null, superseded_by: null, prior_phase: null, is_paused: meta.is_paused,
     proposal_round_id: null, proposal_eligible_ids: null, recap_thread_count: rows.length,
-    recap_handoff_count: null, recap_phase_at_close: null,
+    recap_handoff_count: meta.recap_handoff_count, recap_phase_at_close: meta.recap_phase_at_close,
   }
+  sessionSummaryById.set(session_id, summary)
   for (const project of projectPaths) sessionLists.get(project)?.push(summary)
   const query = { session_id }
   sessionDetails[session_id] = { query, response: { ok: true, session: summary, service_version: null } }
-  sessionRecaps[session_id] = { query, response: { ok: true, recap: null, service_version: null } }
+  sessionRecaps[session_id] = { query, response: {
+    ok: true,
+    recap: meta.recap_summary ? {
+      session_id, summary: meta.recap_summary, thread_count: rows.length,
+      handoff_count: meta.recap_handoff_count, phase_at_close: meta.recap_phase_at_close,
+      generated_at: newest.created_at,
+    } : null,
+    service_version: null,
+  } }
   const bySender = new Map(rows.filter(row => row.sender_id !== 'synapse-operator' && row.sender_id !== 'synapse-system').map(row => [row.sender_id, row]))
   sessionAgents[session_id] = { query, response: {
-    ok: true, service_version: null, agents: [...bySender.values()].map(row => ({
-      agent_id: row.sender_id, display_name: row.sender_display_name, role: row.sender_role,
-      model_provider: row.sender_model_provider, last_seen_at: row.created_at, status: null,
-      transport: null, tmux_session: null, joined_at: null, left_at: null,
-      role_at_join: null, enrollment_source: null, enrolled_by: null,
-    })),
+    ok: true, service_version: null, agents: [...bySender.values()].map(row => {
+      const seat = rosterById.get(row.sender_id)
+      const isOnline = onlineSet.has(row.sender_id) && meta.status === 'active'
+      return {
+        agent_id: row.sender_id, display_name: row.sender_display_name, role: row.sender_role,
+        model_provider: row.sender_model_provider, last_seen_at: row.created_at,
+        status: isOnline ? 'online' : 'offline', transport: 'mcp',
+        tmux_session: seat?.tmux_session ?? null, joined_at: oldest.created_at,
+        left_at: meta.closed_at, role_at_join: row.sender_role,
+        enrollment_source: 'launcher', enrolled_by: advisor,
+      }
+    }),
   } }
 }
 
@@ -475,15 +626,150 @@ function sessionResponse(project, name) {
   if (name === 'summary') {
     const decisions = resolutions.filter(row => row.project_path === project)
     const tasks_shipped = (taskLists.get(project) ?? []).filter(row => row.status === 'resolved' && isRecent(row.completed_at))
+    const handoffs = project === home || project === '/srv/fleet/cortex-mcp/axon' ? 1 : 0
     return { project_path: project, decisions, tasks_shipped,
-      counts: { decisions: decisions.length, handoffs: 0, tasks_shipped: tasks_shipped.length } }
+      counts: { decisions: decisions.length, handoffs, tasks_shipped: tasks_shipped.length } }
   }
   return {}
 }
 
-const researchRows = messages.filter(row => row.kind === 'problem_brief').map(row => ({
-  research_id: row.message_id, project_path: row.project_path, created_by: row.sender_id, created_at: row.created_at,
-  source_kind: 'thread', source_path: null, title: row.topic, body: row.body, revision_count: 1, task_id: row.ref_task_id,
+// Story-sourced research dossiers for real-work projects (threat-analysis, axon, office-2026).
+// Per Operator 96319 and Advisor DM 131009, myelindrite carries no self-work research dossier.
+const authoredDossiers = [
+  {
+    research_id: 41137,
+    project_path: '/srv/fleet/it-ops/threat-analysis',
+    task_id: 3140,
+    author_id: 'threat-analysis-security-engineer-i1-gemini',
+    created_at: '2026-12-02 17:39:47',
+    revision_count: 2,
+    source_path: 'evidence/3140/WS-FIN-014-triage.zip',
+    title: 'DET-77031 / SD-4412 malware containment and delivery analysis (WS-FIN-014)',
+    summary: 'WS-FIN-014 contained at 16:44 after emailed macro Q4_Invoice_Adjustments.docm dropped syncsvc.ps1 and registered \\UpdaterTasks\\OfficeSyncCheck; stage-2 download from 198.51.100.44:8443 blocked with 0 bytes returned; 3 other mailbox copies purged unopened (#3143); no evidence of spread across 31/48 checked VLAN machines.',
+    body: [
+      'Incident: Service desk ticket SD-4412 (merged with duplicate SD-4419 / #3146), detection DET-77031 on WS-FIN-014.',
+      '',
+      'Confirmed indicators (#41137):',
+      '- File: C:\\Users\\Public\\Libraries\\syncsvc.ps1 (SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64).',
+      '- Scheduled task: \\UpdaterTasks\\OfficeSyncCheck (unsigned action, every 30 min as logged-on user, registered 16:41:52).',
+      '- Command line: powershell.exe -NoP -W Hidden -EncodedCommand ... (decodes to download https://198.51.100.44:8443/s/upd.bin to %TEMP%\\upd.bin and run via rundll32).',
+      '- External host: 198.51.100.44:8443 (literal IP, no reverse DNS). First run killed at 16:42:03; host network-contained at 16:44.',
+      '',
+      'Delivery and sandbox detonation (#41375, #41405):',
+      '- Received 16:38:20 from accounts@invoice-portal-billing.example (domain registered 6 days prior), attachment Q4_Invoice_Adjustments.docm (184 KB, SHA-256 b91d27e4f0c3a85e16d9472fa0b3c58e21d7604f9a3e5bc18d02f7a6e4c19b35).',
+      '- Isolated sandbox detonation confirmed AutoOpen VBA macro runs only on Enable Content click and drops byte-identical syncsvc.ps1; stage-2 upd.bin never arrived because proxy and perimeter firewall blocked 198.51.100.44 with 0 bytes returned (#41222, #41254).',
+      '',
+      'Scope and mail purge (#41308, #41316, #41560, #41578):',
+      '- WS-FIN-014 user holds no local or domain admin rights; 0 remote 4624/4625 logons from WS-FIN-014; file server FS-02 and print server PRN-01 verified clean.',
+      '- Mail search (#3143) found 4 deliveries (WS-FIN-014, WS-FIN-004, WS-FIN-019, WS-HR-003); 3 other copies never opened, purged via job 7781, sender domain blocked at gateway.',
+      '- VLAN 10.40.12.0/23 sweep (#3141) at 07:12: 31/48 checked (29 clean, WS-FIN-021 benign pending #3149 review, WS-HR-007 offline with SWEEP-3141-ON-CHECKIN armed), 16 powered off overnight, WS-FIN-014 contained. Interim finding under huginn review 2117 (#41618).',
+    ].join('\n'),
+    citations: [41137, 41222, 41316, 41405, 41560, 41578],
+  },
+  {
+    research_id: 41579,
+    project_path: '/srv/fleet/it-ops/threat-analysis',
+    task_id: 3149,
+    author_id: 'threat-analysis-security-engineer-i1-gemini',
+    created_at: '2026-12-03 05:44:37',
+    revision_count: 1,
+    source_path: 'sweep/vlan-10.40.12.csv',
+    title: 'WS-FIN-021 second-look confirmation: PrintSyncCheck scheduled task (#3149)',
+    summary: 'Unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck on pilot host WS-FIN-021 confirmed as legitimate PrintBridge Spooler Helper 4.2.1 deployed 2025-10-02 across 37 hosts matching label-driver inventory 1:1; proposed clean pending huginn review.',
+    body: [
+      'Trigger (#41435): During the 02:00 patch window sweep, pilot machine WS-FIN-021 returned unsigned scheduled task \\UpdaterTasks\\PrintSyncCheck launching C:\\Program Files\\PrintBridge\\spool_helper.exe.',
+      '',
+      'Verification findings (#41451, #41466, #41579):',
+      '- Binary and installer: PrintBridge Spooler Helper 4.2.1; signed vendor installer deployed PrintBridge Label Driver 4.2 on 2025-10-02 09:14 by the software deployment service account (14 months prior to DET-77031).',
+      '- Fleet prevalence: Identical task and binary hash present on 37 machines across 4 subnets, matching PrintBridge Label Driver software inventory 1:1 with zero occurrences on machines without the driver.',
+      '- Runtime behavior: Network connections strictly to print server PRN-01, no child processes beyond spoolsv.exe interaction, last 30 runs exited 0.',
+      '- Comparison against DET-77031: Different binary, different hash, different author, registered 14 months earlier; folder \\UpdaterTasks\\ is shared by four legitimate vendor updaters on the host. Submitted to huginn review behind #3140 (#41580).',
+    ].join('\n'),
+    citations: [41435, 41451, 41466, 41579],
+  },
+  {
+    research_id: 41047,
+    project_path: '/srv/fleet/cortex-mcp/axon',
+    task_id: 3104,
+    author_id: 'axon-mcp-developer-i1-codex',
+    created_at: '2026-12-02 12:14:36',
+    revision_count: 1,
+    source_path: 'bench/policy-gate-24h-baseline.csv',
+    title: 'Axon PolicyGate 24h latency split baseline (#3104)',
+    summary: '24h sample of 418,212 tool calls (peak 42 calls/s at 10:40): total PolicyGate.check() p95 31.0ms, driven 95% by synchronous audit write (p95 29.6ms, p99 55.0ms) vs in-memory evaluation (p50 0.4ms, p95 1.9ms, p99 4.1ms).',
+    body: [
+      'Instrumentation (#41025): Added axon_policy_eval_seconds, axon_policy_audit_write_seconds (0.5ms to 250ms buckets), and axon_policy_decisions_total around PolicyGate.check().',
+      '',
+      '24-hour measurement window (12:10 Dec 1 to 12:10 Dec 2, #41047):',
+      '- Volume: 418,212 tool calls, peak 42 calls/s at 10:40.',
+      '- Policy evaluation half: p50 0.4ms, p95 1.9ms, p99 4.1ms.',
+      '- Audit write half: p50 5.8ms, p95 29.6ms, p99 55.0ms (95% of total gate p95).',
+      '- Total PolicyGate.check(): p95 31.0ms.',
+      '',
+      'Decision baseline (#41049): Advisor resolved #3104 on the sample result and set the acceptance bar for #3108/#3112 at gate p95 under 5ms at peak load with zero durability loss for mutations.',
+    ].join('\n'),
+    citations: [41022, 41025, 41047, 41049],
+  },
+  {
+    research_id: 41062,
+    project_path: '/srv/fleet/cortex-mcp/axon',
+    task_id: 3108,
+    author_id: 'axon-axon-maestro-i1-claude',
+    created_at: '2026-12-02 14:20:52',
+    revision_count: 2,
+    source_path: 'docs/design/two-phase-policy.md',
+    title: 'Two-phase policy evaluation architecture and failure-mode design (#3108 rev 2)',
+    summary: 'Accepted rev 2 design separating lock-free PolicySnapshot evaluation (generation-checked lease with STALE_LEASE retry) from an async 4096-slot bounded audit journal (2s back-pressure ceiling, mutation wait on fsync); R1 closed PolicyStore.reload() fail-open window.',
+    body: [
+      'Architecture (#41057, #41060, #41062, #41063):',
+      '- Phase 1 (hot path): evaluate(call, leaseGeneration) reads an immutable PolicySnapshot keyed by lease.generation with zero I/O or await; generation mismatch returns STALE_LEASE and retries once before failing closed.',
+      '- Phase 2 (durability): Bounded 4096-slot audit journal (~90s headroom at 42 calls/s, ~6 MB memory) flushes asynchronously; mutations await journal fsync before executing; ring-full applies a 2s back-pressure ceiling before returning PolicyDenied(journal_backpressure).',
+      '',
+      'Review split and R1 hardening (#41387, #41399, #41640):',
+      '- R0 achieved p95 4.2ms (huginn PASS 2107), but muninn REWORK 2108 caught a ~40ms fail-open window where PolicyStore.reload() cleared activeLease before loading the replacement and returned ALLOW_PENDING.',
+      '- R1 swapped activeLease with one assignment after validation, made null/expired leases fail closed (ALLOW_PENDING restricted to explicit bootstrapping cleared in finally), and ordered PolicyStore.init() ahead of transport.listen().',
+      '- R1 load harness on e5c81fa (2,000 calls/s, 1s reloads, 60s): p95 4.4ms, p99 9.1ms, 0 calls without evaluated lease, 0 ALLOW_PENDING after bootstrap, 1,907 STALE_LEASE retries, suite 46/46.',
+    ].join('\n'),
+    citations: [41057, 41060, 41062, 41063, 41399, 41640],
+  },
+  {
+    research_id: 41487,
+    project_path: '/srv/fleet/it-ops/office-2026',
+    task_id: 3148,
+    author_id: 'office-2026-sccm-engineer-i1-codex',
+    created_at: '2026-12-03 03:14:55',
+    revision_count: 1,
+    source_path: 'src/OfficeSecurity.Values.psd1',
+    title: 'Office 2026 internet-origin macro security hardening (#3148)',
+    summary: 'Machine-policy registry hardening (12 values across Word, Excel and PowerPoint in OfficeSecurity.Values.psd1) blocking internet-origin macros without notification after WS-FIN-014 .docm detonation; tested live against Q4_Invoice_Adjustments.docm on LAB-W11-02.',
+    body: [
+      'Cross-team trigger (#41411, #41415): After threat-analysis confirmed WS-FIN-014 was infected via Q4_Invoice_Adjustments.docm AutoOpen macro, #3148 closed the gap in the Office 2026 SCCM package before pilot release.',
+      '',
+      'Policy implementation (#41453, #41487, #41499):',
+      '- Value table src/OfficeSecurity.Values.psd1 writes 12 machine-policy registry values (4 per app for Word, Excel and PowerPoint) under HKLM:\\SOFTWARE\\Policies\\Office\\16.0\\<app>\\Security via Configure-OfficeSecurity.ps1 after Resolve-SetupExitCode returns 0 or 3010.',
+      '- Enforces BlockContentExecutionFromInternet=1, VBA warnings disable-without-notification for internet files, AllowTrustedLocationsOnTheNetwork=0, and removal of user-writable local trusted locations.',
+      '',
+      'Verification and review (#41499, #41515, #41516, #41521):',
+      '- Tested on isolated LAB-W11-02 against live Q4_Invoice_Adjustments.docm (both direct and copied onto \\\\FS-02\\finance\\templates): no Enable Content button shown and zero child processes started by WINWORD.EXE; Pester 29/29.',
+      '- Passed both huginn (2114) and muninn (2115); policy values are intentionally retained across uninstall so a future reinstall cannot reopen macro exposure.',
+    ].join('\n'),
+    citations: [41411, 41453, 41487, 41499, 41515, 41516],
+  },
+]
+
+const researchRows = authoredDossiers.map(d => ({
+  research_id: d.research_id,
+  project_path: d.project_path,
+  author_id: d.author_id,
+  created_by: d.author_id,
+  created_at: d.created_at,
+  source_kind: 'thread',
+  source_path: d.source_path,
+  title: d.title,
+  summary: d.summary,
+  body: d.body,
+  revision_count: d.revision_count,
+  task_id: d.task_id,
 }))
 function researchResults(items) {
   return { ok: true, items, returned: items.length, available: items.length, complete: true,
@@ -491,21 +777,76 @@ function researchResults(items) {
 }
 const researchDetails = {}
 const researchByTask = {}
-for (const record of researchRows) {
-  const { research_id, project_path, task_id, created_by, created_at, title, body } = record
-  const revision = { revision_id: research_id, revision_seq: 1, title, body, author_id: created_by, created_at }
+for (const dossier of authoredDossiers) {
+  const record = researchRows.find(r => r.research_id === dossier.research_id)
+  const { research_id, project_path, task_id, author_id, created_at, title, summary, body, revision_count } = record
+  const revision = { revision_id: research_id, revision_seq: revision_count, title, summary, body, author_id, created_at }
+  const citations = dossier.citations.map((message_id, index) => ({
+    citation_id: research_id * 10 + index + 1,
+    research_id,
+    source_kind: 'thread_message',
+    message_id,
+    verified: true,
+  }))
   const associations = task_id == null ? [] : [{
     association_id: research_id, research_id, project_path, target_kind: 'task',
-    task_id, message_id: research_id, created_by, created_at,
+    task_id, message_id: research_id, created_by: author_id, created_at,
   }]
   researchDetails[research_id] = { query: { research_id, project_path }, response: {
-    ok: true, record, revision, citations: [], associations, history: [revision],
-    returned_revisions: 1, available_revisions: 1, complete: true, service_version: null,
+    ok: true, record, revision, citations, associations, history: [revision],
+    returned_revisions: 1, available_revisions: revision_count, complete: true, service_version: null,
   } }
   if (task_id != null) {
     const items = researchRows.filter(other => other.task_id === task_id)
     researchByTask[task_id] = { query: { project_path, task_id }, response: researchResults(items) }
   }
+}
+
+// Illustrative telemetry readings consistent with the 5-online / 7-seat demo fleet (marked illustrative: true).
+const telemetryViews = {
+  postgres: {
+    query: {},
+    response: {
+      ok: true,
+      telemetry: {
+        connection_model: 'pooled (psycopg3)',
+        database_name: 'synapse_demo',
+        max_connections: 100,
+        total_connections: 14,
+        active_queries: 2,
+        idle_connections: 12,
+        waiting_connections: 0,
+        saturation_percent: 14,
+      },
+    },
+  },
+  'event-bus': {
+    query: {},
+    response: {
+      ok: true,
+      telemetry: {
+        notification_queue_saturation_percent: 3,
+        listener_connections: 6,
+        delivery_latency_ms: null,
+        delivery_latency_available: false,
+        delivery_latency_status: 'Delivery latency is not measured in the demo.',
+      },
+    },
+  },
+  modules: {
+    query: {},
+    response: {
+      ok: true,
+      module_health: {
+        process_start_time: '2026-12-01 08:55:00',
+        total_modules_tracked: 12,
+        diverged_count: 0,
+        diverged_modules: [],
+        modules: {},
+        affected_runtimes_summary: [],
+      },
+    },
+  },
 }
 
 const viewBodies = {
@@ -520,9 +861,10 @@ const viewBodies = {
     detail: { by_session_id: sessionDetails },
     recap: { by_session_id: sessionRecaps },
     agents: { by_session_id: sessionAgents },
-    active: { by_project_path: Object.fromEntries(projects.map(({ project_path }) => [
-      project_path, { query: { project_path }, response: { ok: true, session: null, service_version: null } },
-    ])) },
+    active: { by_project_path: Object.fromEntries(projects.map(({ project_path }) => {
+      const sid = activeSessionByProject[project_path]
+      return [project_path, { query: { project_path }, response: { ok: true, session: sessionSummaryById.get(sid) ?? null, service_version: null } }]
+    })) },
   }),
   research: routeViews('research', project => researchResults(researchRows.filter(row => row.project_path === project)), {
     search: { by_task_id: researchByTask },
@@ -530,7 +872,7 @@ const viewBodies = {
   }),
 }
 
-for (const view of ['summary', 'health', 'services', 'terminal-panes', 'terminal-inventory', 'terminal-frames']) {
+for (const view of ['summary', 'health', 'services', 'daemon-status', 'approval-alerts', 'file-locks', 'token-burn', 'terminal-panes', 'terminal-inventory', 'terminal-frames']) {
   const target = viewBodies.fleet[view]
   target.all_projects = { query: {}, response: { ...emptyShape(schemas.fleet[view].response), ...fleetResponse(null, view) } }
 }
@@ -540,4 +882,12 @@ for (const name of routeNames) {
   const body = { route: '/api/synapse/' + name, capture: { run: 'synapse-demo', api: '/api/synapse' }, views: viewBodies[name] }
   writeFileSync(destination, JSON.stringify(body, null, 2) + '\n')
 }
-console.log(`Staged ${routeNames.length} routes for ${projects.length} demo projects and ${groupedSessions.size} thread sessions.`)
+writeFileSync(
+  join(output, 'telemetry.json'),
+  JSON.stringify({
+    route: '/api/synapse/telemetry',
+    capture: { run: 'synapse-demo', api: '/api/synapse', illustrative: true },
+    views: telemetryViews,
+  }, null, 2) + '\n',
+)
+console.log(`Staged ${routeNames.length + 1} routes for ${projects.length} demo projects, ${groupedSessions.size} thread sessions, and ${researchRows.length} research dossiers.`)

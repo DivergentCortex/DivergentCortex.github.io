@@ -16,22 +16,22 @@
             "id": "synapse-coordinator",
             "name": "Synapse coordinator",
             "status": "running",
-            "transport": null,
-            "memory_mb": null
+            "transport": "http+sse",
+            "memory_mb": 142
           },
           {
             "id": "terminal-watcher",
             "name": "Terminal watcher",
             "status": "running",
-            "transport": null,
-            "memory_mb": null
+            "transport": "tmux-poll",
+            "memory_mb": 48
           },
           {
             "id": "review-dispatch",
             "name": "Review dispatch",
             "status": "running",
-            "transport": null,
-            "memory_mb": null
+            "transport": "pg-notify",
+            "memory_mb": 64
           }
         ],
         "service_version": null
@@ -49,22 +49,22 @@
                 "id": "synapse-coordinator",
                 "name": "Synapse coordinator",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "http+sse",
+                "memory_mb": 142
               },
               {
                 "id": "terminal-watcher",
                 "name": "Terminal watcher",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "tmux-poll",
+                "memory_mb": 48
               },
               {
                 "id": "review-dispatch",
                 "name": "Review dispatch",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "pg-notify",
+                "memory_mb": 64
               }
             ],
             "service_version": null
@@ -82,22 +82,22 @@
                 "id": "synapse-coordinator",
                 "name": "Synapse coordinator",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "http+sse",
+                "memory_mb": 142
               },
               {
                 "id": "terminal-watcher",
                 "name": "Terminal watcher",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "tmux-poll",
+                "memory_mb": 48
               },
               {
                 "id": "review-dispatch",
                 "name": "Review dispatch",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "pg-notify",
+                "memory_mb": 64
               }
             ],
             "service_version": null
@@ -115,22 +115,22 @@
                 "id": "synapse-coordinator",
                 "name": "Synapse coordinator",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "http+sse",
+                "memory_mb": 142
               },
               {
                 "id": "terminal-watcher",
                 "name": "Terminal watcher",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "tmux-poll",
+                "memory_mb": 48
               },
               {
                 "id": "review-dispatch",
                 "name": "Review dispatch",
                 "status": "running",
-                "transport": null,
-                "memory_mb": null
+                "transport": "pg-notify",
+                "memory_mb": 64
               }
             ],
             "service_version": null
@@ -146,22 +146,22 @@
               "id": "synapse-coordinator",
               "name": "Synapse coordinator",
               "status": "running",
-              "transport": null,
-              "memory_mb": null
+              "transport": "http+sse",
+              "memory_mb": 142
             },
             {
               "id": "terminal-watcher",
               "name": "Terminal watcher",
               "status": "running",
-              "transport": null,
-              "memory_mb": null
+              "transport": "tmux-poll",
+              "memory_mb": 48
             },
             {
               "id": "review-dispatch",
               "name": "Review dispatch",
               "status": "running",
-              "transport": null,
-              "memory_mb": null
+              "transport": "pg-notify",
+              "memory_mb": 64
             }
           ],
           "service_version": null
@@ -272,9 +272,11 @@
       },
       "response": {
         "ok": true,
-        "running": null,
-        "pids": [],
-        "log_path": null,
+        "running": true,
+        "pids": [
+          41012
+        ],
+        "log_path": "/var/log/synapse/synapse-demo.log",
         "service_version": null
       },
       "captures": [
@@ -285,9 +287,11 @@
           },
           "response": {
             "ok": true,
-            "running": null,
-            "pids": [],
-            "log_path": null,
+            "running": true,
+            "pids": [
+              41012
+            ],
+            "log_path": "/var/log/synapse/synapse-demo.log",
             "service_version": null
           }
         },
@@ -298,9 +302,11 @@
           },
           "response": {
             "ok": true,
-            "running": null,
-            "pids": [],
-            "log_path": null,
+            "running": true,
+            "pids": [
+              41012
+            ],
+            "log_path": "/var/log/synapse/synapse-demo.log",
             "service_version": null
           }
         },
@@ -311,13 +317,27 @@
           },
           "response": {
             "ok": true,
-            "running": null,
-            "pids": [],
-            "log_path": null,
+            "running": true,
+            "pids": [
+              41012
+            ],
+            "log_path": "/var/log/synapse/synapse-demo.log",
             "service_version": null
           }
         }
-      ]
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "running": true,
+          "pids": [
+            41012
+          ],
+          "log_path": "/var/log/synapse/synapse-demo.log",
+          "service_version": null
+        }
+      }
     },
     "summary": {
       "query": {
@@ -2048,9 +2068,22 @@
       },
       "response": {
         "ok": true,
-        "items": [],
-        "returned": 0,
-        "available": 0,
+        "items": [
+          {
+            "alert_id": 41122,
+            "task_id": 3126,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "title": "Pilot deployment of Office 2026 to collection 'Office 2026 - Pilot'",
+            "status": "awaiting_operator",
+            "requested_by": "myelindrite-synapse-advisor-i1-claude",
+            "requested_at": "2026-12-03 07:15:00",
+            "ref_thread_message_id": 41650,
+            "hold_message_id": 41122,
+            "summary": "31 of 48 VLAN workstations checked (29 clean; 6 pilot machines on VLAN: 3 clean, WS-FIN-021 pending #3149 review, WS-HR-002 unchecked, WS-HR-007 offline). Awaiting operator decision: release pilot to cleared machines now or wait for full sweep."
+          }
+        ],
+        "returned": 1,
+        "available": 1,
         "complete": true,
         "continuation": null,
         "service_version": null
@@ -2078,9 +2111,22 @@
           },
           "response": {
             "ok": true,
-            "items": [],
-            "returned": 0,
-            "available": 0,
+            "items": [
+              {
+                "alert_id": 41122,
+                "task_id": 3126,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "title": "Pilot deployment of Office 2026 to collection 'Office 2026 - Pilot'",
+                "status": "awaiting_operator",
+                "requested_by": "myelindrite-synapse-advisor-i1-claude",
+                "requested_at": "2026-12-03 07:15:00",
+                "ref_thread_message_id": 41650,
+                "hold_message_id": 41122,
+                "summary": "31 of 48 VLAN workstations checked (29 clean; 6 pilot machines on VLAN: 3 clean, WS-FIN-021 pending #3149 review, WS-HR-002 unchecked, WS-HR-007 offline). Awaiting operator decision: release pilot to cleared machines now or wait for full sweep."
+              }
+            ],
+            "returned": 1,
+            "available": 1,
             "complete": true,
             "continuation": null,
             "service_version": null
@@ -2101,7 +2147,32 @@
             "service_version": null
           }
         }
-      ]
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "items": [
+            {
+              "alert_id": 41122,
+              "task_id": 3126,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "title": "Pilot deployment of Office 2026 to collection 'Office 2026 - Pilot'",
+              "status": "awaiting_operator",
+              "requested_by": "myelindrite-synapse-advisor-i1-claude",
+              "requested_at": "2026-12-03 07:15:00",
+              "ref_thread_message_id": 41650,
+              "hold_message_id": 41122,
+              "summary": "31 of 48 VLAN workstations checked (29 clean; 6 pilot machines on VLAN: 3 clean, WS-FIN-021 pending #3149 review, WS-HR-002 unchecked, WS-HR-007 offline). Awaiting operator decision: release pilot to cleared machines now or wait for full sweep."
+            }
+          ],
+          "returned": 1,
+          "available": 1,
+          "complete": true,
+          "continuation": null,
+          "service_version": null
+        }
+      }
     },
     "system-locks": {
       "query": {
@@ -2162,8 +2233,27 @@
       },
       "response": {
         "ok": true,
-        "items": [],
-        "count": 0,
+        "items": [
+          {
+            "lock_id": 41168,
+            "task_id": 3121,
+            "queued_task_id": 3125,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "file_path": "src/Detect-Office2026.ps1",
+            "holder_id": "office-2026-sccm-engineer-i1-codex",
+            "queued_requester_id": "office-2026-powershell-7-expert-i1-gemini",
+            "status": "released",
+            "acquired_at": "2026-12-02 18:01:27",
+            "denied_at": "2026-12-02 18:14:03",
+            "released_at": "2026-12-02 18:38:14",
+            "granted_to_queued_at": "2026-12-02 18:38:16",
+            "lease_seconds": 1800,
+            "ref_thread_message_id": 41168,
+            "release_message_id": 41178,
+            "summary": "Lock on src/Detect-Office2026.ps1 held by sccm-engineer for #3121 (-Quiet switch, a91f3d0); request by powershell-7-expert (#3125) queued at 18:14 (#41168) and granted on release at 18:38 (#41178)."
+          }
+        ],
+        "count": 1,
         "view_version": null,
         "service_version": null
       },
@@ -2188,8 +2278,27 @@
           },
           "response": {
             "ok": true,
-            "items": [],
-            "count": 0,
+            "items": [
+              {
+                "lock_id": 41168,
+                "task_id": 3121,
+                "queued_task_id": 3125,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "file_path": "src/Detect-Office2026.ps1",
+                "holder_id": "office-2026-sccm-engineer-i1-codex",
+                "queued_requester_id": "office-2026-powershell-7-expert-i1-gemini",
+                "status": "released",
+                "acquired_at": "2026-12-02 18:01:27",
+                "denied_at": "2026-12-02 18:14:03",
+                "released_at": "2026-12-02 18:38:14",
+                "granted_to_queued_at": "2026-12-02 18:38:16",
+                "lease_seconds": 1800,
+                "ref_thread_message_id": 41168,
+                "release_message_id": 41178,
+                "summary": "Lock on src/Detect-Office2026.ps1 held by sccm-engineer for #3121 (-Quiet switch, a91f3d0); request by powershell-7-expert (#3125) queued at 18:14 (#41168) and granted on release at 18:38 (#41178)."
+              }
+            ],
+            "count": 1,
             "view_version": null,
             "service_version": null
           }
@@ -2207,7 +2316,36 @@
             "service_version": null
           }
         }
-      ]
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "items": [
+            {
+              "lock_id": 41168,
+              "task_id": 3121,
+              "queued_task_id": 3125,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "file_path": "src/Detect-Office2026.ps1",
+              "holder_id": "office-2026-sccm-engineer-i1-codex",
+              "queued_requester_id": "office-2026-powershell-7-expert-i1-gemini",
+              "status": "released",
+              "acquired_at": "2026-12-02 18:01:27",
+              "denied_at": "2026-12-02 18:14:03",
+              "released_at": "2026-12-02 18:38:14",
+              "granted_to_queued_at": "2026-12-02 18:38:16",
+              "lease_seconds": 1800,
+              "ref_thread_message_id": 41168,
+              "release_message_id": 41178,
+              "summary": "Lock on src/Detect-Office2026.ps1 held by sccm-engineer for #3121 (-Quiet switch, a91f3d0); request by powershell-7-expert (#3125) queued at 18:14 (#41168) and granted on release at 18:38 (#41178)."
+            }
+          ],
+          "count": 1,
+          "view_version": null,
+          "service_version": null
+        }
+      }
     },
     "system-events": {
       "query": {
@@ -2272,18 +2410,86 @@
       },
       "response": {
         "ok": true,
-        "activated": null,
-        "alerts": [],
+        "activated": true,
+        "alerts": [
+          {
+            "episode_id": 41345,
+            "task_id": 3125,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+            "status": "resolved",
+            "severity": "warning",
+            "tokens_burned": 1180000,
+            "window_minutes": 20,
+            "started_at": "2026-12-02 23:31:00",
+            "detected_at": "2026-12-02 23:51:26",
+            "resolved_at": "2026-12-03 00:04:18",
+            "ref_thread_message_id": 41345,
+            "advisor_message_id": 41346,
+            "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+          }
+        ],
         "legacy_presentations": [],
         "attention_alerts": [],
-        "dashboard_alerts": [],
+        "dashboard_alerts": [
+          {
+            "episode_id": 41345,
+            "task_id": 3125,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+            "status": "resolved",
+            "severity": "warning",
+            "tokens_burned": 1180000,
+            "window_minutes": 20,
+            "started_at": "2026-12-02 23:31:00",
+            "detected_at": "2026-12-02 23:51:26",
+            "resolved_at": "2026-12-03 00:04:18",
+            "ref_thread_message_id": 41345,
+            "advisor_message_id": 41346,
+            "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+          }
+        ],
         "dashboard_legacy_presentations": [],
-        "episodes": [],
-        "dashboard_episodes": [],
+        "episodes": [
+          {
+            "episode_id": 41345,
+            "task_id": 3125,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+            "status": "resolved",
+            "severity": "warning",
+            "tokens_burned": 1180000,
+            "window_minutes": 20,
+            "started_at": "2026-12-02 23:31:00",
+            "detected_at": "2026-12-02 23:51:26",
+            "resolved_at": "2026-12-03 00:04:18",
+            "ref_thread_message_id": 41345,
+            "advisor_message_id": 41346,
+            "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+          }
+        ],
+        "dashboard_episodes": [
+          {
+            "episode_id": 41345,
+            "task_id": 3125,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+            "status": "resolved",
+            "severity": "warning",
+            "tokens_burned": 1180000,
+            "window_minutes": 20,
+            "started_at": "2026-12-02 23:31:00",
+            "detected_at": "2026-12-02 23:51:26",
+            "resolved_at": "2026-12-03 00:04:18",
+            "ref_thread_message_id": 41345,
+            "advisor_message_id": 41346,
+            "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+          }
+        ],
         "panel_summary": {
-          "state": null,
-          "label": null,
-          "episode_count": null
+          "state": "resolved",
+          "label": "1 resolved episode",
+          "episode_count": 1
         },
         "service_version": null
       },
@@ -2295,7 +2501,7 @@
           },
           "response": {
             "ok": true,
-            "activated": null,
+            "activated": true,
             "alerts": [],
             "legacy_presentations": [],
             "attention_alerts": [],
@@ -2304,9 +2510,9 @@
             "episodes": [],
             "dashboard_episodes": [],
             "panel_summary": {
-              "state": null,
-              "label": null,
-              "episode_count": null
+              "state": "clear",
+              "label": "No active episodes",
+              "episode_count": 0
             },
             "service_version": null
           }
@@ -2318,18 +2524,86 @@
           },
           "response": {
             "ok": true,
-            "activated": null,
-            "alerts": [],
+            "activated": true,
+            "alerts": [
+              {
+                "episode_id": 41345,
+                "task_id": 3125,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "status": "resolved",
+                "severity": "warning",
+                "tokens_burned": 1180000,
+                "window_minutes": 20,
+                "started_at": "2026-12-02 23:31:00",
+                "detected_at": "2026-12-02 23:51:26",
+                "resolved_at": "2026-12-03 00:04:18",
+                "ref_thread_message_id": 41345,
+                "advisor_message_id": 41346,
+                "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+              }
+            ],
             "legacy_presentations": [],
             "attention_alerts": [],
-            "dashboard_alerts": [],
+            "dashboard_alerts": [
+              {
+                "episode_id": 41345,
+                "task_id": 3125,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "status": "resolved",
+                "severity": "warning",
+                "tokens_burned": 1180000,
+                "window_minutes": 20,
+                "started_at": "2026-12-02 23:31:00",
+                "detected_at": "2026-12-02 23:51:26",
+                "resolved_at": "2026-12-03 00:04:18",
+                "ref_thread_message_id": 41345,
+                "advisor_message_id": 41346,
+                "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+              }
+            ],
             "dashboard_legacy_presentations": [],
-            "episodes": [],
-            "dashboard_episodes": [],
+            "episodes": [
+              {
+                "episode_id": 41345,
+                "task_id": 3125,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "status": "resolved",
+                "severity": "warning",
+                "tokens_burned": 1180000,
+                "window_minutes": 20,
+                "started_at": "2026-12-02 23:31:00",
+                "detected_at": "2026-12-02 23:51:26",
+                "resolved_at": "2026-12-03 00:04:18",
+                "ref_thread_message_id": 41345,
+                "advisor_message_id": 41346,
+                "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+              }
+            ],
+            "dashboard_episodes": [
+              {
+                "episode_id": 41345,
+                "task_id": 3125,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "status": "resolved",
+                "severity": "warning",
+                "tokens_burned": 1180000,
+                "window_minutes": 20,
+                "started_at": "2026-12-02 23:31:00",
+                "detected_at": "2026-12-02 23:51:26",
+                "resolved_at": "2026-12-03 00:04:18",
+                "ref_thread_message_id": 41345,
+                "advisor_message_id": 41346,
+                "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+              }
+            ],
             "panel_summary": {
-              "state": null,
-              "label": null,
-              "episode_count": null
+              "state": "resolved",
+              "label": "1 resolved episode",
+              "episode_count": 1
             },
             "service_version": null
           }
@@ -2341,7 +2615,7 @@
           },
           "response": {
             "ok": true,
-            "activated": null,
+            "activated": true,
             "alerts": [],
             "legacy_presentations": [],
             "attention_alerts": [],
@@ -2350,14 +2624,102 @@
             "episodes": [],
             "dashboard_episodes": [],
             "panel_summary": {
-              "state": null,
-              "label": null,
-              "episode_count": null
+              "state": "clear",
+              "label": "No active episodes",
+              "episode_count": 0
             },
             "service_version": null
           }
         }
-      ]
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "activated": true,
+          "alerts": [
+            {
+              "episode_id": 41345,
+              "task_id": 3125,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "status": "resolved",
+              "severity": "warning",
+              "tokens_burned": 1180000,
+              "window_minutes": 20,
+              "started_at": "2026-12-02 23:31:00",
+              "detected_at": "2026-12-02 23:51:26",
+              "resolved_at": "2026-12-03 00:04:18",
+              "ref_thread_message_id": 41345,
+              "advisor_message_id": 41346,
+              "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+            }
+          ],
+          "legacy_presentations": [],
+          "attention_alerts": [],
+          "dashboard_alerts": [
+            {
+              "episode_id": 41345,
+              "task_id": 3125,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "status": "resolved",
+              "severity": "warning",
+              "tokens_burned": 1180000,
+              "window_minutes": 20,
+              "started_at": "2026-12-02 23:31:00",
+              "detected_at": "2026-12-02 23:51:26",
+              "resolved_at": "2026-12-03 00:04:18",
+              "ref_thread_message_id": 41345,
+              "advisor_message_id": 41346,
+              "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+            }
+          ],
+          "dashboard_legacy_presentations": [],
+          "episodes": [
+            {
+              "episode_id": 41345,
+              "task_id": 3125,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "status": "resolved",
+              "severity": "warning",
+              "tokens_burned": 1180000,
+              "window_minutes": 20,
+              "started_at": "2026-12-02 23:31:00",
+              "detected_at": "2026-12-02 23:51:26",
+              "resolved_at": "2026-12-03 00:04:18",
+              "ref_thread_message_id": 41345,
+              "advisor_message_id": 41346,
+              "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+            }
+          ],
+          "dashboard_episodes": [
+            {
+              "episode_id": 41345,
+              "task_id": 3125,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "status": "resolved",
+              "severity": "warning",
+              "tokens_burned": 1180000,
+              "window_minutes": 20,
+              "started_at": "2026-12-02 23:31:00",
+              "detected_at": "2026-12-02 23:51:26",
+              "resolved_at": "2026-12-03 00:04:18",
+              "ref_thread_message_id": 41345,
+              "advisor_message_id": 41346,
+              "summary": "1.18M tokens in 20 minutes (23:31-23:51) with 0 file changes, 0 commits, 0 posts, and 37 repeated reads of distribution status for All Branch DPs. Resolved by advisor splitting throttled DPs into #3147 (#41354)."
+            }
+          ],
+          "panel_summary": {
+            "state": "resolved",
+            "label": "1 resolved episode",
+            "episode_count": 1
+          },
+          "service_version": null
+        }
+      }
     },
     "work-status": {
       "query": {
@@ -2394,6 +2756,7 @@
               "age_severity": "stale",
               "completed_at": null,
               "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "project_name": "myelindrite",
               "revision_seq": 0,
               "target_phase": null,
               "artifact_path": "web/recap/QueueCard.tsx",
@@ -2453,6 +2816,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/cortex-mcp/axon",
+                "project_name": "axon",
                 "revision_seq": 1,
                 "target_phase": null,
                 "artifact_path": "src/policy/evaluator.ts; src/policy/audit-journal.ts; src/server.ts; tests/policy_reload.test.ts; docs/design/two-phase-policy.md",
@@ -2468,7 +2832,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "platform",
-                  "model": "unavailable",
+                  "model": "GPT-6.1 Terra",
                   "provider": "openai/codex",
                   "specialty": "mcp-developer",
                   "display_name": "axon-mcp-developer-i1-codex",
@@ -2502,6 +2866,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/cortex-mcp/axon",
+                "project_name": "axon",
                 "revision_seq": 0,
                 "target_phase": null,
                 "artifact_path": "tests/audit_journal_flush.test.ts; tests/audit_journal_ring_full.test.ts; tests/policy_reload.test.ts",
@@ -2517,7 +2882,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "platform",
-                  "model": "unavailable",
+                  "model": "GPT-6.1 Terra",
                   "provider": "openai/codex",
                   "specialty": "mcp-developer",
                   "display_name": "axon-mcp-developer-i1-codex",
@@ -2554,6 +2919,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-02 14:33:18",
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 1,
                   "target_phase": null,
                   "artifact_path": "docs/design/two-phase-policy.md",
@@ -2569,7 +2935,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "platform",
-                    "model": "unavailable",
+                    "model": "Opus 5.5",
                     "provider": "anthropic/claude",
                     "specialty": "axon-maestro",
                     "display_name": "axon-axon-maestro-i1-claude",
@@ -2603,6 +2969,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-02 12:31:52",
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "src/policy/gate.ts; src/metrics/policy.ts",
@@ -2618,7 +2985,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "platform",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "mcp-developer",
                     "display_name": "axon-mcp-developer-i1-codex",
@@ -2659,6 +3026,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 1,
                   "target_phase": null,
                   "artifact_path": "src/policy/evaluator.ts; src/policy/audit-journal.ts; src/server.ts; tests/policy_reload.test.ts; docs/design/two-phase-policy.md",
@@ -2674,7 +3042,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "platform",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "mcp-developer",
                     "display_name": "axon-mcp-developer-i1-codex",
@@ -2708,6 +3076,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "tests/audit_journal_flush.test.ts; tests/audit_journal_ring_full.test.ts; tests/policy_reload.test.ts",
@@ -2723,7 +3092,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "platform",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "mcp-developer",
                     "display_name": "axon-mcp-developer-i1-codex",
@@ -2757,6 +3126,7 @@
                   "age_severity": "aging",
                   "completed_at": null,
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "src/policy/schema.ts",
@@ -2798,6 +3168,7 @@
                   "age_severity": "stale",
                   "completed_at": null,
                   "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "project_name": "axon",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "ops/alerts/axon-journal-disk.yaml",
@@ -2857,6 +3228,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/it-ops/office-2026",
+                "project_name": "office-2026",
                 "revision_seq": 0,
                 "target_phase": null,
                 "artifact_path": "reports/3147-dp-redistribution.csv",
@@ -2872,7 +3244,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "infrastructure",
-                  "model": "unavailable",
+                  "model": "GPT-6.1 Terra",
                   "provider": "openai/codex",
                   "specialty": "sccm-engineer",
                   "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -2909,6 +3281,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-03 03:59:02",
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "src/Configure-OfficeSecurity.ps1; src/OfficeSecurity.Values.psd1; src/Deploy-Office2026.ps1",
@@ -2924,7 +3297,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -2958,6 +3331,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-03 03:44:31",
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 1,
                   "target_phase": null,
                   "artifact_path": "reports/3125-dp-validation.csv; prestage/Office2026-x64.pkg",
@@ -2973,7 +3347,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "powershell-7-expert",
                     "display_name": "office-2026-powershell-7-expert-i1-gemini",
@@ -3007,6 +3381,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-03 02:33:10",
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "sccm/Collections-Office2026.json",
@@ -3022,7 +3397,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3056,6 +3431,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-02 21:24:05",
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 1,
                   "target_phase": null,
                   "artifact_path": "src/OfficeSetup.Common.ps1; src/Deploy-Office2026.ps1; tests/OfficeSetup.Common.Tests.ps1; tests/Deploy-Office2026.Tests.ps1",
@@ -3071,7 +3447,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3105,6 +3481,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-02 16:58:02",
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "src/Detect-Office2026.ps1; src/Deploy-Office2026.ps1; tests/Detect-Office2026.Tests.ps1",
@@ -3120,7 +3497,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3161,6 +3538,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 2,
                   "target_phase": null,
                   "artifact_path": "sccm/Deployment-Office2026-Pilot.json",
@@ -3176,7 +3554,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3210,6 +3588,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "reports/3147-dp-redistribution.csv",
@@ -3225,7 +3604,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3259,6 +3638,7 @@
                   "age_severity": "aging",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "sccm/Baseline-Office2026-Updates.json",
@@ -3300,6 +3680,7 @@
                   "age_severity": "stale",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "src/Configuration-Office2026-Kiosk.xml",
@@ -3315,7 +3696,7 @@
                   "age_severity_label": "stale",
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "powershell-7-expert",
                     "display_name": "office-2026-powershell-7-expert-i1-gemini",
@@ -3349,6 +3730,7 @@
                   "age_severity": "stale",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/office-2026",
+                  "project_name": "office-2026",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "docs/office2024-retirement.md",
@@ -3364,7 +3746,7 @@
                   "age_severity_label": "stale",
                   "owner_presentation": {
                     "role": "infrastructure",
-                    "model": "unavailable",
+                    "model": "GPT-6.1 Terra",
                     "provider": "openai/codex",
                     "specialty": "sccm-engineer",
                     "display_name": "office-2026-sccm-engineer-i1-codex",
@@ -3416,6 +3798,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "project_name": "threat-analysis",
                 "revision_seq": 0,
                 "target_phase": null,
                 "artifact_path": "reports/SD-4412-closeout.md",
@@ -3431,7 +3814,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "integration",
-                  "model": "unavailable",
+                  "model": "Grok",
                   "provider": "grok",
                   "specialty": "api-engineer",
                   "display_name": "threat-analysis-api-engineer-i1-grok",
@@ -3465,6 +3848,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "project_name": "threat-analysis",
                 "revision_seq": 1,
                 "target_phase": null,
                 "artifact_path": "evidence/3140/; findings/3140-interim.md",
@@ -3480,7 +3864,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "security",
-                  "model": "unavailable",
+                  "model": "Gemini",
                   "provider": "google/gemini",
                   "specialty": "security-engineer",
                   "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3516,6 +3900,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "project_name": "threat-analysis",
                 "revision_seq": 0,
                 "target_phase": null,
                 "artifact_path": "findings/3149-printsynccheck.md",
@@ -3531,7 +3916,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "security",
-                  "model": "unavailable",
+                  "model": "Gemini",
                   "provider": "google/gemini",
                   "specialty": "security-engineer",
                   "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3565,6 +3950,7 @@
                 "age_severity": "fresh",
                 "completed_at": null,
                 "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "project_name": "threat-analysis",
                 "revision_seq": 0,
                 "target_phase": null,
                 "artifact_path": "sweep/vlan-10.40.12.csv",
@@ -3580,7 +3966,7 @@
                 "age_severity_label": "fresh",
                 "owner_presentation": {
                   "role": "security",
-                  "model": "unavailable",
+                  "model": "Gemini",
                   "provider": "google/gemini",
                   "specialty": "security-engineer",
                   "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3617,6 +4003,7 @@
                   "age_severity": null,
                   "completed_at": "2026-12-03 05:04:55",
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "findings/3143-mail-search.md",
@@ -3632,7 +4019,7 @@
                   "age_severity_label": null,
                   "owner_presentation": {
                     "role": "security",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "security-engineer",
                     "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3673,6 +4060,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "reports/SD-4412-closeout.md",
@@ -3688,7 +4076,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "integration",
-                    "model": "unavailable",
+                    "model": "Grok",
                     "provider": "grok",
                     "specialty": "api-engineer",
                     "display_name": "threat-analysis-api-engineer-i1-grok",
@@ -3722,6 +4110,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 1,
                   "target_phase": null,
                   "artifact_path": "evidence/3140/; findings/3140-interim.md",
@@ -3737,7 +4126,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "security",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "security-engineer",
                     "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3773,6 +4162,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "findings/3149-printsynccheck.md",
@@ -3788,7 +4178,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "security",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "security-engineer",
                     "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3822,6 +4212,7 @@
                   "age_severity": "fresh",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "sweep/vlan-10.40.12.csv",
@@ -3837,7 +4228,7 @@
                   "age_severity_label": "fresh",
                   "owner_presentation": {
                     "role": "security",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "security-engineer",
                     "display_name": "threat-analysis-security-engineer-i1-gemini",
@@ -3871,6 +4262,7 @@
                   "age_severity": "aging",
                   "completed_at": null,
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "project_name": "threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
                   "artifact_path": "runbooks/3144-reimage-WS-FIN-014.md",
@@ -3886,7 +4278,7 @@
                   "age_severity_label": "aging",
                   "owner_presentation": {
                     "role": "security",
-                    "model": "unavailable",
+                    "model": "Gemini",
                     "provider": "google/gemini",
                     "specialty": "security-engineer",
                     "display_name": "threat-analysis-security-engineer-i1-gemini",
