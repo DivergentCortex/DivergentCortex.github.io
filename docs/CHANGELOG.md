@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1453] - State reviewer provider randomization as running in the Synapse depth view (#4051)
+State reviewer provider randomization as running in the Synapse depth view (#4051)
+
+The Synapse depth view status now says the review runner assigns Huginn and Muninn to providers by a seeded shuffle today, with the seed derived from the task id and recorded on the review manifest, and keeps only the comparative evaluation of reviewers and behavioral corrections across models as planned. The independent review item no longer claims how the advisor reads a split and says a single REWORK verdict returns the task.
+
 ## [2026.12.06.1452] - Name the storyboard rows each tour beat covers and open the tour with the coordinated-organization question (#4053)
 Name the storyboard rows each tour beat covers and open the tour with the coordinated-organization question (#4053)
 
