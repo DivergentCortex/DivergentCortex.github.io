@@ -17,6 +17,7 @@ const projectRows = projects.list.response.projects
 const version = projects.list.response.service_version
 const seatIDs = [...online]
 const observations = read('./seat-observations.json')
+const outputSamples = read('./seat-output-samples.json')
 const heldStatuses = new Set(['claimed', 'in_progress', 'review', 'reviewing', 'rework'])
 const taskRows = taskLists.flatMap(({ response }) => response.items)
 const idleSeats = new Set(['axon-axon-maestro-i1-claude', 'office-2026-powershell-7-expert-i1-gemini'])
@@ -152,7 +153,7 @@ views.tokens.by_agent_id = Object.fromEntries(allSeats.map(seat => {
     tasks_reviewed: reviewedTasks.length,
     work_submissions: work.length,
     rework_submissions: null,
-    assigned_total_tokens_observed_sum: null, assigned_output_tokens_observed_sum: null, active_work_seconds: null,
+    assigned_total_tokens_observed_sum: null, assigned_output_tokens_observed_sum: outputSamples[seat.agent_id].on_tasks, active_work_seconds: null,
   }
   return [seat.agent_id, { query: { agent_id: seat.agent_id },
     response: { ...emptyResponse(contract.tokens.response), items: [item], returned: 1, available: 1 } }]
@@ -186,6 +187,7 @@ const performance = allSeats.map(seat => {
     rework_rounds: reworkVerdicts, rework_submissions: reworkSubmissions, median_held_time: median,
     avg_review_iterations: null, avg_completion_time: null,
     tasks_measured: owned.length,
+    ...outputSamples[seat.agent_id],
   }
 })
 const performanceView = 'performance'
@@ -196,19 +198,35 @@ views.performance = {
     response: itemsResponse(performanceView, performance.filter(item => item.project_path === project_path)),
   })),
 }
+const percentage = (part, total) => total ? Math.round(100 * part / total) : null
+const perResolved = (tokens, resolved) => resolved ? Math.round(tokens / resolved) : null
 const scoreboard = performance.map(row => ({
   agent_persona: row.agent_persona, model_provider: row.model_provider,
   tasks_resolved: row.tasks_completed, tasks_reviewed: row.reviewed_completed_tasks, first_pass_pct: row.first_pass_rate_pct,
-  tasks_measured: row.tasks_measured, output_tokens_per_resolved_task: null, output_per_task_pct_of_max: null,
-  first_pass_band: null, median_held_time_resolved: row.median_held_time, no_task_output_pct: null,
+  tasks_measured: row.tasks_measured, output_tokens_on_tasks: row.on_tasks, output_tokens_no_task: row.no_task,
+  output_tokens_per_resolved_task: perResolved(row.on_tasks, row.tasks_completed),
+  first_pass_band: null, median_held_time_resolved: row.median_held_time,
+  no_task_output_pct: percentage(row.no_task, row.on_tasks + row.no_task),
   no_task_band: null, rework_submissions: row.rework_submissions,
 })).sort((a, b) => b.tasks_resolved - a.tasks_resolved)
+const highestOutput = Math.max(...scoreboard.map(row => row.output_tokens_per_resolved_task ?? 0))
+for (const row of scoreboard) {
+  row.output_per_task_pct_of_max = row.output_tokens_per_resolved_task === null
+    ? null : percentage(row.output_tokens_per_resolved_task, highestOutput)
+}
+const outputOnTasks = scoreboard.reduce((total, row) => total + row.output_tokens_on_tasks, 0)
+const outputWithoutTask = scoreboard.reduce((total, row) => total + row.output_tokens_no_task, 0)
+const resolvedCount = scoreboard.reduce((total, row) => total + row.tasks_resolved, 0)
 views.scoreboard = { query: {}, response: itemsResponse('scoreboard', scoreboard) }
 views['scoreboard-summary'] = { query: {}, response: itemsResponse('scoreboard-summary', [{
   agents_on_board: scoreboard.length,
   agents_resolving: scoreboard.filter(row => row.tasks_resolved > 0).length,
-  tasks_resolved: scoreboard.reduce((total, row) => total + row.tasks_resolved, 0),
-  output_tokens_on_tasks: null, output_tokens_no_task: null, output_tokens_per_resolved_task: null, no_task_output_pct: null,
+  tasks_resolved: resolvedCount,
+  output_tokens_on_tasks: outputOnTasks,
+  output_tokens_no_task: outputWithoutTask,
+  output_tokens_per_resolved_task: perResolved(outputOnTasks, resolvedCount),
+  no_task_output_pct: percentage(outputWithoutTask, outputOnTasks + outputWithoutTask),
+  segments_waiting: 0,
 }]) }
 
 const taskOwners = new Set(taskLists.flatMap(({ response }) => response.items).map(task => task.owner_id).filter(Boolean))
