@@ -59,8 +59,8 @@ export function relink(source: ThreadMessage | null, draft: RespondDraft, change
 
 /** Why the draft cannot be prepared yet, or null when it can. The reply prefix or the address alone is not a message. */
 export function blockedReason(source: ThreadMessage | null, draft: RespondDraft, threadChosen: boolean, topic: string): string | null {
-  if (linkedCorrelation(source, draft) === 'other' && !threadChosen) return 'Choose a thread to link to'
-  if (topic === '') return 'Name the topic'
+  if (linkedCorrelation(source, draft) === 'other' && !threadChosen) return 'Choose a topic'
+  if (topic === '') return 'Enter a subject'
   const written = draft.body.replace(replyPrefix(source).trim(), '').replace(ADDRESS_TOKENS, '').trim()
   return written === '' ? 'Write a message' : null
 }
