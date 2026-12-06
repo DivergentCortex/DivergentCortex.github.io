@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1475] - Document the Synapse portal entry scenarios and capabilities in docs/ARCHITECTURE.md (task 4043)
+Document the Synapse portal entry scenarios and capabilities in docs/ARCHITECTURE.md (task 4043)
+
+docs/ARCHITECTURE.md Portal section: the left-panel bullet named the retired DET-77031 and Office 2026 SCCM scenarios; it now lists the four capability-mapped Synapse scenarios (threat investigation featured first, opposing Raven reviews, a context-ceiling handover, an advisor holding a rollout), the `also` line on @system and @all steering, the `purpose` sentence, and the seven source-confirmed capabilities. Code documented: commit 44f8f8db (web/pages/portal/showcase.json) under changelog slot 2026.12.06.1474. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1474] - Portal Synapse entry explains Synapse and what had to be engineered, with every claim sourced
 Portal Synapse entry explains Synapse and what had to be engineered, with every claim sourced
 The synapse entry in web/pages/portal/showcase.json now opens with what Synapse is and why it exists, carries the missing `also` line, and replaces the four sector scenarios with four that each demonstrate a named capability (threat investigation featured first, Raven reviews, a context-ceiling handover, advisor oversight). The capabilities list is now seven source-confirmed items: identity, providers, lifecycle gates, revisions and handoffs, advisor oversight, context monitoring and relief, and Axon. The unconfirmed Autonomous collaboration, delegate and challenge wording and the Behavioral improvement and Human authority capabilities are removed, the Norse-myth reviewer point is removed from depth, and the explore items now state only what the demo data holds. Portal.tsx and Portal.css are unchanged.
