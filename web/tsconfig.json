@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "types": [],
+    "paths": { "@modules/*": ["../_modules/ts/*"] }
+  },
+  "include": ["pages", "features", "site.config.ts"]
+}
