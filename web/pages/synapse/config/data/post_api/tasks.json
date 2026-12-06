@@ -2597,7 +2597,7 @@
                 "updated_at": "2026-12-03 05:04:55",
                 "activity_at": "2026-12-03 05:04:55",
                 "created_age": "13h ago",
-                "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+                "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
                 "revision_id": 6046,
                 "updated_age": "2h ago",
                 "age_severity": null,
@@ -5682,7 +5682,7 @@
                 "updated_at": "2026-12-03 05:04:55",
                 "activity_at": "2026-12-03 05:04:55",
                 "created_age": "13h ago",
-                "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+                "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
                 "revision_id": 6046,
                 "updated_age": "2h ago",
                 "age_severity": null,
@@ -9198,7 +9198,7 @@
                   "updated_at": "2026-12-03 05:04:55",
                   "activity_at": "2026-12-03 05:04:55",
                   "created_age": "13h ago",
-                  "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+                  "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
                   "revision_id": 6046,
                   "updated_age": "2h ago",
                   "age_severity": null,
@@ -12603,7 +12603,7 @@
                     "updated_at": "2026-12-03 05:04:55",
                     "activity_at": "2026-12-03 05:04:55",
                     "created_age": "13h ago",
-                    "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+                    "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
                     "revision_id": 6046,
                     "updated_age": "2h ago",
                     "age_severity": null,
@@ -46845,7 +46845,7 @@
               "updated_at": "2026-12-03 05:04:55",
               "activity_at": "2026-12-03 05:04:55",
               "created_age": "13h ago",
-              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
               "revision_id": 6046,
               "updated_age": "2h ago",
               "age_severity": null,
@@ -59171,7 +59171,7 @@
                 "new_owner_id": "threat-analysis-security-engineer-i1-gemini",
                 "transferred_by_id": "myelindrite-synapse-advisor-i1-claude",
                 "transferred_at": "2026-12-03 04:12:05",
-                "note": "Queued #3143 released when office-2026-powershell-7-expert-i1-gemini stood down at 04:08; runs as a second session (21) of the security seat. Waited 2h 26m; the six-seat cap held."
+                "note": "Queued #3143 released when office-2026-powershell-7-expert-i1-gemini stood down at 04:08; runs as a second session (21) of the security seat. Waited 10h 26m (17:46 to 04:12); the two-Gemini provider cap held."
               }
             ],
             "service_version": null
@@ -59215,7 +59215,16 @@
             "sync_executor_ids": [],
             "resolved_at": null,
             "resolved_by_id": null,
-            "ownership_transfers": [],
+            "ownership_transfers": [
+              {
+                "transfer_id": 74355,
+                "previous_owner_id": null,
+                "new_owner_id": "threat-analysis-api-engineer-i1-grok",
+                "transferred_by_id": "myelindrite-synapse-advisor-i1-claude",
+                "transferred_at": "2026-12-03 07:15:00",
+                "note": "Morning handoff after two overnight seats stood down (powershell-7-expert at 04:08, axon-maestro at 06:55); threat-analysis-api-engineer-i1-grok drafts #3145 as the second threat-analysis specialist on the 7-seat roster (5 seats active now)."
+              }
+            ],
             "service_version": null
           }
         },
@@ -59259,7 +59268,7 @@
             "resolved_by_id": null,
             "ownership_transfers": [
               {
-                "transfer_id": 74355,
+                "transfer_id": 74356,
                 "previous_owner_id": null,
                 "new_owner_id": "office-2026-sccm-engineer-i1-codex",
                 "transferred_by_id": "myelindrite-synapse-advisor-i1-claude",
@@ -59292,7 +59301,7 @@
             "resolved_by_id": "synapse-system",
             "ownership_transfers": [
               {
-                "transfer_id": 74356,
+                "transfer_id": 74357,
                 "previous_owner_id": null,
                 "new_owner_id": "office-2026-sccm-engineer-i1-codex",
                 "transferred_by_id": "myelindrite-synapse-advisor-i1-claude",
@@ -59322,7 +59331,7 @@
             "resolved_by_id": null,
             "ownership_transfers": [
               {
-                "transfer_id": 74357,
+                "transfer_id": 74358,
                 "previous_owner_id": null,
                 "new_owner_id": "threat-analysis-security-engineer-i1-gemini",
                 "transferred_by_id": "threat-analysis-security-engineer-i1-gemini",
@@ -69085,7 +69094,7 @@
               "label": "R0",
               "change_kind": "initial",
               "title": "Mail search for the delivery attachment",
-              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
               "artifact_path": "findings/3143-mail-search.md",
               "test_evidence": null,
               "parent_revision_id": null,
@@ -69660,9 +69669,9 @@
                 "against_revision": "R0",
                 "revision_id": 6050,
                 "author_id": "office-2026-sccm-engineer-i1-codex",
-                "summary": "DP-side transfer logs: stream.x64.x-none.dat stood at 1.41 GB of 1.9 GB on all three DPs when the transfer slowed to 64 kbps at 22:00:00, and each retry resumed from that partial, whose last block was written mid-chunk when the throttle reset the session. That corrupt tail is the hash mismatch; source hash matches content/manifest.sha256. Content removed from the three DPs (library cleaned, partial deleted); fresh redistribute at 06:01 at full WAN rate with the updated content (1,415 files including the #3148 scripts).",
+                "summary": "DP-side transfer logs: distribution started at 23:12 inside the 22:00-06:00 64 kbps WAN rate-limit window; on all three DPs, stream.x64.x-none.dat stalled and timed out mid-transfer during the throttled session, leaving a cut partial whose last block was written mid-chunk on session reset, and each retry resumed from that corrupt partial. That corrupt tail is the hash mismatch; source hash matches content/manifest.sha256. Content removed from the three DPs (library cleaned, partial deleted); fresh redistribute at 06:01 at full WAN rate with the updated content (1,415 files including the #3148 scripts).",
                 "artifact_path": "reports/3147-dp-redistribution.csv",
-                "test_evidence": "Partial file size and last-write time compared on each DP against the 22:00 throttle start; manifest hash of the source rechecked.",
+                "test_evidence": "Partial file size and last-write time compared on each DP against the 23:12 distribution start inside the 22:00-06:00 throttle window; manifest hash of the source rechecked.",
                 "candidate_sha": null,
                 "created_at": "2026-12-03 06:02:47"
               },
@@ -69706,9 +69715,9 @@
                   "against_revision": "R0",
                   "revision_id": 6050,
                   "author_id": "office-2026-sccm-engineer-i1-codex",
-                  "summary": "DP-side transfer logs: stream.x64.x-none.dat stood at 1.41 GB of 1.9 GB on all three DPs when the transfer slowed to 64 kbps at 22:00:00, and each retry resumed from that partial, whose last block was written mid-chunk when the throttle reset the session. That corrupt tail is the hash mismatch; source hash matches content/manifest.sha256. Content removed from the three DPs (library cleaned, partial deleted); fresh redistribute at 06:01 at full WAN rate with the updated content (1,415 files including the #3148 scripts).",
+                  "summary": "DP-side transfer logs: distribution started at 23:12 inside the 22:00-06:00 64 kbps WAN rate-limit window; on all three DPs, stream.x64.x-none.dat stalled and timed out mid-transfer during the throttled session, leaving a cut partial whose last block was written mid-chunk on session reset, and each retry resumed from that corrupt partial. That corrupt tail is the hash mismatch; source hash matches content/manifest.sha256. Content removed from the three DPs (library cleaned, partial deleted); fresh redistribute at 06:01 at full WAN rate with the updated content (1,415 files including the #3148 scripts).",
                   "artifact_path": "reports/3147-dp-redistribution.csv",
-                  "test_evidence": "Partial file size and last-write time compared on each DP against the 22:00 throttle start; manifest hash of the source rechecked.",
+                  "test_evidence": "Partial file size and last-write time compared on each DP against the 23:12 distribution start inside the 22:00-06:00 throttle window; manifest hash of the source rechecked.",
                   "candidate_sha": null,
                   "created_at": "2026-12-03 06:02:47"
                 },
@@ -71761,7 +71770,7 @@
               "caused_by_rework_id": null,
               "author_id": "myelindrite-synapse-advisor-i1-claude",
               "created_at": "2026-12-02 17:44:58",
-              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+              "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
               "artifact_path": "findings/3143-mail-search.md",
               "test_evidence": null
             },

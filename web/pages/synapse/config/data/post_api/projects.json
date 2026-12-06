@@ -269,7 +269,7 @@
                 "decision_id": 41122
               },
               {
-                "summary": "Fleet concurrency stays at most 2 Claude, 2 Codex and 2 Gemini seats live at once, across every project. Current allocation: Claude = advisor + axon-axon-maestro-i1-claude; Codex = axon-mcp-developer-i1-codex + office-2026-sccm-engineer-i1-",
+                "summary": "Fleet roster is 7 seats: 1 advisor plus 6 specialists (2 per team across axon, office-2026 and threat-analysis), capped by provider at 2 Claude, 2 Codex, 2 Gemini and 1 Grok live at once. Allocation: Claude = advisor + axon-axon-maestro-i1-",
                 "author_id": "myelindrite-synapse-advisor-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 15:40:00",
