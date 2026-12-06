@@ -19,7 +19,10 @@
         "web/tsconfig.json",
         "web/site.config.ts",
         "ops/install-showcase-entrypoints.mjs",
-        "web/config/showcase-metadata.json"
+        "web/config/showcase-metadata.json",
+        "ops/install-public-docs.mjs",
+        "web/public-docs/library.json",
+        "web/public-docs/library.css"
       ],
       "outputs": [
         "index.html",
@@ -32,7 +35,17 @@
         "synapse/index.html",
         "myelindrite/index.html",
         "axon/index.html",
-        "telemetry/index.html"
+        "telemetry/index.html",
+        "docs/index.html",
+        "docs/synapse/index.html",
+        "docs/myelindrite/index.html",
+        "docs/axon/index.html",
+        "docs/palimpsest/index.html",
+        "docs/telemetry/index.html",
+        "docs/engineering/index.html",
+        "docs/assets/tokens.css",
+        "docs/assets/library.css",
+        "sitemap.xml"
       ],
       "post_swap": [
         "node",

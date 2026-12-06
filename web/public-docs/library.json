@@ -1,0 +1,162 @@
+{
+  "products": [
+    {
+      "id": "synapse",
+      "name": "Synapse",
+      "tone": "frost",
+      "subtitle": "Multi-agent engineering coordination",
+      "intro": "Synapse coordinates independent AI specialists across providers and projects. It records assignments, decisions, conversations and reviews while keeping the human operator in control.",
+      "sections": [
+        [
+          "Parallel engineering",
+          "Specialists can investigate, implement and review different assignments at the same time. Project threads and direct messages let them share discoveries and challenge each other's conclusions."
+        ],
+        [
+          "Engineering accountability",
+          "Versioned task specifications and work records establish what was requested, what changed and what was verified."
+        ],
+        [
+          "Independent review",
+          "Huginn and Muninn evaluate work from contrasting perspectives. A disagreement exposes questions that a single review might miss."
+        ],
+        [
+          "Behavioral improvement",
+          "Doctor and Mentor diagnose recurring shortcomings and refine agent definitions or skills. Later work supplies evidence of whether the correction helped."
+        ],
+        [
+          "Operational control",
+          "Fleet context and activity observations inform compaction, resource allocation and session continuity. Advisors coordinate work within operator-granted authority."
+        ]
+      ],
+      "status": "The interactive demonstration uses an authored overnight scenario, not a live customer incident. Comparative reviewer effectiveness and token savings remain subjects of evaluation."
+    },
+    {
+      "id": "myelindrite",
+      "name": "MyelinDrite",
+      "tone": "threshold",
+      "subtitle": "Agent execution and identity",
+      "intro": "MyelinDrite assembles specialist execution environments across AI providers and manages agents as identifiable participants in an engineering fleet.",
+      "sections": [
+        [
+          "Process-bound identity",
+          "An enrolled process and its execution generation establish the agent's identity rather than a caller-supplied name."
+        ],
+        [
+          "Prompt composition",
+          "Project instructions, specialist definitions, skills and provider settings compose the agent's working environment."
+        ],
+        [
+          "Provider abstraction",
+          "A common operational layer manages different AI clients while retaining their provider-specific behavior."
+        ],
+        [
+          "Session lifecycle",
+          "Launch, observation, continuation and relief connect the execution environment to Synapse."
+        ]
+      ],
+      "status": "Provider and client support varies. Process identity does not necessarily identify an individual conversation inside a shared desktop application."
+    },
+    {
+      "id": "axon",
+      "name": "Axon",
+      "tone": "verdant",
+      "subtitle": "Governed execution infrastructure",
+      "intro": "Axon places an authorization and evidence boundary between autonomous agents and the systems they operate on.",
+      "sections": [
+        [
+          "Warden",
+          "Policy evaluation determines whether governed operations may be admitted."
+        ],
+        [
+          "Daemon",
+          "A persistent execution host coordinates admitted operations and mutations."
+        ],
+        [
+          "Evidence",
+          "Durable records attribute governed operations to their responsible agents and connect actions to engineering work."
+        ],
+        [
+          "Administration",
+          "Policy configuration and operational visibility preserve human authority over execution."
+        ]
+      ],
+      "status": "The execution architecture is undergoing migration. Not every policy boundary has completed its transition into centralized enforcement."
+    },
+    {
+      "id": "palimpsest",
+      "name": "Palimpsest",
+      "tone": "nebula",
+      "subtitle": "AI evidence and usage intelligence",
+      "intro": "Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis.",
+      "sections": [
+        [
+          "Collection",
+          "Provider-specific adapters collect transcripts, usage and quota observations without rewriting provider source files."
+        ],
+        [
+          "Evidence preservation",
+          "The PostgreSQL collection architecture retains original records alongside normalized fields, allowing measurements to be traced to their sources."
+        ],
+        [
+          "Usage intelligence",
+          "Token accounting, model pricing, cache categories and quota observations help explain resource consumption."
+        ],
+        [
+          "Collection integrity",
+          "Adapter health, recovery and capture gaps are recorded so missing evidence is not mistaken for zero activity."
+        ]
+      ],
+      "status": "The newer collection architecture is operational; search and retrieval remain development areas. The evidence-linked Memory Engine and Context Retrieval are planned. Cost estimates are not invoices."
+    },
+    {
+      "id": "telemetry",
+      "name": "Telemetry",
+      "tone": "sodium",
+      "subtitle": "Infrastructure observability",
+      "intro": "Telemetry makes the hardware conditions beneath an engineering fleet visible alongside agent activity.",
+      "sections": [
+        [
+          "Compute",
+          "CPU, GPU and memory observations help distinguish hardware pressure from agent-side delays."
+        ],
+        [
+          "Thermals and processes",
+          "Temperature, fan and process observations reveal the conditions under which workloads execute."
+        ],
+        [
+          "Network visibility",
+          "Live network monitoring and route diagnostics help operators understand traffic, subject to host configuration."
+        ],
+        [
+          "Public showcase",
+          "Representative captured data explains the monitoring surfaces without exposing live infrastructure."
+        ]
+      ],
+      "status": "Public demonstration coverage is narrower than live operational telemetry. Host measurements and network capture coverage depend on deployment configuration."
+    }
+  ],
+  "articles": [
+    {
+      "id": "engineering",
+      "name": "Engineering methodology",
+      "tone": "frost",
+      "subtitle": "Independent judgment and resource efficiency",
+      "intro": "Coordinated autonomous engineering requires mechanisms to identify mistakes, recover from limitations and preserve human authority.",
+      "sections": [
+        [
+          "Independent review",
+          "Two reviewers examine the same work from different perspectives. Disagreement is a reason to investigate evidence."
+        ],
+        [
+          "Behavioral correction",
+          "Repeated polling, unnecessary coordination and incomplete work are patterns worth diagnosing. Doctor and Mentor help refine the instructions and configurations behind that behavior."
+        ],
+        [
+          "Measuring efficiency",
+          "Compare tokens and time against useful completed work, review outcomes and task complexity. Provider caching and model differences matter when interpreting consumption."
+        ]
+      ],
+      "status": "Comparative behavioral evaluation is a development direction. No measured efficiency gains are claimed."
+    }
+  ]
+}

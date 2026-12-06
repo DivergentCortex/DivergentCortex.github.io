@@ -1,0 +1,3 @@
+# Public engineering library
+
+Curated website content is maintained in library.json, separate from the internal docs directory. Run `node ops/install-public-docs.mjs /tmp/cortex-docs-preview` to generate the static HTML preview. The showcase entrypoint installer also generates these pages. Foundation design tokens are reused directly. No private documentation or raw captures are copied. Use only approved demonstration screenshots, with descriptive alternative text and captions. Publication requires the existing approved Pages manifest and manual deployment. Initial text is based on the verified portal research and requires editorial and current-source review before publication.

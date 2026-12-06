@@ -13,3 +13,7 @@ The portal explains each product beside its doorway: what it is, what it can do,
 Once published, open the [showcase portal](https://divergentcortex.github.io/) and choose a product.
 
 For repository access and local operation, see the [documentation index](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/INDEX.md) and [setup guide](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/SETUP.md).
+
+## Public engineering library (draft)
+
+Curated public material lives in `web/public-docs/`, separately from the internal documentation. The showcase entrypoint installer generates the library HTML. Public release requires the approved Pages manifest.

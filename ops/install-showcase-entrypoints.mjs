@@ -1,3 +1,4 @@
+import { installPublicDocs } from './install-public-docs.mjs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -21,6 +22,7 @@ const overviewHtml = [
   '<ul>',
   ...overview.pieces.map(piece => `<li><a href="${escape(piece.href)}">${escape(piece.title)}</a>: ${escape(piece.text)}</li>`),
   '</ul>',
+  '<p><a href="/docs/">Engineering documentation</a></p>',
   '</main>',
 ].join('')
 
@@ -40,3 +42,5 @@ for (const [route, { title, description }] of Object.entries(metadata.pages)) {
   const page = source.replace('<title></title>', tags.join('\n    '))
   writeFileSync(new URL('index.html', dir), route === '/' ? page.replace('<div id="root"></div>', `<div id="root">${overviewHtml}</div>`) : page)
 }
+
+installPublicDocs(destination)

@@ -186,6 +186,7 @@ export function Portal() {
             </Button>
           ))}
         </nav>
+        {import.meta.env.VITE_SHOWCASE && <Button href="/docs/" variant="secondary" size="small">Engineering documentation</Button>}
         {import.meta.env.VITE_SHOWCASE && <Card className="portal__overview">
           <p><strong>{overview.title}.</strong> {overview.text}</p>
         </Card>}
