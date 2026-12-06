@@ -8,7 +8,7 @@ Divergent Cortex is a set of tools for running a fleet of AI coding agents acros
 - **Axon** shows governed file operations.
 - **Telemetry** shows CPU, GPU, thermal, network and process readings for the machine the agents run on.
 
-The portal explains each product beside its doorway: what it is, what it can do, where it is used, and what to try, with buttons to open the demo and, for Synapse, a guided tour that starts with a security threat investigation.
+The portal explains each product beside its doorway: what it is, what it can do, where it is used, and what to try, with buttons to open the demo and, for Synapse, a guided tour that starts with a security threat investigation. Each doorway also has a "Go deeper" control that opens an engineering depth view: the problem, expandable architecture and engineering sections, how it differs, where it stands, and links into the demo.
 
 Once published, open the [showcase portal](https://divergentcortex.github.io/) and choose a product.
 

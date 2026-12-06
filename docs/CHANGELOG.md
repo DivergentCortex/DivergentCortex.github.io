@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.06.1447] - Mention the portal Go deeper depth view in the README (#4042)
+Mention the portal Go deeper depth view in the README (#4042)
+
+docs/README.md now says each doorway has a Go deeper control that opens an engineering depth view: the problem, expandable architecture and engineering sections, how it differs, where it stands, and links into the demo. Source: Portal.tsx, DepthView.tsx. This component has no native manifest; its version is the changelog slot.
+
+## [2026.12.06.1446] - Document the portal engineering depth view in ARCHITECTURE, INDEX and the portal README (#4042)
+Document the portal engineering depth view in ARCHITECTURE, INDEX and the portal README (#4042)
+
+docs/ARCHITECTURE.md (Portal section) replaces "Portal.tsx does not read depth" with the shipped behavior: one "Go deeper" Button in the What is X card for each door that has a depth entry, none for a door without; a Foundation Dialog (DepthView.tsx) of six Cards; DepthSection.tsx items whose title Button carries aria-expanded and aria-controls over a hidden region with text and an optional bulleted points list; Escape, close key, scrim and Back close it with focus returned; door keys and wheel ignored while open; the 375 px MyelinDrite wrap. docs/INDEX.md adds DepthView.tsx, DepthSection.tsx and depthTypes.ts rows and corrects the showcase.json and Portal.css rows. web/pages/portal/README.md lists the three new files and the depth keys, and replaces the stale sites/web and sites/foundation paths and the typecheck commands with web/site.config.ts, web/config/site.json and ops/build-showcase.sh. Source: Portal.tsx, DepthView.tsx, DepthSection.tsx, depthTypes.ts, Portal.css, Dialog.tsx. This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1445] - Show bullets on the points list inside the portal depth view (#4042)
 Show bullets on the points list inside the portal depth view (#4042)
 
