@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Whee
 import { Button } from '@/core/components/Button'
 import { Card } from '@/core/components/Surface'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { Dialog } from '@/core/components/Dialog'
 import showcase from './showcase.json'
 import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop, backdropArtwork as artwork } from '@/core/layout/Backdrop'
@@ -43,7 +44,9 @@ export function Portal() {
   const lastWheel = useRef(0)
   const active = ((position % count) + count) % count
   const current = doors[active]
-  const product = (showcase as Record<string, ProductCopy>)[current.id]
+  const { overview, ...products } = showcase
+  const product = (products as Record<string, ProductCopy>)[current.id]
+  const [overviewOpen, setOverviewOpen] = useState(false)
 
   const step = useCallback((delta: number) => {
     window.clearTimeout(dwell.current)
@@ -67,7 +70,7 @@ export function Portal() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (entering) return
-      if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return
+      if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [role="dialog"], [contenteditable="true"]')) return
       if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
       else if (event.key === 'Enter') enter()
@@ -178,8 +181,15 @@ export function Portal() {
               {door.display_name}
             </Button>
           ))}
+          {import.meta.env.VITE_SHOWCASE && <Button variant="ghost" size="small" aria-haspopup="dialog" onClick={() => setOverviewOpen(true)}>
+            {overview.label}
+          </Button>}
         </nav>
       </div>
+      {import.meta.env.VITE_SHOWCASE && <Dialog open={overviewOpen} onClose={() => setOverviewOpen(false)} focusPanel className="portal__overview"
+        title={overview.title} description={overview.description}>
+        {overview.pieces.map(piece => <p key={piece.title}><strong>{piece.title}.</strong> {piece.text}</p>)}
+      </Dialog>}
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>
   )

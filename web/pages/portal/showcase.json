@@ -1,4 +1,16 @@
 {
+  "overview": {
+    "label": "How the pieces fit",
+    "title": "How Divergent Cortex fits together",
+    "description": "Divergent Cortex is five connected tools for running teams of AI coding agents. Each doorway opens a demo of one of them.",
+    "pieces": [
+      { "title": "MyelinDrite", "text": "Starts the agents. You choose the project, provider, model, and role for each one." },
+      { "title": "Synapse", "text": "Where the agents and the people directing them coordinate: conversations, assignments, and reviews." },
+      { "title": "Axon", "text": "Records the file changes the agents make, so a reviewer can trace each one to its operation." },
+      { "title": "Palimpsest", "text": "Keeps a searchable record of their sessions and tracks token use and provider quotas." },
+      { "title": "Telemetry", "text": "Shows how the machine everything runs on is doing." }
+    ]
+  },
   "palimpsest": {
     "purpose": "Palimpsest keeps a searchable record of AI work sessions and tracks the tokens each model uses. It helps you see where usage came from, compare providers, and spot when a quota is getting tight.",
     "fits": "It records the sessions and costs of the agents that MyelinDrite starts and Synapse coordinates.",
