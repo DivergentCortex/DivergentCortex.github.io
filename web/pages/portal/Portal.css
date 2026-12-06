@@ -255,8 +255,8 @@
   .portal__showcase { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* The panels and the overview are lit by the current door, as the title and the chips are: the shared translucent panel surface lets the scene
-   show through, the edge and glow take the door's light, and type is Almendra tinted the same way. */
+/* The panels and the overview keep the shared Foundation panel surface, as the operator approved it. They are lit by the current door, as the
+   title and the chips are: the border and glow take the door's light, and type is Almendra tinted the same way. */
 :is(.portal__showcase .cortex-card, .portal__overview) {
   border: var(--cortex-hairline) solid color-mix(in srgb, var(--portal-light) 34%, transparent);
   box-shadow:
