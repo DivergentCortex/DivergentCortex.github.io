@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1467] - Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
+Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
+
+docs/ARCHITECTURE.md Publishing now describes pages-release/, ops/build-pages-candidate.sh, ops/scrub-pages-candidate.py, ops/audit-pages-candidate.py, the .github/pages-public.sha256 allowlist, the deploy-pages.yml digest gate (workflow_dispatch only, main only, PAGES_APPROVED_MANIFEST_SHA256, SHA-pinned actions) and ci.yml. Replaced the stale "cleanup is unfinished" paragraph with the go-public gate result and the remaining operator-only items, and dropped the point-in-time SHA from Repository history. docs/INDEX.md gains a Repository, release and CI files table. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1466] - Document the public-release history rewrite in docs/ARCHITECTURE.md
 Document the public-release history rewrite in docs/ARCHITECTURE.md
 

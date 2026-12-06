@@ -33,6 +33,22 @@ The operator's normative contract for ledgers and value states is the CSV set in
 - [Build order](contracts/ledger/build-order.csv): build steps, dependencies and proof.
 - [Backend needs](contracts/ledger/backend-needs.csv): what the views must serve before a consumer moves.
 
+## Repository, release and CI files
+
+| File | What it does | Callers |
+| --- | --- | --- |
+| [`README.md`](../README.md) | Front door: products, prerequisites, quickstart, verification commands, license. | Readers |
+| [`SECURITY.md`](../SECURITY.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md), [`LICENSE`](../LICENSE) | Private reporting policy, contribution rules, conduct code, MIT license. | GitHub community profile |
+| [`.github/CODEOWNERS`](../.github/CODEOWNERS), [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE), [`dependabot.yml`](../.github/dependabot.yml) | Review ownership, PR and issue templates, dependency updates. | GitHub |
+| [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Push and PR check: frontend lint, manifest digest check, release audit. | GitHub Actions |
+| [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | Manual Pages deploy gated on `PAGES_APPROVED_MANIFEST_SHA256` and the manifest; see [Architecture](ARCHITECTURE.md#publishing). | `workflow_dispatch` |
+| [`.github/pages-public.sha256`](../.github/pages-public.sha256) | Allowlist of `pages-release/` files with SHA-256 digests. | `deploy-pages.yml`, `ci.yml` |
+| [`pages-release/`](../pages-release) | Built static showcase deployed to Pages. | `deploy-pages.yml` |
+| [`ops/build-pages-candidate.sh`](../ops/build-pages-candidate.sh) | Builds a candidate under `.runtime/pages-candidate.*`. | Release operator |
+| [`ops/scrub-pages-candidate.py`](../ops/scrub-pages-candidate.py) | Removes private labels and project tokens from a candidate. | `ops/build-pages-candidate.sh` |
+| [`ops/audit-pages-candidate.py`](../ops/audit-pages-candidate.py) | Restricted-term, JSON and reference audit of a tree. | `ci.yml`, release operator |
+| [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) | Local pre-commit hooks. | Contributors |
+
 ## Portal
 
 | File | What it does | Entry point | Callers |
