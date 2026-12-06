@@ -187,19 +187,19 @@
           "title": "Task revision ledger and engineering gates",
           "text": "Every assignment is a structured ledger anchored to numbered specification revisions (R0, R1 and up) rather than a mutable Kanban card.",
           "points": [
-            "create_task runs full-history title similarity admission against registered projects, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened.",
-            "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts (W), handoffs (H), specification revisions (R), verdicts (V), and rework records (X) to their active revision.",
-            "Builders cannot resolve their own tasks; post-review Documentation (Mimir) and Sync stages verify explicit candidate_sha commit sets against remote publication through Memexon before resolution."
+            "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened.",
+            "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision.",
+            "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
           ]
         },
         {
           "title": "Proving Grounds, Raven reviews, and behavioral specialists",
           "text": "Code review and behavioral correction are separated from implementation and executed by dedicated specialist personas.",
           "points": [
-            "Moving a task to review invokes Proving Grounds headless dispatch, verifying MCP inventory for both reviewers, capping live pairs at two concurrent jobs (four Raven processes), and recovering interrupted jobs across restarts.",
+            "Moving a task to review invokes Proving Grounds headless dispatch, checking each reviewer's declared MCP inventory, capping live pairs at two concurrent jobs (four Raven processes), and recovering interrupted jobs across restarts.",
             "Huginn and Muninn apply opposing lenses in parallel: Huginn hunts simplification, deletion, and stronger architecture, while Muninn hunts hidden flaws, failure modes, and operational danger.",
             "Verdict quorum is asymmetric: a single REWORK verdict returns the task immediately, while PASS requires two distinct non-owner reviewer identities.",
-            "Doctor and Mentor operate as an independent behavioral team (exempt from automated idle release), reconstructing agent failures from physical evidence and authoring verified prompt and skill repairs."
+            "Doctor and Mentor operate as an independent behavioral team (escalated to advisors rather than mechanically released when idle), reconstructing agent failures from physical evidence and authoring verified prompt and skill repairs."
           ]
         },
         {
@@ -225,10 +225,9 @@
           "title": "Advisor authority, cross-project routing, and Axon evidence",
           "text": "Human operators retain direct control across every registered project while delegating routine coordination to scoped advisors.",
           "points": [
-            "Advisors carry zero governance voting weight and cannot claim reviews or cast verdicts; all 12 advisor capabilities are operator-controlled, fail closed, reset on relaunch via the reservation boundary, and log to an append-only audit table.",
-            "Operator posts addressing @system are distributed as typed system_directives rows to every registered project with a fresh online agent, preventing duplicate wakes and posting a per-seat wake-result audit summary; @all stays project-local.",
-            "Synapse ingests compact Axon operation manifests and range-bound review attestations bound to task revisions, injecting formatted evidence briefs directly into Raven review prompts without taking custody of file mutations.",
-            "Project decisions, doctrine, vocabulary, and snapshots persist alongside tasks; doctrine updates enforce author-or-coordinator predicates and fail closed if the durable event_log audit row cannot commit."
+            "Advisors carry zero governance voting weight, and even a fleet-scope advisor cannot claim a review or cast a verdict; the 12 advisor capabilities are operator-controlled, fail closed, reset on relaunch via the reservation boundary, and every advisor action is logged to an audit table.",
+            "Operator posts addressing @system are distributed as typed system_directives rows to every other registered project with an active agent; @all stays project-local.",
+            "Synapse keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not Synapse, holds custody of file mutations."
           ]
         }
       ],
@@ -238,14 +237,14 @@
           "text": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
           "points": [
             "update_task_status redirects builder and coordinator attempts to mark a task resolved back into review, keeping independent review verdicts the sole path forward.",
-            "Structural chatter detection classifies unauthorized terminal prose per line against Synapse frames, Claude transcripts, and Codex rollouts, recording and pricing violations without typing corrections back into panes where automated replies would trigger endless loops."
+            "Structural chatter detection classifies unauthorized terminal prose per line against Synapse frames, Claude transcripts, and Codex rollouts, recording violations without typing corrections back into panes where automated replies would trigger endless loops."
           ]
         },
         {
           "title": "Pane-safe delivery and input serialization",
           "text": "Delivering live coordination messages into active CLI sessions requires guarding against truncation, shell escaping, and keystroke collisions.",
           "points": [
-            "Complete delivery frames pass through stdin into named tmux buffers rather than command-line arguments, refusing malformed control characters and writing read receipts only after verified delivery.",
+            "Complete delivery frames pass through stdin into named tmux buffers rather than command-line arguments, refusing malformed control characters and leaving a message unread when delivery does not complete.",
             "Writes to Codex panes acquire the Connection Manager's per-seat exclusive input lock so message delivery never collides with plugin resets; held deliveries remain unread for recovery rather than dropping."
           ]
         },
@@ -254,12 +253,12 @@
           "text": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
           "points": [
             "At 50% context utilization by default, Synapse asks Claude seats for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle.",
-            "Idle assessment runs in SQL over canonical terminal frames (treating missing or stale captures as unknown rather than idle), deterministically releasing eligible idle non-operator builders past grace while escalating operator-launched seats and seats holding active work to live advisors."
+            "Idle seat release is deterministic: eligible idle non-operator builders are released, while operator-launched seats and Doctor and Mentor seats are escalated to live advisors instead."
           ]
         }
       ],
-      "differs": "Conventional multi-agent tools rely on single-provider frameworks, ephemeral chat loops, or ticket boards where one model checks its own work. Synapse binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief.",
-      "status": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard. Current known limits in source: automatic Codex compaction defaults to off, records delivery without independently verifying completion, and leaves uncertain sends unretried; Claude auto-compaction does not detect an already-queued /compact in the pane; Claude interactive Stop and mid-turn text-probe hooks default to off and Codex and Gemini have no turn-end hook equivalent; chatter detector tracking state is in memory and resets on bridge restart; Connexon capability families are built while full provider-token measurements, live client activation, and legacy-surface retirement remain open; and doctrine edits do not yet store a separate last-editor column for coordinator updates. Running today: a reviewer's identity is kept apart from the AI provider that runs it, and the review runner assigns Huginn and Muninn to providers by a seeded shuffle. A review of a tracked task derives its seed from the task id, so a rework cycle gets a reproducible assignment, and the seed is recorded on the review manifest. Planned, not running: the comparative evaluation of reviewers and of behavioral corrections across models. That is engineering direction, with no results to report yet.",
+      "differs": "Synapse binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief.",
+      "status": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard. Known limits in source: an uncertain Claude /compact send is never retried. Claude auto-compaction does not check the pane for an already-queued /compact. The chatter detector keeps its tracking state in memory, so it resets when the bridge restarts. Running today: the review runner assigns Huginn and Muninn to providers by a seeded shuffle. For a tracked task the seed derives from the task id, so a rework cycle gets a reproducible assignment, and the seed is recorded on the review manifest.",
       "explore": [
         {
           "title": "Guided walkthrough",
@@ -274,7 +273,7 @@
         {
           "title": "Task ledgers and Raven verdicts",
           "href": "/synapse/?open=tasks",
-          "text": "Inspect task #3112 (muninn REWORK, Handoff H1, R1 revision) and task #3140 (in-progress review accountability)."
+          "text": "Inspect the demo's task #3112 (muninn REWORK, Handoff H1, R1 revision) and task #3140 (in-progress review accountability)."
         },
         {
           "title": "Fleet telemetry and seat context",

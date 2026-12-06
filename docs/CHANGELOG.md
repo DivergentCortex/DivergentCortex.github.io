@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.12.06.1473] - Portal Synapse entry: narrow depth claims to what myelindrite source confirms
+Portal Synapse entry: narrow depth claims to what myelindrite source confirms
+Removed claims the source does not support (per-seat wake-result audit summary, doctrine fail-closed predicate, Codex compaction and hook defaults, pricing of chatter violations, comparative-evaluation roadmap, the Connexon activation limit list, the comparison to other multi-agent tools). Corrected create_task admission scope, the Sync-stage (Saga) publication check, the Proving Grounds inventory wording, Doctor and Mentor idle escalation, the @system distribution predicate, advisor review-claim limit, and idle seat release. Verified by a claim-to-source trace against myelindrite source, typecheck, vite build and Camoufox captures at 1440 and 768 with a clean console.
+
 ## [2026.12.06.1472] - Document the Axon portal entry structure in docs/ARCHITECTURE.md (task 4045)
 Document the Axon portal entry structure in docs/ARCHITECTURE.md (task 4045)
 
