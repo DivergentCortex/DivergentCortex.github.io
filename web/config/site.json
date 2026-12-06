@@ -1,191 +1,84 @@
 {
-  "site": {
-    "name": "Divergent Cortex",
-    "context": "Foundation"
+  "site": { "name": "Divergent Cortex", "context": "Foundation" },
+  "foundation": { "dir": "../foundation" },
+  "paths": { "site_root": "..", "runtime": ".runtime", "endpoints": "api/endpoints", "changelog": "../../docs/CHANGELOG.md" },
+  "api": {
+    "service_name": "visage-foundation-backend",
+    "host": "127.0.0.1",
+    "port": 8710,
+    "url": "http://127.0.0.1:8710",
+    "cors_origins": ["http://127.0.0.1", "http://localhost", "http://divergentcortex.localhost"]
   },
-  "foundation": {
-    "dir": "../foundation"
-  },
-  "home": "../../../",
-  "home_door": "myelindrite",
+  "frontend": { "host": "127.0.0.1", "port": 80 },
   "portal": {
     "tagline": "On the threshold of discovery",
     "doors": [
-      {
-        "id": "palimpsest",
-        "display_name": "Palimpsest",
-        "href": "../palimpsest/",
-        "light": "threshold",
-        "action": "Discover"
-      },
-      {
-        "id": "synapse",
-        "display_name": "Synapse",
-        "href": "../synapse/",
-        "light": "frost",
-        "action": "Transcend"
-      },
-      {
-        "id": "myelindrite",
-        "display_name": "MyelinDrite",
-        "href": "../myelindrite/",
-        "light": "verdant",
-        "action": "Ignite"
-      },
-      {
-        "id": "axon",
-        "display_name": "Axon",
-        "href": "../axon/",
-        "light": "sodium",
-        "action": "Converge"
-      },
-      {
-        "id": "telemetry",
-        "display_name": "Telemetry",
-        "href": "../telemetry/",
-        "light": "nebula",
-        "action": "Kindle"
-      }
+      { "id": "palimpsest", "display_name": "Palimpsest", "href": "/palimpsest", "light": "threshold", "action": "Discover" },
+      { "id": "synapse", "display_name": "Synapse", "href": "/synapse", "light": "frost", "action": "Transcend" },
+      { "id": "myelindrite", "display_name": "MyelinDrite", "href": "/myelindrite", "light": "verdant", "action": "Ignite" },
+      { "id": "axon", "display_name": "Axon", "href": "/axon", "light": "sodium", "action": "Converge" },
+      { "id": "telemetry", "display_name": "Telemetry", "href": "/telemetry", "light": "nebula", "action": "Kindle" }
     ]
   },
-  "pages": [
+  "areas": [
     {
-      "door": "palimpsest",
-      "id": "usage",
-      "title": "Usage",
-      "href": "../palimpsest/?area=usage"
+      "id": "palimpsest",
+      "display_name": "Palimpsest",
+      "route_namespace": "/palimpsest",
+      "endpoints": "api/endpoints/palimpsest",
+      "backend_url": "http://palimpsest.api.divergentcortex"
     },
     {
-      "door": "palimpsest",
-      "id": "quotas",
-      "title": "Quotas",
-      "href": "../palimpsest/?area=quotas"
+      "id": "synapse",
+      "display_name": "Synapse",
+      "route_namespace": "/synapse",
+      "endpoints": "api/endpoints/synapse",
+      "backend_url": "http://synapse.legacy.divergentcortex",
+      "grouped_backend_url": "http://synapse.api.divergentcortex",
+      "mcp": {
+        "claude_config": "~/.claude.json",
+        "plugin_root": "~/projects/cortex-plugins"
+      }
     },
     {
-      "door": "palimpsest",
-      "id": "archive",
-      "title": "Archive",
-      "href": "../palimpsest/?area=archive"
+      "id": "telemetry",
+      "display_name": "Telemetry",
+      "route_namespace": "/telemetry",
+      "endpoints": "api/endpoints/telemetry",
+      "netdata_url": "http://127.0.0.1:19999"
     },
     {
-      "door": "palimpsest",
-      "id": "pipeline",
-      "title": "Pipeline",
-      "href": "../palimpsest/?area=pipeline"
-    },
-    {
-      "door": "palimpsest",
-      "id": "system",
-      "title": "System",
-      "href": "../palimpsest/?area=system"
-    },
-    {
-      "door": "synapse",
-      "id": "watch",
-      "title": "Plexus",
-      "href": "../synapse/"
-    },
-    {
-      "door": "synapse",
-      "id": "fleet",
-      "title": "Fleet",
-      "href": "../synapse/?open=fleet"
-    },
-    {
-      "door": "synapse",
-      "id": "tasks",
-      "title": "Tasks",
-      "href": "../synapse/?open=tasks"
-    },
-    {
-      "door": "synapse",
-      "id": "advisor",
-      "title": "Advisor",
-      "href": "../synapse/?open=advisor"
-    },
-    {
-      "door": "synapse",
-      "id": "roadmap",
-      "title": "Roadmap",
-      "href": "../synapse/?open=roadmap"
-    },
-    {
-      "door": "synapse",
-      "id": "performance",
-      "title": "Agent performance",
-      "href": "../synapse/?open=performance"
-    },
-    {
-      "door": "synapse",
-      "id": "requests",
-      "title": "Requests & research",
-      "href": "../synapse/?open=requests"
-    },
-    {
-      "door": "synapse",
-      "id": "settings",
-      "title": "Settings",
-      "href": "../synapse/?open=settings"
-    },
-    {
-      "door": "synapse",
-      "id": "system",
-      "title": "System",
-      "href": "../synapse/?open=system"
-    },
-    {
-      "door": "myelindrite",
-      "id": "launch",
-      "title": "Launch",
-      "href": "../myelindrite/"
-    },
-    {
-      "door": "axon",
-      "id": "operations",
-      "title": "Operations",
-      "href": "../axon/"
-    },
-    {
-      "door": "telemetry",
-      "id": "overview",
-      "title": "Overview",
-      "href": "../telemetry/"
-    },
-    {
-      "door": "telemetry",
-      "id": "cpu",
-      "title": "CPU",
-      "href": "../telemetry/?area=cpu"
-    },
-    {
-      "door": "telemetry",
-      "id": "gpu",
-      "title": "GPU",
-      "href": "../telemetry/?area=gpu"
-    },
-    {
-      "door": "telemetry",
-      "id": "disk",
-      "title": "Disk",
-      "href": "../telemetry/?area=disk"
-    },
-    {
-      "door": "telemetry",
-      "id": "thermals",
-      "title": "Thermals",
-      "href": "../telemetry/?area=thermals"
-    },
-    {
-      "door": "telemetry",
-      "id": "processes",
-      "title": "Processes",
-      "href": "../telemetry/?area=processes"
-    },
-    {
-      "door": "telemetry",
-      "id": "lab",
-      "title": "Model lab",
-      "href": "../telemetry/?area=lab"
+      "id": "myelindrite",
+      "display_name": "MyelinDrite",
+      "route_namespace": "/myelindrite",
+      "endpoints": "api/endpoints/myelindrite"
     }
+  ],
+  "home": "/",
+  "home_door": "myelindrite",
+  "pages": [
+    { "door": "palimpsest", "id": "usage", "title": "Usage", "href": "/palimpsest?area=usage" },
+    { "door": "palimpsest", "id": "quotas", "title": "Quotas", "href": "/palimpsest?area=quotas" },
+    { "door": "palimpsest", "id": "archive", "title": "Archive", "href": "/palimpsest?area=archive" },
+    { "door": "palimpsest", "id": "pipeline", "title": "Pipeline", "href": "/palimpsest?area=pipeline" },
+    { "door": "palimpsest", "id": "system", "title": "System", "href": "/palimpsest?area=system" },
+    { "door": "synapse", "id": "watch", "title": "Plexus", "href": "/synapse" },
+    { "door": "synapse", "id": "fleet", "title": "Fleet", "href": "/synapse?open=fleet" },
+    { "door": "synapse", "id": "tasks", "title": "Tasks", "href": "/synapse?open=tasks" },
+    { "door": "synapse", "id": "advisor", "title": "Advisor", "href": "/synapse?open=advisor" },
+    { "door": "synapse", "id": "roadmap", "title": "Roadmap", "href": "/synapse?open=roadmap" },
+    { "door": "synapse", "id": "performance", "title": "Agent performance", "href": "/synapse?open=performance" },
+    { "door": "synapse", "id": "requests", "title": "Requests & research", "href": "/synapse?open=requests" },
+    { "door": "synapse", "id": "settings", "title": "Settings", "href": "/synapse?open=settings" },
+    { "door": "synapse", "id": "system", "title": "System", "href": "/synapse?open=system" },
+    { "door": "myelindrite", "id": "launch", "title": "Launch", "href": "/myelindrite" },
+    { "door": "axon", "id": "operations", "title": "Operations", "href": "/axon" },
+    { "door": "telemetry", "id": "overview", "title": "Overview", "href": "/telemetry" },
+    { "door": "telemetry", "id": "cpu", "title": "CPU", "href": "/telemetry?area=cpu" },
+    { "door": "telemetry", "id": "gpu", "title": "GPU", "href": "/telemetry?area=gpu" },
+    { "door": "telemetry", "id": "thermals", "title": "Thermals", "href": "/telemetry?area=thermals" },
+    { "door": "telemetry", "id": "network", "title": "Network", "href": "/telemetry?area=network" },
+    { "door": "telemetry", "id": "processes", "title": "Processes", "href": "/telemetry?area=processes" },
+    { "door": "telemetry", "id": "lab", "title": "Model lab", "href": "/telemetry?area=lab" }
   ]
 }

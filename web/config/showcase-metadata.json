@@ -1,0 +1,29 @@
+{
+  "public_origin": "https://divergentcortex.github.io",
+  "pages": {
+    "/": {
+      "title": "Divergent Cortex | AI Coding Agent Fleet Demo",
+      "description": "Explore a working demo of an AI coding agent fleet. Follow tasks through reviews, see how an advisor coordinates work, and explore token use and costs."
+    },
+    "/overview/": {
+      "title": "Divergent Cortex | Fleet Overview",
+      "description": "See the services that coordinate agent work, launcher seats, usage, and operational telemetry."
+    },
+    "/synapse/": {
+      "title": "Synapse | AI Agent Fleet Coordination Demo",
+      "description": "Explore how a fleet of coding agents handles tasks, reviews, and project conversations. Follow the advisor through an overnight shift in the interactive demo."
+    },
+    "/palimpsest/": {
+      "title": "Palimpsest | Agent Token Usage and Cost",
+      "description": "Explore how Divergent Cortex tracks agent transcripts, token usage, cost, and provider quotas."
+    },
+    "/myelindrite/": {
+      "title": "MyelinDrite | AI Agent Launcher",
+      "description": "Explore how Divergent Cortex seats coding agents across providers and projects."
+    },
+    "/telemetry/": {
+      "title": "Divergent Cortex | Workstation Telemetry",
+      "description": "Explore workstation telemetry for the system running the Divergent Cortex fleet."
+    }
+  }
+}

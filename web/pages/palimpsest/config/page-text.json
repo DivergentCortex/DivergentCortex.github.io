@@ -3,7 +3,7 @@
   "screens": {
     "usage": {
       "title": "Usage",
-      "description": "Tokens, cost and activity across indexed sources. Captured data keeps its recorded range."
+      "description": "Tokens, cost and activity across indexed sources."
     },
     "quotas": {
       "title": "Quotas",
