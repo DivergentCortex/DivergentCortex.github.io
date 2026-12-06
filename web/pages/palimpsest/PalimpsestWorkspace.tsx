@@ -10,6 +10,7 @@ import helpConfig from './config/help.config.json'
 import strings from './config/page-text.json'
 import showcaseRange from './config/showcase-range.json'
 import site from '../../config/site.json'
+import visitorPages from '../../config/visitor-pages.json'
 import { palimpsestPages } from './pages'
 import { ArchiveArea } from './boards/ArchiveBoard'
 import { PipelineArea } from './boards/PipelineBoard'
@@ -210,6 +211,7 @@ export function PalimpsestWorkspace() {
       sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door}
       currentDoor="palimpsest" currentPage={area} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
+        {import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.palimpsest[area]}</p>}
         {weeksError && <RecessedWell tone="critical" role="alert">{weeksError}</RecessedWell>}
         {liveErrors && <RecessedWell tone="critical" role="alert">{liveErrors}</RecessedWell>}
         {usageRange.errorText && (

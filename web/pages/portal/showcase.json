@@ -1,14 +1,13 @@
 {
   "overview": {
-    "label": "How the pieces fit",
-    "title": "How Divergent Cortex fits together",
-    "description": "Divergent Cortex is five connected tools for running teams of AI coding agents. Each doorway opens a demo of one of them.",
+    "title": "How it fits together",
+    "text": "Divergent Cortex is five connected tools for running teams of AI coding agents. MyelinDrite starts the agents, Synapse is where they coordinate, Axon records the file changes they make, Palimpsest tracks their usage, and Telemetry watches the machine they run on.",
     "pieces": [
-      { "title": "MyelinDrite", "text": "Starts the agents. You choose the project, provider, model, and role for each one." },
-      { "title": "Synapse", "text": "Where the agents and the people directing them coordinate: conversations, assignments, and reviews." },
-      { "title": "Axon", "text": "Records the file changes the agents make, so a reviewer can trace each one to its operation." },
-      { "title": "Palimpsest", "text": "Keeps a searchable record of their sessions and tracks token use and provider quotas." },
-      { "title": "Telemetry", "text": "Shows how the machine everything runs on is doing." }
+      { "title": "MyelinDrite", "href": "/myelindrite/", "text": "Starts the agents. You choose the project, provider, model, and role for each one." },
+      { "title": "Synapse", "href": "/synapse/", "text": "Where the agents and the people directing them coordinate: conversations, assignments, and reviews." },
+      { "title": "Axon", "href": "/axon/", "text": "Records the file changes the agents make, so a reviewer can trace each one to its operation." },
+      { "title": "Palimpsest", "href": "/palimpsest/", "text": "Keeps a searchable record of their sessions and tracks token use and provider quotas." },
+      { "title": "Telemetry", "href": "/telemetry/", "text": "Shows how the machine everything runs on is doing." }
     ]
   },
   "palimpsest": {
@@ -28,6 +27,7 @@
     "scenarios": [
       {
         "title": "Security threat investigation",
+        "featured": true,
         "text": "The featured tour. A security alert on a finance workstation, DET-77031, is traced from the first report to the team's decision."
       },
       {
@@ -46,31 +46,71 @@
     "tour_href": "/synapse/?tour=1"
   },
   "myelindrite": {
-    "purpose": "MyelinDrite sets up AI agents to work on a project. It brings the choice of provider, model, and role together so you can see who is assigned to the work.",
+    "purpose": "MyelinDrite sets up AI agents to work on a project. You choose the project, the agent, and the provider, check the launch plan, and then start the agent, so everyone can see who is assigned to the work and how they were started.",
     "fits": "It starts the agents that Synapse coordinates and that Palimpsest and Axon record.",
-    "capabilities": [
-      { "title": "Launch", "text": "Pick a project, then explore the provider, model, and role choices before an agent starts." },
-      { "title": "Assignments", "text": "See which agent is assigned to which project and in what role." }
+    "scenarios": [
+      {
+        "title": "Staffing a team for a job",
+        "text": "A project needs a security analyst, an Office 2026 deployment engineer, and an Axon infrastructure developer. MyelinDrite starts each one with the right project and role, across providers such as Claude, Codex, and Gemini."
+      },
+      {
+        "title": "Seeing who is online",
+        "text": "Before adding another agent, check the fleet panel to see which agents and which advisor are already working."
+      }
     ],
-    "try": "Open Launch, pick a project, and explore the provider and role choices before starting an agent."
+    "also": "It suits any case where one person starts several agents and needs to keep track of which provider, model, and role each one has.",
+    "capabilities": [
+      { "title": "Fleet now", "text": "See which agents and advisors are online and which project each one belongs to." },
+      { "title": "Launch a specialist", "text": "Pick a project, then choose the agent and provider you want to start." },
+      { "title": "Ready to launch", "text": "Read the launch plan for the choices you made and the instructions the agent will start with." },
+      { "title": "Progress and log", "text": "Follow a launch through its stages and read its log line by line." },
+      { "title": "Session history", "text": "Look back at earlier agent sessions, with their provider, project, and start and end times." }
+    ],
+    "try": "Pick a project, then choose an agent and a provider. Read the launch plan in Ready to launch, then preview the launch and watch its stages and log."
   },
   "axon": {
     "purpose": "Axon gives AI agents a consistent way to work with files. It records what they requested and what happened, so someone reviewing the work can trace a change to the operation that made it.",
     "fits": "It sits between the agents and their files, so a reviewer in Synapse can follow a task to the change that satisfied it.",
-    "capabilities": [
-      { "title": "Operations", "text": "Inspect a recorded file operation and see its tool and outcome." },
-      { "title": "Task evidence", "text": "Follow the evidence behind each file change, from the request to the result." }
+    "scenarios": [
+      {
+        "title": "Reviewing a safety fix",
+        "text": "On the Axon team, change #3112 closed a gap where a tool call could be allowed with no policy checked. Its recorded operations show which files the agent changed and what ran."
+      },
+      {
+        "title": "Handing work to another agent",
+        "text": "When one agent passes a task to another, the new owner can read the operations already recorded for it instead of starting from the summary alone."
+      }
     ],
-    "try": "Open Operations and inspect a recorded file operation. Look for the tool, the outcome, and the evidence left for review."
+    "also": "It applies to any agent work where a reviewer needs a record of file changes and command runs that they can trust.",
+    "capabilities": [
+      { "title": "Operation journal", "text": "Browse recorded operations with the task, kind of operation, outcome, agent, and time for each." },
+      { "title": "Outcome filter", "text": "Show every operation, only the ones that were applied, or only the ones that were refused." },
+      { "title": "Operation record", "text": "Open one operation to read its Synapse task, its outcome, the agent that ran it, and how many resources it affected." },
+      { "title": "Link to the task", "text": "Go from an operation to the Synapse tasks list, where the specification and review for that work live." }
+    ],
+    "try": "Open Operations and filter by outcome. Then open a record to read its task, operation, and agent, and follow the link to the Synapse tasks. The records in the demo are an example snapshot."
   },
   "telemetry": {
     "purpose": "Telemetry shows how the machine running the agents is doing. CPU load, GPU memory, temperatures, and network activity help you see which resource is under pressure.",
     "fits": "It watches the machine that MyelinDrite, Synapse, Axon, and Palimpsest all run on.",
-    "capabilities": [
-      { "title": "CPU and GPU", "text": "See how busy the machine is and how much GPU memory the work uses." },
-      { "title": "Thermals", "text": "Compare temperatures to see which components are running hot." },
-      { "title": "Network and processes", "text": "See which interfaces carried traffic and which programs use the CPU and memory." }
+    "scenarios": [
+      {
+        "title": "Finding the bottleneck",
+        "text": "When several agents run at once and work slows down, the Overview shows whether the CPU, memory, or GPU is under pressure."
+      },
+      {
+        "title": "Running local models",
+        "text": "The Model lab lists the local model runtimes, the llama-server settings, and the models on disk."
+      }
     ],
-    "try": "Start with Overview, then open GPU to compare how busy the device is with how much memory it is using."
+    "also": "It is also the place to check temperatures and fan speeds during a long run, and to see which programs use the most CPU and memory.",
+    "capabilities": [
+      { "title": "Overview", "text": "Read the loaded model, GPU temperature, and the latest sample, with a card for each resource." },
+      { "title": "CPU", "text": "Follow utilization, each core's load and clock, the run queue, and pressure." },
+      { "title": "GPU", "text": "Follow the GPU's engines, temperature, power, memory, and PCIe traffic." },
+      { "title": "Thermals", "text": "Read every temperature sensor and fan, each in the band it belongs to." },
+      { "title": "Network and processes", "text": "See throughput and TCP health by interface, and the ten processes using the most CPU and memory." }
+    ],
+    "try": "Start with Overview, then open GPU to compare how busy the device is with how much memory it is using. The readings in the demo are illustrative."
   }
 }

@@ -5,6 +5,7 @@ import { SegmentedButtons } from '@/core/components/SegmentedButtons'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
 import site from '../../config/site.json'
+import visitorPages from '../../config/visitor-pages.json'
 import strings from './config/page-text.json'
 import { telemetryPages } from './pages'
 import { CpuArea } from './areas/CpuArea'
@@ -87,6 +88,7 @@ export function TelemetryWorkspace() {
           : <SegmentedButtons label="Telemetry history range" options={timeRanges} value={range} onChange={setRange} />)}
       </div>}>
       <WorkspaceFrame>
+        {import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.telemetry[area]}</p>}
         {errorText && <RecessedWell tone="warning" role="status">{import.meta.env.VITE_SHOWCASE ? 'Telemetry snapshot unavailable.' : 'Some Netdata readings are unavailable.'} <span title={errorText}>See the affected readings for details.</span></RecessedWell>}
         {area !== 'network' && headerReady && <HeaderReadouts apiData={apiData} />}
 

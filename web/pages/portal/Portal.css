@@ -204,17 +204,9 @@
   pointer-events: auto;
 }
 
-/* The overview dialog sits centred at reading width instead of filling the window. */
-.cortex-dialog.portal__overview {
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
-  inline-size: min(36rem, calc(100% - var(--cortex-space-lg) * 2));
-  block-size: auto;
-  max-block-size: calc(100% - var(--cortex-space-lg) * 2);
-}
-
-.portal__overview p {
-  margin: 0;
+/* The overview note sits under the doorway chips at reading width, between the two side panels. */
+.portal__overview {
+  max-inline-size: 36rem;
 }
 
 /* One column of stacked cards: layout only. */
