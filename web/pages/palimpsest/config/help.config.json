@@ -1037,10 +1037,10 @@
     "ledger": "Captured usage rows by date, source, provider, model and project, exactly as served. Open it from any mark in Daily breakdown.",
     "cache": "Tokens served from prompt cache per day, and the cost they would have had at uncached prices.",
     "capTrend": "Anthropic-reported usage for the 4-hour session and the 7-day week, as captured every 15 minutes. Gaps are missed captures.",
-    "weeks": "Each week from Sunday: Anthropic’s reported closing gauge against Palimpsest’s estimate from its own token evidence, with tokens per day underneath. Days that have not happened are empty, not zero.",
+    "weeks": "Each week from Sunday: Anthropic's reported closing gauge against Palimpsest's estimate from its own token evidence, with tokens per day underneath. Days that have not happened are empty, not zero.",
     "capacity": "Implied weekly capacity in tokens (tokens used divided by reported week %) against the reported week %. Steps are where the implied capacity changed.",
     "windows": "Each 15-minute capture window: the cap reading at start and end, CLI request counts and the corpus evidence inside it. Flagged windows had a cost spike or a cap jump.",
-    "cliUsage": "What Claude’s own /usage report says drove the last 7 days: share of requests by MCP server, skill, subagent and plugin.",
+    "cliUsage": "What Claude's own /usage report says drove the last 7 days: share of requests by MCP server, skill, subagent and plugin.",
     "dbTables": "Row counts per table in the Palimpsest database."
   },
   "$showcase_cards": {

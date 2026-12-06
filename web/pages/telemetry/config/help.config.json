@@ -39,7 +39,7 @@
   "gpu": {
     "route": "gpu",
     "sql_view": "telemetry.v_gpu",
-    "shows": "Utilization, clocks, thermal readings and device-specific readings from the selected GPU’s Netdata charts.",
+    "shows": "Utilization, clocks, thermal readings and device-specific readings from the selected GPU's Netdata charts.",
     "read": "Use the device selector to switch between the GPU charts found in the Netdata inventory.",
     "fields": {
       "gpu_model": "the card",
@@ -154,7 +154,7 @@
   "sensors": {
     "route": "sensors",
     "sql_view": "telemetry.v_sensors",
-    "shows": "Temperature sensors discovered in Netdata’s inventory.",
+    "shows": "Temperature sensors discovered in Netdata's inventory.",
     "read": "Read each sensor by its reported label and device group.",
     "fields": {
       "sensor_label": "sensor name",
@@ -169,8 +169,8 @@
   "sensor_voltages": {
     "route": "sensor_voltages",
     "sql_view": null,
-    "shows": "Voltage channels discovered in Netdata’s sensor inventory.",
-    "read": "Each reading is in volts and uses the collector’s channel label.",
+    "shows": "Voltage channels discovered in Netdata's sensor inventory.",
+    "read": "Each reading is in volts and uses the collector's channel label.",
     "fields": {
       "sensor_label": "Label reported by Netdata",
       "voltage_v": "Voltage in volts"

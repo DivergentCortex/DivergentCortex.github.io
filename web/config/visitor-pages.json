@@ -1,7 +1,7 @@
 {
   "palimpsest": {
     "usage": "See how much each AI provider used. Open Daily breakdown to inspect the usage behind the totals.",
-    "quotas": "See how much of each provider’s allowance is left and when it resets.",
+    "quotas": "See how much of each provider's allowance is left and when it resets.",
     "archive": "Find recorded AI work sessions. Open a conversation to read what the agent did.",
     "pipeline": "Follow recorded sessions as they are collected and made searchable.",
     "system": "Check the health of the services that collect and organize session records."
@@ -9,7 +9,7 @@
   "synapse": {
     "fleet": "See who is working across projects. Open an agent to inspect its assignment and activity.",
     "tasks": "Follow an assignment from its specification through work and review. Open a task to read its history.",
-    "advisor": "See what needs the operator’s attention and read the latest fleet recap.",
+    "advisor": "See what needs the operator's attention and read the latest fleet recap.",
     "roadmap": "See how work is grouped into milestones. Select a project to review its progress and decisions.",
     "performance": "Compare how agents use tokens, finish tasks, and pass review. Open the leaderboard help to see what each column measures.",
     "requests": "Read requests and research that inform future work. Switch tabs to see how proposals and findings are organized.",
@@ -22,7 +22,7 @@
     "gpu": "See how much GPU time and memory the workload uses.",
     "thermals": "Compare temperatures across the machine to see which components are running hot.",
     "network": "See which network interfaces carried traffic and how much they sent and received.",
-    "processes": "Find which running programs account for the machine’s CPU and memory use.",
+    "processes": "Find which running programs account for the machine's CPU and memory use.",
     "lab": "Inspect the resources used to run models on this machine."
   }
 }

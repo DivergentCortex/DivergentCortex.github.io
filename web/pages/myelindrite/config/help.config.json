@@ -135,11 +135,11 @@
         },
         {
           "name": "started_at_local",
-          "meaning": "Session start in the provider’s local time."
+          "meaning": "Session start in the provider's local time."
         },
         {
           "name": "ended_at_local",
-          "meaning": "Session end in the provider’s local time."
+          "meaning": "Session end in the provider's local time."
         },
         {
           "name": "attribution_state",
