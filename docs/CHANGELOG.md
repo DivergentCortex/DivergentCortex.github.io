@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1420] - INDEX.md maps the research, telemetry and sessions outputs of build-supporting-routes.mjs (#4031)
+INDEX.md maps the research, telemetry and sessions outputs of build-supporting-routes.mjs (#4031)
+
+The build-supporting-routes.mjs row in docs/INDEX.md now names all four files it writes (fleet, research, telemetry, sessions in web/pages/synapse/config/data/post_api/), the 5 research dossiers and their citations, the illustrative telemetry readings, the 7 session records, and the three fleet event records (#3126, #3125, #3121). This project carries no version manifest; the changelog slot is the release identifier.
+
 ## [2026.12.06.1419] - Document the Synapse replay clock and the Axon and Office tour stories
 Document the Synapse replay clock and the Axon and Office tour stories
 Added the replay clock (useReplayClock.ts, replay-clock.json, showcaseReplay.ts) and the Office 2026 #3126, Axon #3112 ruling and Axon H1 tour stories to INDEX.md (Synapse guided tour) and VISITOR_WALKTHROUGHS.md. Code landed in commit 45fc1d1.
