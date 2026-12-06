@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.06.1402] - INDEX.md maps the Synapse guided tour layer
+INDEX.md maps the Synapse guided tour layer
+
+Added a Synapse guided tour section to docs/INDEX.md listing each file under web/pages/synapse/controls that makes up the tour (callout, spotlight, transport, terminal pop-out, typed guide text, anchors, autoplay, playback plan, pacing, copy, outline, placement, types) with what it does and its callers, the showcase-only gating, and the walkthrough.json pacing keys. Recorded drift: the other INDEX.md Synapse tables link paths under web/pages/synapse/src/, which does not exist in this checkout (files sit directly under web/pages/synapse/).
+
+## [2026.12.06.1401] - Portal: richer side panels that change with each doorway, led by real-world work
+Portal: richer side panels that change with each doorway, led by real-world work
+
+The portal's two side panels now say more for each of the five doorways (operator 96319, 96353). The left panel explains what the product is and how it fits with the other four. Synapse adds a Where it is used card that leads with the featured security threat investigation (DET-77031), then the Office 2026 SCCM deployment, and names Windows update analysis, fleet analysis and MCP server builds as the other work it serves. The right panel lists what the visitor can do in that product and what to try, with a Start guided tour button where a tour exists and an Open demo button for every product. The panels are wider on large screens. The portal and product pages keep their title, description and Open Graph tags; their wording is updated to describe coordinated agent work. Also in this entry: the Synapse tour's manual-mode wording and the step-panel hint added earlier in the same pass.
+
+## [2026.12.06.1400] - Synapse tour: manual steps say what to click; intro frames Synapse as real coordination work
+Synapse tour: manual steps say what to click; intro frames Synapse as real coordination work
+
+When a visitor steps through the tour themselves, a step that waits for their own click now says so: a note in the step panel asks them to click the highlighted control, or press Play and let the tour do it. The Whisper note step tells a manual visitor to type the note and choose Send message instead of saying the tour writes it. The intro now describes Synapse as the place agents and people coordinate real work, such as a security investigation, a software deployment or a fleet analysis, before it names the simulated alert the tour follows (operator 96319). Tour pacing, typing and the callout layout are unchanged. Earlier edits in this pass: the intro wording and a build-entry swap used only to capture before and after screenshots, restored by the entrypoint installer.
+
 ## [2026.12.06.1399] - Synapse tour: step text types out; the reading progress bar is gone
 Synapse tour: step text types out; the reading progress bar is gone
 
