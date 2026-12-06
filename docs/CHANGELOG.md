@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026.12.06.1433] - feat(synapse): wire content-sensitive pacing, automated alert plus operator extra findings, agent reactions, and specialist stories
+feat(synapse): wire content-sensitive pacing, automated alert plus operator extra findings, agent reactions, and specialist stories
+
+Updated useTourAutoplay to hold until preview completes, tourPlayback to select real fleet skills and locate body-portaled tour controls, showcaseTransport to emit security-engineer and synapse-advisor reactions on Threat Analysis operator posts, SynapseWorkspace to pass viewKey/skipToken, and walkthrough.json for content-proportional dwell, automated alert intake with extra operator findings, Huginn/Muninn opposing reviewers, Doctor/Mentor behavioral specialists, and cross-provider specialist families.
+
+## [2026.12.06.1432] - feat(synapse): wire unobstructed preview phase, body-portaled overlay, and actionable target pulse
+feat(synapse): wire unobstructed preview phase, body-portaled overlay, and actionable target pulse
+
+Wired useTourPresentationPhase into WalkthroughCallout and GuideText so newly opened pages and modals render unobstructed with zero dimming/spotlight/callout before animating into place and starting typing/reading timers. Portaled the tour layer to document.body in useTourAnchors to eliminate dialog clipping and scrollbars, added rAF settle measurement after scrollIntoView, and added clickable target pulse animations with reduced-motion guards in TourSpotlight.
+
+## [2026.12.06.1431] - feat(synapse): restore real Visage Invoke skill dialog layout and add tour presentation phase hook
+feat(synapse): restore real Visage Invoke skill dialog layout and add tour presentation phase hook
+
+Added canonical --cortex-message-compose-width (56rem) to tokens.css and Respond.css, restored FleetCommandDialog recipient bar to Visage's .cortex-respond__details layout, populated demo-skills.json with 15 real fleet skills for the 3-column grid, guarded Radix Dialog outside interactions for [data-tour-layer], and added useTourPresentationPhase plus preview/transition pacing helpers.
+
+## [2026.12.06.1430] - fix(reboot): finalize showcase output paths, config file probes, and post-swap rollback
+fix(reboot): finalize showcase output paths, config file probes, and post-swap rollback
+
+Finished updating config/paths.json route/data entries, ops/reboot/reboot_build.sh staged swap and rollback post-swap execution, and explicit createViteConfig.ts import in web/vite.showcase.config.mts.
+
+## [2026.12.06.1429] - fix(reboot): migrate root reboot workflow to unified showcase build
+fix(reboot): migrate root reboot workflow to unified showcase build
+
+Updated reboot.json, config/paths.json, web/vite.showcase.config.mts, reboot.sh, and ops/reboot modules and contract tests to drive the unified Foundation/Vite showcase build instead of four obsolete per-page npm builds, emitting version.json and compiled-file manifests, running entrypoint installation on swap and rollback, and checking live served routes and post_api fixtures.
+
 ## [2026.12.06.1428] - Complete JSX hooks for Synapse free-roam sandbox controls (#4033)
 Complete JSX hooks for Synapse free-roam sandbox controls (#4033)
 
