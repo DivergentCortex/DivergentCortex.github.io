@@ -108,6 +108,11 @@ export function OverviewModal<T extends { id: string }>({
         <Primitive.Content className="cortex-overview" data-view={drilled === null ? 'overview' : 'drill'} data-page-view={view} aria-describedby={undefined}
           style={drilled !== null && drillAccent ? { '--overview-accent': drillAccent(drilled) } as CSSProperties : undefined}
           onKeyDown={onKeyDown}
+          onInteractOutside={event => {
+            // The viewport-level tour controls are outside this modal but must not dismiss it.
+            const target = event.detail.originalEvent.target
+            if (target instanceof Element && target.closest('[data-tour-layer]')) event.preventDefault()
+          }}
           onEscapeKeyDown={(event) => {
             if (drilled === null) return
             event.preventDefault()
