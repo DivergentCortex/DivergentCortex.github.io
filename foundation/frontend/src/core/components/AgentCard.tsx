@@ -78,11 +78,12 @@ function signalLabel(name: string, signal: AgentSignal): string {
 function SignalRow({ icon: Icon, name, signal }: { icon: LucideIcon; name: string; signal: AgentSignal }) {
   const label = signalLabel(name, signal)
   return <Tooltip text={label}>
-    <span className="cortex-agent-card__signal" role="img" aria-label={label}>
+    <span className="cortex-agent-card__signal" role="img" aria-label={label} data-value-state={signal.state ?? undefined}>
       <Icon size={13} aria-hidden className="cortex-agent-card__signal-icon" />
+      {signal.label && <span className="cortex-agent-card__signal-label" aria-hidden="true">{signal.label}</span>}
       {signal.samples?.length
         ? <ActivityStrip values={signal.samples} tone={signal.state === 'missing' ? 'muted' : 'active'} label={signal.samplesLabel} compact />
-        : <Empty label={`${name} history not reported`} />}
+        : !signal.label && <Empty label={`${name} history unavailable`} />}
     </span>
   </Tooltip>
 }

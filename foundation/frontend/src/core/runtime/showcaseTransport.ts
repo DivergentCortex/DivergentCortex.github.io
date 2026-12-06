@@ -1,5 +1,6 @@
+import demoSkills from '../../../../../web/pages/synapse/config/demo-skills.json'
 import { readPalimpsestShowcase } from '../../../../../web/pages/palimpsest/data/showcase.ts'
-import { createCaptureReader, readViewFromFile, type ViewParams } from '../data/captureSource.ts'
+import { createCaptureReader, readViewFromFile, viewAnswers, type ViewParams } from '../data/captureSource.ts'
 
 const directory = '/web/pages/synapse/config/data/post_api/'
 const operatorSession = '/api/synapse/operator/session'
@@ -10,7 +11,16 @@ type Row = Record<string, unknown>
 type ItemResponse = Row & { items: Row[] }
 const posts: Row[] = []
 const advisorPosts: Row[] = []
+const directPosts: Row[] = []
+const relievedAgents = new Set<string>()
+const demoMcpServers = [
+  { server_name: 'synapse', plugin_name: 'Coordination' },
+  { server_name: 'axon', plugin_name: 'Workspace tools' },
+]
+const skillDispatches = new Map<string, number>()
 const edits = new Map<number, Row>()
+const taskRevisions = new Map<string, { sequence: number; specification: Row; entries: Row[] }>()
+const taskRevisionKey = (project: unknown, id: unknown) => JSON.stringify([project, Number(id)])
 let nextMessageId = -1
 const paneOverrides = new Map<string, Row>()
 const projectSettings = new Map<string, boolean>()
@@ -99,6 +109,11 @@ async function primary<T>(route: string, view: string, params: Record<string, st
 export async function readShowcaseResponse(path: string): Promise<unknown> {
   const url = new URL(path, window.location.origin)
   if (url.pathname.startsWith('/upstream/palimpsest/')) return readPalimpsestShowcase(url)
+  if (url.pathname === '/api/synapse/mcp-servers') return { servers: demoMcpServers, complete: true }
+  if (url.pathname === '/api/synapse/skills') return { skills: demoSkills, complete: true }
+  if (url.pathname === '/api/synapse/skills/recent-usage') return {
+    skills: demoSkills.map(({ skill_id }) => ({ skill_id, dispatch_count: skillDispatches.get(skill_id) ?? 0 })),
+  }
   if (url.pathname === operatorSession) return { authenticated: true, demo: true }
   if (url.pathname === '/api/synapse/settings/codex-compaction') {
     const source = await read<Row>('settings', 'codex-compaction', {})
@@ -130,9 +145,30 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   const params = Object.fromEntries(url.searchParams)
   if (route === 'thread' && view === 'messages') return threadMessages(params)
   if (route === 'tasks' && view === 'list' && params.project_path) return taskList(params)
-  if (route === 'agents' && view === 'roster' && params.q && params.project_path) {
-    const source = await read<ItemResponse>(route, view, { project_path: params.project_path, agent_id: null })
-    return listPage(source, source.items.filter(seat => seat.agent_id === params.q), params)
+  if (route === 'tasks' && (view === 'ledger' || view === 'detail')) {
+    const source = await read<Row>(route, view, params)
+    const saved = taskRevisions.get(taskRevisionKey(params.project_path, params.task_id))
+    if (!saved) return source
+    if (view === 'detail') return { ...source, task: { ...(source.task as Row), revision_seq: saved.sequence,
+      description: saved.specification.description } }
+    const ledgerViews = source.ledger_views as Record<string, Row[]> | undefined
+    return { ...source, current_revision: saved.specification.label, effective_specification: saved.specification,
+      ledger: [...saved.entries, ...(source.ledger as Row[] ?? [])],
+      ledger_views: { ...ledgerViews, R: [...saved.entries, ...(ledgerViews?.R ?? [])] } }
+  }
+  if (route === 'agents' && view === 'roster') {
+    const query = params.q && params.project_path ? { project_path: params.project_path, agent_id: null }
+      : params.only_online === 'true' && !params.page && !params.project_path ? { ...params, page: '1' } : params
+    const roster = await read<ItemResponse>(route, view, query)
+    const active = roster.items.filter(seat => !relievedAgents.has(String(seat.agent_id)))
+    if (params.q) return listPage(roster, active.filter(seat => seat.agent_id === params.q), params)
+    if (active.length === roster.items.length) return roster
+    const removed = roster.items.filter(seat => relievedAgents.has(String(seat.agent_id)))
+    const groups = roster.group_counts as { activity_group: string; count: number }[] | undefined
+    return { ...roster, ...listPage(roster, active, { ...params, page: '1' }), page: roster.page,
+      ...(groups ? { group_counts: groups.map(group => ({ ...group,
+        count: group.count - removed.filter(seat => seat.activity_group === group.activity_group).length,
+      })) } : {}) }
   }
   if (route === 'projects' && params.project_path && Object.hasOwn(projectSettingColumns, view)) {
     const source = await read<Row>(route, view, params)
@@ -146,6 +182,15 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     return { ...source, messages, total: messages.length }
   }
 
+  if (route === 'fleet' && !params.project_path && (view === 'terminal-frames' || view === 'terminal-inventory')) {
+    const file = await captures().loadRoute(route)
+    const key = view === 'terminal-inventory' ? 'sessions' : 'items'
+    const responses = viewAnswers(file.views?.[view]).map(answer => answer.response as Row)
+    const rows = new Map(responses.flatMap(response => ((response[key] as Row[] | undefined) ?? [])
+      .map(row => [row.agent_id, row] as const)))
+    return { ok: true, inventory_fresh: responses.some(response => response.inventory_fresh === true),
+      [key]: [...rows.values()] }
+  }
   if (route === 'fleet' && view === 'terminal-panes') {
     const captured = await captures().readView<{ rows: Row[] }>(route, view, params)
     if (!captured.ok) throw new Error(captured.message)
@@ -155,9 +200,6 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   const result = await captures().readView(route, view, params)
   if (result.ok) return result.response
   if (route === 'fleet' && scopedFleetViews.has(view)) return primary(route, view, params)
-  if (route === 'agents' && view === 'roster' && params.only_online === 'true' && !params.page) {
-    return read(route, view, { ...params, page: '1' })
-  }
   if (route === 'agents' && params.agent_id && (view === 'tokens' || view === 'context')) return primary(route, view, params)
   throw new Error('This view has no matching demo response.')
 }
@@ -165,6 +207,45 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
 export async function writeShowcaseResponse(path: string, payload: object, method: 'POST' | 'PATCH'): Promise<unknown> {
   if (path === operatorSession + '/refresh' && method === 'POST') return { csrf_token: 'local-showcase' }
   const body = payload as Row
+  const relief = /^\/api\/synapse\/agents\/([^/]+)\/relieve$/.exec(path)
+  if (method === 'POST' && (relief || path === '/api/synapse/mcp-servers/reconnect')) {
+    const target = relief ? decodeURIComponent(relief[1]) : body.target_agent_id
+    const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
+    if (typeof target !== 'string' || relievedAgents.has(target) || !roster.items.some(agent => agent.agent_id === target)) {
+      throw new Error('Choose an online demo agent.')
+    }
+    if (relief) {
+      if (body.confirm !== true || typeof body.reason !== 'string' || !body.reason.trim()) throw new Error('Confirm relief and choose a reason.')
+      relievedAgents.add(target)
+      return { ok: true, relieved: true }
+    }
+    if (!demoMcpServers.some(server => server.server_name === body.server_name && server.plugin_name === body.plugin_name)) {
+      throw new Error('Choose an MCP server from the demo list.')
+    }
+    await new Promise(resolve => window.setTimeout(resolve, 1300))
+    return { ok: true }
+  }
+  if (method === 'POST' && path === '/api/synapse/tasks/demo-revision') {
+    const { project_path, task_id, addition, revision } = body
+    if (typeof project_path !== 'string' || typeof task_id !== 'number' || !Number.isSafeInteger(task_id) ||
+        typeof addition !== 'string' || !addition.trim() || typeof revision !== 'string') throw new Error('Enter a specification addition.')
+    const params = { task_id, project_path }
+    const ledger = await read<Row>('tasks', 'ledger', params)
+    const key = taskRevisionKey(project_path, task_id)
+    const saved = taskRevisions.get(key)
+    const specification = saved?.specification ?? ledger.effective_specification as Row | null
+    const current = saved?.specification.label ?? ledger.current_revision
+    const sequence = Number(specification?.revision_seq) + 1
+    if (!specification || !Number.isSafeInteger(sequence)) throw new Error('This task has no specification to revise.')
+    if (current !== revision) throw new Error('The specification changed. Reopen the editor and review the current revision.')
+    const label = `R${sequence}`
+    const text = addition.trim()
+    taskRevisions.set(key, { sequence, specification: { ...specification, label, revision_seq: sequence, change_kind: 'scope',
+      description: [specification.description, text].filter(Boolean).join('\n\n') },
+      entries: [{ type: 'R', label, title: 'Specification revised', change_kind: 'scope', summary: text,
+        against_revision: current, author_id: 'synapse-operator', created_at: new Date().toISOString() }, ...(saved?.entries ?? [])] })
+    return { ok: true, revision: label }
+  }
   if (method === 'POST' && path === '/api/synapse/settings/override') {
     const source = await read<Catalog>('settings', 'catalog', {})
     const item = source.groups.flatMap(group => group.items).find(entry => entry.key === body.key)
@@ -205,6 +286,21 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
       last_seen_at: new Date(now.getTime() + 1).toISOString(),
     })
     return { ok: true, result: 'delivered', target_session: pane.session, created_at: now.toISOString() }
+  }
+  if (method === 'POST' && (path === '/api/synapse/skills/invoke' || path === '/api/synapse/command/send-message')) {
+    const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
+    const target = path.endsWith('/invoke') ? body.agent_id : body.recipient_id
+    if (!roster.items.some(row => row.agent_id === target && row.lifecycle === 'active')) throw new Error('Choose an active demo agent.')
+    if (path.endsWith('/invoke')) {
+      const skill = demoSkills.find(({ skill_id }) => skill_id === body.skill_id)
+      if (!skill) throw new Error('Choose a skill from the demo catalog.')
+      skillDispatches.set(skill.skill_id, (skillDispatches.get(skill.skill_id) ?? 0) + 1)
+      return { ok: true }
+    }
+    if (typeof body.body !== 'string' || !body.body.trim()) throw new Error('Write a direct message.')
+    const message_id = nextMessageId--
+    directPosts.push({ message_id, recipient_id: target, body: body.body })
+    return { ok: true, message_id }
   }
   if (typeof body.body !== 'string' || !body.body.trim()) throw new Error('This action is unavailable in the demo.')
   if (path === '/api/synapse/thread/message' && method === 'POST') {

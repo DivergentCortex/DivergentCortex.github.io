@@ -33,6 +33,13 @@
 .cortex-agent-card__signals { display: flex; flex-direction: column; gap: var(--cortex-stripe); }
 .cortex-agent-card__signal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cortex-space-xs); }
 .cortex-agent-card__signal-icon { color: var(--cortex-steel); }
+.cortex-agent-card__signal-label { color: var(--cortex-text-primary); }
+.cortex-agent-card__signal:has(.cortex-agent-card__signal-label):has(> :nth-child(3)) {
+  grid-template-columns: auto max-content minmax(0, 1fr);
+}
+.cortex-agent-card__signal[data-value-state='good'] :is(.cortex-agent-card__signal-label, .cortex-agent-card__signal-icon) {
+  color: var(--cortex-status-ok);
+}
 
 .cortex-agent-card__unmonitored { color: var(--cortex-steel-bright); }
 

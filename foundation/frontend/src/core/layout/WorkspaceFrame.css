@@ -27,3 +27,9 @@
   .cortex-workspace-frame { background-image: none; }
   .cortex-status-strip { box-shadow: none; border: var(--cortex-hairline) solid CanvasText; }
 }
+
+.cortex-visitor-intro {
+  margin: 0;
+  padding: var(--cortex-space-xs) var(--cortex-space-lg);
+  color: var(--cortex-text-primary);
+}
