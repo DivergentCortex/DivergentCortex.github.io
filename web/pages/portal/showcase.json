@@ -165,29 +165,40 @@
     }
   },
   "myelindrite": {
-    "purpose": "MyelinDrite sets up AI agents to work on a project. You choose the project, the agent, and the provider, check the launch plan, and then start the agent, so everyone can see who is assigned to the work and how they were started.",
-    "fits": "It starts the agents that Synapse coordinates and that Palimpsest and Axon record.",
+    "purpose": "MyelinDrite is the execution control plane that enrolls process-bound identities, composes project-specific prompts, abstracts seven AI providers, and manages specialist sessions and fleet MCP servers.",
+    "fits": "It establishes the verified identities and composed contexts that Synapse coordinates, Axon enforces mutations against, and Palimpsest records.",
     "scenarios": [
       {
-        "title": "Staffing a team for a job",
-        "text": "A project needs a security analyst, an Office 2026 deployment engineer, and an Axon infrastructure developer. MyelinDrite starts each one with the right project and role, across providers such as Claude, Codex, and Gemini."
+        "title": "Staffing a cross-provider team",
+        "text": "Enroll and launch specialists for security analysis, SCCM rollout, and Axon infrastructure across Claude, Codex, and Gemini from one roster."
       },
       {
-        "title": "Seeing who is online",
-        "text": "Before adding another agent, check the fleet panel to see which agents and which advisor are already working."
+        "title": "Advisor-driven seat lifecycle",
+        "text": "Check live Fleet occupancy, review the composed launch plan, and dispatch or compact seats through Conduxon with launch provenance."
       }
     ],
-    "also": "It suits any case where one person starts several agents and needs to keep track of which provider, model, and role each one has.",
+    "also": "Also orchestrates desktop apps, local runtime sessions, and governed service reloads across registered repositories.",
     "capabilities": [
-      { "title": "Fleet now", "text": "See which agents and advisors are online and which project each one belongs to." },
-      { "title": "Launch a specialist", "text": "Pick a project, then choose the agent and provider you want to start." },
-      { "title": "Ready to launch", "text": "Read the launch plan for the choices you made and the instructions the agent will start with." },
-      { "title": "Progress and log", "text": "Follow a launch through its stages and read its log line by line." },
-      { "title": "Session history", "text": "Look back at earlier agent sessions, with their provider, project, and start and end times." }
+      {
+        "title": "Provider abstraction and roster",
+        "text": "Choose from registered projects, enabled specialists, and supported providers without hand-wiring CLI flags (Launch a specialist)."
+      },
+      {
+        "title": "Dynamic prompt composition",
+        "text": "Inspect the assembled baseline, modules, project append, and identity cadence block before launch (Ready to launch)."
+      },
+      {
+        "title": "Live fleet and launch stages",
+        "text": "View active seats per project and follow staged launch progress line by line (Fleet now, Progress and log)."
+      },
+      {
+        "title": "Bounded session history",
+        "text": "Review prior launches with project, provider, timestamps, and exact resume bindings (Session history)."
+      }
     ],
-    "try": "Pick a project, then choose an agent and a provider. Read the launch plan in Ready to launch, then preview the launch and watch its stages and log.",
+    "try": "Choose a project, specialist, and provider, inspect the composed launch plan and instructions, then preview the staged launch and log.",
     "depth": {
-      "problem": "Anonymous AI processes cannot participate safely in an engineering organization. Without verifiable identity, any agent or script can claim another seat's name, forge sender fields, bypass role restrictions, or leave commits and file mutations attributed to a shared machine account. MyelinDrite and Synapse solve this by treating identity as a process-bound, database-backed contract established before a client starts and verified by every MCP service on every call.",
+      "problem": "Launching autonomous AI agents at scale requires far more than opening CLI tabs. Anonymous processes cannot be held accountable; each provider uses incompatible CLI flags, instruction files, and profile formats; project context drifts when assembled by hand; and uncoordinated restarts disrupt active teams. MyelinDrite solves these problems as one execution control plane that binds identity before launch, composes deterministic project context, abstracts provider runners, and governs fleet MCP services.",
       "architecture": [
         {
           "title": "Process-bound agent identity (pyidentity and tsidentity)",
@@ -200,6 +211,55 @@
             "tsidentity mirrors startup adoption, managed tmux adoption, dead-host closure, admission, revocation listening, and O(1) verification for TypeScript services such as Axon, which inherits the retained connection context across MCP, Daemon, and Warden and forwards service-authenticated attribution to Synapse without re-authenticating the agent.",
             "Accountability persists across continuation, replacement, and relief: lease tokens match stored SHA-256 generation digests in constant time, recipient resolution enforces exact agent IDs or unambiguous single-seat project roles, dead-host closure and stale reclamation verify generation proof before releasing a reservation, and closing a binding pushes immediate pg_notify revocation."
           ]
+        },
+        {
+          "title": "Dynamic prompt composition engine",
+          "text": "Get-ComposedPrompt assembles deterministic, provider-aware system instructions at launch time rather than relying on manually copied prompt files.",
+          "points": [
+            "Layers the configured core baseline (prompts/core_baseline.md), optional Markdown modules, per-project appends (prompts/appends/{slug}_sysPrompt_appends.md), agent identity context, problem statement, mission brief, read-only Synapse identity cadence block, and an opaque launch correlation marker.",
+            "Persists generated artifacts under config/composed/ with a 40,960-byte size warning threshold, and supports stable unchanged-reuse artifacts plus an updated prompt index for daemon Codex seats."
+          ]
+        },
+        {
+          "title": "Provider abstraction",
+          "text": "Session orchestration (Start-AgentSession) stays cleanly decoupled from nine Layer 4 runner scripts so provider CLI differences never leak into identity or prompt logic.",
+          "points": [
+            "Dispatches across seven inference providers (Claude, Gemini, Codex, Grok, Hermes, DeepSeek, Perplexity) plus native Desktop apps (Launch-DesktopApp) and a local Runtime branch (Launch-Runtime).",
+            "Absorbs provider-specific quirks: JSON-encoded model_instructions_file for Codex, automated Gemini agent profile conversion and write-verification (Install-GeminiAgentProfile and gemini-profile.mjs), Claude effort-level gating, and Perplexity Orchestrator launch catalog cutoffs."
+          ]
+        },
+        {
+          "title": "Specialist library and project registry",
+          "text": "MyelinDrite separates static authority metadata from behavioral instruction prose so dispatch is explicit and auditable.",
+          "points": [
+            "config/agents.json is the sole authoritative roster (65 registered definitions, 64 enabled across 21 authority roles including engineering, advisors, Huginn and Muninn reviewers, Doctor and Mentor behavioral specialists, documentation, infrastructure, research, exhibition, security, observability, quality, council, and platform).",
+            "config/projects.json maps 46 registered project workspaces and default contexts; filesystem files alone never authorize a specialist."
+          ]
+        },
+        {
+          "title": "Execution lifecycle and Conduxon seat management",
+          "text": "A layered process spawner and an advisor-only MCP server govern how sessions start, run, resume, compact, and close.",
+          "points": [
+            "Invoke-AgentProcess executes sessions across Inline, GuakeTab, FallbackTerminal, KittyWindow (setting WM_CLASS and OS title to agent_id), WindowsTerminal, Detached tmux, Headless, and Desktop modes, releasing reservations automatically on blocking exit.",
+            "Invoke-SessionManifest prepends successful launches to a bounded 100-entry JSON manifest for exact resume lookup without acting as identity authority.",
+            "Conduxon exposes seven advisor-gated tools (launch agent, launch options, list agents, list projects, list running Kitty windows, close window, and compact seat), enforcing require_advisor on every discovery and call."
+          ]
+        },
+        {
+          "title": "MCP infrastructure and governed service reloads",
+          "text": "MyelinDrite ships three core stdio MCP servers and enforces quorum-based restarts so no agent can disrupt running infrastructure unilaterally.",
+          "points": [
+            "Connexon exposes Synapse coordination, Conduxon restricts advisor seat lifecycle, and Memexon provides narrow, fleet-locked, path-scoped Git operations (git_add, git_reset_paths, git_commit, git_push) that stamp the verified Agent trailer automatically and refuse mismatched staged vs working-tree files.",
+            "Agents never run systemctl or kill services directly: request_service_reload and vote_service_reload enforce quiescence and quorum for full-system ops/reboot.sh and single-peer confirmation from a distinct online seat for registered services (axon, palimpsest, visage), announcing every reload across project threads."
+          ]
+        },
+        {
+          "title": "Instrumentation and unified logging",
+          "text": "Every PowerShell launcher, shell wrapper, Python MCP server, and Synapse service writes to one project logs/ folder through canonical fleet logging modules.",
+          "points": [
+            "Dedicated per-concern logs cover launcher sessions (srv.launcher), identity/presence/reclamation per server, per-call MCP tool.calls and tool.detail, Memexon git audits, pure ASGI dashboard request logging (route templates only, never query strings, cookies, or bodies), and launch/review/token streams.",
+            "MyelinDrite registers no plugin hooks in source (hooks/hooks.json is empty): identity and message delivery rely on process bindings and the wake bridge rather than prompt-time hooks."
+          ]
         }
       ],
       "engineering": [
@@ -210,20 +270,28 @@
             "Connexon strips caller-identity arguments from public schemas and injects the retained binding seat on every tool call; Conduxon applies require_advisor on top of the same binding; Memexon derives Git author attribution and Agent trailers solely from the verified seat.",
             "A listener drop, PID mismatch, or closed binding marks the connection revoked and fails closed until the client reconnects a fresh server process to a still-open binding; refusal logs emit only fixed reason codes or exception class names."
           ]
+        },
+        {
+          "title": "Separating orchestration, provider runners, and safe infrastructure control",
+          "text": "Layered boundaries prevent provider CLI churn and concurrent agent activity from breaking launch integrity.",
+          "points": [
+            "Prompt composition, identity enrollment, session orchestration, provider command assembly, and terminal spawning sit in distinct PowerShell layers so adding or changing a provider never touches identity or menu orchestration.",
+            "Memexon refuses whole-index commits, force pushes, rebases, merges, and branch deletions on shared workspaces, while governed reloads serialize ops/reboot.sh behind explicit peer approval and quiescence."
+          ]
         }
       ],
-      "differs": "Conventional agent tooling relies on self-reported labels, environment variables, or shared API keys where any process can impersonate any role. Divergent Cortex establishes identity before launch in a central database, proves host ownership through Linux procfs and stdio peer verification, shares one Python implementation (pyidentity) and a matching TypeScript consumer port (tsidentity) across services, and enforces real-time PostgreSQL LISTEN/NOTIFY revocation without trusting caller-supplied fields.",
-      "status": "Implemented and enforced across MyelinDrite launches, Synapse, Connexon, Conduxon, Memexon, and the tsidentity consumer port. Current known limits in source: a binding identifies a process host under the operator's OS account rather than an individual conversation inside a shared desktop application; Codex inside VS Code has no enrollment wrapper yet (only Claude carries a VS Code wrapper); after a database outage an MCP server fails closed and requires reconnecting rather than reopening its revocation listener in place; terminal launchers still export legacy discovery environment variables even though no service treats them as identity; and launcher enrollment control remains Python-only in pyidentity while tsidentity covers service adoption, admission, revocation, and dead-host closure.",
+      "differs": "Conventional agent tooling relies on ad-hoc shell aliases, self-reported labels, environment variables, and manual prompt copying where any process can impersonate any role or restart shared services unchecked. MyelinDrite operates as an execution control plane: establishing process-bound identity in PostgreSQL before launch, composing deterministic context from a static 64-specialist roster, abstracting seven providers behind uniform orchestration, and gating seat lifecycle, Git commits, and service reloads through identity-verified MCP servers.",
+      "status": "Implemented and running in daily operations across the PowerShell launcher module, prompt composer, specialist roster, Connexon, Conduxon, Memexon, and governed service reloads. Current known limits in source: a binding identifies a process host under the operator's OS account rather than an individual conversation inside a shared desktop application; Codex inside VS Code has no enrollment wrapper yet (only Claude carries a VS Code wrapper); after a database outage an MCP server fails closed and requires reconnecting rather than reopening its revocation listener in place; terminal launchers still export legacy discovery environment variables even though no service treats them as identity; launcher enrollment control remains Python-only in pyidentity while tsidentity covers service adoption, admission, revocation, and dead-host closure; WindowsTerminal mode does not forward the EnvironmentVariables hashtable; Gemini profile conversion covers interactive launches only and omits Claude disallowedTools; and plugin hook manifests register no hooks.",
       "explore": [
         {
-          "title": "MyelinDrite Fleet and Launch Plan",
+          "title": "MyelinDrite Launch Control Plane Demo",
           "href": "/myelindrite/",
-          "text": "Inspect how project, specialist role, provider, and launch stages assemble an identified seat."
+          "text": "Select a project, specialist, and provider, inspect the composed launch plan and instructions, preview staged launch logs, and browse session history."
         },
         {
           "title": "Synapse Fleet Identity Cards",
           "href": "/synapse/?open=fleet",
-          "text": "Open any agent profile to inspect its canonical agent ID, project scope, authority role, surface, and session continuity."
+          "text": "Open any launched agent to inspect its canonical agent ID, authority role, surface, context readings, and session continuity."
         }
       ]
     }
