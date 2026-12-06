@@ -1,51 +1,133 @@
 {
   "project_path": "/srv/fleet/it-ops/threat-analysis",
-  "step_interval_ms": 12000,
+  "step_interval_ms": 9000,
+  "action_delay_ms": 3500,
+  "target_timeout_ms": 10000,
+  "intro": {
+    "title": "Synapse walkthrough",
+    "description": "An intrusion alert just landed in Threat Analysis. Follow the team from the first alert through investigation, review, and the advisor’s recap.",
+    "guidance": "The guide highlights each control and explains what it opens as the simulated incident unfolds. Pause at any time to explore the records yourself.",
+    "start_label": "Start walkthrough"
+  },
   "steps": [
     {
       "page": "watch",
       "title": "An intrusion alert enters Synapse",
-      "hint": "Threat Analysis is selected in the project bar. Expand a thread message to see the evidence, or use All projects to see related work from the other teams.",
-      "activity_ids": [41222, 41405]
+      "hint": "Watch the alert enter the Threat Analysis thread, followed by the first evidence update. Expand either message to read it. All projects returns you to the wider fleet conversation.",
+      "activity_ids": [
+        41109,
+        41137
+      ],
+      "cue": {
+        "selector": "[data-walkthrough-target=\"message-41109\"]",
+        "title": "Expand the alert",
+        "before": "This opens the intake record and shows which alert started the investigation.",
+        "after": "The record is open. It links the service desk intake to task #3140.",
+        "activate": true,
+        "result_selector": null
+      }
     },
     {
       "page": "fleet",
       "title": "Two seats on the incident",
       "hint": "The security engineer investigates the alert. The API engineer prepares the close-out. Open either card to see its task, terminal activity, and context window. Clear the project filter to return to the full fleet.",
-      "activity_ids": [41479, 41546]
+      "activity_ids": [
+        41479,
+        41546
+      ],
+      "cue": {
+        "selector": ".cortex-agent-card__open[aria-label^=\"threat-analysis-security-engineer-i1-gemini,\"]",
+        "title": "Open the security engineer",
+        "before": "This card opens the seat profile, including its current task and terminal readings.",
+        "after": "The profile shows the security engineer’s context window, terminal movement, and work.",
+        "activate": true,
+        "result_selector": ".cortex-agent-detail__hero-strip"
+      }
     },
     {
       "page": "tasks",
       "task_id": 3143,
       "title": "Completed work leaves evidence",
       "hint": "The mail search is resolved. Use Work in the ledger to see the submitted findings. The task history shows when the search began and how Synapse recorded its resolution.",
-      "activity_ids": [41560, 41567]
+      "activity_ids": [
+        41560,
+        41567
+      ],
+      "cue": {
+        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
+        "title": "Select Work",
+        "before": "This filter shows the agent’s work submissions for the mail search.",
+        "after": "The ledger now shows the searches and the evidence used to close this task.",
+        "activate": true,
+        "result_selector": null
+      }
     },
     {
       "page": "tasks",
       "task_id": 3140,
       "title": "The investigation is still under review",
       "hint": "The incident finding is in review. Compare the specification with the Work entries. The interim conclusion covers the checks performed so far, while the remaining sweep still has its own task.",
-      "activity_ids": [41570, 41624]
+      "activity_ids": [
+        41570,
+        41624
+      ],
+      "cue": {
+        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
+        "title": "Select Work",
+        "before": "Read the interim finding and compare its evidence with the task’s scope.",
+        "after": "These submissions are evidence for review. The incident is still open.",
+        "activate": true,
+        "result_selector": null
+      }
     },
     {
       "page": "advisor",
       "title": "The advisor carries the decision forward",
       "hint": "Read the morning recap in the advisor conversation. The advisor keeps the pilot hold visible while the remaining checks come back.",
-      "activity_ids": [41635]
+      "activity_ids": [
+        41635
+      ],
+      "cue": {
+        "selector": "[data-walkthrough-target=\"advisor-recap\"]",
+        "title": "Read the morning recap",
+        "before": "This is where the advisor brings the investigation status and remaining decisions together.",
+        "after": "",
+        "activate": false,
+        "result_selector": null
+      }
     },
     {
       "page": "tasks",
       "task_id": 3145,
       "title": "The morning shift starts the close-out",
       "hint": "Open Work to read the API engineer’s draft. The mail purge evidence is in, and the outstanding sweep and host release are still pending.",
-      "activity_ids": [41652]
+      "activity_ids": [
+        41652
+      ],
+      "cue": {
+        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
+        "title": "Select Work",
+        "before": "This is the other seat’s close-out draft. It records what has been confirmed and what is still pending.",
+        "after": "The draft is visible. The final sweep and host release are still pending.",
+        "activate": true,
+        "result_selector": null
+      }
     },
     {
       "page": "roadmap",
       "title": "See what still needs a decision",
       "hint": "The Threat Analysis roadmap shows the work in review alongside recorded decisions. Use Read decision to see the reason behind a decision, or change the project to compare another team’s progress.",
-      "activity_ids": [41652]
+      "activity_ids": [
+        41652
+      ],
+      "cue": {
+        "selector": "[data-walkthrough-target=\"decision-41570\"]",
+        "title": "Read the review decision",
+        "before": "This opens the recorded reason for reviewing the incident ahead of the other work.",
+        "after": "The decision detail is open. It preserves the reason and links back to the source record.",
+        "activate": true,
+        "result_selector": null
+      }
     }
   ]
 }
