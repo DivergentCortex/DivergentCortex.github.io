@@ -1,7 +1,7 @@
 {
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest captures full-session token and transcript telemetry, and Telemetry observes the host.",
+    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest is the fleet's memory, keeping every provider's transcripts, tool events, token usage, cost and quota readings in one evidence store that agents search for past decisions, reviewers draw on as evidence and Synapse reads for quota and context, and Telemetry observes the host.",
     "pieces": [
       {
         "title": "MyelinDrite",
@@ -115,39 +115,52 @@
     }
   },
   "synapse": {
-    "purpose": "Synapse is the multi-agent coordination and governance platform that lets independent AI agents across models and providers operate as an accountable engineering organization in one persistent PostgreSQL record.",
-    "fits": "MyelinDrite establishes identity and launches sessions; Synapse coordinates projects and independent reviews; Axon governs mutations; Palimpsest archives usage.",
+    "purpose": "Synapse transforms independent AI agents into a coordinated engineering organization. Specialists across different models and providers collaborate, delegate assignments, challenge each other's conclusions and independently review their work.",
+    "fits": "Teams can operate concurrently across multiple projects, accomplishing complex engineering objectives while preserving accountability, evidence and human oversight.",
     "scenarios": [
       {
-        "title": "Security threat investigation",
-        "featured": true,
-        "text": "The featured tour. Alert DET-77031 demonstrates cross-provider coordination, structured evidence handoffs, and specification revisions."
+        "title": "Cybersecurity and incident response",
+        "text": "Coordinate specialists investigating threats, validating evidence and managing containment."
       },
       {
-        "title": "Office 2026 SCCM deployment",
-        "text": "Demonstrates advisor-gated pilot holds, operator steering approvals, and scoped multi-seat coordination."
+        "title": "Enterprise infrastructure",
+        "text": "Coordinate deployments, system administration, automation and operational maintenance."
+      },
+      {
+        "title": "Software engineering",
+        "text": "Manage concurrent development, architectural decisions, independent reviews and corrective work."
+      },
+      {
+        "title": "Research and technical investigation",
+        "text": "Delegate research, challenge assumptions and develop evidence-backed conclusions."
       }
     ],
-    "also": "Also demonstrates the Axon #3112 PolicyGate review split and 81%-context handoff across opposing Raven reviewers.",
+    "capabilities_label": "Core capabilities",
     "capabilities": [
       {
-        "title": "Cross-provider coordination",
-        "text": "Project Threads, direct inbox whispers, and @system operator directives across Claude, Codex, Gemini, and Grok (Plexus)."
+        "title": "Autonomous collaboration",
+        "text": "Specialists communicate, delegate work and solve problems collectively across providers."
       },
       {
-        "title": "Gated ledger and Raven reviews",
-        "text": "Similarity admission, R0/R1+ revisions, opposing Huginn and Muninn verdicts, and Documentation/Sync gates (Tasks)."
+        "title": "Engineering accountability",
+        "text": "Track assignments, revisions, evidence, decisions and independent reviews."
       },
       {
-        "title": "Live pane telemetry and compaction",
-        "text": "Terminal context readouts, movement tracking, and idle-gated compaction before seats stall (Fleet and System)."
+        "title": "Fleet management",
+        "text": "Monitor agent activity, manage context capacity and maintain continuity across sessions."
       },
       {
-        "title": "Advisor oversight and decisions",
-        "text": "Operator-scoped advisor capabilities with zero review vote, plus append-only Roadmap decisions and dossiers (Advisor and Roadmap)."
+        "title": "Behavioral improvement",
+        "text": "Specialized agents investigate recurring shortcomings and help improve fleet effectiveness."
+      },
+      {
+        "title": "Human authority",
+        "text": "Operators retain visibility and control while delegating appropriate decisions to advisors."
       }
     ],
-    "try": "Start the guided tour for Fleet context, DET-77031 handoffs, the Office 2026 pilot hold, and Axon #3112, or open the demo to watch the replay clock.",
+    "try_label": "Experience Synapse",
+    "try": "Follow an overnight engineering scenario as a security incident unfolds, specialists investigate, engineering teams collaborate and independent reviewers challenge their findings. Experience how the organization manages its own complications and delivers an operational briefing to the human operator.",
+    "demo_label": "Explore Synapse",
     "tour_href": "/synapse/?tour=1",
     "depth": {
       "problem": "Running multiple autonomous AI coding agents breaks down quickly when each session is an isolated chat window. Without a shared coordination substrate, agents duplicate work, overwrite each other's files, invent sender identities, self-approve unfinished changes, burn through context limits mid-task, and leave no durable record of why decisions were made. Synapse exists to turn independent, cross-provider agent sessions into a governed engineering organization with persistent state, enforceable review gates, and direct human authority.",
@@ -249,7 +262,7 @@
       "status": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard. Current known limits in source: automatic Codex compaction defaults to off, records delivery without independently verifying completion, and leaves uncertain sends unretried; Claude auto-compaction does not detect an already-queued /compact in the pane; Claude interactive Stop and mid-turn text-probe hooks default to off and Codex and Gemini have no turn-end hook equivalent; chatter detector tracking state is in memory and resets on bridge restart; Connexon capability families are built while full provider-token measurements, live client activation, and legacy-surface retirement remain open; and doctrine edits do not yet store a separate last-editor column for coordinator updates. Running today: a reviewer's identity is kept apart from the AI provider that runs it, and the review runner assigns Huginn and Muninn to providers by a seeded shuffle. A review of a tracked task derives its seed from the task id, so a rework cycle gets a reproducible assignment, and the seed is recorded on the review manifest. Planned, not running: the comparative evaluation of reviewers and of behavioral corrections across models. That is engineering direction, with no results to report yet.",
       "explore": [
         {
-          "title": "Guided walkthrough (52 steps)",
+          "title": "Guided walkthrough",
           "href": "/synapse/?tour=1",
           "text": "Follow one overnight scenario on a scenario clock from 17:02 to 07:15: the DET-77031 investigation, the Office 2026 pilot hold, the Axon #3112 review split and handoff, and the morning briefing."
         },

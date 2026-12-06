@@ -25,6 +25,10 @@ interface ProductCopy {
   fits: string
   capabilities: readonly { title: string; text: string }[]
   try: string
+  /** Card titles and demo button text for this door; the generic wording applies when absent. */
+  capabilities_label?: string
+  try_label?: string
+  demo_label?: string
   tour_href?: string
   scenarios?: readonly { title: string; text: string; featured?: boolean }[]
   also?: string
@@ -160,13 +164,13 @@ export function Portal() {
           </Card>}
         </div>
         <div className="portal__panel">
-          <Card className="portal__product-capabilities" title="What you can do">
+          <Card className="portal__product-capabilities" title={product.capabilities_label ?? 'What you can do'}>
             {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
           </Card>
-          <Card className="portal__product-example" title="What to try"
+          <Card className="portal__product-example" title={product.try_label ?? 'What to try'}
             footer={<>
               {product.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
-              <Button href={current.href} variant="secondary" size="small">{`Open ${current.display_name} demo`}</Button>
+              <Button href={current.href} variant="secondary" size="small">{product.demo_label ?? `Open ${current.display_name} demo`}</Button>
             </>}>
             <p>{product.try}</p>
           </Card>
