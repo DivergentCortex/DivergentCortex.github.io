@@ -40,6 +40,7 @@ import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from '
 import { PopoutFoot } from './popouts/PopoutFoot'
 import { PageHeader } from '@/core/components/PageHeader'
 import { WalkthroughCallout } from './controls/WalkthroughCallout'
+import type { TourCue } from './controls/tourTypes'
 import { useTourAutoplay } from './controls/useTourAutoplay'
 import { useReplayClock } from './controls/useReplayClock'
 import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
@@ -194,11 +195,11 @@ export function SynapseWorkspace() {
   const orientationCue = orientation === null ? null : profileReadings?.[profileReading] ?? walkthrough.orientation[orientation]
   const reviewingTask = modal === 'tasks' && handoffId !== null
   const taskCue = reviewingTask ? (taskVerified ? walkthrough.task_revised : walkthrough.task_review) : null
-  const storyCue = storyStop === null ? null : walkthrough.stories[storyStop]
+  const storyCue = storyStop === null ? null : walkthrough.stories[storyStop] as TourCue
   const lastStory = storyStop !== null && storyStop === walkthrough.stories.length - 1
   const activeCue = storyCue ?? taskCue ?? orientationCue ?? (analysisFinish ? walkthrough.analysis_finish : handoffCue ?? (arrivalVisible ? walkthrough.steps[3] : tourStep))
   const composingHandoff = tourIndex === 4 && dialog.request?.open && dialog.request.mode === 'new'
-  const tourViewKey = storyStop !== null ? 'plexus:stories'
+  const tourViewKey = storyStop !== null ? `plexus:story:${storyStop}`
     : reviewingTask ? 'tasks:3140'
     : composingHandoff ? 'dialog:compose'
     : orientation === 6 ? 'dialog:skill'
@@ -248,17 +249,24 @@ export function SynapseWorkspace() {
     setStoryStop(stop.storyStop)
   }
 
-  /** Leaves the threat investigation for the other stories, which all live in one project's thread. */
+  /** The project a story beat reads its Threads from: its own, or the story project. */
+  function storyProject(index: number): string {
+    return (walkthrough.stories[index] as TourCue).project ?? walkthrough.stories_project_path
+  }
+  /** Leaves the threat investigation for the other stories, each shown in the Threads of the project it happened in. */
   function startStories() {
     setAnalysisFinish(false)
-    setScopePath(walkthrough.stories_project_path)
+    setScopePath(storyProject(0))
     setThreadPage(1)
     setThreadFilter('all')
     setStoryStop(0)
   }
   function nextStory() {
-    if (storyStop !== null && storyStop + 1 < walkthrough.stories.length) setStoryStop(storyStop + 1)
-    else exitTour()
+    if (storyStop !== null && storyStop + 1 < walkthrough.stories.length) {
+      setScopePath(storyProject(storyStop + 1))
+      setThreadPage(1)
+      setStoryStop(storyStop + 1)
+    } else exitTour()
   }
 
   const previousStop = tourHistory.index - (stopKey ? 1 : 0)

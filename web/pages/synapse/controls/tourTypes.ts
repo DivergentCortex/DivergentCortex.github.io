@@ -21,6 +21,10 @@ export interface TourCue {
   result?: { selector: string; title: string; text: string }
   /** Readings highlighted together, each in its own colour, with their one-sentence definitions. */
   legend?: readonly TourLegendEntry[]
+  /** The scenario time of a story beat, such as 01:21, shown beside the step count. */
+  clock?: string
+  /** The project whose Threads the beat reads from; a story without one uses the story project. */
+  project?: string
 }
 
 export interface TerminalExample {
