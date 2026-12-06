@@ -4569,11 +4569,11 @@
         {
           "agent_id": "axon-axon-maestro-i1-claude",
           "display_name": "axon-axon-maestro-i1-claude",
-          "status": "online",
-          "last_seen_at": "2026-12-03 07:14:51",
-          "last_read_message_id": 41650,
-          "read_at": "2026-12-03 07:15:00",
-          "unread_count": 0
+          "status": "offline",
+          "last_seen_at": "2026-12-03 06:55:21",
+          "last_read_message_id": 41628,
+          "read_at": "2026-12-03 06:53:05",
+          "unread_count": 2
         },
         {
           "agent_id": "axon-mcp-developer-i1-codex",
@@ -4596,11 +4596,11 @@
         {
           "agent_id": "office-2026-powershell-7-expert-i1-gemini",
           "display_name": "office-2026-powershell-7-expert-i1-gemini",
-          "status": "online",
-          "last_seen_at": "2026-12-03 07:14:39",
-          "last_read_message_id": 41650,
-          "read_at": "2026-12-03 07:15:00",
-          "unread_count": 0
+          "status": "offline",
+          "last_seen_at": "2026-12-03 04:04:08",
+          "last_read_message_id": 41442,
+          "read_at": "2026-12-03 02:21:30",
+          "unread_count": 9
         },
         {
           "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -53857,11 +53857,11 @@
           {
             "agent_id": "axon-axon-maestro-i1-claude",
             "display_name": "axon-axon-maestro-i1-claude",
-            "status": "online",
-            "last_seen_at": "2026-12-03 07:14:51",
-            "last_read_message_id": 41650,
-            "read_at": "2026-12-03 07:15:00",
-            "unread_count": 0
+            "status": "offline",
+            "last_seen_at": "2026-12-03 06:55:21",
+            "last_read_message_id": 41628,
+            "read_at": "2026-12-03 06:53:05",
+            "unread_count": 2
           },
           {
             "agent_id": "axon-mcp-developer-i1-codex",
@@ -53884,11 +53884,11 @@
           {
             "agent_id": "office-2026-powershell-7-expert-i1-gemini",
             "display_name": "office-2026-powershell-7-expert-i1-gemini",
-            "status": "online",
-            "last_seen_at": "2026-12-03 07:14:39",
-            "last_read_message_id": 41650,
-            "read_at": "2026-12-03 07:15:00",
-            "unread_count": 0
+            "status": "offline",
+            "last_seen_at": "2026-12-03 04:04:08",
+            "last_read_message_id": 41442,
+            "read_at": "2026-12-03 02:21:30",
+            "unread_count": 9
           },
           {
             "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -53940,11 +53940,11 @@
           {
             "agent_id": "axon-axon-maestro-i1-claude",
             "display_name": "axon-axon-maestro-i1-claude",
-            "status": "online",
-            "last_seen_at": "2026-12-03 07:14:51",
-            "last_read_message_id": 41643,
-            "read_at": "2026-12-03 07:15:00",
-            "unread_count": 0
+            "status": "offline",
+            "last_seen_at": "2026-12-03 06:55:21",
+            "last_read_message_id": 41631,
+            "read_at": "2026-12-03 06:54:31",
+            "unread_count": 4
           },
           {
             "agent_id": "axon-mcp-developer-i1-codex",
@@ -53996,11 +53996,11 @@
           {
             "agent_id": "office-2026-powershell-7-expert-i1-gemini",
             "display_name": "office-2026-powershell-7-expert-i1-gemini",
-            "status": "online",
-            "last_seen_at": "2026-12-03 07:14:39",
-            "last_read_message_id": 41649,
-            "read_at": "2026-12-03 07:15:00",
-            "unread_count": 0
+            "status": "offline",
+            "last_seen_at": "2026-12-03 04:04:08",
+            "last_read_message_id": 41524,
+            "read_at": "2026-12-03 04:03:18",
+            "unread_count": 12
           }
         ],
         "service_version": null

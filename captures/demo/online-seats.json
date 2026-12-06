@@ -1,6 +1,6 @@
 {
   "myel": ["myelindrite-synapse-advisor-i1-claude"],
-  "axon": ["axon-mcp-developer-i1-codex", "axon-axon-maestro-i1-claude"],
-  "office": ["office-2026-sccm-engineer-i1-codex", "office-2026-powershell-7-expert-i1-gemini"],
+  "axon": ["axon-mcp-developer-i1-codex"],
+  "office": ["office-2026-sccm-engineer-i1-codex"],
   "threat": ["threat-analysis-security-engineer-i1-gemini", "threat-analysis-api-engineer-i1-grok"]
 }

@@ -39,8 +39,8 @@ const ACTORS = {
   huginn: { id: 'huginn', role: 'reviewer', persona: null, provider: 'grok', client: 'grok', display: 'Huginn' },
   muninn: { id: 'muninn', role: 'reviewer', persona: null, provider: 'grok', client: 'grok', display: 'Muninn' },
 }
-const SEATS = Object.keys(ACTORS).filter(key => onlineSeats.has(ACTORS[key].id))
-for (const key of SEATS) ACTORS[key].online = true
+const SEATS = Object.keys(ACTORS).filter(key => ACTORS[key].project != null)
+for (const key of SEATS) ACTORS[key].online = onlineSeats.has(ACTORS[key].id)
 
 const fail = (msg) => { console.error(`build-messages: ${msg}`); process.exit(1) }
 const toTime = (s) => Date.parse(s.replace(' ', 'T') + 'Z')
