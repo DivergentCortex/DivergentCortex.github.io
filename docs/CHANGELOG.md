@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1441] - Trace the tour's Doctor, Mentor and handoff statements to their definitions and fixtures (#4050)
+Trace the tour's Doctor, Mentor and handoff statements to their definitions and fixtures (#4050)
+
+web/pages/synapse/config/walkthrough.json: step 26 no longer says the behavioral specialists isolate model suitability or inspect evidence across Palimpsest and Axon. It now says what their definitions say: either one diagnoses an agent from its record and writes the correction, neither waits for the other, they read the thread, task ledger, transcripts and tool traces, and they check later work. Comparing corrections across models is marked as engineering direction. Step 27 drops the word cleanly, which message #41617 does not say.
+
 ## [2026.12.06.1440] - Record the Synapse tour presentation phase, pulse and content-paced dwell in INDEX.md (#4048)
 Record the Synapse tour presentation phase, pulse and content-paced dwell in INDEX.md (#4048)
 
