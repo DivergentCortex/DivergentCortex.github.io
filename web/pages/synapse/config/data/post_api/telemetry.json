@@ -11,14 +11,14 @@
       "response": {
         "ok": true,
         "telemetry": {
-          "connection_model": null,
-          "database_name": null,
-          "max_connections": null,
-          "total_connections": null,
-          "active_queries": null,
-          "idle_connections": null,
-          "waiting_connections": null,
-          "saturation_percent": null
+          "connection_model": "pooled (psycopg3)",
+          "database_name": "synapse_demo",
+          "max_connections": 100,
+          "total_connections": 14,
+          "active_queries": 2,
+          "idle_connections": 12,
+          "waiting_connections": 0,
+          "saturation_percent": 14
         }
       }
     },
@@ -27,8 +27,8 @@
       "response": {
         "ok": true,
         "telemetry": {
-          "notification_queue_saturation_percent": null,
-          "listener_connections": null,
+          "notification_queue_saturation_percent": 3,
+          "listener_connections": 6,
           "delivery_latency_ms": null,
           "delivery_latency_available": false,
           "delivery_latency_status": "Delivery latency is not measured in the demo."
@@ -40,9 +40,9 @@
       "response": {
         "ok": true,
         "module_health": {
-          "process_start_time": null,
-          "total_modules_tracked": null,
-          "diverged_count": null,
+          "process_start_time": "2026-12-01 08:55:00",
+          "total_modules_tracked": 12,
+          "diverged_count": 0,
           "diverged_modules": [],
           "modules": {},
           "affected_runtimes_summary": []
