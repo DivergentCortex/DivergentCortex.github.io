@@ -185,7 +185,48 @@
       { "title": "Progress and log", "text": "Follow a launch through its stages and read its log line by line." },
       { "title": "Session history", "text": "Look back at earlier agent sessions, with their provider, project, and start and end times." }
     ],
-    "try": "Pick a project, then choose an agent and a provider. Read the launch plan in Ready to launch, then preview the launch and watch its stages and log."
+    "try": "Pick a project, then choose an agent and a provider. Read the launch plan in Ready to launch, then preview the launch and watch its stages and log.",
+    "depth": {
+      "problem": "Anonymous AI processes cannot participate safely in an engineering organization. Without verifiable identity, any agent or script can claim another seat's name, forge sender fields, bypass role restrictions, or leave commits and file mutations attributed to a shared machine account. MyelinDrite and Synapse solve this by treating identity as a process-bound, database-backed contract established before a client starts and verified by every MCP service on every call.",
+      "architecture": [
+        {
+          "title": "Process-bound agent identity (pyidentity and tsidentity)",
+          "text": "Identity is the foundation of trust across Divergent Cortex, turning independent AI sessions across incompatible providers into accountable participants bound to verified OS hosts and reservation leases.",
+          "points": [
+            "Canonical naming separates project, persona, provider, and replica instance (<project>-<persona>-<provider>, with -i<N> suffixes for concurrent replicas) while storing authority role, provider-qualified model, session ID, and launch provenance (launched_by, launch_mechanism, launch_operation_id) as structured reservation metadata.",
+            "Three PostgreSQL tables hold the authoritative record: agent_instance_reservations, agent_process_bindings, and agent_mcp_processes. Launchers enroll and bind a host process before the client starts across tmux seats, desktop apps, VS Code Claude sessions, and headless Proving Grounds jobs; a seat-name collision guard refuses catalog suffix spoofing before enrollment.",
+            "Process verification reads Linux procfs evidence (PID, start ticks, PPID, parent start ticks, real and effective UID, kernel boot ID, and PID namespace, re-reading stat to reject process races) and verifies that an ancestor in the same OS account owns both opposite stdio pipe or Unix socket endpoints. No supplied PID, executable name, tool parameter, or environment variable is accepted as proof.",
+            "Every fleet MCP server (Connexon, Conduxon, Memexon) consumes the single shared pyidentity module through run_recorded_service, scrubbing identity-claim environment variables, adopting the recorded host, admitting once via auto_register, confirming LISTEN process_binding_events before serving, and checking verify_process_binding in O(1) memory on every protected call.",
+            "tsidentity mirrors startup adoption, managed tmux adoption, dead-host closure, admission, revocation listening, and O(1) verification for TypeScript services such as Axon, which inherits the retained connection context across MCP, Daemon, and Warden and forwards service-authenticated attribution to Synapse without re-authenticating the agent.",
+            "Accountability persists across continuation, replacement, and relief: lease tokens match stored SHA-256 generation digests in constant time, recipient resolution enforces exact agent IDs or unambiguous single-seat project roles, dead-host closure and stale reclamation verify generation proof before releasing a reservation, and closing a binding pushes immediate pg_notify revocation."
+          ]
+        }
+      ],
+      "engineering": [
+        {
+          "title": "Fail-closed admission, revocation, and attribution enforcement",
+          "text": "Identity enforcement is isolated in shared modules rather than duplicated inside individual tools or prompts.",
+          "points": [
+            "Connexon strips caller-identity arguments from public schemas and injects the retained binding seat on every tool call; Conduxon applies require_advisor on top of the same binding; Memexon derives Git author attribution and Agent trailers solely from the verified seat.",
+            "A listener drop, PID mismatch, or closed binding marks the connection revoked and fails closed until the client reconnects a fresh server process to a still-open binding; refusal logs emit only fixed reason codes or exception class names."
+          ]
+        }
+      ],
+      "differs": "Conventional agent tooling relies on self-reported labels, environment variables, or shared API keys where any process can impersonate any role. Divergent Cortex establishes identity before launch in a central database, proves host ownership through Linux procfs and stdio peer verification, shares one Python implementation (pyidentity) and a matching TypeScript consumer port (tsidentity) across services, and enforces real-time PostgreSQL LISTEN/NOTIFY revocation without trusting caller-supplied fields.",
+      "status": "Implemented and enforced across MyelinDrite launches, Synapse, Connexon, Conduxon, Memexon, and the tsidentity consumer port. Current known limits in source: a binding identifies a process host under the operator's OS account rather than an individual conversation inside a shared desktop application; Codex inside VS Code has no enrollment wrapper yet (only Claude carries a VS Code wrapper); after a database outage an MCP server fails closed and requires reconnecting rather than reopening its revocation listener in place; terminal launchers still export legacy discovery environment variables even though no service treats them as identity; and launcher enrollment control remains Python-only in pyidentity while tsidentity covers service adoption, admission, revocation, and dead-host closure.",
+      "explore": [
+        {
+          "title": "MyelinDrite Fleet and Launch Plan",
+          "href": "/myelindrite/",
+          "text": "Inspect how project, specialist role, provider, and launch stages assemble an identified seat."
+        },
+        {
+          "title": "Synapse Fleet Identity Cards",
+          "href": "/synapse/?open=fleet",
+          "text": "Open any agent profile to inspect its canonical agent ID, project scope, authority role, surface, and session continuity."
+        }
+      ]
+    }
   },
   "axon": {
     "purpose": "Axon gives AI agents a consistent way to work with files. It records what they requested and what happened, so someone reviewing the work can trace a change to the operation that made it.",
