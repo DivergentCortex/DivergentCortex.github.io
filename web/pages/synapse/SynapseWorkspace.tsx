@@ -265,7 +265,11 @@ export function SynapseWorkspace() {
   const nextStop = stopKey ? tourHistory.stops[tourHistory.index + 1] : undefined
   const orientationActions: Record<number, string> = { 3: 'roster', 4: 'select', 5: 'skill', 6: 'skill-close', 7: 'whisper', 8: 'whisper-close' }
   function advanceFleetOrientation(action: string) {
-    setOrientation(step => step !== null && orientationActions[step] === action ? step + 1 : step)
+    setOrientation(step => {
+      if (step === 6 && action === 'skill-cancel') return 5
+      if (step === 8 && action === 'whisper-cancel') return 7
+      return step !== null && orientationActions[step] === action ? step + 1 : step
+    })
   }
   function nextOrientation() {
     if (profileReadings && profileReading + 1 < profileReadings.length) {
@@ -306,8 +310,14 @@ export function SynapseWorkspace() {
 
   function closeOverview() {
     if (reviewingTask) setAnalysisFinish(true)
-    else if (orientation !== null && orientation >= 1 && orientation <= 9) setOrientation(10)
-    else exitTour()
+    else if (orientation === 9) setOrientation(10)
+    else if (orientation !== null && orientation >= 1 && orientation < 9) {
+      // Closing Fleet early must not silently skip the rest of the introduction.
+      setPlaying(false)
+      setProfileReading(0)
+      setOrientation(0)
+      setTourHistory({ stops: [], index: -1 })
+    } else exitTour()
     setOverview(previous => previous.slice(0, -1))
   }
   function openTask(task: TaskRow) { exitTour(); setOverview(previous => [...previous, { page: 'tasks', task }]) }

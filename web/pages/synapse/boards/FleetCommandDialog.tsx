@@ -23,7 +23,7 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
   action: 'skill' | 'mcp'
   agents: readonly AgentRow[]
   models: ReadonlyMap<string, SeatModel>
-  onClose: () => void
+  onClose: (completed: boolean) => void
 }) {
   const [choice, setChoice] = useState<string | null>(null)
   const [help, setHelp] = useState<CommandOption | null>(null)
@@ -70,7 +70,10 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
     }
   }
 
-  return <MessageDialog open title={title} onClose={() => { if (!sending.current) onClose() }}>
+  const completed = Boolean(result && result.delivered === agents.length && result.failures.length === 0)
+  function close() { if (!sending.current) onClose(completed) }
+
+  return <MessageDialog open title={title} onClose={close}>
     <SectionHeader title="Recipients" meta={<RecessedWell>{agents.length} selected</RecessedWell>} />
     <div className="cortex-respond__details" aria-label="Selected agents">
       {agents.map(agent => <ProviderName key={agent.agent_id} provider={agent.model_provider} live={false}>
@@ -101,7 +104,7 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
       {error && <p role="alert">{error}</p>}
     </>}
     <div className="cortex-respond__actions">
-      <Button data-tour-skill-done={action === 'skill' && result ? true : undefined} variant="quiet" size="small" disabled={pending} onClick={onClose}>{result ? 'Done' : 'Cancel'}</Button>
+      <Button data-tour-skill-done={action === 'skill' && completed ? true : undefined} variant="quiet" size="small" disabled={pending} onClick={close}>{result ? 'Done' : 'Cancel'}</Button>
       {!result && <Button variant="primary" disabled={!authenticated || !picked || !agents.length || pending} onClick={() => void send()}>
         {pending ? 'Sending…' : title}
       </Button>}

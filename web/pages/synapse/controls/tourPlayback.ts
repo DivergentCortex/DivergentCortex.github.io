@@ -7,7 +7,10 @@ export interface TourStepPlan {
 }
 
 function visible(element: HTMLElement) {
-  return element.getClientRects().length > 0 && !element.closest('[hidden], [aria-hidden="true"]')
+  if (!element.getClientRects().length || element.closest('[hidden]')) return false
+  // Radix hides body siblings from assistive technology while a modal is open.
+  // The separate, visible tour transport still owns its scripted playback actions.
+  return Boolean(element.closest('[data-tour-layer]')) || !element.closest('[aria-hidden="true"]')
 }
 
 function usable(element: HTMLElement | null | undefined): element is HTMLElement {
@@ -26,6 +29,14 @@ export function planTourStep(orientation: number | null, selector: string, hando
   const button = (label: string, scope: ParentNode = root) =>
     Array.from(scope.querySelectorAll<HTMLButtonElement>('button')).find(item => visible(item) && item.textContent?.trim() === label)
 
+  // These introductory readings advance through the tour controls, never through
+  // an unrelated button in the application modal.
+  if (orientation !== null && [1, 2, 9, 10, 11, 12, 13].includes(orientation)) {
+    const advance = guide && Array.from(guide.querySelectorAll<HTMLButtonElement>('button'))
+      .find(item => usable(item) && ['Next', walkthrough.labels.show_threads].includes(item.textContent?.trim() ?? ''))
+    return advance && usable(advance) ? press(advance) : null
+  }
+
   const select = document.querySelector<HTMLElement>('[role="listbox"]')
   if (select && visible(select)) {
     const option = [...select.querySelectorAll<HTMLElement>('[role="option"]')]
@@ -38,13 +49,14 @@ export function planTourStep(orientation: number | null, selector: string, hando
     if (done) return usable(done) ? press(done) : null
     const invoke = button('Invoke skill')
     if (usable(invoke)) return press(invoke)
-    const skill = button('cortex-toolbox:api-standards')
-    return usable(skill) ? press(skill) : null
+    const skill = [...root.querySelectorAll<HTMLButtonElement>('.cortex-choice-tile')]
+      .find(item => item.querySelector('.cortex-choice-tile__name')?.textContent?.trim() === 'cortex-toolbox:api-standards')
+    return usable(skill) && skill.getAttribute('aria-pressed') !== 'true' ? press(skill) : null
   }
   if (orientation === 8) {
     const field = root.querySelector<HTMLTextAreaElement>('textarea')
     if (!field) {
-      const done = button('Done')
+      const done = root.querySelector<HTMLElement>('[data-tour-whisper-done]')
       return usable(done) ? press(done) : null
     }
     if (!field.value) {

@@ -11,7 +11,7 @@ interface DirectMessageDialogProps {
   title: string
   destination: string
   onSend: (body: string) => Promise<{ posted: string; failures?: readonly string[] }>
-  onClose: () => void
+  onClose: (completed: boolean) => void
 }
 
 export function DirectMessageDialog({ title, destination, onSend, onClose }: DirectMessageDialogProps) {
@@ -40,7 +40,8 @@ export function DirectMessageDialog({ title, destination, onSend, onClose }: Dir
     }
   }
 
-  function close() { if (!posting.current) onClose() }
+  const completed = Boolean(result && !result.failures?.length)
+  function close() { if (!posting.current) onClose(completed) }
 
   return <MessageDialog open title={title} onClose={close}>
     <section className="cortex-respond__result">
@@ -50,7 +51,7 @@ export function DirectMessageDialog({ title, destination, onSend, onClose }: Dir
       {result ? <>
         <RecessedWell role="status" tone={result.failures?.length ? 'warning' : 'ok'}>{result.posted}</RecessedWell>
         {result.failures?.length ? <ul>{result.failures.map(failure => <li key={failure}>{failure}</li>)}</ul> : null}
-        <div className="cortex-respond__actions"><Button onClick={close}>Done</Button></div>
+        <div className="cortex-respond__actions"><Button data-tour-whisper-done={completed || undefined} onClick={close}>Done</Button></div>
       </> : <>
         <MessageEditor aria-label="Message" rows={4} autoFocus value={body} onValueChange={setBody} readOnly={pending} />
         {!authenticated && !session.isPending && <OperatorSession />}

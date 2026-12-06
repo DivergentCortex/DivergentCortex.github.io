@@ -243,8 +243,8 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
       onClose={() => setCommand(null)} onRelieved={() => { setSelected(new Map()); setCommand(null) }} />}
     {command === 'whisper' && <DirectMessageDialog title="Whisper"
       destination={selectedRows.map(item => `${item.display_name ?? item.agent_id} (${seatModelLabel(signals.models.get(item.agent_id))})`).join(', ')}
-      onSend={whisper} onClose={() => { setCommand(null); onTourAction?.('whisper-close') }} />}
+      onSend={whisper} onClose={completed => { setCommand(null); onTourAction?.(completed ? 'whisper-close' : 'whisper-cancel') }} />}
     {command === 'model' && <CodexModelDialog agents={modelSelection} onClose={() => setCommand(null)} />}
-    {(command === 'skill' || command === 'mcp') && <FleetCommandDialog key={command} action={command} agents={selectedRows} models={signals.models} onClose={() => { setCommand(null); if (command === 'skill') onTourAction?.('skill-close') }} />}
+    {(command === 'skill' || command === 'mcp') && <FleetCommandDialog key={command} action={command} agents={selectedRows} models={signals.models} onClose={completed => { setCommand(null); if (command === 'skill') onTourAction?.(completed ? 'skill-close' : 'skill-cancel') }} />}
   </>
 }
