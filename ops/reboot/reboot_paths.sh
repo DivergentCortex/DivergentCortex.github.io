@@ -56,7 +56,11 @@ DECLARATION_SHAPE='
     and ((.parse // "json") == "json");
   def build: type == "object" and (.id | type == "string") and (.dir | type == "string")
     and ((.output_dir // "dist") | type == "string")
+    and ((.output_path // "") | type == "string")
     and (.outputs | type == "array" and length > 0 and all(.[]; type == "string"))
+    and ((.installed_outputs // []) | type == "array" and all(.[]; type == "string"))
+    and ((.config_files // []) | type == "array" and all(.[]; type == "string"))
+    and ((.post_swap // []) | type == "array" and all(.[]; type == "string"))
     and ((.build_args // []) | type == "array" and all(.[]; type == "string"));
   def service: type == "object" and (.unit | type == "string")
     and ((.probes // []) | type == "array" and all(.[]; probe));

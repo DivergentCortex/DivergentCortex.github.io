@@ -1,5 +1,26 @@
 import { resolve } from 'node:path'
-import foundation from '../foundation/frontend/createViteConfig'
+import foundation from '../foundation/frontend/createViteConfig.ts'
+import { rebootBuildInputs } from '../ops/reboot/buildInputs.ts'
+
+function showcaseVersionManifest() {
+  return {
+    name: 'showcase-version-manifest',
+    apply: 'build' as const,
+    generateBundle(
+      this: { emitFile(file: { type: 'asset'; fileName: string; source: string }): void },
+      _options: unknown,
+      bundle: Record<string, { fileName: string; isEntry?: boolean }>,
+    ) {
+      const assets = Object.values(bundle).map((item) => item.fileName).sort()
+      const entry = Object.values(bundle).find((item) => item.isEntry)?.fileName ?? null
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify({ build: 'showcase', entry, assets }, null, 2) + '\n',
+      })
+    },
+  }
+}
 
 export default async (env: Parameters<typeof foundation>[0]) => {
   const web = import.meta.dirname
@@ -21,7 +42,7 @@ export default async (env: Parameters<typeof foundation>[0]) => {
     ...config,
     base: '/.runtime/showcase/site/',
     define: { 'import.meta.env.VITE_SHOWCASE': 'true' },
-    plugins: [...(config.plugins ?? []), {
+    plugins: [...(config.plugins ?? []), rebootBuildInputs(), showcaseVersionManifest(), {
       name: 'showcase-public-site-config',
       enforce: 'pre',
       load(id) {

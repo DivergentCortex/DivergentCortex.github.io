@@ -7,7 +7,7 @@ if [[ "${1:-}" == run && "${2:-}" == build ]]; then
     echo "stub npm: build failed on purpose" >&2
     exit 1
   fi
-  if [[ -n "${STUB_BREAK_VERSION:-}" && "$(basename "$PWD")" == "$STUB_BREAK_VERSION" ]]; then
+  if [[ -n "${STUB_BREAK_VERSION:-}" && "${REBOOT_BUILD_ID:-$(basename "$PWD")}" == "$STUB_BREAK_VERSION" ]]; then
     "${STUB_REAL_NPM:?}" "$@" || exit $?
     out="dist" previous=""
     for arg in "$@"; do

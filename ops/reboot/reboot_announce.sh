@@ -32,7 +32,7 @@ compose_announcement_body() {
   for id in "${BUILD_IDS[@]}"; do
     if [[ " ${BUILDS_SWAPPED[*]} " == *" $id "* ]]; then
       printf -- '- %s: rebuilt (%s)\n' "$id" "${BUILD_REASONS[$id]//;/; }"
-    elif [[ -n "${BUILD_REASONS[$id]:-}" ]] && directory_exists "$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"; then
+    elif [[ -n "${BUILD_REASONS[$id]:-}" ]] && directory_exists "$(build_served_path "$id")"; then
       printf -- '- %s: NOT rebuilt, previous output still served (%s)\n' "$id" "${BUILD_REASONS[$id]//;/; }"
     elif [[ -n "${BUILD_REASONS[$id]:-}" ]]; then
       printf -- '- %s: NOT rebuilt and no output is served (%s)\n' "$id" "${BUILD_REASONS[$id]//;/; }"
