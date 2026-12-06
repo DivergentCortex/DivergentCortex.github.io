@@ -1,4 +1,11 @@
 .cortex-section-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; }
-.cortex-section-header__title { margin: 0; font: var(--cortex-weight-regular) var(--cortex-text-panel-title)/var(--cortex-leading-heading) var(--cortex-font-display, var(--cortex-font-sans)); letter-spacing: 0.02em; color: var(--cortex-panel-ink); }
+.cortex-section-header__title {
+  margin: 0;
+  padding-inline-start: var(--cortex-space-sm);
+  border-inline-start: var(--cortex-stripe) solid var(--cortex-threshold-luminous);
+  font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display);
+  letter-spacing: 0.02em;
+  color: var(--cortex-panel-ink);
+}
 .cortex-section-header__meta, .cortex-section-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-section-header__spacer { flex: 1; }

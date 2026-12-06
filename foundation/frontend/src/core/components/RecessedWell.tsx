@@ -2,6 +2,7 @@ import { isValidElement, useId, type CSSProperties, type ReactNode } from 'react
 import { isNotReportedText } from '../format/missing'
 import { StatusIcon, UtilityIcon, type StatusKey } from './icons/VisageIcons'
 import './DataSurfaces.css'
+import './Tooltip.css'
 
 export type WellTone = 'quiet' | 'violet' | 'frost' | 'sodium' | 'ok' | 'warning' | 'critical'
 /** A served state. ready is fully available, such as an unused quota; good is fine; warning is close to a limit; critical is at or past it. */
@@ -37,7 +38,8 @@ function readsNotReported(node: ReactNode): boolean {
 
 /**
  * Canonical Foundation recessed well (.cortex-metric-pill + .cortex-tone--*).
- * Shared across all pages for card metadata, ranges, coverage, notes, status chips, and stacked metric wells.
+ * Use for values that need an inset readout, including counts, timestamps, ranges and coverage.
+ * Titles, identity and prose use their own Foundation treatments.
  */
 export function RecessedWell({
   tone = 'quiet',

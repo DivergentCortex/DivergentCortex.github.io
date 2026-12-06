@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
 import { SelectBox } from './SelectBox'
+import { dismissTopModal, useModalHistory, type ModalView } from '../runtime/modalHistory'
 import './OverviewModal.css'
 
 /** Where a key press belongs to the control under it: text entry, a segmented switch or an open list. */
@@ -24,6 +25,8 @@ interface OverviewModalProps<T extends { id: string }> {
   onOpen?: () => void
   onClose: () => void
   title: string
+  historyDepth?: number
+  historyView?: ModalView
   subtitle?: ReactNode
   /** A page-level view name the page can size through `.cortex-overview[data-page-view]`, e.g. a wider advisor dialog. */
   view?: string
@@ -66,13 +69,17 @@ const noContent = () => null
  * Esc leaves a drill-down, then closes. The left and right arrows step through items in overview order and wrap.
  */
 export function OverviewModal<T extends { id: string }>({
-  open, onOpen, onClose, title, subtitle, view, filters, body, groups = EMPTY_GROUPS, emptyText = '',
+  open, onOpen, onClose, title, historyDepth = 1, historyView, subtitle, view, filters, body, groups = EMPTY_GROUPS, emptyText = '',
   renderCard = noContent, selected = EMPTY_SELECTION, onSelected = noAction, drillId = null,
   onDrill = noAction, renderDrill = noContent, drillAccent, backLabel = '', footer, openKey,
 }: OverviewModalProps<T> | FreeOverviewModalProps<T>) {
   const order = groups.flatMap((group) => group.items)
   const position = order.findIndex((item) => item.id === drillId)
   const drilled = position === -1 ? null : order[position]
+  useModalHistory(open ? historyDepth + (drilled ? 1 : 0) : 0, () => {
+    if (drilled) onDrill(null)
+    else onClose()
+  }, historyView)
 
   useEffect(() => {
     if (open || openKey === undefined || onOpen === undefined) return undefined
@@ -95,7 +102,7 @@ export function OverviewModal<T extends { id: string }>({
   const filled = groups.filter((group) => group.items.length > 0)
 
   return (
-    <Primitive.Root open={open} onOpenChange={(next) => { if (!next) onClose() }}>
+    <Primitive.Root open={open} onOpenChange={(next) => { if (!next) dismissTopModal(onClose) }}>
       <Primitive.Portal>
         <Primitive.Overlay className="cortex-overview-backdrop" />
         <Primitive.Content className="cortex-overview" data-view={drilled === null ? 'overview' : 'drill'} data-page-view={view} aria-describedby={undefined}

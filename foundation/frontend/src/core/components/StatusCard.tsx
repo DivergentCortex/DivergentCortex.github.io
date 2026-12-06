@@ -1,5 +1,4 @@
 import { Loader } from '../loading/Loader'
-import { RecessedWell, type WellTone } from './RecessedWell'
 import './StatusCard.css'
 
 export type StatusCardState = 'ok' | 'warning' | 'critical' | 'idle'
@@ -12,9 +11,6 @@ export interface StatusCardProps {
   status_card_detail: string
 }
 
-/** The well tone for each served card state; idle reads quiet. */
-const STATE_TONE: Record<StatusCardState, WellTone> = { ok: 'ok', warning: 'warning', critical: 'critical', idle: 'quiet' }
-
 export function StatusCard({
   status_card_label,
   status_card_value,
@@ -25,7 +21,7 @@ export function StatusCard({
     <article className={`status-card status-card--${status_card_state}`}>
       <div className="status-card__head">
         <span className="status-card__label">{status_card_label}</span>
-        <RecessedWell tone={STATE_TONE[status_card_state]} className="status-card__state">{status_card_state}</RecessedWell>
+        <span className="status-card__state">{status_card_state}</span>
       </div>
       <span className="status-card__value">{status_card_value}</span>
       <p className="status-card__detail">{status_card_detail}</p>
