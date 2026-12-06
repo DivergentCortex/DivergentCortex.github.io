@@ -34,7 +34,8 @@
 .cortex-popout__advisor .cortex-composer-panel__entry { flex-wrap: wrap; }
 .cortex-popout__advisor .cortex-composer-panel__entry .cortex-composer { flex-basis: 24ch; }
 .cortex-popout__advisor-identity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
-.cortex-popout__advisor > .cortex-card { flex: 3 1 420px; min-height: 520px; }
+.cortex-popout__advisor > .cortex-card { flex: 3 1 420px; min-inline-size: 0; block-size: min(70dvh, 50rem); }
+.cortex-popout__advisor > .cortex-card .cortex-card__toolbar { display: grid; gap: var(--cortex-space-sm); margin-block-end: var(--cortex-space-sm); }
 .cortex-overview[data-page-view='advisor'] { --overview-width: var(--cortex-advisor-width); }
 .cortex-overview[data-page-view='advisor'] .cortex-overview__title { font-size: var(--cortex-text-advisor-title); line-height: 1.2; }
 .cortex-popout__advisor-side, .cortex-popout__roadmap-column { min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }

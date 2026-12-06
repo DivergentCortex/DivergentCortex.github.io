@@ -1,11 +1,34 @@
 /* Layout of the Respond dialog. Foundation owns the dialog surface, controls, indicators and code block. */
 
 .cortex-respond.cortex-dialog { inset: 0; width: min(40rem, calc(100% - 2 * var(--cortex-space-md))); height: fit-content; max-height: calc(100dvh - 2 * var(--cortex-space-md)); margin: auto; }
+.cortex-respond--wide-preview.cortex-dialog { width: min(var(--cortex-message-preview-width), calc(100% - 2 * var(--cortex-space-md))); }
+.cortex-respond--wide-preview > .cortex-dialog-heading { flex-shrink: 0; }
+.cortex-respond--wide-preview > .cortex-respond__result { min-height: 0; }
+.cortex-respond--wide-preview .cortex-respond__result > :not(.cortex-respond__preview) { flex-shrink: 0; }
+.cortex-respond--wide-preview .cortex-respond__preview { min-height: var(--cortex-space-xxl); overflow: auto; }
+.cortex-respond :is(.cortex-dialog-heading h2, .cortex-respond__subject) {
+  margin: 0;
+  color: var(--cortex-panel-ink);
+  font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display);
+  overflow-wrap: anywhere;
+}
 .cortex-respond__form, .cortex-respond__result { display: flex; flex-direction: column; gap: var(--cortex-space-md); min-width: 0; margin: 0; }
 .cortex-respond__form[hidden] { display: none; }
 .cortex-respond__field { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-respond__field > .cortex-select, .cortex-respond__field > .cortex-input, .cortex-respond__field > .cortex-composer { width: 100%; min-width: 0; }
 .cortex-respond__field > .cortex-select > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cortex-respond__linked, .cortex-respond__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-respond__recipient-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cortex-card-min-width)), 1fr)); gap: var(--cortex-space-sm); }
+.cortex-respond__recipient-actions { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); min-width: 0; }
+.cortex-respond__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cortex-space-md) var(--cortex-space-lg);
+  margin: 0;
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  border-radius: var(--cortex-radius-md);
+  background: var(--cortex-surface-elevated);
+}
+.cortex-respond__details dd { margin: 0; overflow-wrap: anywhere; }
+.cortex-respond__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .cortex-respond__actions { justify-content: flex-end; }
-.cortex-respond__result .cortex-code { white-space: pre-wrap; user-select: all; }
+.cortex-respond__preview { margin: 0; padding: var(--cortex-space-sm); white-space: pre-wrap; overflow-wrap: anywhere; font: var(--cortex-text-body) / var(--cortex-leading-body) var(--cortex-font-sans); }

@@ -4,7 +4,7 @@ import './SectionHeader.css'
 
 export interface SectionHeaderProps {
   title: string
-  /** Served facts about the section, normally RecessedWells, beside the title. */
+  /** Supporting facts or controls beside the section title. */
   meta?: ReactNode
   onInfo?: () => void
   actions?: ReactNode
