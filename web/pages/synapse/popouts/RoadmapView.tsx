@@ -1,15 +1,15 @@
-import { useState, type CSSProperties } from 'react'
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { FactWell } from '../../../../../foundation/frontend/src/core/components/OverviewModal'
-import { RecessedWell } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
-import { readCapturedProjectPaths, readProjectDisplayName, readProjectView } from '../data/postApi'
-import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
+import { useState } from 'react'
+import { Button } from '@/core/components/Button'
+import { FactWell } from '@/core/components/OverviewModal'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { Card, Well } from '@/core/components/Surface'
+import { useProjectRegistry, useSynapseResponse } from '../data/liveApi'
+import { Select } from '@/core/components/FormControls'
 import { NOT_REPORTED_TEXT } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
-import { DisclosureNotice, UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
-import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
-import { readFleetDecisions } from './readers/fleetDecisionsReader'
+import { UnservedNotice } from '@/core/components/UnservedNotice'
+import { ProjectSwatch } from '@/core/components/ProjectMark'
+import { useFleetDecisions } from './readers/fleetDecisionsReader'
 import type { FleetDecision } from './types'
 import { FactStrip } from '@/core/layout/FactStrip'
 
@@ -29,7 +29,7 @@ interface RoadmapResponse {
   approval_required: boolean | null
   current_work: readonly RoadmapTask[]
   blocking_items: readonly RoadmapTask[]
-  milestones: readonly Record<string, unknown>[]
+  milestones: readonly { milestone: string; total_tasks: number; resolved_tasks: number; resolved_pct: number | null }[]
 }
 
 function TaskLines({ items, empty }: { items: readonly RoadmapTask[]; empty: string }) {
@@ -49,7 +49,7 @@ function RoadmapFacts({ roadmap }: { roadmap: RoadmapResponse }) {
   const facts: readonly [string, string][] = [
     ['stage', roadmap.stage ?? NOT_REPORTED_TEXT],
     ['progress', roadmap.resolved_tasks === null || roadmap.total_tasks === null ? NOT_REPORTED_TEXT : `${roadmap.resolved_tasks} of ${roadmap.total_tasks} resolved${roadmap.resolved_pct === null ? '' : ` · ${roadmap.resolved_pct}%`}`],
-    ['blockers', roadmap.blocker_count === null ? NOT_REPORTED_TEXT : String(roadmap.blocker_count)],
+    ['rework', roadmap.blocker_count === null ? NOT_REPORTED_TEXT : String(roadmap.blocker_count)],
     ['in review', roadmap.in_review_count === null ? NOT_REPORTED_TEXT : String(roadmap.in_review_count)],
     ['roadmap approval', roadmap.approval_required === null ? NOT_REPORTED_TEXT : roadmap.approval_required ? 'required' : 'not required'],
   ]
@@ -68,15 +68,16 @@ function DecisionRecord({ decision, id }: { decision: FleetDecision; id: string 
       {entries.map(([key, value]) => (
         <div key={key}>
           <dt>{key}</dt>
-          <dd><RecessedWell tone="quiet" className="cortex-popout__record-value">{value ?? NOT_REPORTED_TEXT}</RecessedWell></dd>
+          <dd>{key === 'rationale' || key === 'consequences'
+            ? <Well><p className="cortex-respond__preview">{value ?? NOT_REPORTED_TEXT}</p></Well>
+            : <RecessedWell tone="quiet" className="cortex-popout__record-value">{value ?? NOT_REPORTED_TEXT}</RecessedWell>}</dd>
         </div>
       ))}
     </dl>
   )
 }
 
-function DecisionRow({ decision, open, onToggle }: { decision: FleetDecision; open: boolean; onToggle: () => void }) {
-  const display_name = readProjectDisplayName(decision.project_path)
+function DecisionRow({ decision, display_name, open, onToggle }: { decision: FleetDecision; display_name: string | null; open: boolean; onToggle: () => void }) {
   const recordId = `synapse-decision-${decision.decision_id}`
   return (
     <li className="cortex-feed__item cortex-tone--violet">
@@ -100,35 +101,43 @@ function DecisionRow({ decision, open, onToggle }: { decision: FleetDecision; op
   )
 }
 
-/** Roadmap progress, milestones, blockers and next steps with their unserved reads, and the captured decisions. */
 export function RoadmapView() {
-  const decisions = readFleetDecisions()
   const [openDecision, setOpenDecision] = useState<number | null>(null)
-  const projects = readCapturedProjectPaths().filter(path => readProjectView('projects', 'roadmap', path) !== null)
-  const [project, setProject] = useState<string | null>(projects[0] ?? null)
-  const roadmap = readProjectView<RoadmapResponse>('projects', 'roadmap', project)
-  const projectOptions: readonly RadioOption<string | null>[] = projects.map(path => ({ id: path, label: readProjectDisplayName(path) ?? path }))
+  const registry = useProjectRegistry()
+  const projects = registry.data?.projects ?? []
+  const [selectedProject, setProject] = useState<string | null>(null)
+  const project = selectedProject ?? registry.data?.active_project ?? projects[0]?.project_path ?? null
+  const decisionsRead = useFleetDecisions(project)
+  const decisions = decisionsRead.data
+  const roadmapRead = useSynapseResponse<RoadmapResponse>('projects', 'roadmap', { project_path: project }, project !== null)
+  const roadmap = roadmapRead.data
+  const projectOptions = projects.map(row => ({ value: row.project_path, label: row.display_name ?? row.project_path }))
   return (
     <>
-      {projectOptions.length > 0 && <RadioGroup label="Project" options={projectOptions} value={project} onChange={setProject} />}
-      <Card title="Progress and approval" actions={<CardHelpButton entryKey="roadmap_facts" />}>
-        {roadmap ? <RoadmapFacts roadmap={roadmap} /> : <UnservedNotice>UNSERVED in capture: no GET /api/synapse/projects?view=roadmap response for this project (config/data/post_api/projects.json).</UnservedNotice>}
+      {projectOptions.length > 0 && <Select compact fitTrigger label="Roadmap project" options={projectOptions} value={project ?? ''}
+        onValueChange={path => { setOpenDecision(null); setProject(path) }} />}
+      <Card title="Progress and approval" headingTreatment="elevated" actions={<CardHelpButton entryKey="roadmap_facts" />}>
+        {roadmap ? <RoadmapFacts roadmap={roadmap} /> : <UnservedNotice>{roadmapRead.error ?? registry.error ?? (roadmapRead.pending || registry.pending ? 'Loading roadmap…' : 'Roadmap unavailable')}</UnservedNotice>}
       </Card>
       <div className="cortex-popout__roadmap">
         <Card className="cortex-popout__roadmap-card" title="Milestones" actions={<CardHelpButton entryKey="roadmap_milestones" />}>
           {roadmap
             ? roadmap.milestones.length === 0
               ? <p className="cortex-overview__empty">The roadmap read serves no milestones for this project.</p>
-              : <ol className="cortex-feed">{roadmap.milestones.map((milestone, index) => <li key={index} className="cortex-feed__item"><span className="cortex-popout__feed-text">{String(milestone.milestone ?? milestone.title ?? milestone.label ?? NOT_REPORTED_TEXT)}</span></li>)}</ol>
-            : <UnservedNotice>UNSERVED in capture: no roadmap read for this project.</UnservedNotice>}
+              : <ol className="cortex-feed">{roadmap.milestones.map(milestone => <li key={milestone.milestone} className="cortex-feed__item">
+                <span className="cortex-popout__feed-text">{milestone.milestone}</span>
+                <div><RecessedWell tone="frost">{milestone.resolved_tasks} of {milestone.total_tasks} resolved</RecessedWell>
+                  {milestone.resolved_pct != null && <RecessedWell>{milestone.resolved_pct}%</RecessedWell>}</div>
+              </li>)}</ol>
+            : <UnservedNotice>{roadmapRead.error ?? 'Roadmap unavailable'}</UnservedNotice>}
         </Card>
         <div className="cortex-popout__roadmap-column">
-          <Card title="Blocking forward movement" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
-            <DisclosureNotice kind="wrongMeaning">the roadmap read's blocking_items lists every task in rework, at most 10, not what blocks forward movement. No blocker read exists.</DisclosureNotice>
-            {roadmap && <TaskLines items={roadmap.blocking_items} empty="The roadmap read serves no task in rework for this project." />}
+          <Card title="Work in rework" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
+            {roadmap ? <TaskLines items={roadmap.blocking_items} empty="Synapse returned no tasks in rework." />
+              : <UnservedNotice>{roadmapRead.error ?? 'Roadmap unavailable'}</UnservedNotice>}
           </Card>
-          <Card title="Next steps" actions={<CardHelpButton entryKey="roadmap_next" />}>
-            {roadmap ? <TaskLines items={roadmap.current_work} empty="The roadmap read serves no current work for this project." /> : <UnservedNotice>UNSERVED in capture: no roadmap read for this project.</UnservedNotice>}
+          <Card title="Current work" actions={<CardHelpButton entryKey="roadmap_next" />}>
+            {roadmap ? <TaskLines items={roadmap.current_work} empty="The roadmap read serves no current work for this project." /> : <UnservedNotice>{roadmapRead.error ?? 'Roadmap unavailable'}</UnservedNotice>}
           </Card>
         </div>
       </div>
@@ -141,18 +150,20 @@ export function RoadmapView() {
           </>
         }
       >
+        {decisions.items.length === 0 && <p className="cortex-overview__empty">Synapse returned no decisions for this project.</p>}
         <ol className="cortex-feed">
           {decisions.items.map(decision => (
             <DecisionRow
               key={decision.decision_id}
               decision={decision}
+              display_name={projects.find(row => row.project_path === decision.project_path)?.display_name ?? null}
               open={openDecision === decision.decision_id}
               onToggle={() => setOpenDecision(openDecision === decision.decision_id ? null : decision.decision_id)}
             />
           ))}
         </ol>
       </Card> : <Card title="Recent decisions" actions={<CardHelpButton entryKey="roadmap_decisions" />}>
-        <UnservedNotice>UNSERVED in capture: no GET /api/synapse/fleet?view=decisions response (config/data/post_api/fleet.json)</UnservedNotice>
+        <UnservedNotice>{decisionsRead.error ?? 'Recent decisions unavailable'}</UnservedNotice>
       </Card>}
     </>
   )
