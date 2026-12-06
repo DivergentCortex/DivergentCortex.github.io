@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1437] - Record the MyelinDrite execution-control-plane doorway content in portal docs (#4046)
+Record the MyelinDrite execution-control-plane doorway content in portal docs (#4046)
+
+docs/ARCHITECTURE.md (Portal section) now lists the MyelinDrite depth.architecture items (identity plus six subsystem items) and the two engineering items from web/pages/portal/showcase.json, which landed in an earlier commit. Portal.tsx and Portal.css are unchanged. This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1436] - Document Synapse free-roam sandbox transport and New task dialog (#4033)
 Document Synapse free-roam sandbox transport and New task dialog (#4033)
 
