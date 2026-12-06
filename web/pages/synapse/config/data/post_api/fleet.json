@@ -715,8 +715,9 @@
             "terminal_movement_label": "Moving",
             "terminal_movement_value_state": "good",
             "terminal_movement_age_seconds": 39.351154,
-            "tool_activity_state": "unknown",
-            "tool_activity_label": "No sample"
+            "tool_activity_state": "fresh",
+            "tool_activity_label": "Recent tool use",
+            "tool_activity_value_state": "good"
           }
         ],
         "service_version": null
@@ -738,8 +739,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 8.360903,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "axon-axon-maestro-i1-claude",
@@ -749,8 +751,9 @@
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
                 "terminal_movement_age_seconds": 380.844021,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet"
               }
             ],
             "service_version": null
@@ -772,8 +775,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -783,8 +787,9 @@
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
                 "terminal_movement_age_seconds": 5195.997677,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet"
               }
             ],
             "service_version": null
@@ -806,8 +811,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -817,8 +823,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 39.351154,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               }
             ],
             "service_version": null
@@ -838,8 +845,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -849,8 +857,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 8.360903,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "axon-axon-maestro-i1-claude",
@@ -860,8 +869,9 @@
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
               "terminal_movement_age_seconds": 380.844021,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -871,8 +881,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -882,8 +893,9 @@
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
               "terminal_movement_age_seconds": 5195.997677,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -893,8 +905,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -904,8 +917,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             }
           ],
           "service_version": null
@@ -990,8 +1004,9 @@
             "terminal_movement_label": "Moving",
             "terminal_movement_value_state": "good",
             "terminal_movement_age_seconds": 39.351154,
-            "tool_activity_state": "unknown",
-            "tool_activity_label": "No sample"
+            "tool_activity_state": "fresh",
+            "tool_activity_label": "Recent tool use",
+            "tool_activity_value_state": "good"
           }
         ],
         "service_version": null
@@ -1019,8 +1034,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 8.360903,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "axon-axon-maestro-i1-claude",
@@ -1030,8 +1046,9 @@
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
                 "terminal_movement_age_seconds": 380.844021,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet"
               }
             ],
             "service_version": null
@@ -1059,8 +1076,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -1070,8 +1088,9 @@
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
                 "terminal_movement_age_seconds": 5195.997677,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet"
               }
             ],
             "service_version": null
@@ -1099,8 +1118,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -1110,8 +1130,9 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 39.351154,
-                "tool_activity_state": "unknown",
-                "tool_activity_label": "No sample"
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good"
               }
             ],
             "service_version": null
@@ -1137,8 +1158,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -1148,8 +1170,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 8.360903,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "axon-axon-maestro-i1-claude",
@@ -1159,8 +1182,9 @@
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
               "terminal_movement_age_seconds": 380.844021,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -1170,8 +1194,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -1181,8 +1206,9 @@
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
               "terminal_movement_age_seconds": 5195.997677,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1192,8 +1218,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             },
             {
               "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -1203,8 +1230,9 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
-              "tool_activity_state": "unknown",
-              "tool_activity_label": "No sample"
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good"
             }
           ],
           "service_version": null

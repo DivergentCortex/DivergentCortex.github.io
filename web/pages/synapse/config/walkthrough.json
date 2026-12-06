@@ -4,6 +4,39 @@
   "arrival_id": 41137,
   "arrival_delay_ms": 2500,
   "manual_prompt": "Your turn: click the highlighted control to continue, or press Play and the tour clicks it for you.",
+  "labels": {
+    "show_threads": "Show Threads",
+    "forward_findings": "Forward findings",
+    "verify_task": "Verify task #3140",
+    "return_to_analysis": "Return to analysis",
+    "more_stories": "More stories",
+    "next_story": "Next story",
+    "finish": "Finish tour"
+  },
+  "whisper_note": "Please send a short summary of the current handoff.",
+  "stories": [
+    {
+      "selector": "[data-walkthrough-target='message-41122']",
+      "title": "Holding a rollout (Office 2026)",
+      "before": "The advisor put the Office 2026 pilot, task #3126, on hold while the threat investigation runs.",
+      "why": "A decision in the shared thread sets the rules for every team while the hold stands.",
+      "after": "The pilot may include machines on the affected network. The Office team keeps building but creates no deployment, and a machine counts as cleared only when threat-analysis marks it clean. The release itself stays the operator's decision."
+    },
+    {
+      "selector": "[data-walkthrough-target='message-41399']",
+      "title": "Settling a review split (Axon)",
+      "before": "Two reviewers disagreed about change #3112 on the Axon team. The advisor records how the split was settled.",
+      "why": "A ruling in the thread tells every team what was decided and why.",
+      "after": "huginn passed the change. muninn found that for about 40 ms a tool call could be allowed with no policy checked. The advisor kept both reviews and ordered one fix, then a return to both reviewers."
+    },
+    {
+      "selector": "[data-walkthrough-target='message-41617']",
+      "title": "Handing work to another agent (Axon)",
+      "before": "When an agent's context window fills up, it hands its task to another agent instead of pushing on.",
+      "why": "The handoff record lists what is done, what is open, and what to check, so nothing is lost.",
+      "after": "axon-maestro crossed 80% of its context window with #3112 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer took over the task."
+    }
+  ],
   "pacing": {
     "typing_ms_per_character": 14,
     "minimum_ms": 3500,

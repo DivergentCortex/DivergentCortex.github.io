@@ -1,0 +1,10 @@
+[
+  {
+    "skill_id": "Summarize handoff",
+    "description": "Prepare a short handoff with the work completed, decisions, open questions, and next owner."
+  },
+  {
+    "skill_id": "Review evidence",
+    "description": "Organize the evidence attached to an assignment and identify gaps for the next reviewer."
+  }
+]

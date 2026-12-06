@@ -12,6 +12,7 @@ The local showcase reads API-shaped JSON from `data/post_api/`. Each route file 
 | `data/post_api/advisor.json` | Advisor conversation and attention |
 | `data/post_api/sessions.json` | Demo session records |
 | `data/post_api/research.json` | Demo research brief |
-| `walkthrough.json` | Walkthrough opening dialog, steps, contextual hints, and playback interval |
+| `demo-skills.json` | Local skill catalog used by the Fleet walkthrough |
+| `walkthrough.json` | Walkthrough steps, replay timing, incident brief, and editable handoff draft |
 
 Edit the scenario in `captures/demo/tasks/` and `captures/demo/rows/`, then rebuild its served files before replacing the matching JSON. Demo messages and edits stay in the current tab and clear on reload.

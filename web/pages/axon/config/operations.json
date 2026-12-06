@@ -2,7 +2,7 @@
   "status": "example",
   "summary_label": "Axon operation sample",
   "title": "Axon",
-  "description": "Review governed file operations and trace them back to their Synapse tasks.",
+  "description": "See which file actions agents took and what happened. Open an operation in the journal to inspect its record.",
   "sample_label": "Example data",
   "section": "Operation journal",
   "selected_filter_label": "Operation outcome",
