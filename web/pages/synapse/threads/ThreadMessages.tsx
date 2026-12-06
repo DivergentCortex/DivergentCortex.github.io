@@ -149,7 +149,7 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
               {onRespond && <Button variant="secondary" size="small" iconOnly aria-label={`Respond to message ${message.message_id}`}
                 title="Respond" onClick={event => onRespond(message, event.currentTarget)}><MessageSquareReply size={14} aria-hidden /></Button>}
               <Button variant="quiet" size="small" iconOnly aria-expanded={open} aria-label={open ? 'Collapse message' : 'Expand message'}
-                title={open ? 'Collapse' : 'Expand'} onClick={() => toggle(message.message_id)}>
+                data-walkthrough-target={`message-${message.message_id}`} title={open ? 'Collapse' : 'Expand'} onClick={() => toggle(message.message_id)}>
                 {open ? <ChevronUp size={14} aria-hidden /> : <ChevronDown size={14} aria-hidden />}
               </Button>
             </>}

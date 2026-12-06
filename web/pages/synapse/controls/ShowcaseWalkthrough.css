@@ -1,0 +1,30 @@
+.synapse-walkthrough {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  flex: none;
+}
+
+.synapse-walkthrough__copy {
+  display: grid;
+  gap: var(--cortex-space-xs);
+}
+
+.synapse-walkthrough__copy p {
+  margin: 0;
+}
+
+.cortex-dialog.synapse-walkthrough-intro {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: min(36rem, calc(100% - var(--cortex-space-lg) * 2));
+  max-block-size: calc(100% - var(--cortex-space-lg) * 2);
+}
+
+.synapse-walkthrough-intro p {
+  margin: 0;
+}
+
+.synapse-walkthrough-intro > button {
+  align-self: start;
+}
