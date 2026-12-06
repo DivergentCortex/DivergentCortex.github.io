@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1451] - Add the specialist families, independent review and behavioral improvement to the portal depth views (#4051)
+Add the specialist families, independent review and behavioral improvement to the portal depth views (#4051)
+
+The MyelinDrite depth view lists nine specialist families with their purpose and how they relate. The Synapse depth view gains two items, one on why independent review uses two reviewers and one on Doctor and Mentor working as collaborators, and its status separates what runs today from what is planned: reviewer provider randomization and comparative evaluation. The Synapse walkthrough link now names the 52-step overnight scenario.
+
 ## [2026.12.06.1450] - Tell the night and morning of the Synapse overnight scenario and the opening evening rows in the tour (#4053)
 Tell the night and morning of the Synapse overnight scenario and the opening evening rows in the tour (#4053)
 
