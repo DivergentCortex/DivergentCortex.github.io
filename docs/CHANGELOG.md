@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1442] - Complete the Huginn, Muninn, Doctor and Mentor tour steps from their definitions (#4050 rework)
+Complete the Huginn, Muninn, Doctor and Mentor tour steps from their definitions (#4050 rework)
+
+web/pages/synapse/config/walkthrough.json: step 25 now says why each task in review has two independent reviewers (same change, separate reports, no shared findings channel), what Huginn and Muninn are called and why, their contrasting philosophies, why a split is signal, and shows both reading #3112 and the advisor settling it with one fix that both see. Step 26 is an illustrative scenario and says so in its title and both texts: an agent whose work keeps coming back incomplete, the advisor seeing the pattern, Doctor and Mentor diagnosing and correcting without either gating the other, and later work showing whether the correction held. The highlighted row stays a real advisor catch and is labelled as one.
+
 ## [2026.12.06.1441] - Trace the tour's Doctor, Mentor and handoff statements to their definitions and fixtures (#4050)
 Trace the tour's Doctor, Mentor and handoff statements to their definitions and fixtures (#4050)
 
