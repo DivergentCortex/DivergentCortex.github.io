@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.12.06.1468] - Add the Library doorway and engineering articles
+
+The Library area reuses the showcase Foundation shell and workspace components, with article content maintained in web/pages/library/library.json. The existing entrypoint installer generates indexable article HTML, canonical metadata, sitemap.xml and robots.txt. The portal links to the Library and credits Curtis Leggett. Local build output tracking includes the generated routes. The approved Pages artifacts and manifest are unchanged.
+
 ## [2026.12.06.1467] - Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
 Document the release pipeline, CI and repository governance files in docs/ARCHITECTURE.md and docs/INDEX.md (task 4057)
 

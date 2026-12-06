@@ -180,7 +180,7 @@ export function Portal() {
         <span className="portal__counter">{ROMAN[active]} / {ROMAN[count - 1]}</span>
         <h1 className="portal__title">{current.display_name}</h1>
         <Button variant="ghost" disabled={!current.href} onClick={enter}>
-          {import.meta.env.VITE_SHOWCASE ? `Open ${current.display_name} demo` : current.action}
+          {import.meta.env.VITE_SHOWCASE && current.id !== 'library' ? `Open ${current.display_name} demo` : current.action}
         </Button>
         <nav className="portal__nav" aria-label="Doorways">
           {doors.map((door, index) => (
@@ -193,6 +193,7 @@ export function Portal() {
         {import.meta.env.VITE_SHOWCASE && <Card className="portal__overview">
           <p><strong>{overview.title}.</strong> {overview.text}</p>
         </Card>}
+        <Button href="https://github.com/kizer88" variant="quiet" size="small">Created and engineered by Curtis Leggett</Button>
       </div>
       {import.meta.env.VITE_SHOWCASE && product?.depth && <DepthView open={depthOpen} onClose={() => setDepthOpen(false)}
         name={current.display_name} depth={product.depth} />}

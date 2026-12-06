@@ -38,3 +38,8 @@ dist.failed/
 # Real page captures and the samples cut from them; never published (docs/DEMO_DATA_PLAN.md)
 
 DivergentCortex.github.io.backup.zip
+
+# Generated Library entrypoints and search discovery files (source lives in web/pages/library)
+/library/
+/sitemap.xml
+/robots.txt

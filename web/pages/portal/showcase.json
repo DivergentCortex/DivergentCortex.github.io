@@ -668,5 +668,23 @@
         }
       ]
     }
+  },
+  "library": {
+    "purpose": "The Library explains the systems and engineering behind Divergent Cortex, why they were built, how they work together and the problems they solve.",
+    "fits": "Explore architecture, design decisions, engineering practice and the development of the ecosystem.",
+    "capabilities_label": "Explore the Library",
+    "capabilities": [
+      {
+        "title": "Systems",
+        "text": "Understand the purpose and capabilities of each part of the platform."
+      },
+      {
+        "title": "Engineering",
+        "text": "Explore the design decisions, problems and approaches behind the systems."
+      }
+    ],
+    "try_label": "Read the engineering articles",
+    "try": "Start with the ecosystem overview, then follow the systems and subjects that interest you.",
+    "demo_label": "Open Library"
   }
 }

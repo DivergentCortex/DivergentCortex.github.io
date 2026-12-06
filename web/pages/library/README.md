@@ -1,0 +1,14 @@
+# Library
+
+The Library is the public engineering knowledge area of the existing showcase. It uses the same Foundation shell, navigation, cards and workspace sections as the other areas.
+
+- `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
+- `LibraryPage.tsx`: Library index and article reader.
+- `EcosystemDiagram.tsx`: conceptual system responsibilities.
+- `registration.tsx`: area registration and article routes.
+
+The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcase entrypoint installer writes static content for those routes, plus sitemap.xml and robots.txt, during the existing local and release-candidate builds.
+
+The initial articles need source-backed editorial expansion. Explain what the systems do, why they exist, how they work and their current scope. Use approved sanitized screenshots and diagrams; distinguish implemented, experimental and planned capabilities. Do not publish private captures or internal documentation wholesale.
+
+Run the existing showcase build and inspect the Library doorway and article routes in a browser. The approved Pages release remains a separate manual deployment step.
