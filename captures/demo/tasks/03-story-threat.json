@@ -93,7 +93,7 @@
   "title": "Mail search for the delivery attachment",
   "owner": "sec", "creator": "adv", "created": "2026-12-02 17:44:58", "claimed": "2026-12-03 04:13:01", "completed": "2026-12-03 05:04:55",
   "rev": [ { "kind": "initial", "by": "adv", "artifact": "findings/3143-mail-search.md",
-    "desc": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than launching a seventh agent; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened." } ],
+    "desc": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened." } ],
   "work": [
     { "at": "2026-12-03 01:45:16", "by": "sec", "rev": 0, "artifact": "findings/3143-mail-search.md",
       "summary": "Search parameters recorded while queued, so the search starts without another round of questions: sender accounts@invoice-portal-billing.example (domain registered 6 days ago); subject 'Q4 invoice adjustments - action required'; received window 16:30-16:45; attachment Q4_Invoice_Adjustments.docm SHA-256 b91d27e4...4c19b35; message-id <7f3a9c21.4410@invoice-portal-billing.example>. Method: gateway logs by hash and message-id over 7 days, plus any other message from the sender domain.",
@@ -105,7 +105,7 @@
       "summary": "Complete. Mailbox audit logs show no open, preview or attachment download for the 3 other copies; client telemetry on WS-FIN-004, -019 and HR-003 shows WINWORD.EXE never started on a .docm from the mail cache; all three machines are clean in the sweep. All 3 copies purged including recoverable items (purge job 7781, 3 of 3 succeeded). Sender domain blocked at the gateway. Only opened copy: WS-FIN-014.",
       "tests": "Purge job 7781 result 3/3; gateway block rule verified with a test lookup." }
   ],
-  "xfer": [ { "at": "2026-12-03 04:12:05", "to": "sec", "by": "adv", "note": "Queued #3143 released when office-2026-powershell-7-expert-i1-gemini stood down at 04:08; runs as a second session (21) of the security seat. Waited 2h 26m; the six-seat cap held." } ],
+  "xfer": [ { "at": "2026-12-03 04:12:05", "to": "sec", "by": "adv", "note": "Queued #3143 released when office-2026-powershell-7-expert-i1-gemini stood down at 04:08; runs as a second session (21) of the security seat. Waited 10h 26m (17:46 to 04:12); the two-Gemini provider cap held." } ],
   "hist": [
     ["2026-12-03 04:13:01", "in_progress", "sec", "Released from the provider queue (queued 17:46 to 04:12: 2 of 2 Gemini seats busy). Session 21."],
     ["2026-12-03 05:04:55", "resolved", "sec", "3 additional recipients, none opened, 3 messages purged, sender domain blocked; addendum on #3140. Session 21 closed, Gemini slot back to the pool."]
@@ -131,6 +131,7 @@
   "work": [ { "at": "2026-12-03 07:15:00", "by": "api", "rev": 0, "artifact": "reports/SD-4412-closeout.md",
     "summary": "Opened the draft with the endpoint isolation timeline, the mail purge receipt from #3143, and the gateway block confirmation. Flagged the outstanding sweep checks and host release as pending.",
     "tests": "Cross-checked the draft against the mail-search submission and the incident thread. Final containment and host release are still open." } ],
+  "xfer": [ { "at": "2026-12-03 07:15:00", "to": "api", "by": "adv", "note": "Morning handoff after two overnight seats stood down (powershell-7-expert at 04:08, axon-maestro at 06:55); threat-analysis-api-engineer-i1-grok drafts #3145 as the second threat-analysis specialist on the 7-seat roster (5 seats active now)." } ],
   "hist": [ ["2026-12-03 07:15:00", "in_progress", "api", "Started the close-out draft while the security seat continues the sweep."] ]
 },
 {
