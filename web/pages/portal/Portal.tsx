@@ -6,6 +6,8 @@ import showcase from './showcase.json'
 import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop, backdropArtwork as artwork } from '@/core/layout/Backdrop'
 import { doors, tagline, title } from './doors'
+import { DepthView } from './DepthView'
+import type { ProductDepth } from './depthTypes'
 import './Portal.css'
 
 /** The portal's own film: the doors turning in the fog, as on the showcase portal. */
@@ -17,7 +19,7 @@ const ENTER_MS = 650
 const ENTER_MS_REDUCED = 200
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-/** What the side panels say about one product; `scenarios` lead with the featured case, `also` names the rest. */
+/** What the side panels say about one product; `scenarios` lead with the featured case, `also` names the rest, `depth` fills the engineering depth view. */
 interface ProductCopy {
   purpose: string
   fits: string
@@ -26,6 +28,7 @@ interface ProductCopy {
   tour_href?: string
   scenarios?: readonly { title: string; text: string; featured?: boolean }[]
   also?: string
+  depth?: ProductDepth
 }
 
 function offsetOf(index: number, position: number, count: number): number {
@@ -38,6 +41,7 @@ export function Portal() {
   const count = doors.length
   const [position, setPosition] = useState(0)
   const [entering, setEntering] = useState(false)
+  const [depthOpen, setDepthOpen] = useState(false)
   const dwell = useRef<number | undefined>(undefined)
   const departure = useRef<number | undefined>(undefined)
   const lastWheel = useRef(0)
@@ -67,7 +71,7 @@ export function Portal() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (entering) return
+      if (entering || depthOpen) return
       if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return
       if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
@@ -75,7 +79,7 @@ export function Portal() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [entering, step, enter])
+  }, [entering, depthOpen, step, enter])
 
   useEffect(() => () => {
     window.clearTimeout(dwell.current)
@@ -107,7 +111,7 @@ export function Portal() {
     const now = Date.now()
     if (window.matchMedia('(max-width: 72rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const delta = event.deltaY || event.deltaX
-    if (entering || now - lastWheel.current < WHEEL_GAP_MS || Math.abs(delta) < WHEEL_THRESHOLD) return
+    if (entering || depthOpen || now - lastWheel.current < WHEEL_GAP_MS || Math.abs(delta) < WHEEL_THRESHOLD) return
     lastWheel.current = now
     step(delta > 0 ? 1 : -1)
   }
@@ -142,7 +146,9 @@ export function Portal() {
       </div>
       {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
         <div className="portal__panel">
-          <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}>
+          <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}
+            actions={product.depth && <Button variant="secondary" size="small" aria-haspopup="dialog"
+              aria-label={`Go deeper: how ${current.display_name} is built`} onClick={() => setDepthOpen(true)}>Go deeper</Button>}>
             <p>{product.purpose}</p>
             <p>{product.fits}</p>
           </Card>
@@ -184,6 +190,8 @@ export function Portal() {
           <p><strong>{overview.title}.</strong> {overview.text}</p>
         </Card>}
       </div>
+      {import.meta.env.VITE_SHOWCASE && product?.depth && <DepthView open={depthOpen} onClose={() => setDepthOpen(false)}
+        name={current.display_name} depth={product.depth} />}
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>
   )

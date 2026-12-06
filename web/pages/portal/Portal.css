@@ -226,7 +226,7 @@
   align-content: start;
 }
 
-.portal__showcase p {
+:is(.portal__showcase, .portal__depth) p {
   margin: 0;
   padding: var(--cortex-space-sm) var(--cortex-space-md);
 }
@@ -257,7 +257,7 @@
 
 /* The panels and the overview keep the shared Foundation panel surface, as the operator approved it. They are lit by the current door, as the
    title and the chips are: the border and glow take the door's light, and type is Almendra tinted the same way. */
-:is(.portal__showcase .cortex-card, .portal__overview) {
+:is(.portal__showcase .cortex-card, .portal__overview, .portal__depth, .portal__depth .cortex-card) {
   border: var(--cortex-hairline) solid color-mix(in srgb, var(--portal-light) 34%, transparent);
   box-shadow:
     var(--cortex-panel-depth),
@@ -283,11 +283,73 @@
   letter-spacing: 0.04em;
 }
 
-.portal__showcase .cortex-card__title {
+.portal__showcase .cortex-card__title,
+.portal__depth .cortex-card__title,
+.portal__depth .cortex-dialog-heading__title h2 {
   letter-spacing: 0.02em;
   color: color-mix(in srgb, var(--portal-light) 55%, var(--cortex-text-primary));
   text-shadow:
     0 0 18px color-mix(in srgb, var(--portal-light) 55%, transparent),
     0 0 42px color-mix(in srgb, var(--portal-light) 25%, transparent);
   transition: color 1100ms var(--cortex-ease-out), text-shadow 1100ms var(--cortex-ease-out);
+}
+
+/* The depth control sits in the title row without making it taller, so the panels below keep their place. */
+.portal__product-purpose .cortex-card__actions {
+  margin-block: calc(-1 * var(--cortex-space-sm));
+}
+
+/* The engineering depth view: one reading column over the scene. Layout only; the door's light, the surface and the type come from the rules above. */
+.portal__depth.cortex-dialog {
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: min(64rem, calc(100% - 2 * var(--cortex-space-sm)));
+  overflow: hidden;
+  font-family: var(--cortex-font-display, var(--cortex-font-sans));
+}
+
+.portal__depth-body {
+  display: grid;
+  gap: var(--cortex-space-md);
+  align-content: start;
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cortex-blue-ash) transparent;
+}
+
+.portal__depth-list {
+  display: grid;
+  gap: var(--cortex-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portal__depth-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.portal__depth-heading .cortex-button {
+  inline-size: 100%;
+}
+
+.portal__depth-heading .cortex-button__face {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: start;
+}
+
+.portal__depth-points {
+  margin: 0;
+  padding-block: 0 var(--cortex-space-sm);
+  padding-inline: var(--cortex-space-xl) var(--cortex-space-md);
+}
+
+.portal__depth-explore {
+  display: grid;
+  gap: var(--cortex-space-xs);
+  justify-items: start;
 }
