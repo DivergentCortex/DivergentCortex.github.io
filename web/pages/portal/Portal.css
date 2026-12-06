@@ -190,10 +190,30 @@
 
 .portal__showcase {
   position: absolute;
-  inset-inline-end: var(--cortex-space-lg);
-  inset-block-start: 28%;
+  inset-inline: var(--cortex-space-lg);
+  inset-block-start: 17%;
   z-index: 3;
-  inline-size: clamp(14rem, 20vw, 20rem);
+  display: grid;
+  grid-template-columns: repeat(2, clamp(18rem, 27vw, 34rem));
+  justify-content: space-between;
+  align-items: start;
+  pointer-events: none;
+}
+
+.portal__showcase > * {
+  pointer-events: auto;
+}
+
+/* One column of stacked cards: layout only. */
+.portal__panel {
+  display: grid;
+  gap: var(--cortex-space-md);
+  align-content: start;
+}
+
+.portal__showcase p {
+  margin: 0;
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
 }
 
 @media (max-width: 72rem) {
@@ -208,8 +228,19 @@
     inset: auto;
     grid-row: 3;
     justify-self: center;
-    margin: 0 var(--cortex-space-lg) var(--cortex-space-lg);
-    inline-size: min(100%, 30rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cortex-space-md);
+    inline-size: min(calc(100% - 2 * var(--cortex-space-lg)), 58rem);
+    margin-block-end: var(--cortex-space-lg);
   }
   .portal__caption { grid-row: 2; }
+}
+
+@media (max-width: 42rem) {
+  .portal__showcase { grid-template-columns: minmax(0, 1fr); }
+}
+
+.portal__showcase .cortex-card {
+  background: color-mix(in srgb, var(--cortex-surface-elevated) 94%, var(--cortex-panel-ink));
+  border: var(--cortex-hairline) solid color-mix(in srgb, var(--cortex-panel-ink) 36%, transparent);
 }

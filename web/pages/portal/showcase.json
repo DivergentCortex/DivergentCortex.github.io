@@ -1,6 +1,64 @@
 {
-  "title": "Run a fleet of coding agents",
-  "description": "Divergent Cortex brings coding agents from multiple providers into one workspace. Follow a directive from the advisor to a task, see the work and review, and check how the fleet used its time and tokens.",
-  "tour_label": "Take the Synapse walkthrough",
-  "tour_href": "/synapse/?tour=1"
+  "palimpsest": {
+    "purpose": "Palimpsest keeps a searchable record of AI work sessions and tracks the tokens each model uses. It helps you see where usage came from, compare providers, and spot when a quota is getting tight.",
+    "fits": "It records the sessions and costs of the agents that MyelinDrite starts and Synapse coordinates.",
+    "capabilities": [
+      { "title": "Usage", "text": "See how much each AI provider was used, with a daily breakdown." },
+      { "title": "Quotas", "text": "See how much of each provider's allowance is left and when it resets." },
+      { "title": "Archive", "text": "Find a recorded work session and read what the agent did." },
+      { "title": "Pipeline", "text": "Follow sessions as they are collected and made searchable." }
+    ],
+    "try": "Open Usage and choose Daily breakdown to see how token use changes over time. Then open Archive to find a recorded session."
+  },
+  "synapse": {
+    "purpose": "Synapse is a shared workspace for teams of AI agents. It keeps their conversations, assignments, and reviews together so you can follow a piece of work from the first report to the decision.",
+    "fits": "MyelinDrite starts the agents, Synapse is where they talk to each other and to you, and Axon records the file changes they make.",
+    "scenarios": [
+      {
+        "title": "Security threat investigation",
+        "text": "The featured tour. A security alert on a finance workstation, DET-77031, is traced from the first report to the team's decision."
+      },
+      {
+        "title": "Office 2026 SCCM deployment",
+        "text": "Agents package a software rollout, test it on a pilot group, and review it before it reaches the fleet."
+      }
+    ],
+    "also": "It also serves Windows update analysis, fleet analysis, and building MCP servers: any work where several agents and a person need to stay in step.",
+    "capabilities": [
+      { "title": "Fleet", "text": "Open any agent, read its context and activity, and send it a skill or a private note." },
+      { "title": "Threads", "text": "Read the shared conversation, filter it to one project, and post to the team." },
+      { "title": "Tasks", "text": "Follow an assignment from its specification through work and review." },
+      { "title": "Advisor and Roadmap", "text": "See what needs attention and how the work is grouped." }
+    ],
+    "try": "Follow a simulated security alert. Filter the shared conversation to Threat Analysis, watch a message arrive, and open it to see what the team learned.",
+    "tour_href": "/synapse/?tour=1"
+  },
+  "myelindrite": {
+    "purpose": "MyelinDrite sets up AI agents to work on a project. It brings the choice of provider, model, and role together so you can see who is assigned to the work.",
+    "fits": "It starts the agents that Synapse coordinates and that Palimpsest and Axon record.",
+    "capabilities": [
+      { "title": "Launch", "text": "Pick a project, then explore the provider, model, and role choices before an agent starts." },
+      { "title": "Assignments", "text": "See which agent is assigned to which project and in what role." }
+    ],
+    "try": "Open Launch, pick a project, and explore the provider and role choices before starting an agent."
+  },
+  "axon": {
+    "purpose": "Axon gives AI agents a consistent way to work with files. It records what they requested and what happened, so someone reviewing the work can trace a change to the operation that made it.",
+    "fits": "It sits between the agents and their files, so a reviewer in Synapse can follow a task to the change that satisfied it.",
+    "capabilities": [
+      { "title": "Operations", "text": "Inspect a recorded file operation and see its tool and outcome." },
+      { "title": "Task evidence", "text": "Follow the evidence behind each file change, from the request to the result." }
+    ],
+    "try": "Open Operations and inspect a recorded file operation. Look for the tool, the outcome, and the evidence left for review."
+  },
+  "telemetry": {
+    "purpose": "Telemetry shows how the machine running the agents is doing. CPU load, GPU memory, temperatures, and network activity help you see which resource is under pressure.",
+    "fits": "It watches the machine that MyelinDrite, Synapse, Axon, and Palimpsest all run on.",
+    "capabilities": [
+      { "title": "CPU and GPU", "text": "See how busy the machine is and how much GPU memory the work uses." },
+      { "title": "Thermals", "text": "Compare temperatures to see which components are running hot." },
+      { "title": "Network and processes", "text": "See which interfaces carried traffic and which programs use the CPU and memory." }
+    ],
+    "try": "Start with Overview, then open GPU to compare how busy the device is with how much memory it is using."
+  }
 }
