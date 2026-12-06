@@ -249,6 +249,7 @@
   --cortex-launcher-width: 1480px;
   --cortex-launcher-column-min: 520px;
   --cortex-dialog-run-width: 920px;
+  --cortex-message-compose-width: 56rem;
   --cortex-message-preview-width: 72rem;
   --cortex-gauge-height: 180px;
   --cortex-source-dialog-width: 760px;

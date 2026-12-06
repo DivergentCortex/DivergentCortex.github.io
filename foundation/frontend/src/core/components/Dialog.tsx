@@ -85,6 +85,14 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
           if (last) { event.preventDefault(); last.focus() }
         }}
         onPointerDownOutside={event => event.preventDefault()}
+        onInteractOutside={event => {
+          const target = event.detail.originalEvent.target
+          if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
+        }}
+        onFocusOutside={event => {
+          const target = event.detail.originalEvent.target
+          if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
+        }}
         onEscapeKeyDown={event => { event.preventDefault(); if (dismissOnEscape) (onEscapeDismiss ?? onClose)() }}>
         <Primitive.Title hidden>{title}</Primitive.Title>
         {children}
@@ -112,8 +120,17 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
             panel.current?.focus({ preventScroll: true })
           }}
           onPointerDownOutside={event => {
-            if (event.detail.originalEvent.target instanceof HTMLElement &&
-              event.detail.originalEvent.target.classList.contains('cortex-dialog-overlay')) event.preventDefault()
+            const target = event.detail.originalEvent.target
+            if (target instanceof HTMLElement &&
+              (target.classList.contains('cortex-dialog-overlay') || target.closest('[data-tour-layer]'))) event.preventDefault()
+          }}
+          onInteractOutside={event => {
+            const target = event.detail.originalEvent.target
+            if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
+          }}
+          onFocusOutside={event => {
+            const target = event.detail.originalEvent.target
+            if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
           }}
           onEscapeKeyDown={event => {
             if (dismissOnEscape && !onEscapeDismiss) return
