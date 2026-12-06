@@ -1,8 +1,8 @@
 import { servedValueState, type ValueState } from '@/core/components/StateValue'
-import strings from '@telemetry/strings'
+import strings from '../config/page-text.json'
 import type { ApiData, Row } from './types'
 
-export const NOT_REPORTED: string = strings.not_reported
+export const NOT_REPORTED: string = (strings as { not_reported?: string }).not_reported ?? 'not reported'
 
 const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
 
