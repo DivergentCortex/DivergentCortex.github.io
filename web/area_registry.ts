@@ -1,0 +1,19 @@
+import site from './config/site.json'
+import { registerSynapse } from './pages/synapse/registration'
+import { registerPalimpsest } from './pages/palimpsest/registration'
+import { registerTelemetry } from './pages/telemetry/registration'
+import { registerAxon } from './pages/axon/registration'
+import { registerMyelinDrite } from './pages/myelindrite/registration'
+import type { AreaRegistration } from './features/areas/registration'
+
+type ConfiguredArea = Pick<AreaRegistration, 'id' | 'display_name' | 'route_namespace'>
+const settings: { site: { name: string }; areas?: ConfiguredArea[] } = site
+
+export const areas: readonly AreaRegistration[] = (settings.areas ?? []).flatMap((area) => {
+  if (area.id === 'synapse') return [registerSynapse(area)]
+  if (area.id === 'palimpsest') return [registerPalimpsest(area)]
+  if (area.id === 'telemetry') return [registerTelemetry(area)]
+  if (area.id === 'axon') return [registerAxon(area)]
+  if (area.id === 'myelindrite') return [registerMyelinDrite(area)]
+  throw new Error(`No frontend registration for area ${area.id}`)
+})
