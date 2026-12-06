@@ -4,13 +4,15 @@ import { log, logError } from '@modules/tslogger/browser'
 import { MessageDialog } from '@/core/components/MessageDialog'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { OPERATOR_SESSION_PATH } from '../boards/OperatorSession'
-import { RespondForm, type RespondProject } from './RespondForm'
+import { RespondForm, type HandoffDraft, type RespondProject } from './RespondForm'
 import { RespondResult } from './RespondResult'
 import { postThreadMessage, type ThreadPostReceipt } from './postMessage'
 import { SYSTEM_DESTINATION, type PreparedMessage } from './respondPayload'
 import type { RespondRequest } from './useRespondDialog'
 
 interface RespondDialogProps {
+  handoff?: HandoffDraft
+  onHandoffPosted?: (id: number) => void
   request: RespondRequest
   returnFocus: RefObject<HTMLElement | null>
   projects: readonly RespondProject[] | null
@@ -18,7 +20,7 @@ interface RespondDialogProps {
   onClose: () => void
 }
 
-export function RespondDialog({ request, returnFocus, projects, activeProject, onClose }: RespondDialogProps) {
+export function RespondDialog({ request, returnFocus, projects, activeProject, handoff, onHandoffPosted, onClose }: RespondDialogProps) {
   const [prepared, setPrepared] = useState<PreparedMessage | null>(null)
   const [origin, setOrigin] = useState<string | null>(null)
   const [editing, setEditing] = useState(true)
@@ -74,12 +76,16 @@ export function RespondDialog({ request, returnFocus, projects, activeProject, o
     }
   }
 
-  function close() { if (!posting.current) onClose() }
+  function close() {
+    if (posting.current) return
+    if (handoff && receipt && prepared?.primary.project_path === handoff.project) onHandoffPosted?.(receipt.message_id)
+    onClose()
+  }
 
   return <MessageDialog open={request.open} onClose={close} title={title} returnFocus={returnFocus}
     widePreview={!editing && receipt === null}>
     <RespondForm hidden={!editing} activeProjectsOnly={activeProjectsOnly} systemOrigin={activeProject}
-      source={source} initialProject={request.project_path} projects={projects} onPrepare={prepare} onCancel={close} />
+      handoff={handoff} source={source} initialProject={request.project_path} projects={projects} onPrepare={prepare} onCancel={close} />
     {!editing && prepared && <RespondResult payload={prepared.primary} destination={destination} receipt={receipt}
       wholeProjects={prepared.wholeProjects.map(projectName)} projectName={projectName}
       authenticated={authenticated} pending={pending} error={error} destinationUnavailable={destinationUnavailable} onSend={() => void send()}

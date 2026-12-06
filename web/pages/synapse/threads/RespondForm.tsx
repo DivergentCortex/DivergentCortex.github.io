@@ -7,6 +7,7 @@ import { useThreadTopics, type TopicRow } from '../data/threadTopics'
 import { blockedReason, canReferenceSource, type Correlation, initialDraft, KIND_VALUES, linkedCorrelation, relink, type RespondDraft } from './respondDraft'
 import { hasFleetAddress, prepareMessage, SYSTEM_DESTINATION, SYSTEM_KIND, type MessageRecipients, type PreparedMessage } from './respondPayload'
 import { RecipientPicker } from './RecipientPicker'
+import { GuideText } from '../controls/GuideText'
 import type { ThreadMessage } from './ThreadMessages'
 
 export interface RespondProject { project_path: string; display_name: string | null }
@@ -20,7 +21,15 @@ const OTHER_CHOICES: readonly ControlOption[] = [
 ]
 const topicKey = (row: TopicRow) => JSON.stringify([row.project_path, row.topic])
 
+export interface HandoffDraft {
+  project: string
+  subject: string
+  body: string
+  guidance: string
+}
+
 interface RespondFormProps {
+  handoff?: HandoffDraft
   hidden: boolean
   activeProjectsOnly: boolean
   systemOrigin: string | null
@@ -32,8 +41,11 @@ interface RespondFormProps {
 }
 
 /** The destination, correlation, kind, topic and message of one reply or steering message. */
-export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, initialProject, projects, onPrepare, onCancel }: RespondFormProps) {
-  const [draft, setDraft] = useState<RespondDraft>(() => initialDraft(source, initialProject))
+export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, initialProject, projects, handoff, onPrepare, onCancel }: RespondFormProps) {
+  const [draft, setDraft] = useState<RespondDraft>(() => {
+    const initial = initialDraft(source, initialProject)
+    return handoff ? { ...initial, destination: '', topicDraft: handoff.subject, body: handoff.body } : initial
+  })
   const [recipients, setRecipients] = useState<MessageRecipients>({ to: [], cc: [] })
   const [wholeProjects, setWholeProjects] = useState<readonly string[]>([])
   const update = (change: Partial<RespondDraft>) => setDraft(previous => ({ ...previous, ...change }))
@@ -81,7 +93,8 @@ export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, 
   const canReference = canReferenceSource(source, destination)
   const topic = linked === 'other' ? chosen?.topic ?? '' : draft.topicDraft.trim()
   const ref_message_id = linked === 'this' && source !== null ? source.message_id : null
-  const blocked = !destinationAvailable ? 'Choose a project with active agents or All projects (@system)'
+  const blocked = handoff && destination !== handoff.project ? 'Choose Threat Analysis to continue the handoff'
+    : !destinationAvailable ? 'Choose a project with active agents or All projects (@system)'
     : broadcast && systemOrigin === null ? 'Synapse did not report a project to send this system message from.'
     : !broadcast && wholeProjects.some(path => !listed.some(project => project.project_path === path))
       ? 'Remove any whole-project recipients that are no longer available.'
@@ -97,6 +110,7 @@ export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, 
   }
 
   return <form className="cortex-respond__form" hidden={hidden} onSubmit={submit}>
+    {handoff && <RecessedWell tone="frost"><GuideText text={handoff.guidance} /></RecessedWell>}
     <div className="cortex-respond__field">
       <span className="cortex-field-label">{activeProjectsOnly ? 'Post in project' : 'Send to'}</span>
       <Select label="Destination" fitTrigger placeholder="Choose a destination" options={destinationOptions}
@@ -147,7 +161,7 @@ export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, 
     <div className="cortex-respond__field">
       <label className="cortex-field-label" htmlFor={fieldId + '-body'}>Message</label>
       {/* Focus lands with the caret at the start; typing belongs after the prefilled reference. */}
-      <MessageEditor inputRef={messageField} id={fieldId + '-body'} aria-label="Message" rows={4} autoFocus value={body} onValueChange={value => update({ body: value })}
+      <MessageEditor inputRef={messageField} id={fieldId + '-body'} aria-label="Message" rows={4} autoFocus={!handoff} value={body} onValueChange={value => update({ body: value })}
         onFocus={event => { const field = event.currentTarget; if (field.selectionEnd === 0) field.setSelectionRange(field.value.length, field.value.length) }} />
     </div>
 

@@ -1,0 +1,28 @@
+.cortex-message:has([data-demo-message-accent='reply']) {
+  --thread-accent: var(--cortex-status-warning);
+}
+
+.cortex-message:has([data-demo-message-accent='operator']) {
+  --thread-accent: var(--cortex-portal-accent-violet);
+}
+
+.cortex-message:has([data-demo-message-accent='system']) {
+  --thread-accent: var(--cortex-blue-ash);
+}
+
+.cortex-message:has([data-demo-message-accent='update']) {
+  --thread-accent: var(--cortex-data-frost);
+}
+
+@media (forced-colors: none) {
+  .cortex-message:has([data-demo-message-accent]) .cortex-message__content {
+    background: linear-gradient(115deg,
+      color-mix(in srgb, var(--thread-accent) 13%, var(--cortex-surface)),
+      var(--cortex-surface) 76%);
+    border-inline-start: var(--cortex-stripe) solid var(--thread-accent);
+  }
+
+  .cortex-message:has([data-demo-message-accent]) .cortex-message__title {
+    color: color-mix(in srgb, var(--thread-accent) 50%, var(--cortex-panel-ink));
+  }
+}

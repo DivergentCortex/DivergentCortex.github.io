@@ -11,6 +11,9 @@ import { Tooltip } from '@/core/components/Tooltip'
 import { ProviderName, providerColor } from '@/core/components/ProviderName'
 import { isSystemMessage, type MessageView } from '../data/messageViews'
 import { EditMessageDialog } from './EditMessageDialog'
+import { IncidentBrief } from './IncidentBrief'
+import walkthrough from '../config/walkthrough.json'
+import './ThreadMessages.css'
 
 /** Fields used by the thread row, with the names returned by Synapse. */
 export interface ThreadMessage {
@@ -108,13 +111,14 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
           message.advisor_sent_at != null ? `sent ${message.advisor_sent_at}` : null,
         ].filter(Boolean).join(' · ')
         const title = message.topic?.trim() || undefined
+        const incident = import.meta.env.VITE_SHOWCASE && message.message_id === walkthrough.arrival_id && !message.edited_at
         const body = message.body ?? ''
         return (
           <MessageRow key={message.message_id}
             expanded={open}
             metadataColumns
             collapsed="header"
-            headerPreview={(title || body.trim()).split(/\r?\n/, 1)[0]}
+            headerPreview={(incident ? walkthrough.incident.title : title || body.trim()).split(/\r?\n/, 1)[0]}
             tone={message.response_requested ? 'warning' : 'plain'}
             staged={staged.has(message.message_id)}
             sent={sent.has(message.message_id)}
@@ -130,10 +134,16 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
                 <span className="cortex-message__field" title={`Message #${message.message_id}`}>
                   <RecessedWell className="cortex-message__id">#{message.message_id}</RecessedWell>
                 </span>
-                <span className="cortex-message__field" title={message.project_name ?? message.project_path}>
+                <span className="cortex-message__field" data-tour-thread-project title={message.project_name ?? message.project_path}>
                   <IdentityLabel accent={projectColor(message.project_name)}><span>{message.project_name ?? message.project_path}</span></IdentityLabel>
                 </span>
-                <span className="cortex-message__field" title={message.sender_id ?? message.sender_display_name ?? undefined}>
+                <span className="cortex-message__field"
+                  data-tour-thread-agent={!isSystemMessage(message) && message.sender_role !== 'operator' || undefined}
+                  data-tour-thread-system={message.message_id === walkthrough.before_id || undefined}
+                  data-demo-message-accent={import.meta.env.VITE_SHOWCASE ? (
+                    message.response_requested ? 'reply' : message.sender_id === 'synapse-operator' ? 'operator' :
+                      isSystemMessage(message) ? 'system' : 'update'
+                  ) : undefined} title={message.sender_id ?? message.sender_display_name ?? undefined}>
                   <MessageSender message={message} />
                 </span>
                 <span className="cortex-message__field" title={message.kind ?? 'Message type unavailable'}>
@@ -164,7 +174,9 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
               </>
             )}
             meta={meta === '' ? undefined : meta}
-            title={title}
+            title={incident ? undefined : title}
+            replaceBody={incident}
+            children={incident && open ? <IncidentBrief /> : undefined}
             /* System announcements are served with the body as their topic; the title already shows it. */
             body={body.trim() === title ? undefined : body}
             actions={open ? <Button variant="quiet" size="small" onClick={event => {
