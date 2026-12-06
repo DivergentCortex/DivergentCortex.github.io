@@ -204,9 +204,19 @@
   pointer-events: auto;
 }
 
-/* The overview note sits under the doorway chips at reading width, between the two side panels. */
+/* The overview note sits under the doorway chips at reading width, between the two side panels. It takes no more height than the note it
+   replaced, so the product name and the chips stay where they were. */
 .portal__overview {
-  max-inline-size: 36rem;
+  inline-size: min(100%, 36rem);
+  margin-block-start: calc(2 * var(--cortex-hairline));
+}
+
+.portal__overview p {
+  margin: 0;
+  padding: var(--cortex-space-xs) var(--cortex-space-md);
+  font-size: var(--cortex-text-data);
+  line-height: var(--cortex-leading-label);
+  text-align: center;
 }
 
 /* One column of stacked cards: layout only. */
@@ -245,7 +255,39 @@
   .portal__showcase { grid-template-columns: minmax(0, 1fr); }
 }
 
-.portal__showcase .cortex-card {
-  background: color-mix(in srgb, var(--cortex-surface-elevated) 94%, var(--cortex-panel-ink));
-  border: var(--cortex-hairline) solid color-mix(in srgb, var(--cortex-panel-ink) 36%, transparent);
+/* The panels and the overview are lit by the current door, as the title and the chips are: the shared translucent panel surface lets the scene
+   show through, the edge and glow take the door's light, and type is Almendra tinted the same way. */
+:is(.portal__showcase .cortex-card, .portal__overview) {
+  border: var(--cortex-hairline) solid color-mix(in srgb, var(--portal-light) 34%, transparent);
+  box-shadow:
+    var(--cortex-panel-depth),
+    0 0 30px color-mix(in srgb, var(--portal-light) 16%, transparent);
+  color: color-mix(in srgb, var(--portal-light) 14%, var(--cortex-ink-prose));
+  transition:
+    border-color 1100ms var(--cortex-ease-out),
+    box-shadow 1100ms var(--cortex-ease-out),
+    color 1100ms var(--cortex-ease-out);
+}
+
+:is(.portal__showcase .cortex-card, .portal__overview) strong {
+  font-weight: var(--cortex-weight-regular);
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--portal-light) 55%, var(--cortex-text-primary));
+  text-shadow: 0 0 14px color-mix(in srgb, var(--portal-light) 40%, transparent);
+  transition: color 1100ms var(--cortex-ease-out), text-shadow 1100ms var(--cortex-ease-out);
+}
+
+/* The Featured marker sets its label in the portal's display face, like everything else on the portal. */
+.portal__showcase .cortex-metric-pill {
+  font-family: var(--cortex-font-display);
+  letter-spacing: 0.04em;
+}
+
+.portal__showcase .cortex-card__title {
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--portal-light) 55%, var(--cortex-text-primary));
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--portal-light) 55%, transparent),
+    0 0 42px color-mix(in srgb, var(--portal-light) 25%, transparent);
+  transition: color 1100ms var(--cortex-ease-out), text-shadow 1100ms var(--cortex-ease-out);
 }
