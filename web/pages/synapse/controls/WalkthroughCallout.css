@@ -42,6 +42,23 @@
   visibility: hidden;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .synapse-tour-callout[data-phase='entering'] {
+    animation: synapse-tour-callout-enter 550ms var(--cortex-ease-out) both;
+  }
+}
+
+@keyframes synapse-tour-callout-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .synapse-tour-callout[data-waiting] {
   inset-block-end: calc(var(--cortex-space-md) + 5.5rem);
   inset-inline: auto var(--cortex-space-md);

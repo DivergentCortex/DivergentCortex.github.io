@@ -4,6 +4,8 @@ import type { TourCue, TourRect } from './tourTypes'
 export interface TourTarget extends TourRect {
   /** The reading colour the stylesheet assigns this control, when it has one. */
   color: string | null
+  /** True when the highlighted control expects a direct click or interaction from the visitor. */
+  actionable: boolean
 }
 
 export interface TourAnchors {
@@ -11,12 +13,20 @@ export interface TourAnchors {
   bounds: TourRect
   expanded: boolean
   showingResult: boolean
+  actionable: boolean
   panel: { width: number; height: number }
   viewport: { width: number; height: number }
 }
 
 function isElement(value: HTMLElement | null): value is HTMLElement {
   return value !== null
+}
+
+function isClickableTarget(element: HTMLElement): boolean {
+  if (element.matches('button:not(:disabled):not([aria-expanded="true"]), input[type="checkbox"]:not(:disabled):not(:checked), a[href], [role="button"]:not([aria-disabled="true"])')) {
+    return true
+  }
+  return Boolean(element.matches('[aria-label="Invoke skill"][role="group"]'))
 }
 
 function rectOf(element: HTMLElement): TourRect {
@@ -41,21 +51,29 @@ function enclosing(rects: readonly TourRect[]): TourRect {
 
 /**
  * Finds the real controls a step points at, marks them for assistive technology, and reports where they sit.
- * The host is the open dialog when the step lives inside one, so the spotlight and panel share its layer.
+ * The overlay always portals to document.body so fixed coordinates span the full viewport and never add
+ * scrollbars or clip inside a dialog's scroll container. When `active` is false (during unobstructed page
+ * preview), no target is scrolled or marked.
  */
-export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, panel: HTMLElement | null, probe: HTMLElement | null) {
-  const [host, setHost] = useState<HTMLElement>(document.body)
+export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, active: boolean, panel: HTMLElement | null) {
   const [anchors, setAnchors] = useState<TourAnchors | null>(null)
-  const [origin, setOrigin] = useState({ left: 0, top: 0 })
 
   useEffect(() => {
+    if (!active) {
+      setAnchors(null)
+      return
+    }
     let frame = 0
+    let settleFrame = 0
     let marked: HTMLElement[] = []
     let lead: HTMLElement | null = null
     let describedBy: string | null = null
 
     function release() {
-      for (const element of marked) element.removeAttribute('data-walkthrough-highlight')
+      for (const element of marked) {
+        element.removeAttribute('data-walkthrough-highlight')
+        element.removeAttribute('data-tour-actionable')
+      }
       if (lead) {
         if (describedBy === null) lead.removeAttribute('aria-describedby')
         else lead.setAttribute('aria-describedby', describedBy)
@@ -67,29 +85,28 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, pane
 
     function mark(nextLead: HTMLElement | null, holes: HTMLElement[]) {
       const unchanged = nextLead === lead && holes.length === marked.length && holes.every((hole, index) => hole === marked[index])
-      if (unchanged) return
+      if (unchanged) return false
       release()
-      if (!nextLead) return
+      if (!nextLead) return false
       lead = nextLead
       describedBy = nextLead.getAttribute('aria-describedby')
       nextLead.setAttribute('aria-describedby', [describedBy, id].filter(Boolean).join(' '))
       marked = holes
-      for (const hole of holes) hole.setAttribute('data-walkthrough-highlight', '')
+      for (const hole of holes) {
+        hole.setAttribute('data-walkthrough-highlight', '')
+        if (isClickableTarget(hole)) hole.setAttribute('data-tour-actionable', '')
+      }
       nextLead.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      return true
     }
 
     function measure() {
       const scope = inDialog ? Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"]')).at(-1) ?? document.body : document.body
-      setHost(current => current === scope ? current : scope)
-      // A dialog that is moved with a transform becomes the reference for fixed elements inside it; the probe shows by how much.
-      const place = probe?.getBoundingClientRect()
-      const shift = { left: place?.left ?? 0, top: place?.top ?? 0 }
-      setOrigin(current => current.left === shift.left && current.top === shift.top ? current : shift)
       const result = cue.result ? scope.querySelector<HTMLElement>(cue.result.selector) : null
       const nextLead = result ?? scope.querySelector<HTMLElement>(cue.selector)
       const legendHoles = cue.legend?.map(entry => scope.querySelector<HTMLElement>(`[data-tour-reading="${entry.reading}"]`)).filter(isElement)
       const holes = result ? [result] : legendHoles?.length ? legendHoles : nextLead ? [nextLead] : []
-      mark(holes[0] ?? null, holes)
+      const scrolled = mark(holes[0] ?? null, holes)
       const seen = holes.filter(hole => hole.getBoundingClientRect().height > 0)
       if (seen.length === 0) {
         setAnchors(null)
@@ -98,16 +115,22 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, pane
       const targets = seen.map(hole => ({
         ...rectOf(hole),
         color: getComputedStyle(hole).getPropertyValue('--tour-reading-color').trim() || null,
+        actionable: isClickableTarget(hole),
       }))
       const next: TourAnchors = {
         targets,
         bounds: enclosing(targets),
         expanded: nextLead?.getAttribute('aria-expanded') === 'true',
         showingResult: Boolean(result),
+        actionable: targets.some(target => target.actionable),
         panel: { width: panel?.offsetWidth ?? 0, height: panel?.offsetHeight ?? 0 },
         viewport: { width: window.innerWidth, height: window.innerHeight },
       }
       setAnchors(current => current && JSON.stringify(current) === JSON.stringify(next) ? current : next)
+      if (scrolled) {
+        window.cancelAnimationFrame(settleFrame)
+        settleFrame = window.requestAnimationFrame(measure)
+      }
     }
 
     function schedule() {
@@ -116,7 +139,7 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, pane
     }
 
     const observer = new MutationObserver(schedule)
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded'] })
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded', 'aria-pressed'] })
     const resize = new ResizeObserver(schedule)
     if (panel) resize.observe(panel)
     window.addEventListener('resize', schedule)
@@ -128,9 +151,10 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, pane
       window.removeEventListener('resize', schedule)
       window.removeEventListener('scroll', schedule, true)
       window.cancelAnimationFrame(frame)
+      window.cancelAnimationFrame(settleFrame)
       release()
     }
-  }, [cue, id, inDialog, panel, probe])
+  }, [cue, id, inDialog, active, panel])
 
-  return { host, anchors, origin }
+  return { host: document.body, anchors }
 }

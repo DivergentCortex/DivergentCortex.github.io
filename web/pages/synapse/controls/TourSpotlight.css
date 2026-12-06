@@ -12,7 +12,8 @@
 }
 
 .synapse-tour-scrim__hole,
-.synapse-tour-scrim__ring {
+.synapse-tour-scrim__ring,
+.synapse-tour-scrim__pulse {
   rx: var(--cortex-radius-panel);
   ry: var(--cortex-radius-panel);
   transition: x var(--cortex-motion-control) var(--cortex-ease-out),
@@ -29,6 +30,19 @@
   filter: drop-shadow(0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tour-ring-color) 60%, transparent));
 }
 
+.synapse-tour-scrim__ring[data-actionable] {
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 var(--cortex-space-md) color-mix(in srgb, var(--tour-ring-color) 80%, transparent));
+}
+
+.synapse-tour-scrim__pulse {
+  --tour-ring-color: var(--cortex-data-frost);
+  fill: none;
+  stroke: var(--tour-ring-color);
+  stroke-width: 2px;
+  opacity: 0.45;
+}
+
 .synapse-tour-pointer {
   transition: translate var(--cortex-motion-control) var(--cortex-ease-out);
 }
@@ -43,7 +57,44 @@
   fill: none;
   stroke: var(--cortex-data-frost);
   stroke-width: 2px;
-  animation: synapse-tour-pointer-wave var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .synapse-tour-scrim[data-phase='entering'] {
+    animation: synapse-tour-scrim-enter 550ms var(--cortex-ease-out) both;
+  }
+
+  .synapse-tour-scrim__pulse {
+    animation: synapse-tour-target-pulse var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+  }
+
+  .synapse-tour-scrim__ring[data-actionable] {
+    animation: synapse-tour-ring-breathe var(--cortex-motion-pulse) ease-in-out infinite;
+  }
+
+  .synapse-tour-pointer__wave {
+    animation: synapse-tour-pointer-wave var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+  }
+}
+
+@keyframes synapse-tour-scrim-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes synapse-tour-target-pulse {
+  0% { opacity: 0.85; stroke-width: 3px; }
+  65% { opacity: 0.14; stroke-width: 1.5px; }
+  100% { opacity: 0.85; stroke-width: 3px; }
+}
+
+@keyframes synapse-tour-ring-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tour-ring-color) 65%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 var(--cortex-space-md) color-mix(in srgb, var(--tour-ring-color) 95%, transparent));
+  }
 }
 
 @keyframes synapse-tour-pointer-wave {
@@ -54,8 +105,12 @@
 @media (prefers-reduced-motion: reduce) {
   .synapse-tour-scrim__hole,
   .synapse-tour-scrim__ring,
+  .synapse-tour-scrim__pulse,
   .synapse-tour-pointer {
     transition: none;
+  }
+  .synapse-tour-scrim__pulse {
+    opacity: 0.55;
   }
   .synapse-tour-pointer__wave {
     animation: none;
@@ -68,7 +123,8 @@
     fill: Canvas;
     fill-opacity: 0.7;
   }
-  .synapse-tour-scrim__ring {
+  .synapse-tour-scrim__ring,
+  .synapse-tour-scrim__pulse {
     stroke: Highlight;
     filter: none;
   }

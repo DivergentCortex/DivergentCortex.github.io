@@ -21,7 +21,7 @@ export function tourCopy(cue: TourCue, expanded: boolean, showingResult: boolean
   if (expanded && cue.after) {
     return { lead: cue.after, changed: true, title: cue.title, text: cue.after }
   }
-  const legendText = cue.legend?.map(entry => entry.text).join(' ') ?? ''
+  const legendText = cue.legend?.map(entry => `${entry.title} ${entry.text}`).join(' ') ?? ''
   const lead = visitorDriving && cue.manual ? cue.manual : cue.before
   return {
     lead,
