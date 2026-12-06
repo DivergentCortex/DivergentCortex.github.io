@@ -92,7 +92,7 @@ function DecisionRow({ decision, display_name, open, onToggle }: { decision: Fle
       </div>
       <div className="cortex-popout__feed-line">
         <span className="cortex-popout__feed-text">{decision.decision_text}</span>
-        <Button variant="quiet" size="small" aria-expanded={open} aria-controls={open ? recordId : undefined} onClick={onToggle}>
+        <Button data-walkthrough-target={`decision-${decision.decision_id}`} variant="quiet" size="small" aria-expanded={open} aria-controls={open ? recordId : undefined} onClick={onToggle}>
           {open ? 'Close decision' : 'Read decision'}
         </Button>
       </div>
@@ -101,11 +101,11 @@ function DecisionRow({ decision, display_name, open, onToggle }: { decision: Fle
   )
 }
 
-export function RoadmapView() {
+export function RoadmapView({ initialProject = null }: { initialProject?: string | null }) {
   const [openDecision, setOpenDecision] = useState<number | null>(null)
   const registry = useProjectRegistry()
   const projects = registry.data?.projects ?? []
-  const [selectedProject, setProject] = useState<string | null>(null)
+  const [selectedProject, setProject] = useState<string | null>(initialProject)
   const project = selectedProject ?? registry.data?.active_project ?? projects[0]?.project_path ?? null
   const decisionsRead = useFleetDecisions(project)
   const decisions = decisionsRead.data

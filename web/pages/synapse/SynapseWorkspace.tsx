@@ -16,6 +16,7 @@ import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
 import { RespondDialog } from './threads/RespondDialog'
 import { useRespondDialog } from './threads/useRespondDialog'
+import { useSynapseResponse } from './data/liveApi'
 import { useMessages } from './data/messageViews'
 import { SystemMessagesButton, type ThreadFilter } from './threads/ThreadControls'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
@@ -36,6 +37,7 @@ import { Loader } from '@/core/loading/Loader'
 import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from './popouts/RequestsView'
 import { PopoutFoot } from './popouts/PopoutFoot'
 import { PageHeader } from '@/core/components/PageHeader'
+import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import { ShowcaseWalkthrough } from './controls/ShowcaseWalkthrough'
 import walkthrough from './config/walkthrough.json'
 
@@ -82,13 +84,24 @@ export function SynapseWorkspace() {
   const modal = overview.at(-1)?.page ?? null
   const [tourIndex, setTourIndex] = useState<number | null>(tourRequested ? 0 : null)
   const [tourPlaying, setTourPlaying] = useState(false)
+  const [showNextUpdate, setShowNextUpdate] = useState(false)
+  const [showDemonstration, setShowDemonstration] = useState(false)
   const tourStep = tourIndex === null ? null : walkthrough.steps[tourIndex]
   const lastTourStep = tourIndex === walkthrough.steps.length - 1
   const goToTourStep = useCallback((index: number) => {
     const step = walkthrough.steps[index]
     if (!step) return
     setTourIndex(index)
-    setOverview(step.page === 'watch' ? [] : [{ page: step.page }])
+    setShowNextUpdate(false)
+    setShowDemonstration(false)
+    setScopePath(walkthrough.project_path)
+    setView('stream')
+    setThreadPage(1)
+    setThreadFilter('all')
+    setShowSystemMessages(true)
+    setOverview(step.page === 'watch' ? [] : [{
+      page: step.page, scope: step.page === 'fleet' ? { project_path: walkthrough.project_path, activity: 'all' } : null,
+    }])
   }, [])
   function exitTour() {
     setTourPlaying(false)
@@ -96,33 +109,45 @@ export function SynapseWorkspace() {
   }
   useEffect(() => {
     if (tourIndex === null || !tourPlaying || lastTourStep) return
+    const update = window.setTimeout(() => setShowNextUpdate(true), walkthrough.step_interval_ms / 2)
     const timeout = window.setTimeout(() => goToTourStep(tourIndex + 1), walkthrough.step_interval_ms)
-    return () => window.clearTimeout(timeout)
+    return () => { window.clearTimeout(update); window.clearTimeout(timeout) }
   }, [tourIndex, tourPlaying, lastTourStep, goToTourStep])
+  const tourTaskId = tourStep?.task_id
+  const tourTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail',
+    { project_path: walkthrough.project_path, task_id: tourTaskId }, tourTaskId !== undefined)
+  const { data: incidentThread } = useMessages(walkthrough.project_path, 'all', tourIndex !== null)
+  const updateIds = tourStep?.activity_ids ?? []
+  const updateId = showNextUpdate ? updateIds.at(-1) : updateIds[0]
+  const update = incidentThread?.items.find(row => row.message_id === updateId)
   const tour = tourIndex !== null && tourStep && (
-    <ShowcaseWalkthrough title={tourStep.title} hint={tourStep.hint} first={tourIndex === 0} last={lastTourStep}
+    <ShowcaseWalkthrough title={tourStep.title} hint={tourStep.hint}
+      activity={update ? { sender: update.sender_display_name ?? update.sender_id ?? 'Synapse', title: update.topic ?? '' } : null} first={tourIndex === 0} last={lastTourStep}
       playing={tourPlaying && !lastTourStep} onToggle={() => setTourPlaying(value => !value)}
+      canDemonstrate={tourStep.cue.activate} onDemonstrate={() => { setTourPlaying(false); setShowDemonstration(true) }}
       onPrevious={() => { setTourPlaying(false); goToTourStep(tourIndex - 1) }}
       onNext={() => { setTourPlaying(false); goToTourStep(tourIndex + 1) }} onExit={exitTour} />
   )
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
-  const [project_path, setScopePath] = useState<string | null>(null)
+  const [project_path, setScopePath] = useState<string | null>(tourRequested ? walkthrough.project_path : null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [threadFilter, setThreadFilter] = useState<ThreadFilter>('all')
   const [threadPage, setThreadPage] = useState(1)
-  const [showSystemMessages, setShowSystemMessages] = useState(false)
+  const [showSystemMessages, setShowSystemMessages] = useState(tourRequested)
   const toggleSystemMessages = () => setShowSystemMessages(show => !show)
   const projectRead = useActiveProjects()
   const servedProjects = projectRead.rows
   const projects = servedProjects ?? NO_PROJECTS
   const projectLabel = projectRead.data?.projects.find(project => project.project_path === project_path)?.display_name ?? project_path
-  const { data: shown, pending: threadsPending, error: threadsError } = useMessages(project_path, threadFilter, view === 'stream', threadPage)
+  const replayUntil = tourStep && project_path === walkthrough.project_path ? updateId : undefined
+  const { data: shown, pending: threadsPending, error: threadsError } = useMessages(project_path, threadFilter, view === 'stream', threadPage, replayUntil)
   const threads = useThreadSelection(shown?.copy_projection ?? null, threadFilter, nextFilter => {
     setThreadFilter(nextFilter)
     setThreadPage(1)
   })
   const dialog = useRespondDialog()
   function setProjectPath(path: string | null) {
+    setTourPlaying(false)
     setScopePath(path)
     setThreadPage(1)
   }
@@ -142,7 +167,7 @@ export function SynapseWorkspace() {
   }, [modal])
 
   function closeOverview() { exitTour(); setOverview(previous => previous.slice(0, -1)) }
-  function openTask(task: TaskRow) { setOverview(previous => [...previous, { page: 'tasks', task }]) }
+  function openTask(task: TaskRow) { setTourPlaying(false); setOverview(previous => [...previous, { page: 'tasks', task }]) }
   function openPage(id: string) {
     exitTour()
     if (id === 'watch') { setOverview([]); return }
@@ -202,21 +227,28 @@ export function SynapseWorkspace() {
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<>{tour}{overview.map(({ page, scope, agent, task }, index) => (
-          <div key={`${index}:${page}`} data-overview-pane hidden={index !== overview.length - 1}>
+          <div key={`${index}:${page}`} data-overview-pane hidden={index !== overview.length - 1}
+            onPointerDownCapture={() => { if (tourPlaying) setTourPlaying(false) }}
+            onKeyDownCapture={() => { if (tourPlaying) setTourPlaying(false) }}>
             <ErrorBoundary title="This view could not render">
-              {page === 'tasks' && <TaskBoard initialTask={task ?? null} onExit={closeOverview} />}
+              {page === 'tasks' && (task || tourTaskId === undefined
+                ? <TaskBoard initialTask={task ?? null} onExit={closeOverview} />
+                : tourTask.data ? <TaskBoard key={tourTaskId} initialTask={tourTask.data.task} onExit={closeOverview} />
+                : tourTask.error ? <UnservedNotice>{tourTask.error}</UnservedNotice> : <Loader />)}
               {page === 'fleet' && <FleetBoard projects={projectRead.data?.projects ?? NO_PROJECTS} scope={scope ?? null}
                 initialAgent={agent} onClearScope={() => setOverview(entries => entries.map((entry, position) => position === index ? { ...entry, scope: null } : entry))}
                 onOpenTask={openTask} />}
               {page === 'performance' && <PerformanceBoard />}
               {page === 'system' && <SystemBoard />}
               {page === 'advisor' && <AdvisorView openFleet={() => openPage('fleet')} />}
-              {page === 'roadmap' && <RoadmapView />}
+              {page === 'roadmap' && <RoadmapView initialProject={tourStep ? walkthrough.project_path : null} />}
               {page === 'requests' && <RequestsView tab={requestsTab} onOpenTask={openTask} />}
               {page === 'settings' && <SettingsBoard />}
             </ErrorBoundary>
           </div>
         ))}</>} />}
+      {tourStep && <WalkthroughCallout key={tourIndex} cue={tourStep.cue}
+        demonstrate={showDemonstration || (tourPlaying && showNextUpdate)} />}
     </SiteShell>
   )
 }

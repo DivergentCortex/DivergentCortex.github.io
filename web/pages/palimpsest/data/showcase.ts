@@ -1,0 +1,60 @@
+import range from '../config/showcase-range.json' with { type: 'json' }
+
+const fixtureRoot = '/web/pages/palimpsest/config/data/post_api/'
+const documents = new Map<string, Promise<Record<string, unknown>>>()
+const families = new Set(['usage', 'forensics', 'health', 'agent', 'operations', 'cli', 'corpus', 'provider-usage'])
+
+function fixture(origin: string, family: string): Promise<Record<string, unknown>> {
+  const url = new URL(fixtureRoot + family + '.json', origin).href
+  const loaded = documents.get(url)
+  if (loaded) return loaded
+  const pending = fetch(url).then(response => {
+    if (!response.ok) throw new Error('The Palimpsest showcase fixture is unavailable.')
+    return response.json() as Promise<Record<string, unknown>>
+  }).catch(error => { documents.delete(url); throw error })
+  documents.set(url, pending)
+  return pending
+}
+
+function member(value: unknown, key: string | null): unknown {
+  return key && value && typeof value === 'object' && Object.hasOwn(value, key)
+    ? (value as Record<string, unknown>)[key] : undefined
+}
+
+const rangeTotals = new Set(['summary', 'projects', 'models', 'flow', 'flow-nodes', 'day-models',
+  'daily-by-lane', 'daily-by-lane-series', 'cost-by-provider', 'cost-by-provider-series'])
+
+export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
+  const prefix = '/upstream/palimpsest/api/'
+  const [family, endpoint] = url.pathname.slice(prefix.length).split('/')
+  if (!url.pathname.startsWith(prefix) || !families.has(family)) throw new Error('This Palimpsest request has no demo response.')
+  const view = endpoint ?? url.searchParams.get('view') ?? (family === 'health' ? 'health' : '')
+  const from = url.searchParams.get('from')
+  const to = url.searchParams.get('to')
+  const project = url.searchParams.get('project')
+  const data = await fixture(url.origin, family)
+  let response: unknown = data[view]
+  if (family === 'cli') response = member(response, url.searchParams.get('source'))
+  if (family === 'usage') {
+    const singleDay = view === 'day-models' && from !== null && from === to
+    if (!singleDay && rangeTotals.has(view) && (from !== null && from !== range.from || to !== null && to !== range.to)) {
+      throw new Error(`This demo records usage from ${range.from} to ${range.to}.`)
+    }
+    if (project && view !== 'project-daily') {
+      throw new Error('This demo has all-fleet totals. Open the project in Projects to see its captured daily usage.')
+    }
+    if (view === 'project-daily') {
+      const scope = url.searchParams.get('scope')
+      const key = scope === 'project' && project ? 'project:' + project : scope
+      response = member(data['project-daily-by-scope'], key)
+    }
+    if (singleDay || view === 'day-models-by-date') {
+      response = member(data['day-models-by-date'], singleDay ? from : url.searchParams.get('date') ?? url.searchParams.get('local_date'))
+    }
+  }
+  if (family === 'agent' && view === 'activity-by-agent' && project) {
+    throw new Error('This demo has fleet-wide agent activity only.')
+  }
+  if (response === undefined) throw new Error('This Palimpsest request has no demo response.')
+  return response
+}
