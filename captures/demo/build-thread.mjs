@@ -1,5 +1,5 @@
 // Pack the demo thread (captures/demo/messages.json) into the exact route file the Synapse page loads:
-// web/pages/synapse/config/data/post_api/thread.json. The real file is the layout: route, capture, and under views
+// web/pages/synapse/config/thread.json. The real file is the layout: route, capture, and under views
 // messages, read-state, operator-read-state, topics and transcript, each with query, response, captures and,
 // where the real one has it, all_projects. Message rows are taken as they are; envelopes take the demo values,
 // and any envelope field the real response has that the demo lacks keeps the real value's type with the demo default.
@@ -56,7 +56,7 @@ const views = {
   transcript: view('transcript', p => envelope(real.views.transcript.response, demo.transcript_by_project[p])),
 }
 
-const result = { route: real.route, capture: { run: demo.capture?.run ?? real.capture.run, api: real.capture.api }, views }
+const result = { route: real.route, capture: { run: demo.capture?.run ?? real.capture.run, api: real.route }, views }
 writeFileSync(outPath, JSON.stringify(result))
 const count = v => v.response?.items?.length ?? v.response?.topics?.length ?? '-'
 console.log(`wrote ${outPath} ${(JSON.stringify(result).length / 1e6).toFixed(2)}MB; home project ${home}; captures ${others.length}`)

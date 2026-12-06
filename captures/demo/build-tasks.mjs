@@ -363,6 +363,11 @@ function ledgerBundle(t, withWork, withEnvelope) {
       artifact_path: w.artifact ?? null, test_evidence: w.tests ?? null, candidate_sha: fullSha(t, w), created_at: w.at,
     })
   }
+  for (const review of t.reviews) entries.push({
+    type: review.verdict === 'REWORK' ? 'X' : 'V',
+    label: String(review.id), reviewer_id: idOf(review.by), against_revision: `R${review.rev}`,
+    verdict: review.verdict, summary: review.text, created_at: review.at,
+  })
   entries.sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.type < b.type ? -1 : 1))
   const b = {
     ok: true, task_id: t.id, current_revision: revLabel(cur),
@@ -377,6 +382,7 @@ function ledgerBundle(t, withWork, withEnvelope) {
       queue_position: t.queue, ...reworkState(t),
     },
     ledger: entries,
+    ledger_views: Object.fromEntries(['B', 'R', 'W', 'H', 'V', 'X'].map(type => [type, entries.filter(entry => entry.type === type)])),
     revisions: t.rev.map(r => revisionRow(t, r)),
   }
   if (withEnvelope) { b.view_version = VIEW_VERSION; b.service_version = null }
@@ -510,7 +516,7 @@ const detailProjectEntry = (t) => ({
 })
 const slices = (t) => ({
   detail: { ok: true, task: taskDetail(t, 'slice'), view_version: VIEW_VERSION, service_version: null },
-  ledger: ledgerBundle(t, false, true), accountability: accountability(t), operations: operations(t, 20, true),
+  ledger: ledgerBundle(t, true, true), accountability: accountability(t), operations: operations(t, 20, true),
   reviews: reviews(t), 'status-history': statusHistory(t),
 })
 const PROJECT_SEEDS = { myel: null, axon: 3112, office: 3126, threat: 3141 }
@@ -532,7 +538,7 @@ const out = {
   filter_options_by_project: byProject((list, k) => filterOptions(list, PROJECTS[k].path)),
   detail_by_project: byProject((list, k) => detailProjectEntry(projectSeed(k))),
   unserved: null,
-  detail_slices: Object.fromEntries(tasks.filter(t => STORY[t.id]).map(t => [String(t.id), slices(t)])),
+  detail_slices: Object.fromEntries(tasks.map(t => [String(t.id), slices(t)])),
   list_views_by_project: byProject((list, k) => views(list, k)),
 }
 

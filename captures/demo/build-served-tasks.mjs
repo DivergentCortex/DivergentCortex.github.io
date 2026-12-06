@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const t = JSON.parse(readFileSync(join(HERE, 'tasks.json'), 'utf8'))
-const real = JSON.parse(readFileSync(join(HERE, '../../web/pages/synapse/config/tasks.json'), 'utf8'))
+const real = JSON.parse(readFileSync(join(HERE, 'served/tasks.json'), 'utf8'))
 mkdirSync(join(HERE, 'served'), { recursive: true })
 const OUT = join(HERE, 'served', 'tasks.json')
 
@@ -41,9 +41,9 @@ const attentionBucket = (p) => {
   return { ok: true, project_path: p, bucket, items, service_version: null }
 }
 
-// Task-id views: the seed is the first story task; every story task is addressable through by_task_id.
-const STORY = Object.keys(t.detail_slices).map(Number)
-const SEED_TASK = STORY[0]
+// Task-id views cover both story tasks and background history.
+const TASK_IDS = Object.keys(t.detail_slices).map(Number)
+const SEED_TASK = Number(real.views.ledger.query.task_id)
 const slice = (id) => t.detail_slices[id]
 const notes = (id) => ({ ok: true, task_id: id, notes: [], requested: 200, returned: 0, available: 0, complete: true,
   limited_by: null, returned_bytes: 0, continuation: null, service_version: null })
@@ -55,7 +55,7 @@ const changes = (id) => ({ items: [], task_id: id, complete: true, returned: 0, 
   revision_id: slice(id).ledger.effective_specification.revision_id, snapshot_id: 0, continuation: null, service_version: null })
 function taskView(make, extraQuery = () => ({})) {
   const entry = (id) => ({ query: { task_id: id, project_path: projectOf(id), ...extraQuery(id) }, response: make(id) })
-  const ids = make === detailOf ? Object.keys(t.detail).map(Number) : STORY
+  const ids = make === detailOf ? Object.keys(t.detail).map(Number) : TASK_IDS
   return { ...entry(SEED_TASK), by_task_id: Object.fromEntries(ids.map(id => [id, entry(id)])) }
 }
 function detailOf(id) { const d = t.detail_slices[id]?.detail ?? t.detail[id]; return { ok: true, task: d.task, view_version: d.view_version, service_version: null } }
@@ -100,5 +100,5 @@ const out = {
   not_captured: real.not_captured,
 }
 writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n')
-console.log(`views ${Object.keys(out.views).length}; tasks ${allItems.length}; story by_task_id ${Object.keys(out.views.ledger.by_task_id).length}; detail by_task_id ${Object.keys(out.views.detail.by_task_id).length}; seed task ${SEED_TASK}`)
+console.log(`views ${Object.keys(out.views).length}; tasks ${allItems.length}; ledger by_task_id ${Object.keys(out.views.ledger.by_task_id).length}; detail by_task_id ${Object.keys(out.views.detail.by_task_id).length}; seed task ${SEED_TASK}`)
 console.log(`wrote ${OUT}`)

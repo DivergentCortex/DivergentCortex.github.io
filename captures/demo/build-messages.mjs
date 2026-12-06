@@ -23,20 +23,24 @@ const PROJECTS = {
   threat: { name: 'threat-analysis', path: '/srv/fleet/it-ops/threat-analysis' },
 }
 
+const onlineSeats = new Set(Object.values(JSON.parse(readFileSync(join(HERE, 'online-seats.json'), 'utf8'))).flat())
+
 // Seats, reviewers, the system and the operator. online = state at NOW.
 const ACTORS = {
-  adv: { id: 'myelindrite-synapse-advisor-i1-claude', role: 'advisor', persona: 'synapse-advisor', provider: 'anthropic/claude', client: 'claude', project: 'myel', session: 12, online: true },
-  max: { id: 'axon-axon-maestro-i1-claude', role: 'platform', persona: 'axon-maestro', provider: 'anthropic/claude', client: 'claude', project: 'axon', session: 14, online: false },
-  dev: { id: 'axon-mcp-developer-i1-codex', role: 'platform', persona: 'mcp-developer', provider: 'openai/codex', client: 'codex', project: 'axon', session: 15, online: true },
-  sccm: { id: 'office-2026-sccm-engineer-i1-codex', role: 'infrastructure', persona: 'sccm-engineer', provider: 'openai/codex', client: 'codex', project: 'office', session: 16, online: true },
-  ps7: { id: 'office-2026-powershell-7-expert-i1-gemini', role: 'infrastructure', persona: 'powershell-7-expert', provider: 'google/gemini', client: 'gemini', project: 'office', session: 17, online: false },
-  sec: { id: 'threat-analysis-security-engineer-i1-gemini', role: 'security', persona: 'security-engineer', provider: 'google/gemini', client: 'gemini', project: 'threat', session: 18, online: true },
+  adv: { id: 'myelindrite-synapse-advisor-i1-claude', role: 'advisor', persona: 'synapse-advisor', provider: 'anthropic/claude', client: 'claude', project: 'myel', session: 12 },
+  max: { id: 'axon-axon-maestro-i1-claude', role: 'platform', persona: 'axon-maestro', provider: 'anthropic/claude', client: 'claude', project: 'axon', session: 14 },
+  dev: { id: 'axon-mcp-developer-i1-codex', role: 'platform', persona: 'mcp-developer', provider: 'openai/codex', client: 'codex', project: 'axon', session: 15 },
+  sccm: { id: 'office-2026-sccm-engineer-i1-codex', role: 'infrastructure', persona: 'sccm-engineer', provider: 'openai/codex', client: 'codex', project: 'office', session: 16 },
+  ps7: { id: 'office-2026-powershell-7-expert-i1-gemini', role: 'infrastructure', persona: 'powershell-7-expert', provider: 'google/gemini', client: 'gemini', project: 'office', session: 17 },
+  sec: { id: 'threat-analysis-security-engineer-i1-gemini', role: 'security', persona: 'security-engineer', provider: 'google/gemini', client: 'gemini', project: 'threat', session: 18 },
+  api: { id: 'threat-analysis-api-engineer-i1-grok', role: 'integration', persona: 'api-engineer', provider: 'grok', client: 'grok', project: 'threat' },
   op: { id: 'synapse-operator', role: 'operator', persona: null, provider: null, client: 'unknown', display: 'Operator', session: 12 },
   sys: { id: 'synapse-system', role: 'system', persona: null, provider: null, client: 'unknown', display: 'Synapse System', session: 12 },
   huginn: { id: 'huginn', role: 'reviewer', persona: null, provider: 'grok', client: 'grok', display: 'Huginn' },
   muninn: { id: 'muninn', role: 'reviewer', persona: null, provider: 'grok', client: 'grok', display: 'Muninn' },
 }
-const SEATS = ['adv', 'max', 'dev', 'sccm', 'ps7', 'sec']
+const SEATS = Object.keys(ACTORS).filter(key => onlineSeats.has(ACTORS[key].id))
+for (const key of SEATS) ACTORS[key].online = true
 
 const fail = (msg) => { console.error(`build-messages: ${msg}`); process.exit(1) }
 const toTime = (s) => Date.parse(s.replace(' ', 'T') + 'Z')
@@ -108,7 +112,7 @@ const presentation = (a) => ({
   role: a.role, model: 'unavailable', provider: a.provider ?? 'unknown', specialty: a.persona ?? 'unknown',
   display_name: a.display ?? a.id, runtime_client: a.client, canonical_agent_id: a.id,
 })
-const recap = raw.at(-1)
+const recap = raw.find(row => row.k === 'f11')
 const unsentFrom = shift(NOW, -15 * 60)
 const rows = raw.map(r => {
   const a = ACTORS[r.from]

@@ -18,13 +18,7 @@ const PROJECTS = [
   { key: 'office', name: 'office-2026', path: '/srv/fleet/it-ops/office-2026' },
   { key: 'threat', name: 'threat-analysis', path: '/srv/fleet/it-ops/threat-analysis' },
 ]
-// Seats online at 07:15, as the thread leaves them (axon-maestro and powershell-7-expert stood down).
-const ONLINE = {
-  myel: ['myelindrite-synapse-advisor-i1-claude'],
-  axon: ['axon-mcp-developer-i1-codex'],
-  office: ['office-2026-sccm-engineer-i1-codex'],
-  threat: ['threat-analysis-security-engineer-i1-gemini'],
-}
+const ONLINE = JSON.parse(readFileSync(join(HERE, 'online-seats.json'), 'utf8'))
 const ADVISOR = 'myelindrite-synapse-advisor-i1-claude'
 const OPERATOR = 'synapse-operator'
 const TERMINAL = new Set(['resolved', 'retired', 'superseded', 'invalid'])
