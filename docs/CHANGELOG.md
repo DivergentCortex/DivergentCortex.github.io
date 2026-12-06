@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1435] - Record the MyelinDrite identity depth item in portal docs (#4044)
+Record the MyelinDrite identity depth item in portal docs (#4044)
+
+Added the showcase.json depth object to docs/ARCHITECTURE.md (Portal section) and docs/INDEX.md. The MyelinDrite depth.architecture list opens with the identity item (pyidentity and tsidentity) and the depth problem text covers unaccountable anonymous processes. Portal.tsx does not yet read depth. Source change landed in 9ef589de (web/pages/portal/showcase.json only).
+
 ## [2026.12.06.1434] - Write the Palimpsest portal doorway from the real systems (#4041)
 Write the Palimpsest portal doorway from the real systems (#4041)
 
