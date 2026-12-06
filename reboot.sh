@@ -74,7 +74,7 @@ FAILURE_REPORTED=0
 served_output_report() {
   local id served
   for id in "${BUILD_IDS[@]}"; do
-    served="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"
+    served="$(build_served_path "$id")"
     if [[ " ${ROLLED_BACK[*]} " == *" $id "* ]]; then
       printf '  %s: earlier build put back at %s; the build that failed the check is at %s%s\n' "$id" "$served" "$served" "$FAILED_SUFFIX" >&2
     elif [[ " ${BUILDS_SWAPPED[*]} " == *" $id "* ]]; then

@@ -56,10 +56,10 @@ export MYELINDRITE_ROOT="$work/myelindrite" PATH="$stub/bin:$PATH" STUB_REAL_NPM
 receipts="$repo/.runtime/reboot/receipts"
 record="$repo/.runtime/reboot/build-record.json"
 
-# Cases 6 to 9 add one byte to a Synapse data file and take it off again; an interrupted test still takes it off.
+# Cases 6 to 9 add one byte to a Synapse data file (served-only) and a compiled config file; an interrupted test still takes it off.
 synapse_post_api="$repo/$(jq -r '.pages.synapse.post_api' "$repo/config/paths.json")"
 served_only="${synapse_post_api%/}/sessions.json"
-compiled="${synapse_post_api%/}/fleet.json"
+compiled="$repo/web/pages/synapse/config/demo-skills.json"
 touch_data() { stat -c %s "$1" >"$work/$(basename "$1").size"; printf '\n' >>"$1"; }
 restore_data() {
   local size_file="$work/$(basename "$1").size"
@@ -103,8 +103,15 @@ check() {
   if "$@"; then echo "ok   $name"; else echo "FAIL $name"; failures=$((failures + 1)); fi
 }
 
+showcase_dir="$repo/$(jq -r '.builds.showcase.output_path' "$repo/config/paths.json")"
 served_digest() {
-  (cd "$repo/web/pages" && find . -path '*/dist/*' -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
+  (
+    cd "$repo"
+    {
+      find "${showcase_dir#"$repo/"}" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+      sha256sum index.html overview/index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html
+    } | sha256sum
+  )
 }
 
 # The build must be current before the cases, so case 1 restarts with nothing to rebuild.
@@ -140,7 +147,7 @@ run_case 3-build-fails 1 STUB_FAIL_BUILD=1 || true
 cp "$work/build-record.saved" "$record"
 check "3 served output byte-identical" test "$before" == "$(served_digest)"
 check "3 server untouched" test "$pid_before" == "$(server_pid)"
-check "3 no stage left behind" test -z "$(find "$repo/web/pages" -maxdepth 2 -name 'dist.next')"
+check "3 no stage left behind" test ! -e "$showcase_dir.next"
 check "3 says nothing was touched" grep -q 'Nothing was started or stopped' "$work/3-build-fails.console"
 cp "$STUB_STATE/announcements.jsonl" "$work/3-build-fails.posts.jsonl"
 
@@ -170,8 +177,7 @@ kill "$foreign_pid" 2>/dev/null || true; foreign_pid=""
 sleep 1
 
 posts() { jq -s --arg t "$1" '[.[] | select(.topic == $t)] | length' "$STUB_STATE/announcements.jsonl"; }
-synapse_served() { (cd "$repo/web/pages/synapse/dist" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum); }
-synapse_entry() { jq -c '.builds.synapse' "$record"; }
+showcase_entry() { jq -c '.builds.showcase' "$record"; }
 
 # 6. A data file Synapse serves but never imports changes: nothing is rebuilt.
 touch_data "$served_only"
@@ -179,40 +185,40 @@ touch_data "$served_only"
 restore_data "$served_only"
 check "6 served-only data rebuilds nothing" grep -q 'rebuilt nothing' "$work/6-served-data.console"
 
-# 7. A data file Synapse compiles in changes: Synapse alone is rebuilt, and the log says a compiled file changed.
+# 7. A file the showcase compiles in changes: showcase is rebuilt, and the log says a compiled file changed.
 touch_data "$compiled"
 "$repo/reboot.sh" --build-only >"$work/7-compiled-data.console" 2>&1 || true
 restore_data "$compiled"
-check "7 compiled data rebuilds synapse alone" grep -q 'rebuilt synapse; slot' "$work/7-compiled-data.console"
-check "7 reason names a compiled file" grep -q 'build=synapse .*reasons=a compiled file changed' "$repo"/logs/divergentcortex.reboot_*.log
+check "7 compiled data rebuilds showcase" grep -q 'rebuilt showcase; slot' "$work/7-compiled-data.console"
+check "7 reason names a compiled file" grep -q 'build=showcase .*reasons=a compiled file changed' "$repo"/logs/divergentcortex.reboot_*.log
 
-# 8. Taking the byte off makes Synapse stale again. Its new build writes a version.json that is not JSON, so the
-# synapse_build check fails after the restart: the earlier build is put back and the site is healthy on it.
-before_served="$(synapse_served)"
-before_entry="$(synapse_entry)"
-run_case 8-rollback-healthy 1 STUB_BREAK_VERSION=synapse || true
-check "8 names the rollback and a healthy site" grep -q 'rolled back synapse to the earlier build and the site is healthy on it' "$work/8-rollback-healthy.console"
-check "8 earlier synapse output served again" test "$before_served" == "$(synapse_served)"
-check "8 failed output kept aside" grep -q 'not json' "$repo/web/pages/synapse/dist.failed/version.json"
-check "8 synapse record entry put back" test "$before_entry" == "$(synapse_entry)"
+# 8. Taking the byte off makes showcase stale again. Its new build writes a version.json that is not JSON, so the
+# showcase_build check fails after the restart: the earlier build and entrypoints are put back and the site is healthy on it.
+before_served="$(served_digest)"
+before_entry="$(showcase_entry)"
+run_case 8-rollback-healthy 1 STUB_BREAK_VERSION=showcase || true
+check "8 names the rollback and a healthy site" grep -q 'rolled back showcase to the earlier build and the site is healthy on it' "$work/8-rollback-healthy.console"
+check "8 earlier showcase output and entrypoints served again" test "$before_served" == "$(served_digest)"
+check "8 failed output kept aside" grep -q 'not json' "$showcase_dir.failed/version.json"
+check "8 showcase record entry put back" test "$before_entry" == "$(showcase_entry)"
 check "8 server running on the earlier build" test -n "$(server_pid)"
 check "8 one FAILED post, no success" test "$(posts 'DivergentCortex.github.io reboot FAILED'),$(posts 'DivergentCortex.github.io reboot')" == "1,0"
 cp "$STUB_STATE/announcements.jsonl" "$work/8-rollback-healthy.posts.jsonl"
 
-# 9. Synapse is still stale and builds cleanly, but a file the Palimpsest page serves is missing: the rollback cannot fix that,
+# 9. Showcase is still stale and builds cleanly, but a file the Palimpsest page serves is missing: the rollback cannot fix that,
 # so the run says the site still fails.
 hide_page
 run_case 9-rollback-still-failing 1 || true
 show_page
-check "9 says the site still fails after the rollback" grep -q 'rolled back synapse to the earlier build, but the site still fails check' "$work/9-rollback-still-failing.console"
-check "9 earlier synapse output served again" test "$before_served" == "$(synapse_served)"
+check "9 says the site still fails after the rollback" grep -q 'rolled back showcase to the earlier build, but the site still fails check' "$work/9-rollback-still-failing.console"
+check "9 earlier showcase output served again" test "$before_served" == "$(served_digest)"
 check "9 one FAILED post, no success" test "$(posts 'DivergentCortex.github.io reboot FAILED'),$(posts 'DivergentCortex.github.io reboot')" == "1,0"
 cp "$STUB_STATE/announcements.jsonl" "$work/9-rollback-still-failing.posts.jsonl"
 
-# Leave the checkout as the cases found it: Synapse rebuilt from the original data and no failed output kept.
+# Leave the checkout as the cases found it: showcase rebuilt from the original data and no failed output kept.
 "$repo/reboot.sh" --build-only >"$work/10-restore.console" 2>&1 || true
-check "restore rebuilds synapse" grep -q 'rebuilt synapse; slot' "$work/10-restore.console"
-rm -rf -- "$repo/web/pages/synapse/dist.failed"
+check "restore rebuilds showcase" grep -q 'rebuilt showcase; slot' "$work/10-restore.console"
+rm -rf -- "$showcase_dir.failed"
 
 if (( failures > 0 )); then echo "contract: $failures check(s) failed"; exit 1; fi
 echo "contract: every check passed"

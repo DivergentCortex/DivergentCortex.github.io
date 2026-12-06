@@ -7,48 +7,36 @@
   "shared_inputs_ref": "build_inputs",
   "builds": [
     {
-      "id": "palimpsest",
-      "dir_ref": "builds.palimpsest.dir",
-      "output_dir_ref": "builds.palimpsest.output_dir",
-      "build_args": [],
+      "id": "showcase",
+      "dir_ref": "builds.showcase.dir",
+      "output_path_ref": "builds.showcase.output_path",
+      "build_args": [
+        "--config",
+        "../../web/vite.showcase.config.mts"
+      ],
+      "config_files": [
+        "web/vite.showcase.config.mts",
+        "web/tsconfig.json",
+        "web/site.config.ts",
+        "ops/install-showcase-entrypoints.mjs",
+        "web/config/showcase-metadata.json"
+      ],
       "outputs": [
-        "palimpsest.js",
-        "palimpsest.css",
+        "index.html",
         "version.json"
-      ]
-    },
-    {
-      "id": "synapse",
-      "dir_ref": "builds.synapse.dir",
-      "output_dir_ref": "builds.synapse.output_dir",
-      "build_args": [],
-      "outputs": [
-        "synapse.js",
-        "synapse.css",
-        "version.json"
-      ]
-    },
-    {
-      "id": "myelindrite",
-      "dir_ref": "builds.myelindrite.dir",
-      "output_dir_ref": "builds.myelindrite.output_dir",
-      "build_args": [],
-      "outputs": [
-        "myelindrite.js",
-        "myelindrite.css",
-        "loadFailure.js",
-        "version.json"
-      ]
-    },
-    {
-      "id": "telemetry",
-      "dir_ref": "builds.telemetry.dir",
-      "output_dir_ref": "builds.telemetry.output_dir",
-      "build_args": [],
-      "outputs": [
-        "telemetry.js",
-        "telemetry.css",
-        "version.json"
+      ],
+      "installed_outputs": [
+        "index.html",
+        "overview/index.html",
+        "palimpsest/index.html",
+        "synapse/index.html",
+        "myelindrite/index.html",
+        "axon/index.html",
+        "telemetry/index.html"
+      ],
+      "post_swap": [
+        "node",
+        "ops/install-showcase-entrypoints.mjs"
       ]
     }
   ],
@@ -69,63 +57,58 @@
   "ready": [
     {
       "label": "site_root",
-      "path": "/",
-      "expect": "status",
+      "path_ref": "pages.portal.route",
+      "expect": "file",
+      "file_ref": "pages.portal.entry",
+      "endpoint": "site"
+    },
+    {
+      "label": "overview_page",
+      "path_ref": "pages.overview.route",
+      "expect": "file",
+      "file_ref": "pages.overview.entry",
       "endpoint": "site"
     },
     {
       "label": "palimpsest_page",
-      "path_ref": "pages.palimpsest.dir",
-      "expect": "status",
+      "path_ref": "pages.palimpsest.route",
+      "expect": "file",
+      "file_ref": "pages.palimpsest.entry",
       "endpoint": "site"
     },
     {
       "label": "synapse_page",
-      "path_ref": "pages.synapse.dir",
-      "expect": "status",
+      "path_ref": "pages.synapse.route",
+      "expect": "file",
+      "file_ref": "pages.synapse.entry",
       "endpoint": "site"
     },
     {
       "label": "myelindrite_page",
-      "path_ref": "pages.myelindrite.dir",
-      "expect": "status",
+      "path_ref": "pages.myelindrite.route",
+      "expect": "file",
+      "file_ref": "pages.myelindrite.entry",
+      "endpoint": "site"
+    },
+    {
+      "label": "axon_page",
+      "path_ref": "pages.axon.route",
+      "expect": "file",
+      "file_ref": "pages.axon.entry",
       "endpoint": "site"
     },
     {
       "label": "telemetry_page",
-      "path_ref": "pages.telemetry.dir",
-      "expect": "status",
+      "path_ref": "pages.telemetry.route",
+      "expect": "file",
+      "file_ref": "pages.telemetry.entry",
       "endpoint": "site"
     },
     {
-      "label": "palimpsest_build",
-      "path_ref": "builds.palimpsest.version",
+      "label": "showcase_build",
+      "path_ref": "builds.showcase.version",
       "expect": "file",
-      "file_ref": "builds.palimpsest.version",
-      "endpoint": "site",
-      "parse": "json"
-    },
-    {
-      "label": "synapse_build",
-      "path_ref": "builds.synapse.version",
-      "expect": "file",
-      "file_ref": "builds.synapse.version",
-      "endpoint": "site",
-      "parse": "json"
-    },
-    {
-      "label": "myelindrite_build",
-      "path_ref": "builds.myelindrite.version",
-      "expect": "file",
-      "file_ref": "builds.myelindrite.version",
-      "endpoint": "site",
-      "parse": "json"
-    },
-    {
-      "label": "telemetry_build",
-      "path_ref": "builds.telemetry.version",
-      "expect": "file",
-      "file_ref": "builds.telemetry.version",
+      "file_ref": "builds.showcase.version",
       "endpoint": "site",
       "parse": "json"
     },
@@ -142,14 +125,20 @@
       "endpoint": "site"
     },
     {
-      "label": "myelindrite_agents_data",
-      "path_ref": "pages.myelindrite.data.agents",
+      "label": "myelindrite_sessions_data",
+      "path_ref": "pages.myelindrite.data.sessions",
       "expect": "json",
       "endpoint": "site"
     },
     {
-      "label": "telemetry_overview_data",
-      "path_ref": "pages.telemetry.data.overview",
+      "label": "telemetry_showcase_data",
+      "path_ref": "pages.telemetry.data.showcase",
+      "expect": "json",
+      "endpoint": "site"
+    },
+    {
+      "label": "axon_operations_data",
+      "path_ref": "pages.axon.data.operations",
       "expect": "json",
       "endpoint": "site"
     }

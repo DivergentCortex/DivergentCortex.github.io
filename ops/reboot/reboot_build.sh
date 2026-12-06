@@ -7,7 +7,7 @@
 # Needs shpaths, shconfig, shlogger, reboot_paths.sh and reboot_versions.sh loaded, and init_log already called.
 
 declare -a BUILD_IDS=()
-declare -A BUILD_DIR=() BUILD_OUT=() BUILD_REASONS=() BUILD_INSTALL=() BUILD_MANIFEST=()
+declare -A BUILD_DIR=() BUILD_OUT=() BUILD_OUT_PATH=() BUILD_REASONS=() BUILD_INSTALL=() BUILD_MANIFEST=()
 declare -A BUILD_FP_SOURCE=() BUILD_FP_CONFIG=() BUILD_FP_DEPS=() BUILD_INPUTS=()
 declare -a BUILDS_STALE=() BUILDS_STAGED=() BUILDS_SWAPPED=() DEPS_SWAPPED=()
 declare -A BUILD_KEPT=() DEPS_KEPT=()
@@ -15,6 +15,26 @@ SHARED_FINGERPRINT=""
 RECORD_JSON="{}"
 PRIOR_RECORD_JSON=""
 INSTALL_STAGE=".reboot-install"
+
+# build_served_path ID - the absolute served output folder of build ID: repo-relative output_path when declared,
+# or output_dir under the build folder otherwise.
+build_served_path() {
+  local id="$1"
+  if [[ -n "${BUILD_OUT_PATH[$id]:-}" ]]; then
+    join_path "$REPO_ROOT" "${BUILD_OUT_PATH[$id]}"
+  else
+    join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}"
+  fi
+}
+
+# run_post_swap ID - run the optional post-swap deployment step (for example installing showcase entrypoints).
+run_post_swap() {
+  local id="$1"
+  local -a cmd=()
+  mapfile -t cmd < <(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .post_swap // [] | .[]' <<<"$DECLARATION_JSON")
+  (( ${#cmd[@]} > 0 )) || return 0
+  run_bounded "Post-swap step build=$id" "$BUILD_TIMEOUT_SECONDS" "." "${cmd[@]}"
+}
 
 # Folders that never count as build input: dependencies, outputs and their stages, caches, logs and runtime state.
 # Without these a log write or a cache refresh would make every reboot rebuild.
@@ -70,11 +90,25 @@ fingerprint_files() {
 # digest covers only the files its last build compiled (the list rebootBuildInputs wrote), so a data file the
 # page serves but never imports is not build input.
 fingerprint_build() {
-  local id="$1" dir="${BUILD_DIR[$1]}"
+  local id="$1" dir="${BUILD_DIR[$1]}" file
+  local -a config_files=()
   BUILD_INPUTS["$id"]="$(jq -c --arg id "$id" '.builds[$id].inputs // empty' <<<"$RECORD_JSON")"
   BUILD_FP_SOURCE["$id"]=""
   [[ -n "${BUILD_INPUTS[$id]}" ]] && BUILD_FP_SOURCE["$id"]="$(fingerprint_files "${BUILD_INPUTS[$id]}")"
-  BUILD_FP_CONFIG["$id"]="$(cd "$REPO_ROOT" && find "$dir" -maxdepth 1 -type f \( -name 'vite.config.*' -o -name 'tsconfig*.json' \) -print0 | hash_listing)"
+  mapfile -t config_files < <(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .config_files // [] | .[]' <<<"$DECLARATION_JSON")
+  BUILD_FP_CONFIG["$id"]="$(
+    cd "$REPO_ROOT"
+    {
+      find "$dir" -maxdepth 1 -type f \( -name 'vite.config.*' -o -name 'tsconfig*.json' \) -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum
+      for file in "${config_files[@]}"; do
+        if [[ -f "$file" ]]; then
+          sha256sum "$file"
+        else
+          printf 'missing %s\n' "$file"
+        fi
+      done
+    } | sha256sum | cut -c1-64
+  )"
   BUILD_FP_DEPS["$id"]="$(cd "$REPO_ROOT" && find "$dir" -maxdepth 1 -type f \( -name package.json -o -name package-lock.json \) -print0 | hash_listing)"
 }
 
@@ -105,13 +139,14 @@ recorded_fingerprint() {
 
 # plan_builds - decide, for every declared build, whether it is current, stale, or needs its dependencies refreshed.
 plan_builds() {
-  local id output slot_then manifest_then reasons
-  local -a outputs=()
+  local id output installed served out_label slot_then manifest_then reasons
+  local -a outputs=() installed_outputs=()
   mapfile -t BUILD_IDS < <(jq -r '.builds[].id' <<<"$DECLARATION_JSON")
   # Every build's folder and output are known before any check, so a failure report can name all of them.
   for id in "${BUILD_IDS[@]}"; do
     BUILD_DIR["$id"]="$(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .dir' <<<"$DECLARATION_JSON")"
     BUILD_OUT["$id"]="$(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .output_dir // "dist"' <<<"$DECLARATION_JSON")"
+    BUILD_OUT_PATH["$id"]="$(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .output_path // empty' <<<"$DECLARATION_JSON")"
   done
   load_build_record
   fingerprint_shared
@@ -139,9 +174,15 @@ plan_builds() {
       [[ "$(recorded_fingerprint dependencies "$id")" != "${BUILD_FP_DEPS[$id]}" ]] && reasons+=("dependency manifest changed")
       [[ "$(recorded_fingerprint shared "$id")" != "$SHARED_FINGERPRINT" ]] && reasons+=("shared Foundation or module input changed")
     fi
+    served="$(build_served_path "$id")"
+    out_label="${BUILD_OUT_PATH[$id]:-${BUILD_OUT[$id]}}"
     mapfile -t outputs < <(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .outputs[]' <<<"$DECLARATION_JSON")
     for output in "${outputs[@]}"; do
-      file_exists "$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}" "$output")" || reasons+=("output missing ${BUILD_OUT[$id]}/$output")
+      file_exists "$(join_path "$served" "$output")" || reasons+=("output missing $out_label/$output")
+    done
+    mapfile -t installed_outputs < <(jq -r --arg id "$id" '.builds[] | select(.id == $id) | .installed_outputs // [] | .[]' <<<"$DECLARATION_JSON")
+    for installed in "${installed_outputs[@]}"; do
+      file_exists "$(join_path "$REPO_ROOT" "$installed")" || reasons+=("installed output missing $installed")
     done
     BUILD_INSTALL["$id"]=0
     if ! directory_exists "$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" node_modules)"; then
@@ -187,7 +228,7 @@ run_bounded() {
 discard_stages() {
   local id stage live
   for id in "${BUILDS_STAGED[@]}"; do
-    stage="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}$STAGE_SUFFIX")"
+    stage="$(build_served_path "$id")$STAGE_SUFFIX"
     if rm -rf -- "$stage"; then
       log "run=$RUN_ID Staged output discarded build=$id path=$stage" info
     else
@@ -253,12 +294,12 @@ refresh_dependencies() {
 # Returns 1 at the first failure, after discarding every stage, naming the build that failed in FAILED_BUILD.
 FAILED_BUILD=""
 stage_builds() {
-  local id dir out stage output inputs_file
+  local id dir stage output inputs_file
   local -a args=() missing=() outputs=()
   for id in "${BUILDS_STALE[@]}"; do
     dir="${BUILD_DIR[$id]}"
-    out="${BUILD_OUT[$id]}"
-    stage="$(join_path "$REPO_ROOT" "$dir" "$out$STAGE_SUFFIX")"
+    stage="$(build_served_path "$id")$STAGE_SUFFIX"
+    ensure_directory "$(dirname -- "$stage")" >/dev/null
     rm -rf -- "$stage"
     if (( BUILD_INSTALL[$id] == 1 )) && ! refresh_dependencies "$id"; then
       FAILED_BUILD="$id (npm ci)"
@@ -269,8 +310,8 @@ stage_builds() {
     BUILDS_STAGED+=("$id")
     inputs_file="$(join_path "$REBOOT_RUNTIME_DIR" "inputs-$id.json")"
     rm -f -- "$inputs_file"
-    if ! run_bounded "Staged build build=$id" "$BUILD_TIMEOUT_SECONDS" "$dir" env REBOOT_INPUTS_FILE="$inputs_file" \
-      npm run build -- "${args[@]}" --outDir "$out$STAGE_SUFFIX" --emptyOutDir; then
+    if ! run_bounded "Staged build build=$id" "$BUILD_TIMEOUT_SECONDS" "$dir" env REBOOT_BUILD_ID="$id" REBOOT_INPUTS_FILE="$inputs_file" \
+      npm run build -- "${args[@]}" --outDir "$stage" --emptyOutDir; then
       FAILED_BUILD="$id (build)"
       discard_stages
       return 1
@@ -306,8 +347,9 @@ stage_builds() {
 rollback_swaps() {
   local id served
   for id in "${BUILDS_SWAPPED[@]}"; do
-    served="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"
+    served="$(build_served_path "$id")"
     if rm -rf -- "$served" && { [[ -z "${BUILD_KEPT[$id]:-}" ]] || mv -T -- "${BUILD_KEPT[$id]}" "$served"; }; then
+      [[ -n "${BUILD_KEPT[$id]:-}" ]] && { run_post_swap "$id" || true; }
       log "run=$RUN_ID Swap rolled back build=$id path=$served restored=${BUILD_KEPT[$id]:-none (there was no output before)}" info
     else
       log "run=$RUN_ID Swap could NOT be rolled back build=$id path=$served kept=${BUILD_KEPT[$id]:-none}" error
@@ -321,7 +363,7 @@ rollback_swaps() {
 swap_staged() {
   local id served stage previous
   for id in "${BUILDS_STAGED[@]}"; do
-    served="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"
+    served="$(build_served_path "$id")"
     stage="$served$STAGE_SUFFIX"
     previous="$served$PREVIOUS_SUFFIX"
     if ! rm -rf -- "$previous"; then
@@ -341,6 +383,11 @@ swap_staged() {
     BUILDS_SWAPPED+=("$id")
     if ! mv -T -- "$stage" "$served"; then
       log "run=$RUN_ID Could not move the staged output into place build=$id stage=$stage" error
+      rollback_swaps
+      return 1
+    fi
+    if ! run_post_swap "$id"; then
+      log "run=$RUN_ID Post-swap deployment step failed build=$id path=$served; rolling back swaps" error
       rollback_swaps
       return 1
     fi
@@ -400,7 +447,7 @@ restore_previous_outputs() {
   ROLLED_BACK=()
   NOT_ROLLED_BACK=()
   for id in "${BUILDS_SWAPPED[@]}"; do
-    served="$(join_path "$REPO_ROOT" "${BUILD_DIR[$id]}" "${BUILD_OUT[$id]}")"
+    served="$(build_served_path "$id")"
     previous="${BUILD_KEPT[$id]:-}"
     failed="$served$FAILED_SUFFIX"
     if [[ -z "$previous" ]] || ! directory_exists "$previous"; then
@@ -417,6 +464,13 @@ restore_previous_outputs() {
       mv -T -- "$failed" "$served" || true
       NOT_ROLLED_BACK+=("$id")
       log "run=$RUN_ID Could not put the earlier output back build=$id path=$served kept=$previous; the new build stays served" error
+      continue
+    fi
+    if ! run_post_swap "$id"; then
+      mv -T -- "$served" "$previous" || true
+      mv -T -- "$failed" "$served" || true
+      NOT_ROLLED_BACK+=("$id")
+      log "run=$RUN_ID Post-swap failed while rolling back build=$id path=$served; the new build stays served" error
       continue
     fi
     ROLLED_BACK+=("$id")
