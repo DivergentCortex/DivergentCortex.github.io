@@ -175,7 +175,23 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     const enabled = projectSettings.get(view + ':' + params.project_path)
     return enabled === undefined ? source : { ...source, [projectSettingColumns[view]]: enabled }
   }
+  if (route === 'advisor' && view === 'attachment') {
+    if (!params.name) throw new Error('This attachment has no demo response.')
+    return read<Row>(route, view, { name: params.name })
+  }
   if (route === 'advisor' && !params.project_path) {
+    if (view === 'attention') {
+      const file = await captures().loadRoute(route)
+      const source = await primary<Row>(route, view, params)
+      const primaryItems = Array.isArray(source.current) ? source.current as Row[] : []
+      if (primaryItems.length > 0) return source
+      const fallback = viewAnswers(file.views?.[view]).flatMap(answer => {
+        const items = (answer.response as Row | undefined)?.current
+        return Array.isArray(items) ? items.filter((item): item is Row =>
+          typeof (item as Row)?.message_id === 'number' && typeof (item as Row)?.body === 'string') : []
+      })
+      return { ...source, current: fallback, current_count: fallback.length, returned: fallback.length, available: fallback.length }
+    }
     const source = await primary<Row>(route, view, params)
     if (view !== 'conversation') return source
     const messages = [...(source.messages as Row[] ?? []), ...advisorPosts]

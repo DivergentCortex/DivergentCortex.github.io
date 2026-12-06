@@ -2,6 +2,7 @@
 // Usage: node captures/demo/build-supporting-routes.mjs <output-directory>
 // The existing route files supply field names and container shapes. Output goes to a staging directory.
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -95,12 +96,167 @@ function formatAge(seconds) {
   const minutes = Math.round((rounded % 3600) / 60)
   return minutes > 0 ? `${hours}h ${minutes}m ago` : `${hours}h ago`
 }
-const decide = row => ({
-  decision_id: row.message_id, project_path: row.project_path, author_id: row.sender_id,
-  decision_text: row.body, rationale: null, consequences: null,
-  source_message_id: row.message_id, created_at: row.created_at,
-})
+// Story-authored rationale and consequences for each Roadmap decision (null where no rationale was stated in the thread).
+const decisionDetails = {
+  41036: {
+    rationale: null,
+    consequences: 'office-2026 builds #3118 through #3121 with no pilot before full review; axon waits until the #3104 24h sample ends at 12:10 tomorrow to launch axon-axon-maestro-i1-claude for #3108; one Claude slot and one Gemini slot stay reserved.',
+  },
+  41063: {
+    rationale: 'Design #3108 rev 2 meets all three constraints on paper, and section 6 gives reviewers concrete failure modes to check against the #3104 baseline.',
+    consequences: 'Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness) and failure-mode tests go to axon-mcp-developer-i1-codex as #3113; both land together in one joint huginn and muninn review targeting gate p95 under 5ms with no durability loss.',
+  },
+  41073: {
+    rationale: null,
+    consequences: 'Fleet stays capped at 7 seats (2 Claude, 2 Codex, 2 Gemini, 1 Grok) with one Gemini and one Grok slot reserved for threat-analysis; work needing a full provider queues until a seat stands down, and no short-lived helper seats are launched outside the table.',
+  },
+  41121: {
+    rationale: 'Security is investigating malware on WS-FIN-014 and the surrounding finance/HR VLAN (10.40.12.0/23) has not been cleared; some pilot machines may sit on it.',
+    consequences: 'No pilot deployment is created (even disabled) under #3126; #3121, #3125 and #3129 continue as planned; office-2026-sccm-engineer-i1-codex lists which pilot machines sit on 10.40.12.0/23 so the sweep reports on them first.',
+  },
+  41122: {
+    rationale: 'Active malware investigation on the finance/HR VLAN (10.40.12.0/23), and the 22-machine Office 2026 - Pilot collection may include machines on it.',
+    consequences: '#3126 is held from 17:22 with no pilot or subset test deployment created; #3121, #3125 and #3129 continue; pilot machines count as cleared only after threat-analysis marks them clean, and final release waits for the operator decision in the morning.',
+  },
+  41143: {
+    rationale: 'Both Gemini slots are in use (#3140/#3141 and #3125) under the two-Gemini provider cap; the VLAN sweep does not depend on #3143 and unopened mail copies cannot spread further, so waiting costs time rather than safety.',
+    consequences: '#3143 stays queued instead of launching a third Gemini agent and starts on a second session of threat-analysis-security-engineer-i1-gemini when the first Gemini slot frees up.',
+  },
+  41146: {
+    rationale: 'Indicators posted at 17:39 allow tracking containment, sweep, mail search, clean-up and close-out independently while prioritizing the 48-machine VLAN sweep because both the pilot decision and the operator question depend on it.',
+    consequences: '#3140 stays open for root cause and spread finding while four child tasks move independently: #3141 runs first, #3143 queues for a Gemini slot, #3144 waits on #3141 and the #3140 review, and #3145 tracks SD-4412 close-out.',
+  },
+  41354: {
+    rationale: 'Source content matches content/manifest.sha256; a hash mismatch on a 1.9 GB transfer started at 23:12 over links throttled to 64 kbps from 22:00 points to cut transfers rather than bad content, so continuing retries stalls #3125 overnight.',
+    consequences: '#3125 narrows to validating the 11 healthy DPs, running one branch-DP lab install and building a prestage fallback file for review; new task #3147 goes to office-2026-sccm-engineer-i1-codex after 06:00 to redistribute DP-BR-04, DP-BR-09 and DP-BR-12; the #3126 pilot hold is unchanged.',
+  },
+  41356: {
+    rationale: 'A hash mismatch on a 1.9 GB file during the WAN throttle window is a cut transfer until shown otherwise, and splitting lets the healthy-DP validation finish overnight.',
+    consequences: '#3125 finishes on the 11 healthy DPs, one branch-DP lab install and a prestaged fallback file; #3147 shifts DP-BR-04, DP-BR-09 and DP-BR-12 redistribution to office-2026-sccm-engineer-i1-codex after 06:00; the #3126 pilot hold is unchanged.',
+  },
+  41395: {
+    rationale: 'Neither reviewer is overridden: huginn PASS stands for hot path, durability and back-pressure, while muninn REWORK identifies a real fail-open in the code under review that must be fixed in #3112 rather than deferred.',
+    consequences: '#3112 returns to axon-axon-maestro-i1-claude for R1 (keep the active lease until replaced, fail closed on null or expired lease, restrict ALLOW_PENDING to explicit bootstrapping); axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113; both reviewers re-review R1, with mandatory handoff if context passes 80%.',
+  },
+  41399: {
+    rationale: 'PolicyStore.reload() cleared the active lease at evaluator.ts:151 before loading its replacement and returned ALLOW_PENDING during the ~40ms window (reproduced with an onBeforeLoad hook); neither reviewer is overridden and the fail-open is fixed in-task while huginn verified PASS (4.2ms p95) stands.',
+    consequences: '#3112 returns for R1 scoped to closing the reload and null-lease fail-open window with ALLOW_PENDING behind an explicit bootstrapping flag; both reviewers inspect R1; axon-axon-maestro-i1-claude hands off to axon-mcp-developer-i1-codex if context passes 80%.',
+  },
+  41570: {
+    rationale: 'The morning operator decision on the Office 2026 pilot rests on the #3140 interim spread finding and the #3149 WS-FIN-021 confirmation, while #3112 R1 has no overnight deadline and loses nothing by waiting an hour.',
+    consequences: 'Huginn reviews #3140 first, #3149 second, and #3112 R1 third in the morning review queue.',
+  },
+}
+
+const decide = row => {
+  const details = decisionDetails[row.message_id] ?? { rationale: null, consequences: null }
+  return {
+    decision_id: row.message_id, project_path: row.project_path, author_id: row.sender_id,
+    decision_text: row.body, rationale: details.rationale, consequences: details.consequences,
+    source_message_id: row.message_id, created_at: row.created_at,
+  }
+}
 const resolutions = messages.filter(row => row.kind === 'decision').map(decide)
+
+// Canonical Synapse advisor capabilities (synapse/src/data/advisor.py VALID_CAPABILITIES / DEFAULT_ON),
+// matching the authority exercised by the demo advisor across the four story projects.
+const advisorCapabilities = [
+  ['advisor_assign_task', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_change_status', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_create_task', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_edit_task', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_fleet_scope', true, 'operator', 'Operator grant', 'Revoke grant'],
+  ['advisor_manage_handoffs', false, 'default', 'Not granted', 'Grant authority'],
+  ['advisor_post', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_post_as_operator', false, 'default', 'Not granted', 'Grant authority'],
+  ['advisor_read', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_reconcile', true, 'default', 'Role baseline', 'Revoke baseline'],
+  ['advisor_relocate_task', false, 'default', 'Not granted', 'Grant authority'],
+  ['advisor_steer', true, 'operator', 'Operator grant', 'Revoke grant'],
+].map(([capability, effective_enabled, source, authority_state, action_label]) => ({
+  capability, enabled: effective_enabled, effective_enabled, source, authority_state, action_label,
+  granted_at: null, expires_at: null, revoked_at: null, launch_reset: false,
+}))
+
+function buildSweepCsv() {
+  const pilotHosts = new Set(['WS-FIN-003', 'WS-FIN-008', 'WS-FIN-011', 'WS-FIN-021', 'WS-HR-002', 'WS-HR-007'])
+  const patchWindowDropped = new Set(['WS-FIN-018', 'WS-FIN-022', 'WS-FIN-026'])
+  const mailRecipientsUnopened = new Set(['WS-FIN-004', 'WS-FIN-019', 'WS-HR-003'])
+  const cleanBatches = [
+    ['2026-12-02 19:30:18', 41212, ['WS-FIN-001', 'WS-FIN-002', 'WS-FIN-005', 'WS-FIN-006', 'WS-HR-001', 'WS-HR-004']],
+    ['2026-12-02 20:58:22', 41259, ['WS-FIN-009', 'WS-FIN-010', 'WS-FIN-017', 'WS-HR-005', 'WS-HR-010', 'WS-HR-012']],
+    ['2026-12-02 23:40:12', 41339, ['WS-FIN-012', 'WS-FIN-016', 'WS-FIN-024', 'WS-HR-008', 'WS-HR-011', 'WS-HR-015']],
+    ['2026-12-03 02:15:06', 41435, ['WS-FIN-003', 'WS-FIN-004', 'WS-FIN-007', 'WS-FIN-008', 'WS-FIN-011']],
+    ['2026-12-03 04:50:31', 41556, ['WS-FIN-015', 'WS-FIN-019', 'WS-HR-003']],
+    ['2026-12-03 05:40:18', 41578, ['WS-FIN-013', 'WS-FIN-020', 'WS-HR-006']],
+  ]
+  const cleanInfo = new Map()
+  for (const [checkedAt, messageId, hosts] of cleanBatches) {
+    for (const host of hosts) cleanInfo.set(host, { checkedAt, messageId })
+  }
+  const csvField = value => {
+    const text = String(value ?? '')
+    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
+  }
+  const rows = [
+    '# VLAN 10.40.12.0/23 sweep at 2026-12-03 07:12 (#3141): 31/48 checked (29 clean, 1 needs a second look, 1 offline), 16 not checked (powered off), 1 contained (WS-FIN-014); 2 additional servers clean (FS-02, PRN-01)',
+    'host,group,pilot,status,checkpoint_at,checkpoint_message_id,notes',
+  ]
+  const workstations = [
+    ...Array.from({ length: 30 }, (_, index) => [`WS-FIN-${String(index + 1).padStart(3, '0')}`, 'finance']),
+    ...Array.from({ length: 18 }, (_, index) => [`WS-HR-${String(index + 1).padStart(3, '0')}`, 'hr']),
+  ]
+  for (const [host, group] of workstations) {
+    const pilot = pilotHosts.has(host) ? '1' : '0'
+    if (host === 'WS-FIN-014') {
+      rows.push([host, group, pilot, 'contained', '2026-12-02 16:44:00', 41109,
+        'Source host for DET-77031 / SD-4412; network contained; triage package collected under #3144'].map(csvField).join(','))
+    } else if (host === 'WS-FIN-021') {
+      rows.push([host, group, pilot, 'needs a second look', '2026-12-03 02:15:06', 41435,
+        'Pilot machine; PrintSyncCheck utility confirmed benign on 37 hosts under #3149 pending review'].map(csvField).join(','))
+    } else if (host === 'WS-HR-007') {
+      rows.push([host, group, pilot, 'offline', '2026-12-02 21:09:51', 41265,
+        'Pilot machine; owner on leave; last check-in 2026-11-23 17:12; rule SWEEP-3141-ON-CHECKIN armed'].map(csvField).join(','))
+    } else if (cleanInfo.has(host)) {
+      const { checkedAt, messageId } = cleanInfo.get(host)
+      const note = mailRecipientsUnopened.has(host)
+        ? 'All four checks negative; mail copy unopened and purged under #3143'
+        : pilot === '1'
+          ? 'Pilot machine; all four checks negative'
+          : 'All four checks negative'
+      rows.push([host, group, pilot, 'clean', checkedAt, messageId, note].map(csvField).join(','))
+    } else {
+      const note = patchWindowDropped.has(host)
+        ? 'Powered down after patch window before hash search reached host; queued for 07:30 logon'
+        : pilot === '1'
+          ? 'Pilot machine; powered off overnight; queued for 07:30 logon'
+          : 'Powered off overnight; queued for 07:30 logon'
+      rows.push([host, group, pilot, 'not checked', '', 41588, note].map(csvField).join(','))
+    }
+  }
+  rows.push(['FS-02', 'server', '0', 'additional, clean', '2026-12-02 22:31:10', 41316,
+    'File server clean; no malware hash or attachment on any share'].map(csvField).join(','))
+  rows.push(['PRN-01', 'server', '0', 'additional, clean', '2026-12-02 22:31:10', 41316,
+    'Print server clean; no connections from WS-FIN-014 after 15:47'].map(csvField).join(','))
+  return rows.join('\n') + '\n'
+}
+
+const sweepCsv = buildSweepCsv()
+const advisorAttachments = {
+  'vlan-10.40.12-sweep-0712.csv': {
+    query: { name: 'vlan-10.40.12-sweep-0712.csv' },
+    response: {
+      ok: true,
+      name: 'vlan-10.40.12-sweep-0712.csv',
+      mime: 'text/csv',
+      caption: 'Sweep sheet at 07:12, 31 of 48 checked',
+      bytes: Buffer.byteLength(sweepCsv, 'utf8'),
+      sha256: createHash('sha256').update(sweepCsv).digest('hex'),
+      content: sweepCsv,
+      service_version: null,
+    },
+  },
+}
 
 function terminalReadings(project, view) {
   const seats = roster.filter(seat => project === null || seat.project_path === project)
@@ -228,29 +384,55 @@ function fleetResponse(project, name) {
   }
 }
 
+function recipientId(entry) {
+  return typeof entry === 'string' ? entry : entry?.agent_id ?? null
+}
+
+function attentionMessage(project, task) {
+  const sameProject = messages.find(row => row.project_path === project && row.ref_task_id === task.task_id && row.kind === 'decision')
+  const anyProject = messages.find(row => row.ref_task_id === task.task_id && row.kind === 'decision')
+  const source = sameProject ?? anyProject
+  assert.ok(source, `No authored decision message found for needs_operator task #${task.task_id}`)
+  return {
+    message_id: source.message_id,
+    sender_id: source.sender_id,
+    body: source.body,
+    created_at: source.created_at,
+    attachments: source.attachments ?? [],
+    task_id: task.task_id,
+    project_path: task.project_path,
+    session_id: source.session_id ?? null,
+  }
+}
+
 function advisorResponse(project, name) {
   const thread = messageLists.get(project)
   const conversation = thread.filter(row => row.sender_id === advisor || row.caused_by_agent_id === advisor ||
     row.pending_recipients.includes(advisor) || row.read_recipients.includes(advisor))
   const pending = conversation.filter(row => row.operator_unread)
   const opened = conversation.filter(row => !row.operator_unread)
-  const alerts = (taskLists.get(project) ?? []).filter(row => row.needs_operator && !terminal.has(row.status))
+  const scopeTasks = project === home ? [...taskLists.values()].flat() : (taskLists.get(project) ?? [])
+  const alerts = scopeTasks.filter(row => row.needs_operator && !terminal.has(row.status))
   switch (name) {
     case 'agents':
       return { agents: project === home ? [{ agent_id: advisor, display_name: 'Advisor', activity: 'working',
-        runtime_presence: 'online', routing_suppressed: false, advisor_reachable: true, capabilities: [] }] : [] }
+        runtime_presence: 'online', routing_suppressed: false, advisor_reachable: true, capabilities: advisorCapabilities }] : [] }
     case 'conversation':
       return { agent_id: advisor, total: conversation.length, messages: conversation.map(row => ({
         message_id: row.message_id, sender_id: row.sender_id,
-        recipient_id: [...row.pending_recipients, ...row.read_recipients][0] ?? null,
+        recipient_id: recipientId([...row.pending_recipients, ...row.read_recipients][0]),
         body: row.body, kind: row.kind, created_at: row.created_at, attachments: row.attachments,
       })) }
     case 'unread-state':
       return { agent_id: advisor, latest_message_id: conversation.at(-1)?.message_id ?? null,
         last_read_message_id: opened.at(-1)?.message_id ?? null, unread_count: pending.length }
-    case 'attention':
-      return { current: alerts.map(row => ({ task_id: row.task_id, title: row.title })), current_count: alerts.length,
-        earlier_count: 0, available: alerts.length, returned: alerts.length }
+    case 'attention': {
+      const items = alerts.map(task => attentionMessage(project, task))
+      const active_session_id = items[0]?.session_id ?? null
+      const current = items.map(({ session_id: _sessionId, ...message }) => message)
+      return { active_session_id, current, earlier: [], current_count: current.length,
+        earlier_count: 0, available: current.length, returned: current.length, complete: true }
+    }
     default:
       return {}
   }
@@ -328,7 +510,12 @@ for (const record of researchRows) {
 
 const viewBodies = {
   fleet: routeViews('fleet', fleetResponse),
-  advisor: routeViews('advisor', advisorResponse),
+  advisor: {
+    ...routeViews('advisor', advisorResponse, {
+      attachment: { by_name: advisorAttachments },
+    }),
+    attachment: { by_name: advisorAttachments },
+  },
   sessions: routeViews('sessions', sessionResponse, {
     detail: { by_session_id: sessionDetails },
     recap: { by_session_id: sessionRecaps },
