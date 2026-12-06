@@ -7,8 +7,9 @@ import './ArrivalVeil.css'
  * then lets the colour fall away to reveal the page. Works across sites because it rides the URL.
  */
 const PARAM = 'portal'
-const HOLD_MS = 120
-const FADE_MS = 700
+// One painted frame of the light, then straight into the fade: the crossing is a flash, not a hold.
+const HOLD_MS = 30
+const FADE_MS = 500
 
 function arrivalLight(): string | null {
   return new URL(window.location.href).searchParams.get(PARAM)
