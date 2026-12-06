@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1415] - INDEX.md maps the task ledger builders build-tasks.mjs and build-served-tasks.mjs (#4030)
+INDEX.md maps the task ledger builders build-tasks.mjs and build-served-tasks.mjs (#4030)
+
+Added two rows to the Synapse demo fleet data generators table in docs/INDEX.md for captures/demo/build-tasks.mjs and captures/demo/build-served-tasks.mjs, covering the Handoff H1 ledger view, the #3140 reviewer and the per-project efficiency-summary. This project carries no version manifest; the changelog slot is the release identifier.
+
 ## [2026.12.06.1414] - Synapse demo: replay clock moves the story, and the tour's story stops stay in one thread
 ### Synapse demo: replay clock moves the story, and the tour's story stops stay in one thread
 
