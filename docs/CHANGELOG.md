@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.06.1412] - INDEX.md maps the advisor and Roadmap demo outputs of the supporting-routes builder (#4029)
+INDEX.md maps the advisor and Roadmap demo outputs of the supporting-routes builder (#4029)
+
+INDEX.md's build-supporting-routes.mjs row now names advisor.json (12 capabilities, #3126 attention as AdvisorMessage #41122, normalized recipient_id, the #41648 CSV attachment), the story-authored Roadmap decision rationale and consequences (null for #41036 and #41073), and the showcaseTransport.ts attachment and attention routing. No manifest moves: the repository carries no changelog-versioned manifest.
+
+## [2026.12.06.1411] - Demo fill C: advisor capabilities, #3126 attention, sweep CSV attachment, and Roadmap decision details (#4029)
+Demo fill C: advisor capabilities, #3126 attention, sweep CSV attachment, and Roadmap decision details (#4029)
+
+Populated the 12 canonical Synapse advisor capabilities on advisor agents[0] in captures/demo/build-supporting-routes.mjs, moved the #3126 pilot hold onto the primary advisor attention view as authored AdvisorMessage #41122 (#41121 on office-2026), normalized all object-typed recipient_id entries across advisor conversations to string or null, generated the 48-workstation plus 2-server VLAN 10.40.12.0/23 sweep sheet for #41648 (vlan-10.40.12-sweep-0712.csv), and filled story-authored rationale and consequences for the 12 Roadmap decisions in fleet.json (leaving rationale null on #41036 and #41073 where none was authored). Routed advisor attachment and attention reads in foundation/frontend/src/core/runtime/showcaseTransport.ts and rebuilt served post_api advisor.json and fleet.json.
+
 ## [2026.12.06.1410] - Portal side panels and overview take the artwork's own light
 Portal side panels and overview take the artwork's own light
 
