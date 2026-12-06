@@ -1,21 +1,21 @@
 import { DataCard } from '@/core/components/DataCard'
-import { FactWell } from '@/core/components/OverviewModal'
+import { Select } from '@/core/components/FormControls'
+import { DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { PageHeader } from '@/core/components/PageHeader'
-import type { ValueState } from '@/core/components/StateValue'
-import { fieldLabel } from '@/core/data/fieldLabels'
+import { valueStateInk } from '@/core/components/StateValue'
+import { fieldLabel } from '../format/labels'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
-import { FactStrip } from '@/core/layout/FactStrip'
 import { Page, PageSection } from '@/core/layout/Page'
-import strings from '@telemetry/strings'
+import strings from '../config/page-text.json'
 import { BarsChart } from '../controls/BarsChart'
 import { HistoryCard } from '../controls/HistoryCard'
 import { firstRow, stateOf, text } from '../data/served'
-import type { ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
+import type { AreaId, ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
 
-const CARDS: Record<string, string> = strings.cards
-const factTone: Partial<Record<ValueState, 'ok' | 'warning' | 'critical'>> = {
-  ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical',
-}
+type AreaLabels = Record<AreaId, { title: string; description?: string }>
+const areas = (strings as { areas: AreaLabels }).areas
+const CARDS: Record<string, string> = (strings as { cards: Record<string, string> }).cards
+const SECTIONS: Record<string, string> = (strings as { sections: Record<string, string> }).sections
 
 const CPU_NOW: readonly ColumnSpec[] = [
   { col: 'util_percent', unit: '%', state: 'util_value_state' }, { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' },
@@ -27,63 +27,75 @@ const CORE_COLUMNS: readonly ColumnSpec[] = [
   { col: 'core_index', id: true }, { col: 'util_percent', unit: '%', state: 'util_value_state' },
   { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' }]
 
-const CHART_HEIGHT = 'var(--cortex-chart-compact-trend-height)'
-
-export function CpuArea({ apiData, onHelp, onRows }: { apiData: ApiData; onHelp: OpenHelp; onRows: OpenRows }) {
+export function CpuArea({ apiData, onHelp, onRows, idleCpus, idleCpu, onIdleCpu }: {
+  apiData: ApiData
+  onHelp: OpenHelp
+  onRows: OpenRows
+  idleCpus: readonly { id: string; label: string }[]
+  idleCpu?: string
+  onIdleCpu: (id: string) => void
+}) {
   const now = firstRow(apiData, 'cpu_now')
   const chart = { apiData, onHelp, onRows }
   const openCores = () => onRows({ title: CARDS.cpu_cores, helpId: 'cpu', route: 'cpu_cores', columns: CORE_COLUMNS, rowId: 'core_index' })
 
   return (
     <Page>
-      <PageHeader title={strings.areas.cpu.title} description={strings.areas.cpu.description} />
+      <PageHeader title={areas.cpu.title} description={areas.cpu.description ?? ""} />
 
-      <PageSection title={strings.sections.cpu_utilization} onInfo={() => onHelp('cpu')}>
-        <BalancedCardGrid compact>
-          <HistoryCard route="history_cpu_threads" {...chart} drill={{ helpId: 'cpu' }} height="var(--cortex-chart-modal-height)" />
+      <PageSection title={SECTIONS.cpu_utilization} onInfo={() => onHelp('cpu')}>
+        <BalancedCardGrid>
+          <HistoryCard route="history_cpu_threads" {...chart} drill={{ helpId: 'cpu' }} />
         </BalancedCardGrid>
-        {/* The current readings sit in one strip above the charts, so the charts beneath share one height. */}
-        <FactStrip role="group" aria-label={CARDS.cpu_now}>
-          {CPU_NOW.map(spec => <FactWell key={spec.col} label={fieldLabel(spec.col)}
-            tone={spec.state ? factTone[stateOf(now, spec.state, spec.col)] : undefined}>{text(now?.[spec.col], spec.unit)}</FactWell>)}
-        </FactStrip>
-        <BalancedCardGrid compact>
+        <BalancedCardGrid>
+          <BalancedCardGridItem>
+            <DataCard title={CARDS.cpu_now} onInfo={() => onHelp('cpu')}>
+              <DataCardStatsGrid>
+                {CPU_NOW.map(spec => <DataCardStat key={spec.col} label={fieldLabel(spec.col)} value={text(now?.[spec.col], spec.unit)}
+                  ink={spec.state ? valueStateInk[stateOf(now, spec.state, spec.col)] : undefined} />)}
+              </DataCardStatsGrid>
+            </DataCard>
+          </BalancedCardGridItem>
           <HistoryCard route="history_cpu_total" {...chart} drill={{ helpId: 'cpu' }} />
           <HistoryCard route="history_cpu_time" {...chart} drill={{ helpId: 'cpu' }} />
         </BalancedCardGrid>
       </PageSection>
 
-      <PageSection title={strings.sections.cpu_cores} onInfo={() => onHelp('cpu')}>
-        <BalancedCardGrid compact>
+      <PageSection title={SECTIONS.cpu_cores} onInfo={() => onHelp('cpu')}>
+        <BalancedCardGrid>
           <BalancedCardGridItem>
             <DataCard title={CARDS.cpu_core_util} chartSurface="transparent" onInfo={() => onHelp('cpu')} onOpen={openCores}>
               <BarsChart title={CARDS.cpu_core_util} units="%" envelope={apiData.cpu_cores} category="core_index" value="util_percent" state="util_value_state"
-                upright max={100} height={CHART_HEIGHT} />
+                upright max={100} />
             </DataCard>
           </BalancedCardGridItem>
           <BalancedCardGridItem>
             <DataCard title={CARDS.cpu_core_clock} chartSurface="transparent" onInfo={() => onHelp('cpu')} onOpen={openCores}>
               <BarsChart title={CARDS.cpu_core_clock} units="GHz" envelope={apiData.cpu_cores} category="core_index" value="clock_ghz" state="clock_value_state"
-                upright height={CHART_HEIGHT} />
+                upright />
             </DataCard>
           </BalancedCardGridItem>
         </BalancedCardGrid>
       </PageSection>
 
-      <PageSection title={strings.sections.cpu_load} onInfo={() => onHelp('cpu')}>
-        <BalancedCardGrid compact>
+      <PageSection title={SECTIONS.cpu_load} onInfo={() => onHelp('cpu')}>
+        <BalancedCardGrid>
           <HistoryCard route="history_cpu_load" {...chart} drill={{ helpId: 'cpu' }} />
           <HistoryCard route="history_cpu_pressure" {...chart} drill={{ helpId: 'cpu' }} />
           <HistoryCard route="history_cpu_run_queue" {...chart} drill={{ helpId: 'cpu' }} />
         </BalancedCardGrid>
       </PageSection>
 
-      <PageSection title={strings.sections.cpu_scheduler} onInfo={() => onHelp('cpu')}>
-        <BalancedCardGrid compact>
+      <PageSection title={SECTIONS.cpu_scheduler} onInfo={() => onHelp('cpu')}>
+        <BalancedCardGrid>
           <HistoryCard route="history_cpu_events" {...chart} drill={{ helpId: 'cpu' }} />
           <HistoryCard route="history_cpu_forks" {...chart} drill={{ helpId: 'cpu' }} />
         </BalancedCardGrid>
       </PageSection>
+      {idleCpu && <PageSection title="CPU idle states" actions={<Select label="Logical CPU" compact
+        options={idleCpus.map(cpu => ({ value: cpu.id, label: cpu.label }))} value={idleCpu} onValueChange={onIdleCpu} />}>
+        <BalancedCardGrid><HistoryCard route="history_cpu_idle" {...chart} /></BalancedCardGrid>
+      </PageSection>}
     </Page>
   )
 }
