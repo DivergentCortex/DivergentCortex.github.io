@@ -23,7 +23,7 @@
             "display_name": "axon",
             "phase": "consensus",
             "is_paused": false,
-            "active_agents": 2,
+            "active_agents": 1,
             "thread_messages": 79
           },
           {
@@ -31,7 +31,7 @@
             "display_name": "office-2026",
             "phase": "consensus",
             "is_paused": false,
-            "active_agents": 2,
+            "active_agents": 1,
             "thread_messages": 115
           },
           {

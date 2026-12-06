@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const served = resolve(here, '../../web/pages/synapse/config')
+const served = resolve(here, '../../web/pages/synapse/config/data/post_api')
 const outputArg = process.argv[2]
 assert.ok(outputArg, 'Pass a staging directory')
 const output = resolve(outputArg)
@@ -17,9 +17,11 @@ assert.notEqual(realpathSync(output), realpathSync(served), 'Use a staging direc
 
 const read = (dir, name) => JSON.parse(readFileSync(join(dir, name + '.json'), 'utf8'))
 const projects = read(here, 'projects').views.list.response.projects
-const tasks = read(here, 'served/tasks').views.list
+const tasksViews = read(here, 'served/tasks').views
+const tasks = tasksViews.list
 const messages = read(here, 'thread').views.messages.all_projects.response.items
-const end = messages.at(-1).created_at
+const end = messages[0].created_at
+assert.ok(end >= messages.at(-1).created_at, 'Demo thread must be ordered newest-first')
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000
 const asTimestamp = value => Date.parse(value.replace(' ', 'T') + 'Z')
 const dayStart = asTimestamp(end) - DAY_MILLISECONDS
@@ -63,10 +65,36 @@ const messageLists = new Map(projects.map(({ project_path }) => [
   project_path, messages.filter(row => row.project_path === project_path),
 ]))
 const onlineSeats = Object.values(read(here, 'online-seats')).flat()
+const onlineSet = new Set(onlineSeats)
 const observations = read(here, 'seat-observations')
 const rosterFile = read(resolve(here, '../../web/pages/synapse/config/data/post_api'), 'agents').views.roster
 const roster = [rosterFile, ...rosterFile.captures].flatMap(view => view.response.items)
 const taskLists = new Map([tasks, ...tasks.captures].map(read => [read.query.project_path, read.response.items]))
+const latestToolByAgent = new Map()
+function recordTool(agentId, at, tool) {
+  if (!agentId || !at || !tool) return
+  const current = latestToolByAgent.get(agentId)
+  if (!current || at >= current.at) latestToolByAgent.set(agentId, { at, tool })
+}
+for (const row of messages) recordTool(row.sender_id, row.created_at, 'post_to_thread')
+for (const entry of Object.values(tasksViews.ledger?.by_task_id ?? {})) {
+  for (const item of entry.response.ledger ?? []) {
+    if (item.type === 'W') recordTool(item.author_id, item.created_at, 'record_task_work')
+    else if (item.type === 'H') recordTool(item.author_id, item.created_at, 'write_handoff')
+  }
+}
+for (const entry of Object.values(tasksViews.operations?.by_task_id ?? {})) {
+  for (const op of entry.response.items ?? []) recordTool(op.observed_agent_id, op.created_at, op.tool_name)
+}
+function formatAge(seconds) {
+  if (seconds == null || !Number.isFinite(seconds)) return null
+  const rounded = Math.max(0, Math.round(seconds))
+  if (rounded < 60) return `${rounded}s ago`
+  if (rounded < 3600) return `${Math.round(rounded / 60)}m ago`
+  const hours = Math.floor(rounded / 3600)
+  const minutes = Math.round((rounded % 3600) / 60)
+  return minutes > 0 ? `${hours}h ${minutes}m ago` : `${hours}h ago`
+}
 const decide = row => ({
   decision_id: row.message_id, project_path: row.project_path, author_id: row.sender_id,
   decision_text: row.body, rationale: null, consequences: null,
@@ -76,29 +104,54 @@ const resolutions = messages.filter(row => row.kind === 'decision').map(decide)
 
 function terminalReadings(project, view) {
   const seats = roster.filter(seat => project === null || seat.project_path === project)
-  if (view === 'terminal-panes') return { rows: seats.map(seat => {
-    const sample = observations[seat.agent_id]
-    return {
-      agent_id: seat.agent_id, session: seat.tmux_session, project_path: seat.project_path,
-      harness: sample.harness, model_displayed: sample.model, effort_displayed: sample.effort ?? null,
-      reading_status: 'read', reading_age_seconds: 3, reading_stale_seconds: 45,
-      activity: seat.activity, state: 'idle', generation_hash: seat.tmux_session,
-      context_used_pct: sample.percent_used ?? null, context_left_pct: sample.percent_left ?? null,
-      context_window: sample.context_window, used: sample.used ?? null, last_seen_at: seat.last_activity_at,
-    }
-  }) }
+  if (view === 'terminal-panes') {
+    const rows = seats.map(seat => {
+      const sample = observations[seat.agent_id]
+      const isOnline = onlineSet.has(seat.agent_id)
+      return {
+        agent_id: seat.agent_id, session: seat.tmux_session, project_path: seat.project_path,
+        harness: sample.harness, model_displayed: sample.model, effort_displayed: sample.effort ?? null,
+        reading_status: isOnline ? 'read' : 'offline',
+        reading_age_seconds: isOnline ? 3 : sample.movement_age, reading_stale_seconds: 45,
+        activity: seat.activity, state: isOnline ? seat.activity : 'offline', generation_hash: seat.tmux_session,
+        context_used_pct: sample.percent_used ?? null, context_left_pct: sample.percent_left ?? null,
+        context_window: sample.context_window, used: sample.used ?? null, last_seen_at: seat.last_seen_at ?? seat.last_activity_at,
+      }
+    })
+    return { rows, returned: rows.length, available: rows.length, complete: true }
+  }
   const sessions = seats.map(seat => {
     const sample = observations[seat.agent_id]
-    const moving = sample.movement === 'fresh'
+    const isOnline = onlineSet.has(seat.agent_id)
+    const moving = isOnline && sample.movement === 'fresh'
+    const lastTool = latestToolByAgent.get(seat.agent_id) ?? null
+    const toolAge = lastTool ? Math.max(0, Math.round((asTimestamp(end) - asTimestamp(lastTool.at)) / 1000)) : null
     return {
       agent_id: seat.agent_id, tmux_session: seat.tmux_session, project_path: seat.project_path,
-      terminal_movement_state: sample.movement, terminal_movement_label: moving ? 'Moving' : 'Unchanged',
+      ...(isOnline ? {} : { exclusion_reason: 'stood_down' }),
+      terminal_movement_state: moving ? 'fresh' : 'stale',
+      terminal_movement_label: moving ? 'Moving' : 'Unchanged',
       terminal_movement_value_state: moving ? 'good' : 'neutral',
       terminal_movement_age_seconds: sample.movement_age,
-      tool_activity_state: 'unknown', tool_activity_label: 'No sample',
+      terminal_movement_age_display: formatAge(sample.movement_age),
+      terminal_frame_samples: null,
+      tool_activity_state: moving ? 'fresh' : 'stale',
+      tool_activity_label: moving ? 'Recent tool use' : 'No recent calls',
+      tool_activity_value_state: moving ? 'good' : 'quiet',
+      tool_activity_age_seconds: toolAge,
+      tool_activity_age_display: formatAge(toolAge),
+      tool_call_samples: null,
+      tool_last_name: lastTool?.tool ?? null,
     }
   })
-  if (view === 'terminal-inventory') return { inventory_fresh: true, sessions }
+  if (view === 'terminal-inventory') {
+    const activeCount = sessions.filter(row => !row.exclusion_reason).length
+    return {
+      sampled_at: end, inventory_fresh: true,
+      terminal_session_count: activeCount, registered_session_count: activeCount,
+      excluded_session_count: sessions.length - activeCount, sessions,
+    }
+  }
   return { items: sessions }
 }
 
@@ -111,6 +164,10 @@ function fleetResponse(project, name) {
     agent_id: row.owner_id, task_id: row.task_id, task_status: row.status,
     task_title: row.title, state: row.status, display_name: row.owner_id,
   }])).values())
+  const scopedOnline = roster.filter(seat => onlineSet.has(seat.agent_id) && (project === null || seat.project_path === project))
+  const workingSeats = scopedOnline.filter(seat => seat.activity === 'working').map(seat => seat.agent_id)
+  const reviewingSeats = scopedOnline.filter(seat => seat.activity === 'reviewing').map(seat => seat.agent_id)
+  const idleSeats = scopedOnline.filter(seat => seat.activity === 'idle').map(seat => seat.agent_id)
   const recentMessages = project === null ? messages : messageLists.get(project)
   switch (name) {
     case 'terminal-panes':
@@ -119,9 +176,25 @@ function fleetResponse(project, name) {
       return terminalReadings(project, name)
     case 'summary':
       return {
-        seats, as_of: end, total_seats: onlineSeats.filter(id => project === null || id.startsWith(project.split('/').at(-1) + '-')).length,
-        working_seats: seats.filter(row => row.state === 'in_progress').length,
-        reviewing_seats: seats.filter(row => ['review', 'reviewing'].includes(row.state)).length,
+        seats, as_of: end, total_seats: scopedOnline.length,
+        working_seats: workingSeats.length,
+        reviewing_seats: reviewingSeats.length,
+        idle_seats: idleSeats.length,
+        stalled_seats: 0,
+        documentation_seats: 0,
+        syncing_seats: 0,
+        unknown_seats: 0,
+        buckets: {
+          total: { count: scopedOnline.length, seats: scopedOnline.map(seat => seat.agent_id) },
+          working: { count: workingSeats.length, seats: workingSeats },
+          reviewing: { count: reviewingSeats.length, seats: reviewingSeats },
+          idle: { count: idleSeats.length, seats: idleSeats },
+          stalled: { count: 0, seats: [] },
+          documentation: { count: 0, seats: [] },
+          sync: { count: 0, seats: [] },
+          unknown: { count: 0, seats: [] },
+        },
+        terminal_inventory: terminalReadings(project, 'terminal-inventory'),
       }
     case 'services':
       return { services: [
@@ -130,7 +203,7 @@ function fleetResponse(project, name) {
         { id: 'review-dispatch', name: 'Review dispatch', status: 'running', transport: null, memory_mb: null },
       ] }
     case 'health':
-      return { server_time: end, projects: projects.length, tasks: [...taskLists.values()].flat().length,
+      return { server_time: end, projects: projects.length, agents: onlineSeats.length, tasks: [...taskLists.values()].flat().length,
         thread_messages: messages.length, health_status: { overall: 'healthy' } }
     case 'decisions': {
       const items = project === home ? resolutions : resolutions.filter(row => row.project_path === project)
@@ -139,10 +212,15 @@ function fleetResponse(project, name) {
     case 'work-status':
       return {
         active_now: active,
-        done_24h: { tasks: done, task_count: done.length, thread_count: null, threads_resolved: null },
+        done_24h: {
+          tasks: done, task_count: done.length,
+          thread_count: recentMessages.filter(row => isRecent(row.created_at)).length,
+          threads_resolved: recentMessages.filter(row => isRecent(row.created_at) && row.status === 'resolved').length,
+        },
         remaining: {
           tasks: remaining, by_phase: null, task_count: remaining.length,
-          message_count: recentMessages.length, messages_awaiting: null,
+          message_count: recentMessages.length,
+          messages_awaiting: recentMessages.filter(row => row.response_requested === 1 && row.status === 'open').length,
         },
       }
     default:

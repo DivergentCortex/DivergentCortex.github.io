@@ -15,12 +15,44 @@ const taskLists = [tasks.list, ...tasks.list.captures]
 const online = new Set(Object.values(read('./online-seats.json')).flat())
 const projectRows = projects.list.response.projects
 const version = projects.list.response.service_version
-const seatIDs = [...online]
 const observations = read('./seat-observations.json')
+const seatIDs = Object.keys(observations)
 const outputSamples = read('./seat-output-samples.json')
 const heldStatuses = new Set(['claimed', 'in_progress', 'review', 'reviewing', 'rework'])
 const taskRows = taskLists.flatMap(({ response }) => response.items)
-const idleSeats = new Set(['axon-axon-maestro-i1-claude', 'office-2026-powershell-7-expert-i1-gemini'])
+
+function latestSynapseTool(agent_id) {
+  const events = []
+  for (const row of messages) {
+    if (row.sender_id === agent_id) events.push({ at: row.created_at, tool: 'post_to_thread' })
+  }
+  for (const task of taskRows) {
+    for (const entry of tasks.ledger.by_task_id[task.task_id].response.ledger) {
+      if (entry.author_id !== agent_id) continue
+      if (entry.type === 'W') events.push({ at: entry.created_at, tool: 'record_task_work' })
+      else if (entry.type === 'H') events.push({ at: entry.created_at, tool: 'write_handoff' })
+    }
+  }
+  events.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
+  return events.at(-1)?.tool ?? null
+}
+
+function reworkSubmissionCount(agent_id, owned) {
+  return owned.reduce((count, task) => {
+    const entries = tasks.ledger.by_task_id[task.task_id].response.ledger
+    return count + entries.filter(entry => entry.type === 'W' && entry.author_id === agent_id &&
+      entries.some(previous => previous.verdict === 'REWORK' && previous.created_at < entry.created_at)).length
+  }, 0)
+}
+
+function resolvedHeldSeconds(completed) {
+  return completed.filter(task => task.claimed_at && task.completed_at).map(task =>
+    (Date.parse(task.completed_at.replace(' ', 'T') + 'Z') - Date.parse(task.claimed_at.replace(' ', 'T') + 'Z')) / 1000
+  ).filter(seconds => Number.isFinite(seconds) && seconds >= 0).sort((a, b) => a - b)
+}
+
+const firstPassBand = (pct, reviewed) => reviewed < 3 || pct === null ? null : pct >= 75 ? 'ok' : pct >= 50 ? 'warning' : 'critical'
+const noTaskBand = pct => pct === null ? null : pct < 25 ? 'ok' : pct < 50 ? 'warning' : 'critical'
 
 const allSeats = seatIDs.map(agent_id => {
   const project = projectRows.find(({ project_path }) => agent_id.startsWith(project_path.split('/').at(-1) + '-'))
@@ -32,9 +64,15 @@ const allSeats = seatIDs.map(agent_id => {
   const name_agent = message.sender_persona
   const model_provider = String(message.sender_model_provider).toLowerCase()
   const isOnline = online.has(agent_id)
-  const heldTask = taskRows.find(task => task.owner_id === agent_id && heldStatuses.has(task.status))
-  const activity = idleSeats.has(agent_id) ? 'idle' : heldTask?.status === 'review' || heldTask?.status === 'reviewing' ? 'reviewing' : 'working'
-  const group = activity === 'idle' ? 'idle' : 'working'
+  const standDown = messages.find(row => row.caused_by_agent_id === agent_id && /has left the project/i.test(row.body))
+  const standDownReason = standDown?.body.match(/Stood down[^.]*\.?/i)?.[0] ?? 'Stood down'
+  const heldTasks = taskRows.filter(task => task.owner_id === agent_id && heldStatuses.has(task.status))
+  const heldTask = heldTasks[0]
+  const activity = !isOnline ? 'offline' : heldTask?.status === 'review' || heldTask?.status === 'reviewing' ? 'reviewing' : 'working'
+  const group = !isOnline ? 'offline' : 'working'
+  const name_instance = agent_id.match(/-(i\d+)-/)?.[1] ?? null
+  const lastSeenAt = !isOnline && standDown ? standDown.created_at : message.created_at
+  const runtimeClient = message.sender_presentation.runtime_client
   return {
     agent_id,
     project_path: project.project_path,
@@ -44,25 +82,36 @@ const allSeats = seatIDs.map(agent_id => {
     model_provider,
     name_project,
     name_agent,
-    name_instance: agent_id.match(/-(i\d+)-/)?.[1] ?? null,
-    name_provider: message.sender_presentation.runtime_client,
-    last_seen_at: message.created_at,
-    last_seen_display: message.created_at,
+    name_instance,
+    instance_no: name_instance ? Number.parseInt(name_instance.slice(1), 10) : null,
+    seat_key: [name_project, name_agent, runtimeClient].filter(Boolean).join('-'),
+    name_provider: runtimeClient,
+    last_seen_at: lastSeenAt,
+    last_seen_display: lastSeenAt,
     last_activity_at: message.created_at,
     status: isOnline ? 'active' : 'offline',
     runtime_presence: isOnline ? 'online' : 'offline',
     activity,
     activity_group: group,
-    activity_reason: { code: activity, summary: heldTask?.title ?? message.topic, task_id: heldTask?.task_id ?? null },
-    task_status: heldTask?.status ?? null,
-    task_review_attempts: heldTask?.review_attempts ?? null,
-    lifecycle: 'active',
+    activity_reason: !isOnline
+      ? { code: 'offline', summary: standDownReason, task_id: null }
+      : { code: activity, summary: heldTask?.title ?? message.topic, task_id: heldTask?.task_id ?? null },
+    task_status: isOnline ? (heldTask?.status ?? null) : null,
+    task_review_attempts: isOnline ? (heldTask?.review_attempts ?? null) : null,
+    relief: {
+      eligible: isOnline && heldTasks.length === 0,
+      refused_reason: !isOnline ? 'Seat is offline' : heldTasks.length ? 'Seat holds active work' : null,
+      holds_work: heldTasks.length > 0,
+      task_ids: heldTasks.map(task => task.task_id),
+    },
+    lifecycle: isOnline ? 'active' : 'offline',
     tmux_session: 'demo-' + agent_id,
-    terminal_watched: true,
-    quiet_display: activity === 'idle' ? 'On standby' : null,
+    terminal_watched: isOnline,
+    quiet_display: !isOnline ? (standDown ? `Stood down ${standDown.created_at.slice(11, 16)}` : 'Offline') : null,
     surface: 'terminal',
     running_version: null,
-    last_activity_tool: null,
+    diverged_count: null,
+    last_activity_tool: latestSynapseTool(agent_id),
   }
 })
 
@@ -120,13 +169,21 @@ views.roster.fleet = [null, ...projectRows.map(project => project.project_path)]
     return { query, response: roster(items, query) }
   })
 )
-views.readiness.by_agent_id = Object.fromEntries(allSeats.map(seat => [
-  seat.agent_id,
-  {
-    query: { project_path: seat.project_path, agent_id: seat.agent_id },
-    response: { ...emptyResponse(contract.readiness.response), agent_id: seat.agent_id, ready: online.has(seat.agent_id) },
-  },
-]))
+views.readiness.by_agent_id = Object.fromEntries(allSeats.map(seat => {
+  const isOnline = online.has(seat.agent_id)
+  return [
+    seat.agent_id,
+    {
+      query: { project_path: seat.project_path, agent_id: seat.agent_id },
+      response: {
+        ...emptyResponse(contract.readiness.response),
+        agent_id: seat.agent_id,
+        ready: isOnline,
+        reason: isOnline ? null : seat.activity_reason?.summary ?? null,
+      },
+    },
+  ]
+}))
 
 const tokenCount = value => value ? Number.parseInt(value, 10) * 1000 : null
 views.context.by_agent_id = Object.fromEntries(allSeats.map(seat => {
@@ -142,18 +199,22 @@ views.context.by_agent_id = Object.fromEntries(allSeats.map(seat => {
 }))
 
 views.tokens.by_agent_id = Object.fromEntries(allSeats.map(seat => {
+  const owned = taskRows.filter(task => task.owner_id === seat.agent_id)
+  const completed = owned.filter(task => task.status === 'resolved')
+  const held = resolvedHeldSeconds(completed)
   const work = taskRows.flatMap(task => tasks.ledger.by_task_id[task.task_id].response.ledger
     .filter(entry => entry.type === 'W' && entry.author_id === seat.agent_id).map(entry => ({ task, entry })))
-  const reviewedTasks = taskRows.filter(task => tasks.reviews.by_task_id[task.task_id].response.reviews
-    .some(review => review.reviewer_id === seat.agent_id))
+  const reviewedTasks = owned.filter(task => tasks.reviews.by_task_id[task.task_id].response.reviews.length > 0)
   const item = {
     agent_id: seat.agent_id,
     tasks_worked: new Set(work.map(({ task }) => task.task_id)).size,
-    tasks_resolved: taskRows.filter(task => task.owner_id === seat.agent_id && task.status === 'resolved').length,
+    tasks_resolved: completed.length,
     tasks_reviewed: reviewedTasks.length,
     work_submissions: work.length,
-    rework_submissions: null,
-    assigned_total_tokens_observed_sum: null, assigned_output_tokens_observed_sum: outputSamples[seat.agent_id].on_tasks, active_work_seconds: null,
+    rework_submissions: reworkSubmissionCount(seat.agent_id, owned),
+    assigned_total_tokens_observed_sum: null,
+    assigned_output_tokens_observed_sum: outputSamples[seat.agent_id].on_tasks,
+    active_work_seconds: held.length ? Math.round(held.reduce((sum, seconds) => sum + seconds, 0)) : null,
   }
   return [seat.agent_id, { query: { agent_id: seat.agent_id },
     response: { ...emptyResponse(contract.tokens.response), items: [item], returned: 1, available: 1 } }]
@@ -166,26 +227,24 @@ function itemsResponse(view, items) {
 const performance = allSeats.map(seat => {
   const owned = taskRows.filter(task => task.owner_id === seat.agent_id)
   const completed = owned.filter(task => task.status === 'resolved')
-  const reviews = completed.map(task => tasks.reviews.by_task_id[task.task_id].response.reviews).filter(rows => rows.length > 0)
+  const reviewedCompleted = completed.filter(task => tasks.reviews.by_task_id[task.task_id].response.reviews.length > 0)
+  const reviews = reviewedCompleted.map(task => tasks.reviews.by_task_id[task.task_id].response.reviews)
   const firstPass = reviews.filter(rows => rows.some(row => row.verdict === 'PASS') && rows.every(row => row.verdict !== 'REWORK')).length
   const reworkVerdicts = reviews.flat().filter(row => row.verdict === 'REWORK').length
-  const held = completed.filter(task => task.claimed_at && task.completed_at).map(task =>
-    (Date.parse(task.completed_at.replace(' ', 'T') + 'Z') - Date.parse(task.claimed_at.replace(' ', 'T') + 'Z')) / 1000
-  ).filter(seconds => Number.isFinite(seconds) && seconds >= 0).sort((a, b) => a - b)
+  const held = resolvedHeldSeconds(completed)
   const middle = Math.floor(held.length / 2)
   const median = held.length === 0 ? null : held.length % 2 ? held[middle] : (held[middle - 1] + held[middle]) / 2
-  const reworkSubmissions = owned.reduce((count, task) => {
-    const entries = tasks.ledger.by_task_id[task.task_id].response.ledger
-    return count + entries.filter(entry => entry.type === 'W' && entry.author_id === seat.agent_id &&
-      entries.some(previous => previous.verdict === 'REWORK' && previous.created_at < entry.created_at)).length
-  }, 0)
+  const avgCompletion = held.length === 0 ? null : Math.round(held.reduce((sum, seconds) => sum + seconds, 0) / held.length)
+  const avgReviewIterations = reviewedCompleted.length === 0 ? null
+    : Math.round((reviewedCompleted.reduce((sum, task) => sum + (task.review_attempts ?? 1), 0) / reviewedCompleted.length) * 100) / 100
+  const reworkSubmissions = reworkSubmissionCount(seat.agent_id, owned)
   return {
     agent_persona: seat.persona, model_provider: seat.model_provider, project_path: seat.project_path,
     project_name: projectRows.find(project => project.project_path === seat.project_path).display_name,
     tasks_completed: completed.length, reviewed_completed_tasks: reviews.length, first_pass_tasks: firstPass,
     first_pass_rate_pct: reviews.length ? Math.round(100 * firstPass / reviews.length) : null,
     rework_rounds: reworkVerdicts, rework_submissions: reworkSubmissions, median_held_time: median,
-    avg_review_iterations: null, avg_completion_time: null,
+    avg_review_iterations: avgReviewIterations, avg_completion_time: avgCompletion,
     tasks_measured: owned.length,
     ...outputSamples[seat.agent_id],
   }
@@ -200,15 +259,20 @@ views.performance = {
 }
 const percentage = (part, total) => total ? Math.round(100 * part / total) : null
 const perResolved = (tokens, resolved) => resolved ? Math.round(tokens / resolved) : null
-const scoreboard = performance.map(row => ({
-  agent_persona: row.agent_persona, model_provider: row.model_provider,
-  tasks_resolved: row.tasks_completed, tasks_reviewed: row.reviewed_completed_tasks, first_pass_pct: row.first_pass_rate_pct,
-  tasks_measured: row.tasks_measured, output_tokens_on_tasks: row.on_tasks, output_tokens_no_task: row.no_task,
-  output_tokens_per_resolved_task: perResolved(row.on_tasks, row.tasks_completed),
-  first_pass_band: null, median_held_time_resolved: row.median_held_time,
-  no_task_output_pct: percentage(row.no_task, row.on_tasks + row.no_task),
-  no_task_band: null, rework_submissions: row.rework_submissions,
-})).sort((a, b) => b.tasks_resolved - a.tasks_resolved)
+const scoreboard = performance.map(row => {
+  const noTaskPct = percentage(row.no_task, row.on_tasks + row.no_task)
+  return {
+    agent_persona: row.agent_persona, model_provider: row.model_provider,
+    tasks_resolved: row.tasks_completed, tasks_reviewed: row.reviewed_completed_tasks, first_pass_pct: row.first_pass_rate_pct,
+    tasks_measured: row.tasks_measured, output_tokens_on_tasks: row.on_tasks, output_tokens_no_task: row.no_task,
+    output_tokens_per_resolved_task: perResolved(row.on_tasks, row.tasks_completed),
+    first_pass_band: firstPassBand(row.first_pass_rate_pct, row.reviewed_completed_tasks),
+    median_held_time_resolved: row.median_held_time,
+    no_task_output_pct: noTaskPct,
+    no_task_band: noTaskBand(noTaskPct),
+    rework_submissions: row.rework_submissions,
+  }
+}).sort((a, b) => b.tasks_resolved - a.tasks_resolved)
 const highestOutput = Math.max(...scoreboard.map(row => row.output_tokens_per_resolved_task ?? 0))
 for (const row of scoreboard) {
   row.output_per_task_pct_of_max = row.output_tokens_per_resolved_task === null
@@ -217,6 +281,7 @@ for (const row of scoreboard) {
 const outputOnTasks = scoreboard.reduce((total, row) => total + row.output_tokens_on_tasks, 0)
 const outputWithoutTask = scoreboard.reduce((total, row) => total + row.output_tokens_no_task, 0)
 const resolvedCount = scoreboard.reduce((total, row) => total + row.tasks_resolved, 0)
+const fleetNoTaskPct = percentage(outputWithoutTask, outputOnTasks + outputWithoutTask)
 views.scoreboard = { query: {}, response: itemsResponse('scoreboard', scoreboard) }
 views['scoreboard-summary'] = { query: {}, response: itemsResponse('scoreboard-summary', [{
   agents_on_board: scoreboard.length,
@@ -225,7 +290,8 @@ views['scoreboard-summary'] = { query: {}, response: itemsResponse('scoreboard-s
   output_tokens_on_tasks: outputOnTasks,
   output_tokens_no_task: outputWithoutTask,
   output_tokens_per_resolved_task: perResolved(outputOnTasks, resolvedCount),
-  no_task_output_pct: percentage(outputWithoutTask, outputOnTasks + outputWithoutTask),
+  no_task_output_pct: fleetNoTaskPct,
+  no_task_band: noTaskBand(fleetNoTaskPct),
   segments_waiting: 0,
 }]) }
 

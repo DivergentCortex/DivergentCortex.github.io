@@ -19,6 +19,8 @@
             "name_project": "myelindrite",
             "name_agent": "synapse-advisor",
             "name_instance": "i1",
+            "instance_no": 1,
+            "seat_key": "myelindrite-synapse-advisor-claude",
             "name_provider": "claude",
             "last_seen_at": "2026-12-03 07:15:00",
             "last_seen_display": "2026-12-03 07:15:00",
@@ -34,13 +36,20 @@
             },
             "task_status": null,
             "task_review_attempts": null,
+            "relief": {
+              "eligible": true,
+              "refused_reason": null,
+              "holds_work": false,
+              "task_ids": []
+            },
             "lifecycle": "active",
             "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
             "terminal_watched": true,
             "quiet_display": null,
             "surface": "terminal",
             "running_version": null,
-            "last_activity_tool": null
+            "diverged_count": null,
+            "last_activity_tool": "post_to_thread"
           }
         ],
         "page": null,
@@ -70,6 +79,48 @@
             "ok": true,
             "items": [
               {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "display_name": "axon-axon-maestro-i1-claude",
+                "role": "platform",
+                "persona": "axon-maestro",
+                "model_provider": "anthropic/claude",
+                "name_project": "axon",
+                "name_agent": "axon-maestro",
+                "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-axon-maestro-claude",
+                "name_provider": "claude",
+                "last_seen_at": "2026-12-03 06:55:20",
+                "last_seen_display": "2026-12-03 06:55:20",
+                "last_activity_at": "2026-12-03 06:54:31",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
+                "activity_reason": {
+                  "code": "offline",
+                  "summary": "Stood down after handoff H1.",
+                  "task_id": null
+                },
+                "task_status": null,
+                "task_review_attempts": null,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 06:55",
+                "surface": "terminal",
+                "running_version": null,
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
+              },
+              {
                 "agent_id": "axon-mcp-developer-i1-codex",
                 "project_path": "/srv/fleet/cortex-mcp/axon",
                 "display_name": "axon-mcp-developer-i1-codex",
@@ -79,6 +130,8 @@
                 "name_project": "axon",
                 "name_agent": "mcp-developer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-mcp-developer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:08:44",
                 "last_seen_display": "2026-12-03 07:08:44",
@@ -94,46 +147,23 @@
                 },
                 "task_status": "review",
                 "task_review_attempts": 2,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3112,
+                    3113
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "display_name": "axon-axon-maestro-i1-claude",
-                "role": "platform",
-                "persona": "axon-maestro",
-                "model_provider": "anthropic/claude",
-                "name_project": "axon",
-                "name_agent": "axon-maestro",
-                "name_instance": "i1",
-                "name_provider": "claude",
-                "last_seen_at": "2026-12-03 06:54:31",
-                "last_seen_display": "2026-12-03 06:54:31",
-                "last_activity_at": "2026-12-03 06:54:31",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "Re #3112: standing down",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -145,17 +175,15 @@
             "continuation": null,
             "group_counts": [
               {
-                "activity_group": "working",
+                "activity_group": "offline",
                 "count": 1
               },
               {
-                "activity_group": "idle",
+                "activity_group": "working",
                 "count": 1
               }
             ],
-            "idle_agent_ids": [
-              "axon-axon-maestro-i1-claude"
-            ],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -178,6 +206,8 @@
                 "name_project": "office-2026",
                 "name_agent": "sccm-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-sccm-engineer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:13:35",
                 "last_seen_display": "2026-12-03 07:13:35",
@@ -193,13 +223,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3147
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -211,28 +250,37 @@
                 "name_project": "office-2026",
                 "name_agent": "powershell-7-expert",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-powershell-7-expert-gemini",
                 "name_provider": "gemini",
-                "last_seen_at": "2026-12-03 04:03:18",
-                "last_seen_display": "2026-12-03 04:03:18",
+                "last_seen_at": "2026-12-03 04:08:14",
+                "last_seen_display": "2026-12-03 04:08:14",
                 "last_activity_at": "2026-12-03 04:03:18",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
                 "activity_reason": {
-                  "code": "idle",
-                  "summary": "#3125 resolved: nothing left for this seat tonight",
+                  "code": "offline",
+                  "summary": "Stood down by @myelindrite-synapse-advisor-i1-claude.",
                   "task_id": null
                 },
                 "task_status": null,
                 "task_review_attempts": null,
-                "lifecycle": "active",
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
                 "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 04:08",
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               }
             ],
             "page": null,
@@ -248,13 +296,11 @@
                 "count": 1
               },
               {
-                "activity_group": "idle",
+                "activity_group": "offline",
                 "count": 1
               }
             ],
-            "idle_agent_ids": [
-              "office-2026-powershell-7-expert-i1-gemini"
-            ],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -277,6 +323,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "security-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-security-engineer-gemini",
                 "name_provider": "gemini",
                 "last_seen_at": "2026-12-03 07:03:19",
                 "last_seen_display": "2026-12-03 07:03:19",
@@ -292,13 +340,24 @@
                 },
                 "task_status": "reviewing",
                 "task_review_attempts": 1,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3140,
+                    3149,
+                    3141
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -310,6 +369,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "api-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-api-engineer-grok",
                 "name_provider": "grok",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -325,13 +386,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3145
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -371,6 +441,8 @@
               "name_project": "myelindrite",
               "name_agent": "synapse-advisor",
               "name_instance": "i1",
+              "instance_no": 1,
+              "seat_key": "myelindrite-synapse-advisor-claude",
               "name_provider": "claude",
               "last_seen_at": "2026-12-03 07:15:00",
               "last_seen_display": "2026-12-03 07:15:00",
@@ -386,13 +458,20 @@
               },
               "task_status": null,
               "task_review_attempts": null,
+              "relief": {
+                "eligible": true,
+                "refused_reason": null,
+                "holds_work": false,
+                "task_ids": []
+              },
               "lifecycle": "active",
               "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
               "running_version": null,
-              "last_activity_tool": null
+              "diverged_count": null,
+              "last_activity_tool": "post_to_thread"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -404,6 +483,8 @@
               "name_project": "axon",
               "name_agent": "mcp-developer",
               "name_instance": "i1",
+              "instance_no": 1,
+              "seat_key": "axon-mcp-developer-codex",
               "name_provider": "codex",
               "last_seen_at": "2026-12-03 07:08:44",
               "last_seen_display": "2026-12-03 07:08:44",
@@ -419,46 +500,23 @@
               },
               "task_status": "review",
               "task_review_attempts": 2,
+              "relief": {
+                "eligible": false,
+                "refused_reason": "Seat holds active work",
+                "holds_work": true,
+                "task_ids": [
+                  3112,
+                  3113
+                ]
+              },
               "lifecycle": "active",
               "tmux_session": "demo-axon-mcp-developer-i1-codex",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
               "running_version": null,
-              "last_activity_tool": null
-            },
-            {
-              "agent_id": "axon-axon-maestro-i1-claude",
-              "project_path": "/srv/fleet/cortex-mcp/axon",
-              "display_name": "axon-axon-maestro-i1-claude",
-              "role": "platform",
-              "persona": "axon-maestro",
-              "model_provider": "anthropic/claude",
-              "name_project": "axon",
-              "name_agent": "axon-maestro",
-              "name_instance": "i1",
-              "name_provider": "claude",
-              "last_seen_at": "2026-12-03 06:54:31",
-              "last_seen_display": "2026-12-03 06:54:31",
-              "last_activity_at": "2026-12-03 06:54:31",
-              "status": "active",
-              "runtime_presence": "online",
-              "activity": "idle",
-              "activity_group": "idle",
-              "activity_reason": {
-                "code": "idle",
-                "summary": "Re #3112: standing down",
-                "task_id": null
-              },
-              "task_status": null,
-              "task_review_attempts": null,
-              "lifecycle": "active",
-              "tmux_session": "demo-axon-axon-maestro-i1-claude",
-              "terminal_watched": true,
-              "quiet_display": "On standby",
-              "surface": "terminal",
-              "running_version": null,
-              "last_activity_tool": null
+              "diverged_count": null,
+              "last_activity_tool": "record_task_work"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -470,6 +528,8 @@
               "name_project": "office-2026",
               "name_agent": "sccm-engineer",
               "name_instance": "i1",
+              "instance_no": 1,
+              "seat_key": "office-2026-sccm-engineer-codex",
               "name_provider": "codex",
               "last_seen_at": "2026-12-03 07:13:35",
               "last_seen_display": "2026-12-03 07:13:35",
@@ -485,46 +545,22 @@
               },
               "task_status": "in_progress",
               "task_review_attempts": 0,
+              "relief": {
+                "eligible": false,
+                "refused_reason": "Seat holds active work",
+                "holds_work": true,
+                "task_ids": [
+                  3147
+                ]
+              },
               "lifecycle": "active",
               "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
               "running_version": null,
-              "last_activity_tool": null
-            },
-            {
-              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
-              "project_path": "/srv/fleet/it-ops/office-2026",
-              "display_name": "office-2026-powershell-7-expert-i1-gemini",
-              "role": "infrastructure",
-              "persona": "powershell-7-expert",
-              "model_provider": "google/gemini",
-              "name_project": "office-2026",
-              "name_agent": "powershell-7-expert",
-              "name_instance": "i1",
-              "name_provider": "gemini",
-              "last_seen_at": "2026-12-03 04:03:18",
-              "last_seen_display": "2026-12-03 04:03:18",
-              "last_activity_at": "2026-12-03 04:03:18",
-              "status": "active",
-              "runtime_presence": "online",
-              "activity": "idle",
-              "activity_group": "idle",
-              "activity_reason": {
-                "code": "idle",
-                "summary": "#3125 resolved: nothing left for this seat tonight",
-                "task_id": null
-              },
-              "task_status": null,
-              "task_review_attempts": null,
-              "lifecycle": "active",
-              "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-              "terminal_watched": true,
-              "quiet_display": "On standby",
-              "surface": "terminal",
-              "running_version": null,
-              "last_activity_tool": null
+              "diverged_count": null,
+              "last_activity_tool": "record_task_work"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -536,6 +572,8 @@
               "name_project": "threat-analysis",
               "name_agent": "security-engineer",
               "name_instance": "i1",
+              "instance_no": 1,
+              "seat_key": "threat-analysis-security-engineer-gemini",
               "name_provider": "gemini",
               "last_seen_at": "2026-12-03 07:03:19",
               "last_seen_display": "2026-12-03 07:03:19",
@@ -551,13 +589,24 @@
               },
               "task_status": "reviewing",
               "task_review_attempts": 1,
+              "relief": {
+                "eligible": false,
+                "refused_reason": "Seat holds active work",
+                "holds_work": true,
+                "task_ids": [
+                  3140,
+                  3149,
+                  3141
+                ]
+              },
               "lifecycle": "active",
               "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
               "running_version": null,
-              "last_activity_tool": null
+              "diverged_count": null,
+              "last_activity_tool": "post_to_thread"
             },
             {
               "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -569,6 +618,8 @@
               "name_project": "threat-analysis",
               "name_agent": "api-engineer",
               "name_instance": "i1",
+              "instance_no": 1,
+              "seat_key": "threat-analysis-api-engineer-grok",
               "name_provider": "grok",
               "last_seen_at": "2026-12-03 07:15:00",
               "last_seen_display": "2026-12-03 07:15:00",
@@ -584,36 +635,38 @@
               },
               "task_status": "in_progress",
               "task_review_attempts": 0,
+              "relief": {
+                "eligible": false,
+                "refused_reason": "Seat holds active work",
+                "holds_work": true,
+                "task_ids": [
+                  3145
+                ]
+              },
               "lifecycle": "active",
               "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
               "running_version": null,
-              "last_activity_tool": null
+              "diverged_count": null,
+              "last_activity_tool": "record_task_work"
             }
           ],
           "page": 1,
           "page_size": 100,
-          "total": 7,
-          "available": 7,
-          "returned": 7,
+          "total": 5,
+          "available": 5,
+          "returned": 5,
           "complete": true,
           "continuation": null,
           "group_counts": [
             {
               "activity_group": "working",
               "count": 5
-            },
-            {
-              "activity_group": "idle",
-              "count": 2
             }
           ],
-          "idle_agent_ids": [
-            "axon-axon-maestro-i1-claude",
-            "office-2026-powershell-7-expert-i1-gemini"
-          ],
+          "idle_agent_ids": [],
           "service_version": null
         }
       },
@@ -636,6 +689,8 @@
                 "name_project": "myelindrite",
                 "name_agent": "synapse-advisor",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "myelindrite-synapse-advisor-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -651,13 +706,20 @@
                 },
                 "task_status": null,
                 "task_review_attempts": null,
+                "relief": {
+                  "eligible": true,
+                  "refused_reason": null,
+                  "holds_work": false,
+                  "task_ids": []
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "axon-mcp-developer-i1-codex",
@@ -669,6 +731,8 @@
                 "name_project": "axon",
                 "name_agent": "mcp-developer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-mcp-developer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:08:44",
                 "last_seen_display": "2026-12-03 07:08:44",
@@ -684,46 +748,23 @@
                 },
                 "task_status": "review",
                 "task_review_attempts": 2,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3112,
+                    3113
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "display_name": "axon-axon-maestro-i1-claude",
-                "role": "platform",
-                "persona": "axon-maestro",
-                "model_provider": "anthropic/claude",
-                "name_project": "axon",
-                "name_agent": "axon-maestro",
-                "name_instance": "i1",
-                "name_provider": "claude",
-                "last_seen_at": "2026-12-03 06:54:31",
-                "last_seen_display": "2026-12-03 06:54:31",
-                "last_activity_at": "2026-12-03 06:54:31",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "Re #3112: standing down",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               },
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -735,6 +776,8 @@
                 "name_project": "office-2026",
                 "name_agent": "sccm-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-sccm-engineer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:13:35",
                 "last_seen_display": "2026-12-03 07:13:35",
@@ -750,46 +793,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3147
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
-                "project_path": "/srv/fleet/it-ops/office-2026",
-                "display_name": "office-2026-powershell-7-expert-i1-gemini",
-                "role": "infrastructure",
-                "persona": "powershell-7-expert",
-                "model_provider": "google/gemini",
-                "name_project": "office-2026",
-                "name_agent": "powershell-7-expert",
-                "name_instance": "i1",
-                "name_provider": "gemini",
-                "last_seen_at": "2026-12-03 04:03:18",
-                "last_seen_display": "2026-12-03 04:03:18",
-                "last_activity_at": "2026-12-03 04:03:18",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "#3125 resolved: nothing left for this seat tonight",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               },
               {
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -801,6 +820,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "security-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-security-engineer-gemini",
                 "name_provider": "gemini",
                 "last_seen_at": "2026-12-03 07:03:19",
                 "last_seen_display": "2026-12-03 07:03:19",
@@ -816,13 +837,24 @@
                 },
                 "task_status": "reviewing",
                 "task_review_attempts": 1,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3140,
+                    3149,
+                    3141
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -834,6 +866,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "api-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-api-engineer-grok",
                 "name_provider": "grok",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -849,36 +883,38 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3145
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
             "page_size": 100,
-            "total": 7,
-            "available": 7,
-            "returned": 7,
+            "total": 5,
+            "available": 5,
+            "returned": 5,
             "complete": true,
             "continuation": null,
             "group_counts": [
               {
                 "activity_group": "working",
                 "count": 5
-              },
-              {
-                "activity_group": "idle",
-                "count": 2
               }
             ],
-            "idle_agent_ids": [
-              "axon-axon-maestro-i1-claude",
-              "office-2026-powershell-7-expert-i1-gemini"
-            ],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -901,6 +937,8 @@
                 "name_project": "myelindrite",
                 "name_agent": "synapse-advisor",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "myelindrite-synapse-advisor-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -916,13 +954,20 @@
                 },
                 "task_status": null,
                 "task_review_attempts": null,
+                "relief": {
+                  "eligible": true,
+                  "refused_reason": null,
+                  "holds_work": false,
+                  "task_ids": []
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "axon-mcp-developer-i1-codex",
@@ -934,6 +979,8 @@
                 "name_project": "axon",
                 "name_agent": "mcp-developer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-mcp-developer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:08:44",
                 "last_seen_display": "2026-12-03 07:08:44",
@@ -949,13 +996,23 @@
                 },
                 "task_status": "review",
                 "task_review_attempts": 2,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3112,
+                    3113
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               },
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -967,6 +1024,8 @@
                 "name_project": "office-2026",
                 "name_agent": "sccm-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-sccm-engineer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:13:35",
                 "last_seen_display": "2026-12-03 07:13:35",
@@ -982,13 +1041,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3147
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               },
               {
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1000,6 +1068,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "security-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-security-engineer-gemini",
                 "name_provider": "gemini",
                 "last_seen_at": "2026-12-03 07:03:19",
                 "last_seen_display": "2026-12-03 07:03:19",
@@ -1015,13 +1085,24 @@
                 },
                 "task_status": "reviewing",
                 "task_review_attempts": 1,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3140,
+                    3149,
+                    3141
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -1033,6 +1114,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "api-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-api-engineer-grok",
                 "name_provider": "grok",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1048,13 +1131,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3145
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -1103,91 +1195,16 @@
           },
           "response": {
             "ok": true,
-            "items": [
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "display_name": "axon-axon-maestro-i1-claude",
-                "role": "platform",
-                "persona": "axon-maestro",
-                "model_provider": "anthropic/claude",
-                "name_project": "axon",
-                "name_agent": "axon-maestro",
-                "name_instance": "i1",
-                "name_provider": "claude",
-                "last_seen_at": "2026-12-03 06:54:31",
-                "last_seen_display": "2026-12-03 06:54:31",
-                "last_activity_at": "2026-12-03 06:54:31",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "Re #3112: standing down",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
-                "project_path": "/srv/fleet/it-ops/office-2026",
-                "display_name": "office-2026-powershell-7-expert-i1-gemini",
-                "role": "infrastructure",
-                "persona": "powershell-7-expert",
-                "model_provider": "google/gemini",
-                "name_project": "office-2026",
-                "name_agent": "powershell-7-expert",
-                "name_instance": "i1",
-                "name_provider": "gemini",
-                "last_seen_at": "2026-12-03 04:03:18",
-                "last_seen_display": "2026-12-03 04:03:18",
-                "last_activity_at": "2026-12-03 04:03:18",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "#3125 resolved: nothing left for this seat tonight",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
-              }
-            ],
+            "items": [],
             "page": null,
             "page_size": 100,
-            "total": 2,
-            "available": 2,
-            "returned": 2,
+            "total": 0,
+            "available": 0,
+            "returned": 0,
             "complete": true,
             "continuation": null,
-            "group_counts": [
-              {
-                "activity_group": "idle",
-                "count": 2
-              }
-            ],
-            "idle_agent_ids": [
-              "axon-axon-maestro-i1-claude",
-              "office-2026-powershell-7-expert-i1-gemini"
-            ],
+            "group_counts": [],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -1220,15 +1237,105 @@
           },
           "response": {
             "ok": true,
-            "items": [],
+            "items": [
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "display_name": "axon-axon-maestro-i1-claude",
+                "role": "platform",
+                "persona": "axon-maestro",
+                "model_provider": "anthropic/claude",
+                "name_project": "axon",
+                "name_agent": "axon-maestro",
+                "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-axon-maestro-claude",
+                "name_provider": "claude",
+                "last_seen_at": "2026-12-03 06:55:20",
+                "last_seen_display": "2026-12-03 06:55:20",
+                "last_activity_at": "2026-12-03 06:54:31",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
+                "activity_reason": {
+                  "code": "offline",
+                  "summary": "Stood down after handoff H1.",
+                  "task_id": null
+                },
+                "task_status": null,
+                "task_review_attempts": null,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 06:55",
+                "surface": "terminal",
+                "running_version": null,
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
+              },
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "display_name": "office-2026-powershell-7-expert-i1-gemini",
+                "role": "infrastructure",
+                "persona": "powershell-7-expert",
+                "model_provider": "google/gemini",
+                "name_project": "office-2026",
+                "name_agent": "powershell-7-expert",
+                "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-powershell-7-expert-gemini",
+                "name_provider": "gemini",
+                "last_seen_at": "2026-12-03 04:08:14",
+                "last_seen_display": "2026-12-03 04:08:14",
+                "last_activity_at": "2026-12-03 04:03:18",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
+                "activity_reason": {
+                  "code": "offline",
+                  "summary": "Stood down by @myelindrite-synapse-advisor-i1-claude.",
+                  "task_id": null
+                },
+                "task_status": null,
+                "task_review_attempts": null,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
+                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 04:08",
+                "surface": "terminal",
+                "running_version": null,
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
+              }
+            ],
             "page": null,
             "page_size": 100,
-            "total": 0,
-            "available": 0,
-            "returned": 0,
+            "total": 2,
+            "available": 2,
+            "returned": 2,
             "complete": true,
             "continuation": null,
-            "group_counts": [],
+            "group_counts": [
+              {
+                "activity_group": "offline",
+                "count": 2
+              }
+            ],
             "idle_agent_ids": [],
             "service_version": null
           }
@@ -1252,6 +1359,8 @@
                 "name_project": "myelindrite",
                 "name_agent": "synapse-advisor",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "myelindrite-synapse-advisor-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1267,13 +1376,20 @@
                 },
                 "task_status": null,
                 "task_review_attempts": null,
+                "relief": {
+                  "eligible": true,
+                  "refused_reason": null,
+                  "holds_work": false,
+                  "task_ids": []
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               }
             ],
             "page": null,
@@ -1313,6 +1429,8 @@
                 "name_project": "myelindrite",
                 "name_agent": "synapse-advisor",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "myelindrite-synapse-advisor-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1328,13 +1446,20 @@
                 },
                 "task_status": null,
                 "task_review_attempts": null,
+                "relief": {
+                  "eligible": true,
+                  "refused_reason": null,
+                  "holds_work": false,
+                  "task_ids": []
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               }
             ],
             "page": null,
@@ -1461,6 +1586,8 @@
                 "name_project": "axon",
                 "name_agent": "mcp-developer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-mcp-developer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:08:44",
                 "last_seen_display": "2026-12-03 07:08:44",
@@ -1476,68 +1603,39 @@
                 },
                 "task_status": "review",
                 "task_review_attempts": 2,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3112,
+                    3113
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "display_name": "axon-axon-maestro-i1-claude",
-                "role": "platform",
-                "persona": "axon-maestro",
-                "model_provider": "anthropic/claude",
-                "name_project": "axon",
-                "name_agent": "axon-maestro",
-                "name_instance": "i1",
-                "name_provider": "claude",
-                "last_seen_at": "2026-12-03 06:54:31",
-                "last_seen_display": "2026-12-03 06:54:31",
-                "last_activity_at": "2026-12-03 06:54:31",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "Re #3112: standing down",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
             "page_size": 100,
-            "total": 2,
-            "available": 2,
-            "returned": 2,
+            "total": 1,
+            "available": 1,
+            "returned": 1,
             "complete": true,
             "continuation": null,
             "group_counts": [
               {
                 "activity_group": "working",
                 "count": 1
-              },
-              {
-                "activity_group": "idle",
-                "count": 1
               }
             ],
-            "idle_agent_ids": [
-              "axon-axon-maestro-i1-claude"
-            ],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -1561,6 +1659,8 @@
                 "name_project": "axon",
                 "name_agent": "mcp-developer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-mcp-developer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:08:44",
                 "last_seen_display": "2026-12-03 07:08:44",
@@ -1576,13 +1676,23 @@
                 },
                 "task_status": "review",
                 "task_review_attempts": 2,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3112,
+                    3113
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -1633,57 +1743,16 @@
           },
           "response": {
             "ok": true,
-            "items": [
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "display_name": "axon-axon-maestro-i1-claude",
-                "role": "platform",
-                "persona": "axon-maestro",
-                "model_provider": "anthropic/claude",
-                "name_project": "axon",
-                "name_agent": "axon-maestro",
-                "name_instance": "i1",
-                "name_provider": "claude",
-                "last_seen_at": "2026-12-03 06:54:31",
-                "last_seen_display": "2026-12-03 06:54:31",
-                "last_activity_at": "2026-12-03 06:54:31",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "Re #3112: standing down",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
-              }
-            ],
+            "items": [],
             "page": null,
             "page_size": 100,
-            "total": 1,
-            "available": 1,
-            "returned": 1,
+            "total": 0,
+            "available": 0,
+            "returned": 0,
             "complete": true,
             "continuation": null,
-            "group_counts": [
-              {
-                "activity_group": "idle",
-                "count": 1
-              }
-            ],
-            "idle_agent_ids": [
-              "axon-axon-maestro-i1-claude"
-            ],
+            "group_counts": [],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -1718,15 +1787,63 @@
           },
           "response": {
             "ok": true,
-            "items": [],
+            "items": [
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "display_name": "axon-axon-maestro-i1-claude",
+                "role": "platform",
+                "persona": "axon-maestro",
+                "model_provider": "anthropic/claude",
+                "name_project": "axon",
+                "name_agent": "axon-maestro",
+                "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "axon-axon-maestro-claude",
+                "name_provider": "claude",
+                "last_seen_at": "2026-12-03 06:55:20",
+                "last_seen_display": "2026-12-03 06:55:20",
+                "last_activity_at": "2026-12-03 06:54:31",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
+                "activity_reason": {
+                  "code": "offline",
+                  "summary": "Stood down after handoff H1.",
+                  "task_id": null
+                },
+                "task_status": null,
+                "task_review_attempts": null,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 06:55",
+                "surface": "terminal",
+                "running_version": null,
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
+              }
+            ],
             "page": null,
             "page_size": 100,
-            "total": 0,
-            "available": 0,
-            "returned": 0,
+            "total": 1,
+            "available": 1,
+            "returned": 1,
             "complete": true,
             "continuation": null,
-            "group_counts": [],
+            "group_counts": [
+              {
+                "activity_group": "offline",
+                "count": 1
+              }
+            ],
             "idle_agent_ids": [],
             "service_version": null
           }
@@ -1750,6 +1867,8 @@
                 "name_project": "office-2026",
                 "name_agent": "sccm-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-sccm-engineer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:13:35",
                 "last_seen_display": "2026-12-03 07:13:35",
@@ -1765,68 +1884,38 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3147
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
-              },
-              {
-                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
-                "project_path": "/srv/fleet/it-ops/office-2026",
-                "display_name": "office-2026-powershell-7-expert-i1-gemini",
-                "role": "infrastructure",
-                "persona": "powershell-7-expert",
-                "model_provider": "google/gemini",
-                "name_project": "office-2026",
-                "name_agent": "powershell-7-expert",
-                "name_instance": "i1",
-                "name_provider": "gemini",
-                "last_seen_at": "2026-12-03 04:03:18",
-                "last_seen_display": "2026-12-03 04:03:18",
-                "last_activity_at": "2026-12-03 04:03:18",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "#3125 resolved: nothing left for this seat tonight",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
             "page_size": 100,
-            "total": 2,
-            "available": 2,
-            "returned": 2,
+            "total": 1,
+            "available": 1,
+            "returned": 1,
             "complete": true,
             "continuation": null,
             "group_counts": [
               {
                 "activity_group": "working",
                 "count": 1
-              },
-              {
-                "activity_group": "idle",
-                "count": 1
               }
             ],
-            "idle_agent_ids": [
-              "office-2026-powershell-7-expert-i1-gemini"
-            ],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -1850,6 +1939,8 @@
                 "name_project": "office-2026",
                 "name_agent": "sccm-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-sccm-engineer-codex",
                 "name_provider": "codex",
                 "last_seen_at": "2026-12-03 07:13:35",
                 "last_seen_display": "2026-12-03 07:13:35",
@@ -1865,13 +1956,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3147
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -1922,57 +2022,16 @@
           },
           "response": {
             "ok": true,
-            "items": [
-              {
-                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
-                "project_path": "/srv/fleet/it-ops/office-2026",
-                "display_name": "office-2026-powershell-7-expert-i1-gemini",
-                "role": "infrastructure",
-                "persona": "powershell-7-expert",
-                "model_provider": "google/gemini",
-                "name_project": "office-2026",
-                "name_agent": "powershell-7-expert",
-                "name_instance": "i1",
-                "name_provider": "gemini",
-                "last_seen_at": "2026-12-03 04:03:18",
-                "last_seen_display": "2026-12-03 04:03:18",
-                "last_activity_at": "2026-12-03 04:03:18",
-                "status": "active",
-                "runtime_presence": "online",
-                "activity": "idle",
-                "activity_group": "idle",
-                "activity_reason": {
-                  "code": "idle",
-                  "summary": "#3125 resolved: nothing left for this seat tonight",
-                  "task_id": null
-                },
-                "task_status": null,
-                "task_review_attempts": null,
-                "lifecycle": "active",
-                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
-                "terminal_watched": true,
-                "quiet_display": "On standby",
-                "surface": "terminal",
-                "running_version": null,
-                "last_activity_tool": null
-              }
-            ],
+            "items": [],
             "page": null,
             "page_size": 100,
-            "total": 1,
-            "available": 1,
-            "returned": 1,
+            "total": 0,
+            "available": 0,
+            "returned": 0,
             "complete": true,
             "continuation": null,
-            "group_counts": [
-              {
-                "activity_group": "idle",
-                "count": 1
-              }
-            ],
-            "idle_agent_ids": [
-              "office-2026-powershell-7-expert-i1-gemini"
-            ],
+            "group_counts": [],
+            "idle_agent_ids": [],
             "service_version": null
           }
         },
@@ -2007,15 +2066,63 @@
           },
           "response": {
             "ok": true,
-            "items": [],
+            "items": [
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "display_name": "office-2026-powershell-7-expert-i1-gemini",
+                "role": "infrastructure",
+                "persona": "powershell-7-expert",
+                "model_provider": "google/gemini",
+                "name_project": "office-2026",
+                "name_agent": "powershell-7-expert",
+                "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "office-2026-powershell-7-expert-gemini",
+                "name_provider": "gemini",
+                "last_seen_at": "2026-12-03 04:08:14",
+                "last_seen_display": "2026-12-03 04:08:14",
+                "last_activity_at": "2026-12-03 04:03:18",
+                "status": "offline",
+                "runtime_presence": "offline",
+                "activity": "offline",
+                "activity_group": "offline",
+                "activity_reason": {
+                  "code": "offline",
+                  "summary": "Stood down by @myelindrite-synapse-advisor-i1-claude.",
+                  "task_id": null
+                },
+                "task_status": null,
+                "task_review_attempts": null,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat is offline",
+                  "holds_work": false,
+                  "task_ids": []
+                },
+                "lifecycle": "offline",
+                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "terminal_watched": false,
+                "quiet_display": "Stood down 04:08",
+                "surface": "terminal",
+                "running_version": null,
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
+              }
+            ],
             "page": null,
             "page_size": 100,
-            "total": 0,
-            "available": 0,
-            "returned": 0,
+            "total": 1,
+            "available": 1,
+            "returned": 1,
             "complete": true,
             "continuation": null,
-            "group_counts": [],
+            "group_counts": [
+              {
+                "activity_group": "offline",
+                "count": 1
+              }
+            ],
             "idle_agent_ids": [],
             "service_version": null
           }
@@ -2039,6 +2146,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "security-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-security-engineer-gemini",
                 "name_provider": "gemini",
                 "last_seen_at": "2026-12-03 07:03:19",
                 "last_seen_display": "2026-12-03 07:03:19",
@@ -2054,13 +2163,24 @@
                 },
                 "task_status": "reviewing",
                 "task_review_attempts": 1,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3140,
+                    3149,
+                    3141
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -2072,6 +2192,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "api-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-api-engineer-grok",
                 "name_provider": "grok",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -2087,13 +2209,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3145
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -2133,6 +2264,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "security-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-security-engineer-gemini",
                 "name_provider": "gemini",
                 "last_seen_at": "2026-12-03 07:03:19",
                 "last_seen_display": "2026-12-03 07:03:19",
@@ -2148,13 +2281,24 @@
                 },
                 "task_status": "reviewing",
                 "task_review_attempts": 1,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3140,
+                    3149,
+                    3141
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -2166,6 +2310,8 @@
                 "name_project": "threat-analysis",
                 "name_agent": "api-engineer",
                 "name_instance": "i1",
+                "instance_no": 1,
+                "seat_key": "threat-analysis-api-engineer-grok",
                 "name_provider": "grok",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -2181,13 +2327,22 @@
                 },
                 "task_status": "in_progress",
                 "task_review_attempts": 0,
+                "relief": {
+                  "eligible": false,
+                  "refused_reason": "Seat holds active work",
+                  "holds_work": true,
+                  "task_ids": [
+                    3145
+                  ]
+                },
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
                 "running_version": null,
-                "last_activity_tool": null
+                "diverged_count": null,
+                "last_activity_tool": "record_task_work"
               }
             ],
             "page": null,
@@ -2377,6 +2532,21 @@
             "service_version": null
           }
         },
+        "axon-axon-maestro-i1-claude": {
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "agent_id": "axon-axon-maestro-i1-claude"
+          },
+          "response": {
+            "ok": true,
+            "ready": false,
+            "reason": "Stood down after handoff H1.",
+            "agent_id": "axon-axon-maestro-i1-claude",
+            "reservation_id": null,
+            "first_tool_at": null,
+            "service_version": null
+          }
+        },
         "axon-mcp-developer-i1-codex": {
           "query": {
             "project_path": "/srv/fleet/cortex-mcp/axon",
@@ -2387,21 +2557,6 @@
             "ready": true,
             "reason": null,
             "agent_id": "axon-mcp-developer-i1-codex",
-            "reservation_id": null,
-            "first_tool_at": null,
-            "service_version": null
-          }
-        },
-        "axon-axon-maestro-i1-claude": {
-          "query": {
-            "project_path": "/srv/fleet/cortex-mcp/axon",
-            "agent_id": "axon-axon-maestro-i1-claude"
-          },
-          "response": {
-            "ok": true,
-            "ready": true,
-            "reason": null,
-            "agent_id": "axon-axon-maestro-i1-claude",
             "reservation_id": null,
             "first_tool_at": null,
             "service_version": null
@@ -2429,8 +2584,8 @@
           },
           "response": {
             "ok": true,
-            "ready": true,
-            "reason": null,
+            "ready": false,
+            "reason": "Stood down by @myelindrite-synapse-advisor-i1-claude.",
             "agent_id": "office-2026-powershell-7-expert-i1-gemini",
             "reservation_id": null,
             "first_tool_at": null,
@@ -2508,31 +2663,6 @@
             "continuation": null
           }
         },
-        "axon-mcp-developer-i1-codex": {
-          "query": {
-            "agent_id": "axon-mcp-developer-i1-codex"
-          },
-          "response": {
-            "ok": true,
-            "service_version": null,
-            "rows": [
-              {
-                "agent_id": "axon-mcp-developer-i1-codex",
-                "context_state": "fresh",
-                "percent_used": null,
-                "percent_remaining": 60,
-                "context_window_tokens": 475000,
-                "used_tokens": null,
-                "used_tokens_estimated": false,
-                "captured_at": "2026-12-03 07:08:44"
-              }
-            ],
-            "returned": 1,
-            "available": 1,
-            "complete": true,
-            "continuation": null
-          }
-        },
         "axon-axon-maestro-i1-claude": {
           "query": {
             "agent_id": "axon-axon-maestro-i1-claude"
@@ -2550,6 +2680,31 @@
                 "used_tokens": 486000,
                 "used_tokens_estimated": false,
                 "captured_at": "2026-12-03 06:54:31"
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null
+          }
+        },
+        "axon-mcp-developer-i1-codex": {
+          "query": {
+            "agent_id": "axon-mcp-developer-i1-codex"
+          },
+          "response": {
+            "ok": true,
+            "service_version": null,
+            "rows": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "context_state": "fresh",
+                "percent_used": null,
+                "percent_remaining": 60,
+                "context_window_tokens": 475000,
+                "used_tokens": null,
+                "used_tokens_estimated": false,
+                "captured_at": "2026-12-03 07:08:44"
               }
             ],
             "returned": 1,
@@ -2678,29 +2833,11 @@
             "rework_rounds": 1,
             "rework_submissions": 1,
             "median_held_time": 24726,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
+            "avg_review_iterations": 1.1,
+            "avg_completion_time": 34836,
             "tasks_measured": 10,
             "on_tasks": 256793,
             "no_task": 541125
-          },
-          {
-            "agent_persona": "mcp-developer",
-            "model_provider": "openai/codex",
-            "project_path": "/srv/fleet/cortex-mcp/axon",
-            "project_name": "axon",
-            "tasks_completed": 6,
-            "reviewed_completed_tasks": 5,
-            "first_pass_tasks": 5,
-            "first_pass_rate_pct": 100,
-            "rework_rounds": 0,
-            "rework_submissions": 2,
-            "median_held_time": 68303.5,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
-            "tasks_measured": 9,
-            "on_tasks": 393573,
-            "no_task": 39179
           },
           {
             "agent_persona": "axon-maestro",
@@ -2714,11 +2851,29 @@
             "rework_rounds": 1,
             "rework_submissions": 1,
             "median_held_time": 52413.5,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
+            "avg_review_iterations": 1.33,
+            "avg_completion_time": 47692,
             "tasks_measured": 4,
             "on_tasks": 326677,
             "no_task": 177499
+          },
+          {
+            "agent_persona": "mcp-developer",
+            "model_provider": "openai/codex",
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "project_name": "axon",
+            "tasks_completed": 6,
+            "reviewed_completed_tasks": 5,
+            "first_pass_tasks": 5,
+            "first_pass_rate_pct": 100,
+            "rework_rounds": 0,
+            "rework_submissions": 2,
+            "median_held_time": 68303.5,
+            "avg_review_iterations": 1,
+            "avg_completion_time": 65652,
+            "tasks_measured": 9,
+            "on_tasks": 393573,
+            "no_task": 39179
           },
           {
             "agent_persona": "sccm-engineer",
@@ -2732,8 +2887,8 @@
             "rework_rounds": 1,
             "rework_submissions": 1,
             "median_held_time": 19996,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
+            "avg_review_iterations": 1.11,
+            "avg_completion_time": 35904,
             "tasks_measured": 13,
             "on_tasks": 640740,
             "no_task": 254055
@@ -2750,8 +2905,8 @@
             "rework_rounds": 0,
             "rework_submissions": 0,
             "median_held_time": 66207,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
+            "avg_review_iterations": 1,
+            "avg_completion_time": 57074,
             "tasks_measured": 6,
             "on_tasks": 246617,
             "no_task": 171193
@@ -2768,8 +2923,8 @@
             "rework_rounds": 1,
             "rework_submissions": 1,
             "median_held_time": 22823,
-            "avg_review_iterations": null,
-            "avg_completion_time": null,
+            "avg_review_iterations": 1.09,
+            "avg_completion_time": 37287,
             "tasks_measured": 16,
             "on_tasks": 524641,
             "no_task": 647432
@@ -2820,8 +2975,8 @@
                 "rework_rounds": 1,
                 "rework_submissions": 1,
                 "median_held_time": 24726,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
+                "avg_review_iterations": 1.1,
+                "avg_completion_time": 34836,
                 "tasks_measured": 10,
                 "on_tasks": 256793,
                 "no_task": 541125
@@ -2843,24 +2998,6 @@
             "service_version": null,
             "items": [
               {
-                "agent_persona": "mcp-developer",
-                "model_provider": "openai/codex",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "project_name": "axon",
-                "tasks_completed": 6,
-                "reviewed_completed_tasks": 5,
-                "first_pass_tasks": 5,
-                "first_pass_rate_pct": 100,
-                "rework_rounds": 0,
-                "rework_submissions": 2,
-                "median_held_time": 68303.5,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
-                "tasks_measured": 9,
-                "on_tasks": 393573,
-                "no_task": 39179
-              },
-              {
                 "agent_persona": "axon-maestro",
                 "model_provider": "anthropic/claude",
                 "project_path": "/srv/fleet/cortex-mcp/axon",
@@ -2872,11 +3009,29 @@
                 "rework_rounds": 1,
                 "rework_submissions": 1,
                 "median_held_time": 52413.5,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
+                "avg_review_iterations": 1.33,
+                "avg_completion_time": 47692,
                 "tasks_measured": 4,
                 "on_tasks": 326677,
                 "no_task": 177499
+              },
+              {
+                "agent_persona": "mcp-developer",
+                "model_provider": "openai/codex",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "project_name": "axon",
+                "tasks_completed": 6,
+                "reviewed_completed_tasks": 5,
+                "first_pass_tasks": 5,
+                "first_pass_rate_pct": 100,
+                "rework_rounds": 0,
+                "rework_submissions": 2,
+                "median_held_time": 68303.5,
+                "avg_review_iterations": 1,
+                "avg_completion_time": 65652,
+                "tasks_measured": 9,
+                "on_tasks": 393573,
+                "no_task": 39179
               }
             ],
             "returned": 2,
@@ -2906,8 +3061,8 @@
                 "rework_rounds": 1,
                 "rework_submissions": 1,
                 "median_held_time": 19996,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
+                "avg_review_iterations": 1.11,
+                "avg_completion_time": 35904,
                 "tasks_measured": 13,
                 "on_tasks": 640740,
                 "no_task": 254055
@@ -2924,8 +3079,8 @@
                 "rework_rounds": 0,
                 "rework_submissions": 0,
                 "median_held_time": 66207,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
+                "avg_review_iterations": 1,
+                "avg_completion_time": 57074,
                 "tasks_measured": 6,
                 "on_tasks": 246617,
                 "no_task": 171193
@@ -2958,8 +3113,8 @@
                 "rework_rounds": 1,
                 "rework_submissions": 1,
                 "median_held_time": 22823,
-                "avg_review_iterations": null,
-                "avg_completion_time": null,
+                "avg_review_iterations": 1.09,
+                "avg_completion_time": 37287,
                 "tasks_measured": 16,
                 "on_tasks": 524641,
                 "no_task": 647432
@@ -3263,38 +3418,12 @@
                 "agent_id": "myelindrite-synapse-advisor-i1-claude",
                 "tasks_worked": 10,
                 "tasks_resolved": 10,
-                "tasks_reviewed": 0,
+                "tasks_reviewed": 10,
                 "work_submissions": 11,
-                "rework_submissions": null,
+                "rework_submissions": 1,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 256793,
-                "active_work_seconds": null
-              }
-            ],
-            "returned": 1,
-            "available": 1,
-            "complete": true,
-            "continuation": null
-          }
-        },
-        "axon-mcp-developer-i1-codex": {
-          "query": {
-            "agent_id": "axon-mcp-developer-i1-codex"
-          },
-          "response": {
-            "ok": true,
-            "service_version": null,
-            "items": [
-              {
-                "agent_id": "axon-mcp-developer-i1-codex",
-                "tasks_worked": 9,
-                "tasks_resolved": 6,
-                "tasks_reviewed": 0,
-                "work_submissions": 14,
-                "rework_submissions": null,
-                "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": 393573,
-                "active_work_seconds": null
+                "active_work_seconds": 348357
               }
             ],
             "returned": 1,
@@ -3315,12 +3444,38 @@
                 "agent_id": "axon-axon-maestro-i1-claude",
                 "tasks_worked": 5,
                 "tasks_resolved": 4,
-                "tasks_reviewed": 0,
+                "tasks_reviewed": 3,
                 "work_submissions": 16,
-                "rework_submissions": null,
+                "rework_submissions": 1,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 326677,
-                "active_work_seconds": null
+                "active_work_seconds": 190769
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null
+          }
+        },
+        "axon-mcp-developer-i1-codex": {
+          "query": {
+            "agent_id": "axon-mcp-developer-i1-codex"
+          },
+          "response": {
+            "ok": true,
+            "service_version": null,
+            "items": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "tasks_worked": 9,
+                "tasks_resolved": 6,
+                "tasks_reviewed": 6,
+                "work_submissions": 14,
+                "rework_submissions": 2,
+                "assigned_total_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 393573,
+                "active_work_seconds": 393910
               }
             ],
             "returned": 1,
@@ -3341,12 +3496,12 @@
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
                 "tasks_worked": 12,
                 "tasks_resolved": 9,
-                "tasks_reviewed": 0,
+                "tasks_reviewed": 9,
                 "work_submissions": 20,
-                "rework_submissions": null,
+                "rework_submissions": 1,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 640740,
-                "active_work_seconds": null
+                "active_work_seconds": 323140
               }
             ],
             "returned": 1,
@@ -3367,12 +3522,12 @@
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
                 "tasks_worked": 6,
                 "tasks_resolved": 5,
-                "tasks_reviewed": 0,
+                "tasks_reviewed": 5,
                 "work_submissions": 11,
-                "rework_submissions": null,
+                "rework_submissions": 0,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 246617,
-                "active_work_seconds": null
+                "active_work_seconds": 285369
               }
             ],
             "returned": 1,
@@ -3393,12 +3548,12 @@
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
                 "tasks_worked": 16,
                 "tasks_resolved": 12,
-                "tasks_reviewed": 0,
+                "tasks_reviewed": 11,
                 "work_submissions": 31,
-                "rework_submissions": null,
+                "rework_submissions": 1,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 524641,
-                "active_work_seconds": null
+                "active_work_seconds": 447448
               }
             ],
             "returned": 1,
@@ -3421,7 +3576,7 @@
                 "tasks_resolved": 0,
                 "tasks_reviewed": 0,
                 "work_submissions": 1,
-                "rework_submissions": null,
+                "rework_submissions": 0,
                 "assigned_total_tokens_observed_sum": null,
                 "assigned_output_tokens_observed_sum": 56448,
                 "active_work_seconds": null
@@ -3581,10 +3736,10 @@
             "output_tokens_on_tasks": 524641,
             "output_tokens_no_task": 647432,
             "output_tokens_per_resolved_task": 43720,
-            "first_pass_band": null,
+            "first_pass_band": "ok",
             "median_held_time_resolved": 22823,
             "no_task_output_pct": 55,
-            "no_task_band": null,
+            "no_task_band": "critical",
             "rework_submissions": 1,
             "output_per_task_pct_of_max": 54
           },
@@ -3598,10 +3753,10 @@
             "output_tokens_on_tasks": 256793,
             "output_tokens_no_task": 541125,
             "output_tokens_per_resolved_task": 25679,
-            "first_pass_band": null,
+            "first_pass_band": "ok",
             "median_held_time_resolved": 24726,
             "no_task_output_pct": 68,
-            "no_task_band": null,
+            "no_task_band": "critical",
             "rework_submissions": 1,
             "output_per_task_pct_of_max": 31
           },
@@ -3615,10 +3770,10 @@
             "output_tokens_on_tasks": 640740,
             "output_tokens_no_task": 254055,
             "output_tokens_per_resolved_task": 71193,
-            "first_pass_band": null,
+            "first_pass_band": "ok",
             "median_held_time_resolved": 19996,
             "no_task_output_pct": 28,
-            "no_task_band": null,
+            "no_task_band": "warning",
             "rework_submissions": 1,
             "output_per_task_pct_of_max": 87
           },
@@ -3632,10 +3787,10 @@
             "output_tokens_on_tasks": 393573,
             "output_tokens_no_task": 39179,
             "output_tokens_per_resolved_task": 65596,
-            "first_pass_band": null,
+            "first_pass_band": "ok",
             "median_held_time_resolved": 68303.5,
             "no_task_output_pct": 9,
-            "no_task_band": null,
+            "no_task_band": "ok",
             "rework_submissions": 2,
             "output_per_task_pct_of_max": 80
           },
@@ -3649,10 +3804,10 @@
             "output_tokens_on_tasks": 246617,
             "output_tokens_no_task": 171193,
             "output_tokens_per_resolved_task": 49323,
-            "first_pass_band": null,
+            "first_pass_band": "ok",
             "median_held_time_resolved": 66207,
             "no_task_output_pct": 41,
-            "no_task_band": null,
+            "no_task_band": "warning",
             "rework_submissions": 0,
             "output_per_task_pct_of_max": 60
           },
@@ -3666,10 +3821,10 @@
             "output_tokens_on_tasks": 326677,
             "output_tokens_no_task": 177499,
             "output_tokens_per_resolved_task": 81669,
-            "first_pass_band": null,
+            "first_pass_band": "warning",
             "median_held_time_resolved": 52413.5,
             "no_task_output_pct": 35,
-            "no_task_band": null,
+            "no_task_band": "warning",
             "rework_submissions": 1,
             "output_per_task_pct_of_max": 100
           },
@@ -3686,7 +3841,7 @@
             "first_pass_band": null,
             "median_held_time_resolved": null,
             "no_task_output_pct": 9,
-            "no_task_band": null,
+            "no_task_band": "ok",
             "rework_submissions": 0,
             "output_per_task_pct_of_max": null
           }
@@ -3711,6 +3866,7 @@
             "output_tokens_no_task": 1836037,
             "output_tokens_per_resolved_task": 53163,
             "no_task_output_pct": 43,
+            "no_task_band": "warning",
             "segments_waiting": 0
           }
         ],

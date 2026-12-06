@@ -174,9 +174,9 @@
       },
       "response": {
         "ok": true,
-        "server_time": "2026-12-01 08:58:12",
+        "server_time": "2026-12-03 07:15:00",
         "projects": 4,
-        "agents": null,
+        "agents": 5,
         "tasks": 66,
         "thread_messages": 321,
         "health_status": {
@@ -194,9 +194,9 @@
           },
           "response": {
             "ok": true,
-            "server_time": "2026-12-01 08:58:12",
+            "server_time": "2026-12-03 07:15:00",
             "projects": 4,
-            "agents": null,
+            "agents": 5,
             "tasks": 66,
             "thread_messages": 321,
             "health_status": {
@@ -214,9 +214,9 @@
           },
           "response": {
             "ok": true,
-            "server_time": "2026-12-01 08:58:12",
+            "server_time": "2026-12-03 07:15:00",
             "projects": 4,
-            "agents": null,
+            "agents": 5,
             "tasks": 66,
             "thread_messages": 321,
             "health_status": {
@@ -234,9 +234,9 @@
           },
           "response": {
             "ok": true,
-            "server_time": "2026-12-01 08:58:12",
+            "server_time": "2026-12-03 07:15:00",
             "projects": 4,
-            "agents": null,
+            "agents": 5,
             "tasks": 66,
             "thread_messages": 321,
             "health_status": {
@@ -252,9 +252,9 @@
         "query": {},
         "response": {
           "ok": true,
-          "server_time": "2026-12-01 08:58:12",
+          "server_time": "2026-12-03 07:15:00",
           "projects": 4,
-          "agents": null,
+          "agents": 5,
           "tasks": 66,
           "thread_messages": 321,
           "health_status": {
@@ -326,24 +326,32 @@
       "response": {
         "ok": true,
         "total_seats": 1,
-        "working_seats": 0,
-        "idle_seats": null,
-        "stalled_seats": null,
+        "working_seats": 1,
+        "idle_seats": 0,
+        "stalled_seats": 0,
         "reviewing_seats": 0,
-        "documentation_seats": null,
-        "syncing_seats": null,
+        "documentation_seats": 0,
+        "syncing_seats": 0,
         "seats": [],
-        "as_of": "2026-12-01 08:58:12",
+        "as_of": "2026-12-03 07:15:00",
         "buckets": {
-          "idle": {
-            "count": 0,
-            "seats": []
-          },
-          "sync": {
-            "count": 0,
-            "seats": []
-          },
           "total": {
+            "count": 1,
+            "seats": [
+              "myelindrite-synapse-advisor-i1-claude"
+            ]
+          },
+          "working": {
+            "count": 1,
+            "seats": [
+              "myelindrite-synapse-advisor-i1-claude"
+            ]
+          },
+          "reviewing": {
+            "count": 0,
+            "seats": []
+          },
+          "idle": {
             "count": 0,
             "seats": []
           },
@@ -351,32 +359,46 @@
             "count": 0,
             "seats": []
           },
-          "unknown": {
-            "count": 0,
-            "seats": []
-          },
-          "working": {
-            "count": 0,
-            "seats": []
-          },
-          "reviewing": {
-            "count": 0,
-            "seats": []
-          },
           "documentation": {
+            "count": 0,
+            "seats": []
+          },
+          "sync": {
+            "count": 0,
+            "seats": []
+          },
+          "unknown": {
             "count": 0,
             "seats": []
           }
         },
-        "unknown_seats": null,
+        "unknown_seats": 0,
         "terminal_inventory": {
-          "sessions": [],
-          "sample_id": null,
-          "sampled_at": null,
-          "inventory_fresh": null,
-          "excluded_session_count": null,
-          "terminal_session_count": null,
-          "registered_session_count": null
+          "sampled_at": "2026-12-03 07:15:00",
+          "inventory_fresh": true,
+          "terminal_session_count": 1,
+          "registered_session_count": 1,
+          "excluded_session_count": 0,
+          "sessions": [
+            {
+              "agent_id": "myelindrite-synapse-advisor-i1-claude",
+              "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+              "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 39.351154,
+              "terminal_movement_age_display": "39s ago",
+              "terminal_frame_samples": null,
+              "tool_activity_state": "fresh",
+              "tool_activity_label": "Recent tool use",
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 0,
+              "tool_activity_age_display": "0s ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
+            }
+          ]
         },
         "service_version": null
       },
@@ -388,13 +410,13 @@
           },
           "response": {
             "ok": true,
-            "total_seats": 2,
+            "total_seats": 1,
             "working_seats": 0,
-            "idle_seats": null,
-            "stalled_seats": null,
+            "idle_seats": 0,
+            "stalled_seats": 0,
             "reviewing_seats": 1,
-            "documentation_seats": null,
-            "syncing_seats": null,
+            "documentation_seats": 0,
+            "syncing_seats": 0,
             "seats": [
               {
                 "agent_id": "axon-mcp-developer-i1-codex",
@@ -405,17 +427,25 @@
                 "display_name": "axon-mcp-developer-i1-codex"
               }
             ],
-            "as_of": "2026-12-01 08:58:12",
+            "as_of": "2026-12-03 07:15:00",
             "buckets": {
-              "idle": {
-                "count": 0,
-                "seats": []
-              },
-              "sync": {
-                "count": 0,
-                "seats": []
-              },
               "total": {
+                "count": 1,
+                "seats": [
+                  "axon-mcp-developer-i1-codex"
+                ]
+              },
+              "working": {
+                "count": 0,
+                "seats": []
+              },
+              "reviewing": {
+                "count": 1,
+                "seats": [
+                  "axon-mcp-developer-i1-codex"
+                ]
+              },
+              "idle": {
                 "count": 0,
                 "seats": []
               },
@@ -423,32 +453,65 @@
                 "count": 0,
                 "seats": []
               },
-              "unknown": {
-                "count": 0,
-                "seats": []
-              },
-              "working": {
-                "count": 0,
-                "seats": []
-              },
-              "reviewing": {
-                "count": 0,
-                "seats": []
-              },
               "documentation": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
                 "count": 0,
                 "seats": []
               }
             },
-            "unknown_seats": null,
+            "unknown_seats": 0,
             "terminal_inventory": {
-              "sessions": [],
-              "sample_id": null,
-              "sampled_at": null,
-              "inventory_fresh": null,
-              "excluded_session_count": null,
-              "terminal_session_count": null,
-              "registered_session_count": null
+              "sampled_at": "2026-12-03 07:15:00",
+              "inventory_fresh": true,
+              "terminal_session_count": 1,
+              "registered_session_count": 1,
+              "excluded_session_count": 1,
+              "sessions": [
+                {
+                  "agent_id": "axon-axon-maestro-i1-claude",
+                  "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "exclusion_reason": "stood_down",
+                  "terminal_movement_state": "stale",
+                  "terminal_movement_label": "Unchanged",
+                  "terminal_movement_value_state": "neutral",
+                  "terminal_movement_age_seconds": 1180,
+                  "terminal_movement_age_display": "20m ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "stale",
+                  "tool_activity_label": "No recent calls",
+                  "tool_activity_value_state": "quiet",
+                  "tool_activity_age_seconds": 1229,
+                  "tool_activity_age_display": "20m ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "post_to_thread"
+                },
+                {
+                  "agent_id": "axon-mcp-developer-i1-codex",
+                  "tmux_session": "demo-axon-mcp-developer-i1-codex",
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "terminal_movement_state": "fresh",
+                  "terminal_movement_label": "Moving",
+                  "terminal_movement_value_state": "good",
+                  "terminal_movement_age_seconds": 8.360903,
+                  "terminal_movement_age_display": "8s ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "fresh",
+                  "tool_activity_label": "Recent tool use",
+                  "tool_activity_value_state": "good",
+                  "tool_activity_age_seconds": 376,
+                  "tool_activity_age_display": "6m ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "record_task_work"
+                }
+              ]
             },
             "service_version": null
           }
@@ -460,13 +523,13 @@
           },
           "response": {
             "ok": true,
-            "total_seats": 2,
+            "total_seats": 1,
             "working_seats": 1,
-            "idle_seats": null,
-            "stalled_seats": null,
+            "idle_seats": 0,
+            "stalled_seats": 0,
             "reviewing_seats": 0,
-            "documentation_seats": null,
-            "syncing_seats": null,
+            "documentation_seats": 0,
+            "syncing_seats": 0,
             "seats": [
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -477,17 +540,25 @@
                 "display_name": "office-2026-sccm-engineer-i1-codex"
               }
             ],
-            "as_of": "2026-12-01 08:58:12",
+            "as_of": "2026-12-03 07:15:00",
             "buckets": {
-              "idle": {
-                "count": 0,
-                "seats": []
-              },
-              "sync": {
-                "count": 0,
-                "seats": []
-              },
               "total": {
+                "count": 1,
+                "seats": [
+                  "office-2026-sccm-engineer-i1-codex"
+                ]
+              },
+              "working": {
+                "count": 1,
+                "seats": [
+                  "office-2026-sccm-engineer-i1-codex"
+                ]
+              },
+              "reviewing": {
+                "count": 0,
+                "seats": []
+              },
+              "idle": {
                 "count": 0,
                 "seats": []
               },
@@ -495,32 +566,65 @@
                 "count": 0,
                 "seats": []
               },
-              "unknown": {
-                "count": 0,
-                "seats": []
-              },
-              "working": {
-                "count": 0,
-                "seats": []
-              },
-              "reviewing": {
-                "count": 0,
-                "seats": []
-              },
               "documentation": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
                 "count": 0,
                 "seats": []
               }
             },
-            "unknown_seats": null,
+            "unknown_seats": 0,
             "terminal_inventory": {
-              "sessions": [],
-              "sample_id": null,
-              "sampled_at": null,
-              "inventory_fresh": null,
-              "excluded_session_count": null,
-              "terminal_session_count": null,
-              "registered_session_count": null
+              "sampled_at": "2026-12-03 07:15:00",
+              "inventory_fresh": true,
+              "terminal_session_count": 1,
+              "registered_session_count": 1,
+              "excluded_session_count": 1,
+              "sessions": [
+                {
+                  "agent_id": "office-2026-sccm-engineer-i1-codex",
+                  "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "terminal_movement_state": "fresh",
+                  "terminal_movement_label": "Moving",
+                  "terminal_movement_value_state": "good",
+                  "terminal_movement_age_seconds": 54.994261,
+                  "terminal_movement_age_display": "55s ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "fresh",
+                  "tool_activity_label": "Recent tool use",
+                  "tool_activity_value_state": "good",
+                  "tool_activity_age_seconds": 85,
+                  "tool_activity_age_display": "1m ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "record_task_work"
+                },
+                {
+                  "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                  "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "exclusion_reason": "stood_down",
+                  "terminal_movement_state": "stale",
+                  "terminal_movement_label": "Unchanged",
+                  "terminal_movement_value_state": "neutral",
+                  "terminal_movement_age_seconds": 11206,
+                  "terminal_movement_age_display": "3h 7m ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "stale",
+                  "tool_activity_label": "No recent calls",
+                  "tool_activity_value_state": "quiet",
+                  "tool_activity_age_seconds": 11502,
+                  "tool_activity_age_display": "3h 12m ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "post_to_thread"
+                }
+              ]
             },
             "service_version": null
           }
@@ -533,12 +637,12 @@
           "response": {
             "ok": true,
             "total_seats": 2,
-            "working_seats": 2,
-            "idle_seats": null,
-            "stalled_seats": null,
-            "reviewing_seats": 0,
-            "documentation_seats": null,
-            "syncing_seats": null,
+            "working_seats": 1,
+            "idle_seats": 0,
+            "stalled_seats": 0,
+            "reviewing_seats": 1,
+            "documentation_seats": 0,
+            "syncing_seats": 0,
             "seats": [
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -557,17 +661,28 @@
                 "display_name": "threat-analysis-security-engineer-i1-gemini"
               }
             ],
-            "as_of": "2026-12-01 08:58:12",
+            "as_of": "2026-12-03 07:15:00",
             "buckets": {
-              "idle": {
-                "count": 0,
-                "seats": []
-              },
-              "sync": {
-                "count": 0,
-                "seats": []
-              },
               "total": {
+                "count": 2,
+                "seats": [
+                  "threat-analysis-security-engineer-i1-gemini",
+                  "threat-analysis-api-engineer-i1-grok"
+                ]
+              },
+              "working": {
+                "count": 1,
+                "seats": [
+                  "threat-analysis-api-engineer-i1-grok"
+                ]
+              },
+              "reviewing": {
+                "count": 1,
+                "seats": [
+                  "threat-analysis-security-engineer-i1-gemini"
+                ]
+              },
+              "idle": {
                 "count": 0,
                 "seats": []
               },
@@ -575,32 +690,64 @@
                 "count": 0,
                 "seats": []
               },
-              "unknown": {
-                "count": 0,
-                "seats": []
-              },
-              "working": {
-                "count": 0,
-                "seats": []
-              },
-              "reviewing": {
-                "count": 0,
-                "seats": []
-              },
               "documentation": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
                 "count": 0,
                 "seats": []
               }
             },
-            "unknown_seats": null,
+            "unknown_seats": 0,
             "terminal_inventory": {
-              "sessions": [],
-              "sample_id": null,
-              "sampled_at": null,
-              "inventory_fresh": null,
-              "excluded_session_count": null,
-              "terminal_session_count": null,
-              "registered_session_count": null
+              "sampled_at": "2026-12-03 07:15:00",
+              "inventory_fresh": true,
+              "terminal_session_count": 2,
+              "registered_session_count": 2,
+              "excluded_session_count": 0,
+              "sessions": [
+                {
+                  "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                  "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "terminal_movement_state": "fresh",
+                  "terminal_movement_label": "Moving",
+                  "terminal_movement_value_state": "good",
+                  "terminal_movement_age_seconds": 54.994261,
+                  "terminal_movement_age_display": "55s ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "fresh",
+                  "tool_activity_label": "Recent tool use",
+                  "tool_activity_value_state": "good",
+                  "tool_activity_age_seconds": 701,
+                  "tool_activity_age_display": "12m ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "post_to_thread"
+                },
+                {
+                  "agent_id": "threat-analysis-api-engineer-i1-grok",
+                  "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "terminal_movement_state": "fresh",
+                  "terminal_movement_label": "Moving",
+                  "terminal_movement_value_state": "good",
+                  "terminal_movement_age_seconds": 39.351154,
+                  "terminal_movement_age_display": "39s ago",
+                  "terminal_frame_samples": null,
+                  "tool_activity_state": "fresh",
+                  "tool_activity_label": "Recent tool use",
+                  "tool_activity_value_state": "good",
+                  "tool_activity_age_seconds": 0,
+                  "tool_activity_age_display": "0s ago",
+                  "tool_call_samples": null,
+                  "tool_last_name": "record_task_work"
+                }
+              ]
             },
             "service_version": null
           }
@@ -610,13 +757,13 @@
         "query": {},
         "response": {
           "ok": true,
-          "total_seats": 7,
+          "total_seats": 5,
           "working_seats": 3,
-          "idle_seats": null,
-          "stalled_seats": null,
-          "reviewing_seats": 1,
-          "documentation_seats": null,
-          "syncing_seats": null,
+          "idle_seats": 0,
+          "stalled_seats": 0,
+          "reviewing_seats": 2,
+          "documentation_seats": 0,
+          "syncing_seats": 0,
           "seats": [
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -651,17 +798,34 @@
               "display_name": "threat-analysis-security-engineer-i1-gemini"
             }
           ],
-          "as_of": "2026-12-01 08:58:12",
+          "as_of": "2026-12-03 07:15:00",
           "buckets": {
-            "idle": {
-              "count": 0,
-              "seats": []
-            },
-            "sync": {
-              "count": 0,
-              "seats": []
-            },
             "total": {
+              "count": 5,
+              "seats": [
+                "myelindrite-synapse-advisor-i1-claude",
+                "axon-mcp-developer-i1-codex",
+                "office-2026-sccm-engineer-i1-codex",
+                "threat-analysis-security-engineer-i1-gemini",
+                "threat-analysis-api-engineer-i1-grok"
+              ]
+            },
+            "working": {
+              "count": 3,
+              "seats": [
+                "myelindrite-synapse-advisor-i1-claude",
+                "office-2026-sccm-engineer-i1-codex",
+                "threat-analysis-api-engineer-i1-grok"
+              ]
+            },
+            "reviewing": {
+              "count": 2,
+              "seats": [
+                "axon-mcp-developer-i1-codex",
+                "threat-analysis-security-engineer-i1-gemini"
+              ]
+            },
+            "idle": {
               "count": 0,
               "seats": []
             },
@@ -669,32 +833,156 @@
               "count": 0,
               "seats": []
             },
-            "unknown": {
-              "count": 0,
-              "seats": []
-            },
-            "working": {
-              "count": 0,
-              "seats": []
-            },
-            "reviewing": {
-              "count": 0,
-              "seats": []
-            },
             "documentation": {
+              "count": 0,
+              "seats": []
+            },
+            "sync": {
+              "count": 0,
+              "seats": []
+            },
+            "unknown": {
               "count": 0,
               "seats": []
             }
           },
-          "unknown_seats": null,
+          "unknown_seats": 0,
           "terminal_inventory": {
-            "sessions": [],
-            "sample_id": null,
-            "sampled_at": null,
-            "inventory_fresh": null,
-            "excluded_session_count": null,
-            "terminal_session_count": null,
-            "registered_session_count": null
+            "sampled_at": "2026-12-03 07:15:00",
+            "inventory_fresh": true,
+            "terminal_session_count": 5,
+            "registered_session_count": 5,
+            "excluded_session_count": 2,
+            "sessions": [
+              {
+                "agent_id": "myelindrite-synapse-advisor-i1-claude",
+                "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+                "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 39.351154,
+                "terminal_movement_age_display": "39s ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 0,
+                "tool_activity_age_display": "0s ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "exclusion_reason": "stood_down",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 1180,
+                "terminal_movement_age_display": "20m ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 1229,
+                "tool_activity_age_display": "20m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "tmux_session": "demo-axon-mcp-developer-i1-codex",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 8.360903,
+                "terminal_movement_age_display": "8s ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 376,
+                "tool_activity_age_display": "6m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
+              },
+              {
+                "agent_id": "office-2026-sccm-engineer-i1-codex",
+                "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 85,
+                "tool_activity_age_display": "1m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
+              },
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "exclusion_reason": "stood_down",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 11206,
+                "terminal_movement_age_display": "3h 7m ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 11502,
+                "tool_activity_age_display": "3h 12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
+              {
+                "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 701,
+                "tool_activity_age_display": "12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
+              {
+                "agent_id": "threat-analysis-api-engineer-i1-grok",
+                "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 39.351154,
+                "terminal_movement_age_display": "39s ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "fresh",
+                "tool_activity_label": "Recent tool use",
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 0,
+                "tool_activity_age_display": "0s ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
+              }
+            ]
           },
           "service_version": null
         }
@@ -715,9 +1003,15 @@
             "terminal_movement_label": "Moving",
             "terminal_movement_value_state": "good",
             "terminal_movement_age_seconds": 39.351154,
+            "terminal_movement_age_display": "39s ago",
+            "terminal_frame_samples": null,
             "tool_activity_state": "fresh",
             "tool_activity_label": "Recent tool use",
-            "tool_activity_value_state": "good"
+            "tool_activity_value_state": "good",
+            "tool_activity_age_seconds": 0,
+            "tool_activity_age_display": "0s ago",
+            "tool_call_samples": null,
+            "tool_last_name": "post_to_thread"
           }
         ],
         "service_version": null
@@ -732,6 +1026,25 @@
             "ok": true,
             "items": [
               {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "exclusion_reason": "stood_down",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 1180,
+                "terminal_movement_age_display": "20m ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 1229,
+                "tool_activity_age_display": "20m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
+              {
                 "agent_id": "axon-mcp-developer-i1-codex",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
                 "project_path": "/srv/fleet/cortex-mcp/axon",
@@ -739,21 +1052,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 8.360903,
+                "terminal_movement_age_display": "8s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "terminal_movement_state": "stale",
-                "terminal_movement_label": "Unchanged",
-                "terminal_movement_value_state": "neutral",
-                "terminal_movement_age_seconds": 380.844021,
-                "tool_activity_state": "stale",
-                "tool_activity_label": "No recent calls",
-                "tool_activity_value_state": "quiet"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 376,
+                "tool_activity_age_display": "6m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               }
             ],
             "service_version": null
@@ -775,21 +1082,34 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 85,
+                "tool_activity_age_display": "1m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
                 "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
                 "project_path": "/srv/fleet/it-ops/office-2026",
+                "exclusion_reason": "stood_down",
                 "terminal_movement_state": "stale",
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
-                "terminal_movement_age_seconds": 5195.997677,
+                "terminal_movement_age_seconds": 11206,
+                "terminal_movement_age_display": "3h 7m ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "stale",
                 "tool_activity_label": "No recent calls",
-                "tool_activity_value_state": "quiet"
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 11502,
+                "tool_activity_age_display": "3h 12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
               }
             ],
             "service_version": null
@@ -811,9 +1131,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 701,
+                "tool_activity_age_display": "12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -823,9 +1149,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 39.351154,
+                "terminal_movement_age_display": "39s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 0,
+                "tool_activity_age_display": "0s ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               }
             ],
             "service_version": null
@@ -845,9 +1177,34 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
+              "terminal_movement_age_display": "39s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 0,
+              "tool_activity_age_display": "0s ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "tmux_session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "exclusion_reason": "stood_down",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 1180,
+              "terminal_movement_age_display": "20m ago",
+              "terminal_frame_samples": null,
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet",
+              "tool_activity_age_seconds": 1229,
+              "tool_activity_age_display": "20m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -857,21 +1214,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 8.360903,
+              "terminal_movement_age_display": "8s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
-            },
-            {
-              "agent_id": "axon-axon-maestro-i1-claude",
-              "tmux_session": "demo-axon-axon-maestro-i1-claude",
-              "project_path": "/srv/fleet/cortex-mcp/axon",
-              "terminal_movement_state": "stale",
-              "terminal_movement_label": "Unchanged",
-              "terminal_movement_value_state": "neutral",
-              "terminal_movement_age_seconds": 380.844021,
-              "tool_activity_state": "stale",
-              "tool_activity_label": "No recent calls",
-              "tool_activity_value_state": "quiet"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 376,
+              "tool_activity_age_display": "6m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -881,21 +1232,34 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
+              "terminal_movement_age_display": "55s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 85,
+              "tool_activity_age_display": "1m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             },
             {
               "agent_id": "office-2026-powershell-7-expert-i1-gemini",
               "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
               "project_path": "/srv/fleet/it-ops/office-2026",
+              "exclusion_reason": "stood_down",
               "terminal_movement_state": "stale",
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
-              "terminal_movement_age_seconds": 5195.997677,
+              "terminal_movement_age_seconds": 11206,
+              "terminal_movement_age_display": "3h 7m ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "stale",
               "tool_activity_label": "No recent calls",
-              "tool_activity_value_state": "quiet"
+              "tool_activity_value_state": "quiet",
+              "tool_activity_age_seconds": 11502,
+              "tool_activity_age_display": "3h 12m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -905,9 +1269,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
+              "terminal_movement_age_display": "55s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 701,
+              "tool_activity_age_display": "12m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -917,9 +1287,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
+              "terminal_movement_age_display": "39s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 0,
+              "tool_activity_age_display": "0s ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             }
           ],
           "service_version": null
@@ -990,11 +1366,11 @@
       "response": {
         "ok": true,
         "sample_id": null,
-        "sampled_at": null,
+        "sampled_at": "2026-12-03 07:15:00",
         "inventory_fresh": true,
-        "terminal_session_count": null,
-        "registered_session_count": null,
-        "excluded_session_count": null,
+        "terminal_session_count": 1,
+        "registered_session_count": 1,
+        "excluded_session_count": 0,
         "sessions": [
           {
             "agent_id": "myelindrite-synapse-advisor-i1-claude",
@@ -1004,9 +1380,15 @@
             "terminal_movement_label": "Moving",
             "terminal_movement_value_state": "good",
             "terminal_movement_age_seconds": 39.351154,
+            "terminal_movement_age_display": "39s ago",
+            "terminal_frame_samples": null,
             "tool_activity_state": "fresh",
             "tool_activity_label": "Recent tool use",
-            "tool_activity_value_state": "good"
+            "tool_activity_value_state": "good",
+            "tool_activity_age_seconds": 0,
+            "tool_activity_age_display": "0s ago",
+            "tool_call_samples": null,
+            "tool_last_name": "post_to_thread"
           }
         ],
         "service_version": null
@@ -1020,12 +1402,31 @@
           "response": {
             "ok": true,
             "sample_id": null,
-            "sampled_at": null,
+            "sampled_at": "2026-12-03 07:15:00",
             "inventory_fresh": true,
-            "terminal_session_count": null,
-            "registered_session_count": null,
-            "excluded_session_count": null,
+            "terminal_session_count": 1,
+            "registered_session_count": 1,
+            "excluded_session_count": 1,
             "sessions": [
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "exclusion_reason": "stood_down",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 1180,
+                "terminal_movement_age_display": "20m ago",
+                "terminal_frame_samples": null,
+                "tool_activity_state": "stale",
+                "tool_activity_label": "No recent calls",
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 1229,
+                "tool_activity_age_display": "20m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
+              },
               {
                 "agent_id": "axon-mcp-developer-i1-codex",
                 "tmux_session": "demo-axon-mcp-developer-i1-codex",
@@ -1034,21 +1435,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 8.360903,
+                "terminal_movement_age_display": "8s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "tmux_session": "demo-axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "terminal_movement_state": "stale",
-                "terminal_movement_label": "Unchanged",
-                "terminal_movement_value_state": "neutral",
-                "terminal_movement_age_seconds": 380.844021,
-                "tool_activity_state": "stale",
-                "tool_activity_label": "No recent calls",
-                "tool_activity_value_state": "quiet"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 376,
+                "tool_activity_age_display": "6m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               }
             ],
             "service_version": null
@@ -1062,11 +1457,11 @@
           "response": {
             "ok": true,
             "sample_id": null,
-            "sampled_at": null,
+            "sampled_at": "2026-12-03 07:15:00",
             "inventory_fresh": true,
-            "terminal_session_count": null,
-            "registered_session_count": null,
-            "excluded_session_count": null,
+            "terminal_session_count": 1,
+            "registered_session_count": 1,
+            "excluded_session_count": 1,
             "sessions": [
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -1076,21 +1471,34 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 85,
+                "tool_activity_age_display": "1m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
                 "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
                 "project_path": "/srv/fleet/it-ops/office-2026",
+                "exclusion_reason": "stood_down",
                 "terminal_movement_state": "stale",
                 "terminal_movement_label": "Unchanged",
                 "terminal_movement_value_state": "neutral",
-                "terminal_movement_age_seconds": 5195.997677,
+                "terminal_movement_age_seconds": 11206,
+                "terminal_movement_age_display": "3h 7m ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "stale",
                 "tool_activity_label": "No recent calls",
-                "tool_activity_value_state": "quiet"
+                "tool_activity_value_state": "quiet",
+                "tool_activity_age_seconds": 11502,
+                "tool_activity_age_display": "3h 12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
               }
             ],
             "service_version": null
@@ -1104,11 +1512,11 @@
           "response": {
             "ok": true,
             "sample_id": null,
-            "sampled_at": null,
+            "sampled_at": "2026-12-03 07:15:00",
             "inventory_fresh": true,
-            "terminal_session_count": null,
-            "registered_session_count": null,
-            "excluded_session_count": null,
+            "terminal_session_count": 2,
+            "registered_session_count": 2,
+            "excluded_session_count": 0,
             "sessions": [
               {
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1118,9 +1526,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 54.994261,
+                "terminal_movement_age_display": "55s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 701,
+                "tool_activity_age_display": "12m ago",
+                "tool_call_samples": null,
+                "tool_last_name": "post_to_thread"
               },
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -1130,9 +1544,15 @@
                 "terminal_movement_label": "Moving",
                 "terminal_movement_value_state": "good",
                 "terminal_movement_age_seconds": 39.351154,
+                "terminal_movement_age_display": "39s ago",
+                "terminal_frame_samples": null,
                 "tool_activity_state": "fresh",
                 "tool_activity_label": "Recent tool use",
-                "tool_activity_value_state": "good"
+                "tool_activity_value_state": "good",
+                "tool_activity_age_seconds": 0,
+                "tool_activity_age_display": "0s ago",
+                "tool_call_samples": null,
+                "tool_last_name": "record_task_work"
               }
             ],
             "service_version": null
@@ -1144,11 +1564,11 @@
         "response": {
           "ok": true,
           "sample_id": null,
-          "sampled_at": null,
+          "sampled_at": "2026-12-03 07:15:00",
           "inventory_fresh": true,
-          "terminal_session_count": null,
-          "registered_session_count": null,
-          "excluded_session_count": null,
+          "terminal_session_count": 5,
+          "registered_session_count": 5,
+          "excluded_session_count": 2,
           "sessions": [
             {
               "agent_id": "myelindrite-synapse-advisor-i1-claude",
@@ -1158,9 +1578,34 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
+              "terminal_movement_age_display": "39s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 0,
+              "tool_activity_age_display": "0s ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "tmux_session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "exclusion_reason": "stood_down",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 1180,
+              "terminal_movement_age_display": "20m ago",
+              "terminal_frame_samples": null,
+              "tool_activity_state": "stale",
+              "tool_activity_label": "No recent calls",
+              "tool_activity_value_state": "quiet",
+              "tool_activity_age_seconds": 1229,
+              "tool_activity_age_display": "20m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -1170,21 +1615,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 8.360903,
+              "terminal_movement_age_display": "8s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
-            },
-            {
-              "agent_id": "axon-axon-maestro-i1-claude",
-              "tmux_session": "demo-axon-axon-maestro-i1-claude",
-              "project_path": "/srv/fleet/cortex-mcp/axon",
-              "terminal_movement_state": "stale",
-              "terminal_movement_label": "Unchanged",
-              "terminal_movement_value_state": "neutral",
-              "terminal_movement_age_seconds": 380.844021,
-              "tool_activity_state": "stale",
-              "tool_activity_label": "No recent calls",
-              "tool_activity_value_state": "quiet"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 376,
+              "tool_activity_age_display": "6m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -1194,21 +1633,34 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
+              "terminal_movement_age_display": "55s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 85,
+              "tool_activity_age_display": "1m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             },
             {
               "agent_id": "office-2026-powershell-7-expert-i1-gemini",
               "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
               "project_path": "/srv/fleet/it-ops/office-2026",
+              "exclusion_reason": "stood_down",
               "terminal_movement_state": "stale",
               "terminal_movement_label": "Unchanged",
               "terminal_movement_value_state": "neutral",
-              "terminal_movement_age_seconds": 5195.997677,
+              "terminal_movement_age_seconds": 11206,
+              "terminal_movement_age_display": "3h 7m ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "stale",
               "tool_activity_label": "No recent calls",
-              "tool_activity_value_state": "quiet"
+              "tool_activity_value_state": "quiet",
+              "tool_activity_age_seconds": 11502,
+              "tool_activity_age_display": "3h 12m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1218,9 +1670,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 54.994261,
+              "terminal_movement_age_display": "55s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 701,
+              "tool_activity_age_display": "12m ago",
+              "tool_call_samples": null,
+              "tool_last_name": "post_to_thread"
             },
             {
               "agent_id": "threat-analysis-api-engineer-i1-grok",
@@ -1230,9 +1688,15 @@
               "terminal_movement_label": "Moving",
               "terminal_movement_value_state": "good",
               "terminal_movement_age_seconds": 39.351154,
+              "terminal_movement_age_display": "39s ago",
+              "terminal_frame_samples": null,
               "tool_activity_state": "fresh",
               "tool_activity_label": "Recent tool use",
-              "tool_activity_value_state": "good"
+              "tool_activity_value_state": "good",
+              "tool_activity_age_seconds": 0,
+              "tool_activity_age_display": "0s ago",
+              "tool_call_samples": null,
+              "tool_last_name": "record_task_work"
             }
           ],
           "service_version": null
@@ -1257,7 +1721,7 @@
             "reading_age_seconds": 3,
             "reading_stale_seconds": 45,
             "activity": "working",
-            "state": "idle",
+            "state": "working",
             "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
             "context_used_pct": 83,
             "context_left_pct": null,
@@ -1266,8 +1730,8 @@
             "last_seen_at": "2026-12-03 07:15:00"
           }
         ],
-        "returned": 0,
-        "available": 0,
+        "returned": 1,
+        "available": 1,
         "complete": true,
         "service_version": null
       },
@@ -1281,6 +1745,25 @@
             "ok": true,
             "rows": [
               {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "harness": "claude_code",
+                "model_displayed": "Opus 5.5",
+                "effort_displayed": null,
+                "reading_status": "offline",
+                "reading_age_seconds": 1180,
+                "reading_stale_seconds": 45,
+                "activity": "offline",
+                "state": "offline",
+                "generation_hash": "demo-axon-axon-maestro-i1-claude",
+                "context_used_pct": 81,
+                "context_left_pct": null,
+                "context_window": "600k",
+                "used": "486k",
+                "last_seen_at": "2026-12-03 06:55:20"
+              },
+              {
                 "agent_id": "axon-mcp-developer-i1-codex",
                 "session": "demo-axon-mcp-developer-i1-codex",
                 "project_path": "/srv/fleet/cortex-mcp/axon",
@@ -1291,36 +1774,17 @@
                 "reading_age_seconds": 3,
                 "reading_stale_seconds": 45,
                 "activity": "reviewing",
-                "state": "idle",
+                "state": "reviewing",
                 "generation_hash": "demo-axon-mcp-developer-i1-codex",
                 "context_used_pct": null,
                 "context_left_pct": 60,
                 "context_window": "475K",
                 "used": null,
                 "last_seen_at": "2026-12-03 07:08:44"
-              },
-              {
-                "agent_id": "axon-axon-maestro-i1-claude",
-                "session": "demo-axon-axon-maestro-i1-claude",
-                "project_path": "/srv/fleet/cortex-mcp/axon",
-                "harness": "claude_code",
-                "model_displayed": "Opus 5.5",
-                "effort_displayed": null,
-                "reading_status": "read",
-                "reading_age_seconds": 3,
-                "reading_stale_seconds": 45,
-                "activity": "idle",
-                "state": "idle",
-                "generation_hash": "demo-axon-axon-maestro-i1-claude",
-                "context_used_pct": 81,
-                "context_left_pct": null,
-                "context_window": "600k",
-                "used": "486k",
-                "last_seen_at": "2026-12-03 06:54:31"
               }
             ],
-            "returned": 0,
-            "available": 0,
+            "returned": 2,
+            "available": 2,
             "complete": true,
             "service_version": null
           }
@@ -1344,7 +1808,7 @@
                 "reading_age_seconds": 3,
                 "reading_stale_seconds": 45,
                 "activity": "working",
-                "state": "idle",
+                "state": "working",
                 "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
                 "context_used_pct": null,
                 "context_left_pct": 48,
@@ -1359,21 +1823,21 @@
                 "harness": "gemini",
                 "model_displayed": "Gemini",
                 "effort_displayed": null,
-                "reading_status": "read",
-                "reading_age_seconds": 3,
+                "reading_status": "offline",
+                "reading_age_seconds": 11206,
                 "reading_stale_seconds": 45,
-                "activity": "idle",
-                "state": "idle",
+                "activity": "offline",
+                "state": "offline",
                 "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
                 "context_used_pct": 40,
                 "context_left_pct": null,
                 "context_window": "600k",
                 "used": "242k",
-                "last_seen_at": "2026-12-03 04:03:18"
+                "last_seen_at": "2026-12-03 04:08:14"
               }
             ],
-            "returned": 0,
-            "available": 0,
+            "returned": 2,
+            "available": 2,
             "complete": true,
             "service_version": null
           }
@@ -1397,7 +1861,7 @@
                 "reading_age_seconds": 3,
                 "reading_stale_seconds": 45,
                 "activity": "reviewing",
-                "state": "idle",
+                "state": "reviewing",
                 "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
                 "context_used_pct": 74,
                 "context_left_pct": null,
@@ -1416,7 +1880,7 @@
                 "reading_age_seconds": 3,
                 "reading_stale_seconds": 45,
                 "activity": "working",
-                "state": "idle",
+                "state": "working",
                 "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
                 "context_used_pct": 66,
                 "context_left_pct": null,
@@ -1425,8 +1889,8 @@
                 "last_seen_at": "2026-12-03 07:15:00"
               }
             ],
-            "returned": 0,
-            "available": 0,
+            "returned": 2,
+            "available": 2,
             "complete": true,
             "service_version": null
           }
@@ -1448,13 +1912,32 @@
               "reading_age_seconds": 3,
               "reading_stale_seconds": 45,
               "activity": "working",
-              "state": "idle",
+              "state": "working",
               "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
               "context_used_pct": 83,
               "context_left_pct": null,
               "context_window": "600k",
               "used": "496k",
               "last_seen_at": "2026-12-03 07:15:00"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "harness": "claude_code",
+              "model_displayed": "Opus 5.5",
+              "effort_displayed": null,
+              "reading_status": "offline",
+              "reading_age_seconds": 1180,
+              "reading_stale_seconds": 45,
+              "activity": "offline",
+              "state": "offline",
+              "generation_hash": "demo-axon-axon-maestro-i1-claude",
+              "context_used_pct": 81,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "486k",
+              "last_seen_at": "2026-12-03 06:55:20"
             },
             {
               "agent_id": "axon-mcp-developer-i1-codex",
@@ -1467,32 +1950,13 @@
               "reading_age_seconds": 3,
               "reading_stale_seconds": 45,
               "activity": "reviewing",
-              "state": "idle",
+              "state": "reviewing",
               "generation_hash": "demo-axon-mcp-developer-i1-codex",
               "context_used_pct": null,
               "context_left_pct": 60,
               "context_window": "475K",
               "used": null,
               "last_seen_at": "2026-12-03 07:08:44"
-            },
-            {
-              "agent_id": "axon-axon-maestro-i1-claude",
-              "session": "demo-axon-axon-maestro-i1-claude",
-              "project_path": "/srv/fleet/cortex-mcp/axon",
-              "harness": "claude_code",
-              "model_displayed": "Opus 5.5",
-              "effort_displayed": null,
-              "reading_status": "read",
-              "reading_age_seconds": 3,
-              "reading_stale_seconds": 45,
-              "activity": "idle",
-              "state": "idle",
-              "generation_hash": "demo-axon-axon-maestro-i1-claude",
-              "context_used_pct": 81,
-              "context_left_pct": null,
-              "context_window": "600k",
-              "used": "486k",
-              "last_seen_at": "2026-12-03 06:54:31"
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -1505,7 +1969,7 @@
               "reading_age_seconds": 3,
               "reading_stale_seconds": 45,
               "activity": "working",
-              "state": "idle",
+              "state": "working",
               "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
               "context_used_pct": null,
               "context_left_pct": 48,
@@ -1520,17 +1984,17 @@
               "harness": "gemini",
               "model_displayed": "Gemini",
               "effort_displayed": null,
-              "reading_status": "read",
-              "reading_age_seconds": 3,
+              "reading_status": "offline",
+              "reading_age_seconds": 11206,
               "reading_stale_seconds": 45,
-              "activity": "idle",
-              "state": "idle",
+              "activity": "offline",
+              "state": "offline",
               "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
               "context_used_pct": 40,
               "context_left_pct": null,
               "context_window": "600k",
               "used": "242k",
-              "last_seen_at": "2026-12-03 04:03:18"
+              "last_seen_at": "2026-12-03 04:08:14"
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1543,7 +2007,7 @@
               "reading_age_seconds": 3,
               "reading_stale_seconds": 45,
               "activity": "reviewing",
-              "state": "idle",
+              "state": "reviewing",
               "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
               "context_used_pct": 74,
               "context_left_pct": null,
@@ -1562,7 +2026,7 @@
               "reading_age_seconds": 3,
               "reading_stale_seconds": 45,
               "activity": "working",
-              "state": "idle",
+              "state": "working",
               "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
               "context_used_pct": 66,
               "context_left_pct": null,
@@ -1571,8 +2035,8 @@
               "last_seen_at": "2026-12-03 07:15:00"
             }
           ],
-          "returned": 0,
-          "available": 0,
+          "returned": 7,
+          "available": 7,
           "complete": true,
           "service_version": null
         }
@@ -1905,8 +2369,8 @@
         "done_24h": {
           "tasks": [],
           "task_count": 0,
-          "thread_count": null,
-          "threads_resolved": null
+          "thread_count": 51,
+          "threads_resolved": 3
         },
         "remaining": {
           "tasks": [
@@ -1955,7 +2419,7 @@
           "by_phase": null,
           "task_count": 1,
           "message_count": 52,
-          "messages_awaiting": null
+          "messages_awaiting": 3
         },
         "view_version": null,
         "service_version": null
@@ -2069,10 +2533,109 @@
               }
             ],
             "done_24h": {
-              "tasks": [],
-              "task_count": 0,
-              "thread_count": null,
-              "threads_resolved": null
+              "tasks": [
+                {
+                  "lane": "architecture",
+                  "title": "Design two-phase policy evaluation for Axon tool calls",
+                  "status": "resolved",
+                  "task_id": 3108,
+                  "owner_id": "axon-axon-maestro-i1-claude",
+                  "priority": 8,
+                  "milestone": "R1 · W2",
+                  "claimed_at": "2026-12-02 13:07:10",
+                  "created_at": "2026-12-01 08:43:05",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 14:33:18",
+                  "activity_at": "2026-12-02 14:33:18",
+                  "created_age": "1d ago",
+                  "description": "Brief for #3108. Axon today evaluates policy and writes the audit record in one synchronous pass inside `PolicyGate.check()`, so every tool call pays for the audit write. #3104 measured it over 24 hours and 418,212 calls: evaluation p95 1.9ms, audit write p95 29.6ms, whole gate p95 31.0ms, with the tail following fsync latency on the journal disk.\nDesign a split: phase 1 decides allow or deny in memory from the active policy lease; phase 2 appends the audit record off the hot path.\nNON-NEGOTIABLE CONSTRAINTS:\n1. A call must never be allowed on a policy the daemon has not finished loading and validating.\n2. The audit record for a mutation must be durable before the mutation is reported complete.\n3. When the journal cannot keep up, calls fail closed after a bounded wait; they never hang and never skip the audit.\nTARGET: gate p95 under 5ms at production load.\nDELIVERABLE: `docs/design/two-phase-policy.md` with the phase split, the reload sequence, the journal ring and flush rules, and a section listing the failure modes the tests must cover, each with expected behavior and metric. Open questions posted on the axon thread. axon-mcp-developer joins for the failure-mode tests under #3113 once the design is agreed.",
+                  "revision_id": 6028,
+                  "updated_age": "16h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-02 14:33:18",
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 1,
+                  "target_phase": null,
+                  "artifact_path": "docs/design/two-phase-policy.md",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "18h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-02 14:33:18",
+                  "last_activity_age": "16h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "platform",
+                    "model": "unavailable",
+                    "provider": "anthropic/claude",
+                    "specialty": "axon-maestro",
+                    "display_name": "axon-axon-maestro-i1-claude",
+                    "runtime_client": "claude",
+                    "canonical_agent_id": "axon-axon-maestro-i1-claude"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "performance",
+                  "title": "Measure PolicyGate latency split: evaluation vs audit write, 24h sample",
+                  "status": "resolved",
+                  "task_id": 3104,
+                  "owner_id": "axon-mcp-developer-i1-codex",
+                  "priority": 7,
+                  "milestone": "R0 · W2",
+                  "claimed_at": "2026-12-01 11:31:40",
+                  "created_at": "2026-12-01 08:41:12",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 12:31:52",
+                  "activity_at": "2026-12-02 12:31:52",
+                  "created_age": "1d ago",
+                  "description": "Measure the current PolicyGate before #3108 designs a new policy path, so the design is judged against numbers and not against a feeling that the gate is slow.\nSCOPE: measurement only, no behavior change. In `src/policy/gate.ts`, wrap the two halves of `PolicyGate.check()` in latency histograms: the in-memory evaluation half and the audit-write half. Add a counter of calls by decision (allow, deny, error).\nSAMPLE: deploy to the dev daemon, which carries the fleet's normal tool-call traffic, and sample 24 hours.\nREPORT on this task and the axon thread: p50, p95 and p99 for each half and for the whole `check()`, the call rate at peak, and the decision split. Attach the per-minute data.\nACCEPTANCE: (1) histograms and counter exported on the daemon metrics endpoint; (2) existing policy tests pass unchanged; (3) histogram overhead measured and under 0.1ms per call; (4) the 24h numbers posted, with the source of any tail named (disk, lock, GC) if one is visible.\nNot in scope: changing the gate, the journal or the policy format. #3108 owns the design once the numbers are in.",
+                  "revision_id": 6026,
+                  "updated_age": "18h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-02 12:31:52",
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "src/policy/gate.ts; src/metrics/policy.ts",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "1d ago",
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-02 12:31:52",
+                  "last_activity_age": "18h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "platform",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "mcp-developer",
+                    "display_name": "axon-mcp-developer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "axon-mcp-developer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                }
+              ],
+              "task_count": 2,
+              "thread_count": 76,
+              "threads_resolved": 1
             },
             "remaining": {
               "tasks": [
@@ -2260,7 +2823,7 @@
               "by_phase": null,
               "task_count": 4,
               "message_count": 79,
-              "messages_awaiting": null
+              "messages_awaiting": 2
             },
             "view_version": null,
             "service_version": null
@@ -2325,10 +2888,256 @@
               }
             ],
             "done_24h": {
-              "tasks": [],
-              "task_count": 0,
-              "thread_count": null,
-              "threads_resolved": null
+              "tasks": [
+                {
+                  "lane": "security",
+                  "title": "Block internet-origin macros in the Office 2026 package configuration",
+                  "status": "resolved",
+                  "task_id": 3148,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 9,
+                  "milestone": "R0 · W3 · V2",
+                  "claimed_at": "2026-12-03 01:49:58",
+                  "created_at": "2026-12-03 01:40:02",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 03:59:02",
+                  "activity_at": "2026-12-03 03:59:02",
+                  "created_age": "5h ago",
+                  "description": "Cross-project finding from threat-analysis #3140: WS-FIN-014 was infected by an emailed `.docm` whose `AutoOpen` macro ran after the user enabled content. As configured, the Office 2026 package would let a user enable macros in an internet-origin document.\nREQUIRED at minimum: block macros in files from the internet for Word, Excel and PowerPoint; VBA warnings 'disable without notification' for internet-origin files; no trusted locations on user-writable or network paths. Machine policy, not user hive.\nTEST MATERIAL: `samples/3140/Q4_Invoice_Adjustments.docm.zip` on the analysis share; treat it as live, isolated lab VMs only.\nDONE MEANS: the sample opened on a lab VM with the package installed shows no Enable Content button, and no process is started by WINWORD.EXE. The pilot hold (#3126) is unchanged by this task.",
+                  "revision_id": 6051,
+                  "updated_age": "3h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-03 03:59:02",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "src/Configure-OfficeSecurity.ps1; src/OfficeSecurity.Values.psd1; src/Deploy-Office2026.ps1",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "5h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 03:59:02",
+                  "last_activity_age": "3h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "distribution",
+                  "title": "Distribute Office 2026 content and validate (reduced scope after split)",
+                  "status": "resolved",
+                  "task_id": 3125,
+                  "owner_id": "office-2026-powershell-7-expert-i1-gemini",
+                  "priority": 7,
+                  "milestone": "R1 · W6 · V2",
+                  "claimed_at": "2026-12-02 18:12:40",
+                  "created_at": "2026-12-01 09:01:30",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 03:44:31",
+                  "activity_at": "2026-12-03 03:44:31",
+                  "created_age": "1d ago",
+                  "description": "R1, reduced scope after the 00:04 split. Synapse flagged a stall at 23:51 (1.18M tokens in 20 minutes, 0 file changes, 37 repeated status reads on 'All Branch DPs'). #3125 is reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, proving the client pulls from the branch and not the site server; (3) build a prestaged content file for DP-BR-04, DP-BR-09 and DP-BR-12 as a fallback. Then submit. The three DPs failing hash validation on `stream.x64.x-none.dat` (1.9 GB) during the 22:00-06:00 WAN rate limit move to #3147, owned by sccm-engineer, not before 06:00. No more waiting on retries.",
+                  "revision_id": 6038,
+                  "updated_age": "3h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-03 03:44:31",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 1,
+                  "target_phase": null,
+                  "artifact_path": "reports/3125-dp-validation.csv; prestage/Office2026-x64.pkg",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "13h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 03:44:31",
+                  "last_activity_age": "3h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "powershell-7-expert",
+                    "display_name": "office-2026-powershell-7-expert-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "office-2026-powershell-7-expert-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "deployment",
+                  "title": "Collections for Office 2026 required, uninstall and installed",
+                  "status": "resolved",
+                  "task_id": 3129,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 7,
+                  "milestone": "R0 · W1 · V1",
+                  "claimed_at": "2026-12-02 21:31:48",
+                  "created_at": "2026-12-01 09:03:00",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 02:33:10",
+                  "activity_at": "2026-12-03 02:33:10",
+                  "created_age": "1d ago",
+                  "description": "Three collections for the Office 2026 application, all limited to 'All Managed Workstations': 'Office 2026 - Required' (target of the eventual required deployment), 'Office 2026 - Uninstall' (target of the uninstall deployment; built with the same maintenance window and notification as the install, per #3121), and 'Office 2026 - Installed' (reporting and drift baseline, by the detection key).\nACCEPTANCE: membership rules evaluated and proven with a temporary test group that is removed afterwards; the 'Installed' query agrees with `Detect-Office2026.ps1`; evaluation schedules do not compete with the 02:00 patch window.",
+                  "revision_id": 6042,
+                  "updated_age": "4h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-03 02:33:10",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "sccm/Collections-Office2026.json",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "9h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 02:33:10",
+                  "last_activity_age": "4h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "packaging",
+                  "title": "Uninstall command for Office 2026 application",
+                  "status": "resolved",
+                  "task_id": 3121,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 8,
+                  "milestone": "R1 · W3 · V3",
+                  "claimed_at": "2026-12-02 16:48:11",
+                  "created_at": "2026-12-01 09:00:50",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 21:24:05",
+                  "activity_at": "2026-12-02 21:24:05",
+                  "created_age": "1d ago",
+                  "description": "R1 answers huginn's REWORK (review 2098). Cause: install and uninstall each carried their own exit-code mapping and the copies disagreed. Changes: (1) `Resolve-SetupExitCode` in `src/OfficeSetup.Common.ps1`, the single mapping (0 -> 0; 3010 and 1641 -> 3010; 17002, 17004 and 30088-xxxx -> 1618; anything else passed through), dot-sourced by `Deploy-Office2026.ps1`; the inline install mapping is deleted. (2) Uninstall returns 3010 when setup returns 3010 or 1641 and verification passes, so the deployment type records soft reboot. (3) Post-uninstall verification reads `HKLM:\\SOFTWARE\\Office\\ClickToRun\\Configuration` instead of WINWORD.EXE, which can remain until reboot. (4) Failure log line carries raw and mapped codes (huginn finding 2). Table-driven tests from powershell-7-expert guard the mapping.",
+                  "revision_id": 6036,
+                  "updated_age": "9h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-02 21:24:05",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 1,
+                  "target_phase": null,
+                  "artifact_path": "src/OfficeSetup.Common.ps1; src/Deploy-Office2026.ps1; tests/OfficeSetup.Common.Tests.ps1; tests/Deploy-Office2026.Tests.ps1",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "14h ago",
+                  "review_attempts": 2,
+                  "last_activity_at": "2026-12-02 21:24:05",
+                  "last_activity_age": "9h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "packaging",
+                  "title": "Detection method and install command for Office 2026 application",
+                  "status": "resolved",
+                  "task_id": 3120,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 8,
+                  "milestone": "R0 · W4 · V2",
+                  "claimed_at": "2026-12-01 16:25:30",
+                  "created_at": "2026-12-01 09:00:15",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 16:58:02",
+                  "activity_at": "2026-12-02 16:58:02",
+                  "created_age": "1d ago",
+                  "description": "Detection method and install command for the deployment type 'Office 2026 x64 - Script'.\nDETECTION: Click-to-Run has no product code; the version lives in `VersionToReport` under `HKLM:\\SOFTWARE\\Office\\ClickToRun\\Configuration`. The method must check platform x64, a version at or above the build pinned in #3118, and the presence of the main binary, and behave as the client expects of a detection script (stdout only when detected, exit 0 always).\nINSTALL: `Deploy-Office2026.ps1 -Mode Install` runs `setup.exe /configure Configuration-Office2026.xml` from the content root, waits for the install to actually finish, maps setup exit codes to what the client understands, and logs raw and mapped codes under `C:\\Windows\\Logs\\Office2026`.\nACCEPTANCE: Pester tests for detection; detection run as the client runs it (Windows PowerShell 5.1, SYSTEM, Bypass, 60s timeout); one end-to-end install through the client on a lab VM with detection true afterwards.",
+                  "revision_id": 6034,
+                  "updated_age": "14h ago",
+                  "age_severity": null,
+                  "completed_at": "2026-12-02 16:58:02",
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "src/Detect-Office2026.ps1; src/Deploy-Office2026.ps1; tests/Detect-Office2026.Tests.ps1",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "1d ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-02 16:58:02",
+                  "last_activity_age": "14h ago",
+                  "resolved_recently": true,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                }
+              ],
+              "task_count": 5,
+              "thread_count": 96,
+              "threads_resolved": 4
             },
             "remaining": {
               "tasks": [
@@ -2573,7 +3382,7 @@
               "by_phase": null,
               "task_count": 5,
               "message_count": 115,
-              "messages_awaiting": null
+              "messages_awaiting": 3
             },
             "view_version": null,
             "service_version": null
@@ -2789,35 +3598,35 @@
             "done_24h": {
               "tasks": [
                 {
-                  "lane": "runbook",
-                  "title": "Quarterly review of the network containment playbook",
+                  "lane": "incident",
+                  "title": "Mail search for the delivery attachment",
                   "status": "resolved",
-                  "task_id": 3097,
+                  "task_id": 3143,
                   "owner_id": "threat-analysis-security-engineer-i1-gemini",
-                  "priority": 4,
-                  "milestone": "R0 · W1 · V1",
-                  "claimed_at": "2026-11-30 10:31:00",
-                  "created_at": "2026-11-30 10:20:09",
+                  "priority": 8,
+                  "milestone": "R0 · W3",
+                  "claimed_at": "2026-12-03 04:13:01",
+                  "created_at": "2026-12-02 17:44:58",
                   "creator_id": "myelindrite-synapse-advisor-i1-claude",
-                  "updated_at": "2026-11-30 15:12:44",
-                  "activity_at": "2026-11-30 15:12:44",
-                  "created_age": "2d ago",
-                  "description": "Review the containment playbook: who may contain and release a host, what evidence is collected before any reimage, how file retrieval works under containment over the management channel, and how release is recorded on the ticket. Update for the automatic containment enabled in #3036.",
-                  "revision_id": 6023,
-                  "updated_age": "2d ago",
+                  "updated_at": "2026-12-03 05:04:55",
+                  "activity_at": "2026-12-03 05:04:55",
+                  "created_age": "13h ago",
+                  "description": "Split from #3140: search the mail system for the message that delivered the WS-FIN-014 payload, once the vector is known.\nFor each recipient found: check open and preview events in the mailbox audit log and the client telemetry on their machine; purge the message including recoverable items; then block the sender domain at the gateway. Results posted here and folded into the #3140 finding.\nSCHEDULING: needs its own Gemini session. Both Gemini slots are busy (security-engineer on #3140/#3141, powershell-7-expert on #3125). Queued rather than exceeding the two-Gemini cap; starts on the first Gemini slot that frees, as a second session of the security seat. The sweep does not depend on it, and the mail cannot spread anything further while it sits unopened.",
+                  "revision_id": 6046,
+                  "updated_age": "2h ago",
                   "age_severity": null,
-                  "completed_at": "2026-11-30 15:12:44",
+                  "completed_at": "2026-12-03 05:04:55",
                   "project_path": "/srv/fleet/it-ops/threat-analysis",
                   "revision_seq": 0,
                   "target_phase": null,
-                  "artifact_path": "runbooks/containment.md",
+                  "artifact_path": "findings/3143-mail-search.md",
                   "needs_operator": false,
                   "queue_position": null,
-                  "assignment_time": "2d ago",
-                  "review_attempts": 1,
-                  "last_activity_at": "2026-11-30 15:12:44",
-                  "last_activity_age": "2d ago",
-                  "resolved_recently": false,
+                  "assignment_time": "3h ago",
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-03 05:04:55",
+                  "last_activity_age": "2h ago",
+                  "resolved_recently": true,
                   "roadmap_milestone": null,
                   "stage_executor_id": null,
                   "age_severity_label": null,
@@ -2839,8 +3648,8 @@
                 }
               ],
               "task_count": 1,
-              "thread_count": null,
-              "threads_resolved": null
+              "thread_count": 75,
+              "threads_resolved": 2
             },
             "remaining": {
               "tasks": [
@@ -3095,7 +3904,7 @@
               "by_phase": null,
               "task_count": 5,
               "message_count": 75,
-              "messages_awaiting": null
+              "messages_awaiting": 8
             },
             "view_version": null,
             "service_version": null
@@ -3204,7 +4013,7 @@
             "decision_id": 41073,
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "author_id": "myelindrite-synapse-advisor-i1-claude",
-            "decision_text": "Fleet concurrency stays at most 2 Claude, 2 Codex and 2 Gemini seats live at once, across every project. Current allocation: Claude = advisor + axon-axon-maestro-i1-claude; Codex = axon-mcp-developer-i1-codex + office-2026-sccm-engineer-i1-codex; Gemini = office-2026-powershell-7-expert-i1-gemini + one slot free, reserved for threat-analysis if it is needed tonight. New work that needs a provider with no free slot is queued, not launched; it starts when a seat of that provider stands down, and I post when it does. No seat is launched outside this table, including short-lived helpers.",
+            "decision_text": "Fleet roster is 7 seats: 1 advisor plus 6 specialists (2 per team across axon, office-2026 and threat-analysis), capped by provider at 2 Claude, 2 Codex, 2 Gemini and 1 Grok live at once. Allocation: Claude = advisor + axon-axon-maestro-i1-claude; Codex = axon-mcp-developer-i1-codex + office-2026-sccm-engineer-i1-codex; Gemini = office-2026-powershell-7-expert-i1-gemini + one slot reserved for threat-analysis-security-engineer-i1-gemini; Grok = one slot reserved for threat-analysis-api-engineer-i1-grok (incident close-out and reporting). New work that needs a provider with no free slot is queued, not launched; it starts when a seat of that provider stands down, and I post when it does. No seat is launched outside this table, including short-lived helpers.",
             "rationale": null,
             "consequences": null,
             "source_message_id": 41073,
