@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1410] - Portal side panels and overview take the artwork's own light
+Portal side panels and overview take the artwork's own light
+
+The portal's side panels and the overview note no longer read as dashboard cards pasted over the scene (operator 96453). They now sit on the shared translucent panel surface so the doors and fog show through, with an edge and a soft glow that take the current door's light, Almendra type tinted the same way as the title, headings lit like the product name instead of a flat slate plate, and the Featured tag in the warm sodium tone instead of cyan. The overview is a panel in the same language rather than a cyan monospace box. The tour's story stops now open in the myelindrite thread, where their messages are.
+
 ## [2026.12.06.1409] - INDEX.md maps the Synapse demo fleet data generators (#4028)
 INDEX.md maps the Synapse demo fleet data generators (#4028)
 
