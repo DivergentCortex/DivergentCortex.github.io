@@ -142,22 +142,22 @@ export function Portal() {
       </div>
       {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
         <div className="portal__panel">
-          <Card className="portal__product-purpose" title={`What is ${current.display_name}?`} headingTreatment="elevated">
+          <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}>
             <p>{product.purpose}</p>
             <p>{product.fits}</p>
           </Card>
-          {product.scenarios && <Card className="portal__product-scenarios" title="Where it is used" headingTreatment="elevated">
+          {product.scenarios && <Card className="portal__product-scenarios" title="Where it is used">
             {product.scenarios.map(scenario => <p key={scenario.title}>
-              {scenario.featured && <RecessedWell tone="frost">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
+              {scenario.featured && <RecessedWell tone="sodium">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
             </p>)}
             {product.also && <p>{product.also}</p>}
           </Card>}
         </div>
         <div className="portal__panel">
-          <Card className="portal__product-capabilities" title="What you can do" headingTreatment="elevated">
+          <Card className="portal__product-capabilities" title="What you can do">
             {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
           </Card>
-          <Card className="portal__product-example" title="What to try" headingTreatment="elevated"
+          <Card className="portal__product-example" title="What to try"
             footer={<>
               {product.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
               <Button href={current.href} variant="secondary" size="small">{`Open ${current.display_name} demo`}</Button>
@@ -180,9 +180,9 @@ export function Portal() {
             </Button>
           ))}
         </nav>
-        {import.meta.env.VITE_SHOWCASE && <RecessedWell tone="frost" className="portal__overview">
-          <span><strong>{overview.title}.</strong> {overview.text}</span>
-        </RecessedWell>}
+        {import.meta.env.VITE_SHOWCASE && <Card className="portal__overview">
+          <p><strong>{overview.title}.</strong> {overview.text}</p>
+        </Card>}
       </div>
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>
