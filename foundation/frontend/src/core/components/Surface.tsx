@@ -2,10 +2,13 @@ import { ProviderName } from './ProviderName'
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react'
 import type { ValueState } from './RecessedWell'
 import './Surface.css'
-import './CardState.css'
 
 interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   title?: ReactNode
+  /** A numerical readout or supporting fact beside the title. */
+  titleMeta?: ReactNode
+  /** Elevate a major contained section's title. */
+  headingTreatment?: 'elevated'
   /** A served provider, agent or collector name: the title then prints in that provider's colour beside its animated mark. */
   provider?: string | null
   actions?: ReactNode
@@ -24,13 +27,14 @@ interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
 }
 
 /** The raised panel, for content that is not a workspace section: columns, lanes and other free-standing cards. */
-export function Card({ title, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, valueState, children, className = '', style, ...props }: CardProps) {
+export function Card({ title, titleMeta, headingTreatment, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, valueState, children, className = '', style, ...props }: CardProps) {
   const accentStyle = accent ? { ...style, '--card-accent': accent } as CSSProperties : style
+  const heading = title && <h2 className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</h2>
   return (
     <section {...props} data-value-state={valueState} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
       {(title || actions) && (
-        <div className="cortex-card__head">
-          {title && <h2 className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</h2>}
+        <div className="cortex-card__head" data-treatment={headingTreatment}>
+          {heading && titleMeta ? <div className="cortex-card__heading">{heading}{titleMeta}</div> : heading}
           {actions && <div className="cortex-card__actions">{actions}</div>}
         </div>
       )}
