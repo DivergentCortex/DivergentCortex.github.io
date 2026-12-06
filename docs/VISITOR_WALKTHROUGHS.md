@@ -1,15 +1,15 @@
 # Public demo walkthroughs
 
-The portal’s five doorways switch the product explanation and suggested first action together. **Open [product] demo** opens the workspace. Synapse also has **Start guided tour**. On Synapse in the showcase build, with or without the tour, a replay clock plays 24 authored thread messages in time order, one every 4 seconds: thread rows arrive, task statuses move to the status recorded by that time, and seat activity changes. It restarts from the first beat on every load and releases after the last. After the Threat Analysis steps, the tour offers **More stories**: the Office 2026 pilot hold (#3126), the Axon review ruling on #3112, and Axon handoff H1. The site overview at `/overview/` is an application directory with an **Open** link for each product.
+The portal's five doorways switch the product explanation and suggested first action together. **Open [product] demo** opens the workspace. Synapse also has **Start guided tour**. On Synapse in the showcase build, with or without the tour, a replay clock plays 24 authored thread messages in time order, one every 4 seconds: thread rows arrive, task statuses move to the status recorded by that time, and seat activity changes. It restarts from the first beat on every load and releases after the last. After the Threat Analysis steps, the tour offers **More stories**: the Office 2026 pilot hold (#3126), the Axon review ruling on #3112, and Axon handoff H1. The site overview at `/overview/` is an application directory with an **Open** link for each product.
 
 ## Synapse
 
 | Page | What it shows and why | First control and visible result |
 | --- | --- | --- |
-| Plexus | Project cards show who is working. Threads combines project status, operator messages, and system events. | Open the advisor’s agent profile to check context and identity. Return to Fleet, select the advisor, try **Skill** and **Whisper**, then come back to **All Systems**. Read the Project and Sender fields, expand a system notice, and filter to Threat Analysis. Read the arriving analysis, post the evidence handoff with optional advisor CC, verify task #3140, save a specification revision, and confirm the new entry in the ledger. Return to the analysis to finish. |
-| Fleet | Current agents and what they are doing. | Choose **working**, then open an agent card. Show the filtered roster, the agent’s current assignment, and context usage where available. |
+| Plexus | Project cards show who is working. Threads combines project status, operator messages, and system events. | Open the advisor's agent profile to check context and identity. Return to Fleet, select the advisor, try **Skill** and **Whisper**, then come back to **All Systems**. Read the Project and Sender fields, expand a system notice, and filter to Threat Analysis. Read the arriving analysis, post the evidence handoff with optional advisor CC, verify task #3140, save a specification revision, and confirm the new entry in the ledger. Return to the analysis to finish. |
+| Fleet | Current agents and what they are doing. | Choose **working**, then open an agent card. Show the filtered roster, the agent's current assignment, and context usage where available. |
 | Tasks | Task specifications, assignments, and work history. | Choose **threat-analysis** from the project selector and open task **#3140**. Point to its review state and task record. |
-| Advisor | The operator’s overview of fleet activity and items that need attention. | Choose **Earlier sessions**. Show a recorded recap and how it summarizes previous work. |
+| Advisor | The operator's overview of fleet activity and items that need attention. | Choose **Earlier sessions**. Show a recorded recap and how it summarizes previous work. |
 | Roadmap | Milestones and decisions that explain project progress. | Use the project selector, then **Read decision**. Point to the decision record and the associated work. |
 | Agent performance | Throughput and review measures for comparing agents. | Open the **Leaderboard** help control. Explain the displayed ranking and how to read the columns. |
 | Requests & research | Work requests and research collected for a project. | Choose **research**. Show the view switch, project selector, and the result list or its empty state. |
@@ -41,6 +41,6 @@ The portal’s five doorways switch the product explanation and suggested first 
 | CPU | Where processor work is concentrated. | Click **Open Utilization per core** to compare individual cores. |
 | GPU | GPU engine activity and memory use. | Click **Open VRAM history** to inspect how memory use changes over the capture. |
 | Thermals | Temperature and cooling readings. | Click **Open Sensor readings** to compare temperature sensors. |
-| Network | Traffic on active network interfaces. | Click **Open Ethernet** to inspect that interface’s traffic. |
+| Network | Traffic on active network interfaces. | Click **Open Ethernet** to inspect that interface's traffic. |
 | Processes | Which programs are using CPU and memory. | Click **Open Top processes by CPU** to inspect the ranked process readings. |
-| Model lab | The model runners and models available on the machine. | Use **About ollama** to explain the runner’s status and its role. Then point to **On-disk models**. |
+| Model lab | The model runners and models available on the machine. | Use **About ollama** to explain the runner's status and its role. Then point to **On-disk models**. |

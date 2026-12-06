@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.06.1464] - Archive superseded Nov 29 internal audit checklists and clean remaining en dashes in docs/DESIGN.md
+Archive superseded Nov 29 internal audit checklists and clean remaining en dashes in docs/DESIGN.md
+
+Archived unindexed internal review scratchpads docs/AUDIT_CHECKLIST.md, docs/Styling_Data_Audit_FINAL.md, and docs/Styling_Data_Audit_FINAL_0.md containing personal first-name attribution and obsolete pre-cleanup findings, and replaced remaining en dashes in docs/DESIGN.md.
+
+## [2026.12.06.1463] - Fix README index link and remove smart quotes, ellipsis, and em dashes from showcase help and UI text
+Fix README index link and remove smart quotes, ellipsis, and em dashes from showcase help and UI text
+
+Updated docs/INDEX.md link to root README.md and cleaned typographic punctuation in web/config/visitor-pages.json, docs/VISITOR_WALKTHROUGHS.md, docs/DESIGN.md, web/pages/palimpsest/boards/ArchiveBoard.tsx, web/pages/myelindrite/config/help.config.json, web/pages/myelindrite/panels/FleetNow.tsx, web/pages/myelindrite/panels/SessionHistory.tsx, web/pages/telemetry/config/help.config.json, and web/pages/telemetry/popouts/RowsDialog.css.
+
+## [2026.12.06.1462] - Clean documentation links, conformance references, and typographic punctuation across showcase docs and config
+Clean documentation links, conformance references, and typographic punctuation across showcase docs and config
+
+Replaced root README symlink with canonical root README.md, removed stale internal linter references from docs/FOUNDATION_CONFORMANCE_REPORT.md, ignored untracked root CHANGELOG.md duplicate in .gitignore, and replaced smart quotes and em dashes in docs/VISITOR_WALKTHROUGHS.md, foundation/PROPOSED_ADDITIONS.md, web/config/visitor-pages.json, web/pages/palimpsest/config/help.config.json, and web/pages/palimpsest/charts/SpecChart.tsx.
+
 ## [2026.12.06.1461] - Remove private project tokens from Foundation and design docs and fix broken configuration links
 Remove private project tokens from Foundation and design docs and fix broken configuration links
 

@@ -5,7 +5,7 @@
 
 ## Showcase
 
-- [README](README.md): what the public demo shows and how to open it.
+- [README](../README.md): what the public demo shows and how to open it.
 - [Architecture](ARCHITECTURE.md): site boundaries, data, publishing and remaining public cleanup.
 - [Configuration](CONFIGURATION.md): local data, samples and privacy requirements.
 - [Design](DESIGN.md): the site's design contract, covering Foundation ownership, typography and light, shell, controls, data and sample states, accessibility and rendered verification.

@@ -75,9 +75,9 @@ No showcase React surface uses any entry listed in this table.
 
 The rule is in `docs/DESIGN.md` ("Page code carries no appearance" and "Ownership is the proof"): the check asks who owns each styling property, even when its value is a Foundation token. A page that sets `color: var(--cortex-text)` inline still decides the color, so that property is page-owned appearance. A Foundation component that takes a value and computes the treatment from it owns that appearance while the page supplies data.
 
-**Corvex baseline at commit `3270e4f`.** The operator supplied these per-rule counts for the scan. Existing findings stay in this baseline rather than being re-reported. A migration or release check compares against the baseline; an authorized migration step still requires zero unapproved page-owned appearance in the surfaces it changes.
+**Static conformance baseline at commit `3270e4f`.** The operator supplied these per-rule counts for the scan. Existing findings stay in this baseline rather than being re-reported. A migration or release check compares against the baseline; an authorized migration step still requires zero unapproved page-owned appearance in the surfaces it changes.
 
-| Corvex rule | Findings |
+| Conformance rule | Findings |
 | --- | ---: |
 | FND-003 | 183 |
 | FND-001 | 176 |
