@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1434] - Write the Palimpsest portal doorway from the real systems (#4041)
+Write the Palimpsest portal doorway from the real systems (#4041)
+
+Rewrote the palimpsest entry of web/pages/portal/showcase.json from the palimpsest-v7 (dad20e4) and palimpsest v6 (efc28ea) sources: a plain introduction that leads with the fragmentation and loss of AI working history across providers, what it gives Synapse and the launcher, three scenarios, five demo-true capabilities, and a six-key depth object (problem, architecture, engineering, differs, status, explore) that states current limits, search first. Portal.tsx and Portal.css are unchanged.
+
 ## [2026.12.06.1433] - feat(synapse): wire content-sensitive pacing, automated alert plus operator extra findings, agent reactions, and specialist stories
 feat(synapse): wire content-sensitive pacing, automated alert plus operator extra findings, agent reactions, and specialist stories
 

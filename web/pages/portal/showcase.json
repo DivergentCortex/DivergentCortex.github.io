@@ -31,15 +31,88 @@
     ]
   },
   "palimpsest": {
-    "purpose": "Palimpsest keeps a searchable record of AI work sessions and tracks the tokens each model uses. It helps you see where usage came from, compare providers, and spot when a quota is getting tight.",
-    "fits": "It records the sessions and costs of the agents that MyelinDrite starts and Synapse coordinates.",
-    "capabilities": [
-      { "title": "Usage", "text": "See how much each AI provider was used, with a daily breakdown." },
-      { "title": "Quotas", "text": "See how much of each provider's allowance is left and when it resets." },
-      { "title": "Archive", "text": "Find a recorded work session and read what the agent did." },
-      { "title": "Pipeline", "text": "Follow sessions as they are collected and made searchable." }
+    "purpose": "Every AI provider keeps its own history in its own format, and some of it is rewritten, compressed or deleted over time. Palimpsest collects the transcripts, token counts and quota readings from Claude Code, Claude Cowork, Codex, Gemini and Grok into one evidence store, keeps each original record as it arrived, and answers questions about usage, cost, quotas and sessions from that single place.",
+    "fits": "Synapse reads its quota, burn, context-fill and session-interval figures, along with the evidence it uses to tie a session to the agent that ran it. The launcher reads the same quota readings for its launch options.",
+    "scenarios": [
+      {
+        "title": "Finding where a week of quota went",
+        "featured": true,
+        "text": "Quotas sets Anthropic's weekly gauge beside the tokens Palimpsest counted for the same week, and Usage shows the models and projects behind those tokens."
+      },
+      {
+        "title": "Checking what a run cost",
+        "text": "Cost by provider and Top models by cost price the counted tokens at list price. Tokens for a model with no price are counted apart and left out of the cost."
+      },
+      {
+        "title": "Checking that collection is healthy",
+        "text": "Pipeline shows each source adapter's state, its sweeps and the audit results on what was written, and System lists any open alerts."
+      }
     ],
-    "try": "Open Usage and choose Daily breakdown to see how token use changes over time. Then open Archive to find a recorded session."
+    "also": "It also holds what a later question needs: which agent ran a session, how full its context was, and what the provider's own usage report said at the time.",
+    "capabilities": [
+      { "title": "Usage", "text": "Read tokens, estimated cost and activity by provider, model and project, with a daily breakdown, a token flow from source to model and a usage calendar." },
+      { "title": "Quotas", "text": "Read each provider's quota windows as that provider reports them, the live limits for Claude and Codex, and the cap forensics that set Anthropic's weekly gauge beside counted tokens." },
+      { "title": "Archive", "text": "See which sources are collected and how many records each holds, then browse the recorded sessions, filter them by provider, search their titles, folders and models, and open one for its counts, tokens and provenance. The demo shows session metadata, not message text." },
+      { "title": "Pipeline", "text": "See the state of each source adapter, the sweeps that collected from it and the audit results on what was written." },
+      { "title": "System", "text": "See open alerts, the services that keep Palimpsest running and the database tables they write to." }
+    ],
+    "try": "Open Usage and choose Daily breakdown to see how token use changes over time. Then open Quotas for the cap forensics, and Archive to browse the recorded sessions and open one's provenance.",
+    "depth": {
+      "problem": "A team that works with several AI providers ends up with its history in several places. Each provider writes transcripts, usage figures and quota readings in its own format and on its own schedule, and some of it is rewritten, compressed or deleted after the fact. A quota reading is only a snapshot, so a moment that nobody captured cannot be recovered. Without one place that keeps this history, nobody can say which agent used which model, what a week of work cost, how close a provider is to its cap, or whether a number traces back to a record. Palimpsest exists to keep that history together, as evidence.",
+      "architecture": [
+        {
+          "title": "Collect from the providers' own files",
+          "text": "The collection engine runs as a service. It watches 13 source lanes, among them Claude Code, Claude Cowork, Codex, Gemini, Antigravity, Grok and the Anthropic usage reports, and 5 document sources such as the Claude Desktop, ChatGPT and Perplexity exports. It reads each file from where it stopped last time and never writes to a provider file."
+        },
+        {
+          "title": "Keep the evidence",
+          "text": "Each file's new rows and its position are saved in one transaction in PostgreSQL, and ingestion only ever adds rows. Every row keeps the provider's original record beside its typed columns, and its identity is the file generation and line number, so any figure can be traced to the line it came from."
+        },
+        {
+          "title": "Serve from SQL",
+          "text": "The store is a PostgreSQL database with five schemas, transcript, usage, telemetry, ops and api, built by 53 numbered migrations. Every calculation is a view in the api schema. The HTTP API and the MCP server only select from those views and pass the result on, so no page and no API handler does arithmetic."
+        },
+        {
+          "title": "Reach it two ways",
+          "text": "Synapse reads the HTTP API. Agents read the same views through a read-only MCP server with four families: context, usage, operations and corpus."
+        },
+        {
+          "title": "Two generations",
+          "text": "The first generation, built on SQLite, has the full-text search that seats use today, a reader, five integrity audit queues with repair controls and a separate watchdog on its own 15 minute timer. The current generation is the new store and collector. History that survives only in the first generation's database is carried over by a migration tool that checks each container it copies."
+        }
+      ],
+      "engineering": [
+        {
+          "title": "A running process is not proof of progress",
+          "text": "The first generation failed by hanging silently while its process stayed alive. The current one records each source adapter's own state: processing, stalled, failing, unavailable or idle. One adapter failing while another keeps ingesting shows as two different states, and the health answer carries a degraded flag whenever anything behind it is not healthy."
+        },
+        {
+          "title": "Token counts that mean one thing",
+          "text": "Providers spell their token counts differently, and some include cached input in the input figure. The adapters map every spelling onto shared columns when the record is ingested. Cache reads and cache writes are never added together, and a count the provider did not report stays empty instead of becoming zero."
+        },
+        {
+          "title": "Cap forensics",
+          "text": "Cap forensics sets Anthropic's weekly gauge beside the tokens Palimpsest counted for the same week, and models the gauge from the previous same weekday. It makes no claim about Anthropic's unpublished quota. A day with no capture is marked as a collector outage, and a silence longer than three capture cadences is marked as a gap, instead of being drawn over."
+        },
+        {
+          "title": "Capture before anything can fail",
+          "text": "A quota reading is written to a daily journal file the moment it returns, before any database is involved. Storing reads the journal oldest first, so readings taken while PostgreSQL refused connections are stored later with their original times, and storing the same reading twice changes nothing."
+        },
+        {
+          "title": "One name from SQL to screen",
+          "text": "A column's SQL name is its name in the API, the MCP server and the page, and each calculation lives in a view. Two screens cannot disagree about a number because each one calculated it for itself."
+        }
+      ],
+      "differs": "Palimpsest does not replace the providers' records with a summary. It keeps each original record and calculates from it, so a cost, a token count or a quota comparison can be traced to the lines it came from, and where two independent records of the same use exist, such as Anthropic's gauge and the tokens Palimpsest counted, it shows them side by side. Where the evidence has a hole it says so: a missing count stays empty, a missing capture is shown as a gap, and tokens for a model with no price are counted apart and left out of the cost.",
+      "status": "Running today: the collector, the PostgreSQL store, the SQL views, the HTTP API that Synapse reads and a read-only MCP server. Designed and not built: the Memory Engine, which would turn evidence into evidence-linked claims and check what an agent says it did against what its tools returned, and Context Retrieval, which would give agents cited recall under a token budget. Partly built: terminal context readings from agent panes have a table, views and a validator but no route yet, the price catalog refresh has no active timer, and first-generation history is only partly imported, with Codex and Grok conversations whose files are gone, the old quota captures and the old watchdog alert history still to come. Current limits: search is the weakest part. The search that seats use today is the first generation's keyword search over full-text indexes, with filters. The current generation serves no message text, no conversation content and no search yet, and its planned search on PostgreSQL text search and pgvector has not started: the extension is not installed. Token counts are only as complete as the providers' files, and Antigravity counts before 2026-10-04 come from a backfill that omits some calls. Costs are estimates at list price.",
+      "explore": [
+        { "title": "Usage", "href": "/palimpsest/?area=usage", "text": "Tokens, estimated cost and activity across the collected sources." },
+        { "title": "Quotas", "href": "/palimpsest/?area=quotas", "text": "Provider-reported quota windows and the cap forensics for Anthropic's weekly gauge." },
+        { "title": "Archive", "href": "/palimpsest/?area=archive", "text": "The collected sources and the recorded sessions, with the provenance of each session. The demo shows session metadata, not message text." },
+        { "title": "Pipeline", "href": "/palimpsest/?area=pipeline", "text": "The source adapters, their sweeps and the audit results on what was written." },
+        { "title": "System", "href": "/palimpsest/?area=system", "text": "Open alerts, the services behind Palimpsest and the database tables they write to." }
+      ]
+    }
   },
   "synapse": {
     "purpose": "Synapse is the multi-agent coordination and governance platform that lets independent AI agents across models and providers operate as an accountable engineering organization in one persistent PostgreSQL record.",
