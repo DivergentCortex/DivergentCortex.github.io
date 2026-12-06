@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.06.1449] - Tell the evening of the Synapse overnight scenario in the tour (#4053)
+Tell the evening of the Synapse overnight scenario in the tour (#4053)
+
+The Synapse tour now runs the evening act in clock order from the authored scenario messages: the Office hold at 17:22, the advisor splitting the investigation at 17:44, the Gemini limit holding a launch at 17:46, the pilot machines on the swept network at 18:04, the duplicate ticket merged at 19:06, the email evidence at 19:14, the first sweep results at 19:30, the advisor's challenge at 20:29, the decision not to wake a laptop at 21:04, the request for server evidence at 22:15, one specialist warning another at 23:25, and the Doctor and Mentor story at 23:52, before the Ravens story. Each beat shows its scenario time and reads the Threads of the project it happened in.
+
+## [2026.12.06.1448] - Let a tour story beat name its project and its scenario time (#4053)
+Let a tour story beat name its project and its scenario time (#4053)
+
+A story in config/walkthrough.json can now carry a project, so its beat reads the Threads of the project the event happened in, and a clock, shown beside the step count in the tour callout. Every story beat now opens with its own clear view of the page before the overlay arrives, not once for all stories. Stories without these fields behave as before.
+
 ## [2026.12.06.1447] - Mention the portal Go deeper depth view in the README (#4042)
 Mention the portal Go deeper depth view in the README (#4042)
 
