@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.06.1405] - Portal overview as page text, tour stories and tour labels in config
+Portal overview as page text, tour stories and tour labels in config
+
+The portal overview is no longer behind a button in a dialog: it is a plain note on the portal page under the doorway chips, and the built home page carries the same overview as ordinary text with links to each product before any script runs, so search engines can index it. The tour's button labels and its Whisper note moved from code into the walkthrough config, and the config gains the three stories that follow the threat investigation (Office 2026 pilot hold, Axon review split, Axon handoff).
+
+## [2026.12.06.1404] - Synapse tour: three more stories after the threat investigation
+Synapse tour: three more stories after the threat investigation
+
+After the threat investigation the guided tour now moves on to three more stories already in the demo thread: the Office 2026 pilot hold (#3126), the Axon review split on #3112 and the handoff H1 that moved #3112 between agents (operator 96239, 96353). Each stop opens the real message, explains what it records and why it matters, and the tour clicks the chevron to show what it says. The tour's own button labels and the Whisper note text moved into the walkthrough config so the copy has one home. Back, Pause, Slower, Faster and Exit work across the new stops and the step count now covers them.
+
+## [2026.12.06.1403] - Portal: an overview of how the five products fit together
+Portal: an overview of how the five products fit together
+
+A How the pieces fit button beside the doorway chips opens a dialog that says in one line each what MyelinDrite, Synapse, Axon, Palimpsest and Telemetry do and how they connect (advisor 96372, operator 96353). The portal's arrow and Enter keys no longer act while that dialog has focus. The copy lives in the portal's showcase file with the rest of the side-panel text.
+
 ## [2026.12.06.1402] - INDEX.md maps the Synapse guided tour layer
 INDEX.md maps the Synapse guided tour layer
 
