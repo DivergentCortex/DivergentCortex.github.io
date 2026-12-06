@@ -1,5 +1,4 @@
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { agentPersona } from '../data/launcherData'
+import { Button } from '@/core/components/Button'
 import type { CardId } from '../data/types'
 import type { Launcher } from '../launcher/useLauncher'
 import { CardHelpButton } from './CardHelpButton'
@@ -20,9 +19,9 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
   const { sel, provider, plan, refusal, ready, running, run } = l
   const checks = [
     { label: 'Project', value: sel.project || 'not chosen', state: sel.project ? 'done' : 'pending' },
-    { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? `all project agents · ${l.launchCount != null ? l.launchCount : 'not reported'}` : agentPersona(sel.agent), state: sel.agent ? 'done' : 'pending' },
+    { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? `all project agents · ${l.launchCount != null ? l.launchCount : 'not reported'}` : sel.agent, state: sel.agent ? 'done' : 'pending' },
     { label: 'Provider', value: !sel.provider ? 'not chosen' : sel.provider + ' · ' + sel.model + (provider && provider.effort_supported ? ' · ' + sel.effort : ''), state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
-    { label: 'Instructions', value: !ready || !plan ? 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
+    { label: 'Instructions', value: !ready || !plan ? refusal || 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
   ]
   return (
     <section aria-label="Ready to launch" className="cortex-launcher-section">

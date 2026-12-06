@@ -1,14 +1,13 @@
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { agentPersona, agentPlugin, launcher } from '../data/launcherData'
+import { Button } from '@/core/components/Button'
+import { useLauncherInventory } from '../data/liveInventory'
 import { FORMAT } from '../format/format'
 import type { Launcher } from '../launcher/useLauncher'
 import type { CardId, Selection } from '../data/types'
 import { CardHelpButton } from './CardHelpButton'
 import { FactStrip } from '@/core/layout/FactStrip'
-import { ChoiceTile, ChoiceTiles } from '@/core/components/ChoiceTile'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { Select, Toggle } from '@/core/components/FormControls'
-import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
+import { Pressable } from '@/core/components/Pressable'
 
 interface LaunchCardProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
@@ -30,34 +29,34 @@ function stepState(chosen: string | null, open: boolean): string {
 
 /** The launch settings: advisor provider tiles or the three numbered steps, then the parameter selects and option switches. */
 export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
-  const { sel, update, dlg, setDlg, running, advisor, provider, plan, launchCount, setMode, pickProvider } = launcherState
+  const { sel, update, dlg, setDlg, running, advisor, provider, plan, launchCount, setMode, refusal } = launcherState
   const claude = sel.provider === 'claude'
-  const project = launcher.projects.find(p => p.project_slug === sel.project) ?? null
-  const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : agentPersona(sel.agent)
+  const { projects, roster, agents } = useLauncherInventory()
+  const project = projects.find(row => row.project_path === sel.project)
+  const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : sel.agent
   const agentMeta = !sel.agent
     ? (sel.project && plan && 'agent_choices_count' in plan ? FORMAT.count(plan.agent_choices_count, 'choice') : 'choose a project first')
-    : sel.agent === 'roster' ? (launchCount != null ? FORMAT.count(launchCount, 'agent') : 'not reported') : agentPlugin(sel.agent)
+    : sel.agent === 'roster' ? (launchCount != null ? FORMAT.count(launchCount, 'agent') : 'not reported') : ''
   const steps = [
-    { n: '1', label: 'Project', value: sel.project || 'Choose a project', state: stepState(sel.project, dlg === 'project'), disabled: running,
-      meta: project ? (project.roster_count ? FORMAT.count(project.roster_count, 'agent') + ' in its roster' : 'any agent') : FORMAT.count(launcher.projects_count, 'project'), open: () => setDlg('project') },
+    { n: '1', label: 'Project', value: project?.display_name ?? sel.project ?? 'Choose a project', state: stepState(sel.project, dlg === 'project'), disabled: running,
+      meta: project ? 'Synapse project' : 'Synapse project registry', open: () => setDlg('project') },
     { n: '2', label: 'Agent', value: agentValue, state: stepState(sel.agent, dlg === 'agent'), disabled: !sel.project || running, meta: agentMeta, open: () => setDlg('agent') },
     { n: '3', label: 'Provider', value: sel.provider || 'Choose a provider', state: stepState(sel.provider, dlg === 'provider'), disabled: running,
-      meta: provider ? provider.provider_vendor : FORMAT.count(launcher.providers_count, 'provider'), open: () => setDlg('provider') },
+      meta: provider ? provider.provider_vendor : 'Launcher unavailable', open: () => setDlg('provider') },
   ]
   const effortLocked = (provider && !provider.effort_supported) || (claude && sel.runtime)
   const selects: { key: 'model' | 'effort' | 'mode'; label: string; options: string[]; disabled: boolean }[] = [
     { key: 'model', label: 'model', options: provider ? provider.models : [], disabled: running },
-    { key: 'effort', label: !provider || provider.effort_supported ? 'effort' : 'effort · not used by ' + sel.provider, options: launcher.effort_levels, disabled: running || !!effortLocked },
-    { key: 'mode', label: 'execution mode', options: launcher.execution_modes, disabled: running },
+    { key: 'effort', label: !provider || provider.effort_supported ? 'effort' : 'effort · not used by ' + sel.provider, options: [], disabled: running || !!effortLocked },
+    { key: 'mode', label: 'execution mode', options: [], disabled: running },
   ]
-  const providerOptions = launcher.providers
 
   return (
     <section className="cortex-card" aria-label="Launch">
       <div className="cortex-card__head">
         <h2 className="cortex-card__title">{advisor ? 'Launch the fleet advisor' : 'Launch a specialist'}</h2>
         <div className="cortex-card__actions">
-          {(advisor || !launcher.fleet_advisor) && (
+          {(advisor || !roster.data || !agents.some(agent => agent.role === 'advisor')) && (
             <Button variant="quiet" size="small" disabled={running} onClick={() => setMode(advisor ? 'direct' : 'advisor')}>{advisor ? 'Launch a specialist' : 'Launch the fleet advisor'}</Button>
           )}
           <CardHelpButton card="launch" onOpen={onHelp} />
@@ -67,13 +66,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
         {advisor && (
           <div className="cortex-launcher-field">
             <span className="cortex-field-label">provider</span>
-            <span><RecessedWell tone="warning" statusIcon="attention">example inputs, not live</RecessedWell></span>
-            <ChoiceTiles label="Advisor provider" density="compact">
-              {providerOptions.map(p => (
-                <ChoiceTile key={p.provider_name} label={p.provider_name} meta={p.provider_vendor} selected={sel.provider === p.provider_name} disabled={running}
-                  provider={p.provider_name} onClick={() => pickProvider(p.provider_name)} />
-              ))}
-            </ChoiceTiles>
+            <span><RecessedWell tone="warning" statusIcon="attention">{refusal}</RecessedWell></span>
           </div>
         )}
         {!advisor && (
@@ -94,7 +87,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
           {selects.map(select => (
             <label key={select.key} className="cortex-launcher-field">
               <span className="cortex-field-label">{select.label}</span>
-              <Select compact label={select.label} name={select.key} value={sel[select.key]} disabled={select.disabled} placeholder="choose a provider first"
+              <Select compact label={select.label} name={select.key} value={sel[select.key]} disabled={select.disabled || select.options.length === 0} placeholder="choose a provider first"
                 onValueChange={value => update({ [select.key]: value } as Partial<Selection>)} options={select.options.map(option => ({ value: option, label: option }))} />
             </label>
           ))}
