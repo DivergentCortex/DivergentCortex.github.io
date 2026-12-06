@@ -87,7 +87,7 @@ export function RadioGroup({ label, options, segmented = false, className = '', 
     <RadioPrimitive.Root {...props} aria-label={label} data-segmented={segmented || undefined} className={`cortex-radio-group ${className}`}>
       {options.map((option) => (
         <label key={option.value} className="cortex-choice" htmlFor={id + option.value}>
-          <RadioPrimitive.Item id={id + option.value} value={option.value} disabled={option.disabled} className="cortex-radio">
+          <RadioPrimitive.Item data-control-value={option.value} id={id + option.value} value={option.value} disabled={option.disabled} className="cortex-radio">
             <RadioPrimitive.Indicator className="cortex-radio__indicator" />
           </RadioPrimitive.Item>
           <span>{option.label}</span>
