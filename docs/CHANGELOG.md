@@ -1,5 +1,37 @@
 # Changelog
 
+## [2026.12.06.1428] - Complete JSX hooks for Synapse free-roam sandbox controls (#4033)
+Complete JSX hooks for Synapse free-roam sandbox controls (#4033)
+
+Finish wiring the New task button and dialog in TaskBoard.tsx, showcase Codex model apply button in CodexModelDialog.tsx, local attachment preview dialog in AdvisorView.tsx, and live replay Pause/Resume button in SynapseWorkspace.tsx.
+
+## [2026.12.06.1427] - Wire Synapse free-roam sandbox task creation, Codex model updates, advisor attachments, and replay pause (#4033)
+Wire Synapse free-roam sandbox task creation, Codex model updates, advisor attachments, and replay pause (#4033)
+
+Extend showcaseTransport.ts with session-local task creation, board/attention counts, system broadcast distribution, relieved-agent roster sync, and Codex model confirmation; add TaskCreateDialog.tsx and wire TaskBoard, CodexModelDialog, AdvisorView, useReplayClock, and SynapseWorkspace.
+
+## [2026.12.06.1426] - Update Portal Telemetry doorway and How it fits together overview from real sources (#4047)
+Update Portal Telemetry doorway and How it fits together overview from real sources (#4047)
+
+Rewrote the overview (title, text, five system pieces) and telemetry introduction plus six-key engineering depth object in web/pages/portal/showcase.json from verified Visage Telemetry, Netdata, Zeek, Linux socket, Palimpsest, Synapse, MyelinDrite, and Axon sources, omitting unconfirmed cryptographic host identity and unshown showcase-only claims.
+
+## [2026.12.06.1425] - Trim Axon portal intro card copy to fit above the fold at 1440px (#4045)
+Trim Axon portal intro card copy to fit above the fold at 1440px (#4045)
+
+Tighten the Axon left-panel intro text in web/pages/portal/showcase.json so the What is Axon and Where it is used cards fit cleanly above the fold at 1440x900 without altering any factual claim or depth content.
+
+## [2026.12.06.1424] - Rewrote the Axon doorway introduction and added its seven-subsystem engineering depth entry in web/pages/portal/showcase.json from verified cortex-axon source files (#4045).
+Rewrote the Axon doorway introduction and added its seven-subsystem engineering depth entry in web/pages/portal/showcase.json from verified cortex-axon source files (#4045).
+
+## [2026.12.06.1423] - Rewrote the MyelinDrite portal introduction and completed its seven-subsystem engineering depth entry in web/pages/portal/showcase.json while preserving the #4044 identity section verbatim (#4046).
+Rewrote the MyelinDrite portal introduction and completed its seven-subsystem engineering depth entry in web/pages/portal/showcase.json while preserving the #4044 identity section verbatim (#4046).
+
+## [2026.12.06.1422] - Added the dedicated process-bound agent identity depth section (pyidentity and tsidentity) to the MyelinDrite entry in web/pages/portal/showcase.json from verified identity contract and module sources (#4044).
+Added the dedicated process-bound agent identity depth section (pyidentity and tsidentity) to the MyelinDrite entry in web/pages/portal/showcase.json from verified identity contract and module sources (#4044).
+
+## [2026.12.06.1421] - Rewrote the Synapse portal doorway introduction and added the six-key engineering depth entry in web/pages/portal/showcase.json from verified myelindrite/synapse and mcp/connexon source files (#4043).
+Rewrote the Synapse portal doorway introduction and added the six-key engineering depth entry in web/pages/portal/showcase.json from verified myelindrite/synapse and mcp/connexon source files (#4043).
+
 ## [2026.12.06.1420] - INDEX.md maps the research, telemetry and sessions outputs of build-supporting-routes.mjs (#4031)
 INDEX.md maps the research, telemetry and sessions outputs of build-supporting-routes.mjs (#4031)
 
