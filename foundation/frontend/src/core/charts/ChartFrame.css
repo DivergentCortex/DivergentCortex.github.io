@@ -1,4 +1,0 @@
-.cortex-chart-placeholder { block-size: var(--chart-placeholder-height); }
-.cortex-chart-thumbnail { pointer-events: none; }
-/* The plot's own wrapper passes the thumbnail's height on, so a plot sized in percent does not collapse to nothing. */
-.cortex-chart-thumbnail > * { block-size: 100%; }
