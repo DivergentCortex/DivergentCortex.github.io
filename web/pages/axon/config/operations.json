@@ -1,0 +1,844 @@
+{
+  "status": "example",
+  "summary_label": "Axon operation sample",
+  "title": "Axon",
+  "description": "Review governed file operations and trace them back to their Synapse tasks.",
+  "sample_label": "Example data",
+  "section": "Operation journal",
+  "selected_filter_label": "Operation outcome",
+  "filters": [
+    {
+      "value": "All",
+      "label": "All"
+    },
+    {
+      "value": "Applied",
+      "label": "Applied"
+    },
+    {
+      "value": "Refused",
+      "label": "Refused"
+    }
+  ],
+  "counts": {
+    "operations": 81,
+    "applied": 81,
+    "refused": 0
+  },
+  "metrics": [
+    {
+      "key": "operations",
+      "label": "Operation records",
+      "tone": "frost"
+    },
+    {
+      "key": "applied",
+      "label": "Applied",
+      "tone": "ok"
+    },
+    {
+      "key": "refused",
+      "label": "Refused",
+      "tone": "quiet"
+    }
+  ],
+  "columns": [
+    {
+      "label": "Details"
+    },
+    {
+      "label": "Task"
+    },
+    {
+      "label": "Operation"
+    },
+    {
+      "label": "Status"
+    },
+    {
+      "label": "Agent"
+    },
+    {
+      "label": "Recorded at"
+    }
+  ],
+  "fields": {
+    "task_id": "Synapse task",
+    "operation_kind": "Operation",
+    "status": "Status",
+    "observed_agent_id": "Agent",
+    "resources_count": "Affected resources",
+    "created_at": "Recorded at"
+  },
+  "strings": {
+    "open": "Open",
+    "details": "Operation record",
+    "empty": "The operation sample has no records for this outcome.",
+    "tasks": "Browse Synapse tasks",
+    "tasks_href": "/synapse/?open=tasks",
+    "not_reported": "Not reported"
+  },
+  "help": {
+    "title": "About the operation journal",
+    "tag": {
+      "label": "Example data",
+      "tone": "warning"
+    },
+    "shows": "Example operation receipts attached to fictional Axon tasks in Synapse.",
+    "read": "Filter by outcome and open a record to inspect its task, action, status, agent and affected resources.",
+    "fields": [
+      {
+        "name": "task_id",
+        "meaning": "The Synapse task responsible for the work."
+      },
+      {
+        "name": "operation_kind",
+        "meaning": "The type of operation recorded for the task."
+      },
+      {
+        "name": "status",
+        "meaning": "The outcome recorded in the receipt."
+      },
+      {
+        "name": "resources_count",
+        "meaning": "The number of resources listed on the operation receipt."
+      }
+    ],
+    "filters": "Choose All, Applied or Refused.",
+    "freshness": "Fixed showcase snapshot.",
+    "caveats": [
+      "The sample covers operations attached to the included Axon tasks. It contains applied records."
+    ]
+  },
+  "operations": [
+    {
+      "id": "AX-18590",
+      "task_id": 3112,
+      "created_at": "2026-12-03 07:05:32",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18589",
+      "task_id": 3112,
+      "created_at": "2026-12-03 07:02:20",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18588",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:59:08",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18587",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:55:56",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18586",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:49:57",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18585",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:47:40",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18584",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:45:23",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18583",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:43:06",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18582",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:40:49",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18581",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:30:21",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18580",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:22:41",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18579",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:15:00",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18578",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:07:20",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18577",
+      "task_id": 3112,
+      "created_at": "2026-12-03 05:59:39",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18576",
+      "task_id": 3112,
+      "created_at": "2026-12-03 05:45:32",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18575",
+      "task_id": 3112,
+      "created_at": "2026-12-03 05:39:36",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18574",
+      "task_id": 3112,
+      "created_at": "2026-12-03 05:33:39",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18573",
+      "task_id": 3112,
+      "created_at": "2026-12-03 05:27:43",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18572",
+      "task_id": 3112,
+      "created_at": "2026-12-03 04:51:31",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18571",
+      "task_id": 3112,
+      "created_at": "2026-12-03 04:21:47",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18603",
+      "task_id": 3113,
+      "created_at": "2026-12-03 04:12:36",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18602",
+      "task_id": 3113,
+      "created_at": "2026-12-03 03:35:50",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18601",
+      "task_id": 3113,
+      "created_at": "2026-12-03 02:59:04",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18600",
+      "task_id": 3113,
+      "created_at": "2026-12-03 02:22:18",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18599",
+      "task_id": 3113,
+      "created_at": "2026-12-03 00:56:13",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18598",
+      "task_id": 3113,
+      "created_at": "2026-12-03 00:07:24",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18597",
+      "task_id": 3113,
+      "created_at": "2026-12-02 23:18:34",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18596",
+      "task_id": 3113,
+      "created_at": "2026-12-02 22:29:45",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18595",
+      "task_id": 3113,
+      "created_at": "2026-12-02 21:18:24",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18594",
+      "task_id": 3113,
+      "created_at": "2026-12-02 20:56:21",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18593",
+      "task_id": 3113,
+      "created_at": "2026-12-02 20:34:19",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18592",
+      "task_id": 3113,
+      "created_at": "2026-12-02 18:20:16",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18591",
+      "task_id": 3113,
+      "created_at": "2026-12-02 16:28:45",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18545",
+      "task_id": 3108,
+      "created_at": "2026-12-02 14:07:46",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18544",
+      "task_id": 3108,
+      "created_at": "2026-12-02 13:54:41",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18543",
+      "task_id": 3108,
+      "created_at": "2026-12-02 13:29:57",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18542",
+      "task_id": 3108,
+      "created_at": "2026-12-02 13:18:48",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18541",
+      "task_id": 3104,
+      "created_at": "2026-12-02 07:26:53",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18540",
+      "task_id": 3104,
+      "created_at": "2026-12-02 02:39:11",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18539",
+      "task_id": 3104,
+      "created_at": "2026-12-01 21:51:28",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18538",
+      "task_id": 3104,
+      "created_at": "2026-12-01 17:03:46",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18537",
+      "task_id": 3104,
+      "created_at": "2026-12-01 12:08:19",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18536",
+      "task_id": 3104,
+      "created_at": "2026-12-01 12:01:05",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18535",
+      "task_id": 3104,
+      "created_at": "2026-12-01 11:53:51",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18534",
+      "task_id": 3104,
+      "created_at": "2026-12-01 11:46:38",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18533",
+      "task_id": 3104,
+      "created_at": "2026-12-01 11:39:24",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18520",
+      "task_id": 3086,
+      "created_at": "2026-11-27 05:09:12",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18519",
+      "task_id": 3086,
+      "created_at": "2026-11-27 00:59:58",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18518",
+      "task_id": 3086,
+      "created_at": "2026-11-26 20:50:44",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18513",
+      "task_id": 3080,
+      "created_at": "2026-11-25 14:32:02",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18512",
+      "task_id": 3080,
+      "created_at": "2026-11-25 13:42:04",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18511",
+      "task_id": 3080,
+      "created_at": "2026-11-25 12:52:05",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18510",
+      "task_id": 3080,
+      "created_at": "2026-11-25 12:02:07",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18509",
+      "task_id": 3080,
+      "created_at": "2026-11-25 11:12:08",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18489",
+      "task_id": 3068,
+      "created_at": "2026-11-21 03:10:37",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18488",
+      "task_id": 3068,
+      "created_at": "2026-11-20 22:40:54",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18487",
+      "task_id": 3068,
+      "created_at": "2026-11-20 18:11:12",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18477",
+      "task_id": 3062,
+      "created_at": "2026-11-19 03:32:15",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18476",
+      "task_id": 3062,
+      "created_at": "2026-11-18 22:02:14",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18465",
+      "task_id": 3056,
+      "created_at": "2026-11-17 16:58:52",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18464",
+      "task_id": 3056,
+      "created_at": "2026-11-17 15:37:02",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18463",
+      "task_id": 3056,
+      "created_at": "2026-11-17 14:15:12",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18462",
+      "task_id": 3056,
+      "created_at": "2026-11-17 12:53:22",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18450",
+      "task_id": 3050,
+      "created_at": "2026-11-14 15:43:50",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18449",
+      "task_id": 3050,
+      "created_at": "2026-11-14 14:39:10",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18448",
+      "task_id": 3050,
+      "created_at": "2026-11-14 13:34:30",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18447",
+      "task_id": 3050,
+      "created_at": "2026-11-14 12:29:50",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18446",
+      "task_id": 3050,
+      "created_at": "2026-11-14 11:25:10",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18436",
+      "task_id": 3044,
+      "created_at": "2026-11-13 04:17:25",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18435",
+      "task_id": 3044,
+      "created_at": "2026-11-12 23:50:14",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18434",
+      "task_id": 3044,
+      "created_at": "2026-11-12 19:23:02",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18418",
+      "task_id": 3038,
+      "created_at": "2026-11-11 13:19:02",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18417",
+      "task_id": 3038,
+      "created_at": "2026-11-11 11:27:16",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18412",
+      "task_id": 3033,
+      "created_at": "2026-11-11 04:38:15",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18411",
+      "task_id": 3033,
+      "created_at": "2026-11-11 00:36:03",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18410",
+      "task_id": 3033,
+      "created_at": "2026-11-10 20:33:51",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
+    {
+      "id": "AX-18409",
+      "task_id": 3033,
+      "created_at": "2026-11-10 15:34:47",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18408",
+      "task_id": 3033,
+      "created_at": "2026-11-10 14:38:26",
+      "operation_kind": "Execution",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18407",
+      "task_id": 3033,
+      "created_at": "2026-11-10 13:42:04",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18406",
+      "task_id": 3033,
+      "created_at": "2026-11-10 12:45:43",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 4
+    },
+    {
+      "id": "AX-18405",
+      "task_id": 3033,
+      "created_at": "2026-11-10 11:49:21",
+      "operation_kind": "File change",
+      "status": "Applied",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    }
+  ]
+}

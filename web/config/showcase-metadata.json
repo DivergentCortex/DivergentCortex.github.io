@@ -5,6 +5,10 @@
       "title": "Divergent Cortex | AI Coding Agent Fleet Demo",
       "description": "Explore a working demo of an AI coding agent fleet. Follow tasks through reviews, see how an advisor coordinates work, and explore token use and costs."
     },
+    "/axon/": {
+      "title": "Axon | Governed Agent File Operations",
+      "description": "Explore a fictional Axon operation journal and follow the task evidence behind agent file changes."
+    },
     "/overview/": {
       "title": "Divergent Cortex | Fleet Overview",
       "description": "See the services that coordinate agent work, launcher seats, usage, and operational telemetry."
