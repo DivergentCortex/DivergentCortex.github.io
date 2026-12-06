@@ -1,4 +1,4 @@
-/** Field names are the captured response keys, unchanged. */
+/** Field names match Synapse's responses. */
 
 export interface TaskOwnerPresentation {
   canonical_agent_id: string
@@ -56,12 +56,14 @@ export interface TaskListResponse {
   returned?: number
   available?: number
   complete?: boolean
+  next_page?: number | null
 }
 
 export interface TaskListRequest {
   status: string | null
   project_path: string | null
   query: string
+  page?: number
 }
 
 export interface TaskAttentionResponse {
@@ -182,12 +184,4 @@ export interface AgentPerformanceResponse {
   returned: number
   available: number
   complete: boolean
-}
-
-export interface RosterAgent {
-  agent_id: string
-  display_name: string | null
-  project_path: string | null
-  role: string | null
-  status: string | null
 }

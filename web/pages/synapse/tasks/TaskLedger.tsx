@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { RadioGroup } from '../../../../../foundation/frontend/src/core/components/FormControls'
+import { RadioGroup } from '@/core/components/FormControls'
 import type { LedgerEntry, TaskReview } from './types'
 import { ledgerTypes } from './taskPresentation'
 import { allLedgerEntries } from './readers/taskLedgerReader'
-import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
+import { Pressable } from '@/core/components/Pressable'
+import { SectionHeader } from '@/core/components/SectionHeader'
 
 const typeNames = new Map(ledgerTypes)
 
@@ -37,27 +38,29 @@ function ReviewRecord({ review }: { review: TaskReview }) {
   </details>
 }
 
-function LedgerFilter({ type, onType }: { type: string; onType: (type: string) => void }) {
+function LedgerFilter({ type, servedTypes, onType }: { type: string; servedTypes: readonly string[]; onType: (type: string) => void }) {
   return <RadioGroup segmented label="Ledger filter" value={type} onValueChange={onType}
-    options={[[allLedgerEntries, 'all'], ...ledgerTypes].map(([id, name]) => ({ value: id, label: name }))} />
+    options={[[allLedgerEntries, 'All'], ...servedTypes.map(id => [id, typeNames.get(id) ?? id])].map(([id, name]) => ({ value: id, label: name }))} />
 }
 
 interface TaskLedgerProps {
   ledgerFor: (selection: string) => readonly LedgerEntry[] | null
+  servedTypes: readonly string[]
   reviews: readonly TaskReview[] | null
 }
 
 /** The append-only ledger and the reviews the review response records; each filter selection shows the ledger response supplied for it. */
-export function TaskLedger({ ledgerFor, reviews }: TaskLedgerProps) {
+export function TaskLedger({ ledgerFor, servedTypes, reviews }: TaskLedgerProps) {
   const [type, setType] = useState(allLedgerEntries)
   const ledger = ledgerFor(allLedgerEntries)
-  const selected = ledgerFor(type)
+  const selection = servedTypes.includes(type) ? type : allLedgerEntries
+  const selected = ledgerFor(selection)
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const toggle = (index: number) => setExpanded(previous => { const next = new Set(previous); if (next.has(index)) next.delete(index); else next.add(index); return next })
   return <section aria-label="Ledger" className="cortex-task-board__panel cortex-task-board__ledger cortex-task-view__ledger">
-    <div className="cortex-task-view__section-bar"><span className="cortex-task-view__section-label">Ledger</span><span className="cortex-task-view__section-note">append-only</span></div>
-    {ledger === null ? <p className="cortex-task-view__section-note">The ledger is not in this capture.</p> : <>
-      <LedgerFilter type={type} onType={selection => { setType(selection); setExpanded(new Set()) }} />
+    <SectionHeader title="Ledger" />
+    {ledger === null ? <p className="cortex-task-view__section-note">No ledger response available.</p> : <>
+      {servedTypes.length > 0 && <LedgerFilter type={selection} servedTypes={servedTypes} onType={next => { setType(next); setExpanded(new Set()) }} />}
       <div className="cortex-task-view__ledger-list">
         {selected === null && <p className="cortex-task-view__section-note">No ledger response is supplied for this selection.</p>}
         {selected !== null && selected.length === 0 && <p className="cortex-task-view__section-note">The ledger response for this selection returned no entries.</p>}

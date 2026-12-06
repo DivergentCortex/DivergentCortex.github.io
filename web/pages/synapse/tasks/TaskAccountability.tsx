@@ -1,4 +1,5 @@
 import { FactStrip } from '@/core/layout/FactStrip'
+import { SectionHeader } from '@/core/components/SectionHeader'
 import type { TaskAccountability as Accountability, TaskRow } from './types'
 
 interface Step { label: string; value: string | null; absent: string; kind?: 'resolved' }
@@ -8,7 +9,7 @@ function joined(ids: readonly string[] | undefined): string | null {
 }
 
 function steps(task: TaskRow, accountability: Accountability | null): Step[] {
-  const none = accountability ? 'none recorded' : 'not in this capture'
+  const none = accountability ? 'none recorded' : 'not reported'
   return [
     { label: 'built by', value: accountability?.original_builder_id ?? task.creator_id, absent: none },
     { label: 'owner', value: accountability?.current_owner_id ?? task.owner_id, absent: 'unassigned' },
@@ -23,7 +24,7 @@ function steps(task: TaskRow, accountability: Accountability | null): Step[] {
 export function TaskAccountability({ task, accountability }: { task: TaskRow; accountability: Accountability | null }) {
   const transfers = accountability?.ownership_transfers ?? []
   return <section aria-label="Accountability" className="cortex-task-board__panel">
-    <span className="cortex-task-view__section-label">Accountability</span>
+    <SectionHeader title="Accountability" />
     <FactStrip size="compact" className="cortex-task-view__steps">
       {steps(task, accountability).map(step => <div className="cortex-task-view__step" key={step.label} data-kind={step.kind} data-set={step.value ? '' : undefined}>
         <span className="cortex-task-view__step-track"><span className="cortex-task-view__step-dot" /><span className="cortex-task-view__step-rail" /></span>
