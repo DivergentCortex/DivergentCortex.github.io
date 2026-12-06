@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1444] - Add the engineering depth view to the portal doorways (#4042)
+Add the engineering depth view to the portal doorways (#4042)
+
+Each doorway that has a depth entry in showcase.json gets one Go deeper control in its What is X card. It opens a dialog lit by the current door with the problem, architecture, engineering, how it differs, where it stands and links into the demo. Each architecture and engineering item is its own expandable section whose title is the control, with its optional points listed inside. Escape, the close key, the scrim and Back all close it and focus returns to the control. Door keys and the wheel are ignored while it is open. The control sits in the title row without changing the height of the card, so every door looks as it did when the view is closed.
+
 ## [2026.12.06.1443] - Record the four Synapse tour stories by title in INDEX.md (#4050)
 Record the four Synapse tour stories by title in INDEX.md (#4050)
 
