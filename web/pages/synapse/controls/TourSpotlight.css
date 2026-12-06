@@ -1,0 +1,75 @@
+.synapse-tour-scrim {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  z-index: var(--cortex-layer-tooltip);
+  pointer-events: none;
+}
+
+.synapse-tour-scrim__veil {
+  fill: color-mix(in srgb, var(--cortex-void) 76%, transparent);
+}
+
+.synapse-tour-scrim__hole,
+.synapse-tour-scrim__ring {
+  rx: var(--cortex-radius-panel);
+  ry: var(--cortex-radius-panel);
+  transition: x var(--cortex-motion-control) var(--cortex-ease-out),
+    y var(--cortex-motion-control) var(--cortex-ease-out),
+    width var(--cortex-motion-control) var(--cortex-ease-out),
+    height var(--cortex-motion-control) var(--cortex-ease-out);
+}
+
+.synapse-tour-scrim__ring {
+  --tour-ring-color: var(--cortex-data-frost);
+  fill: none;
+  stroke: var(--tour-ring-color);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tour-ring-color) 60%, transparent));
+}
+
+.synapse-tour-pointer {
+  transition: translate var(--cortex-motion-control) var(--cortex-ease-out);
+}
+
+.synapse-tour-pointer__dot {
+  fill: var(--cortex-text-primary);
+  stroke: var(--cortex-void);
+  stroke-width: 2px;
+}
+
+.synapse-tour-pointer__wave {
+  fill: none;
+  stroke: var(--cortex-data-frost);
+  stroke-width: 2px;
+  animation: synapse-tour-pointer-wave var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+}
+
+@keyframes synapse-tour-pointer-wave {
+  from { r: 6px; opacity: 1; }
+  to { r: 30px; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synapse-tour-scrim__hole,
+  .synapse-tour-scrim__ring,
+  .synapse-tour-pointer {
+    transition: none;
+  }
+  .synapse-tour-pointer__wave {
+    animation: none;
+    r: 18px;
+  }
+}
+
+@media (forced-colors: active) {
+  .synapse-tour-scrim__veil {
+    fill: Canvas;
+    fill-opacity: 0.7;
+  }
+  .synapse-tour-scrim__ring {
+    stroke: Highlight;
+    filter: none;
+  }
+}

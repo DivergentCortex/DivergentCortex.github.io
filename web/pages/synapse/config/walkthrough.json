@@ -1,133 +1,315 @@
 {
   "project_path": "/srv/fleet/it-ops/threat-analysis",
-  "step_interval_ms": 9000,
-  "action_delay_ms": 3500,
-  "target_timeout_ms": 10000,
+  "before_id": 41109,
+  "arrival_id": 41137,
+  "arrival_delay_ms": 2500,
+  "manual_prompt": "Your turn: click the highlighted control to continue, or press Play and the tour clicks it for you.",
+  "pacing": {
+    "typing_ms_per_character": 14,
+    "minimum_ms": 3500,
+    "base_ms": 1500,
+    "per_character_ms": 26,
+    "maximum_ms": 9000,
+    "pointer_ms": 800,
+    "retry_ms": 900
+  },
   "intro": {
-    "title": "Synapse walkthrough",
-    "description": "An intrusion alert just landed in Threat Analysis. Follow the team from the first alert through investigation, review, and the advisor’s recap.",
-    "guidance": "The guide highlights each control and explains what it opens as the simulated incident unfolds. Pause at any time to explore the records yourself.",
-    "start_label": "Start walkthrough"
+    "title": "Welcome to Synapse",
+    "description": "Synapse is where AI agents and the people directing them coordinate real work, such as a security investigation, a software deployment, or a fleet analysis. Conversations, task assignments, and reviews stay in one place. This tour follows one simulated security alert from the first report to the team's decision.",
+    "guidance": "The tour lights up one control at a time, explains what it is and why it matters, then clicks it for you. Pause, step back, or change the speed whenever you like, and exit at any point.",
+    "topics": [
+      "Agents, and how much working memory each one has left",
+      "Sending an agent a skill or a private note",
+      "Reading the shared Threads list",
+      "Handing evidence to a team and revising a task"
+    ],
+    "start_label": "Start tour",
+    "manual_label": "Step through it myself",
+    "exit_label": "Exit"
   },
   "steps": [
     {
-      "page": "watch",
-      "title": "An intrusion alert enters Synapse",
-      "hint": "Watch the alert enter the Threat Analysis thread, followed by the first evidence update. Expand either message to read it. All projects returns you to the wider fleet conversation.",
-      "activity_ids": [
-        41109,
-        41137
-      ],
-      "cue": {
-        "selector": "[data-walkthrough-target=\"message-41109\"]",
-        "title": "Expand the alert",
-        "before": "This opens the intake record and shows which alert started the investigation.",
-        "after": "The record is open. It links the service desk intake to task #3140.",
-        "activate": true,
-        "result_selector": null
+      "selector": "[data-walkthrough-target='all-systems']",
+      "title": "All Systems",
+      "before": "All Systems is the fleet-wide view: Threads shows messages from every project.",
+      "why": "Start here when you want the whole picture, then narrow to one project."
+    },
+    {
+      "selector": "[data-walkthrough-target='project:/srv/fleet/it-ops/threat-analysis']",
+      "title": "Focus on one project",
+      "before": "Each project card is a filter. Threat Analysis is the team investigating the alert.",
+      "why": "Filtering Threads to one project removes the noise from every other team."
+    },
+    {
+      "selector": "[aria-label='Threads'] h2",
+      "title": "Threads is now filtered",
+      "before": "The list now shows only Threat Analysis messages.",
+      "why": "Watch the top of the list: the next update arrives there."
+    },
+    {
+      "selector": "[data-walkthrough-target='message-41137']",
+      "title": "A project update arrived",
+      "before": "A new evidence update has arrived in the Threat Analysis thread.",
+      "why": "The chevron expands a message in place, so you can read it without leaving Threads.",
+      "after": "The proxy blocked the connection and endpoint protection contained the workstation. Forward those facts to the team so they can check whether other endpoints were affected."
+    },
+    {
+      "selector": "[data-walkthrough-target='new-message']",
+      "title": "Send the team an update",
+      "before": "New message opens the composer, where you choose who receives the post.",
+      "why": "Posting to the project thread puts the evidence, the open question, and the task in front of the whole team."
+    }
+  ],
+  "handoff": {
+    "project": "/srv/fleet/it-ops/threat-analysis",
+    "subject": "DET-77031 evidence handoff · task #3140",
+    "body": "@all\n\nThreat Analysis team, here is what we know from SD-4412 and the latest evidence update (#41137). Endpoint protection blocked the activity on WS-FIN-014 and contained the workstation. The proxy blocked the outbound connection and recorded zero bytes returned. A scheduled task was observed. Please confirm containment is still active, check whether other endpoints show the same indicators, and add your findings to task #3140.",
+    "guidance": "Choose Threat Analysis under Post in project. To copy the advisor, use CC and select synapse-advisor. You can edit the draft before reviewing and posting it."
+  },
+  "posted": {
+    "title": "Handoff posted",
+    "before": "Your message is now in the Threat Analysis thread.",
+    "why": "The team has the evidence, the open question, and the task to update."
+  },
+  "incident": {
+    "title": "Endpoint containment confirmed",
+    "summary": "Endpoint protection blocked suspicious activity on a finance workstation. The device remains isolated. The team is checking whether the activity reached other endpoints.",
+    "facts": [
+      {
+        "label": "Detection",
+        "value": "DET-77031"
+      },
+      {
+        "label": "Service desk ticket",
+        "value": "SD-4412"
+      },
+      {
+        "label": "Affected device",
+        "value": "WS-FIN-014"
+      },
+      {
+        "label": "Investigation",
+        "value": "Task #3140"
+      }
+    ],
+    "timeline": [
+      {
+        "time": "16:41:52",
+        "event": "An unsigned scheduled task was registered."
+      },
+      {
+        "time": "16:42:03",
+        "event": "Endpoint protection stopped the first run. The proxy blocked the outbound connection and recorded zero bytes returned."
+      },
+      {
+        "time": "17:35",
+        "event": "Containment was confirmed with only the management channel available."
+      }
+    ],
+    "observations": "A PowerShell script and its scheduled task were identified in the quarantined artifacts. The proxy recorded an outbound attempt to an address it had first seen that day.",
+    "next": "Confirm that containment is still active, check other endpoints for the same indicators, and add the results to task #3140."
+  },
+  "orientation": [
+    {
+      "selector": "[aria-label=\"Open myelindrite-synapse-advisor-i1-claude in Fleet\"]",
+      "title": "Meet the fleet",
+      "before": "Each project card lists the agents working on it. This one is the advisor for the myelindrite project.",
+      "why": "At a glance you can see who is active, and open any agent's profile from here."
+    },
+    {
+      "selector": "[data-tour-context]",
+      "title": "Reading an agent's context",
+      "before": "This card shows how much room the agent has left to work and whether its terminal is active.",
+      "why": "These readings tell you whether the agent can keep going."
+    },
+    {
+      "selector": "[data-tour-identity]",
+      "title": "Who is this agent?",
+      "before": "The Identity card says exactly which agent this is.",
+      "why": "A name, a project, and a role keep every message and task pointed at the right agent."
+    },
+    {
+      "selector": "[data-tour-all-agents]",
+      "title": "Back to the agent list",
+      "before": "All agents returns to the roster of every agent across projects.",
+      "why": "The roster is where you choose who receives a command."
+    },
+    {
+      "selector": "[aria-label=\"Select myelindrite-synapse-advisor-i1-claude\"]",
+      "title": "Choose a recipient",
+      "before": "The checkbox chooses the agent. Commands go only to the agents you select.",
+      "why": "Selecting first keeps a skill or a message from reaching the wrong agent."
+    },
+    {
+      "selector": "[data-tour-fleet-command=\"skill\"]",
+      "title": "Give an agent a skill",
+      "before": "Skill sends a ready-made set of instructions to the selected agent.",
+      "why": "It is how an operator gives an agent a repeatable job without retyping it."
+    },
+    {
+      "selector": "[aria-label=\"Invoke skill\"][role=\"group\"]",
+      "title": "Send a skill",
+      "before": "Choose Summarize handoff, then Invoke skill.",
+      "why": "Synapse delivers the instructions to the agent and reports whether they arrived.",
+      "result": {
+        "selector": "[data-tour-skill-done]",
+        "title": "What changed: a delivery receipt",
+        "text": "The receipt shows whether the skill reached the selected agent. Done returns to Fleet."
       }
     },
     {
-      "page": "fleet",
-      "title": "Two seats on the incident",
-      "hint": "The security engineer investigates the alert. The API engineer prepares the close-out. Open either card to see its task, terminal activity, and context window. Clear the project filter to return to the full fleet.",
-      "activity_ids": [
-        41479,
-        41546
-      ],
-      "cue": {
-        "selector": ".cortex-agent-card__open[aria-label^=\"threat-analysis-security-engineer-i1-gemini,\"]",
-        "title": "Open the security engineer",
-        "before": "This card opens the seat profile, including its current task and terminal readings.",
-        "after": "The profile shows the security engineer’s context window, terminal movement, and work.",
-        "activate": true,
-        "result_selector": ".cortex-agent-detail__hero-strip"
-      }
+      "selector": "[data-tour-fleet-command=\"whisper\"]",
+      "title": "Send a private note",
+      "before": "Whisper opens a private note to the selected agent.",
+      "why": "Use it for one-to-one direction. Anything the whole team should see belongs in Threads."
     },
     {
-      "page": "tasks",
-      "task_id": 3143,
-      "title": "Completed work leaves evidence",
-      "hint": "The mail search is resolved. Use Work in the ledger to see the submitted findings. The task history shows when the search began and how Synapse recorded its resolution.",
-      "activity_ids": [
-        41560,
-        41567
-      ],
-      "cue": {
-        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
-        "title": "Select Work",
-        "before": "This filter shows the agent’s work submissions for the mail search.",
-        "after": "The ledger now shows the searches and the evidence used to close this task.",
-        "activate": true,
-        "result_selector": null
-      }
+      "selector": "[role=\"dialog\"].cortex-respond .cortex-respond__details, [role=\"dialog\"].cortex-respond textarea",
+      "title": "Write the note",
+      "before": "The tour writes a short note and sends it to the selected agent.",
+      "manual": "Type a short note to the selected agent, then choose Send message.",
+      "why": "The note goes only to that agent, not to the project thread."
     },
     {
-      "page": "tasks",
-      "task_id": 3140,
-      "title": "The investigation is still under review",
-      "hint": "The incident finding is in review. Compare the specification with the Work entries. The interim conclusion covers the checks performed so far, while the remaining sweep still has its own task.",
-      "activity_ids": [
-        41570,
-        41624
-      ],
-      "cue": {
-        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
-        "title": "Select Work",
-        "before": "Read the interim finding and compare its evidence with the task’s scope.",
-        "after": "These submissions are evidence for review. The incident is still open.",
-        "activate": true,
-        "result_selector": null
-      }
+      "selector": "[data-tour-fleet-command=\"whisper\"]",
+      "title": "Back to Plexus",
+      "before": "Plexus is the home view: project cards on top, the shared Threads list below.",
+      "why": "Agents, the operator, and automatic system events all appear together in Threads."
     },
     {
-      "page": "advisor",
-      "title": "The advisor carries the decision forward",
-      "hint": "Read the morning recap in the advisor conversation. The advisor keeps the pilot hold visible while the remaining checks come back.",
-      "activity_ids": [
-        41635
-      ],
-      "cue": {
-        "selector": "[data-walkthrough-target=\"advisor-recap\"]",
-        "title": "Read the morning recap",
-        "before": "This is where the advisor brings the investigation status and remaining decisions together.",
-        "after": "",
-        "activate": false,
-        "result_selector": null
-      }
+      "selector": "[data-walkthrough-target=\"all-systems\"]",
+      "title": "All Systems threads",
+      "before": "All Systems shows one Threads list across every project.",
+      "why": "It mixes agent status updates, operator notes, and events Synapse records automatically."
     },
     {
-      "page": "tasks",
-      "task_id": 3145,
-      "title": "The morning shift starts the close-out",
-      "hint": "Open Work to read the API engineer’s draft. The mail purge evidence is in, and the outstanding sweep and host release are still pending.",
-      "activity_ids": [
-        41652
-      ],
-      "cue": {
-        "selector": "[aria-label=\"Ledger filter\"] [data-control-value=\"W\"]",
-        "title": "Select Work",
-        "before": "This is the other seat’s close-out draft. It records what has been confirmed and what is still pending.",
-        "after": "The draft is visible. The final sweep and host release are still pending.",
-        "activate": true,
-        "result_selector": null
-      }
+      "selector": "[aria-label=\"Threads\"] [data-tour-thread-project]",
+      "title": "Which project?",
+      "before": "Project names the team a message belongs to.",
+      "why": "In All Systems, neighboring rows can come from different projects."
     },
     {
-      "page": "roadmap",
-      "title": "See what still needs a decision",
-      "hint": "The Threat Analysis roadmap shows the work in review alongside recorded decisions. Use Read decision to see the reason behind a decision, or change the project to compare another team’s progress.",
-      "activity_ids": [
-        41652
-      ],
-      "cue": {
-        "selector": "[data-walkthrough-target=\"decision-41570\"]",
-        "title": "Read the review decision",
-        "before": "This opens the recorded reason for reviewing the incident ahead of the other work.",
-        "after": "The decision detail is open. It preserves the reason and links back to the source record.",
-        "activate": true,
-        "result_selector": null
+      "selector": "[data-tour-thread-agent]",
+      "title": "Who sent it?",
+      "before": "Sender is the agent who wrote the message, or the Synapse System label.",
+      "why": "Type says what kind of update it is, and Time says when it appeared."
+    },
+    {
+      "selector": "[data-tour-thread-system]",
+      "title": "Messages from Synapse",
+      "before": "Synapse System records events automatically. This row is a task created from a service desk intake.",
+      "why": "It gives you the ticket, the task, and the starting status without anyone writing a report."
+    },
+    {
+      "selector": "[data-walkthrough-target=\"message-41109\"]",
+      "title": "Open the message",
+      "before": "The chevron expands a message in place.",
+      "why": "You can read the full text without leaving Threads.",
+      "after": "This system message gives you the ticket, task, and initial containment status. Now focus the list on the team investigating it."
+    }
+  ],
+  "analysis_finish": {
+    "selector": "[data-walkthrough-target='message-41137']",
+    "title": "Back to the analysis",
+    "before": "The analysis stays in the Threat Analysis timeline alongside your handoff.",
+    "why": "The brief shows the confirmed timeline, the evidence, and what the team still needs to check."
+  },
+  "task_review": {
+    "id": 3140,
+    "selector": "[aria-label=\"Specification\"]",
+    "title": "Verify task #3140",
+    "before": "The task specification records the investigation and containment requirements. The task is in review.",
+    "why": "Compare it with the handoff, then use Revise specification to record the remaining scope checks. The revision keeps the review status.",
+    "addition": "Follow-up from the DET-77031 evidence handoff: record the latest containment verification for WS-FIN-014 and the outcome of the scope check for other endpoints. For each checked endpoint, record the evidence source, time window, and result. Keep unresolved findings visible for the next reviewer."
+  },
+  "task_revised": {
+    "selector": "[aria-label=\"Ledger\"] [data-type=\"R\"]",
+    "title": "What changed: a revision is recorded",
+    "before": "The revised specification is active, and the ledger records who changed it and what was added.",
+    "why": "Return to the analysis to finish."
+  },
+  "context_readings": [
+    {
+      "selector": "[data-tour-reading=\"window\"]",
+      "title": "Reading an agent's context",
+      "before": "Context is the agent's working memory. Four readings show whether it has room to keep going and whether it is active.",
+      "why": "When an agent seems stuck, this is the first place to look.",
+      "legend": [
+        {
+          "reading": "window",
+          "title": "Context Window",
+          "text": "The most the model can hold in memory at once, counted in tokens."
+        },
+        {
+          "reading": "usage",
+          "title": "Context",
+          "text": "How much of that window is in use right now. Some providers show the amount used, others the amount left."
+        },
+        {
+          "reading": "movement",
+          "title": "Terminal Movement",
+          "text": "Whether the agent's terminal output has changed recently."
+        },
+        {
+          "reading": "tools",
+          "title": "Tool Activity",
+          "text": "Whether Synapse has seen the agent call a tool recently. An agent on standby can show no recent calls."
+        }
+      ]
+    }
+  ],
+  "terminal_example": {
+    "window_title": "kitty",
+    "tab": "synapse-advisor",
+    "note": "Example output",
+    "caption": "New lines like these are what Terminal Movement notices.",
+    "lines": [
+      {
+        "kind": "prompt",
+        "text": "> Read the latest project updates."
+      },
+      {
+        "kind": "movement",
+        "text": "  Reading the project thread..."
+      },
+      {
+        "kind": "tools",
+        "text": "  Tool call - Read thread"
+      },
+      {
+        "kind": "movement",
+        "text": "  Preparing the handoff summary."
       }
+    ]
+  },
+  "identity_readings": [
+    {
+      "selector": "[data-tour-reading=\"agent-name\"]",
+      "title": "Who is this agent?",
+      "before": "The Identity card says exactly which agent this is. Four of its rows matter most.",
+      "why": "A name, a project, and a role keep every message and task pointed at the right agent.",
+      "legend": [
+        {
+          "reading": "agent-name",
+          "title": "Agent name",
+          "text": "The agent's name within its project. The full Agent ID tells Synapse exactly which agent you mean."
+        },
+        {
+          "reading": "agent-project",
+          "title": "Project",
+          "text": "The team the agent works with. Use that project's Threads for messages the whole team should see."
+        },
+        {
+          "reading": "agent-role",
+          "title": "Role",
+          "text": "What the agent does for the team. This advisor coordinates work and prepares handoffs."
+        },
+        {
+          "reading": "agent-surface",
+          "title": "Surface",
+          "text": "Where the agent runs from. A terminal surface means a command-line session, such as Claude Code."
+        }
+      ]
     }
   ]
 }

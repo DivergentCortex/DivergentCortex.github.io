@@ -25,6 +25,19 @@
   margin: 0;
 }
 
-.synapse-walkthrough-intro > button {
-  align-self: start;
+.synapse-walkthrough-intro__topics {
+  display: grid;
+  gap: var(--cortex-space-xs);
+  margin: 0;
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  list-style: none;
+  border-inline-start: var(--cortex-space-xs) solid var(--cortex-data-frost);
+  background: color-mix(in srgb, var(--cortex-data-frost) 8%, transparent);
+}
+
+.synapse-walkthrough-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cortex-space-sm);
 }

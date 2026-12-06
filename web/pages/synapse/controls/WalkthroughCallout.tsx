@@ -1,119 +1,128 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Card } from '@/core/components/Surface'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { GuideText } from './GuideText'
+import { TourSpotlight } from './TourSpotlight'
+import { TourTerminal } from './TourTerminal'
+import { TourTransport } from './TourTransport'
+import walkthrough from '../config/walkthrough.json'
+import { typingPace } from './tourPacing'
+import { controlsEdge, placePanel } from './tourPlacement'
+import { tourCopy } from './tourCopy'
+import { useTourAnchors, type TourAnchors } from './useTourAnchors'
+import type { PanelPlacement } from './tourPlacement'
+import type { TerminalExample, TourCue } from './tourTypes'
 import './WalkthroughCallout.css'
 
-export interface WalkthroughCue {
-  selector: string
-  title: string
-  before: string
-  after: string
-  activate: boolean
-  result_selector: string | null
+/** Bottom of the viewport the step panel leaves free for the tour controls. */
+const TRANSPORT_RESERVE = 88
+const TERMINAL_WIDTH = 336
+const TERMINAL_GAP = 16
+/** Each reading's definition starts typing this many characters' time after the one above it. */
+const LEGEND_STAGGER = 36
+
+/** Puts the terminal window on whichever side of the step panel has room for it. */
+function terminalPlacement(place: PanelPlacement | null, anchors: TourAnchors | null, inDialog: boolean): 'right' | 'left' | 'stack' {
+  if (!place || !anchors || place.side === 'dock') return inDialog ? 'right' : 'left'
+  if (place.left + anchors.panel.width + TERMINAL_GAP + TERMINAL_WIDTH <= anchors.viewport.width) return 'right'
+  return place.left - TERMINAL_GAP - TERMINAL_WIDTH >= 0 ? 'left' : 'stack'
 }
 
-interface Position {
-  top: number
-  left: number
-  side: 'above' | 'below'
+interface WalkthroughCalloutProps {
+  cue: TourCue
+  step: number
+  total: number
+  onNext?: () => void
+  onBack?: () => void
+  onForward?: () => void
+  nextLabel?: string
+  requireExpanded?: boolean
+  finished?: boolean
+  inDialog?: boolean
+  playing: boolean
+  playbackSpeed: number
+  onPlayback: () => void
+  onSpeedChange: (speed: number) => void
+  terminalExample?: TerminalExample
+  pointerTarget: HTMLElement | null
+  onCopy: (copy: string | null) => void
+  onExit: () => void
 }
 
-export function WalkthroughCallout({ cue, demonstrate, delayMs, onDemonstrated }: {
-  cue: WalkthroughCue
-  demonstrate: boolean
-  delayMs: number
-  onDemonstrated: () => void
-}) {
+export function WalkthroughCallout({
+  cue, step, total, onNext, onBack, onForward, nextLabel = 'Next', requireExpanded = false, finished, inDialog = false,
+  playing, playbackSpeed, onPlayback, onSpeedChange, terminalExample, pointerTarget, onCopy, onExit,
+}: WalkthroughCalloutProps) {
   const id = useId()
-  const anchor = useRef<HTMLElement | null>(null)
-  const activated = useRef(false)
-  const [complete, setComplete] = useState(false)
-  const [position, setPosition] = useState<Position | null>(null)
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
+  const [probe, setProbe] = useState<HTMLSpanElement | null>(null)
+  const { host, anchors, origin } = useTourAnchors(cue, id, inDialog, panel, probe)
+  const expanded = anchors?.expanded ?? false
+  const copy = tourCopy(cue, expanded, anchors?.showingResult ?? false, !playing)
+  const pointer = useMemo(() => pointerTarget?.isConnected ? pointerTarget.getBoundingClientRect() : null, [pointerTarget])
 
   useEffect(() => {
-    let frame = 0
-    let previousDescription: string | null = null
-    const selector = complete && cue.result_selector ? cue.result_selector : cue.selector
-    function onTargetClick() {
-      activated.current = true
-      setComplete(true)
-      onDemonstrated()
-    }
-    function release() {
-      if (!anchor.current) return
-      anchor.current.removeAttribute('data-walkthrough-highlight')
-      if (previousDescription === null) anchor.current.removeAttribute('aria-describedby')
-      else anchor.current.setAttribute('aria-describedby', previousDescription)
-      anchor.current.removeEventListener('click', onTargetClick)
-      anchor.current = null
-    }
-    function measure() {
-      const next = Array.from(document.querySelectorAll<HTMLElement>(selector))
-        .find(node => node.getClientRects().length > 0) ?? null
-      if (next !== anchor.current) {
-        release()
-        if (next) {
-          anchor.current = next
-          previousDescription = next.getAttribute('aria-describedby')
-          next.setAttribute('aria-describedby', [previousDescription, id].filter(Boolean).join(' '))
-          next.setAttribute('data-walkthrough-highlight', '')
-          if (cue.activate && !complete) next.addEventListener('click', onTargetClick)
-          next.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-        }
-      }
-      const rect = next?.getBoundingClientRect()
-      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) {
-        setPosition(null)
-        return
-      }
-      const side = rect.top > window.innerHeight / 2 ? 'above' : 'below'
-      const top = side === 'above' ? rect.top : rect.bottom
-      const left = rect.left + rect.width / 2
-      setPosition(current => current?.top === top && current.left === left && current.side === side ? current : { side, top, left })
-    }
-    function schedule() {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(measure)
-    }
-    const observer = new MutationObserver(schedule)
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] })
-    window.addEventListener('resize', schedule)
-    window.addEventListener('scroll', schedule, true)
-    measure()
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', schedule)
-      window.removeEventListener('scroll', schedule, true)
-      window.cancelAnimationFrame(frame)
-      release()
-    }
-  }, [cue, complete, id, onDemonstrated])
+    onCopy(copy.text)
+    return () => onCopy(null)
+  }, [copy.text, onCopy])
 
-  const cueVisible = position !== null
   useEffect(() => {
-    if (!demonstrate || !cueVisible || activated.current) return
-    const timer = window.setTimeout(() => {
-      const target = anchor.current
-      if (!target || target.matches(':disabled') || activated.current) return
-      if (cue.activate && !target.matches('[aria-checked="true"], [aria-expanded="true"]')) {
-        target.click()
-        return
-      }
-      activated.current = true
-      if (cue.activate) setComplete(true)
-      onDemonstrated()
-    }, delayMs)
-    return () => window.clearTimeout(timer)
-  }, [cue.activate, demonstrate, cueVisible, delayMs, onDemonstrated])
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('[role="dialog"]')) onExit()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onExit])
 
-  if (!position) return null
+  const ready = !requireExpanded || expanded
+  const advance = onForward
+    ? { label: 'Next', ready: true, onClick: onForward }
+    : { label: onNext ? nextLabel : 'Next', ready: Boolean(onNext) && ready, onClick: onNext }
+
+  const edge = anchors ? controlsEdge(anchors.bounds, anchors.viewport, TRANSPORT_RESERVE) : 'bottom'
+  const place = anchors ? placePanel(anchors.bounds, anchors.panel, anchors.viewport, { edge, size: TRANSPORT_RESERVE }) : null
+  const docked = !place || place.side === 'dock'
+  const terminalSide = terminalExample ? terminalPlacement(place, anchors, inDialog) : undefined
+  const pace = typingPace(playbackSpeed)
+  // Each line starts typing when the one before it has finished.
+  const whyAt = copy.lead.length * pace
+  const legendAt = whyAt + (copy.why?.length ?? 0) * pace
+  // A step that waits for the visitor's own click says so once the words above it have typed.
+  const asksForClick = !playing && !advance.ready && !cue.manual
+  const promptAt = legendAt + (copy.legend ? (copy.legend.length + 2) * LEGEND_STAGGER * pace : 0)
+
   return createPortal(
-    <div className="synapse-walkthrough-callout" data-side={position.side}
-      style={{ top: position.top, '--walkthrough-x': `${position.left}px` } as CSSProperties} aria-live="polite">
-      <Card title={cue.title} headingTreatment="elevated">
-        <p id={id}>{complete ? cue.after : cue.before}</p>
-      </Card>
-    </div>,
-    document.body,
+    <>
+    <span ref={setProbe} className="synapse-tour-origin" aria-hidden="true" />
+    <div className="synapse-tour-layer" data-tour-layer style={{ translate: `${-origin.left}px ${-origin.top}px` }}>
+      {anchors && <TourSpotlight targets={anchors.targets} pointer={pointer} />}
+      <div ref={setPanel} className="synapse-tour-callout" data-side={place?.side ?? 'dock'} data-in-dialog={inDialog || undefined}
+        data-waiting={docked || undefined} data-pending={(anchors && anchors.panel.height === 0) || undefined}
+        style={place && !docked ? { top: place.top, left: place.left, '--tour-arrow': `${place.arrow}px` } as CSSProperties : undefined}>
+        <Card className="synapse-tour-callout__card" title={copy.title}
+          titleMeta={<RecessedWell tone="frost">Step {step} of {total}</RecessedWell>}>
+          <div id={id} aria-live="polite" className="synapse-tour-callout__copy">
+            {copy.changed && <span className="cortex-field-label synapse-tour-callout__changed">What changed</span>}
+            <p className="synapse-tour-callout__lead"><GuideText text={copy.lead} pace={pace} /></p>
+            {copy.why && <p className="synapse-tour-callout__why"><span className="cortex-field-label">Why it matters</span> <GuideText text={copy.why} delay={whyAt} pace={pace} /></p>}
+            {copy.legend && <ul className="synapse-tour-legend">
+              {copy.legend.map((entry, index) => <li key={entry.reading} className="synapse-tour-legend__item" data-reading={entry.reading}>
+                <strong>{entry.title}</strong>
+                <GuideText text={entry.text} delay={legendAt + index * LEGEND_STAGGER * pace} pace={pace} />
+              </li>)}
+            </ul>}
+            {asksForClick && <RecessedWell tone="frost" className="synapse-tour-callout__prompt">
+              <GuideText text={walkthrough.manual_prompt} delay={promptAt} pace={pace} />
+            </RecessedWell>}
+          </div>
+        </Card>
+        {terminalExample && terminalSide && <TourTerminal example={terminalExample} side={terminalSide} />}
+      </div>
+      <TourTransport edge={edge} step={step} total={total} playing={playing} speed={playbackSpeed} onBack={onBack} advance={advance}
+        onPlayback={onPlayback} onSpeed={onSpeedChange} exitLabel={finished && ready ? 'Finish tour' : 'Exit tour'} onExit={onExit} />
+    </div>
+    </>,
+    host,
   )
 }

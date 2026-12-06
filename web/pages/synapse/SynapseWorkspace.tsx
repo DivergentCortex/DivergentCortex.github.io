@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { readModalView } from '@/core/runtime/modalHistory'
@@ -12,16 +12,17 @@ import { ErrorBoundary } from '@/core/components/ErrorBoundary'
 import { RadioGroup } from '@/core/components/FormControls'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import site from '../../config/site.json'
+import visitorPages from '../../config/visitor-pages.json'
 import { synapsePages } from './pages'
 import { ThreadsPanel } from './threads/ThreadsPanel'
 import { useThreadSelection } from './threads/useThreadSelection'
 import { RespondDialog } from './threads/RespondDialog'
 import { useRespondDialog } from './threads/useRespondDialog'
-import { useSynapseResponse } from './data/liveApi'
 import { useMessages } from './data/messageViews'
 import { SystemMessagesButton, type ThreadFilter } from './threads/ThreadControls'
 import { TaskBoard, type TaskRow } from './boards/TaskBoard'
 import { FleetBoard, type AgentRow } from './boards/FleetBoard'
+import { useSynapseResponse } from './data/liveApi'
 import { useActiveProjects, type ProjectRow } from './data/activeProjects'
 import type { FleetScope } from './boards/fleetFilter'
 import { PerformanceBoard } from './boards/PerformanceBoard'
@@ -39,7 +40,8 @@ import { RequestsTabs, RequestsView, requestsFootNote, type RequestsTab } from '
 import { PopoutFoot } from './popouts/PopoutFoot'
 import { PageHeader } from '@/core/components/PageHeader'
 import { WalkthroughCallout } from './controls/WalkthroughCallout'
-import { ShowcaseWalkthrough } from './controls/ShowcaseWalkthrough'
+import { useTourAutoplay } from './controls/useTourAutoplay'
+import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
 import walkthrough from './config/walkthrough.json'
 import './controls/ShowcaseWalkthrough.css'
 
@@ -53,6 +55,19 @@ interface OverviewEntry {
   scope?: FleetScope | null
   agent?: AgentRow | null
   task?: TaskRow
+}
+
+interface TourStop {
+  key: string
+  orientation: number | null
+  profileReading: number
+  tourIndex: number | null
+  project: string | null
+  overview: OverviewEntry[]
+  arrival: boolean
+  handoffId: number | null
+  taskVerified: boolean
+  analysisFinish: boolean
 }
 
 function initialModal(): string | null {
@@ -85,70 +100,52 @@ export function SynapseWorkspace() {
   })
   const modal = overview.at(-1)?.page ?? null
   const [tourIntroOpen, setTourIntroOpen] = useState(tourRequested)
+  const [playing, setPlaying] = useState(false)
+  const [playbackSpeed, setPlaybackSpeed] = useState(1)
+  const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
+  const [restoredOverview, setRestoredOverview] = useState(0)
+  const [profileReading, setProfileReading] = useState(0)
+  const [orientation, setOrientation] = useState<number | null>(null)
+  const [analysisFinish, setAnalysisFinish] = useState(false)
+  const [taskVerified, setTaskVerified] = useState(false)
   const [tourIndex, setTourIndex] = useState<number | null>(null)
-  const [tourPlaying, setTourPlaying] = useState(false)
-  const [showNextUpdate, setShowNextUpdate] = useState(false)
-  const [showDemonstration, setShowDemonstration] = useState(false)
-  const [cueComplete, setCueComplete] = useState(false)
-  const [cueUnavailable, setCueUnavailable] = useState(false)
-  const onCueDemonstrated = useCallback(() => setCueComplete(true), [])
+  const [arrival, setArrival] = useState(false)
+  const [handoffId, setHandoffId] = useState<number | null>(null)
+  const incidentTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail', {
+    task_id: walkthrough.task_review.id, project_path: walkthrough.project_path,
+  }, handoffId !== null)
+  const handoffCue = useMemo(() => handoffId === null ? null : {
+    ...walkthrough.posted, selector: `[data-walkthrough-target="message-${handoffId}"]`,
+  }, [handoffId])
   const tourStep = tourIndex === null ? null : walkthrough.steps[tourIndex]
-  const lastTourStep = tourIndex === walkthrough.steps.length - 1
-  const goToTourStep = useCallback((index: number) => {
-    const step = walkthrough.steps[index]
-    if (!step) return
-    setTourIndex(index)
-    setShowNextUpdate(false)
-    setShowDemonstration(false)
-    setCueComplete(false)
-    setCueUnavailable(false)
-    setScopePath(walkthrough.project_path)
+
+  function startTour(autoplay = false) {
+    setPlaying(autoplay)
+    setTourIntroOpen(false)
+    setTourHistory({ stops: [], index: -1 })
+    setProfileReading(0)
+    setOrientation(0)
+    setTourIndex(null)
+    setAnalysisFinish(false)
+    setTaskVerified(false)
+    setArrival(false)
+    setHandoffId(null)
+    setScopePath(null)
     setView('stream')
     setThreadPage(1)
     setThreadFilter('all')
     setShowSystemMessages(true)
-    setOverview(step.page === 'watch' ? [] : [{
-      page: step.page, scope: step.page === 'fleet' ? { project_path: walkthrough.project_path, activity: 'all' } : null,
-    }])
-  }, [])
-  function exitTour() {
-    setTourPlaying(false)
-    setTourIndex(null)
+    setOverview([])
   }
-  useEffect(() => {
-    if (tourIndex === null || !tourPlaying || cueComplete) return
-    const timeout = window.setTimeout(() => {
-      setTourPlaying(false)
-      setCueUnavailable(true)
-    }, walkthrough.target_timeout_ms)
-    return () => window.clearTimeout(timeout)
-  }, [tourIndex, tourPlaying, cueComplete])
-  useEffect(() => {
-    if (tourIndex === null || !tourPlaying || !cueComplete) return
-    const update = window.setTimeout(() => setShowNextUpdate(true), walkthrough.step_interval_ms / 2)
-    const timeout = window.setTimeout(() => {
-      if (lastTourStep) setTourPlaying(false)
-      else goToTourStep(tourIndex + 1)
-    }, walkthrough.step_interval_ms)
-    return () => { window.clearTimeout(update); window.clearTimeout(timeout) }
-  }, [tourIndex, tourPlaying, cueComplete, lastTourStep, goToTourStep])
-  const tourTaskId = tourStep?.task_id
-  const tourTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail',
-    { project_path: walkthrough.project_path, task_id: tourTaskId }, tourTaskId !== undefined)
-  const { data: incidentThread } = useMessages(walkthrough.project_path, 'all', tourIndex !== null)
-  const updateIds = tourStep?.activity_ids ?? []
-  const updateId = showNextUpdate ? updateIds.at(-1) : updateIds[0]
-  const update = incidentThread?.items.find(row => row.message_id === updateId)
-  const tour = tourIndex !== null && tourStep && (
-    <ShowcaseWalkthrough title={tourStep.title} hint={tourStep.hint} step={tourIndex + 1} total={walkthrough.steps.length}
-      cueTitle={tourStep.cue.title} narration={cueComplete && tourStep.cue.after ? tourStep.cue.after : tourStep.cue.before}
-      completed={cueComplete} unavailable={cueUnavailable}
-      activity={update ? { sender: update.sender_display_name ?? update.sender_id ?? 'Synapse', title: update.topic ?? '' } : null} first={tourIndex === 0} last={lastTourStep}
-      playing={tourPlaying} onToggle={() => { setCueUnavailable(false); setTourPlaying(value => !value) }}
-      canDemonstrate={tourStep.cue.activate} onDemonstrate={() => { setCueUnavailable(false); setTourPlaying(false); setShowDemonstration(true) }}
-      onPrevious={() => { setTourPlaying(false); goToTourStep(tourIndex - 1) }}
-      onNext={() => { setTourPlaying(false); goToTourStep(tourIndex + 1) }} onExit={exitTour} />
-  )
+  function exitTour() {
+    setPlaying(false)
+    setOrientation(null)
+    setAnalysisFinish(false)
+    setTaskVerified(false)
+    setTourIndex(null)
+    setArrival(false)
+    setHandoffId(null)
+  }
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
   const [project_path, setScopePath] = useState<string | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
@@ -160,15 +157,95 @@ export function SynapseWorkspace() {
   const servedProjects = projectRead.rows
   const projects = servedProjects ?? NO_PROJECTS
   const projectLabel = projectRead.data?.projects.find(project => project.project_path === project_path)?.display_name ?? project_path
-  const replayUntil = tourStep && project_path === walkthrough.project_path ? updateId : undefined
+  const replayUntil = (orientation !== null || tourStep) && handoffId === null ? (arrival ? walkthrough.arrival_id : walkthrough.before_id) : undefined
   const { data: shown, pending: threadsPending, error: threadsError } = useMessages(project_path, threadFilter, view === 'stream', threadPage, replayUntil)
+  useEffect(() => {
+    if (tourIndex !== 1 || project_path !== walkthrough.project_path || threadsPending ||
+        !shown?.items.some(row => row.message_id === walkthrough.before_id)) return
+    setTourIndex(2)
+  }, [tourIndex, project_path, threadsPending, shown])
+  useEffect(() => {
+    if (tourIndex !== 2) return
+    const timer = window.setTimeout(() => setArrival(true), walkthrough.arrival_delay_ms)
+    return () => window.clearTimeout(timer)
+  }, [tourIndex])
   const threads = useThreadSelection(shown?.copy_projection ?? null, threadFilter, nextFilter => {
     setThreadFilter(nextFilter)
     setThreadPage(1)
   })
   const dialog = useRespondDialog()
+  const arrivalVisible = arrival && tourIndex === 2 && !threadsPending &&
+    shown?.items.some(row => row.message_id === walkthrough.arrival_id)
+  const profileReadings = orientation === 1 ? walkthrough.context_readings : orientation === 2 ? walkthrough.identity_readings : null
+  const orientationCue = orientation === null ? null : profileReadings?.[profileReading] ?? walkthrough.orientation[orientation]
+  const reviewingTask = modal === 'tasks' && handoffId !== null
+  const taskCue = reviewingTask ? (taskVerified ? walkthrough.task_revised : walkthrough.task_review) : null
+  const activeCue = taskCue ?? orientationCue ?? (analysisFinish ? walkthrough.analysis_finish : handoffCue ?? (arrivalVisible ? walkthrough.steps[3] : tourStep))
+  const composingHandoff = tourIndex === 4 && dialog.request?.open && dialog.request.mode === 'new'
+  const [tourCopyText, setTourCopyText] = useState<string | null>(null)
+  const pausePlayback = useCallback(() => setPlaying(false), [])
+  const pointerTarget = useTourAutoplay({
+    enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
+    orientation, selector: activeCue?.selector, project: 'threat-analysis', onPause: pausePlayback,
+  })
+  // The skill and Whisper dialogs have their own close controls and recipient state.
+  const insideFleetAction = orientation === 6 || orientation === 8
+  const replayableStop = activeCue && (orientation === null || orientation < 5 || orientation >= 10)
+  const stopKey = replayableStop ? JSON.stringify([orientation, profileReading, tourIndex, project_path, modal,
+    activeCue.selector, handoffId, taskVerified, analysisFinish]) : null
+  useEffect(() => {
+    if (!stopKey || dialog.request?.open) return
+    const stop = { key: stopKey, orientation, profileReading, tourIndex, project: project_path, overview,
+      arrival, handoffId, taskVerified, analysisFinish }
+    setTourHistory(previous => {
+      if (previous.stops[previous.index]?.key === stopKey) return previous
+      return { stops: [...previous.stops.slice(0, previous.index + 1), stop], index: previous.index + 1 }
+    })
+  }, [stopKey, dialog.request?.open, orientation, profileReading, tourIndex, project_path, overview, arrival, handoffId,
+    taskVerified, analysisFinish])
+
+  function restoreStop(index: number) {
+    const stop = tourHistory.stops[index]
+    if (!stop) return
+    setTourHistory(previous => ({ ...previous, index }))
+    setOrientation(stop.orientation)
+    setProfileReading(stop.profileReading)
+    setTourIndex(stop.tourIndex)
+    setScopePath(stop.project)
+    setThreadPage(1)
+    if (overview !== stop.overview || !stopKey) setRestoredOverview(value => value + 1)
+    setOverview(stop.overview)
+    setArrival(stop.arrival)
+    setHandoffId(stop.handoffId)
+    setTaskVerified(stop.taskVerified)
+    setAnalysisFinish(stop.analysisFinish)
+  }
+
+  const previousStop = tourHistory.index - (stopKey ? 1 : 0)
+  const nextStop = stopKey ? tourHistory.stops[tourHistory.index + 1] : undefined
+  const orientationActions: Record<number, string> = { 3: 'roster', 4: 'select', 5: 'skill', 6: 'skill-close', 7: 'whisper', 8: 'whisper-close' }
+  function advanceFleetOrientation(action: string) {
+    setOrientation(step => step !== null && orientationActions[step] === action ? step + 1 : step)
+  }
+  function nextOrientation() {
+    if (profileReadings && profileReading + 1 < profileReadings.length) {
+      setProfileReading(profileReading + 1)
+      return
+    }
+    if (profileReadings) setProfileReading(0)
+    if (orientation === 9) setOverview([])
+    if (orientation === 14) {
+      setOrientation(null)
+      setTourIndex(1)
+    } else if (orientation !== null) setOrientation(orientation + 1)
+  }
+  const canAdvanceOrientation = orientation !== null && ([1, 2].includes(orientation) || orientation >= 9)
   function setProjectPath(path: string | null) {
-    setTourPlaying(false)
+    if (handoffId !== null && path !== walkthrough.project_path) exitTour()
+    else if (tourIndex !== null && path !== walkthrough.project_path) {
+      setTourIndex(path ? 1 : 0)
+      setArrival(false)
+    }
     setScopePath(path)
     setThreadPage(1)
   }
@@ -187,15 +264,23 @@ export function SynapseWorkspace() {
     return () => lifecycle.abort()
   }, [modal])
 
-  function closeOverview() { exitTour(); setOverview(previous => previous.slice(0, -1)) }
-  function openTask(task: TaskRow) { setTourPlaying(false); setOverview(previous => [...previous, { page: 'tasks', task }]) }
+  function closeOverview() {
+    if (reviewingTask) setAnalysisFinish(true)
+    else if (orientation !== null && orientation >= 1 && orientation <= 9) setOrientation(10)
+    else exitTour()
+    setOverview(previous => previous.slice(0, -1))
+  }
+  function openTask(task: TaskRow) { exitTour(); setOverview(previous => [...previous, { page: 'tasks', task }]) }
   function openPage(id: string) {
     exitTour()
     if (id === 'watch') { setOverview([]); return }
     setOverview(previous => previous.at(-1)?.page === id ? previous : [...previous, { page: id }])
   }
   function openProjectFleet(scope: FleetScope, agent: AgentRow | null) {
-    setOverview(previous => [...previous, { page: 'fleet', scope, agent }])
+    const guidedProfile = orientation === 0 && agent !== null
+    if (guidedProfile) setOrientation(1)
+    else exitTour()
+    setOverview(previous => [...previous, { page: 'fleet', scope: guidedProfile ? null : scope, agent }])
   }
   const tray = <div className="cortex-tray">
     {health ? <RecessedWell tone={(health === 'healthy' ? 'ok' : health === 'critical' ? 'critical' : 'warning')}>● {health}</RecessedWell> : <RecessedWell>{healthRead.isPending ? 'loading' : 'health unavailable'}</RecessedWell>}
@@ -203,7 +288,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && tourIndex === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
+    {import.meta.env.VITE_SHOWCASE && tourIndex === null && orientation === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     <Action disabled>Pause</Action>
@@ -212,12 +297,11 @@ export function SynapseWorkspace() {
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door} currentDoor="synapse" currentPage={modal ?? "watch"} tray={tray} workspaceScroll="panel" onPage={openPage}>
       <div className="cortex-plexus-layout">
-        <PageHeader inline inset title={pages.find(page => page.id === 'watch')?.title ?? 'Plexus'} description="Fleet operations · Active projects, agent status, and live threads." />
-        {modal === null && tour}
+        <PageHeader inline inset title={pages.find(page => page.id === 'watch')?.title ?? 'Plexus'} description="Synapse brings agent conversations and project activity together. Pick a project to filter Threads, then expand a message to read the update." />
         <header className="cortex-watch-projects">
-          <nav className="cortex-watch-projects__list" aria-label="Project scope">
+          <nav className="cortex-watch-projects__list" data-tour-project-glow={orientation === 0 || undefined} aria-label="Project scope">
             <div className="cortex-watch-projects__bar">
-              <Button variant="secondary" size="small" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All projects</Button>
+              <Button variant="secondary" size="small" data-walkthrough-target="all-systems" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All Systems</Button>
               <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{projectLabel ? `Viewing ${projectLabel}` : 'Viewing all projects'}</span>
             </div>
             <BalancedCardGrid>{projects.map(project => (
@@ -239,7 +323,9 @@ export function SynapseWorkspace() {
       </div>
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus}
         projects={dialog.request.mode === 'new' ? servedProjects : projectRead.data?.projects ?? null}
-        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close} />}
+        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close}
+        handoff={tourIndex === 4 && handoffId === null && dialog.request.mode === 'new' ? walkthrough.handoff : undefined}
+        onHandoffPosted={setHandoffId} />}
       {modal !== null && <OverviewModal<{ id: string }> open historyDepth={overview.length} view={modal === 'advisor' ? 'advisor' : undefined}
         historyView={{ key: overviewHistoryKey, value: overview.map(entry => entry.page) }}
         onClose={closeOverview}
@@ -247,22 +333,19 @@ export function SynapseWorkspace() {
         subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>Fleet-wide <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{import.meta.env.VITE_SHOWCASE ? 'Demo agents · Most resolved tasks first' : 'Coding specialists · Fewest output tokens per resolved task first'} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? <>Health and services <CardHelpButton entryKey="system_overview" /></> : modal === 'fleet' ? <CardHelpButton entryKey="fleet_overview" /> : modal === 'settings' ? <CardHelpButton entryKey="settings_overview" /> : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
-        body={<>{tour}{overview.map(({ page, scope, agent, task }, index) => (
-          <div key={`${index}:${page}`} data-overview-pane hidden={index !== overview.length - 1}
-            onPointerDownCapture={() => { if (tourPlaying) setTourPlaying(false) }}
-            onKeyDownCapture={() => { if (tourPlaying) setTourPlaying(false) }}>
+        body={<>{import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.synapse[modal as keyof typeof visitorPages.synapse]}</p>}{overview.map(({ page, scope, agent, task }, index) => (
+          <div key={`${index}:${page}:${restoredOverview}`} data-overview-pane hidden={index !== overview.length - 1}>
             <ErrorBoundary title="This view could not render">
-              {page === 'tasks' && (task || tourTaskId === undefined
-                ? <TaskBoard initialTask={task ?? null} onExit={closeOverview} />
-                : tourTask.data ? <TaskBoard key={tourTaskId} initialTask={tourTask.data.task} onExit={closeOverview} />
-                : tourTask.error ? <UnservedNotice>{tourTask.error}</UnservedNotice> : <Loader />)}
+              {page === 'tasks' && <TaskBoard initialTask={task ?? null} onExit={closeOverview}
+                revisionDraft={reviewingTask ? walkthrough.task_review.addition : undefined}
+                onRevisionSaved={reviewingTask ? () => setTaskVerified(true) : undefined} />}
               {page === 'fleet' && <FleetBoard projects={projectRead.data?.projects ?? NO_PROJECTS} scope={scope ?? null}
                 initialAgent={agent} onClearScope={() => setOverview(entries => entries.map((entry, position) => position === index ? { ...entry, scope: null } : entry))}
-                onOpenTask={openTask} />}
+                onOpenTask={openTask} onTourAction={orientation !== null ? advanceFleetOrientation : undefined} />}
               {page === 'performance' && <PerformanceBoard />}
               {page === 'system' && <SystemBoard />}
               {page === 'advisor' && <AdvisorView openFleet={() => openPage('fleet')} />}
-              {page === 'roadmap' && <RoadmapView initialProject={tourStep ? walkthrough.project_path : null} />}
+              {page === 'roadmap' && <RoadmapView />}
               {page === 'requests' && <RequestsView tab={requestsTab} onOpenTask={openTask} />}
               {page === 'settings' && <SettingsBoard />}
             </ErrorBoundary>
@@ -271,14 +354,34 @@ export function SynapseWorkspace() {
       {import.meta.env.VITE_SHOWCASE && <Dialog open={tourIntroOpen} onClose={() => setTourIntroOpen(false)}
         title={walkthrough.intro.title} description={walkthrough.intro.description} className="synapse-walkthrough-intro" focusPanel>
         <p>{walkthrough.intro.guidance}</p>
-        <Button variant="primary" onClick={() => {
-          setTourIntroOpen(false)
-          goToTourStep(0)
-          setTourPlaying(true)
-        }}>{walkthrough.intro.start_label}</Button>
+        <ul className="synapse-walkthrough-intro__topics" aria-label="What the tour covers">
+          {walkthrough.intro.topics.map(topic => <li key={topic}>{topic}</li>)}
+        </ul>
+        <div className="synapse-walkthrough-intro__actions">
+          <Button variant="primary" onClick={() => startTour(true)}>{walkthrough.intro.start_label}</Button>
+          <Button variant="secondary" onClick={() => startTour()}>{walkthrough.intro.manual_label}</Button>
+          <Button variant="quiet" onClick={() => setTourIntroOpen(false)}>{walkthrough.intro.exit_label}</Button>
+        </div>
       </Dialog>}
-      {tourStep && <WalkthroughCallout key={tourIndex} cue={tourStep.cue}
-        demonstrate={showDemonstration || tourPlaying} delayMs={showDemonstration ? 0 : walkthrough.action_delay_ms} onDemonstrated={onCueDemonstrated} />}
+      {activeCue && (modal === null || orientationCue || taskCue) && (!dialog.request?.open || composingHandoff) && <WalkthroughCallout cue={activeCue}
+        inDialog={modal !== null || Boolean(composingHandoff)}
+        step={tourStepNumber({ orientation, profileReading, tourIndex, arrivalVisible: Boolean(arrivalVisible),
+          handoffPosted: handoffId !== null, reviewingTask, taskVerified, analysisFinish })} total={TOUR_STEP_COUNT}
+        playing={playing} playbackSpeed={playbackSpeed} onPlayback={() => setPlaying(value => !value)}
+        pointerTarget={pointerTarget} onCopy={setTourCopyText}
+        onSpeedChange={setPlaybackSpeed}
+        onBack={!insideFleetAction && previousStop >= 0 ? () => restoreStop(previousStop) : undefined}
+        onForward={nextStop ? () => restoreStop(tourHistory.index + 1) : undefined}
+        terminalExample={orientation === 1 ? walkthrough.terminal_example : undefined}
+        onNext={taskCue && taskVerified ? closeOverview : canAdvanceOrientation ? nextOrientation : arrivalVisible ? () => setTourIndex(4) :
+          handoffCue && !analysisFinish && !modal && incidentTask.data ? () => {
+            const task = incidentTask.data?.task
+            if (task) setOverview([{ page: 'tasks', task }])
+          } : undefined}
+        nextLabel={orientation === 9 ? 'Show Threads' : arrivalVisible ? 'Forward findings' :
+          taskCue ? 'Return to analysis' : handoffCue ? 'Verify task #3140' : undefined}
+        requireExpanded={Boolean(arrivalVisible) || orientation === 14 || analysisFinish}
+        finished={analysisFinish} onExit={exitTour} />}
     </SiteShell>
   )
 }

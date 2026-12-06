@@ -1,0 +1,47 @@
+.synapse-tour-transport {
+  position: fixed;
+  inset-block-end: var(--cortex-space-md);
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: fit-content;
+  z-index: calc(var(--cortex-layer-tooltip) + 2);
+  display: grid;
+  gap: var(--cortex-space-xs);
+  max-inline-size: calc(100vw - var(--cortex-space-lg) * 2);
+  padding: var(--cortex-space-sm);
+  color: var(--cortex-panel-ink);
+  background: color-mix(in srgb, var(--cortex-surface-elevated) 94%, var(--cortex-void));
+  border: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  border-radius: var(--cortex-radius-panel);
+  box-shadow: var(--cortex-panel-depth), 0 0 var(--cortex-space-md) var(--cortex-glow-rest);
+}
+
+.synapse-tour-transport[data-edge='top'] {
+  inset-block: var(--cortex-space-md) auto;
+}
+
+.synapse-tour-transport__progress {
+  inline-size: 100%;
+  block-size: var(--cortex-space-xs);
+  accent-color: var(--cortex-data-frost);
+}
+
+.synapse-tour-transport__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cortex-space-xs);
+}
+
+.synapse-tour-transport__speed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cortex-space-xs);
+}
+
+.synapse-tour-transport__speed output {
+  min-inline-size: 2.5ch;
+  text-align: center;
+  font-size: var(--cortex-text-data);
+}
