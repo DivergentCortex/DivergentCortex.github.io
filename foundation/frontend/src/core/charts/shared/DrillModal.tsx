@@ -13,7 +13,7 @@ export function DrillModal({ title, frames, help, onClose, onBack, returnFocus, 
   returnFocus: RefObject<HTMLElement | null>
   children: ReactNode
 }) {
-  return <Dialog open title={title} onClose={onClose} returnFocus={returnFocus}
+  return <Dialog open title={title} historyDepth={frames.length} onClose={frames.length > 1 ? onBack : onClose} returnFocus={returnFocus}
     description={frames.map(frame => JSON.stringify(frame)).join(' > ')}>
     <div><Button compact variant="quiet" disabled={frames.length < 2} onClick={onBack}>Back</Button></div>
     {help && <HelpDisclosure key={title} text={help} />}

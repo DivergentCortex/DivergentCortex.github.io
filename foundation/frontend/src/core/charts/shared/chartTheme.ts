@@ -18,17 +18,10 @@ export function chartTheme(element: HTMLElement) {
     return `rgba(${red},${green},${blue},${alpha / 255})`
   }
   const palette = [color('series-1'), color('series-2'), color('series-3'), color('series-4')]
-  const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-  const length = (name: string) => {
-    const value = token(name)
-    const parsed = Number.parseFloat(value)
-    if (Number.isNaN(parsed)) return 0
-    return value.trim().endsWith('rem') ? parsed * rootFontSize : parsed
-  }
   const edge = { width: number('stripe'),
     shadowBlur: highContrast ? 0 : number('glow-size'), shadowColor: color('glow-rest') }
   const label = { color: color('steel-bright'), fontFamily: token('font-mono'),
-    fontSize: length('text-label') || Number.parseFloat(style.fontSize) }
+    fontSize: Number.parseFloat(style.fontSize) }
   const axis = { axisLine: { lineStyle: { color: color('cold-slate') } },
     axisTick: { show: false }, axisLabel: label, nameTextStyle: label,
     splitLine: { lineStyle: { color: color('cold-slate') } } }
@@ -38,21 +31,17 @@ export function chartTheme(element: HTMLElement) {
     lineStyle: { opacity: highContrast ? 1 : number('chart-receded-opacity'), shadowBlur: 0 } }
   return {
     color: palette,
-    // The inks a served warning or critical band takes on a chart, the same tokens a figure or table cell uses.
-    stateColor: { warning: color('status-warning'), critical: color('status-critical-bright') } as Readonly<Record<string, string>>,
     backgroundColor: token('surface-atmospheric'),
     textStyle: label,
     categoryAxis: { ...axis, axisLabel: { ...label, formatter: (value: unknown) => chartLabel(value, 'category') } },
     valueAxis: { ...axis, splitNumber: 3, nameGap: number('space-sm'), axisLine: { show: false } },
     grid: { top: label.fontSize + number('space-md') },
     timeAxis: axis,
-    legend: { textStyle: label, inactiveColor: color('mist'),
+    legend: { textStyle: label, inactiveColor: color('steel'),
       formatter: (value: unknown) => chartLabel(value, 'series') },
     title: { textStyle: label },
-    tooltip: { textStyle: { ...label, color: color('text-primary') },
-      backgroundColor: color('surface-elevated'),
-      borderColor: color('control-edge'), borderWidth: number('hairline'),
-      extraCssText: 'border-radius:var(--cortex-radius-md);box-shadow:none' },
+    tooltip: { textStyle: label, backgroundColor: color('surface-elevated'),
+      borderColor: color('control-edge'), borderWidth: number('hairline') },
     bar: {
       barMaxWidth: number('space-md'),
       label: { ...label, textBorderWidth: 0 },
