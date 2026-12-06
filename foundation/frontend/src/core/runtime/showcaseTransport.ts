@@ -1,3 +1,4 @@
+import { readPalimpsestShowcase } from '../../../../../web/pages/palimpsest/data/showcase.ts'
 import { createCaptureReader, readViewFromFile, type ViewParams } from '../data/captureSource.ts'
 
 const directory = '/web/pages/synapse/config/data/post_api/'
@@ -59,8 +60,11 @@ function listPage(source: ItemResponse, items: Row[], params: Record<string, str
 async function threadMessages(params: Record<string, string>) {
   const project = params.project_path
   const source = await read<ItemResponse>('thread', 'messages', project ? { project_path: project } : { page: 1, page_size: 100 })
-  const local = posts.filter(post => !project || post.project_path === project).slice().reverse()
+  const replayUntil = params.replay_until === undefined ? null : Number(params.replay_until)
+  if (replayUntil !== null && !Number.isSafeInteger(replayUntil)) throw new Error('Invalid incident replay point.')
+  const local = replayUntil === null ? posts.filter(post => !project || post.project_path === project).slice().reverse() : []
   const items = [...local, ...source.items].filter(item =>
+    (replayUntil === null || Number(item.message_id) <= replayUntil) &&
     (!params.sender_id || item.sender_id === params.sender_id) &&
     (!params.response_requested || Boolean(item.response_requested)))
   const page = listPage(source, items.map(item => ({ ...item, ...edits.get(Number(item.message_id)) })), params)
@@ -94,6 +98,7 @@ async function primary<T>(route: string, view: string, params: Record<string, st
 
 export async function readShowcaseResponse(path: string): Promise<unknown> {
   const url = new URL(path, window.location.origin)
+  if (url.pathname.startsWith('/upstream/palimpsest/')) return readPalimpsestShowcase(url)
   if (url.pathname === operatorSession) return { authenticated: true, demo: true }
   if (url.pathname === '/api/synapse/settings/codex-compaction') {
     const source = await read<Row>('settings', 'codex-compaction', {})
