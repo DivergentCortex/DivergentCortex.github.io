@@ -7,8 +7,8 @@ The checkout contains local JSON and captured responses. Some configuration cont
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
 | Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Eight API response files plus help, labels, popouts, and client logging settings. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
-| Palimpsest | [`web/pages/palimpsest/config/`](../web/pages/palimpsest/config/README.md) | Page definitions, source explanations, route metadata, and example prices. |
-| Palimpsest samples | [`mockup/samples/`](../web/pages/palimpsest/mockup/samples/) | Captured response bodies read by the mock endpoint. |
+| Palimpsest | `web/pages/palimpsest/config/` | Page definitions, source explanations, route metadata, and example prices. |
+| Palimpsest samples | `web/pages/palimpsest/config/data/post_api/` | Captured response bodies read by the showcase endpoint. |
 
 ## Synapse response files
 

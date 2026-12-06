@@ -1,6 +1,6 @@
 # Demo data switch: plan and directives
 
-The Synapse, Palimpsest and MyelinDrite pages ship real captured data: about 280 MB of JSON holding 243 agent names, private projects (sample-tracker, corvex, sccm, curts_resumes, SampleDemoReservations, stealth-browse and others), a personal name in 324 places, home paths, and about 12,000 real message bodies. Before the site goes public, all of it is replaced with one made-up demo fleet, caught in the middle of its work. Nothing from the real captures is published.
+The Synapse, Palimpsest and MyelinDrite pages previously used raw operational captures containing internal project names, personal identifiers, home paths, and private message bodies. For public release, all of it is replaced with a self-contained demonstration fleet caught in the middle of an overnight scenario. Nothing from the raw operational captures is published.
 
 Telemetry is already done and is out of scope.
 

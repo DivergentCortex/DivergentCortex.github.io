@@ -1,15 +1,57 @@
-# Divergent Cortex showcase
+# Divergent Cortex Showcase
 
-Divergent Cortex is a set of tools for running a fleet of AI coding agents across Claude, Codex, Gemini and Grok. The demo lets you explore the interface with local sample data.
+Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets.
 
-- **Palimpsest** shows transcript collection, token usage, cost and quotas.
-- **Synapse** shows tasks, reviews, conversations and the fleet advisor.
-- **MyelinDrite** shows how agents are assigned to providers and projects.
-- **Axon** shows governed file operations.
-- **Telemetry** shows CPU, GPU, thermal, network and process readings for the machine the agents run on.
+## Products in the Showcase
 
-The portal explains each product beside its doorway: what it is, what it can do, where it is used, and what to try, with buttons to open the demo and, for Synapse, a guided tour that starts with a security threat investigation. Each doorway also has a "Go deeper" control that opens an engineering depth view: the problem, expandable architecture and engineering sections, how it differs, where it stands, and links into the demo.
+- **Palimpsest**: transcript memory, token usage, cost, and provider quotas across sessions.
+- **Synapse**: multi-agent coordination, tasks, independent Raven reviews, threads, and advisor oversight, plus a guided overnight scenario walkthrough.
+- **MyelinDrite**: multi-provider agent orchestration and process-bound seat identity.
+- **Axon**: governed execution and audited file mutations.
+- **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.
 
-Once published, open the [showcase portal](https://divergentcortex.github.io/) and choose a product.
+Each doorway on the portal includes a "Go deeper" engineering depth view covering problem framing, architecture, engineering tradeoffs, differences, and current status.
 
-For repository access and local operation, see the [documentation index](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/INDEX.md) and [setup guide](https://github.com/DivergentCortex/DivergentCortex.github.io/blob/main/docs/SETUP.md).
+## Prerequisites
+
+- Node.js 22+ and npm (for `foundation/frontend`)
+- Python 3.11+ (for static serving and release verification scripts)
+
+## Installation and Quickstart
+
+Clone the repository and serve the compiled showcase locally:
+
+```bash
+git clone https://github.com/DivergentCortex/DivergentCortex.github.io.git
+cd DivergentCortex.github.io
+python3 -m http.server 8000 --directory pages-release
+```
+
+Then open `http://127.0.0.1:8000/` in your browser.
+
+To run frontend linting and release manifest verification:
+
+```bash
+npm --prefix foundation/frontend ci
+npm --prefix foundation/frontend run lint
+sha256sum --check --strict .github/pages-public.sha256
+python3 ops/audit-pages-candidate.py pages-release
+```
+
+## Configuration and Documentation
+
+- [Documentation Index](INDEX.md)
+- [Architecture](ARCHITECTURE.md)
+- [Setup Guide](SETUP.md)
+- [Configuration and Data Boundaries](CONFIGURATION.md)
+- [Design System](DESIGN.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing and Security
+
+- See [CONTRIBUTING.md](../CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md).
+- Report security issues privately per [SECURITY.md](../SECURITY.md).
+
+## License
+
+Released under the [MIT License](../LICENSE).

@@ -26,7 +26,7 @@ Site-owned runtime files stay outside shared Foundation. Backend settings resolv
 This command scaffolds files; it does not start API/browser validation. It accepts every source and destination explicitly, without source-root discovery:
 
 ```bash
-MODULES_ROOT=~/projects/visage/sites/_modules PYTHONPATH=~/projects/visage/sites/_modules/py bash ~/projects/visage/sites/foundation/visage.sh create-site /absolute/new-site/web --template ~/projects/visage/sites/web --foundation-dir ~/projects/visage/sites/foundation --modules ~/projects/visage/sites/_modules --name "My Site"
+MODULES_ROOT=$VISAGE_SITES/_modules PYTHONPATH=$VISAGE_SITES/_modules/py bash $VISAGE_SITES/foundation/visage.sh create-site /absolute/new-site/web --template $VISAGE_SITES/web --foundation-dir $VISAGE_SITES/foundation --modules $VISAGE_SITES/_modules --name "My Site"
 ```
 
 The target argument is the new website source directory, conventionally `<site_root>/web`, not the enclosing site root. It must not exist. The supplied template's `paths.site_root` determines where root payload files and the module link are installed.
@@ -61,7 +61,7 @@ The launcher interpreter must provide pyprocess process-naming dependencies, inc
 Run the scaffolding regression suite with explicit locations:
 
 ```bash
-bash ~/projects/visage/sites/foundation/tools/tests/run_tool_tests.sh ~/projects/visage/sites/foundation ~/projects/visage/sites/_modules/py /tmp/visage-create-site-proof ~/projects/visage/sites/_modules
+bash $VISAGE_SITES/foundation/tools/tests/run_tool_tests.sh $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py /tmp/visage-create-site-proof $VISAGE_SITES/_modules
 ```
 
 Tool tests cover copied configuration, relocation values, existing-target refusal, root-payload preservation and one CLI failure diagnostic. Website tests separately start two generated copies on fresh free ports, checking health, errors, versions, endpoint ownership, logs and API/launcher names.

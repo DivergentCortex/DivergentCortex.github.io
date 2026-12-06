@@ -52,7 +52,7 @@ Site settings resolve root `logs/`, with `srv.api.log` for API/process diagnosti
 Runtime: Python 3.11+, FastAPI, uvicorn and setproctitle from pyproject.toml; canonical pypaths, pyconfig, pylogger, pyversion and pyprocess through the site's one `_modules` link. Tests also use pytest and httpx2.
 
 ```bash
-cd ~/projects/visage/sites/foundation/backend
+cd $VISAGE_SITES/foundation/backend
 uv venv .venv
 uv pip install --python .venv/bin/python -r pyproject.toml --extra test
 ```
@@ -60,7 +60,7 @@ uv pip install --python .venv/bin/python -r pyproject.toml --extra test
 Start the baseline API from any working directory:
 
 ```bash
-PYTHONPATH=~/projects/visage/sites/_modules/py python3 ~/projects/visage/sites/web/run.py
+PYTHONPATH=$VISAGE_SITES/_modules/py python3 $VISAGE_SITES/web/run.py
 ```
 
 The launcher interpreter must also provide canonical pyprocess's process-naming dependencies, including setproctitle. It uses the Foundation venv's uvicorn for the API child. Host, port, CORS and service identity come from site.json; default API is 127.0.0.1:8710. Process names are api.service_name and api.service_name with the suffix `-launcher`.
@@ -68,8 +68,8 @@ The launcher interpreter must also provide canonical pyprocess's process-naming 
 ## Validate
 
 ```bash
-bash ~/projects/visage/sites/foundation/backend/tests/run_backend_tests.sh ~/projects/visage/sites/foundation/backend ~/projects/visage/sites/_modules/py -p no:cacheprovider -s
-bash ~/projects/visage/sites/web/tests/run_site_tests.sh ~/projects/visage/sites/web ~/projects/visage/sites/foundation ~/projects/visage/sites/_modules/py -s
+bash $VISAGE_SITES/foundation/backend/tests/run_backend_tests.sh $VISAGE_SITES/foundation/backend $VISAGE_SITES/_modules/py -p no:cacheprovider -s
+bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py -s
 ```
 
 The Foundation suite needs no website. The website suite starts two generated sites on OS-assigned free ports, one with a relocated Foundation setting, and checks HTTP health, endpoint ownership, OpenAPI, errors, versions, log inventories and both process names. It exercises the documented python3 launcher. Scaffolding tests are in [Foundation index](../index.md).

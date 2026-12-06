@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.12.06.1461] - Remove private project tokens from Foundation and design docs and fix broken configuration links
+Remove private project tokens from Foundation and design docs and fix broken configuration links
+
+Replace private project keys in foundation/frontend/src/core/runtime/identityColor.ts, foundation/frontend/src/core/theme/tokens.css, web/pages/examples/BoardExamples.tsx, foundation/frontend/tests/e2e/layoutScalability.checks.mjs, docs/DEMO_DATA_PLAN.md, and docs/DESIGN.md with showcase project identities. Fix broken Palimpsest links in docs/CONFIGURATION.md.
+
+## [2026.12.06.1460] - Archive obsolete media, raw capture templates, stray reports, and fix broken brand-media symlink
+Archive obsolete media, raw capture templates, stray reports, and fix broken brand-media symlink
+
+Untrack out-of-tree _modules symlink and IDE workspace files (.vscode/settings.json, *.code-workspace). Archive dangling web/public/brand-media symlink and recreate it pointing in-tree to ../../brand-media. Archive 0-byte docs/uu.md, reports/corvex-divergentcortex.github.io-diff-20261126-123449.html, reports/wp2-statuscard.html, brand-media/project_media/ (478 files), and captures/templates/ (9 files). Also preserves historical root CHANGELOG.md slot 2026.12.06.1434 note on Synapse walkthrough Fleet introduction regression before linking root CHANGELOG.md to canonical docs/CHANGELOG.md.
+
+## [2026.12.06.1459] - Complete workflow SHA pinning, issue templates, README onboarding, and portable doc paths
+Complete workflow SHA pinning, issue templates, README onboarding, and portable doc paths
+
+Pin upload-pages-artifact and deploy-pages to commit SHAs in .github/workflows/deploy-pages.yml, add bug and feature GitHub issue templates, expand docs/README.md with prerequisites, quickstart, verification commands, contributing, security, and MIT license sections, and replace remaining machine-local paths in foundation/index.md, foundation/frontend/index.md, and web/index.md.
+
+## [2026.12.06.1458] - Harden public repository workflows, security policies, ESLint whitelist, and path hygiene
+Harden public repository workflows, security policies, ESLint whitelist, and path hygiene
+
+Add SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, .github/CODEOWNERS, .github/pull_request_template.md, .github/dependabot.yml, .pre-commit-config.yaml, and .github/workflows/ci.yml. Add least-privilege permissions and pinned commit SHAs to .github/workflows/deploy-pages.yml. Expand foundation/frontend/eslint.config.js whitelist for canonical Foundation classes and remove an unused react-hooks disable comment in balancedColumns.ts. Expand .gitignore for local modules, dependencies, virtualenvs, IDE files, and archives. Replace machine-local home paths in web/config/site.json, foundation/index.md, and foundation/backend/index.md.
+
 ## [2026.12.06.1457] - Portal Synapse door rewritten for first-time visitors (operator 97171, 97196; task #4059)
 Records commits d9ff37fa010ef4c8ad33a21f305fe09a1ba01067.
 

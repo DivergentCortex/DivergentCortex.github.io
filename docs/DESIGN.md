@@ -50,10 +50,10 @@ colors:
   seat-grok: "#F38FB2"
   project-myelindrite: "#9B6BFF"
   project-cortex-axon: "#5EE7FF"
-  project-sample-tracker: "#7FD9A8"
+  project-office-2026: "#7FD9A8"
   project-cortex-pg-mcp: "#C4A8FF"
   project-cortex-toolbox: "#A8A5C4"
-  project-dowser-vscode: "#8FB8FF"
+  project-threat-analysis: "#8FB8FF"
   project-fallback: "{colors.steel-bright}"
   portal-plate: "#07080A"
   portal-ink-control: "#E4E4E7"
@@ -369,14 +369,14 @@ components:
     backgroundColor: "{colors.project-myelindrite}"
   project-swatch-cortex-axon:
     backgroundColor: "{colors.project-cortex-axon}"
-  project-swatch-sample-tracker:
-    backgroundColor: "{colors.project-sample-tracker}"
+  project-swatch-office-2026:
+    backgroundColor: "{colors.project-office-2026}"
   project-swatch-cortex-pg-mcp:
     backgroundColor: "{colors.project-cortex-pg-mcp}"
   project-swatch-cortex-toolbox:
     backgroundColor: "{colors.project-cortex-toolbox}"
-  project-swatch-dowser-vscode:
-    backgroundColor: "{colors.project-dowser-vscode}"
+  project-swatch-threat-analysis:
+    backgroundColor: "{colors.project-threat-analysis}"
   project-swatch-fallback:
     backgroundColor: "{colors.project-fallback}"
 ---
@@ -417,7 +417,7 @@ These requirements apply to the portal, every area, and all their states, includ
 - **One visual language.** Use the tokens and component treatments specified below for type, spacing, color, shape, elevation and motion. Use Almendra for display and the shared mono treatment for dense data and labels. Keep structure in dark near-space and violet, information in Frost, and Sodium for consequential revelation. Keep project identity, status and chart series distinct. Use the shared environment and surface treatments, not a separate palette, glow or panel fill per page.
 - **One shell and a clear layout.** Use the Foundation navigation and the current showcase door and page definitions. The shell's `--cortex-shell-content-width` is 100% of the available workspace; Palimpsest boards and the status row share its edges without a page-level width cap. Page-wide controls go in the shell tray; section controls stay with their section. Lay out sibling controls in a flex or grid group with a shared gap. Use compact wrapping tiles for health summaries and aligned rows for line-by-line work. Preserve the approved layout, wording, actions and states when translating a mockup; its bare text still needs the treatment below.
 - **Balance card rows in Foundation.** Pages pass cards in reading order with an optional item size. Only the shared grid chooses the column count, using container queries against its own available width. A wide card occupies two tracks where they fit; count both when balancing the rows. Keep rows as full and even as possible without leaving a single card on the last row when another arrangement fits. Nine standard cards may form three rows of three or rows of five and four, never six and three. Preserve reading and keyboard order when stacking on narrow screens.
-- **Adoption and verification.** The first consumers are Palimpsest Usage, Quotas, the adapters grid and Synapse Fleet. Pages must not set columns, tracks, breakpoint overrides or spans outside an item's size prop. Corvex must flag page-level `grid-template-columns`. Verify Usage and Fleet at 1920, 1440, 1024 and 375 pixels, including mixed card sizes. These are requirements; the implementation and render evidence are tracked separately in Synapse task #3872.
+- **Adoption and verification.** The first consumers are Palimpsest Usage, Quotas, the adapters grid and Synapse Fleet. Pages must not set columns, tracks, breakpoint overrides or spans outside an item's size prop. Linting must flag page-level `grid-template-columns`. Verify Usage and Fleet at 1920, 1440, 1024 and 375 pixels, including mixed card sizes. These are requirements; the implementation and render evidence are tracked separately in Synapse task #3872.
 - **No bare text.** Only the page title and its one-line description may stand alone. Give everything else a control or information treatment. Actions use a real Foundation control with a visible face or edge at rest; use the approved Foundation Button when the element is a button. Statuses, counts, dates and read-only values use the matching indicator, well, tile or row, with meaningful color and a non-color cue. Keep explanatory prose as written inside its card, dialog or help surface; do not disguise it as an action or remove it to make the screen quieter. The single Foundation recessed well owns descriptive chips and operational labels; do not use oval pills for descriptive text (see RecessedWell under Components for the full contract). Values use their kind's tone: money Sodium, tokens Frost, counts Threshold Bloom, healthy and success OK, attention Warning, failure Critical Bright, and not reported Steel Bright in the quiet tone; a missing value is never zero.
 - **Choose the control for the job.** Use primary Button for the main action, quiet Button for secondary actions, and consequential or destructive Button with a second confirmation for actions that require it. Collect a reason when the action contract requires one. Use segmented radios for a few exclusive choices, chips for multiple choices, a dark native select for long lists, and choice tiles for large options. Text fields and the composer are recessed wells. See A16 for field labels and focus.
 - **A time chart starts where its data starts.** Every time-series view serves its own range start (`range_start_local_date` on the envelope, or the first row it returns), and the Foundation chart spec takes it as `rangeStart` and draws nothing before it. No chart opens on a stretch of empty or not-reported days, and no page works out the start itself.
@@ -742,10 +742,10 @@ Seat colours (`seat-claude`, `seat-codex`, `seat-gemini`, `seat-grok`) and proje
 |---|---|---|
 | `project-myelindrite` | `#9B6BFF` | `myelindrite` |
 | `project-cortex-axon` | `#5EE7FF` | `cortex-axon` |
-| `project-sample-tracker` | `#7FD9A8` | `sample-tracker` |
+| `project-office-2026` | `#7FD9A8` | `office-2026` |
 | `project-cortex-pg-mcp` | `#C4A8FF` | `cortex-pg` |
 | `project-cortex-toolbox` | `#A8A5C4` | `cortex-toolbox` |
-| `project-dowser-vscode` | `#8FB8FF` | `Dowser` |
+| `project-threat-analysis` | `#8FB8FF` | `threat-analysis` |
 | `project-fallback` | Steel Bright | every other project |
 
 These hues colour chip swatches, overview and message identity, and the top-edge accent of a Card (`Surface.tsx:11`, `ChipFilterBar.tsx:8`, `OverviewModal.tsx:16`, `board.ts:68`).

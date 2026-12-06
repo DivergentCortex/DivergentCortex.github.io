@@ -69,7 +69,7 @@ Foundation never discovers, scans, imports or depends on `web/`; `web/` is porta
 ## Validate
 
 ```bash
-cd ~/projects/visage/sites/foundation/frontend
+cd $VISAGE_SITES/foundation/frontend
 npm install
 npm run typecheck                                  # Foundation src and config tooling; needs no site
 npm run lint                                       # this src

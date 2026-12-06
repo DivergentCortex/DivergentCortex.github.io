@@ -34,7 +34,7 @@ Read current keys from site.json before editing. Credentials stay in pysecrets. 
 Start from any working directory:
 
 ```bash
-PYTHONPATH=~/projects/visage/sites/_modules/py python3 ~/projects/visage/sites/web/run.py
+PYTHONPATH=$VISAGE_SITES/_modules/py python3 $VISAGE_SITES/web/run.py
 ```
 
 The python3 launcher needs canonical pyprocess's naming dependencies, including setproctitle; API dependencies live in Foundation's venv. Setup and focused checks are in [Backend index](../foundation/backend/index.md). Website creation arguments are in [Foundation index](../foundation/index.md).
@@ -57,7 +57,7 @@ Reusable FastAPI infrastructure belongs in Foundation; general utilities belong 
 ## Backend verification
 
 ```bash
-bash ~/projects/visage/sites/web/tests/run_site_tests.sh ~/projects/visage/sites/web ~/projects/visage/sites/foundation ~/projects/visage/sites/_modules/py -s
+bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py -s
 ```
 
 The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. It checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
@@ -106,10 +106,10 @@ The example is a disposable-browser reference, not production telemetry. W5/5053
 ### Validate
 
 ```bash
-cd ~/projects/visage/sites/foundation/frontend
+cd $VISAGE_SITES/foundation/frontend
 npm run typecheck
-npm run build -- --config ~/projects/visage/sites/web/vite.config.ts
-npm run dev -- --config ~/projects/visage/sites/web/vite.config.ts
+npm run build -- --config $VISAGE_SITES/web/vite.config.ts
+npm run dev -- --config $VISAGE_SITES/web/vite.config.ts
 ```
 
 The website Vite entry reads `config/site.json` through canonical tsconfig, resolves against its own directory through tspaths, initializes `cfg.frontend.log` in the configured site-root logs directory and supplies resolved paths to Foundation's `createViteConfig.ts`. That TypeScript factory validates absolute paths through tsvalidate, invokes `siteTypecheck.ts` to generate and check `<paths.runtime>/tsconfig.site.json` against the selected Foundation and site profiles, and returns Vite configuration. Changing `foundation.dir` alone relocates both build and compiler inheritance; the site's `tsconfig.json` contains no separate Foundation location.
