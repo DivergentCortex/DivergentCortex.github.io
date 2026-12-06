@@ -119,7 +119,10 @@ export function WalkthroughCallout({
           data-waiting={docked || undefined} data-pending={(anchors && anchors.panel.height === 0) || undefined}
           style={place && !docked ? { top: place.top, left: place.left, '--tour-arrow': `${place.arrow}px` } as CSSProperties : undefined}>
           <Card className="synapse-tour-callout__card" title={copy.title}
-            titleMeta={<RecessedWell tone="frost">Step {step} of {total}</RecessedWell>}>
+            titleMeta={<>
+              <RecessedWell tone="frost">Step {step} of {total}</RecessedWell>
+              {cue.clock && <RecessedWell tone="sodium" ariaLabel={`Scenario time ${cue.clock}`}>{cue.clock}</RecessedWell>}
+            </>}>
             <div id={id} aria-live="polite" className="synapse-tour-callout__copy">
               {copy.changed && <span className="cortex-field-label synapse-tour-callout__changed">What changed</span>}
               <p className="synapse-tour-callout__lead"><GuideText text={copy.lead} pace={pace} active={presented} /></p>
