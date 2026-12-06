@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.06.1414] - Synapse demo: replay clock moves the story, and the tour's story stops stay in one thread
+### Synapse demo: replay clock moves the story, and the tour's story stops stay in one thread
+
+The /synapse page now plays the authored story in time order on a clock that restarts on every load: thread rows arrive from message 41599 to 41652, one beat every four seconds, and a task's status moves as its recorded status changes reach it (#3112 reads rework until its resubmission at beat 41643, then in review; #3140 moves to reviewing). It uses only rows already in the captures and releases itself after the last beat, so the finished page equals the page as it stood. The guided tour releases the clock when it starts and never restarts it. showcaseReplay.ts (Foundation runtime) holds the clock's point and the as-of status rule; showcaseTransport.ts answers thread and task-list reads as of that point, and an explicit replay point from the tour still wins; useReplayClock.ts drives the beats from config/replay-clock.json. The tour's Axon and Office 2026 stops open inside the myelindrite thread so the beat they wait for is on page one.
+
+## [2026.12.06.1413] - Demo fill D: task ledger Handoff H1, #3140 accountability, task notes, true efficiency-summary, and 66-task continuity audit (#4030)
+Demo fill D: task ledger Handoff H1, #3140 accountability, task notes, true efficiency-summary, and 66-task continuity audit (#4030)
+
+Updated captures/demo/build-tasks.mjs and captures/demo/build-served-tasks.mjs and rebuilt captures/demo/tasks.json, captures/demo/served/tasks.json, and web/pages/synapse/config/data/post_api/tasks.json. Emitted ledger_views.H for #3112 from authored Handoff H1 (handoff_id 731, thread #41613), populated #3140 review_executor_ids with huginn and resolved in-progress review 2117, surfaced 158 authored task notes across 61 tasks from ownership transfers, status rationales, and deferred-task commentary, added project_name and seat-observations model names across all 66 tasks, populated effective_specification.test_evidence from authored work receipts (57 of 66 tasks), and computed per-project efficiency-summary from served reviews and timestamps (office-2026 92.86% first-pass with #3121 REWORK 2098; axon 87.5% with 2 unreviewed; threat-analysis 90.91% with 1 unreviewed; myelindrite 90%).
+
 ## [2026.12.06.1412] - INDEX.md maps the advisor and Roadmap demo outputs of the supporting-routes builder (#4029)
 INDEX.md maps the advisor and Roadmap demo outputs of the supporting-routes builder (#4029)
 

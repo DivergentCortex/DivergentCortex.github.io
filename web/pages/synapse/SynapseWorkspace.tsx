@@ -41,6 +41,7 @@ import { PopoutFoot } from './popouts/PopoutFoot'
 import { PageHeader } from '@/core/components/PageHeader'
 import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import { useTourAutoplay } from './controls/useTourAutoplay'
+import { useReplayClock } from './controls/useReplayClock'
 import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
 import walkthrough from './config/walkthrough.json'
 import './controls/ShowcaseWalkthrough.css'
@@ -121,6 +122,11 @@ export function SynapseWorkspace() {
     ...walkthrough.posted, selector: `[data-walkthrough-target="message-${handoffId}"]`,
   }, [handoffId])
   const tourStep = tourIndex === null ? null : walkthrough.steps[tourIndex]
+  // The story replays on the page's clock until the guided tour takes over; the tour then needs every row, and the clock does not restart.
+  const touring = orientation !== null || tourIndex !== null || storyStop !== null || handoffId !== null || analysisFinish
+  const [clockStopped, setClockStopped] = useState(false)
+  useEffect(() => { if (touring) setClockStopped(true) }, [touring])
+  useReplayClock(!clockStopped)
 
   function startTour(autoplay = false) {
     setPlaying(autoplay)
