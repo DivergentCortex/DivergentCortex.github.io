@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1471] - Axon portal entry: remove invented task #3112 claims and tighten source-traced wording
+Axon portal entry: remove invented task #3112 claims and tighten source-traced wording
+
+Removed the scenario and explore card that named task #3112 (an unrelated Synapse demo task, not an Axon change) from the axon entry of web/pages/portal/showcase.json. The scenario now states the verified behavior: a mutation waits for the Warden decision and its audit record before applying (cortex-axon docs/ARCHITECTURE.md:37,63). The explore card now links the Synapse Tasks view without naming a task. Also corrected: the Daemon point no longer says MCP never calls Warden directly (CORE-STRUCTURE.md M6 records one remaining MCP import of a Warden policy); the Control Center text no longer claims every policy slice is validated; the differs text no longer makes claims about other servers; the archival point no longer claims reversibility. Verified: JSON parses, no 3112 in the entry, typecheck exit 0, vite showcase build exit 0, Axon doorway captures at 1440 and 768 with no console warnings or errors. axon/index.html was refreshed by ops/install-showcase-entrypoints.mjs after the rebuild.
+
 ## [2026.12.06.1470] - Document the fictional 7-seat Synapse demo roster and Codex 33-field rows in docs/INDEX.md (task 4018)
 Document the fictional 7-seat Synapse demo roster and Codex 33-field rows in docs/INDEX.md (task 4018)
 

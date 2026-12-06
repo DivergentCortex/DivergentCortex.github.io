@@ -436,7 +436,7 @@
     "scenarios": [
       {
         "title": "Enforcing policy boundaries before mutation",
-        "text": "On task #3112, Axon closed a policy gap so mutations await Warden rules before applying, recording every admitted and refused operation."
+        "text": "A mutation waits in the Daemon's journal until Warden has evaluated its rules and the decision audit is recorded. Only then does it apply, and the observed outcome is written to the ledger."
       },
       {
         "title": "Traceable handoffs and review evidence",
@@ -478,7 +478,7 @@
           "title": "Persistent Daemon execution host",
           "text": "A singleton persistent Daemon centralizes client sessions, scheduling, queues, journals, snapshots, and crash recovery behind one ownership lock.",
           "points": [
-            "Separates MCP protocol presentation from execution (MCP submits, Daemon schedules and executes, Warden decides; MCP never calls Warden directly).",
+            "Separates MCP protocol presentation from execution: MCP submits operations, the Daemon schedules and executes them, and Warden decides policy. The Daemon obtains the Warden decision before any governed effect; one MCP import of a Warden path policy is still being extracted.",
             "A lost host session fails closed with JSON-RPC -32001 rather than queuing silently or falling back to direct unguarded local writes."
           ]
         },
@@ -495,7 +495,7 @@
           "text": "The MCP tool registry exposes governed file, search, process, changelog, and review operations over canonical tsmcp.",
           "points": [
             "Declares five families (axon_read, axon_write, axon_process, axon_changelog, axon_review), routing both legacy and family discovery forms to the same registered operations.",
-            "Replaces destructive file deletion with recoverable archival so agent file retirements remain auditable and reversible."
+            "Replaces destructive file deletion with recoverable archival so a retired file is preserved instead of destroyed."
           ]
         },
         {
@@ -517,7 +517,7 @@
         },
         {
           "title": "Policy management and Control Center",
-          "text": "Warden validates every policy slice through WardenRulebook and exposes administration through an Electron and React Control Center.",
+          "text": "Warden reads each registered rule's configuration through one WardenRulebook, and policy administration runs through an Electron and React Control Center.",
           "points": [
             "Preload exposes a bounded API (listSections, getSection, saveSection, getStatusStrip, scanSlop, restartDaemon, getDaemonHealth, log) rather than raw filesystem access.",
             "Main-process frame and origin checks restrict sovereign_only optimistic-concurrency saves and daemon restarts to the loaded Control Center window and block external navigation."
@@ -542,7 +542,7 @@
           ]
         }
       ],
-      "differs": "Conventional MCP filesystem servers pass agent reads and writes straight to disk, at best appending an after-the-fact log. Axon separates MCP protocol presentation, Daemon execution scheduling, and Warden authorization: verifying caller identity before admitting a connection, serializing overlapping writes in a durable journal, enforcing policy rules before effects apply, replacing deletion with archival, and projecting redacted operation evidence to independent reviewers.",
+      "differs": "Recording an operation after it happens is auditing; Axon is built to decide before the effect. It separates MCP protocol presentation, Daemon execution scheduling, and Warden authorization: verifying caller identity before admitting a connection, serializing overlapping writes in a durable journal, enforcing policy rules before effects apply, replacing deletion with archival, and projecting redacted operation evidence to independent reviewers.",
       "status": "Core Warden rule evaluation, persistent Daemon hosting, five-family registry, tsidentity admission, durable mutation journal, secondary checkout guards, and Control Center save/health routes are implemented in source and actively migrating under the M1 through M11 contract. Honest current limitations from source: not every policy boundary has finished migrating into the Warden rule list yet (downstream dispatch, handler, and hook checks remain active until equivalent behavioral proof lands); task attribution currently runs in record_only mode so legitimate taskless edits are journaled rather than blocked while end-to-end reviewer evidence is completed, and task-bound manifests generate only for task-associated edits today; Change Requests and the paged pull_required content listener are implemented in source and remain inactive until enabled and restarted; legacy tool discovery remains default while family-surface migration closes; and full live Electron restart proof, configuration-to-consumer propagation audits, and identity cutover checks remain tracked implementation gaps.",
       "explore": [
         {
@@ -551,9 +551,9 @@
           "text": "Browse the example operation journal, filter applied versus refused records, and inspect per-operation actor and resource summaries."
         },
         {
-          "title": "Synapse Task #3112 PolicyGate Review",
+          "title": "Synapse Task Records",
           "href": "/synapse/?open=tasks",
-          "text": "Inspect how Axon safety fix #3112 progressed through opposing Huginn and Muninn reviews, rework, and handoff H1."
+          "text": "Open the Synapse Tasks view, the task records Axon's operation evidence attaches to."
         }
       ]
     }
