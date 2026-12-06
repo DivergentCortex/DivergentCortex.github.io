@@ -135,7 +135,7 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 
 ## Synapse Tasks surface
 
-The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/src/boards/TaskBoard.tsx), rendered by `SynapseWorkspace` as the Tasks pop-out. It holds the view, list request, selection and open task, steps between listed tasks with the left and right arrows, and opens the action dialog. Paths below are under `web/pages/synapse/src/`.
+The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/boards/TaskBoard.tsx), rendered by `SynapseWorkspace` as the Tasks pop-out. It holds the view, list request, selection and open task, steps between listed tasks with the left and right arrows, and opens the action and New task dialogs. Paths below are under `web/pages/synapse/`.
 
 | Component | What it does | Callers |
 |---|---|---|
@@ -144,6 +144,7 @@ The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/src/boards/Task
 | `tasks/TaskEfficiencyView.tsx` | Served agent performance rows with a help dialog; a row's agent chip requests that project's task list | `TaskBoard` |
 | `tasks/TaskActionBar.tsx` | Actions for the selection and the result of the last one | `TaskBoard` |
 | `tasks/TaskActionDialog.tsx` | Status, reassign, release claim and remove dialog; a reason is required and remove takes a second click | `TaskBoard` |
+| `tasks/TaskCreateDialog.tsx` | New task dialog: project, title, lane, priority, assignee and specification; posts to the transport-only `/api/synapse/tasks/demo-create` route and refreshes the task list queries. The task exists in browser session state until reload | `TaskBoard` |
 | `tasks/TaskDetailView.tsx` | One task's header, panels and ledger | `TaskBoard` |
 | `tasks/TaskDetailHeader.tsx` | Back, identity flags, title and previous or next task | `TaskDetailView` |
 | `tasks/TaskAccountability.tsx` | Builder, owner, review, documentation, sync, resolution and ownership transfers | `TaskDetailView` |

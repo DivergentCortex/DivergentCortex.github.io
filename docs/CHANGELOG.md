@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1436] - Document Synapse free-roam sandbox transport and New task dialog (#4033)
+Document Synapse free-roam sandbox transport and New task dialog (#4033)
+
+Added the free-roam writes handled by showcaseTransport.ts to docs/ARCHITECTURE.md and the TaskCreateDialog row to docs/INDEX.md; corrected the Synapse page paths in both (the src/ folder no longer exists, page folders sit at web/pages/synapse/). This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1435] - Record the MyelinDrite identity depth item in portal docs (#4044)
 Record the MyelinDrite identity depth item in portal docs (#4044)
 
