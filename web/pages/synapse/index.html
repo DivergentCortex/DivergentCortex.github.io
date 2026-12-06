@@ -1,26 +1,4 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="data:,">
-    <style>html,body{background:#06060c}</style>
-    <title>Plexus</title>
-    <script type="module">
-      try {
-        const response = await fetch('./dist/version.json', { cache: 'no-store' })
-        if (!response.ok) throw new Error('Synapse asset versions are unavailable')
-        const version = await response.json()
-        const style = document.createElement('link')
-        style.rel = 'stylesheet'
-        style.href = './dist/synapse.css?v=' + encodeURIComponent(version.css)
-        document.head.append(style)
-        await import('./dist/synapse.js?v=' + encodeURIComponent(version.js))
-      } catch (error) {
-        document.getElementById('root').textContent = 'Synapse could not load. Reload the page to try again.'
-        throw error
-      }
-    </script>
-  </head>
-  <body><!-- Foundation Loader skeleton markup (core/loading/Loader.tsx), shown until the page bundle mounts. --><div id="root"><div class="loader loader--skeleton" role="status" aria-label="Loading"><span class="loader__bar"></span><span class="loader__bar"></span><span class="loader__bar"></span></div></div></body>
-</html>
+<html lang="en"><meta charset="utf-8"><title>Divergent Cortex</title>
+<script>location.replace("../../../synapse/" + location.search + location.hash)</script>
+<a href="../../../synapse/">Open synapse</a></html>
