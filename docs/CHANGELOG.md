@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1454] - Document the portal specialist-family, independent-review and behavioral-improvement depth items (#4051)
+Document the portal specialist-family, independent-review and behavioral-improvement depth items (#4051)
+
+ARCHITECTURE.md now describes the Synapse depth items on independent review and on Doctor and Mentor, the status split between running reviewer provider assignment and planned comparative evaluation, and the MyelinDrite specialist-family points.
+
 ## [2026.12.06.1453] - State reviewer provider randomization as running in the Synapse depth view (#4051)
 State reviewer provider randomization as running in the Synapse depth view (#4051)
 
