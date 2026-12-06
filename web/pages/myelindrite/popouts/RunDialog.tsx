@@ -1,4 +1,4 @@
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
+import { Button } from '@/core/components/Button'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { termState, termTone } from '../launcher/runView'
 import type { Launcher } from '../launcher/useLauncher'
@@ -18,8 +18,8 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const title = run ? run.launch_title : 'Launch'
   const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
   const goLabel = kind === 'advisor' ? 'Go to the fleet in Synapse' : 'Go to ' + (run?.launch_project_slug ?? 'the project') + ' in Synapse'
-  return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run" onClose={onClose}
-    dismissOnBackdrop={false} dismissOnEscape={!l.running}>
+  return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run"
+    onClose={() => { if (!l.running) onClose() }} dismissOnBackdrop={!l.running} dismissOnEscape={!l.running}>
       <div className="cortex-dialog-heading">
         <div className="cortex-launcher-dialog__title cortex-launcher-dialog__title--stack">
           <span className="cortex-field-label">{kicker}</span>
