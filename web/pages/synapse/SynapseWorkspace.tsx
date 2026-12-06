@@ -229,10 +229,10 @@ export function SynapseWorkspace() {
     setStoryStop(stop.storyStop)
   }
 
-  /** Leaves the threat investigation for the other stories: the thread list widens to every project. */
+  /** Leaves the threat investigation for the other stories, which all live in one project's thread. */
   function startStories() {
     setAnalysisFinish(false)
-    setScopePath(null)
+    setScopePath(walkthrough.stories_project_path)
     setThreadPage(1)
     setThreadFilter('all')
     setStoryStop(0)
