@@ -35,6 +35,8 @@ export interface TourCue {
   act?: boolean
   /** A task beat that revises the specification: the text added, and the cue shown once the revision is saved. */
   revise?: { draft: string; saved: TourStepText }
+  /** A representative record shown beside the step when the demo data holds no screen for the feature. */
+  example?: TerminalExample
 }
 
 /** The words of a step that follows another in the same beat. */

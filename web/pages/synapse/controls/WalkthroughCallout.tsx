@@ -99,7 +99,8 @@ export function WalkthroughCallout({
   const edge = overlayVisible && anchors ? controlsEdge(anchors.bounds, anchors.viewport, TRANSPORT_RESERVE) : 'bottom'
   const place = overlayVisible && anchors ? placePanel(anchors.bounds, anchors.panel, anchors.viewport, { edge, size: TRANSPORT_RESERVE }) : null
   const docked = !place || place.side === 'dock'
-  const terminalSide = terminalExample ? terminalPlacement(place, anchors, inDialog) : undefined
+  const example = terminalExample ?? cue.example
+  const terminalSide = example ? terminalPlacement(place, anchors, inDialog) : undefined
   const pace = typingPace(playbackSpeed)
   // Each line starts typing when the one before it has finished.
   const whyAt = copy.lead.length * pace
@@ -138,7 +139,7 @@ export function WalkthroughCallout({
               </RecessedWell>}
             </div>
           </Card>
-          {terminalExample && terminalSide && <TourTerminal example={terminalExample} side={terminalSide} />}
+          {example && terminalSide && <TourTerminal example={example} side={terminalSide} />}
         </div>
       )}
       <TourTransport edge={edge} step={step} total={total} playing={playing} speed={playbackSpeed} onBack={handleBack} advance={advance}
