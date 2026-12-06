@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.06.1417] - Portal.css comment states the panel surface truthfully (#4037)
+### Portal.css comment states the panel surface truthfully (#4037)
+
+The comment above the door-lit panel rule no longer says the surface is translucent. It says the panels and the overview keep the shared Foundation panel surface as approved, lit by the current door through their border, glow and type. No rule changed. The five 1440 before and after pairs and the two 768 captures for the portal panels, and the six captures of the Synapse replay clock, are kept in reports/screenshots.
+
+## [2026.12.06.1416] - Correction to 2026.12.06.1410: the portal panels keep the shared Foundation panel surface
+Corrects [2026.12.06.1410].
+
+### Correction to 2026.12.06.1410: the portal panels keep the shared Foundation panel surface
+
+Slot 1410 says the panels and the overview sit on a translucent surface so the doors and fog show through. They sit on the shared Foundation panel surface (Surface.css, token --cortex-panel-surface, about 93 to 95 percent opaque), exactly as the operator approved it in 96651; only the border, glow and type take the current door's light. The comment above the rule in Portal.css now says so.
+
 ## [2026.12.06.1415] - INDEX.md maps the task ledger builders build-tasks.mjs and build-served-tasks.mjs (#4030)
 INDEX.md maps the task ledger builders build-tasks.mjs and build-served-tasks.mjs (#4030)
 
