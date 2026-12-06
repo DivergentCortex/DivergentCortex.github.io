@@ -1,39 +1,291 @@
-[data-walkthrough-highlight] {
-  outline: var(--cortex-focus-width, var(--cortex-hairline)) solid var(--cortex-data-frost);
-  outline-offset: var(--cortex-space-xs);
-}
-
-.synapse-walkthrough-callout {
+/* The layer always spans the viewport, even inside a dialog that a transform has made the reference for fixed elements. */
+.synapse-tour-layer {
   position: fixed;
   z-index: var(--cortex-layer-tooltip);
-  inline-size: min(21rem, calc(100vw - var(--cortex-space-lg) * 2));
-  --walkthrough-half: min(10.5rem, calc(50vw - var(--cortex-space-lg)));
-  left: clamp(calc(var(--walkthrough-half) + var(--cortex-space-lg)), var(--walkthrough-x),
-    calc(100vw - var(--walkthrough-half) - var(--cortex-space-lg)));
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
   pointer-events: none;
-  translate: -50% var(--cortex-space-sm);
 }
 
-.synapse-walkthrough-callout[data-side='above'] {
-  translate: -50% calc(-100% - var(--cortex-space-sm));
+.synapse-tour-layer > .synapse-tour-callout,
+.synapse-tour-layer > .synapse-tour-transport {
+  pointer-events: auto;
 }
 
-.synapse-walkthrough-callout::before {
+.synapse-tour-origin {
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+/* The spotlight draws the ring; assistive technology still reads the marked control. */
+@media (forced-colors: active) {
+  [data-walkthrough-highlight] {
+    outline: var(--cortex-focus-width, var(--cortex-hairline)) solid Highlight;
+  }
+}
+
+.synapse-tour-callout {
+  --guide-surface: color-mix(in srgb, var(--cortex-surface-elevated) 77%, var(--cortex-threshold-luminous));
+  --guide-accent: color-mix(in srgb, var(--guide-surface) 87%, var(--cortex-data-frost));
+  position: fixed;
+  z-index: calc(var(--cortex-layer-tooltip) + 1);
+  inline-size: min(24rem, calc(100vw - var(--cortex-space-lg) * 2));
+  max-block-size: calc(100vh - 6rem);
+}
+
+/* Held out of sight until the panel has been measured, so it never flashes in the wrong place. */
+.synapse-tour-callout[data-pending] {
+  visibility: hidden;
+}
+
+.synapse-tour-callout[data-waiting] {
+  inset-block-end: calc(var(--cortex-space-md) + 5.5rem);
+  inset-inline: auto var(--cortex-space-md);
+}
+
+.synapse-tour-callout[data-in-dialog][data-waiting] {
+  inset-inline: var(--cortex-space-md) auto;
+}
+
+.synapse-tour-callout::before {
   position: absolute;
-  inset-inline-start: calc(50% - var(--cortex-space-xs));
-  inset-block-start: calc(-1 * var(--cortex-space-xs));
+  z-index: 1;
   inline-size: var(--cortex-space-sm);
   block-size: var(--cortex-space-sm);
-  background: var(--cortex-surface-elevated);
-  rotate: 45deg;
+  background: var(--guide-accent);
+  border: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  border-inline-end: 0;
+  border-block-end: 0;
   content: '';
 }
 
-.synapse-walkthrough-callout[data-side='above']::before {
-  inset-block-start: auto;
-  inset-block-end: calc(-1 * var(--cortex-space-xs));
+.synapse-tour-callout[data-waiting]::before {
+  display: none;
 }
 
-.synapse-walkthrough-callout p {
+.synapse-tour-callout[data-side='below']::before {
+  inset-block-start: calc(-1 * var(--cortex-space-xs));
+  inset-inline-start: calc(var(--tour-arrow) - var(--cortex-space-xs));
+  rotate: 45deg;
+}
+
+.synapse-tour-callout[data-side='above']::before {
+  inset-block-end: calc(-1 * var(--cortex-space-xs));
+  inset-inline-start: calc(var(--tour-arrow) - var(--cortex-space-xs));
+  rotate: 225deg;
+}
+
+.synapse-tour-callout[data-side='right']::before {
+  inset-inline-start: calc(-1 * var(--cortex-space-xs));
+  inset-block-start: calc(var(--tour-arrow) - var(--cortex-space-xs));
+  rotate: 315deg;
+}
+
+.synapse-tour-callout[data-side='left']::before {
+  inset-inline-end: calc(-1 * var(--cortex-space-xs));
+  inset-block-start: calc(var(--tour-arrow) - var(--cortex-space-xs));
+  rotate: 135deg;
+}
+
+.synapse-tour-callout__card {
+  position: relative;
+  color: var(--cortex-panel-ink);
+  background: linear-gradient(130deg, var(--guide-surface), var(--guide-accent));
+  border: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  box-shadow: var(--cortex-panel-depth), 0 0 var(--cortex-space-md) var(--cortex-glow-rest);
+}
+
+.synapse-tour-callout__card .cortex-card__head,
+.synapse-tour-callout__card .cortex-card__body,
+.synapse-tour-callout__card .cortex-card__foot {
+  color: inherit;
+  background: none;
+}
+
+.synapse-tour-callout__card .cortex-card__title {
+  color: inherit;
+}
+
+.synapse-tour-callout__card .cortex-card__foot {
+  padding: 0;
+}
+
+.synapse-tour-callout__copy {
+  display: grid;
+  gap: var(--cortex-space-sm);
+}
+
+.synapse-tour-callout__copy p {
   margin: 0;
+}
+
+.synapse-tour-callout__lead {
+  font-size: var(--cortex-text-body);
+}
+
+.synapse-tour-callout__why {
+  font-size: var(--cortex-text-data);
+}
+
+.synapse-tour-callout__prompt {
+  margin-block-start: var(--cortex-space-sm);
+  font-size: var(--cortex-text-data);
+}
+
+.synapse-tour-callout__changed {
+  color: var(--cortex-status-ok);
+}
+
+/* Each reading keeps one colour, on the page control and in its definition. */
+:is([data-tour-reading='window'], [data-tour-reading='agent-name'], [data-reading='window'], [data-reading='agent-name']) {
+  --tour-reading-color: var(--cortex-data-frost);
+}
+
+:is([data-tour-reading='usage'], [data-tour-reading='agent-role'], [data-reading='usage'], [data-reading='agent-role']) {
+  --tour-reading-color: var(--cortex-portal-accent-violet);
+}
+
+:is([data-tour-reading='movement'], [data-tour-reading='agent-surface'], [data-reading='movement'], [data-reading='agent-surface']) {
+  --tour-reading-color: var(--cortex-status-ok);
+}
+
+:is([data-tour-reading='tools'], [data-tour-reading='agent-project'], [data-reading='tools'], [data-reading='agent-project']) {
+  --tour-reading-color: var(--cortex-status-warning);
+}
+
+[data-tour-reading][data-walkthrough-highlight] {
+  border-radius: var(--cortex-radius-sm);
+  background: color-mix(in srgb, var(--tour-reading-color) 14%, transparent);
+}
+
+[data-tour-reading][data-walkthrough-highlight] .cortex-agent-detail__label {
+  color: var(--tour-reading-color);
+}
+
+.synapse-tour-legend {
+  display: grid;
+  gap: var(--cortex-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.synapse-tour-legend__item {
+  display: grid;
+  gap: var(--cortex-hairline);
+  padding-inline-start: var(--cortex-space-sm);
+  border-inline-start: var(--cortex-space-xs) solid var(--tour-reading-color);
+  font-size: var(--cortex-text-data);
+}
+
+.synapse-tour-legend__item strong {
+  color: var(--tour-reading-color);
+}
+
+.synapse-tour-terminal {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 21rem;
+  overflow: hidden;
+  color: var(--cortex-text-primary);
+  background: var(--cortex-void);
+  border: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  border-radius: var(--cortex-radius-panel);
+  box-shadow: var(--cortex-panel-depth);
+}
+
+.synapse-tour-terminal[data-side='right'] {
+  inset-inline-start: calc(100% + var(--cortex-space-md));
+}
+
+.synapse-tour-terminal[data-side='left'] {
+  inset-inline-end: calc(100% + var(--cortex-space-md));
+}
+
+.synapse-tour-terminal[data-side='stack'] {
+  position: static;
+  inline-size: auto;
+  margin-block-start: var(--cortex-space-sm);
+}
+
+.synapse-tour-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--cortex-space-sm);
+  padding: var(--cortex-space-xs) var(--cortex-space-sm);
+  background: var(--cortex-surface-elevated);
+  font-size: var(--cortex-text-label);
+}
+
+.synapse-tour-terminal__bar .cortex-field-label {
+  margin-inline-start: auto;
+}
+
+.synapse-tour-terminal__dots {
+  display: inline-flex;
+  gap: var(--cortex-space-xs);
+}
+
+.synapse-tour-terminal__dots i {
+  inline-size: var(--cortex-space-sm);
+  block-size: var(--cortex-space-sm);
+  border-radius: var(--cortex-radius-pill);
+  background: var(--cortex-glow-rest);
+}
+
+.synapse-tour-terminal__screen {
+  margin: 0;
+  padding: var(--cortex-space-sm);
+  font-family: var(--cortex-font-mono);
+  font-size: var(--cortex-text-label);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.synapse-tour-terminal__screen [data-kind='prompt'] { color: var(--cortex-data-frost); }
+.synapse-tour-terminal__screen [data-kind='movement'] { color: var(--cortex-status-ok); }
+.synapse-tour-terminal__screen [data-kind='tools'] { color: var(--cortex-status-warning); }
+
+.synapse-tour-terminal__caption {
+  margin: 0;
+  padding: var(--cortex-space-xs) var(--cortex-space-sm) var(--cortex-space-sm);
+  font-size: var(--cortex-text-label);
+  color: var(--cortex-text-primary);
+}
+
+[data-tour-project-glow] .cortex-watch-project {
+  animation: synapse-tour-project-glow 2.8s ease-out both;
+}
+
+@keyframes synapse-tour-project-glow {
+  from, 18% {
+    outline: var(--cortex-hairline) solid var(--cortex-data-frost);
+    box-shadow: var(--cortex-panel-depth),
+      0 0 var(--cortex-space-lg) color-mix(in srgb, var(--cortex-data-frost) 47%, transparent);
+  }
+  to {
+    outline: var(--cortex-hairline) solid transparent;
+    box-shadow: var(--cortex-panel-depth);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tour-project-glow] .cortex-watch-project {
+    animation-timing-function: steps(1, end);
+  }
+}
+
+@media (forced-colors: active) {
+  .synapse-tour-callout {
+    --guide-surface: Canvas;
+    --guide-accent: Canvas;
+  }
+  .synapse-tour-callout__card {
+    color: CanvasText;
+    background: Canvas;
+  }
 }
