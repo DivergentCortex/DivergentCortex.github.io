@@ -13,9 +13,9 @@ import { TextAction } from '@/core/components/TextAction'
 import { ControlRow, WorkspaceSection } from '@/core/layout/Workspace'
 
 const CHIPS = [
-  { id: 'north', label: 'north', swatch: 'var(--cortex-project-myelindrite)', title: '4 online', counters: [{ text: '● 4', tone: 'ok' }, { text: '2 for you', tone: 'sodium' }] },
-  { id: 'east', label: 'east', swatch: 'var(--cortex-project-cortex-axon)', counters: [{ text: '● 1', tone: 'ok' }, { text: '▲ 1', tone: 'warning' }] },
-  { id: 'south', label: 'south', swatch: 'var(--cortex-project-sample-tracker)', counters: [{ text: '▲ 1', tone: 'critical' }] },
+  { id: 'north', label: 'north', swatch: 'var(--cortex-project-myelindrite)', title: '4 online', counters: [{ text: '4 online', tone: 'ok' }, { text: '2 for you', tone: 'sodium' }] },
+  { id: 'east', label: 'east', swatch: 'var(--cortex-project-cortex-axon)', counters: [{ text: '1 online', tone: 'ok' }, { text: '1 warning', tone: 'warning' }] },
+  { id: 'south', label: 'south', swatch: 'var(--cortex-project-palimpsest)', counters: [{ text: '1 critical', tone: 'critical' }] },
   { id: 'west', label: 'west', swatch: 'var(--cortex-project-fallback)', counters: [{ text: 'idle', tone: 'quiet' }] },
 ] satisfies FilterChip[]
 
