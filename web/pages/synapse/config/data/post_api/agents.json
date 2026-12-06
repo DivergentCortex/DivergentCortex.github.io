@@ -320,11 +320,11 @@
                 "activity_group": "working",
                 "activity_reason": {
                   "code": "working",
-                  "summary": "#3145: incident close-out evidence",
-                  "task_id": null
+                  "summary": "Close-out report for SD-4412",
+                  "task_id": 3145
                 },
-                "task_status": null,
-                "task_review_attempts": null,
+                "task_status": "in_progress",
+                "task_review_attempts": 0,
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
@@ -579,11 +579,11 @@
               "activity_group": "working",
               "activity_reason": {
                 "code": "working",
-                "summary": "#3145: incident close-out evidence",
-                "task_id": null
+                "summary": "Close-out report for SD-4412",
+                "task_id": 3145
               },
-              "task_status": null,
-              "task_review_attempts": null,
+              "task_status": "in_progress",
+              "task_review_attempts": 0,
               "lifecycle": "active",
               "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
               "terminal_watched": true,
@@ -844,11 +844,11 @@
                 "activity_group": "working",
                 "activity_reason": {
                   "code": "working",
-                  "summary": "#3145: incident close-out evidence",
-                  "task_id": null
+                  "summary": "Close-out report for SD-4412",
+                  "task_id": 3145
                 },
-                "task_status": null,
-                "task_review_attempts": null,
+                "task_status": "in_progress",
+                "task_review_attempts": 0,
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
@@ -1043,11 +1043,11 @@
                 "activity_group": "working",
                 "activity_reason": {
                   "code": "working",
-                  "summary": "#3145: incident close-out evidence",
-                  "task_id": null
+                  "summary": "Close-out report for SD-4412",
+                  "task_id": 3145
                 },
-                "task_status": null,
-                "task_review_attempts": null,
+                "task_status": "in_progress",
+                "task_review_attempts": 0,
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
@@ -2082,11 +2082,11 @@
                 "activity_group": "working",
                 "activity_reason": {
                   "code": "working",
-                  "summary": "#3145: incident close-out evidence",
-                  "task_id": null
+                  "summary": "Close-out report for SD-4412",
+                  "task_id": 3145
                 },
-                "task_status": null,
-                "task_review_attempts": null,
+                "task_status": "in_progress",
+                "task_review_attempts": 0,
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
@@ -2176,11 +2176,11 @@
                 "activity_group": "working",
                 "activity_reason": {
                   "code": "working",
-                  "summary": "#3145: incident close-out evidence",
-                  "task_id": null
+                  "summary": "Close-out report for SD-4412",
+                  "task_id": 3145
                 },
-                "task_status": null,
-                "task_review_attempts": null,
+                "task_status": "in_progress",
+                "task_review_attempts": 0,
                 "lifecycle": "active",
                 "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
                 "terminal_watched": true,
@@ -2680,7 +2680,9 @@
             "median_held_time": 24726,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 10
+            "tasks_measured": 10,
+            "on_tasks": 256793,
+            "no_task": 541125
           },
           {
             "agent_persona": "mcp-developer",
@@ -2696,7 +2698,9 @@
             "median_held_time": 68303.5,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 9
+            "tasks_measured": 9,
+            "on_tasks": 393573,
+            "no_task": 39179
           },
           {
             "agent_persona": "axon-maestro",
@@ -2712,7 +2716,9 @@
             "median_held_time": 52413.5,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 4
+            "tasks_measured": 4,
+            "on_tasks": 326677,
+            "no_task": 177499
           },
           {
             "agent_persona": "sccm-engineer",
@@ -2728,7 +2734,9 @@
             "median_held_time": 19996,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 13
+            "tasks_measured": 13,
+            "on_tasks": 640740,
+            "no_task": 254055
           },
           {
             "agent_persona": "powershell-7-expert",
@@ -2744,7 +2752,9 @@
             "median_held_time": 66207,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 6
+            "tasks_measured": 6,
+            "on_tasks": 246617,
+            "no_task": 171193
           },
           {
             "agent_persona": "security-engineer",
@@ -2760,7 +2770,9 @@
             "median_held_time": 22823,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 16
+            "tasks_measured": 16,
+            "on_tasks": 524641,
+            "no_task": 647432
           },
           {
             "agent_persona": "api-engineer",
@@ -2776,7 +2788,9 @@
             "median_held_time": null,
             "avg_review_iterations": null,
             "avg_completion_time": null,
-            "tasks_measured": 0
+            "tasks_measured": 1,
+            "on_tasks": 56448,
+            "no_task": 5554
           }
         ],
         "returned": 7,
@@ -2808,7 +2822,9 @@
                 "median_held_time": 24726,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 10
+                "tasks_measured": 10,
+                "on_tasks": 256793,
+                "no_task": 541125
               }
             ],
             "returned": 1,
@@ -2840,7 +2856,9 @@
                 "median_held_time": 68303.5,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 9
+                "tasks_measured": 9,
+                "on_tasks": 393573,
+                "no_task": 39179
               },
               {
                 "agent_persona": "axon-maestro",
@@ -2856,7 +2874,9 @@
                 "median_held_time": 52413.5,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 4
+                "tasks_measured": 4,
+                "on_tasks": 326677,
+                "no_task": 177499
               }
             ],
             "returned": 2,
@@ -2888,7 +2908,9 @@
                 "median_held_time": 19996,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 13
+                "tasks_measured": 13,
+                "on_tasks": 640740,
+                "no_task": 254055
               },
               {
                 "agent_persona": "powershell-7-expert",
@@ -2904,7 +2926,9 @@
                 "median_held_time": 66207,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 6
+                "tasks_measured": 6,
+                "on_tasks": 246617,
+                "no_task": 171193
               }
             ],
             "returned": 2,
@@ -2936,7 +2960,9 @@
                 "median_held_time": 22823,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 16
+                "tasks_measured": 16,
+                "on_tasks": 524641,
+                "no_task": 647432
               },
               {
                 "agent_persona": "api-engineer",
@@ -2952,7 +2978,9 @@
                 "median_held_time": null,
                 "avg_review_iterations": null,
                 "avg_completion_time": null,
-                "tasks_measured": 0
+                "tasks_measured": 1,
+                "on_tasks": 56448,
+                "no_task": 5554
               }
             ],
             "returned": 2,
@@ -3239,7 +3267,7 @@
                 "work_submissions": 11,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 256793,
                 "active_work_seconds": null
               }
             ],
@@ -3265,7 +3293,7 @@
                 "work_submissions": 14,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 393573,
                 "active_work_seconds": null
               }
             ],
@@ -3291,7 +3319,7 @@
                 "work_submissions": 16,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 326677,
                 "active_work_seconds": null
               }
             ],
@@ -3317,7 +3345,7 @@
                 "work_submissions": 20,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 640740,
                 "active_work_seconds": null
               }
             ],
@@ -3343,7 +3371,7 @@
                 "work_submissions": 11,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 246617,
                 "active_work_seconds": null
               }
             ],
@@ -3369,7 +3397,7 @@
                 "work_submissions": 31,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 524641,
                 "active_work_seconds": null
               }
             ],
@@ -3389,13 +3417,13 @@
             "items": [
               {
                 "agent_id": "threat-analysis-api-engineer-i1-grok",
-                "tasks_worked": 0,
+                "tasks_worked": 1,
                 "tasks_resolved": 0,
                 "tasks_reviewed": 0,
-                "work_submissions": 0,
+                "work_submissions": 1,
                 "rework_submissions": null,
                 "assigned_total_tokens_observed_sum": null,
-                "assigned_output_tokens_observed_sum": null,
+                "assigned_output_tokens_observed_sum": 56448,
                 "active_work_seconds": null
               }
             ],
@@ -3550,13 +3578,15 @@
             "tasks_reviewed": 11,
             "first_pass_pct": 91,
             "tasks_measured": 16,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 524641,
+            "output_tokens_no_task": 647432,
+            "output_tokens_per_resolved_task": 43720,
             "first_pass_band": null,
             "median_held_time_resolved": 22823,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 55,
             "no_task_band": null,
-            "rework_submissions": 1
+            "rework_submissions": 1,
+            "output_per_task_pct_of_max": 54
           },
           {
             "agent_persona": "synapse-advisor",
@@ -3565,13 +3595,15 @@
             "tasks_reviewed": 10,
             "first_pass_pct": 90,
             "tasks_measured": 10,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 256793,
+            "output_tokens_no_task": 541125,
+            "output_tokens_per_resolved_task": 25679,
             "first_pass_band": null,
             "median_held_time_resolved": 24726,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 68,
             "no_task_band": null,
-            "rework_submissions": 1
+            "rework_submissions": 1,
+            "output_per_task_pct_of_max": 31
           },
           {
             "agent_persona": "sccm-engineer",
@@ -3580,13 +3612,15 @@
             "tasks_reviewed": 9,
             "first_pass_pct": 89,
             "tasks_measured": 13,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 640740,
+            "output_tokens_no_task": 254055,
+            "output_tokens_per_resolved_task": 71193,
             "first_pass_band": null,
             "median_held_time_resolved": 19996,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 28,
             "no_task_band": null,
-            "rework_submissions": 1
+            "rework_submissions": 1,
+            "output_per_task_pct_of_max": 87
           },
           {
             "agent_persona": "mcp-developer",
@@ -3595,13 +3629,15 @@
             "tasks_reviewed": 5,
             "first_pass_pct": 100,
             "tasks_measured": 9,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 393573,
+            "output_tokens_no_task": 39179,
+            "output_tokens_per_resolved_task": 65596,
             "first_pass_band": null,
             "median_held_time_resolved": 68303.5,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 9,
             "no_task_band": null,
-            "rework_submissions": 2
+            "rework_submissions": 2,
+            "output_per_task_pct_of_max": 80
           },
           {
             "agent_persona": "powershell-7-expert",
@@ -3610,13 +3646,15 @@
             "tasks_reviewed": 5,
             "first_pass_pct": 100,
             "tasks_measured": 6,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 246617,
+            "output_tokens_no_task": 171193,
+            "output_tokens_per_resolved_task": 49323,
             "first_pass_band": null,
             "median_held_time_resolved": 66207,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 41,
             "no_task_band": null,
-            "rework_submissions": 0
+            "rework_submissions": 0,
+            "output_per_task_pct_of_max": 60
           },
           {
             "agent_persona": "axon-maestro",
@@ -3625,13 +3663,15 @@
             "tasks_reviewed": 3,
             "first_pass_pct": 67,
             "tasks_measured": 4,
-            "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
+            "output_tokens_on_tasks": 326677,
+            "output_tokens_no_task": 177499,
+            "output_tokens_per_resolved_task": 81669,
             "first_pass_band": null,
             "median_held_time_resolved": 52413.5,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 35,
             "no_task_band": null,
-            "rework_submissions": 1
+            "rework_submissions": 1,
+            "output_per_task_pct_of_max": 100
           },
           {
             "agent_persona": "api-engineer",
@@ -3639,14 +3679,16 @@
             "tasks_resolved": 0,
             "tasks_reviewed": 0,
             "first_pass_pct": null,
-            "tasks_measured": 0,
+            "tasks_measured": 1,
+            "output_tokens_on_tasks": 56448,
+            "output_tokens_no_task": 5554,
             "output_tokens_per_resolved_task": null,
-            "output_per_task_pct_of_max": null,
             "first_pass_band": null,
             "median_held_time_resolved": null,
-            "no_task_output_pct": null,
+            "no_task_output_pct": 9,
             "no_task_band": null,
-            "rework_submissions": 0
+            "rework_submissions": 0,
+            "output_per_task_pct_of_max": null
           }
         ],
         "returned": 7,
@@ -3665,10 +3707,11 @@
             "agents_on_board": 7,
             "agents_resolving": 6,
             "tasks_resolved": 46,
-            "output_tokens_on_tasks": null,
-            "output_tokens_no_task": null,
-            "output_tokens_per_resolved_task": null,
-            "no_task_output_pct": null
+            "output_tokens_on_tasks": 2445489,
+            "output_tokens_no_task": 1836037,
+            "output_tokens_per_resolved_task": 53163,
+            "no_task_output_pct": 43,
+            "segments_waiting": 0
           }
         ],
         "returned": 1,
