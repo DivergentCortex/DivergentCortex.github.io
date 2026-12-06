@@ -1,13 +1,33 @@
+# Local developer module bridge (machine-local symlink; never tracked)
+_modules
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Editor and local workspace files
+.vscode/settings.json
+*.code-workspace
+/CHANGELOG.md
+
+# Archives, reviews, browser captures and local backups
 web/config/handoff_with_configs.zip
 .archive/
+.reviews/
+.agents/
 web/pages/backup.zip
 web/pages/synapse/config/syn_data_examples
 .playwright-cli
+.playwright-mcp/
 brand-media/beyond-the-portal-assets.zip
 .corvex
 .vite/
 reports/screenshots/
 /reports/*.json
+*.zip
 # Reboot runtime state and logs; logs/README.md is the one tracked file under logs/
 .runtime/
 logs/*
