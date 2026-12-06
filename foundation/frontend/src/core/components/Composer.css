@@ -2,6 +2,8 @@
 .cortex-command__route { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm) calc(var(--cortex-space-md) - var(--cortex-stripe)); }
 .cortex-command__to { color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-command__targets { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs) calc(var(--cortex-space-xs) + var(--cortex-stripe)); min-width: 0; }
+.cortex-command__target { padding: var(--cortex-hairline) calc(var(--cortex-space-sm) + var(--cortex-hairline)); border-radius: var(--cortex-radius-pill); background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); white-space: nowrap; }
+.cortex-command__target[data-empty] { color: var(--cortex-steel); }
 .cortex-command__entry { display: flex; align-items: flex-end; gap: calc(var(--cortex-space-sm) + var(--cortex-stripe)); }
 .cortex-command__inputs { display: flex; flex: 1; flex-wrap: wrap; align-items: flex-end; gap: var(--cortex-space-sm); min-width: 0; }
 .cortex-command__inputs > * { flex: 1 1 200px; width: auto; min-width: 0; }

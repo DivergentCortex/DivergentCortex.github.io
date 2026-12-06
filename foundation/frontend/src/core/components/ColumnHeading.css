@@ -1,0 +1,20 @@
+.cortex-column-heading {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: calc(var(--cortex-space-md) + var(--cortex-space-sm));
+  padding: calc(var(--cortex-space-xs) / 2) var(--cortex-space-sm);
+  border-block-end: var(--cortex-hairline) solid var(--cortex-cold-slate);
+  border-radius: var(--cortex-radius-sm);
+  background: linear-gradient(180deg, var(--cortex-surface-elevated), var(--cortex-surface));
+  box-shadow: inset 0 var(--cortex-hairline) 0 var(--cortex-control-highlight);
+  color: var(--cortex-panel-ink);
+  font: var(--cortex-text-body) / var(--cortex-leading-heading) var(--cortex-font-display);
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .cortex-column-heading { border: var(--cortex-hairline) solid CanvasText; }
+}

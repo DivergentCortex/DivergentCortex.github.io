@@ -1,4 +1,5 @@
-import { MonitorOff, SquareTerminal, Wrench, type LucideIcon } from 'lucide-react'
+import { Gauge, MonitorOff, SquareTerminal, Wrench, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { ActivityStrip } from './ActivityStrip'
 import { Meter } from './Meter'
 import { ProjectSwatch } from './ProjectMark'
@@ -52,15 +53,17 @@ export interface AgentCardProps {
   /** Served token rate and total, as display text. */
   tokensRate: string | null
   tokensTotal: string | null
-  /** Served share of the seat's context window in use, its display text and its band. */
-  context: { percent: number | null; display: string | null; state?: ValueState }
+  /** The live context reading may report either used or remaining capacity. */
+  context: { percent: number | null; display: string | null; remaining?: boolean; details?: string; state?: ValueState } | null
   /** Help for the context row: what it measures and the view field it reads. */
   contextHelp: string
-  /** Set for a seat Synapse does not watch (a desktop or VS Code seat): the card shows identity and this marker, and no signal, token or context rows. */
+  model?: { label: string; help: string; warning?: boolean }
+  /** Marks the absence of terminal monitoring independently of tool and context telemetry. */
   unmonitored?: { label: string; tip: string } | null
   selected: boolean
   onToggle: () => void
   onOpen: () => void
+  actions?: ReactNode
 }
 
 /** An empty slot drawn as a quiet dashed mark, so a missing value reads as a gap and never as a sentence. */
@@ -68,32 +71,44 @@ function Empty({ label }: { label: string }) {
   return <span className="cortex-agent-card__empty" role="img" aria-label={label} />
 }
 
-function SignalRow({ icon: Icon, name, signal }: { icon: LucideIcon; name: string; signal: AgentSignal | null }) {
-  const row = (
-    <span className="cortex-agent-card__signal">
-      <Icon size={13} aria-hidden className="cortex-agent-card__signal-icon" />
-      <span className="cortex-agent-card__signal-name">{name}</span>
-      {signal?.samples ? <ActivityStrip values={signal.samples} tone={signal.state === 'good' ? 'active' : 'muted'} label={signal.samplesLabel} compact /> : <span />}
-      <span className="cortex-agent-card__signal-value">
-        {signal?.label ? <StateValue state={signal.state}>{signal.age ? `${signal.label} · ${signal.age}` : signal.label}</StateValue> : <Empty label={`${name} not reported`} />}
-      </span>
-    </span>
-  )
-  return signal ? <Tooltip text={signal.tip}>{row}</Tooltip> : row
+function signalLabel(name: string, signal: AgentSignal): string {
+  return [name, signal.label, signal.age, signal.tip].filter(Boolean).join(' · ')
 }
 
-/** A compact agent card. The head carries the name, the status icon and the served working or silent counter; then identity, the task number with its status, the Terminal and Tools signals with their samples, and the context window in use. A seat Synapse does not watch shows identity and a not-monitored marker only. */
-export function AgentCard({ name, provider, role, activity, status, statusTip, quiet, task, terminal, tools, tokensRate, tokensTotal, context, contextHelp, unmonitored, selected, onToggle, onOpen }: AgentCardProps) {
+function SignalRow({ icon: Icon, name, signal }: { icon: LucideIcon; name: string; signal: AgentSignal }) {
+  const label = signalLabel(name, signal)
+  return <Tooltip text={label}>
+    <span className="cortex-agent-card__signal" role="img" aria-label={label}>
+      <Icon size={13} aria-hidden className="cortex-agent-card__signal-icon" />
+      {signal.samples?.length
+        ? <ActivityStrip values={signal.samples} tone={signal.state === 'missing' ? 'muted' : 'active'} label={signal.samplesLabel} compact />
+        : <Empty label={`${name} history not reported`} />}
+    </span>
+  </Tooltip>
+}
+
+/** A compact agent card with independently available terminal, tool, and context readings. */
+export function AgentCard({ name, provider, role, activity, status, statusTip, quiet, task, terminal, tools, tokensRate, tokensTotal, context, contextHelp, model, unmonitored, selected, onToggle, onOpen, actions }: AgentCardProps) {
   const selectLabel = `Select ${name.agent_id}`
+  const tokenHelp = ['Context', context?.display, contextHelp, context?.details, tokensRate && `${tokensRate} tokens per minute`, tokensTotal && `${tokensTotal} tokens in total`]
+    .filter(Boolean).join(' · ')
+  const providerLabel = [name.name_provider, model?.label].filter(Boolean).join(' · ')
+  const providerHelp = [providerLabel, model?.help].filter(Boolean).join('. ')
+  const description = [providerHelp, terminal && signalLabel('Terminal', terminal),
+    tools && signalLabel('Tools', tools), context && tokenHelp].filter(Boolean).join('. ')
   return (
     <article className="cortex-agent-card" data-selected={selected} data-activity={activity ?? undefined} data-unmonitored={unmonitored ? true : undefined}>
       <SelectBox state={selected ? 'staged' : 'empty'} onToggle={onToggle} labels={{ empty: selectLabel, staged: selectLabel, done: selectLabel }} />
-      <Pressable className="cortex-agent-card__open" onClick={onOpen} aria-label={`${name.agent_id}, ${unmonitored ? unmonitored.label : activity ?? 'activity not reported'}`}>
+      <Pressable className="cortex-agent-card__open" onClick={onOpen} aria-label={`${name.agent_id}, ${unmonitored ? unmonitored.label : activity ?? 'activity not reported'}`}
+        aria-description={description || undefined}>
         <span className="cortex-agent-card__head">
-          <span className="cortex-agent-card__name"><ProviderName provider={provider}>{name.name_agent ?? name.agent_id}</ProviderName></span>
+          <span className="cortex-agent-card__name" title={name.agent_id}><ProviderName provider={provider}>{name.name_agent ?? name.agent_id}</ProviderName></span>
           {name.name_instance && <span className="cortex-agent-card__instance">{name.name_instance}</span>}
           {unmonitored
-            ? <Tooltip text={unmonitored.tip}><span className="cortex-agent-card__state cortex-agent-card__unmonitored"><MonitorOff size={14} aria-hidden />{unmonitored.label}</span></Tooltip>
+            ? <span className="cortex-agent-card__state">
+                <Tooltip text={statusTip}><span>{status && <StatusIcon status={status} size={16} />}</span></Tooltip>
+                <Tooltip text={unmonitored.tip}><span className="cortex-agent-card__unmonitored"><MonitorOff size={14} aria-label={unmonitored.label} /></span></Tooltip>
+              </span>
             : <Tooltip text={statusTip}>
                 <span className="cortex-agent-card__state">
                   {status && <StatusIcon status={status} size={16} />}
@@ -104,33 +119,38 @@ export function AgentCard({ name, provider, role, activity, status, statusTip, q
         <span className="cortex-agent-card__identity">
           {name.name_project && <span className="cortex-agent-card__chip"><ProjectSwatch project={name.name_project} />{name.name_project}</span>}
           {role && <span className="cortex-agent-card__chip" data-role={role}>{role}</span>}
-          {name.name_provider && <span className="cortex-agent-card__chip"><ProviderName provider={provider} size={12} live={false}>{name.name_provider}</ProviderName></span>}
         </span>
+        {providerLabel && <Tooltip text={providerHelp}>
+          <span className="cortex-agent-card__chip cortex-agent-card__provider">
+            <ProviderName provider={provider} size={12} live={false}>{providerLabel}</ProviderName>
+            {model?.warning && <StatusIcon status="attention" size={13} />}
+          </span>
+        </Tooltip>}
         {task && (
           <span className="cortex-agent-card__task">
-            <span className="cortex-agent-card__task-id">#{task.id}</span>
+            <span className="cortex-agent-card__chip">#{task.id}</span>
             {task.status && <span className="cortex-agent-card__chip" data-task-status={task.status}>{task.status}</span>}
             {task.reviews ? <span className="cortex-agent-card__chip">review {task.reviews}</span> : null}
           </span>
         )}
-        {!unmonitored && (
+        {(terminal || tools) && (
           <span className="cortex-agent-card__signals">
-            <SignalRow icon={SquareTerminal} name="Terminal" signal={terminal} />
-            {(tools || terminal) && <SignalRow icon={Wrench} name="Tools" signal={tools} />}
+            {terminal && <SignalRow icon={SquareTerminal} name="Terminal" signal={terminal} />}
+            {tools && <SignalRow icon={Wrench} name="Tools" signal={tools} />}
           </span>
         )}
-        {!unmonitored && (
-          <Tooltip text={contextHelp}>
+        {context && (
+          <Tooltip text={tokenHelp}>
             <span className="cortex-agent-card__context">
-              <span className="cortex-agent-card__context-label">Context</span>
+              <Gauge size={13} aria-hidden className="cortex-agent-card__signal-icon" />
               {context.percent !== null && context.display
-                ? <><Meter label={`Context used ${context.display}`} percent={context.percent} valueState={context.state} /><StateValue state={context.state}>{context.display}</StateValue></>
-                : <Empty label="context used not reported" />}
-              {tokensRate && <span className="cortex-agent-card__tokens" title={tokensTotal ? `${tokensTotal} tokens in total` : undefined}>{tokensRate}</span>}
+                ? <><Meter label={context.details ? `Context used · ${context.details}` : 'Context used'} percent={context.remaining ? 100 - context.percent : context.percent} valueState={context.state} /><StateValue state={context.state}>{context.display}</StateValue></>
+                : <Empty label="context not reported" />}
             </span>
           </Tooltip>
         )}
       </Pressable>
+      {actions}
     </article>
   )
 }

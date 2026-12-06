@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button, type ButtonProps } from './Button'
 import { RadioGroup } from './FormControls'
-import { RecessedWell } from './RecessedWell'
 import './Composer.css'
 
 export interface ComposerMode {
@@ -44,8 +43,8 @@ export function Composer({ modes, mode, onMode, targets, emptyTargetsText, child
         <span className="cortex-command__to">to</span>
         <div className="cortex-command__targets">
           {missingTargets
-            ? <RecessedWell className="cortex-command__target">{emptyTargetsText}</RecessedWell>
-            : targets.map((target) => <RecessedWell key={target.label} tone="violet" className="cortex-command__target" style={{ color: target.color }}>{target.label}</RecessedWell>)}
+            ? <span className="cortex-command__target" data-empty>{emptyTargetsText}</span>
+            : targets.map((target) => <span key={target.label} className="cortex-command__target" style={{ color: target.color }}>{target.label}</span>)}
         </div>
       </div>
       <div className="cortex-command__entry">
