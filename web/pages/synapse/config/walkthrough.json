@@ -1,30 +1,51 @@
 {
+  "project_path": "/srv/fleet/it-ops/threat-analysis",
   "step_interval_ms": 12000,
   "steps": [
     {
       "page": "watch",
-      "title": "Plexus",
-      "hint": "The project cards show which teams are active. Open a project to follow its thread, or expand a message to see how a directive turns into work."
+      "title": "An intrusion alert enters Synapse",
+      "hint": "Threat Analysis is selected in the project bar. Expand a thread message to see the evidence, or use All projects to see related work from the other teams.",
+      "activity_ids": [41222, 41405]
     },
     {
       "page": "fleet",
-      "title": "Fleet",
-      "hint": "Open a seat to see its work and recent activity. Switch to Idle to see the seats on standby after their overnight work."
+      "title": "Two seats on the incident",
+      "hint": "The security engineer investigates the alert. The API engineer prepares the close-out. Open either card to see its task, terminal activity, and context window. Clear the project filter to return to the full fleet.",
+      "activity_ids": [41479, 41546]
     },
     {
       "page": "tasks",
-      "title": "Tasks",
-      "hint": "Open a resolved task to follow the specification, submitted work, and review decisions in its ledger."
+      "task_id": 3143,
+      "title": "Completed work leaves evidence",
+      "hint": "The mail search is resolved. Use Work in the ledger to see the submitted findings. The task history shows when the search began and how Synapse recorded its resolution.",
+      "activity_ids": [41560, 41567]
+    },
+    {
+      "page": "tasks",
+      "task_id": 3140,
+      "title": "The investigation is still under review",
+      "hint": "The incident finding is in review. Compare the specification with the Work entries. The interim conclusion covers the checks performed so far, while the remaining sweep still has its own task.",
+      "activity_ids": [41570, 41624]
     },
     {
       "page": "advisor",
-      "title": "Advisor",
-      "hint": "Read the operator's conversation with the advisor. The recap pulls together what finished overnight and what still needs a decision."
+      "title": "The advisor carries the decision forward",
+      "hint": "Read the morning recap in the advisor conversation. The advisor keeps the pilot hold visible while the remaining checks come back.",
+      "activity_ids": [41635]
+    },
+    {
+      "page": "tasks",
+      "task_id": 3145,
+      "title": "The morning shift starts the close-out",
+      "hint": "Open Work to read the API engineer’s draft. The mail purge evidence is in, and the outstanding sweep and host release are still pending.",
+      "activity_ids": [41652]
     },
     {
       "page": "roadmap",
-      "title": "Roadmap",
-      "hint": "Choose a project to see its milestones, work in rework, and the decisions that explain what happens next."
+      "title": "See what still needs a decision",
+      "hint": "The Threat Analysis roadmap shows the work in review alongside recorded decisions. Use Read decision to see the reason behind a decision, or change the project to compare another team’s progress.",
+      "activity_ids": [41652]
     }
   ]
 }

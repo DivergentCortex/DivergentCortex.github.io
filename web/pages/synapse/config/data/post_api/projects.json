@@ -611,11 +611,11 @@
               },
               {
                 "title": "Close-out report for SD-4412",
-                "status": "open",
+                "status": "in_progress",
                 "task_id": 3145,
-                "owner_id": null,
+                "owner_id": "threat-analysis-api-engineer-i1-grok",
                 "priority": 6,
-                "milestone": null,
+                "milestone": "R0 · W1",
                 "created_at": "2026-12-02 17:44:58"
               }
             ],
@@ -623,7 +623,7 @@
             "milestones": [
               {
                 "milestone": "R0 · W1",
-                "total_tasks": 1,
+                "total_tasks": 2,
                 "resolved_pct": 0,
                 "resolved_tasks": 0
               },
