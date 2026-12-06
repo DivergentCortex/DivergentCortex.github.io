@@ -1,0 +1,49 @@
+import { sendJson } from '@/core/runtime/useApiRows'
+import { operatorWriteHeaders } from '../boards/OperatorSession'
+import { SYSTEM_DESTINATION, type PreparedMessage, type RespondPayload } from './respondPayload'
+
+interface SystemDistribution {
+  targets: number
+  delivered: readonly { project_path: string; message_id: number }[]
+  already_present: readonly { project_path: string; message_id: number }[]
+  failed: readonly { project_path: string; error: string }[]
+  summary_error: string | null
+}
+
+export interface PostedMessage {
+  ok: boolean
+  message_id: number
+  system_directive?: SystemDistribution | { distributed: false; reason: string; detail: string }
+}
+
+export type ProjectCopyReceipt = { project_path: string } & ({ message_id: number } | { error: string })
+export type ThreadPostReceipt = PostedMessage & { projectCopies: readonly ProjectCopyReceipt[] }
+
+async function postOne(payload: RespondPayload, headers: Readonly<Record<string, string>>): Promise<PostedMessage> {
+  const result = await sendJson<PostedMessage>('/api/synapse/thread/message', {
+    ...payload, agent_id: 'operator',
+  }, { headers })
+  if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('Synapse did not confirm that the message was posted.')
+  return result
+}
+
+export async function postThreadMessage(message: PreparedMessage, activeProject: string | null): Promise<ThreadPostReceipt> {
+  const { primary, projectCopies } = message
+  const project_path = primary.project_path === SYSTEM_DESTINATION ? activeProject : primary.project_path
+  if (!project_path) throw new Error('Synapse did not report an origin project for this system message.')
+  const headers = await operatorWriteHeaders()
+  const result = await postOne({ ...primary, project_path }, headers)
+  const receipts: ProjectCopyReceipt[] = []
+  for (const copy of projectCopies) {
+    try {
+      const { message_id } = await postOne(copy, headers)
+      receipts.push({ project_path: copy.project_path, message_id })
+    } catch (failure) {
+      receipts.push({
+        project_path: copy.project_path,
+        error: failure instanceof Error ? failure.message : 'Synapse did not confirm this project post.',
+      })
+    }
+  }
+  return { ...result, projectCopies: receipts }
+}

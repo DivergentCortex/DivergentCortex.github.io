@@ -1,0 +1,65 @@
+import { useRef, useState } from 'react'
+import { Button } from '@/core/components/Button'
+import { MessageDialog } from '@/core/components/MessageDialog'
+import { MessageEditor } from '@/core/components/MessageEditor'
+import { RecessedWell } from '@/core/components/RecessedWell'
+import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { logError } from '@modules/tslogger/browser'
+import { OPERATOR_SESSION_PATH, OperatorSession } from '../boards/OperatorSession'
+
+interface DirectMessageDialogProps {
+  title: string
+  destination: string
+  onSend: (body: string) => Promise<{ posted: string; failures?: readonly string[] }>
+  onClose: () => void
+}
+
+export function DirectMessageDialog({ title, destination, onSend, onClose }: DirectMessageDialogProps) {
+  const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
+  const [body, setBody] = useState('')
+  const [pending, setPending] = useState(false)
+  const [result, setResult] = useState<Awaited<ReturnType<typeof onSend>> | null>(null)
+  const [error, setError] = useState('')
+  const posting = useRef(false)
+  const authenticated = !session.isError && session.data?.authenticated === true
+
+  async function send() {
+    if (!authenticated || !body.trim() || posting.current || result) return
+    posting.current = true
+    setPending(true)
+    setError('')
+    try {
+      setResult(await onSend(body.trim()))
+    } catch (failure) {
+      const message = failure instanceof Error ? failure.message : 'Synapse did not confirm the message.'
+      setError(message)
+      logError(new Error(message), { source: 'Synapse direct message' })
+    } finally {
+      posting.current = false
+      setPending(false)
+    }
+  }
+
+  function close() { if (!posting.current) onClose() }
+
+  return <MessageDialog open title={title} onClose={close}>
+    <section className="cortex-respond__result">
+      <dl className="cortex-respond__details">
+        <div><dt className="cortex-field-label">Send to</dt><dd>{destination}</dd></div>
+      </dl>
+      {result ? <>
+        <RecessedWell role="status" tone={result.failures?.length ? 'warning' : 'ok'}>{result.posted}</RecessedWell>
+        {result.failures?.length ? <ul>{result.failures.map(failure => <li key={failure}>{failure}</li>)}</ul> : null}
+        <div className="cortex-respond__actions"><Button onClick={close}>Done</Button></div>
+      </> : <>
+        <MessageEditor aria-label="Message" rows={4} autoFocus value={body} onValueChange={setBody} readOnly={pending} />
+        {!authenticated && !session.isPending && <OperatorSession />}
+        {error && <RecessedWell tone="critical" role="alert">{error}</RecessedWell>}
+        <div className="cortex-respond__actions">
+          <Button variant="quiet" size="small" onClick={close} disabled={pending}>Cancel</Button>
+          <Button disabled={!authenticated || !body.trim() || pending} onClick={() => void send()}>{pending ? 'Sending…' : 'Send message'}</Button>
+        </div>
+      </>}
+    </section>
+  </MessageDialog>
+}
