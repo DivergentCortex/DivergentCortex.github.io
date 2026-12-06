@@ -123,12 +123,15 @@
   "hist": []
 },
 {
-  "id": 3145, "p": "threat", "lane": "incident", "pri": 6, "status": "open",
+  "id": 3145, "p": "threat", "lane": "incident", "pri": 6, "status": "in_progress",
   "title": "Close-out report for SD-4412",
-  "owner": null, "creator": "adv", "created": "2026-12-02 17:44:58",
+  "owner": "api", "creator": "adv", "created": "2026-12-02 17:44:58", "claimed": "2026-12-03 07:15:00",
   "rev": [ { "kind": "initial", "by": "adv", "artifact": "reports/SD-4412-closeout.md",
-    "desc": "Split from #3140. Close-out report for service desk ticket SD-4412 (and the linked duplicate SD-4419): what was detected, how it arrived, what was done, the evidence that it did not spread, and what changed as a result (the #3148 macro block in the Office 2026 package, the gateway block on the sender domain). Written after #3141 completes and the #3140 finding is reviewed and restated with full sweep coverage; #3144 release time included." } ],
-  "hist": []
+    "desc": "Split from #3140. Close-out report for service desk ticket SD-4412 (and the linked duplicate SD-4419): what was detected, how it arrived, what was done, the evidence that it did not spread, and what changed as a result (the #3148 macro block in the Office 2026 package, the gateway block on the sender domain). Draft the close-out from the evidence already posted. Leave the final containment conclusion and #3144 release time pending until #3141 and the #3140 review finish." } ],
+  "work": [ { "at": "2026-12-03 07:15:00", "by": "api", "rev": 0, "artifact": "reports/SD-4412-closeout.md",
+    "summary": "Opened the draft with the endpoint isolation timeline, the mail purge receipt from #3143, and the gateway block confirmation. Flagged the outstanding sweep checks and host release as pending.",
+    "tests": "Cross-checked the draft against the mail-search submission and the incident thread. Final containment and host release are still open." } ],
+  "hist": [ ["2026-12-03 07:15:00", "in_progress", "api", "Started the close-out draft while the security seat continues the sweep."] ]
 },
 {
   "id": 3146, "p": "threat", "lane": "incident", "pri": 5, "status": "retired",

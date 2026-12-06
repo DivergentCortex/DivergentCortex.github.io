@@ -28,7 +28,7 @@ const PROJECTS = {
 }
 const SEED_PROJECT = 'myel'
 
-// The six seats, the two reviewers, the system and the operator. Same ids as build-messages.mjs.
+// The demo seats, the two reviewers, the system and the operator. Same ids as build-messages.mjs.
 const ACTORS = {
   adv: { id: 'myelindrite-synapse-advisor-i1-claude', role: 'advisor', persona: 'synapse-advisor', provider: 'anthropic/claude', client: 'claude' },
   max: { id: 'axon-axon-maestro-i1-claude', role: 'platform', persona: 'axon-maestro', provider: 'anthropic/claude', client: 'claude' },
@@ -36,19 +36,20 @@ const ACTORS = {
   sccm: { id: 'office-2026-sccm-engineer-i1-codex', role: 'infrastructure', persona: 'sccm-engineer', provider: 'openai/codex', client: 'codex' },
   ps7: { id: 'office-2026-powershell-7-expert-i1-gemini', role: 'infrastructure', persona: 'powershell-7-expert', provider: 'google/gemini', client: 'gemini' },
   sec: { id: 'threat-analysis-security-engineer-i1-gemini', role: 'security', persona: 'security-engineer', provider: 'google/gemini', client: 'gemini' },
+  api: { id: 'threat-analysis-api-engineer-i1-grok', role: 'integration', persona: 'api-engineer', provider: 'grok', client: 'grok' },
   huginn: { id: 'huginn', role: 'reviewer', persona: 'huginn', provider: 'grok', client: 'grok' },
   muninn: { id: 'muninn', role: 'reviewer', persona: 'muninn', provider: 'grok', client: 'grok' },
   sys: { id: 'synapse-system', role: 'system', persona: null, provider: null, client: 'unknown' },
   op: { id: 'synapse-operator', role: 'operator', persona: null, provider: null, client: 'unknown' },
 }
-const SEATS = ['adv', 'max', 'dev', 'sccm', 'ps7', 'sec']
+const SEATS = ['adv', 'max', 'dev', 'sccm', 'ps7', 'sec', 'api']
 
 // Every task the thread names, with its status at NOW as the last message about it states.
 const STORY = {
   3104: 'resolved', 3108: 'resolved', 3112: 'review', 3113: 'review', 3118: 'resolved', 3119: 'resolved',
   3120: 'resolved', 3121: 'resolved', 3125: 'resolved', 3126: 'deferred', 3148: 'resolved', 3147: 'in_progress',
   3129: 'resolved', 3140: 'reviewing', 3141: 'in_progress', 3149: 'review', 3143: 'resolved', 3144: 'open',
-  3145: 'open', 3146: 'retired',
+  3145: 'in_progress', 3146: 'retired',
 }
 const STATUSES = ['claimed', 'deferred', 'documentation', 'in_progress', 'invalid', 'open', 'resolved', 'retired',
   'review', 'reviewing', 'rework', 'superseded', 'sync']

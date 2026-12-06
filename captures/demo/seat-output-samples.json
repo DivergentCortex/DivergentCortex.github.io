@@ -1,0 +1,9 @@
+{
+  "myelindrite-synapse-advisor-i1-claude": { "on_tasks": 256793, "no_task": 541125 },
+  "axon-axon-maestro-i1-claude": { "on_tasks": 326677, "no_task": 177499 },
+  "axon-mcp-developer-i1-codex": { "on_tasks": 393573, "no_task": 39179 },
+  "office-2026-powershell-7-expert-i1-gemini": { "on_tasks": 246617, "no_task": 171193 },
+  "office-2026-sccm-engineer-i1-codex": { "on_tasks": 640740, "no_task": 254055 },
+  "threat-analysis-api-engineer-i1-grok": { "on_tasks": 56448, "no_task": 5554 },
+  "threat-analysis-security-engineer-i1-gemini": { "on_tasks": 524641, "no_task": 647432 }
+}
