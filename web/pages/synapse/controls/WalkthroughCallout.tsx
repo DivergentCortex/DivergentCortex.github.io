@@ -83,7 +83,7 @@ export function WalkthroughCallout({
     return () => window.removeEventListener('keydown', onKey)
   }, [onExit])
 
-  const ready = !requireExpanded || expanded
+  const ready = !requireExpanded || expanded || (anchors?.showingResult ?? false)
   const handleBack = onBack ? () => { skipPreview(); onBack() } : undefined
   const handleAdvanceClick = onForward
     ? () => { skipPreview(); onForward() }

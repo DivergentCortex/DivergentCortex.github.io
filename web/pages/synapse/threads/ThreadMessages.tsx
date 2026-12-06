@@ -134,12 +134,10 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
                 <span className="cortex-message__field" title={`Message #${message.message_id}`}>
                   <RecessedWell className="cortex-message__id">#{message.message_id}</RecessedWell>
                 </span>
-                <span className="cortex-message__field" data-tour-thread-project title={message.project_name ?? message.project_path}>
+                <span className="cortex-message__field" title={message.project_name ?? message.project_path}>
                   <IdentityLabel accent={projectColor(message.project_name)}><span>{message.project_name ?? message.project_path}</span></IdentityLabel>
                 </span>
                 <span className="cortex-message__field"
-                  data-tour-thread-agent={!isSystemMessage(message) && message.sender_role !== 'operator' || undefined}
-                  data-tour-thread-system={message.message_id === walkthrough.before_id || undefined}
                   data-demo-message-accent={import.meta.env.VITE_SHOWCASE ? (
                     message.response_requested ? 'reply' : message.sender_id === 'synapse-operator' ? 'operator' :
                       isSystemMessage(message) ? 'system' : 'update'

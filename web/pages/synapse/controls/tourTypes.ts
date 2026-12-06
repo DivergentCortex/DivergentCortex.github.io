@@ -27,6 +27,22 @@ export interface TourCue {
   rows?: readonly string[]
   /** The project whose Threads the beat reads from; a story without one uses the story project. */
   project?: string
+  /** The Synapse view the beat opens and works in, instead of reading Threads. */
+  page?: 'fleet' | 'tasks' | 'settings'
+  /** The task the Tasks view opens on. */
+  task?: { id: number; project: string }
+  /** True when the visitor, or the tour for them, must click the highlighted control before the beat can move on. */
+  act?: boolean
+  /** A task beat that revises the specification: the text added, and the cue shown once the revision is saved. */
+  revise?: { draft: string; saved: TourStepText }
+}
+
+/** The words of a step that follows another in the same beat. */
+export interface TourStepText {
+  selector: string
+  title: string
+  before: string
+  why?: string
 }
 
 export interface TerminalExample {

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.06.1456] - Synapse tour state machine runs the story beats and one Fleet segment (#4053)
+Synapse tour state machine runs the story beats and one Fleet segment (#4053)
+
+SynapseWorkspace.tsx drops the arrival, handoff, analysis-finish and task-review states and the compose handoff dialog; a beat with a page opens Fleet, Tasks on its task, or Settings, a revise beat records the revision before Next is ready, and the Fleet segment runs after the beat named by fleet_segment_after. WalkthroughCallout.tsx treats a shown result as the done state of an act beat. ThreadMessages.tsx loses the data-tour attributes of the removed column steps.
+
+## [2026.12.06.1455] - Synapse walkthrough opens at 17:02 and performs features inside the story beats (#4053)
+Synapse walkthrough opens at 17:02 and performs features inside the story beats (#4053)
+
+The tour no longer runs the generic orientation, steps, handoff and task-review blocks. The story beats open the Fleet card of the security engineer (17:02), the intake alert (17:15), task #3140 in Tasks (17:16 and the 17:44 revise-and-split), the first findings (17:39), Settings (17:46), the Axon ledger verdicts of #3112 (01:21) and the Fleet Compact control (06:38). The guided Fleet segment now runs at 17:21 on the threat-analysis security engineer with cortex-toolbox:secrets-standards and a containment note. tourOutline.ts counts the new sequence; tourPlayback.ts reads the skill from walkthrough.json; demo-skills.json gains the secrets-standards skill; TourCue gains page, task, act and revise.
+
 ## [2026.12.06.1454] - Document the portal specialist-family, independent-review and behavioral-improvement depth items (#4051)
 Document the portal specialist-family, independent-review and behavioral-improvement depth items (#4051)
 

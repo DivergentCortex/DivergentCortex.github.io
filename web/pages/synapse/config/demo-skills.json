@@ -58,5 +58,9 @@
   {
     "skill_id": "cortex-toolbox:project-synapse",
     "description": "Shared thread coordination, task specification revisions, work receipts, and handoff discipline."
+  },
+  {
+    "skill_id": "cortex-toolbox:secrets-standards",
+    "description": "Credential storage, generation, rotation and exposure handling that keeps secrets out of logs, reports and environment dumps."
   }
 ]
