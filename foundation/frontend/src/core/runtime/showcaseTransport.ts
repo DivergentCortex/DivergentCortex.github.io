@@ -1,6 +1,7 @@
 import demoSkills from '../../../../../web/pages/synapse/config/demo-skills.json'
 import { readPalimpsestShowcase } from '../../../../../web/pages/palimpsest/data/showcase.ts'
 import { createCaptureReader, readViewFromFile, viewAnswers, type ViewParams } from '../data/captureSource.ts'
+import { rememberMessageTimes, replayCursor, replayTime, statusAsOf, type StatusChange, type TimedMessage } from './showcaseReplay'
 
 const directory = '/web/pages/synapse/config/data/post_api/'
 const operatorSession = '/api/synapse/operator/session'
@@ -70,9 +71,12 @@ function listPage(source: ItemResponse, items: Row[], params: Record<string, str
 async function threadMessages(params: Record<string, string>) {
   const project = params.project_path
   const source = await read<ItemResponse>('thread', 'messages', project ? { project_path: project } : { page: 1, page_size: 100 })
-  const replayUntil = params.replay_until === undefined ? null : Number(params.replay_until)
-  if (replayUntil !== null && !Number.isSafeInteger(replayUntil)) throw new Error('Invalid incident replay point.')
-  const local = replayUntil === null ? posts.filter(post => !project || post.project_path === project).slice().reverse() : []
+  rememberMessageTimes(source.items as unknown as TimedMessage[])
+  const requested = params.replay_until === undefined ? null : Number(params.replay_until)
+  if (requested !== null && !Number.isSafeInteger(requested)) throw new Error('Invalid incident replay point.')
+  // An explicit replay point (the guided tour's) wins over the page's clock; the clock never hides the visitor's own posts.
+  const replayUntil = requested ?? replayCursor()
+  const local = requested === null ? posts.filter(post => !project || post.project_path === project).slice().reverse() : []
   const items = [...local, ...source.items].filter(item =>
     (replayUntil === null || Number(item.message_id) <= replayUntil) &&
     (!params.sender_id || item.sender_id === params.sender_id) &&
@@ -85,10 +89,33 @@ async function threadMessages(params: Record<string, string>) {
     unsent_message_ids: unsent, unread_message_ids: unread, unread_count_label: String(unread.length) } }
 }
 
+/** The recorded time of the replay clock's point, read from the thread once; null while the clock is released. */
+async function replayTimeNow(): Promise<string | null> {
+  if (replayCursor() === null) return null
+  if (replayTime() === null) {
+    const thread = await read<ItemResponse>('thread', 'messages', { page: 1, page_size: 100 })
+    rememberMessageTimes(thread.items as unknown as TimedMessage[])
+  }
+  return replayTime()
+}
+
+/** Tasks as the replay clock's point leaves them: those not yet created are withheld, the rest carry the status their recorded changes had reached. */
+async function tasksAsOf(rows: Row[], at: string, project_path: string): Promise<Row[]> {
+  const created = rows.filter(row => String(row.created_at) <= at)
+  return Promise.all(created.map(async row => {
+    const history = await read<{ status_history: StatusChange[] }>('tasks', 'status-history', { task_id: row.task_id as number, project_path })
+      .catch(() => null)
+    const status = history ? statusAsOf(history.status_history, at) : null
+    return status === null ? row : { ...row, status }
+  }))
+}
+
 async function taskList(params: Record<string, string>) {
   const source = await read<ItemResponse>('tasks', 'list', { project_path: params.project_path })
   const term = params.q?.trim().toLowerCase()
-  const items = source.items.filter(item =>
+  const at = await replayTimeNow()
+  const visible = at === null ? source.items : await tasksAsOf(source.items, at, params.project_path)
+  const items = visible.filter(item =>
     (!params.status || item.status === params.status) &&
     (!params.owner_id || item.owner_id === params.owner_id) &&
     (!term || [item.task_id, item.title, item.owner_id].some(value => String(value ?? '').toLowerCase().includes(term.replace(/^#/, '')))))
