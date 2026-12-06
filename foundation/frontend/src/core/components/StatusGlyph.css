@@ -4,7 +4,3 @@
 .cortex-status-glyph[data-kind='stalling'] { color: var(--cortex-status-warning); }
 .cortex-status-glyph[data-kind='stuck'] { color: var(--cortex-status-critical-bright); }
 .cortex-status-glyph[data-kind='unknown'] { color: var(--cortex-steel-bright); }
-
-/* Standalone state artwork sits beside its provider-supplied elapsed time. */
-.cortex-status-glyph__asset { display: block; inline-size: 18px; block-size: 18px; flex: none; }
-.cortex-status-glyph.cortex-fleet-card__status { display: inline-flex; align-items: center; vertical-align: middle; }

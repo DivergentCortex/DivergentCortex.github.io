@@ -1,10 +1,5 @@
-/* Cards share each row and the last row stretches to fill it, so no card is left alone on a row with empty space beside it. */
 .status-card-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cortex-card-min-width), 1fr));
   gap: var(--cortex-space-md);
-}
-.status-card-grid > * {
-  flex: 1 1 var(--cortex-card-min-width);
-  min-width: 0;
 }
