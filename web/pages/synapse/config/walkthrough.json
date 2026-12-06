@@ -1,5 +1,6 @@
 {
   "project_path": "/srv/fleet/it-ops/threat-analysis",
+  "stories_project_path": "/srv/fleet/cortex-plugins/myelindrite",
   "before_id": 41109,
   "arrival_id": 41137,
   "arrival_delay_ms": 2500,
