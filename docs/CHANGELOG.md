@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1439] - Keep the tour's spotlight on a control that sits under a sticky table header (#4048)
+Keep the tour's spotlight on a control that sits under a sticky table header (#4048)
+
+useTourAnchors.ts now checks, once per target, whether another part of the page is drawn over the middle of the control the step points at. When it is, the control is scrolled to the middle of the view so the frame lands on what the visitor can see. Step 25 of the guided tour (Opposing reviewers) framed the empty Actions header instead of the #41399 row's chevron before this. Nothing else in the tour layer or the application changes.
+
 ## [2026.12.06.1438] - Record the Telemetry doorway and How it fits together overview in portal docs (#4047)
 Record the Telemetry doorway and How it fits together overview in portal docs (#4047)
 
