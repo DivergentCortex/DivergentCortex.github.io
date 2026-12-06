@@ -34,6 +34,17 @@ function rectOf(element: HTMLElement): TourRect {
   return { top, left, width, height }
 }
 
+/** True when another part of the page, such as a sticky table header, is drawn over the middle of the control. */
+function isCovered(element: HTMLElement): boolean {
+  const { top, left, width, height } = element.getBoundingClientRect()
+  if (height === 0) return false
+  const x = left + width / 2
+  const y = top + height / 2
+  if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false
+  const upper = document.elementsFromPoint(x, y).find(candidate => !candidate.closest('[data-tour-layer]')) ?? null
+  return upper !== null && upper !== element && !element.contains(upper) && !upper.contains(element)
+}
+
 /** The smallest box that holds every highlighted control. */
 function enclosing(rects: readonly TourRect[]): TourRect {
   let top = Infinity
@@ -68,6 +79,7 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, acti
     let marked: HTMLElement[] = []
     let lead: HTMLElement | null = null
     let describedBy: string | null = null
+    let centered: HTMLElement | null = null
 
     function release() {
       for (const element of marked) {
@@ -108,6 +120,15 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, acti
       const holes = result ? [result] : legendHoles?.length ? legendHoles : nextLead ? [nextLead] : []
       const scrolled = mark(holes[0] ?? null, holes)
       const seen = holes.filter(hole => hole.getBoundingClientRect().height > 0)
+      // A control tucked under a sticky header is scrolled to the middle of the view once, so the frame sits on what the visitor can see.
+      const covered = seen.find(isCovered)
+      if (covered && covered !== centered) {
+        centered = covered
+        covered.scrollIntoView({ block: 'center', inline: 'nearest' })
+        window.cancelAnimationFrame(settleFrame)
+        settleFrame = window.requestAnimationFrame(measure)
+        return
+      }
       if (seen.length === 0) {
         setAnchors(null)
         return
