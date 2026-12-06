@@ -34,15 +34,15 @@
       "selector": "[data-walkthrough-target='message-41346']",
       "title": "Behavioral specialists: Doctor and Mentor",
       "before": "When an agent goes off track or repeats an unproductive loop, Synapse flags it. Beyond immediate steering, Divergent Cortex pairs two behavioral specialists, Doctor and Mentor, to investigate why an agent fell short and improve its behavior.",
-      "why": "Doctor and Mentor are not rigid sequential gates: either can diagnose from execution history and refine instructions or skills within its authority, collaborating as equals when consultation helps isolate whether a shortcoming came from agent configuration, instructions, or model suitability.",
-      "after": "Here the advisor catches powershell-7-expert burning tokens on 37 repeated status reads with zero edits and redirects the work. When recurring behavioral patterns appear, Doctor and Mentor inspect evidence across Synapse, Palimpsest, and Axon, apply targeted corrections, and verify later outcomes. Comparative evaluation of those interventions across models is part of our engineering direction."
+      "why": "Doctor and Mentor are not rigid sequential gates: either one can diagnose an agent's behavior from its record and write the correction to its instructions or skills, and a fix does not wait for the other. They work as equals and consult each other when a second view helps. Telling a configuration or instruction problem from a model problem is where our evaluation work is heading.",
+      "after": "Here the advisor catches powershell-7-expert burning tokens on 37 repeated status reads with zero edits and redirects the work. When a pattern like this repeats, Doctor and Mentor read the record the agent left behind, including the thread, the task ledger, transcripts and tool traces, find what in its configuration or instructions produced the behavior, write the correction, and check later work to see whether it held. Comparing corrections like these across models is part of our engineering direction."
     },
     {
       "selector": "[data-walkthrough-target='message-41617']",
       "title": "Specialist families and cross-provider handoff",
       "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
       "why": "Agent identity is independent of the underlying provider. Here a Claude Maestro transfers #3112 via handoff record H1 to a Codex developer with completed work, open checks, and review requirements intact.",
-      "after": "axon-maestro crossed 81% context with #3112 R1 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer-i1-codex took custody cleanly."
+      "after": "axon-maestro crossed 81% context with #3112 R1 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer-i1-codex took custody."
     }
   ],
   "pacing": {
