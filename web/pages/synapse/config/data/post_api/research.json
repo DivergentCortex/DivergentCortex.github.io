@@ -1,0 +1,173 @@
+{
+  "route": "/api/synapse/research",
+  "capture": {
+    "run": "synapse-demo",
+    "api": "/api/synapse"
+  },
+  "views": {
+    "search": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41345,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "created_by": "synapse-system",
+                "created_at": "2026-12-02 23:51:26",
+                "source_kind": "thread",
+                "source_path": null,
+                "title": "[SYNAPSE] Stall detected on #3125",
+                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+                "revision_count": 1,
+                "task_id": 3125
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        }
+      ],
+      "by_task_id": {
+        "3125": {
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "task_id": 3125
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "research_id": 41345,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "created_by": "synapse-system",
+                "created_at": "2026-12-02 23:51:26",
+                "source_kind": "thread",
+                "source_path": null,
+                "title": "[SYNAPSE] Stall detected on #3125",
+                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+                "revision_count": 1,
+                "task_id": 3125
+              }
+            ],
+            "returned": 1,
+            "available": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        }
+      }
+    },
+    "detail": {
+      "by_research_id": {
+        "41345": {
+          "query": {
+            "research_id": 41345,
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "record": {
+              "research_id": 41345,
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "created_by": "synapse-system",
+              "created_at": "2026-12-02 23:51:26",
+              "source_kind": "thread",
+              "source_path": null,
+              "title": "[SYNAPSE] Stall detected on #3125",
+              "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+              "revision_count": 1,
+              "task_id": 3125
+            },
+            "revision": {
+              "revision_id": 41345,
+              "revision_seq": 1,
+              "title": "[SYNAPSE] Stall detected on #3125",
+              "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+              "author_id": "synapse-system",
+              "created_at": "2026-12-02 23:51:26"
+            },
+            "citations": [],
+            "associations": [
+              {
+                "association_id": 41345,
+                "research_id": 41345,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "target_kind": "task",
+                "task_id": 3125,
+                "message_id": 41345,
+                "created_by": "synapse-system",
+                "created_at": "2026-12-02 23:51:26"
+              }
+            ],
+            "history": [
+              {
+                "revision_id": 41345,
+                "revision_seq": 1,
+                "title": "[SYNAPSE] Stall detected on #3125",
+                "body": "[SYNAPSE] Stall detected on #3125\nSeat office-2026-powershell-7-expert-i1-gemini has used 1.18M tokens over the last 20 minutes (23:31-23:51) with 0 file changes, 0 commits and 0 thread posts. Last tool calls: 37 repeated reads of distribution status for 'All Branch DPs' (same query, results unchanged between reads for 3 of 14 DPs). Advisor notified.",
+                "author_id": "synapse-system",
+                "created_at": "2026-12-02 23:51:26"
+              }
+            ],
+            "returned_revisions": 1,
+            "available_revisions": 1,
+            "complete": true,
+            "service_version": null
+          }
+        }
+      }
+    }
+  }
+}

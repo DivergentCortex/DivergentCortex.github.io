@@ -1,0 +1,3245 @@
+{
+  "route": "/api/synapse/fleet",
+  "capture": {
+    "run": "synapse-demo",
+    "api": "/api/synapse"
+  },
+  "views": {
+    "services": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "services": [
+          {
+            "id": "synapse-coordinator",
+            "name": "Synapse coordinator",
+            "status": "running",
+            "transport": null,
+            "memory_mb": null
+          },
+          {
+            "id": "terminal-watcher",
+            "name": "Terminal watcher",
+            "status": "running",
+            "transport": null,
+            "memory_mb": null
+          },
+          {
+            "id": "review-dispatch",
+            "name": "Review dispatch",
+            "status": "running",
+            "transport": null,
+            "memory_mb": null
+          }
+        ],
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "services": [
+              {
+                "id": "synapse-coordinator",
+                "name": "Synapse coordinator",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "terminal-watcher",
+                "name": "Terminal watcher",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "review-dispatch",
+                "name": "Review dispatch",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "services": [
+              {
+                "id": "synapse-coordinator",
+                "name": "Synapse coordinator",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "terminal-watcher",
+                "name": "Terminal watcher",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "review-dispatch",
+                "name": "Review dispatch",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "services": [
+              {
+                "id": "synapse-coordinator",
+                "name": "Synapse coordinator",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "terminal-watcher",
+                "name": "Terminal watcher",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              },
+              {
+                "id": "review-dispatch",
+                "name": "Review dispatch",
+                "status": "running",
+                "transport": null,
+                "memory_mb": null
+              }
+            ],
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "services": [
+            {
+              "id": "synapse-coordinator",
+              "name": "Synapse coordinator",
+              "status": "running",
+              "transport": null,
+              "memory_mb": null
+            },
+            {
+              "id": "terminal-watcher",
+              "name": "Terminal watcher",
+              "status": "running",
+              "transport": null,
+              "memory_mb": null
+            },
+            {
+              "id": "review-dispatch",
+              "name": "Review dispatch",
+              "status": "running",
+              "transport": null,
+              "memory_mb": null
+            }
+          ],
+          "service_version": null
+        }
+      }
+    },
+    "health": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "server_time": "2026-12-01 08:58:12",
+        "projects": 4,
+        "agents": null,
+        "tasks": 66,
+        "thread_messages": 321,
+        "health_status": {
+          "overall": "healthy"
+        },
+        "view_version": null,
+        "wake_bridge_pids": [],
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "server_time": "2026-12-01 08:58:12",
+            "projects": 4,
+            "agents": null,
+            "tasks": 66,
+            "thread_messages": 321,
+            "health_status": {
+              "overall": "healthy"
+            },
+            "view_version": null,
+            "wake_bridge_pids": [],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "server_time": "2026-12-01 08:58:12",
+            "projects": 4,
+            "agents": null,
+            "tasks": 66,
+            "thread_messages": 321,
+            "health_status": {
+              "overall": "healthy"
+            },
+            "view_version": null,
+            "wake_bridge_pids": [],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "server_time": "2026-12-01 08:58:12",
+            "projects": 4,
+            "agents": null,
+            "tasks": 66,
+            "thread_messages": 321,
+            "health_status": {
+              "overall": "healthy"
+            },
+            "view_version": null,
+            "wake_bridge_pids": [],
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "server_time": "2026-12-01 08:58:12",
+          "projects": 4,
+          "agents": null,
+          "tasks": 66,
+          "thread_messages": 321,
+          "health_status": {
+            "overall": "healthy"
+          },
+          "view_version": null,
+          "wake_bridge_pids": [],
+          "service_version": null
+        }
+      }
+    },
+    "daemon-status": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "running": null,
+        "pids": [],
+        "log_path": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "running": null,
+            "pids": [],
+            "log_path": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "running": null,
+            "pids": [],
+            "log_path": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "running": null,
+            "pids": [],
+            "log_path": null,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "summary": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "total_seats": 1,
+        "working_seats": 0,
+        "idle_seats": null,
+        "stalled_seats": null,
+        "reviewing_seats": 0,
+        "documentation_seats": null,
+        "syncing_seats": null,
+        "seats": [],
+        "as_of": "2026-12-01 08:58:12",
+        "buckets": {
+          "idle": {
+            "count": 0,
+            "seats": []
+          },
+          "sync": {
+            "count": 0,
+            "seats": []
+          },
+          "total": {
+            "count": 0,
+            "seats": []
+          },
+          "stalled": {
+            "count": 0,
+            "seats": []
+          },
+          "unknown": {
+            "count": 0,
+            "seats": []
+          },
+          "working": {
+            "count": 0,
+            "seats": []
+          },
+          "reviewing": {
+            "count": 0,
+            "seats": []
+          },
+          "documentation": {
+            "count": 0,
+            "seats": []
+          }
+        },
+        "unknown_seats": null,
+        "terminal_inventory": {
+          "sessions": [],
+          "sample_id": null,
+          "sampled_at": null,
+          "inventory_fresh": null,
+          "excluded_session_count": null,
+          "terminal_session_count": null,
+          "registered_session_count": null
+        },
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "total_seats": 2,
+            "working_seats": 0,
+            "idle_seats": null,
+            "stalled_seats": null,
+            "reviewing_seats": 1,
+            "documentation_seats": null,
+            "syncing_seats": null,
+            "seats": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "task_id": 3113,
+                "task_status": "review",
+                "task_title": "Tests for policy reload, ring-full and journal fsync failure",
+                "state": "review",
+                "display_name": "axon-mcp-developer-i1-codex"
+              }
+            ],
+            "as_of": "2026-12-01 08:58:12",
+            "buckets": {
+              "idle": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "total": {
+                "count": 0,
+                "seats": []
+              },
+              "stalled": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
+                "count": 0,
+                "seats": []
+              },
+              "working": {
+                "count": 0,
+                "seats": []
+              },
+              "reviewing": {
+                "count": 0,
+                "seats": []
+              },
+              "documentation": {
+                "count": 0,
+                "seats": []
+              }
+            },
+            "unknown_seats": null,
+            "terminal_inventory": {
+              "sessions": [],
+              "sample_id": null,
+              "sampled_at": null,
+              "inventory_fresh": null,
+              "excluded_session_count": null,
+              "terminal_session_count": null,
+              "registered_session_count": null
+            },
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "total_seats": 2,
+            "working_seats": 1,
+            "idle_seats": null,
+            "stalled_seats": null,
+            "reviewing_seats": 0,
+            "documentation_seats": null,
+            "syncing_seats": null,
+            "seats": [
+              {
+                "agent_id": "office-2026-sccm-engineer-i1-codex",
+                "task_id": 3147,
+                "task_status": "in_progress",
+                "task_title": "Redistribute Office 2026 content to DP-BR-04, DP-BR-09, DP-BR-12",
+                "state": "in_progress",
+                "display_name": "office-2026-sccm-engineer-i1-codex"
+              }
+            ],
+            "as_of": "2026-12-01 08:58:12",
+            "buckets": {
+              "idle": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "total": {
+                "count": 0,
+                "seats": []
+              },
+              "stalled": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
+                "count": 0,
+                "seats": []
+              },
+              "working": {
+                "count": 0,
+                "seats": []
+              },
+              "reviewing": {
+                "count": 0,
+                "seats": []
+              },
+              "documentation": {
+                "count": 0,
+                "seats": []
+              }
+            },
+            "unknown_seats": null,
+            "terminal_inventory": {
+              "sessions": [],
+              "sample_id": null,
+              "sampled_at": null,
+              "inventory_fresh": null,
+              "excluded_session_count": null,
+              "terminal_session_count": null,
+              "registered_session_count": null
+            },
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "total_seats": 2,
+            "working_seats": 1,
+            "idle_seats": null,
+            "stalled_seats": null,
+            "reviewing_seats": 0,
+            "documentation_seats": null,
+            "syncing_seats": null,
+            "seats": [
+              {
+                "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                "task_id": 3141,
+                "task_status": "in_progress",
+                "task_title": "Sweep finance/HR VLAN for WS-FIN-014 indicators",
+                "state": "in_progress",
+                "display_name": "threat-analysis-security-engineer-i1-gemini"
+              }
+            ],
+            "as_of": "2026-12-01 08:58:12",
+            "buckets": {
+              "idle": {
+                "count": 0,
+                "seats": []
+              },
+              "sync": {
+                "count": 0,
+                "seats": []
+              },
+              "total": {
+                "count": 0,
+                "seats": []
+              },
+              "stalled": {
+                "count": 0,
+                "seats": []
+              },
+              "unknown": {
+                "count": 0,
+                "seats": []
+              },
+              "working": {
+                "count": 0,
+                "seats": []
+              },
+              "reviewing": {
+                "count": 0,
+                "seats": []
+              },
+              "documentation": {
+                "count": 0,
+                "seats": []
+              }
+            },
+            "unknown_seats": null,
+            "terminal_inventory": {
+              "sessions": [],
+              "sample_id": null,
+              "sampled_at": null,
+              "inventory_fresh": null,
+              "excluded_session_count": null,
+              "terminal_session_count": null,
+              "registered_session_count": null
+            },
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "total_seats": 7,
+          "working_seats": 2,
+          "idle_seats": null,
+          "stalled_seats": null,
+          "reviewing_seats": 1,
+          "documentation_seats": null,
+          "syncing_seats": null,
+          "seats": [
+            {
+              "agent_id": "axon-mcp-developer-i1-codex",
+              "task_id": 3113,
+              "task_status": "review",
+              "task_title": "Tests for policy reload, ring-full and journal fsync failure",
+              "state": "review",
+              "display_name": "axon-mcp-developer-i1-codex"
+            },
+            {
+              "agent_id": "office-2026-sccm-engineer-i1-codex",
+              "task_id": 3147,
+              "task_status": "in_progress",
+              "task_title": "Redistribute Office 2026 content to DP-BR-04, DP-BR-09, DP-BR-12",
+              "state": "in_progress",
+              "display_name": "office-2026-sccm-engineer-i1-codex"
+            },
+            {
+              "agent_id": "threat-analysis-security-engineer-i1-gemini",
+              "task_id": 3141,
+              "task_status": "in_progress",
+              "task_title": "Sweep finance/HR VLAN for WS-FIN-014 indicators",
+              "state": "in_progress",
+              "display_name": "threat-analysis-security-engineer-i1-gemini"
+            }
+          ],
+          "as_of": "2026-12-01 08:58:12",
+          "buckets": {
+            "idle": {
+              "count": 0,
+              "seats": []
+            },
+            "sync": {
+              "count": 0,
+              "seats": []
+            },
+            "total": {
+              "count": 0,
+              "seats": []
+            },
+            "stalled": {
+              "count": 0,
+              "seats": []
+            },
+            "unknown": {
+              "count": 0,
+              "seats": []
+            },
+            "working": {
+              "count": 0,
+              "seats": []
+            },
+            "reviewing": {
+              "count": 0,
+              "seats": []
+            },
+            "documentation": {
+              "count": 0,
+              "seats": []
+            }
+          },
+          "unknown_seats": null,
+          "terminal_inventory": {
+            "sessions": [],
+            "sample_id": null,
+            "sampled_at": null,
+            "inventory_fresh": null,
+            "excluded_session_count": null,
+            "terminal_session_count": null,
+            "registered_session_count": null
+          },
+          "service_version": null
+        }
+      }
+    },
+    "terminal-frames": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [
+          {
+            "agent_id": "myelindrite-synapse-advisor-i1-claude",
+            "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "terminal_movement_state": "fresh",
+            "terminal_movement_label": "Moving",
+            "terminal_movement_value_state": "good",
+            "terminal_movement_age_seconds": 39.351154,
+            "tool_activity_state": "unknown",
+            "tool_activity_label": "No sample"
+          }
+        ],
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "tmux_session": "demo-axon-mcp-developer-i1-codex",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 8.360903,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 380.844021,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "agent_id": "office-2026-sccm-engineer-i1-codex",
+                "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 5195.997677,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "threat-analysis-api-engineer-i1-grok",
+                "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 39.351154,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "items": [
+            {
+              "agent_id": "myelindrite-synapse-advisor-i1-claude",
+              "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+              "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 39.351154,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "axon-mcp-developer-i1-codex",
+              "tmux_session": "demo-axon-mcp-developer-i1-codex",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 8.360903,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "tmux_session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 380.844021,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "office-2026-sccm-engineer-i1-codex",
+              "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 54.994261,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 5195.997677,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "threat-analysis-security-engineer-i1-gemini",
+              "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 54.994261,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "threat-analysis-api-engineer-i1-grok",
+              "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 39.351154,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            }
+          ],
+          "service_version": null
+        }
+      }
+    },
+    "terminal-history": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "terminal-inventory": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "sample_id": null,
+        "sampled_at": null,
+        "inventory_fresh": true,
+        "terminal_session_count": null,
+        "registered_session_count": null,
+        "excluded_session_count": null,
+        "sessions": [
+          {
+            "agent_id": "myelindrite-synapse-advisor-i1-claude",
+            "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "terminal_movement_state": "fresh",
+            "terminal_movement_label": "Moving",
+            "terminal_movement_value_state": "good",
+            "terminal_movement_age_seconds": 39.351154,
+            "tool_activity_state": "unknown",
+            "tool_activity_label": "No sample"
+          }
+        ],
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "sample_id": null,
+            "sampled_at": null,
+            "inventory_fresh": true,
+            "terminal_session_count": null,
+            "registered_session_count": null,
+            "excluded_session_count": null,
+            "sessions": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "tmux_session": "demo-axon-mcp-developer-i1-codex",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 8.360903,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "tmux_session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 380.844021,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "sample_id": null,
+            "sampled_at": null,
+            "inventory_fresh": true,
+            "terminal_session_count": null,
+            "registered_session_count": null,
+            "excluded_session_count": null,
+            "sessions": [
+              {
+                "agent_id": "office-2026-sccm-engineer-i1-codex",
+                "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "terminal_movement_state": "stale",
+                "terminal_movement_label": "Unchanged",
+                "terminal_movement_value_state": "neutral",
+                "terminal_movement_age_seconds": 5195.997677,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "sample_id": null,
+            "sampled_at": null,
+            "inventory_fresh": true,
+            "terminal_session_count": null,
+            "registered_session_count": null,
+            "excluded_session_count": null,
+            "sessions": [
+              {
+                "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 54.994261,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              },
+              {
+                "agent_id": "threat-analysis-api-engineer-i1-grok",
+                "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "terminal_movement_state": "fresh",
+                "terminal_movement_label": "Moving",
+                "terminal_movement_value_state": "good",
+                "terminal_movement_age_seconds": 39.351154,
+                "tool_activity_state": "unknown",
+                "tool_activity_label": "No sample"
+              }
+            ],
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "sample_id": null,
+          "sampled_at": null,
+          "inventory_fresh": true,
+          "terminal_session_count": null,
+          "registered_session_count": null,
+          "excluded_session_count": null,
+          "sessions": [
+            {
+              "agent_id": "myelindrite-synapse-advisor-i1-claude",
+              "tmux_session": "demo-myelindrite-synapse-advisor-i1-claude",
+              "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 39.351154,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "axon-mcp-developer-i1-codex",
+              "tmux_session": "demo-axon-mcp-developer-i1-codex",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 8.360903,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "tmux_session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 380.844021,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "office-2026-sccm-engineer-i1-codex",
+              "tmux_session": "demo-office-2026-sccm-engineer-i1-codex",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 54.994261,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "tmux_session": "demo-office-2026-powershell-7-expert-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "terminal_movement_state": "stale",
+              "terminal_movement_label": "Unchanged",
+              "terminal_movement_value_state": "neutral",
+              "terminal_movement_age_seconds": 5195.997677,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "threat-analysis-security-engineer-i1-gemini",
+              "tmux_session": "demo-threat-analysis-security-engineer-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 54.994261,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            },
+            {
+              "agent_id": "threat-analysis-api-engineer-i1-grok",
+              "tmux_session": "demo-threat-analysis-api-engineer-i1-grok",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "terminal_movement_state": "fresh",
+              "terminal_movement_label": "Moving",
+              "terminal_movement_value_state": "good",
+              "terminal_movement_age_seconds": 39.351154,
+              "tool_activity_state": "unknown",
+              "tool_activity_label": "No sample"
+            }
+          ],
+          "service_version": null
+        }
+      }
+    },
+    "terminal-panes": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "rows": [
+          {
+            "agent_id": "myelindrite-synapse-advisor-i1-claude",
+            "session": "demo-myelindrite-synapse-advisor-i1-claude",
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "harness": "claude_code",
+            "model_displayed": "Opus 5.5",
+            "effort_displayed": null,
+            "reading_status": "read",
+            "reading_age_seconds": 3,
+            "reading_stale_seconds": 45,
+            "activity": "working",
+            "state": "idle",
+            "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
+            "context_used_pct": 83,
+            "context_left_pct": null,
+            "context_window": "600k",
+            "used": "496k",
+            "last_seen_at": "2026-12-03 07:15:00"
+          }
+        ],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "rows": [
+              {
+                "agent_id": "axon-mcp-developer-i1-codex",
+                "session": "demo-axon-mcp-developer-i1-codex",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "harness": "codex",
+                "model_displayed": "GPT-6.1 Terra",
+                "effort_displayed": "low",
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "reviewing",
+                "state": "idle",
+                "generation_hash": "demo-axon-mcp-developer-i1-codex",
+                "context_used_pct": null,
+                "context_left_pct": 60,
+                "context_window": "475K",
+                "used": null,
+                "last_seen_at": "2026-12-03 07:08:44"
+              },
+              {
+                "agent_id": "axon-axon-maestro-i1-claude",
+                "session": "demo-axon-axon-maestro-i1-claude",
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "harness": "claude_code",
+                "model_displayed": "Opus 5.5",
+                "effort_displayed": null,
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "idle",
+                "state": "idle",
+                "generation_hash": "demo-axon-axon-maestro-i1-claude",
+                "context_used_pct": 81,
+                "context_left_pct": null,
+                "context_window": "600k",
+                "used": "486k",
+                "last_seen_at": "2026-12-03 06:54:31"
+              }
+            ],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "rows": [
+              {
+                "agent_id": "office-2026-sccm-engineer-i1-codex",
+                "session": "demo-office-2026-sccm-engineer-i1-codex",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "harness": "codex",
+                "model_displayed": "GPT-6.1 Terra",
+                "effort_displayed": "low",
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "working",
+                "state": "idle",
+                "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
+                "context_used_pct": null,
+                "context_left_pct": 48,
+                "context_window": "475K",
+                "used": null,
+                "last_seen_at": "2026-12-03 07:13:35"
+              },
+              {
+                "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+                "session": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "harness": "gemini",
+                "model_displayed": "Gemini",
+                "effort_displayed": null,
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "idle",
+                "state": "idle",
+                "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
+                "context_used_pct": 40,
+                "context_left_pct": null,
+                "context_window": "600k",
+                "used": "242k",
+                "last_seen_at": "2026-12-03 04:03:18"
+              }
+            ],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "rows": [
+              {
+                "agent_id": "threat-analysis-security-engineer-i1-gemini",
+                "session": "demo-threat-analysis-security-engineer-i1-gemini",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "harness": "gemini",
+                "model_displayed": "Gemini",
+                "effort_displayed": null,
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "reviewing",
+                "state": "idle",
+                "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
+                "context_used_pct": 74,
+                "context_left_pct": null,
+                "context_window": "600k",
+                "used": "443k",
+                "last_seen_at": "2026-12-03 07:03:19"
+              },
+              {
+                "agent_id": "threat-analysis-api-engineer-i1-grok",
+                "session": "demo-threat-analysis-api-engineer-i1-grok",
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "harness": "grok",
+                "model_displayed": "Grok",
+                "effort_displayed": null,
+                "reading_status": "read",
+                "reading_age_seconds": 3,
+                "reading_stale_seconds": 45,
+                "activity": "working",
+                "state": "idle",
+                "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
+                "context_used_pct": 66,
+                "context_left_pct": null,
+                "context_window": "600k",
+                "used": "393k",
+                "last_seen_at": "2026-12-03 07:15:00"
+              }
+            ],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "service_version": null
+          }
+        }
+      ],
+      "all_projects": {
+        "query": {},
+        "response": {
+          "ok": true,
+          "rows": [
+            {
+              "agent_id": "myelindrite-synapse-advisor-i1-claude",
+              "session": "demo-myelindrite-synapse-advisor-i1-claude",
+              "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "harness": "claude_code",
+              "model_displayed": "Opus 5.5",
+              "effort_displayed": null,
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "working",
+              "state": "idle",
+              "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
+              "context_used_pct": 83,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "496k",
+              "last_seen_at": "2026-12-03 07:15:00"
+            },
+            {
+              "agent_id": "axon-mcp-developer-i1-codex",
+              "session": "demo-axon-mcp-developer-i1-codex",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "harness": "codex",
+              "model_displayed": "GPT-6.1 Terra",
+              "effort_displayed": "low",
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "reviewing",
+              "state": "idle",
+              "generation_hash": "demo-axon-mcp-developer-i1-codex",
+              "context_used_pct": null,
+              "context_left_pct": 60,
+              "context_window": "475K",
+              "used": null,
+              "last_seen_at": "2026-12-03 07:08:44"
+            },
+            {
+              "agent_id": "axon-axon-maestro-i1-claude",
+              "session": "demo-axon-axon-maestro-i1-claude",
+              "project_path": "/srv/fleet/cortex-mcp/axon",
+              "harness": "claude_code",
+              "model_displayed": "Opus 5.5",
+              "effort_displayed": null,
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "idle",
+              "state": "idle",
+              "generation_hash": "demo-axon-axon-maestro-i1-claude",
+              "context_used_pct": 81,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "486k",
+              "last_seen_at": "2026-12-03 06:54:31"
+            },
+            {
+              "agent_id": "office-2026-sccm-engineer-i1-codex",
+              "session": "demo-office-2026-sccm-engineer-i1-codex",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "harness": "codex",
+              "model_displayed": "GPT-6.1 Terra",
+              "effort_displayed": "low",
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "working",
+              "state": "idle",
+              "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
+              "context_used_pct": null,
+              "context_left_pct": 48,
+              "context_window": "475K",
+              "used": null,
+              "last_seen_at": "2026-12-03 07:13:35"
+            },
+            {
+              "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+              "session": "demo-office-2026-powershell-7-expert-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/office-2026",
+              "harness": "gemini",
+              "model_displayed": "Gemini",
+              "effort_displayed": null,
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "idle",
+              "state": "idle",
+              "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
+              "context_used_pct": 40,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "242k",
+              "last_seen_at": "2026-12-03 04:03:18"
+            },
+            {
+              "agent_id": "threat-analysis-security-engineer-i1-gemini",
+              "session": "demo-threat-analysis-security-engineer-i1-gemini",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "harness": "gemini",
+              "model_displayed": "Gemini",
+              "effort_displayed": null,
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "reviewing",
+              "state": "idle",
+              "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
+              "context_used_pct": 74,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "443k",
+              "last_seen_at": "2026-12-03 07:03:19"
+            },
+            {
+              "agent_id": "threat-analysis-api-engineer-i1-grok",
+              "session": "demo-threat-analysis-api-engineer-i1-grok",
+              "project_path": "/srv/fleet/it-ops/threat-analysis",
+              "harness": "grok",
+              "model_displayed": "Grok",
+              "effort_displayed": null,
+              "reading_status": "read",
+              "reading_age_seconds": 3,
+              "reading_stale_seconds": 45,
+              "activity": "working",
+              "state": "idle",
+              "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
+              "context_used_pct": 66,
+              "context_left_pct": null,
+              "context_window": "600k",
+              "used": "393k",
+              "last_seen_at": "2026-12-03 07:15:00"
+            }
+          ],
+          "returned": 0,
+          "available": 0,
+          "complete": true,
+          "service_version": null
+        }
+      }
+    },
+    "approval-alerts": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "returned": 0,
+        "available": 0,
+        "complete": true,
+        "continuation": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "returned": 0,
+            "available": 0,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "system-locks": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "count": 0,
+        "view_version": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "file-locks": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "count": 0,
+        "view_version": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "count": 0,
+            "view_version": null,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "system-events": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [],
+        "page": null,
+        "page_size": null,
+        "total": 0,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "page": null,
+            "page_size": null,
+            "total": 0,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "page": null,
+            "page_size": null,
+            "total": 0,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [],
+            "page": null,
+            "page_size": null,
+            "total": 0,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "token-burn": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "activated": null,
+        "alerts": [],
+        "legacy_presentations": [],
+        "attention_alerts": [],
+        "dashboard_alerts": [],
+        "dashboard_legacy_presentations": [],
+        "episodes": [],
+        "dashboard_episodes": [],
+        "panel_summary": {
+          "state": null,
+          "label": null,
+          "episode_count": null
+        },
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "activated": null,
+            "alerts": [],
+            "legacy_presentations": [],
+            "attention_alerts": [],
+            "dashboard_alerts": [],
+            "dashboard_legacy_presentations": [],
+            "episodes": [],
+            "dashboard_episodes": [],
+            "panel_summary": {
+              "state": null,
+              "label": null,
+              "episode_count": null
+            },
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "activated": null,
+            "alerts": [],
+            "legacy_presentations": [],
+            "attention_alerts": [],
+            "dashboard_alerts": [],
+            "dashboard_legacy_presentations": [],
+            "episodes": [],
+            "dashboard_episodes": [],
+            "panel_summary": {
+              "state": null,
+              "label": null,
+              "episode_count": null
+            },
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "activated": null,
+            "alerts": [],
+            "legacy_presentations": [],
+            "attention_alerts": [],
+            "dashboard_alerts": [],
+            "dashboard_legacy_presentations": [],
+            "episodes": [],
+            "dashboard_episodes": [],
+            "panel_summary": {
+              "state": null,
+              "label": null,
+              "episode_count": null
+            },
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "work-status": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "active_now": [],
+        "done_24h": {
+          "tasks": [],
+          "task_count": 0,
+          "thread_count": null,
+          "threads_resolved": null
+        },
+        "remaining": {
+          "tasks": [
+            {
+              "lane": "frontend",
+              "title": "Recap page: show queued launches with their wait time",
+              "status": "open",
+              "task_id": 3095,
+              "owner_id": null,
+              "priority": 4,
+              "milestone": null,
+              "claimed_at": null,
+              "created_at": "2026-11-29 10:00:40",
+              "creator_id": "myelindrite-synapse-advisor-i1-claude",
+              "updated_at": "2026-11-29 10:00:40",
+              "activity_at": "2026-11-29 10:00:40",
+              "created_age": "3d ago",
+              "description": "The morning recap mentions launches that waited for a provider slot, but the page has no card for the queue. Add one: each queued or recently released launch with task number, provider, queued_at, released_at and wait. Source: launch_queue (#3040). Not urgent; picked up when a seat is idle.",
+              "revision_id": 6022,
+              "updated_age": "3d ago",
+              "age_severity": "stale",
+              "completed_at": null,
+              "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+              "revision_seq": 0,
+              "target_phase": null,
+              "artifact_path": "web/recap/QueueCard.tsx",
+              "needs_operator": false,
+              "queue_position": 14,
+              "assignment_time": null,
+              "review_attempts": 0,
+              "last_activity_at": "2026-11-29 10:00:40",
+              "last_activity_age": "3d ago",
+              "resolved_recently": false,
+              "roadmap_milestone": null,
+              "stage_executor_id": null,
+              "age_severity_label": "stale",
+              "owner_presentation": null,
+              "stage_executor_ids": [],
+              "created_age_severity": "stale",
+              "updated_age_severity": "stale",
+              "updated_status_recorded": true,
+              "last_activity_age_severity": "stale",
+              "stage_executor_presentation": null
+            }
+          ],
+          "by_phase": null,
+          "task_count": 1,
+          "message_count": 52,
+          "messages_awaiting": null
+        },
+        "view_version": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "active_now": [
+              {
+                "lane": "backend",
+                "title": "Implement two-phase policy evaluation in PolicyGate",
+                "status": "review",
+                "task_id": 3112,
+                "owner_id": "axon-mcp-developer-i1-codex",
+                "priority": 9,
+                "milestone": "R1 · W12 · V2",
+                "claimed_at": "2026-12-02 14:34:02",
+                "created_at": "2026-12-01 08:44:30",
+                "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                "updated_at": "2026-12-03 07:09:20",
+                "activity_at": "2026-12-03 07:09:20",
+                "created_age": "1d ago",
+                "description": "R1 keeps R0 in full and fixes muninn's finding from review 2108, nothing else. Huginn's PASS (review 2107) stands for what it covered: hot path, durability ordering, back-pressure, fsync retry. Nothing there is reopened.\nREQUIRED: the active lease is never cleared before its replacement is in place: remove `this.activeLease = null` at `evaluator.ts:151`; `reload()` builds the next lease off to the side and swaps with a single assignment after validation. A null or expired lease fails closed with `DENY('no_active_lease')`. `ALLOW_PENDING` survives only for the first load at daemon start, behind an explicit `bootstrapping` flag.\nTEST: #3113 adds 'call during load fails closed' using an `onBeforeLoad` hook; it must fail on R0 (`7d03a5e`) and pass on R1.\nEVIDENCE for the reviewers: rerun `bench/policy-gate.ts` with reloads every 1s and report calls decided without an evaluated lease (must be 0) and ALLOW_PENDING after bootstrap (must be 0), plus p95/p99.\nBoth reviewers see R1. If the owner's context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
+                "revision_id": 6030,
+                "updated_age": "6m ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "revision_seq": 1,
+                "target_phase": null,
+                "artifact_path": "src/policy/evaluator.ts; src/policy/audit-journal.ts; src/server.ts; tests/policy_reload.test.ts; docs/design/two-phase-policy.md",
+                "needs_operator": false,
+                "queue_position": 3,
+                "assignment_time": "16h ago",
+                "review_attempts": 2,
+                "last_activity_at": "2026-12-03 07:09:20",
+                "last_activity_age": "6m ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": null,
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "platform",
+                  "model": "unavailable",
+                  "provider": "openai/codex",
+                  "specialty": "mcp-developer",
+                  "display_name": "axon-mcp-developer-i1-codex",
+                  "runtime_client": "codex",
+                  "canonical_agent_id": "axon-mcp-developer-i1-codex"
+                },
+                "stage_executor_ids": [],
+                "created_age_severity": "aging",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": null
+              },
+              {
+                "lane": "test",
+                "title": "Tests for policy reload, ring-full and journal fsync failure",
+                "status": "review",
+                "task_id": 3113,
+                "owner_id": "axon-mcp-developer-i1-codex",
+                "priority": 8,
+                "milestone": "R0 · W4",
+                "claimed_at": "2026-12-02 14:36:44",
+                "created_at": "2026-12-01 08:45:10",
+                "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                "updated_at": "2026-12-03 04:49:22",
+                "activity_at": "2026-12-03 04:49:22",
+                "created_age": "1d ago",
+                "description": "Failure-mode tests for the two-phase policy evaluation (#3108 design section 6, #3112 implementation). One test per failure mode, each with the expected behavior and the metric it asserts:\n1. Ring full: flusher paused, ring at capacity, one more `PolicyGate.check()` waits up to `policy.journal.backpressureMs` then is denied with `PolicyDenied('journal_backpressure')`; `axon_journal_backpressure_denied_total` increments.\n2. Reload mid-call: a call holding generation N while the store swaps to N+1 gets STALE_LEASE, re-reads and succeeds on N+1; no decision is made on a snapshot that is no longer current.\n3. Journal fsync error: injected EIO; the mutation result is withheld, the write retried once, then the caller gets `AuditWriteFailed` and the mutation is reported failed.\nRULES: every case runs on an injected FakeClock and explicit test hooks; no `setTimeout` against real time and no `Date.now` in `tests/policy_*` (enforce with a lint rule). Each test must fail on the commit before the fix it guards, so it is known to catch what it claims. Run each case against every #3112 commit as it lands and post failures on the axon thread before review. Reviewed together with #3112.",
+                "revision_id": 6031,
+                "updated_age": "2h ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "revision_seq": 0,
+                "target_phase": null,
+                "artifact_path": "tests/audit_journal_flush.test.ts; tests/audit_journal_ring_full.test.ts; tests/policy_reload.test.ts",
+                "needs_operator": false,
+                "queue_position": 6,
+                "assignment_time": "16h ago",
+                "review_attempts": 1,
+                "last_activity_at": "2026-12-03 04:49:22",
+                "last_activity_age": "2h ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": null,
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "platform",
+                  "model": "unavailable",
+                  "provider": "openai/codex",
+                  "specialty": "mcp-developer",
+                  "display_name": "axon-mcp-developer-i1-codex",
+                  "runtime_client": "codex",
+                  "canonical_agent_id": "axon-mcp-developer-i1-codex"
+                },
+                "stage_executor_ids": [],
+                "created_age_severity": "aging",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": null
+              }
+            ],
+            "done_24h": {
+              "tasks": [],
+              "task_count": 0,
+              "thread_count": null,
+              "threads_resolved": null
+            },
+            "remaining": {
+              "tasks": [
+                {
+                  "lane": "backend",
+                  "title": "Implement two-phase policy evaluation in PolicyGate",
+                  "status": "review",
+                  "task_id": 3112,
+                  "owner_id": "axon-mcp-developer-i1-codex",
+                  "priority": 9,
+                  "milestone": "R1 · W12 · V2",
+                  "claimed_at": "2026-12-02 14:34:02",
+                  "created_at": "2026-12-01 08:44:30",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 07:09:20",
+                  "activity_at": "2026-12-03 07:09:20",
+                  "created_age": "1d ago",
+                  "description": "R1 keeps R0 in full and fixes muninn's finding from review 2108, nothing else. Huginn's PASS (review 2107) stands for what it covered: hot path, durability ordering, back-pressure, fsync retry. Nothing there is reopened.\nREQUIRED: the active lease is never cleared before its replacement is in place: remove `this.activeLease = null` at `evaluator.ts:151`; `reload()` builds the next lease off to the side and swaps with a single assignment after validation. A null or expired lease fails closed with `DENY('no_active_lease')`. `ALLOW_PENDING` survives only for the first load at daemon start, behind an explicit `bootstrapping` flag.\nTEST: #3113 adds 'call during load fails closed' using an `onBeforeLoad` hook; it must fail on R0 (`7d03a5e`) and pass on R1.\nEVIDENCE for the reviewers: rerun `bench/policy-gate.ts` with reloads every 1s and report calls decided without an evaluated lease (must be 0) and ALLOW_PENDING after bootstrap (must be 0), plus p95/p99.\nBoth reviewers see R1. If the owner's context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
+                  "revision_id": 6030,
+                  "updated_age": "6m ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 1,
+                  "target_phase": null,
+                  "artifact_path": "src/policy/evaluator.ts; src/policy/audit-journal.ts; src/server.ts; tests/policy_reload.test.ts; docs/design/two-phase-policy.md",
+                  "needs_operator": false,
+                  "queue_position": 3,
+                  "assignment_time": "16h ago",
+                  "review_attempts": 2,
+                  "last_activity_at": "2026-12-03 07:09:20",
+                  "last_activity_age": "6m ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "platform",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "mcp-developer",
+                    "display_name": "axon-mcp-developer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "axon-mcp-developer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "test",
+                  "title": "Tests for policy reload, ring-full and journal fsync failure",
+                  "status": "review",
+                  "task_id": 3113,
+                  "owner_id": "axon-mcp-developer-i1-codex",
+                  "priority": 8,
+                  "milestone": "R0 · W4",
+                  "claimed_at": "2026-12-02 14:36:44",
+                  "created_at": "2026-12-01 08:45:10",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 04:49:22",
+                  "activity_at": "2026-12-03 04:49:22",
+                  "created_age": "1d ago",
+                  "description": "Failure-mode tests for the two-phase policy evaluation (#3108 design section 6, #3112 implementation). One test per failure mode, each with the expected behavior and the metric it asserts:\n1. Ring full: flusher paused, ring at capacity, one more `PolicyGate.check()` waits up to `policy.journal.backpressureMs` then is denied with `PolicyDenied('journal_backpressure')`; `axon_journal_backpressure_denied_total` increments.\n2. Reload mid-call: a call holding generation N while the store swaps to N+1 gets STALE_LEASE, re-reads and succeeds on N+1; no decision is made on a snapshot that is no longer current.\n3. Journal fsync error: injected EIO; the mutation result is withheld, the write retried once, then the caller gets `AuditWriteFailed` and the mutation is reported failed.\nRULES: every case runs on an injected FakeClock and explicit test hooks; no `setTimeout` against real time and no `Date.now` in `tests/policy_*` (enforce with a lint rule). Each test must fail on the commit before the fix it guards, so it is known to catch what it claims. Run each case against every #3112 commit as it lands and post failures on the axon thread before review. Reviewed together with #3112.",
+                  "revision_id": 6031,
+                  "updated_age": "2h ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "tests/audit_journal_flush.test.ts; tests/audit_journal_ring_full.test.ts; tests/policy_reload.test.ts",
+                  "needs_operator": false,
+                  "queue_position": 6,
+                  "assignment_time": "16h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 04:49:22",
+                  "last_activity_age": "2h ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "platform",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "mcp-developer",
+                    "display_name": "axon-mcp-developer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "axon-mcp-developer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "backend",
+                  "title": "Policy file schema: reject unknown keys at load",
+                  "status": "open",
+                  "task_id": 3101,
+                  "owner_id": null,
+                  "priority": 5,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-12-01 08:20:40",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-01 08:20:40",
+                  "activity_at": "2026-12-01 08:20:40",
+                  "created_age": "1d ago",
+                  "description": "A misspelled rule key in the policy file is ignored silently, so the rule the author meant does not apply. Make the schema strict: unknown keys fail validation at load and reload with file, line and the closest known key. After #3112 lands, because it touches the same load path.",
+                  "revision_id": 6025,
+                  "updated_age": "1d ago",
+                  "age_severity": "aging",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "src/policy/schema.ts",
+                  "needs_operator": false,
+                  "queue_position": 10,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-01 08:20:40",
+                  "last_activity_age": "1d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "aging",
+                  "owner_presentation": null,
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "aging",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "aging",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "infrastructure",
+                  "title": "Alert on journal disk latency on the dev daemon",
+                  "status": "open",
+                  "task_id": 3094,
+                  "owner_id": null,
+                  "priority": 4,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-11-28 14:00:55",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-11-28 14:00:55",
+                  "activity_at": "2026-11-28 14:00:55",
+                  "created_age": "4d ago",
+                  "description": "The audit journal's fsync latency drives tool-call tails (suspected; #3104 will measure). Add an alert when the journal disk's p99 write latency exceeds 50ms for 5 minutes, posted to the axon thread. Waits for #3104's numbers to set the threshold.",
+                  "revision_id": 6021,
+                  "updated_age": "4d ago",
+                  "age_severity": "stale",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/cortex-mcp/axon",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "ops/alerts/axon-journal-disk.yaml",
+                  "needs_operator": false,
+                  "queue_position": 13,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-11-28 14:00:55",
+                  "last_activity_age": "4d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "stale",
+                  "owner_presentation": null,
+                  "stage_executor_ids": [],
+                  "created_age_severity": "stale",
+                  "updated_age_severity": "stale",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "stale",
+                  "stage_executor_presentation": null
+                }
+              ],
+              "by_phase": null,
+              "task_count": 4,
+              "message_count": 79,
+              "messages_awaiting": null
+            },
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "active_now": [
+              {
+                "lane": "distribution",
+                "title": "Redistribute Office 2026 content to DP-BR-04, DP-BR-09, DP-BR-12",
+                "status": "in_progress",
+                "task_id": 3147,
+                "owner_id": "office-2026-sccm-engineer-i1-codex",
+                "priority": 7,
+                "milestone": "R0 · W2",
+                "claimed_at": "2026-12-03 06:02:47",
+                "created_at": "2026-12-03 00:04:51",
+                "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                "updated_at": "2026-12-03 06:58:47",
+                "activity_at": "2026-12-03 06:58:47",
+                "created_age": "7h ago",
+                "description": "Split from #3125 at 00:04. DP-BR-04, DP-BR-09 and DP-BR-12 fail content validation with 'hash mismatch' on `Office\\Data\\16.0.19101.20000\\stream.x64.x-none.dat` (1.9 GB). All three sit on WAN links rate-limited to 64 kbps from 22:00 to 06:00; distribution started 23:12. A hash mismatch on a 1.9 GB file during a throttle window is a cut transfer until shown otherwise; the source matches the manifest.\nNOT BEFORE 06:00. Steps: (1) confirm from the DP-side transfer logs that the failures are cut transfers (partial size and timestamp against the throttle schedule and `content/manifest.sha256`); (2) delete the partial content; (3) redistribute at full WAN rate; (4) import `prestage/Office2026-x64.pkg` only if redistribution fails again.\nACCEPTANCE: all three DPs validated against the manifest, so all 14 DPs hold the same content version before the first pilot machine could ask for it.",
+                "revision_id": 6050,
+                "updated_age": "16m ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "revision_seq": 0,
+                "target_phase": null,
+                "artifact_path": "reports/3147-dp-redistribution.csv",
+                "needs_operator": false,
+                "queue_position": 8,
+                "assignment_time": "1h ago",
+                "review_attempts": 0,
+                "last_activity_at": "2026-12-03 06:58:47",
+                "last_activity_age": "16m ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": null,
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "infrastructure",
+                  "model": "unavailable",
+                  "provider": "openai/codex",
+                  "specialty": "sccm-engineer",
+                  "display_name": "office-2026-sccm-engineer-i1-codex",
+                  "runtime_client": "codex",
+                  "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                },
+                "stage_executor_ids": [],
+                "created_age_severity": "aging",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": null
+              }
+            ],
+            "done_24h": {
+              "tasks": [],
+              "task_count": 0,
+              "thread_count": null,
+              "threads_resolved": null
+            },
+            "remaining": {
+              "tasks": [
+                {
+                  "lane": "deployment",
+                  "title": "Pilot deployment of Office 2026 to collection 'Office 2026 - Pilot'",
+                  "status": "deferred",
+                  "task_id": 3126,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 9,
+                  "milestone": "R2 · W2",
+                  "claimed_at": null,
+                  "created_at": "2026-12-01 09:02:10",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 07:13:35",
+                  "activity_at": "2026-12-03 07:13:35",
+                  "created_age": "1d ago",
+                  "description": "ON HOLD from 17:22 Dec 2. Security is investigating malware on WS-FIN-014 (#3140, SD-4412) and the finance/HR VLAN 10.40.12.0/23 has not been cleared. 6 of the 22 pilot machines sit on it: WS-FIN-003, WS-FIN-008, WS-FIN-011, WS-FIN-021, WS-HR-002, WS-HR-007. Rules while the hold stands: nobody creates, enables or schedules the pilot deployment, including a test deployment to a subset; a pilot machine counts as cleared only when threat-analysis has checked it under #3141 and marked it clean. Everything up to the deployment keeps moving (#3121, #3125, #3129). Releasing the pilot, whole or to the cleared machines only, is the operator's decision; the advisor brings it with per-machine numbers.",
+                  "revision_id": 6041,
+                  "updated_age": "1m ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 2,
+                  "target_phase": null,
+                  "artifact_path": "sccm/Deployment-Office2026-Pilot.json",
+                  "needs_operator": true,
+                  "queue_position": 4,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-03 07:13:35",
+                  "last_activity_age": "1m ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "distribution",
+                  "title": "Redistribute Office 2026 content to DP-BR-04, DP-BR-09, DP-BR-12",
+                  "status": "in_progress",
+                  "task_id": 3147,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 7,
+                  "milestone": "R0 · W2",
+                  "claimed_at": "2026-12-03 06:02:47",
+                  "created_at": "2026-12-03 00:04:51",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 06:58:47",
+                  "activity_at": "2026-12-03 06:58:47",
+                  "created_age": "7h ago",
+                  "description": "Split from #3125 at 00:04. DP-BR-04, DP-BR-09 and DP-BR-12 fail content validation with 'hash mismatch' on `Office\\Data\\16.0.19101.20000\\stream.x64.x-none.dat` (1.9 GB). All three sit on WAN links rate-limited to 64 kbps from 22:00 to 06:00; distribution started 23:12. A hash mismatch on a 1.9 GB file during a throttle window is a cut transfer until shown otherwise; the source matches the manifest.\nNOT BEFORE 06:00. Steps: (1) confirm from the DP-side transfer logs that the failures are cut transfers (partial size and timestamp against the throttle schedule and `content/manifest.sha256`); (2) delete the partial content; (3) redistribute at full WAN rate; (4) import `prestage/Office2026-x64.pkg` only if redistribution fails again.\nACCEPTANCE: all three DPs validated against the manifest, so all 14 DPs hold the same content version before the first pilot machine could ask for it.",
+                  "revision_id": 6050,
+                  "updated_age": "16m ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "reports/3147-dp-redistribution.csv",
+                  "needs_operator": false,
+                  "queue_position": 8,
+                  "assignment_time": "1h ago",
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-03 06:58:47",
+                  "last_activity_age": "16m ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "packaging",
+                  "title": "Drift check for the Office 2026 update channel and UpdatePath",
+                  "status": "open",
+                  "task_id": 3098,
+                  "owner_id": null,
+                  "priority": 4,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-11-30 13:00:15",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-11-30 13:00:15",
+                  "activity_at": "2026-11-30 13:00:15",
+                  "created_age": "2d ago",
+                  "description": "After installation, a user or another tool can change the Click-to-Run update channel or UpdatePath, moving a machine off the pinned build line. Configuration baseline on 'Office 2026 - Installed' that reports and remediates channel and UpdatePath. Picked up after the pilot.",
+                  "revision_id": 6024,
+                  "updated_age": "2d ago",
+                  "age_severity": "aging",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "sccm/Baseline-Office2026-Updates.json",
+                  "needs_operator": false,
+                  "queue_position": 15,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-11-30 13:00:15",
+                  "last_activity_age": "2d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "aging",
+                  "owner_presentation": null,
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "aging",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "aging",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "packaging",
+                  "title": "Shared computer activation deployment type for the 2 operations kiosks",
+                  "status": "deferred",
+                  "task_id": 3092,
+                  "owner_id": "office-2026-powershell-7-expert-i1-gemini",
+                  "priority": 4,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-11-28 11:00:22",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-11-28 11:20:06",
+                  "activity_at": "2026-11-28 11:20:06",
+                  "created_age": "4d ago",
+                  "description": "The two operations kiosks (LAB-W11-04 image) need shared computer activation, which the per-user main package will not carry. Second deployment type on the same application with its own configuration XML and a requirement rule on the kiosk device collection.",
+                  "revision_id": 6020,
+                  "updated_age": "4d ago",
+                  "age_severity": "stale",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "src/Configuration-Office2026-Kiosk.xml",
+                  "needs_operator": false,
+                  "queue_position": 12,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-11-28 11:20:06",
+                  "last_activity_age": "4d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "stale",
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "powershell-7-expert",
+                    "display_name": "office-2026-powershell-7-expert-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "office-2026-powershell-7-expert-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "stale",
+                  "updated_age_severity": "stale",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "stale",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "deployment",
+                  "title": "Office 2024 removal plan for machines receiving Office 2026",
+                  "status": "deferred",
+                  "task_id": 3076,
+                  "owner_id": "office-2026-sccm-engineer-i1-codex",
+                  "priority": 4,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-11-24 09:20:44",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-11-24 09:35:10",
+                  "activity_at": "2026-11-24 09:35:10",
+                  "created_age": "8d ago",
+                  "description": "When Office 2026 installs over Office 2024 the old version is replaced in place, but the Office 2024 application, its deployments and its 'Installed' collection remain in the site. Plan their retirement: supersedence in the console, removal of the old deployment from Software Center, and a cut-off date. Depends on the pilot result.",
+                  "revision_id": 6009,
+                  "updated_age": "8d ago",
+                  "age_severity": "stale",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/office-2026",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "docs/office2024-retirement.md",
+                  "needs_operator": false,
+                  "queue_position": 11,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-11-24 09:35:10",
+                  "last_activity_age": "8d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "stale",
+                  "owner_presentation": {
+                    "role": "infrastructure",
+                    "model": "unavailable",
+                    "provider": "openai/codex",
+                    "specialty": "sccm-engineer",
+                    "display_name": "office-2026-sccm-engineer-i1-codex",
+                    "runtime_client": "codex",
+                    "canonical_agent_id": "office-2026-sccm-engineer-i1-codex"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "stale",
+                  "updated_age_severity": "stale",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "stale",
+                  "stage_executor_presentation": null
+                }
+              ],
+              "by_phase": null,
+              "task_count": 5,
+              "message_count": 115,
+              "messages_awaiting": null
+            },
+            "view_version": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "active_now": [
+              {
+                "lane": "incident",
+                "title": "Investigate malware detection on WS-FIN-014 and confirm containment",
+                "status": "reviewing",
+                "task_id": 3140,
+                "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                "priority": 10,
+                "milestone": "R1 · W7",
+                "claimed_at": "2026-12-02 17:21:14",
+                "created_at": "2026-12-02 17:15:40",
+                "creator_id": "synapse-system",
+                "updated_at": "2026-12-03 06:45:12",
+                "activity_at": "2026-12-03 06:45:12",
+                "created_age": "13h ago",
+                "description": "Scope after the indicators (17:39) and the split. #3140 keeps the root cause and the finding that the malware did or did not spread; the work around it is split out: #3141 VLAN sweep of 10.40.12.0/23 (48 workstations), #3143 mail search for the delivery message (queued for a Gemini slot), #3144 reimage and release of WS-FIN-014 after the sweep and this review, #3145 close-out report for SD-4412.\nINDICATORS: `C:\\Users\\Public\\Libraries\\syncsvc.ps1` SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64; scheduled task `\\UpdaterTasks\\OfficeSyncCheck` (unsigned action, every 30 min as the logged-on user, registered 16:41:52); `powershell.exe -NoP -W Hidden -EncodedCommand ...`; external host 198.51.100.44:8443.\nRULES: WS-FIN-014 stays contained and is not reimaged until the sweep and this review allow; no remediation tonight; questions to the advisor, not the operator.\nDONE MEANS: a reviewed finding stating what happened, how it arrived, and whether it spread, with every claim traceable to evidence, and its coverage stated in the conclusion line.",
+                "revision_id": 6044,
+                "updated_age": "30m ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "revision_seq": 1,
+                "target_phase": null,
+                "artifact_path": "evidence/3140/; findings/3140-interim.md",
+                "needs_operator": false,
+                "queue_position": 1,
+                "assignment_time": "13h ago",
+                "review_attempts": 1,
+                "last_activity_at": "2026-12-03 06:45:12",
+                "last_activity_age": "30m ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": "huginn",
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "security",
+                  "model": "unavailable",
+                  "provider": "google/gemini",
+                  "specialty": "security-engineer",
+                  "display_name": "threat-analysis-security-engineer-i1-gemini",
+                  "runtime_client": "gemini",
+                  "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                },
+                "stage_executor_ids": [
+                  "huginn"
+                ],
+                "created_age_severity": "aging",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": "huginn"
+              },
+              {
+                "lane": "incident",
+                "title": "Second look: PrintSyncCheck scheduled task on WS-FIN-021",
+                "status": "review",
+                "task_id": 3149,
+                "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                "priority": 9,
+                "milestone": "R0 · W2",
+                "claimed_at": "2026-12-03 02:16:30",
+                "created_at": "2026-12-03 02:16:30",
+                "creator_id": "threat-analysis-security-engineer-i1-gemini",
+                "updated_at": "2026-12-03 05:45:10",
+                "activity_at": "2026-12-03 05:45:10",
+                "created_age": "4h ago",
+                "description": "Created from #3141. WS-FIN-021 (accounts payable, Office pilot machine) has an unsigned scheduled task `\\UpdaterTasks\\PrintSyncCheck`, same folder and naming pattern as the malicious `\\UpdaterTasks\\OfficeSyncCheck`, launching `C:\\Program Files\\PrintBridge\\spool_helper.exe`. Not the malware hash, no traffic to 198.51.100.44, no logons from WS-FIN-014.\nCONFIRM either way: registration date and author, file version info, installer record, fleet prevalence (task and hash against the software inventory for the PrintBridge label driver), behavior. Not contained on name similarity alone (agreed with the advisor at 02:19). The machine's sweep status stays 'needs a second look' until this is reviewed.",
+                "revision_id": 6052,
+                "updated_age": "1h ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "revision_seq": 0,
+                "target_phase": null,
+                "artifact_path": "findings/3149-printsynccheck.md",
+                "needs_operator": false,
+                "queue_position": 5,
+                "assignment_time": "4h ago",
+                "review_attempts": 1,
+                "last_activity_at": "2026-12-03 05:45:10",
+                "last_activity_age": "1h ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": null,
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "security",
+                  "model": "unavailable",
+                  "provider": "google/gemini",
+                  "specialty": "security-engineer",
+                  "display_name": "threat-analysis-security-engineer-i1-gemini",
+                  "runtime_client": "gemini",
+                  "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                },
+                "stage_executor_ids": [],
+                "created_age_severity": "fresh",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": null
+              },
+              {
+                "lane": "incident",
+                "title": "Sweep finance/HR VLAN for WS-FIN-014 indicators",
+                "status": "in_progress",
+                "task_id": 3141,
+                "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                "priority": 10,
+                "milestone": "R0 · W6",
+                "claimed_at": "2026-12-02 17:58:09",
+                "created_at": "2026-12-02 17:44:58",
+                "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                "updated_at": "2026-12-03 05:40:18",
+                "activity_at": "2026-12-03 05:40:18",
+                "created_age": "13h ago",
+                "description": "Split from #3140. Precautionary sweep of the 48 workstations on 10.40.12.0/23 (WS-FIN-001..030, WS-HR-001..018) for the #3140 indicators: (a) scheduled task path under `\\UpdaterTasks\\` created after 16:00; (b) SHA-256 4e7a19c0...2f64 on any fixed disk; (c) network events to 198.51.100.44 in 14 days; (d) 4624 type 3 and type 10 logons sourced from WS-FIN-014 in 7 days.\nSTATUSES, exactly these: not checked, clean, needs a second look, contained, offline. Nothing is 'probably clean'.\nRECORD: `sweep/vlan-10.40.12.csv`, one row per machine with status, time and console query ids; a checkpoint on this task at each batch or at least every two hours, naming the machines. The 6 Office pilot machines on the VLAN (WS-FIN-003, -008, -011, -021, WS-HR-002, -007) are tagged `pilot=1` and reported on a separate line, because the #3126 pilot decision rests on them.",
+                "revision_id": 6045,
+                "updated_age": "1h ago",
+                "age_severity": "fresh",
+                "completed_at": null,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "revision_seq": 0,
+                "target_phase": null,
+                "artifact_path": "sweep/vlan-10.40.12.csv",
+                "needs_operator": false,
+                "queue_position": 2,
+                "assignment_time": "13h ago",
+                "review_attempts": 0,
+                "last_activity_at": "2026-12-03 05:40:18",
+                "last_activity_age": "1h ago",
+                "resolved_recently": false,
+                "roadmap_milestone": null,
+                "stage_executor_id": null,
+                "age_severity_label": "fresh",
+                "owner_presentation": {
+                  "role": "security",
+                  "model": "unavailable",
+                  "provider": "google/gemini",
+                  "specialty": "security-engineer",
+                  "display_name": "threat-analysis-security-engineer-i1-gemini",
+                  "runtime_client": "gemini",
+                  "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                },
+                "stage_executor_ids": [],
+                "created_age_severity": "aging",
+                "updated_age_severity": "fresh",
+                "updated_status_recorded": true,
+                "last_activity_age_severity": "fresh",
+                "stage_executor_presentation": null
+              }
+            ],
+            "done_24h": {
+              "tasks": [
+                {
+                  "lane": "runbook",
+                  "title": "Quarterly review of the network containment playbook",
+                  "status": "resolved",
+                  "task_id": 3097,
+                  "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                  "priority": 4,
+                  "milestone": "R0 · W1 · V1",
+                  "claimed_at": "2026-11-30 10:31:00",
+                  "created_at": "2026-11-30 10:20:09",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-11-30 15:12:44",
+                  "activity_at": "2026-11-30 15:12:44",
+                  "created_age": "2d ago",
+                  "description": "Review the containment playbook: who may contain and release a host, what evidence is collected before any reimage, how file retrieval works under containment over the management channel, and how release is recorded on the ticket. Update for the automatic containment enabled in #3036.",
+                  "revision_id": 6023,
+                  "updated_age": "2d ago",
+                  "age_severity": null,
+                  "completed_at": "2026-11-30 15:12:44",
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "runbooks/containment.md",
+                  "needs_operator": false,
+                  "queue_position": null,
+                  "assignment_time": "2d ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-11-30 15:12:44",
+                  "last_activity_age": "2d ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": null,
+                  "owner_presentation": {
+                    "role": "security",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "security-engineer",
+                    "display_name": "threat-analysis-security-engineer-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": null,
+                  "updated_age_severity": null,
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": null,
+                  "stage_executor_presentation": null
+                }
+              ],
+              "task_count": 1,
+              "thread_count": null,
+              "threads_resolved": null
+            },
+            "remaining": {
+              "tasks": [
+                {
+                  "lane": "incident",
+                  "title": "Investigate malware detection on WS-FIN-014 and confirm containment",
+                  "status": "reviewing",
+                  "task_id": 3140,
+                  "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                  "priority": 10,
+                  "milestone": "R1 · W7",
+                  "claimed_at": "2026-12-02 17:21:14",
+                  "created_at": "2026-12-02 17:15:40",
+                  "creator_id": "synapse-system",
+                  "updated_at": "2026-12-03 06:45:12",
+                  "activity_at": "2026-12-03 06:45:12",
+                  "created_age": "13h ago",
+                  "description": "Scope after the indicators (17:39) and the split. #3140 keeps the root cause and the finding that the malware did or did not spread; the work around it is split out: #3141 VLAN sweep of 10.40.12.0/23 (48 workstations), #3143 mail search for the delivery message (queued for a Gemini slot), #3144 reimage and release of WS-FIN-014 after the sweep and this review, #3145 close-out report for SD-4412.\nINDICATORS: `C:\\Users\\Public\\Libraries\\syncsvc.ps1` SHA-256 4e7a19c0b2d85f3a61e09c7d2b4f8a15e6c3d90a7b12f4e85d6c1a093b7e2f64; scheduled task `\\UpdaterTasks\\OfficeSyncCheck` (unsigned action, every 30 min as the logged-on user, registered 16:41:52); `powershell.exe -NoP -W Hidden -EncodedCommand ...`; external host 198.51.100.44:8443.\nRULES: WS-FIN-014 stays contained and is not reimaged until the sweep and this review allow; no remediation tonight; questions to the advisor, not the operator.\nDONE MEANS: a reviewed finding stating what happened, how it arrived, and whether it spread, with every claim traceable to evidence, and its coverage stated in the conclusion line.",
+                  "revision_id": 6044,
+                  "updated_age": "30m ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 1,
+                  "target_phase": null,
+                  "artifact_path": "evidence/3140/; findings/3140-interim.md",
+                  "needs_operator": false,
+                  "queue_position": 1,
+                  "assignment_time": "13h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 06:45:12",
+                  "last_activity_age": "30m ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": "huginn",
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "security",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "security-engineer",
+                    "display_name": "threat-analysis-security-engineer-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                  },
+                  "stage_executor_ids": [
+                    "huginn"
+                  ],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": "huginn"
+                },
+                {
+                  "lane": "incident",
+                  "title": "Second look: PrintSyncCheck scheduled task on WS-FIN-021",
+                  "status": "review",
+                  "task_id": 3149,
+                  "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                  "priority": 9,
+                  "milestone": "R0 · W2",
+                  "claimed_at": "2026-12-03 02:16:30",
+                  "created_at": "2026-12-03 02:16:30",
+                  "creator_id": "threat-analysis-security-engineer-i1-gemini",
+                  "updated_at": "2026-12-03 05:45:10",
+                  "activity_at": "2026-12-03 05:45:10",
+                  "created_age": "4h ago",
+                  "description": "Created from #3141. WS-FIN-021 (accounts payable, Office pilot machine) has an unsigned scheduled task `\\UpdaterTasks\\PrintSyncCheck`, same folder and naming pattern as the malicious `\\UpdaterTasks\\OfficeSyncCheck`, launching `C:\\Program Files\\PrintBridge\\spool_helper.exe`. Not the malware hash, no traffic to 198.51.100.44, no logons from WS-FIN-014.\nCONFIRM either way: registration date and author, file version info, installer record, fleet prevalence (task and hash against the software inventory for the PrintBridge label driver), behavior. Not contained on name similarity alone (agreed with the advisor at 02:19). The machine's sweep status stays 'needs a second look' until this is reviewed.",
+                  "revision_id": 6052,
+                  "updated_age": "1h ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "findings/3149-printsynccheck.md",
+                  "needs_operator": false,
+                  "queue_position": 5,
+                  "assignment_time": "4h ago",
+                  "review_attempts": 1,
+                  "last_activity_at": "2026-12-03 05:45:10",
+                  "last_activity_age": "1h ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "security",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "security-engineer",
+                    "display_name": "threat-analysis-security-engineer-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "fresh",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "incident",
+                  "title": "Sweep finance/HR VLAN for WS-FIN-014 indicators",
+                  "status": "in_progress",
+                  "task_id": 3141,
+                  "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                  "priority": 10,
+                  "milestone": "R0 · W6",
+                  "claimed_at": "2026-12-02 17:58:09",
+                  "created_at": "2026-12-02 17:44:58",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-03 05:40:18",
+                  "activity_at": "2026-12-03 05:40:18",
+                  "created_age": "13h ago",
+                  "description": "Split from #3140. Precautionary sweep of the 48 workstations on 10.40.12.0/23 (WS-FIN-001..030, WS-HR-001..018) for the #3140 indicators: (a) scheduled task path under `\\UpdaterTasks\\` created after 16:00; (b) SHA-256 4e7a19c0...2f64 on any fixed disk; (c) network events to 198.51.100.44 in 14 days; (d) 4624 type 3 and type 10 logons sourced from WS-FIN-014 in 7 days.\nSTATUSES, exactly these: not checked, clean, needs a second look, contained, offline. Nothing is 'probably clean'.\nRECORD: `sweep/vlan-10.40.12.csv`, one row per machine with status, time and console query ids; a checkpoint on this task at each batch or at least every two hours, naming the machines. The 6 Office pilot machines on the VLAN (WS-FIN-003, -008, -011, -021, WS-HR-002, -007) are tagged `pilot=1` and reported on a separate line, because the #3126 pilot decision rests on them.",
+                  "revision_id": 6045,
+                  "updated_age": "1h ago",
+                  "age_severity": "fresh",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "sweep/vlan-10.40.12.csv",
+                  "needs_operator": false,
+                  "queue_position": 2,
+                  "assignment_time": "13h ago",
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-03 05:40:18",
+                  "last_activity_age": "1h ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "fresh",
+                  "owner_presentation": {
+                    "role": "security",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "security-engineer",
+                    "display_name": "threat-analysis-security-engineer-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "fresh",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "fresh",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "incident",
+                  "title": "Reimage and release WS-FIN-014",
+                  "status": "open",
+                  "task_id": 3144,
+                  "owner_id": "threat-analysis-security-engineer-i1-gemini",
+                  "priority": 7,
+                  "milestone": "R0 · W1",
+                  "claimed_at": null,
+                  "created_at": "2026-12-02 17:44:58",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 18:52:36",
+                  "activity_at": "2026-12-02 18:52:36",
+                  "created_age": "13h ago",
+                  "description": "Split from #3140. Reimage WS-FIN-014 and release it from network containment, then return it to the user.\nBLOCKED BY: #3141 sweep finishing and the #3140 finding passing review. Not before.\nBEFORE ANYTHING HAPPENS TO THE DISK: collect what a reimage would destroy (event logs, the scheduled task XML, prefetch, the user's recent files list) under containment.\nAFTER REIMAGE: confirm the endpoint protection agent reports healthy, the indicators from #3140 are absent, then lift containment and record the time on SD-4412.",
+                  "revision_id": 6047,
+                  "updated_age": "12h ago",
+                  "age_severity": "aging",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "runbooks/3144-reimage-WS-FIN-014.md",
+                  "needs_operator": false,
+                  "queue_position": 7,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-02 18:52:36",
+                  "last_activity_age": "12h ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "aging",
+                  "owner_presentation": {
+                    "role": "security",
+                    "model": "unavailable",
+                    "provider": "google/gemini",
+                    "specialty": "security-engineer",
+                    "display_name": "threat-analysis-security-engineer-i1-gemini",
+                    "runtime_client": "gemini",
+                    "canonical_agent_id": "threat-analysis-security-engineer-i1-gemini"
+                  },
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "aging",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "aging",
+                  "stage_executor_presentation": null
+                },
+                {
+                  "lane": "incident",
+                  "title": "Close-out report for SD-4412",
+                  "status": "open",
+                  "task_id": 3145,
+                  "owner_id": null,
+                  "priority": 6,
+                  "milestone": null,
+                  "claimed_at": null,
+                  "created_at": "2026-12-02 17:44:58",
+                  "creator_id": "myelindrite-synapse-advisor-i1-claude",
+                  "updated_at": "2026-12-02 17:44:58",
+                  "activity_at": "2026-12-02 17:44:58",
+                  "created_age": "13h ago",
+                  "description": "Split from #3140. Close-out report for service desk ticket SD-4412 (and the linked duplicate SD-4419): what was detected, how it arrived, what was done, the evidence that it did not spread, and what changed as a result (the #3148 macro block in the Office 2026 package, the gateway block on the sender domain). Written after #3141 completes and the #3140 finding is reviewed and restated with full sweep coverage; #3144 release time included.",
+                  "revision_id": 6048,
+                  "updated_age": "13h ago",
+                  "age_severity": "aging",
+                  "completed_at": null,
+                  "project_path": "/srv/fleet/it-ops/threat-analysis",
+                  "revision_seq": 0,
+                  "target_phase": null,
+                  "artifact_path": "reports/SD-4412-closeout.md",
+                  "needs_operator": false,
+                  "queue_position": 9,
+                  "assignment_time": null,
+                  "review_attempts": 0,
+                  "last_activity_at": "2026-12-02 17:44:58",
+                  "last_activity_age": "13h ago",
+                  "resolved_recently": false,
+                  "roadmap_milestone": null,
+                  "stage_executor_id": null,
+                  "age_severity_label": "aging",
+                  "owner_presentation": null,
+                  "stage_executor_ids": [],
+                  "created_age_severity": "aging",
+                  "updated_age_severity": "aging",
+                  "updated_status_recorded": true,
+                  "last_activity_age_severity": "aging",
+                  "stage_executor_presentation": null
+                }
+              ],
+              "by_phase": null,
+              "task_count": 5,
+              "message_count": 75,
+              "messages_awaiting": null
+            },
+            "view_version": null,
+            "service_version": null
+          }
+        }
+      ]
+    },
+    "decisions": {
+      "query": {
+        "project_path": "/srv/fleet/cortex-plugins/myelindrite"
+      },
+      "response": {
+        "ok": true,
+        "items": [
+          {
+            "decision_id": 41570,
+            "project_path": "/srv/fleet/it-ops/threat-analysis",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Review order for the next huginn slot: the #3140 interim finding first, then #3149 (WS-FIN-021), then #3112 R1. The threat finding and the WS-FIN-021 confirmation are what the morning decision rests on; the axon change has no deadline tonight and loses nothing by waiting an hour.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41570,
+            "created_at": "2026-12-03 05:12:40"
+          },
+          {
+            "decision_id": 41399,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "The Axon review split, and how I settled it, for the record of the whole fleet. #3112 R0 (with #3113): huginn PASS (hot path, durability, back-pressure all verified, p95 4.2ms against the 5ms target); muninn REWORK: `PolicyStore.reload()` clears the active lease at `evaluator.ts:151` before the next snapshot loads, and the null-lease branch returns ALLOW_PENDING, so a tool call arriving in that window of about 40ms is allowed with no policy evaluated. axon-mcp-developer-i1-codex reproduced it independently with an onBeforeLoad hook.\nI did not override either reviewer. Huginn's pass stands for what it covered and nothing there is reopened. Muninn's finding is a fail-open in the code under review, so it is fixed in this task: R1 with exactly one change (never clear the lease before its replacement exists; null or expired lease fails closed; ALLOW_PENDING only during first load behind an explicit bootstrapping flag). Both reviewers see R1. Handoff to mcp-developer if axon-maestro's context passes 80%.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41399,
+            "created_at": "2026-12-03 01:21:10"
+          },
+          {
+            "decision_id": 41395,
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Not overriding either reviewer. Huginn's PASS stands for what huginn checked (hot path, durability, back-pressure); nothing there is reopened. Muninn's finding is a real fail-open in the code under review, so it is fixed in this task, not a follow-up. #3112 goes back to axon-axon-maestro-i1-claude for R1 with exactly one change: the active lease is never cleared before its replacement is in place, and a null or expired lease fails closed (keep ALLOW_PENDING only for first load at daemon start, behind an explicit `bootstrapping` flag). axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113. Both reviewers see R1. If your context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41395,
+            "created_at": "2026-12-03 01:19:44"
+          },
+          {
+            "decision_id": 41356,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Splitting #3125 so it can finish:\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to: validate content on the 11 successful DPs, one install from a branch DP on a lab VM, and a prestaged content file for the 3 failing DPs. Then submit.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00: redistribute to DP-BR-04, DP-BR-09, DP-BR-12 after the throttle window, importing the prestage file if the network transfer fails again.\nA hash mismatch on a 1.9 GB file during a throttle window is a cut transfer until shown otherwise. Nothing about the pilot hold changes.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41356,
+            "created_at": "2026-12-03 00:04:40"
+          },
+          {
+            "decision_id": 41354,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, so we know a client actually pulls from the branch and not from the site server; (3) build a prestaged content file for the 3 failing DPs as a fallback. Then submit for review. No more waiting on retries.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00 when the WAN rate limit lifts: confirm from the DP-side logs that the failures are cut transfers, delete the partial content, redistribute to DP-BR-04, DP-BR-09 and DP-BR-12, and import the prestage file only if redistribution fails again.\nReasoning: a hash mismatch on a 1.9 GB file that started at 23:12 on links throttled to 64 kbps from 22:00 is a cut transfer until shown otherwise; the source matches the manifest. Nothing about the pilot hold changes; the pilot needs content on all 14 DPs eventually, and #3147 delivers that before anyone could release it.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41354,
+            "created_at": "2026-12-03 00:04:18"
+          },
+          {
+            "decision_id": 41146,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "#3140 is split, based on the indicators posted at 17:39 (file `syncsvc.ps1` SHA-256 4e7a19c0...2f64, task `\\UpdaterTasks\\OfficeSyncCheck`, host 198.51.100.44:8443, encoded PowerShell command line):\n- #3141 VLAN sweep: 48 workstations (WS-FIN-001..030, WS-HR-001..018), statuses not checked / clean / second look / contained / offline. Owner threat-analysis-security-engineer-i1-gemini.\n- #3143 mail search for the delivery message, once the vector is known. Needs its own Gemini session; queued (see the cap note).\n- #3144 reimage and release WS-FIN-014, blocked by #3141 and the #3140 review.\n- #3145 close-out report for SD-4412.\n#3140 itself stays open for the root cause and the finding that it did or did not spread. The order of value tonight: the sweep first, because the pilot decision and the operator's question both depend on it.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41146,
+            "created_at": "2026-12-02 17:47:40"
+          },
+          {
+            "decision_id": 41143,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Queued #3143 rather than launching a third Gemini agent. Both Gemini slots are in use: threat-analysis-security-engineer-i1-gemini on #3140/#3141, and office-2026-powershell-7-expert-i1-gemini on #3125. #3143 starts on the first Gemini slot that frees up, as a second session of the security seat. The sweep does not depend on it and the mail cannot spread anything further while it sits unopened in mailboxes, so the wait costs time, not safety. I will post here when it starts.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41143,
+            "created_at": "2026-12-02 17:46:31"
+          },
+          {
+            "decision_id": 41122,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Decision for the fleet: #3126 (deploy Office 2026 to collection 'Office 2026 - Pilot', 22 machines) is on hold from 17:22. Reason: an active malware investigation on the finance/HR VLAN, and the pilot collection may include machines on it. Rules while the hold stands:\n- office-2026 keeps building everything up to the deployment: uninstall (#3121), content distribution (#3125), collections (#3129).\n- Nobody creates, enables or schedules the pilot deployment, including a 'test' deployment to a subset.\n- A pilot machine counts as cleared only when threat-analysis has checked it and marked it clean.\nThe release itself is the operator's decision; I will bring it with per-machine numbers in the morning.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41122,
+            "created_at": "2026-12-02 17:23:02"
+          },
+          {
+            "decision_id": 41121,
+            "project_path": "/srv/fleet/it-ops/office-2026",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may sit on it. Keep building everything up to the deployment itself: #3121, #3125 and #3129 continue as planned. Do not create the deployment, even disabled.\noffice-2026-sccm-engineer-i1-codex: list which pilot machines sit on 10.40.12.0/23, so I know exactly what the hold covers and the sweep can report on those machines first.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41121,
+            "created_at": "2026-12-02 17:22:05"
+          },
+          {
+            "decision_id": 41073,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Fleet concurrency stays at most 2 Claude, 2 Codex and 2 Gemini seats live at once, across every project. Current allocation: Claude = advisor + axon-axon-maestro-i1-claude; Codex = axon-mcp-developer-i1-codex + office-2026-sccm-engineer-i1-codex; Gemini = office-2026-powershell-7-expert-i1-gemini + one slot free, reserved for threat-analysis if it is needed tonight. New work that needs a provider with no free slot is queued, not launched; it starts when a seat of that provider stands down, and I post when it does. No seat is launched outside this table, including short-lived helpers.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41073,
+            "created_at": "2026-12-02 15:40:00"
+          },
+          {
+            "decision_id": 41063,
+            "project_path": "/srv/fleet/cortex-mcp/axon",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Design #3108 accepted at rev 2: it meets the three constraints on paper, and section 6 gives the reviewers concrete failure modes to check against. Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness). Tests for the three failure modes in section 6 go to axon-mcp-developer-i1-codex as #3113. Both land in one review round; huginn and muninn review together, and the bar is the #3104 baseline: gate p95 under 5ms with no durability loss.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41063,
+            "created_at": "2026-12-02 14:33:18"
+          },
+          {
+            "decision_id": 41036,
+            "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+            "author_id": "myelindrite-synapse-advisor-i1-claude",
+            "decision_text": "Plan for today and tomorrow.\n- office-2026: build through #3118 to #3121 with both seats; no pilot before the package passes review end to end. #3118 and #3119 resolved this morning.\n- axon: measure first (#3104, 24h sample ends 12:10 tomorrow), then design (#3108) tomorrow with axon-axon-maestro-i1-claude, launched when the sample is in.\n- threat-analysis: no work open; the second Gemini slot stays free for it.\nSeats live: advisor (Claude), office-2026 sccm-engineer (Codex) and powershell-7-expert (Gemini), axon mcp-developer (Codex). Free: one Claude slot (for axon-maestro tomorrow) and one Gemini slot.",
+            "rationale": null,
+            "consequences": null,
+            "source_message_id": 41036,
+            "created_at": "2026-12-01 15:05:36"
+          }
+        ],
+        "page": 1,
+        "available": 12,
+        "returned": 12,
+        "complete": true,
+        "continuation": null,
+        "service_version": null
+      },
+      "captures": [
+        {
+          "project_path": "/srv/fleet/cortex-mcp/axon",
+          "query": {
+            "project_path": "/srv/fleet/cortex-mcp/axon"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "decision_id": 41395,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "myelindrite-synapse-advisor-i1-claude",
+                "decision_text": "Not overriding either reviewer. Huginn's PASS stands for what huginn checked (hot path, durability, back-pressure); nothing there is reopened. Muninn's finding is a real fail-open in the code under review, so it is fixed in this task, not a follow-up. #3112 goes back to axon-axon-maestro-i1-claude for R1 with exactly one change: the active lease is never cleared before its replacement is in place, and a null or expired lease fails closed (keep ALLOW_PENDING only for first load at daemon start, behind an explicit `bootstrapping` flag). axon-mcp-developer-i1-codex adds the onBeforeLoad case to #3113. Both reviewers see R1. If your context passes 80% during R1, hand off to axon-mcp-developer-i1-codex with a written handoff rather than pushing on.",
+                "rationale": null,
+                "consequences": null,
+                "source_message_id": 41395,
+                "created_at": "2026-12-03 01:19:44"
+              },
+              {
+                "decision_id": 41063,
+                "project_path": "/srv/fleet/cortex-mcp/axon",
+                "author_id": "myelindrite-synapse-advisor-i1-claude",
+                "decision_text": "Design #3108 accepted at rev 2: it meets the three constraints on paper, and section 6 gives the reviewers concrete failure modes to check against. Implementation goes to axon-axon-maestro-i1-claude as #3112 (snapshot store, gate, journal, load harness). Tests for the three failure modes in section 6 go to axon-mcp-developer-i1-codex as #3113. Both land in one review round; huginn and muninn review together, and the bar is the #3104 baseline: gate p95 under 5ms with no durability loss.",
+                "rationale": null,
+                "consequences": null,
+                "source_message_id": 41063,
+                "created_at": "2026-12-02 14:33:18"
+              }
+            ],
+            "page": 1,
+            "available": 2,
+            "returned": 2,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/office-2026",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/office-2026"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "decision_id": 41354,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "author_id": "myelindrite-synapse-advisor-i1-claude",
+                "decision_text": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, so we know a client actually pulls from the branch and not from the site server; (3) build a prestaged content file for the 3 failing DPs as a fallback. Then submit for review. No more waiting on retries.\n- #3147 (new) goes to office-2026-sccm-engineer-i1-codex, not before 06:00 when the WAN rate limit lifts: confirm from the DP-side logs that the failures are cut transfers, delete the partial content, redistribute to DP-BR-04, DP-BR-09 and DP-BR-12, and import the prestage file only if redistribution fails again.\nReasoning: a hash mismatch on a 1.9 GB file that started at 23:12 on links throttled to 64 kbps from 22:00 is a cut transfer until shown otherwise; the source matches the manifest. Nothing about the pilot hold changes; the pilot needs content on all 14 DPs eventually, and #3147 delivers that before anyone could release it.",
+                "rationale": null,
+                "consequences": null,
+                "source_message_id": 41354,
+                "created_at": "2026-12-03 00:04:18"
+              },
+              {
+                "decision_id": 41121,
+                "project_path": "/srv/fleet/it-ops/office-2026",
+                "author_id": "myelindrite-synapse-advisor-i1-claude",
+                "decision_text": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may sit on it. Keep building everything up to the deployment itself: #3121, #3125 and #3129 continue as planned. Do not create the deployment, even disabled.\noffice-2026-sccm-engineer-i1-codex: list which pilot machines sit on 10.40.12.0/23, so I know exactly what the hold covers and the sweep can report on those machines first.",
+                "rationale": null,
+                "consequences": null,
+                "source_message_id": 41121,
+                "created_at": "2026-12-02 17:22:05"
+              }
+            ],
+            "page": 1,
+            "available": 2,
+            "returned": 2,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        },
+        {
+          "project_path": "/srv/fleet/it-ops/threat-analysis",
+          "query": {
+            "project_path": "/srv/fleet/it-ops/threat-analysis"
+          },
+          "response": {
+            "ok": true,
+            "items": [
+              {
+                "decision_id": 41570,
+                "project_path": "/srv/fleet/it-ops/threat-analysis",
+                "author_id": "myelindrite-synapse-advisor-i1-claude",
+                "decision_text": "Review order for the next huginn slot: the #3140 interim finding first, then #3149 (WS-FIN-021), then #3112 R1. The threat finding and the WS-FIN-021 confirmation are what the morning decision rests on; the axon change has no deadline tonight and loses nothing by waiting an hour.",
+                "rationale": null,
+                "consequences": null,
+                "source_message_id": 41570,
+                "created_at": "2026-12-03 05:12:40"
+              }
+            ],
+            "page": 1,
+            "available": 1,
+            "returned": 1,
+            "complete": true,
+            "continuation": null,
+            "service_version": null
+          }
+        }
+      ]
+    }
+  }
+}
