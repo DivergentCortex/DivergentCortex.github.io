@@ -5,8 +5,8 @@ import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import { servedValueState } from '@/core/components/StateValue'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
 import { Page, PageSection } from '@/core/layout/Page'
-import helpConfig from '@palimpsest/help'
-import strings from '@palimpsest/strings'
+import helpConfig from '../config/help.config.json'
+import strings from '../config/page-text.json'
 import { DeckSection } from '../controls/DeckSection'
 import { formatAge, formatCount, formatLabel, NOT_REPORTED, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
@@ -138,10 +138,8 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
         range: health?.database ?? NOT_REPORTED,
         value: NOT_REPORTED,
         note: '',
-        unserved: 'UNSERVED: GET /api/db/tables (operations view db-tables) serves row counts per table. The view is not built yet, so nothing is captured.',
+        unserved: 'Palimpsest does not expose per-table row counts or sizes over HTTP.',
         help: panelHelp.dbTables ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: false,
         nums: [],
@@ -392,7 +390,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                           title: `${v.component} log`,
                           units: 'service events',
                           range: v.last_activity_at ?? NOT_REPORTED,
-                          help: 'Service log streaming is not included in the static post_api capture.',
+                          help: 'Palimpsest provides engine run history through the operations API. Live log streaming is unavailable.',
                           harness: '+ log-stream (component)',
                           fields: [
                             { label: 'component', value: v.component, color: T.text },

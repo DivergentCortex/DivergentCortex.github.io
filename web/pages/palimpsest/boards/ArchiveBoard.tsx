@@ -15,8 +15,8 @@ import { SegmentedButtons } from '@/core/components/SegmentedButtons'
 import { Card } from '@/core/components/Surface'
 import { ListDetail } from '@/core/layout/ListDetail'
 import { Page, PageSection } from '@/core/layout/Page'
-import helpConfig from '@palimpsest/help'
-import strings from '@palimpsest/strings'
+import helpConfig from '../config/help.config.json'
+import strings from '../config/page-text.json'
 import { copyText } from '@/core/runtime/copyText'
 import { formatCount, formatLabel, formatTokens, formatUsd, NOT_REPORTED, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
@@ -36,14 +36,13 @@ function sessionTitle(row: CortexSessionRow | null | undefined): string {
 
 interface ArchiveAreaProps {
   apiData: Record<string, unknown>
-  onOpenSource: (sourceId: string) => void
+  onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
 
 export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaProps) {
   const [query, setQuery] = useState('')
   const [srcFilter, setSrcFilter] = useState('all')
-  const [scope, setScope] = useState<'all' | 'top'>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [chip, setChip] = useState('default')
   const [copied, setCopied] = useState(false)
@@ -75,12 +74,12 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     [coverageEnvelope],
   )
 
-  // The source chips are the providers the capture serves, so every chip can match a row.
+  // The source chips are the providers the API serves, so every chip can match a row.
   const providerOptions = useMemo(
     () => [...new Set(sessions.map(s => s.last_provider).filter((p): p is string => typeof p === 'string' && p.length > 0))],
     [sessions],
   )
-  // A capture that failed to load says so in the list instead of looking like an empty filter.
+  // An API response that failed to load says so in the list instead of looking like an empty filter.
   const loadError = envelope?.error ? `${envelope.error.code ?? 'error'}: ${envelope.error.message ?? NOT_REPORTED}` : null
   const trimmedQuery = query.trim().toLowerCase()
   const visibleSessions = useMemo(() => {
@@ -200,13 +199,13 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 actions={query.length > 0 && (
                   <Button variant="quiet" size="small" iconOnly onClick={() => setQuery('')} aria-label="Clear search"><X aria-hidden="true" /></Button>
                 )}>
-                <Input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search every block" aria-label="Search" />
+                <Input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search session metadata" aria-label="Search session metadata" />
               </InputGroup>
               <SegmentedButtons label="Source" value={srcFilter} onChange={setSrcFilter}
                 options={['all', ...providerOptions].map(src => ({ id: src, label: src, provider: src === 'all' ? null : src }))} />
               <DataCardEvidenceRow>
-                <SegmentedButtons label="Scope" value={scope} onChange={setScope}
-                  options={[{ id: 'all', label: 'main + subagents' }, { id: 'top', label: 'top-level only' }] as const} />
+                <SegmentedButtons label="Scope" value="all" onChange={() => {}}
+                  options={[{ id: 'all', label: 'All sessions' }, { id: 'top', label: 'Top-level only', disabled: true, title: 'Palimpsest does not report session hierarchy here.' }]} />
                 <RecessedWell tone="quiet"><span>{resultLine}</span></RecessedWell>
               </DataCardEvidenceRow>
             </>}>
@@ -238,7 +237,8 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
             actions={<>
               <Button variant="quiet" size="small" onClick={copySummary}>{copied ? 'copied ✓' : 'copy summary'}</Button>
               <Button variant="quiet" size="small" onClick={openProvenance}>provenance</Button>
-              <HelpButton subject="the reader" onClick={() => onOpenSource('reader')} />
+              <HelpButton subject="the reader" onClick={() => onOpenSource('reader', selected?.session_id
+                ? { field: 'session_id', value: selected.session_id } : undefined)} />
             </>}
             toolbar={<>
               <DataCardEvidenceRow>
@@ -259,7 +259,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   copy
                 </Button>
               </>}>
-              Message block bodies: {NOT_REPORTED} (captured corpus-cortex-sessions carries session metadata and counts only).
+              Message block bodies: {NOT_REPORTED} (Palimpsest’s Cortex sessions view provides metadata and counts).
             </RecordBlock>
             {selected && (
               <RecordBlock label="session metadata" tone="frost" body="mono"

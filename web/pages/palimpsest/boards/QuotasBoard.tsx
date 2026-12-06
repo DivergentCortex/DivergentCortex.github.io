@@ -6,11 +6,11 @@ import { LimitGauge, LimitGauges } from '@/core/components/LimitGauge'
 import { DataCard } from '@/core/components/DataCard'
 import { DataCardEvidenceRow } from '@/core/components/DataCardRows'
 import { ProviderQuotaCard } from '@/core/components/ProviderQuotaCard'
-import { StateValue, servedValueState, valueStateInk } from '@/core/components/StateValue'
+import { servedValueState, valueStateInk } from '@/core/components/StateValue'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { Page, PageSection } from '@/core/layout/Page'
-import helpConfig from '@palimpsest/help'
-import strings from '@palimpsest/strings'
+import helpConfig from '../config/help.config.json'
+import strings from '../config/page-text.json'
 import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
 import { formatAge, formatAgeMinutes, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
@@ -343,8 +343,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         valueState: servedValueState(latestDaily?.anthropic_week_percent_end_value_state),
         note: latestDaily ? `week used at end of day ${latestDaily.local_date} · ${coverageLabel(latestDaily.coverage_state)} · ${dailyCompleteNote}` : NOT_REPORTED,
         help: panelHelp.capTrend ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: dailyChrono.length > 0,
         hasNums: false,
         nums: [],
@@ -363,8 +361,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           ? `gain that day ${latestComparable.local_date} vs ${latestComparable.palimpsest_reference_cap_gain != null ? formatPercent(Number(latestComparable.palimpsest_reference_cap_gain)) : NOT_REPORTED} inferred from tokens · same weekday last week ${formatPercent(latestComparable.prior_anthropic_week_percent_gain)} on ${latestComparable.prior_same_weekday_date ?? NOT_REPORTED}`
           : NOT_REPORTED,
         help: panelHelp.weeks ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: dailyChrono.length > 0,
         hasNums: false,
         nums: [],
@@ -381,8 +377,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           ? `${latestWeek.week_start_local_date} (${formatLabel(latestWeek.week_state)}) · ${weeklyCompleteness}`
           : NOT_REPORTED,
         help: panelHelp.capacity ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: weeklyRows.length > 0,
         hasNums: false,
         nums: [],
@@ -399,8 +393,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           ? `of ${formatCount(intervalEnvelope?.available)} intervals · latest ${latestInterval.end_ts_local ?? NOT_REPORTED}`
           : NOT_REPORTED,
         help: panelHelp.windows ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: false,
         hasNums: intervalNums.length > 0,
         nums: intervalNums,
@@ -417,8 +409,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           ? `week all models · session ${formatPercent(cliLatest.percent_used_session)} · ${formatLabel(cliLatest.capture_health_status)}`
           : NOT_REPORTED,
         help: panelHelp.cliUsage ?? '',
-        example: false,
-        exampleWhy: '',
         hasMini: barItems.length > 0 || cliBehaviors.length > 0,
         hasNums: false,
         nums: [],
