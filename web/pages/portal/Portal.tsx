@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type WheelEvent } from 'react'
 import { Button } from '@/core/components/Button'
 import { Card } from '@/core/components/Surface'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import showcase from './showcase.json'
 import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop, backdropArtwork as artwork } from '@/core/layout/Backdrop'
@@ -15,6 +16,17 @@ const WHEEL_THRESHOLD = 12
 const ENTER_MS = 650
 const ENTER_MS_REDUCED = 200
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+
+/** What the side panels say about one product; `scenarios` lead with the featured case, `also` names the rest. */
+interface ProductCopy {
+  purpose: string
+  fits: string
+  capabilities: readonly { title: string; text: string }[]
+  try: string
+  tour_href?: string
+  scenarios?: readonly { title: string; text: string }[]
+  also?: string
+}
 
 function offsetOf(index: number, position: number, count: number): number {
   let offset = (((index - position) % count) + count) % count
@@ -31,6 +43,7 @@ export function Portal() {
   const lastWheel = useRef(0)
   const active = ((position % count) + count) % count
   const current = doors[active]
+  const product = (showcase as Record<string, ProductCopy>)[current.id]
 
   const step = useCallback((delta: number) => {
     window.clearTimeout(dwell.current)
@@ -91,6 +104,7 @@ export function Portal() {
 
   const onWheel = (event: WheelEvent<HTMLElement>) => {
     const now = Date.now()
+    if (window.matchMedia('(max-width: 72rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const delta = event.deltaY || event.deltaX
     if (entering || now - lastWheel.current < WHEEL_GAP_MS || Math.abs(delta) < WHEEL_THRESHOLD) return
     lastWheel.current = now
@@ -125,17 +139,37 @@ export function Portal() {
           )
         })}
       </div>
-      {import.meta.env.VITE_SHOWCASE && <aside className="portal__showcase" aria-label="About the showcase">
-        <Card title={showcase.title} headingTreatment="elevated"
-          footer={<Button href={showcase.tour_href} variant="secondary" size="small">{showcase.tour_label}</Button>}>
-          <p>{showcase.description}</p>
-        </Card>
-      </aside>}
+      {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
+        <div className="portal__panel">
+          <Card className="portal__product-purpose" title={`What is ${current.display_name}?`} headingTreatment="elevated">
+            <p>{product.purpose}</p>
+            <p>{product.fits}</p>
+          </Card>
+          {product.scenarios && <Card className="portal__product-scenarios" title="Where it is used" headingTreatment="elevated">
+            {product.scenarios.map((scenario, index) => <p key={scenario.title}>
+              {index === 0 && <RecessedWell tone="frost">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
+            </p>)}
+            {product.also && <p>{product.also}</p>}
+          </Card>}
+        </div>
+        <div className="portal__panel">
+          <Card className="portal__product-capabilities" title="What you can do" headingTreatment="elevated">
+            {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
+          </Card>
+          <Card className="portal__product-example" title="What to try" headingTreatment="elevated"
+            footer={<>
+              {product.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
+              <Button href={current.href} variant="secondary" size="small">{`Open ${current.display_name} demo`}</Button>
+            </>}>
+            <p>{product.try}</p>
+          </Card>
+        </div>
+      </div>}
       <div className="portal__caption">
         <span className="portal__counter">{ROMAN[active]} / {ROMAN[count - 1]}</span>
         <h1 className="portal__title">{current.display_name}</h1>
         <Button variant="ghost" disabled={!current.href} onClick={enter}>
-          {current.action}
+          {import.meta.env.VITE_SHOWCASE ? `Open ${current.display_name} demo` : current.action}
         </Button>
         <nav className="portal__nav" aria-label="Doorways">
           {doors.map((door, index) => (

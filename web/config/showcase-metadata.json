@@ -2,8 +2,8 @@
   "public_origin": "https://divergentcortex.github.io",
   "pages": {
     "/": {
-      "title": "Divergent Cortex | AI Coding Agent Fleet Demo",
-      "description": "Explore a working demo of an AI coding agent fleet. Follow tasks through reviews, see how an advisor coordinates work, and explore token use and costs."
+      "title": "Divergent Cortex | Coordinate Teams of AI Agents",
+      "description": "Divergent Cortex lets teams of AI agents and the people directing them work together on real jobs, such as a security investigation or a software deployment. Open a doorway to try Synapse, MyelinDrite, Axon, Palimpsest or Telemetry."
     },
     "/axon/": {
       "title": "Axon | Governed Agent File Operations",
@@ -14,8 +14,8 @@
       "description": "See the services that coordinate agent work, launcher seats, usage, and operational telemetry."
     },
     "/synapse/": {
-      "title": "Synapse | AI Agent Fleet Coordination Demo",
-      "description": "Explore how a fleet of coding agents handles tasks, reviews, and project conversations. Follow the advisor through an overnight shift in the interactive demo."
+      "title": "Synapse | Coordinate AI Agents on Real Work",
+      "description": "See how a team of AI agents and its operator work a security threat investigation and a software deployment in one shared workspace. Take the guided tour or explore the Synapse demo on your own."
     },
     "/palimpsest/": {
       "title": "Palimpsest | Agent Token Usage and Cost",
@@ -23,7 +23,7 @@
     },
     "/myelindrite/": {
       "title": "MyelinDrite | AI Agent Launcher",
-      "description": "Explore how Divergent Cortex seats coding agents across providers and projects."
+      "description": "Explore how Divergent Cortex assigns AI coding agents, providers, and roles to projects."
     },
     "/telemetry/": {
       "title": "Divergent Cortex | Workstation Telemetry",
