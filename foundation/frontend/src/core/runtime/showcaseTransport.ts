@@ -602,6 +602,44 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
       sender_id: 'synapse-operator', sender_display_name: 'Demo operator', sender_role: 'operator',
       is_sent: true, operator_unread: false, response_requested: false, unread_agent_count: 0,
     })
+    if (project.project_path === '/srv/fleet/it-ops/threat-analysis') {
+      const reply1At = new Date(Date.now() + 2000).toISOString()
+      const reply2At = new Date(Date.now() + 4000).toISOString()
+      posts.push({
+        message_id: nextMessageId--,
+        body: 'Received your extra context. The 16:40 external invoice open lines up directly with the 16:41:52 \\UpdaterTasks\\OfficeSyncCheck registration on WS-FIN-014. Prioritizing live-query checks across the three other recipient workstations now and keeping containment locked while pulling the delivery message.',
+        topic: `Re: ${body.topic}`,
+        kind: 'status',
+        ref_message_id: message_id,
+        project_path: project.project_path,
+        project_name: project.display_name,
+        created_at: reply1At,
+        sender_id: 'threat-analysis-security-engineer-i1-gemini',
+        sender_display_name: 'security-engineer',
+        sender_role: 'security',
+        is_sent: false,
+        operator_unread: false,
+        response_requested: false,
+        unread_agent_count: 0,
+      })
+      posts.push({
+        message_id: nextMessageId--,
+        body: 'Good lead. Keeping WS-FIN-014 contained under #3140 and tracking the three additional mailboxes alongside the finance and HR VLAN sweep (#3141) and mail-gateway attachment trace (#3143). The Office 2026 pilot stays on hold until overlapping workstations clear.',
+        topic: 'Re: #3140 scope updated with operator findings',
+        kind: 'info',
+        ref_message_id: message_id,
+        project_path: project.project_path,
+        project_name: project.display_name,
+        created_at: reply2At,
+        sender_id: 'myelindrite-synapse-advisor-i1-claude',
+        sender_display_name: 'synapse-advisor',
+        sender_role: 'advisor',
+        is_sent: false,
+        operator_unread: false,
+        response_requested: false,
+        unread_agent_count: 0,
+      })
+    }
     return { ok: true, message_id }
   }
   if (path === '/api/synapse/advisor/message' && method === 'POST') {

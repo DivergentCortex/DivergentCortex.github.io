@@ -1,6 +1,6 @@
 /* Layout of the Respond dialog. Foundation owns the dialog surface, controls, indicators and code block. */
 
-.cortex-respond.cortex-dialog { inset: 0; width: min(40rem, calc(100% - 2 * var(--cortex-space-md))); height: fit-content; max-height: calc(100dvh - 2 * var(--cortex-space-md)); margin: auto; }
+.cortex-respond.cortex-dialog { inset: 0; width: min(var(--cortex-message-compose-width), calc(100% - 2 * var(--cortex-space-md))); height: fit-content; max-height: calc(100dvh - 2 * var(--cortex-space-md)); margin: auto; }
 .cortex-respond--wide-preview.cortex-dialog { width: min(var(--cortex-message-preview-width), calc(100% - 2 * var(--cortex-space-md))); }
 .cortex-respond--wide-preview > .cortex-dialog-heading { flex-shrink: 0; }
 .cortex-respond--wide-preview > .cortex-respond__result { min-height: 0; }
