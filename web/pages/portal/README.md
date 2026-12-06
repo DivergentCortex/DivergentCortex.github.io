@@ -1,12 +1,13 @@
 # Portal page
 
-The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It has no data of its own and calls no endpoint.
+The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It calls no endpoint. In a build with `VITE_SHOWCASE` set, side panels explain the current doorway's product from `showcase.json` and an overview well sits under the doorway chips (see [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md#portal)).
 
 ## Built
 
 | File | Role |
 |---|---|
 | `PortalPage.tsx` | Default export that `sites/web/site.config.ts` lazy-loads for `/` (declared `bare: true`, no shell strip). |
+| `showcase.json` | Side-panel copy. `overview` (`title`, `text`, `pieces[]`) and one key per door id: `purpose`, `fits`, `capabilities[]`, `try`, optional `scenarios[]` (`title`, `text`, `featured`), `also` and `tour_href`. Read by `Portal.tsx`; `overview.pieces` is not rendered by it. |
 | `Portal.tsx` | The revolving doorways: wheel, key and Enter stepping, dwell, entry animation, reduced-motion path. Header is a centred mark-name-mirrored-mark lockup over a tagline; the bottom nav is one `Button` per door (primary for the current one, quiet otherwise). |
 | `Portal.css` | Portal-only styling. Colours are `var(--cortex-*)` tokens. |
 | `doors.ts` | The one reader of the `portal` key in `../../config/site.json`. Throws when `portal.doors` is empty. |
