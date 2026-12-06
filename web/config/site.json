@@ -37,8 +37,8 @@
       "backend_url": "http://synapse.legacy.divergentcortex",
       "grouped_backend_url": "http://synapse.api.divergentcortex",
       "mcp": {
-        "claude_config": "/home/savage-henry/.claude.json",
-        "plugin_root": "/home/savage-henry/projects/cortex-plugins"
+        "claude_config": "~/.claude.json",
+        "plugin_root": "~/projects/cortex-plugins"
       }
     },
     {
