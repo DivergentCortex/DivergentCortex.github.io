@@ -56,7 +56,7 @@ function AdvisorMessages({ messages }: { messages: readonly AdvisorMessage[] }) 
         </IdentityLabel>
         <time dateTime={message.created_at}>{message.created_at}</time>
       </>}>
-      <p>{message.body}</p>
+      <p data-walkthrough-target={message.body.startsWith('Overnight recap') ? 'advisor-recap' : undefined}>{message.body}</p>
       {message.attachments?.map(attachment => <p key={attachment.name}>
         <Button href={synapseRequest('advisor', 'attachment', { name: attachment.name })}
           target="_blank" rel="noopener noreferrer" variant="secondary" size="small">{attachment.caption || attachment.name}</Button>

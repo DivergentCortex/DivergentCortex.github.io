@@ -6,6 +6,7 @@ import '@/core/components/Lanes.css'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { OverviewModal } from '@/core/components/OverviewModal'
+import { Dialog } from '@/core/components/Dialog'
 import { Button } from '@/core/components/Button'
 import { ErrorBoundary } from '@/core/components/ErrorBoundary'
 import { RadioGroup } from '@/core/components/FormControls'
@@ -40,6 +41,7 @@ import { PageHeader } from '@/core/components/PageHeader'
 import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import { ShowcaseWalkthrough } from './controls/ShowcaseWalkthrough'
 import walkthrough from './config/walkthrough.json'
+import './controls/ShowcaseWalkthrough.css'
 
 const NO_PROJECTS: readonly ProjectRow[] = []
 const pages = synapsePages
@@ -82,10 +84,14 @@ export function SynapseWorkspace() {
     return page ? [{ page }] : []
   })
   const modal = overview.at(-1)?.page ?? null
-  const [tourIndex, setTourIndex] = useState<number | null>(tourRequested ? 0 : null)
+  const [tourIntroOpen, setTourIntroOpen] = useState(tourRequested)
+  const [tourIndex, setTourIndex] = useState<number | null>(null)
   const [tourPlaying, setTourPlaying] = useState(false)
   const [showNextUpdate, setShowNextUpdate] = useState(false)
   const [showDemonstration, setShowDemonstration] = useState(false)
+  const [cueComplete, setCueComplete] = useState(false)
+  const [cueUnavailable, setCueUnavailable] = useState(false)
+  const onCueDemonstrated = useCallback(() => setCueComplete(true), [])
   const tourStep = tourIndex === null ? null : walkthrough.steps[tourIndex]
   const lastTourStep = tourIndex === walkthrough.steps.length - 1
   const goToTourStep = useCallback((index: number) => {
@@ -94,6 +100,8 @@ export function SynapseWorkspace() {
     setTourIndex(index)
     setShowNextUpdate(false)
     setShowDemonstration(false)
+    setCueComplete(false)
+    setCueUnavailable(false)
     setScopePath(walkthrough.project_path)
     setView('stream')
     setThreadPage(1)
@@ -108,11 +116,22 @@ export function SynapseWorkspace() {
     setTourIndex(null)
   }
   useEffect(() => {
-    if (tourIndex === null || !tourPlaying || lastTourStep) return
+    if (tourIndex === null || !tourPlaying || cueComplete) return
+    const timeout = window.setTimeout(() => {
+      setTourPlaying(false)
+      setCueUnavailable(true)
+    }, walkthrough.target_timeout_ms)
+    return () => window.clearTimeout(timeout)
+  }, [tourIndex, tourPlaying, cueComplete])
+  useEffect(() => {
+    if (tourIndex === null || !tourPlaying || !cueComplete) return
     const update = window.setTimeout(() => setShowNextUpdate(true), walkthrough.step_interval_ms / 2)
-    const timeout = window.setTimeout(() => goToTourStep(tourIndex + 1), walkthrough.step_interval_ms)
+    const timeout = window.setTimeout(() => {
+      if (lastTourStep) setTourPlaying(false)
+      else goToTourStep(tourIndex + 1)
+    }, walkthrough.step_interval_ms)
     return () => { window.clearTimeout(update); window.clearTimeout(timeout) }
-  }, [tourIndex, tourPlaying, lastTourStep, goToTourStep])
+  }, [tourIndex, tourPlaying, cueComplete, lastTourStep, goToTourStep])
   const tourTaskId = tourStep?.task_id
   const tourTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail',
     { project_path: walkthrough.project_path, task_id: tourTaskId }, tourTaskId !== undefined)
@@ -121,19 +140,21 @@ export function SynapseWorkspace() {
   const updateId = showNextUpdate ? updateIds.at(-1) : updateIds[0]
   const update = incidentThread?.items.find(row => row.message_id === updateId)
   const tour = tourIndex !== null && tourStep && (
-    <ShowcaseWalkthrough title={tourStep.title} hint={tourStep.hint}
+    <ShowcaseWalkthrough title={tourStep.title} hint={tourStep.hint} step={tourIndex + 1} total={walkthrough.steps.length}
+      cueTitle={tourStep.cue.title} narration={cueComplete && tourStep.cue.after ? tourStep.cue.after : tourStep.cue.before}
+      completed={cueComplete} unavailable={cueUnavailable}
       activity={update ? { sender: update.sender_display_name ?? update.sender_id ?? 'Synapse', title: update.topic ?? '' } : null} first={tourIndex === 0} last={lastTourStep}
-      playing={tourPlaying && !lastTourStep} onToggle={() => setTourPlaying(value => !value)}
-      canDemonstrate={tourStep.cue.activate} onDemonstrate={() => { setTourPlaying(false); setShowDemonstration(true) }}
+      playing={tourPlaying} onToggle={() => { setCueUnavailable(false); setTourPlaying(value => !value) }}
+      canDemonstrate={tourStep.cue.activate} onDemonstrate={() => { setCueUnavailable(false); setTourPlaying(false); setShowDemonstration(true) }}
       onPrevious={() => { setTourPlaying(false); goToTourStep(tourIndex - 1) }}
       onNext={() => { setTourPlaying(false); goToTourStep(tourIndex + 1) }} onExit={exitTour} />
   )
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
-  const [project_path, setScopePath] = useState<string | null>(tourRequested ? walkthrough.project_path : null)
+  const [project_path, setScopePath] = useState<string | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [threadFilter, setThreadFilter] = useState<ThreadFilter>('all')
   const [threadPage, setThreadPage] = useState(1)
-  const [showSystemMessages, setShowSystemMessages] = useState(tourRequested)
+  const [showSystemMessages, setShowSystemMessages] = useState(false)
   const toggleSystemMessages = () => setShowSystemMessages(show => !show)
   const projectRead = useActiveProjects()
   const servedProjects = projectRead.rows
@@ -182,7 +203,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && tourIndex === null && <Action onClick={() => goToTourStep(0)}>Walkthrough</Action>}
+    {import.meta.env.VITE_SHOWCASE && tourIndex === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     <Action disabled>Pause</Action>
@@ -247,8 +268,17 @@ export function SynapseWorkspace() {
             </ErrorBoundary>
           </div>
         ))}</>} />}
+      {import.meta.env.VITE_SHOWCASE && <Dialog open={tourIntroOpen} onClose={() => setTourIntroOpen(false)}
+        title={walkthrough.intro.title} description={walkthrough.intro.description} className="synapse-walkthrough-intro" focusPanel>
+        <p>{walkthrough.intro.guidance}</p>
+        <Button variant="primary" onClick={() => {
+          setTourIntroOpen(false)
+          goToTourStep(0)
+          setTourPlaying(true)
+        }}>{walkthrough.intro.start_label}</Button>
+      </Dialog>}
       {tourStep && <WalkthroughCallout key={tourIndex} cue={tourStep.cue}
-        demonstrate={showDemonstration || (tourPlaying && showNextUpdate)} />}
+        demonstrate={showDemonstration || tourPlaying} delayMs={showDemonstration ? 0 : walkthrough.action_delay_ms} onDemonstrated={onCueDemonstrated} />}
     </SiteShell>
   )
 }

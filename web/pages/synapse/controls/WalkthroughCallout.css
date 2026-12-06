@@ -1,0 +1,39 @@
+[data-walkthrough-highlight] {
+  outline: var(--cortex-focus-width, var(--cortex-hairline)) solid var(--cortex-data-frost);
+  outline-offset: var(--cortex-space-xs);
+}
+
+.synapse-walkthrough-callout {
+  position: fixed;
+  z-index: var(--cortex-layer-tooltip);
+  inline-size: min(21rem, calc(100vw - var(--cortex-space-lg) * 2));
+  --walkthrough-half: min(10.5rem, calc(50vw - var(--cortex-space-lg)));
+  left: clamp(calc(var(--walkthrough-half) + var(--cortex-space-lg)), var(--walkthrough-x),
+    calc(100vw - var(--walkthrough-half) - var(--cortex-space-lg)));
+  pointer-events: none;
+  translate: -50% var(--cortex-space-sm);
+}
+
+.synapse-walkthrough-callout[data-side='above'] {
+  translate: -50% calc(-100% - var(--cortex-space-sm));
+}
+
+.synapse-walkthrough-callout::before {
+  position: absolute;
+  inset-inline-start: calc(50% - var(--cortex-space-xs));
+  inset-block-start: calc(-1 * var(--cortex-space-xs));
+  inline-size: var(--cortex-space-sm);
+  block-size: var(--cortex-space-sm);
+  background: var(--cortex-surface-elevated);
+  rotate: 45deg;
+  content: '';
+}
+
+.synapse-walkthrough-callout[data-side='above']::before {
+  inset-block-start: auto;
+  inset-block-end: calc(-1 * var(--cortex-space-xs));
+}
+
+.synapse-walkthrough-callout p {
+  margin: 0;
+}
