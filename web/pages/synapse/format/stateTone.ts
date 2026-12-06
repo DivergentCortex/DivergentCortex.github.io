@@ -1,5 +1,5 @@
-import type { WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import type { StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
+import type { WellTone } from '@/core/components/RecessedWell'
+import type { StatusKey } from '@/core/components/icons/VisageIcons'
 
 export const NOT_REPORTED_TEXT = 'not reported'
 
@@ -141,4 +141,3 @@ export function roleUtilityIcon(role: string | null | undefined): string {
 export function bandTone(band: string | null | undefined): WellTone {
   return (band && BAND_TONES[band]) || 'quiet'
 }
-
