@@ -1,30 +1,24 @@
 {
   "project_path": "/srv/fleet/it-ops/threat-analysis",
   "stories_project_path": "/srv/fleet/cortex-plugins/myelindrite",
-  "before_id": 41109,
   "arrival_id": 41137,
-  "arrival_delay_ms": 2500,
   "manual_prompt": "Your turn: click the highlighted control to continue, or press Play and the tour clicks it for you.",
   "labels": {
-    "show_threads": "Show Threads",
-    "forward_findings": "Add operator findings",
-    "verify_task": "Verify task #3140",
-    "return_to_analysis": "Return to analysis",
-    "more_stories": "More stories",
-    "next_story": "Next story",
+    "next_story": "Next",
     "finish": "Finish tour"
   },
-  "whisper_note": "Please send a short summary of the current handoff.",
+  "skill_id": "cortex-toolbox:secrets-standards",
+  "whisper_note": "WS-FIN-014 is contained with only its management channel. Pull your evidence over that channel and do not reconnect the machine.",
+  "fleet_segment_after": 4,
   "stories": [
     {
       "clock": "17:02",
       "rows": ["17:02"],
-      "project": "/srv/fleet/it-ops/threat-analysis",
-      "selector": "[data-walkthrough-target='message-41092']",
-      "title": "Back to the start of the evening: a specialist is launched",
-      "before": "At 17:02 the advisor launched a security engineer for the threat-analysis project through the launcher, on the second Gemini slot.",
-      "why": "Choosing the specialist and the provider is the advisor's call, and Synapse records the join with who launched it.",
-      "after": "Agent threat-analysis-security-engineer-i1-gemini joined the project, launched by the advisor, eight minutes before the operator's first directive."
+      "page": "fleet",
+      "selector": "article:has(button[aria-label^='threat-analysis-security-engineer-i1-gemini,'])",
+      "title": "A security specialist is launched",
+      "before": "At 17:02 the advisor launched a security engineer for the threat-analysis project. Its Fleet card shows the specialist's role and the provider it runs on, Gemini.",
+      "why": "Choosing the specialist and the provider is the advisor's call, and Synapse records the join with who launched it."
     },
     {
       "clock": "17:10",
@@ -36,8 +30,28 @@
       "after": "The advisor answered each directive in the thread within a few minutes: SD-4412 is taken and routed to threat-analysis, the Office 2026 build continues with the pilot held, and the Axon change keeps moving toward review."
     },
     {
+      "clock": "17:15",
+      "rows": ["17:15"],
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41109']",
+      "title": "A security ticket becomes task #3140",
+      "before": "Synapse System ingested the blocking IDS and endpoint detection automatically, created task #3140, and alerted the investigating agents.",
+      "why": "Nobody forwarded the alert by hand. The system generates the task and notifies the specialists as the ticket arrives.",
+      "after": "The detection feed opened task #3140 for WS-FIN-014 and alerted the Threat Analysis team. Next, the advisor takes the task and assigns it."
+    },
+    {
+      "clock": "17:16",
+      "rows": ["17:16"],
+      "page": "tasks",
+      "task": { "id": 3140, "project": "/srv/fleet/it-ops/threat-analysis" },
+      "selector": "[aria-label=\"Specification\"]",
+      "title": "The task, as the advisor assigns it",
+      "before": "Task #3140 holds the specification the intake wrote from the ticket, its owner and its status. The advisor reads it, takes it and routes it to threat-analysis.",
+      "why": "One task record carries the specification, the owner and every later revision, so each specialist who picks it up starts from the same page."
+    },
+    {
       "clock": "17:18",
-      "rows": ["17:16", "17:18"],
+      "rows": ["17:18"],
       "selector": "[data-walkthrough-target='message-41116']",
       "title": "The evening dispatch is confirmed",
       "before": "The advisor confirmed that all three directives were routed across three projects: threat-analysis, office-2026 and axon.",
@@ -54,23 +68,42 @@
       "after": "The pilot may include machines on the affected network. The Office team keeps building but creates no deployment, and a machine counts as cleared only when threat-analysis marks it clean. The release itself stays the operator's decision."
     },
     {
+      "clock": "17:39",
+      "rows": ["17:39"],
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41137']",
+      "title": "The first findings arrive",
+      "before": "The security engineer received the automated alert, claimed task #3140, and posted the indicators from the quarantined artifacts.",
+      "why": "Expand the row to read what the agent already extracted before anyone adds to it.",
+      "after": "The agent has the blocked PowerShell script, the scheduled task and the outbound IP from DET-77031. The advisor reads the same message and changes the plan."
+    },
+    {
       "clock": "17:44",
       "rows": ["17:44"],
-      "project": "/srv/fleet/it-ops/threat-analysis",
-      "selector": "[data-walkthrough-target='message-41142']",
-      "title": "The advisor splits an investigation",
-      "before": "Once the indicators arrived, the advisor accepted them and split #3140 into four tasks: a sweep, a mail search, a reimage and a close-out report.",
+      "page": "tasks",
+      "task": { "id": 3140, "project": "/srv/fleet/it-ops/threat-analysis" },
+      "selector": "[aria-label=\"Specification\"]",
+      "title": "The advisor revises and splits the investigation",
+      "before": "Once the indicators arrived, the advisor accepted them and split #3140 into four tasks: a sweep, a mail search, a reimage and a close-out report. Revise specification records the change on #3140 itself.",
       "why": "Each piece has one owner, and the record shows which work blocks which. The reimage waits on the sweep.",
-      "after": "#3141, the sweep, is assigned to the security engineer. #3143, the mail search, is queued because no Gemini slot is free. #3144, the reimage, is blocked by #3141, and #3145, the close-out report, is open."
+      "revise": {
+        "draft": "Revision after the 17:39 indicator report: split into #3141 the sweep, assigned to the security engineer; #3143 the mail search, queued because no Gemini slot is free; #3144 the reimage, blocked by #3141; and #3145 the close-out report.",
+        "saved": {
+          "selector": "[aria-label=\"Ledger\"] [data-type=\"R\"]",
+          "title": "What changed: a revision is recorded",
+          "before": "The revised specification is active, and the ledger records who changed it and what was added.",
+          "why": "The related tasks and their dependencies are named in the revision, so anyone who opens #3140 later sees why the work was split."
+        }
+      }
     },
     {
       "clock": "17:46",
       "rows": ["17:46"],
-      "selector": "[data-walkthrough-target='message-41145']",
+      "page": "settings",
+      "selector": "section[aria-label=\"Fleet-wide automations\"]",
       "title": "A provider limit holds a launch",
-      "before": "Synapse held a launch request because both Gemini seats were already in use.",
-      "why": "The system enforces provider limits, so no person has to remember them. The advisor queued the mail search instead of starting a third Gemini agent.",
-      "after": "The request sits at position 1 and is released when a Gemini seat stands down. The wait costs time, not safety: the mail cannot spread anything while it sits unopened."
+      "before": "Synapse held a launch request because both Gemini seats were already in use, and the advisor queued the mail search instead of starting a third Gemini agent. Settings is where the operator sets the fleet-wide dispatch gates, and Operator configuration holds service access and quota policies.",
+      "why": "The system enforces provider limits, so no person has to remember them. The scenario message at 17:46 records that the request sits at position 1 and is released when a Gemini seat stands down; this demo's Settings page does not list that limit itself."
     },
     {
       "clock": "18:04",
@@ -173,10 +206,13 @@
     {
       "clock": "01:21",
       "rows": ["01:21"],
-      "selector": "[data-walkthrough-target='message-41399']",
+      "page": "tasks",
+      "act": true,
+      "task": { "id": 3112, "project": "/srv/fleet/cortex-mcp/axon" },
+      "selector": "[aria-label=\"Ledger\"] [data-type=\"V\"] [aria-expanded]",
       "title": "Opposing reviewers: Huginn and Muninn (Axon)",
-      "before": "Each task in review goes to two independent reviewers who read the same change and write separate reports, with no shared findings channel. Huginn and Muninn take their names from the two ravens of Norse myth, thought and memory. Huginn is the inventor: it hunts opportunity, simplification and stronger architecture. Muninn is the skeptic: it hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions.",
-      "why": "A gap between their verdicts is signal, not failure. An inventor and a skeptic notice different things in the same change, and the advisor reads the split. Which AI provider runs each reviewer is kept apart from who the reviewer is, and randomizing it is planned work, so review evidence can later compare models.",
+      "before": "Each task in review goes to two independent reviewers who read the same change and write separate reports, with no shared findings channel. Huginn is the inventor: it hunts opportunity, simplification and stronger architecture. Muninn is the skeptic: it hunts hidden flaws, failure modes and operational danger. Their verdicts sit in the task's ledger, so open one.",
+      "why": "A gap between their verdicts is signal, not failure: an inventor and a skeptic notice different things in the same change. Which provider runs each reviewer comes from a seeded shuffle recorded with the review, so the pairing can later be compared across models.",
       "after": "Both reviewers read #3112. Huginn passed it: hot path, durability and back-pressure verified, p95 4.2ms against a 5ms target. Muninn sent it back: reloading policy cleared the active lease before the next snapshot loaded, so a tool call in a window of about 40ms was allowed with no policy evaluated, and the Codex developer reproduced it independently. The advisor overrode neither. Huginn's pass stands for what it covered, and R1 made one change so both reviewers see the fix."
     },
     {
@@ -261,6 +297,21 @@
     {
       "clock": "06:38",
       "rows": ["06:38"],
+      "page": "fleet",
+      "act": true,
+      "selector": "button[aria-label=\"Compact axon-mcp-developer-i1-codex\"]",
+      "title": "A seat nears its context ceiling",
+      "before": "The Axon maestro reached 81% context at 06:38 with #3112 R1 nearly done. Fleet shows each seat's context, and for Codex seats such as the Axon developer it carries a Compact control that queues compaction at the next verified idle prompt. A Claude seat that nears its ceiling hands over by record instead.",
+      "why": "Context is a working resource, so Synapse puts the warning and the control where the operator already looks, rather than letting a seat run out mid-task.",
+      "result": {
+        "selector": "button[aria-label=\"Compact axon-mcp-developer-i1-codex\"] + [role=\"status\"]",
+        "title": "What changed: compaction is queued",
+        "text": "Synapse recorded the request and queued the compaction for the next verified idle prompt. The seat keeps working until then."
+      }
+    },
+    {
+      "clock": "06:42",
+      "rows": ["06:42"],
       "selector": "[data-walkthrough-target='message-41617']",
       "title": "Specialist families and cross-provider handoff",
       "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
@@ -269,7 +320,7 @@
     },
     {
       "clock": "06:45",
-      "rows": ["06:42", "06:45"],
+      "rows": ["06:45"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41618']",
       "title": "Huginn reviews the security findings",
@@ -311,61 +362,16 @@
   "intro": {
     "title": "Welcome to Synapse",
     "description": "What happens when AI agents stop working as isolated assistants and start operating as a coordinated engineering organization? Synapse is where specialized agents across multiple providers and the people directing them coordinate real engineering and operations work. Conversations, tasks, independent reviews, and behavioral interventions stay in one shared workspace. This tour follows one overnight scenario, from a security alert at 17:15 to the advisor's briefing at 07:15, on a scenario clock.",
-    "guidance": "When a new page or dialog opens, the tour shows the full application view clearly first, then highlights one control at a time and explains why it matters. Pause, step back, or change the speed whenever you like, and exit at any point.",
+    "guidance": "The evening starts at 17:02. Each event opens the part of Synapse it needs, shows the application clearly first, then highlights one control at a time. Pause, step back, or change the speed whenever you like, and exit at any point.",
     "topics": [
-      "Specialist agents across providers, context usage, and real fleet skills",
-      "An automatically generated detection alert launching an investigation task",
-      "Contributing extra operator findings and watching agents react in the thread",
-      "Opposing Raven reviews (Huginn and Muninn) and behavioral specialists (Doctor and Mentor)"
+      "A security specialist launched, and a detection alert that becomes task #3140 on its own",
+      "The specialist in Fleet: its context, identity, a security skill sent to it, and a private note",
+      "Task revisions, provider capacity in Settings, and agents correcting one another",
+      "Opposing Raven reviews, a seat nearing its context ceiling, and the morning briefing"
     ],
     "start_label": "Start tour",
     "manual_label": "Step through it myself",
     "exit_label": "Exit"
-  },
-  "steps": [
-    {
-      "selector": "[data-walkthrough-target='all-systems']",
-      "title": "All Systems",
-      "before": "All Systems is the fleet-wide view: Threads shows messages from every project.",
-      "why": "Start here when you want the whole picture, then narrow to one project."
-    },
-    {
-      "selector": "[data-walkthrough-target='project:/srv/fleet/it-ops/threat-analysis']",
-      "title": "Focus on one project",
-      "before": "Each project card filters Threads. Threat Analysis is the team already alerted to the automated detection.",
-      "why": "Filtering to one project keeps the investigation thread clear of other teams."
-    },
-    {
-      "selector": "[aria-label='Threads'] h2",
-      "title": "Threads is now filtered",
-      "before": "The list now shows only Threat Analysis messages.",
-      "why": "Watch the top of the list: the investigating agent posts its first indicator pull next."
-    },
-    {
-      "selector": "[data-walkthrough-target='message-41137']",
-      "clock": "17:39",
-      "title": "Agent indicator report arrived",
-      "before": "The security engineer received the automated alert, claimed task #3140, and posted the indicators from the quarantined artifacts.",
-      "why": "Expand the row to inspect what the agent already extracted before you contribute additional findings.",
-      "after": "The agent already has the blocked PowerShell script, scheduled task, and outbound IP from DET-77031. Next, you send extra investigative context you uncovered outside the alert feed so the team can widen its checks."
-    },
-    {
-      "selector": "[data-walkthrough-target='new-message']",
-      "title": "Contribute extra findings",
-      "before": "New message lets you share extra investigative context directly with the active team.",
-      "why": "You are not forwarding the alert: the system already created the task and alerted the agents. Here you add what your own check uncovered so the agents react and refine their plan."
-    }
-  ],
-  "handoff": {
-    "project": "/srv/fleet/it-ops/threat-analysis",
-    "subject": "Operator context on DET-77031 · task #3140",
-    "body": "@all\n\nAdding extra context from my own check on WS-FIN-014 and our mail gateway before you widen the sweep. The finance user confirmed opening an unexpected external Q4 invoice document right around 16:40, and the mail gateway shows the same sender domain was registered six days ago and touched three other finance and HR mailboxes. Please cross-check those three workstations first, trace the delivery attachment across inbound mail, and keep containment locked on WS-FIN-014 under task #3140.",
-    "guidance": "Choose Threat Analysis under Post in project. You are adding extra human investigative context on top of the automated alert so the agents can react in the thread."
-  },
-  "posted": {
-    "title": "Agents react to your findings",
-    "before": "Your extra context landed in Threat Analysis, and both security-engineer and synapse-advisor immediately reacted above it to adjust the sweep and mail trace.",
-    "why": "Human findings merge straight into the shared thread so specialists act on new leads without restarting the task."
   },
   "incident": {
     "title": "Endpoint containment confirmed",
@@ -407,10 +413,11 @@
   },
   "orientation": [
     {
-      "selector": "[aria-label=\"Open myelindrite-synapse-advisor-i1-claude in Fleet\"]",
-      "title": "Meet the fleet",
-      "before": "Each project card lists the agents working on it. This one is the advisor for the myelindrite project.",
-      "why": "At a glance you can see who is active, and open any agent's profile from here."
+      "selector": "[aria-label=\"Open threat-analysis-security-engineer-i1-gemini in Fleet\"]",
+      "clock": "17:21",
+      "title": "The security engineer begins work",
+      "before": "The specialist assigned to #3140 is on the Threat Analysis card. Open it to see what it is doing and what it has left to work with.",
+      "why": "Before the advisor sends anything, it checks that this seat is ready: who it is, how much context it has, and whether its terminal is moving."
     },
     {
       "selector": "[data-tour-context]",
@@ -431,105 +438,46 @@
       "why": "The roster is where you choose who receives a command."
     },
     {
-      "selector": "[aria-label=\"Select myelindrite-synapse-advisor-i1-claude\"]",
-      "title": "Choose a recipient",
-      "before": "The checkbox chooses the agent. Commands go only to the agents you select.",
-      "why": "Selecting first keeps a skill or a message from reaching the wrong agent."
+      "selector": "[aria-label=\"Select threat-analysis-security-engineer-i1-gemini\"]",
+      "title": "Choose the security engineer",
+      "before": "The checkbox chooses the agent. Commands go only to the agents you select, so tick the investigating specialist.",
+      "why": "Selecting first keeps a skill or a note from reaching the wrong agent."
     },
     {
       "selector": "[data-tour-fleet-command=\"skill\"]",
       "clock": "17:21",
-      "title": "Give an agent a skill",
-      "before": "Skill sends a ready-made set of instructions to the selected agent.",
+      "title": "Send it security guidance",
+      "before": "Skill sends a ready-made set of instructions to the selected agent. An investigation reads credentials, mail and scripts, so the advisor sends the credential-handling standard before the specialist opens any evidence.",
       "why": "It is how an operator gives an agent a repeatable job without retyping it."
     },
     {
       "selector": "[aria-label=\"Invoke skill\"][role=\"group\"]",
       "clock": "17:21",
-      "title": "Send a skill",
-      "before": "Choose a fleet skill such as cortex-toolbox:api-standards, then choose Invoke skill.",
-      "why": "Synapse delivers the selected standards or workflow directly to the agent and reports delivery.",
+      "title": "Invoke the skill",
+      "before": "Choose cortex-toolbox:secrets-standards, then choose Invoke skill. It keeps credentials found in evidence out of reports and logs.",
+      "why": "Synapse delivers the standard directly to the agent and reports delivery.",
       "result": {
         "selector": "[data-tour-skill-done]",
         "title": "What changed: a delivery receipt",
-        "text": "The receipt confirms the skill reached the selected agent. Done returns to Fleet."
+        "text": "The receipt confirms the skill reached the security engineer. Done returns to Fleet."
       }
     },
     {
       "selector": "[data-tour-fleet-command=\"whisper\"]",
       "clock": "17:21",
       "title": "Send a private note",
-      "before": "Whisper opens a private note to the selected agent.",
+      "before": "Whisper opens a private note to the selected agent. The scenario has a reason: WS-FIN-014 is contained with only its management channel, and the specialist should know how to collect from it.",
       "why": "Use it for one-to-one direction. Anything the whole team should see belongs in Threads."
     },
     {
       "selector": "[role=\"dialog\"].cortex-respond .cortex-respond__details, [role=\"dialog\"].cortex-respond textarea",
       "clock": "17:21",
       "title": "Write the note",
-      "before": "The tour writes a short note and sends it to the selected agent.",
-      "manual": "Type a short note to the selected agent, then choose Send message.",
+      "before": "The tour writes the note about the containment and sends it to the security engineer.",
+      "manual": "Type a short note about the containment to the security engineer, then choose Send message.",
       "why": "The note goes only to that agent, not to the project thread."
-    },
-    {
-      "selector": "[data-tour-fleet-command=\"whisper\"]",
-      "title": "Back to Plexus",
-      "before": "Plexus is the home view: project cards on top, the shared Threads list below.",
-      "why": "Agents, the operator, and automatic system events all appear together in Threads."
-    },
-    {
-      "selector": "[data-walkthrough-target=\"all-systems\"]",
-      "title": "All Systems threads",
-      "before": "All Systems shows one Threads list across every project.",
-      "why": "It mixes agent status updates, operator notes, and events Synapse records automatically."
-    },
-    {
-      "selector": "[aria-label=\"Threads\"] [data-tour-thread-project]",
-      "title": "Which project?",
-      "before": "Project names the team a message belongs to.",
-      "why": "In All Systems, neighboring rows can come from different projects."
-    },
-    {
-      "selector": "[data-tour-thread-agent]",
-      "title": "Who sent it?",
-      "before": "Sender is the agent who wrote the message, or the Synapse System label.",
-      "why": "Type says what kind of update it is, and Time says when it appeared."
-    },
-    {
-      "selector": "[data-tour-thread-system]",
-      "clock": "17:15",
-      "title": "Automatic detection alert",
-      "before": "Synapse System ingested the blocking IDS and endpoint detection automatically, created task #3140, and alerted the investigating agents.",
-      "why": "The system generates the task and launches or alerts specialists automatically without anyone forwarding the alert by hand."
-    },
-    {
-      "selector": "[data-walkthrough-target=\"message-41109\"]",
-      "clock": "17:15",
-      "title": "Inspect the generated alert",
-      "before": "The chevron expands the system-generated task alert in place.",
-      "why": "You can review the detection ID, containment status, and task details without leaving Threads.",
-      "after": "The detection feed automatically opened task #3140 for WS-FIN-014 and alerted the Threat Analysis team. Now focus Threads on Threat Analysis to see the agents working it."
     }
   ],
-  "analysis_finish": {
-    "selector": "[data-walkthrough-target='message-41137']",
-    "title": "Back to the analysis",
-    "before": "The automated alert, agent indicators, your extra operator findings, and the team's reactions stay together in one timeline.",
-    "why": "Every lead and revision stays traceable in the project thread."
-  },
-  "task_review": {
-    "id": 3140,
-    "selector": "[aria-label=\"Specification\"]",
-    "title": "Verify task #3140",
-    "before": "The task specification records the automated intake and containment requirements. The task is in review.",
-    "why": "Compare it with the extra investigative findings you sent, then use Revise specification to capture the expanded mailbox and workstation checks.",
-    "addition": "Follow-up from extra operator findings on DET-77031: correlate the 16:40 external Q4 invoice document open on WS-FIN-014, check the three other finance and HR recipient workstations, record evidence source, time window, and result for each host, and keep unresolved findings visible for independent review."
-  },
-  "task_revised": {
-    "selector": "[aria-label=\"Ledger\"] [data-type=\"R\"]",
-    "title": "What changed: a revision is recorded",
-    "before": "The revised specification is active, and the ledger records who changed it and what was added.",
-    "why": "Return to the analysis to finish."
-  },
   "context_readings": [
     {
       "selector": "[data-tour-reading=\"window\"]",
@@ -562,7 +510,7 @@
   ],
   "terminal_example": {
     "window_title": "kitty",
-    "tab": "synapse-advisor",
+    "tab": "security-engineer",
     "note": "Example output",
     "caption": "New lines like these are what Terminal Movement notices.",
     "lines": [
@@ -604,7 +552,7 @@
         {
           "reading": "agent-role",
           "title": "Role",
-          "text": "What the agent does for the team. This advisor coordinates work and prepares handoffs."
+          "text": "What the agent does for the team. This security engineer investigates incidents and reports findings on its tasks."
         },
         {
           "reading": "agent-surface",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { readModalView } from '@/core/runtime/modalHistory'
@@ -63,13 +63,9 @@ interface TourStop {
   key: string
   orientation: number | null
   profileReading: number
-  tourIndex: number | null
   project: string | null
   overview: OverviewEntry[]
-  arrival: boolean
-  handoffId: number | null
   taskVerified: boolean
-  analysisFinish: boolean
   storyStop: number | null
 }
 
@@ -109,23 +105,17 @@ export function SynapseWorkspace() {
   const [tourSkipToken, setTourSkipToken] = useState(0)
   const [restoredOverview, setRestoredOverview] = useState(0)
   const [profileReading, setProfileReading] = useState(0)
+  /** The step of the Fleet segment the tour is in; null while a story beat is showing. */
   const [orientation, setOrientation] = useState<number | null>(null)
-  const [analysisFinish, setAnalysisFinish] = useState(false)
-  /** Which of the other stories the tour is showing after the threat investigation; null while it is not. */
+  /** The story beat the tour is showing; during the Fleet segment, the beat that segment follows. */
   const [storyStop, setStoryStop] = useState<number | null>(null)
   const [taskVerified, setTaskVerified] = useState(false)
-  const [tourIndex, setTourIndex] = useState<number | null>(null)
-  const [arrival, setArrival] = useState(false)
-  const [handoffId, setHandoffId] = useState<number | null>(null)
-  const incidentTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail', {
-    task_id: walkthrough.task_review.id, project_path: walkthrough.project_path,
-  }, handoffId !== null)
-  const handoffCue = useMemo(() => handoffId === null ? null : {
-    ...walkthrough.posted, selector: `[data-walkthrough-target="message-${handoffId}"]`,
-  }, [handoffId])
-  const tourStep = tourIndex === null ? null : walkthrough.steps[tourIndex]
-  // The story replays on the page's clock until the guided tour takes over; the tour then needs every row, and the clock does not restart.
-  const touring = orientation !== null || tourIndex !== null || storyStop !== null || handoffId !== null || analysisFinish
+  const storyBeat = storyStop === null ? null : walkthrough.stories[storyStop] as TourCue
+  const beatTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail', {
+    task_id: storyBeat?.task?.id ?? 0, project_path: storyBeat?.task?.project ?? '',
+  }, orientation === null && storyBeat?.task !== undefined)
+  // The story replays on the page's clock until the guided tour takes over; the clock does not restart.
+  const touring = orientation !== null || storyStop !== null
   const [clockStopped, setClockStopped] = useState(false)
   const [clockPaused, setClockPaused] = useState(false)
   useEffect(() => { if (touring) setClockStopped(true) }, [touring])
@@ -137,14 +127,10 @@ export function SynapseWorkspace() {
     setTourIntroOpen(false)
     setTourHistory({ stops: [], index: -1 })
     setProfileReading(0)
-    setOrientation(0)
-    setTourIndex(null)
-    setAnalysisFinish(false)
-    setStoryStop(null)
+    setOrientation(null)
+    setStoryStop(0)
     setTaskVerified(false)
-    setArrival(false)
-    setHandoffId(null)
-    setScopePath(null)
+    setScopePath(storyProject(0))
     setView('stream')
     setThreadPage(1)
     setThreadFilter('all')
@@ -154,12 +140,8 @@ export function SynapseWorkspace() {
   function exitTour() {
     setPlaying(false)
     setOrientation(null)
-    setAnalysisFinish(false)
     setStoryStop(null)
     setTaskVerified(false)
-    setTourIndex(null)
-    setArrival(false)
-    setHandoffId(null)
   }
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
   const [project_path, setScopePath] = useState<string | null>(null)
@@ -172,36 +154,21 @@ export function SynapseWorkspace() {
   const servedProjects = projectRead.rows
   const projects = servedProjects ?? NO_PROJECTS
   const projectLabel = projectRead.data?.projects.find(project => project.project_path === project_path)?.display_name ?? project_path
-  const replayUntil = (orientation !== null || tourStep) && handoffId === null ? (arrival ? walkthrough.arrival_id : walkthrough.before_id) : undefined
-  const { data: shown, pending: threadsPending, error: threadsError } = useMessages(project_path, threadFilter, view === 'stream', threadPage, replayUntil)
-  useEffect(() => {
-    if (tourIndex !== 1 || project_path !== walkthrough.project_path || threadsPending ||
-        !shown?.items.some(row => row.message_id === walkthrough.before_id)) return
-    setTourIndex(2)
-  }, [tourIndex, project_path, threadsPending, shown])
-  useEffect(() => {
-    if (tourIndex !== 2) return
-    const timer = window.setTimeout(() => setArrival(true), walkthrough.arrival_delay_ms)
-    return () => window.clearTimeout(timer)
-  }, [tourIndex])
+  const { data: shown, pending: threadsPending, error: threadsError } = useMessages(project_path, threadFilter, view === 'stream', threadPage)
   const threads = useThreadSelection(shown?.copy_projection ?? null, threadFilter, nextFilter => {
     setThreadFilter(nextFilter)
     setThreadPage(1)
   })
   const dialog = useRespondDialog()
-  const arrivalVisible = arrival && tourIndex === 2 && !threadsPending &&
-    shown?.items.some(row => row.message_id === walkthrough.arrival_id)
   const profileReadings = orientation === 1 ? walkthrough.context_readings : orientation === 2 ? walkthrough.identity_readings : null
   const orientationCue = orientation === null ? null : profileReadings?.[profileReading] ?? walkthrough.orientation[orientation]
-  const reviewingTask = modal === 'tasks' && handoffId !== null
-  const taskCue = reviewingTask ? (taskVerified ? walkthrough.task_revised : walkthrough.task_review) : null
-  const storyCue = storyStop === null ? null : walkthrough.stories[storyStop] as TourCue
+  const storyCue = orientation === null ? storyBeat : null
+  const revising = modal === 'tasks' && storyCue?.revise !== undefined
   const lastStory = storyStop !== null && storyStop === walkthrough.stories.length - 1
-  const activeCue = storyCue ?? taskCue ?? orientationCue ?? (analysisFinish ? walkthrough.analysis_finish : handoffCue ?? (arrivalVisible ? walkthrough.steps[3] : tourStep))
-  const composingHandoff = tourIndex === 4 && dialog.request?.open && dialog.request.mode === 'new'
-  const tourViewKey = storyStop !== null ? `plexus:story:${storyStop}`
-    : reviewingTask ? 'tasks:3140'
-    : composingHandoff ? 'dialog:compose'
+  const savedCue: TourCue | null = storyCue?.revise && taskVerified ? { ...storyCue.revise.saved, clock: storyCue.clock, rows: storyCue.rows } : null
+  const activeCue: TourCue | null = orientationCue ?? savedCue ?? storyCue
+  const tourViewKey = storyCue?.page ? `${storyCue.page}:story:${storyStop}`
+    : storyCue ? `plexus:story:${storyStop}`
     : orientation === 6 ? 'dialog:skill'
     : orientation === 8 ? 'dialog:whisper'
     : orientation === 1 || orientation === 2 || orientation === 3 ? 'fleet:detail'
@@ -216,19 +183,17 @@ export function SynapseWorkspace() {
   })
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8
-  const replayableStop = activeCue && (orientation === null || orientation < 5 || orientation >= 10)
-  const stopKey = replayableStop ? JSON.stringify([orientation, profileReading, tourIndex, project_path, modal,
-    activeCue.selector, handoffId, taskVerified, analysisFinish, storyStop]) : null
+  const replayableStop = activeCue && (orientation === null || orientation < 5)
+  const stopKey = replayableStop ? JSON.stringify([orientation, profileReading, project_path, modal,
+    activeCue.selector, taskVerified, storyStop]) : null
   useEffect(() => {
     if (!stopKey || dialog.request?.open) return
-    const stop = { key: stopKey, orientation, profileReading, tourIndex, project: project_path, overview,
-      arrival, handoffId, taskVerified, analysisFinish, storyStop }
+    const stop = { key: stopKey, orientation, profileReading, project: project_path, overview, taskVerified, storyStop }
     setTourHistory(previous => {
       if (previous.stops[previous.index]?.key === stopKey) return previous
       return { stops: [...previous.stops.slice(0, previous.index + 1), stop], index: previous.index + 1 }
     })
-  }, [stopKey, dialog.request?.open, orientation, profileReading, tourIndex, project_path, overview, arrival, handoffId,
-    taskVerified, analysisFinish, storyStop])
+  }, [stopKey, dialog.request?.open, orientation, profileReading, project_path, overview, taskVerified, storyStop])
 
   function restoreStop(index: number) {
     const stop = tourHistory.stops[index]
@@ -237,15 +202,11 @@ export function SynapseWorkspace() {
     setTourHistory(previous => ({ ...previous, index }))
     setOrientation(stop.orientation)
     setProfileReading(stop.profileReading)
-    setTourIndex(stop.tourIndex)
     setScopePath(stop.project)
     setThreadPage(1)
     if (overview !== stop.overview || !stopKey) setRestoredOverview(value => value + 1)
     setOverview(stop.overview)
-    setArrival(stop.arrival)
-    setHandoffId(stop.handoffId)
     setTaskVerified(stop.taskVerified)
-    setAnalysisFinish(stop.analysisFinish)
     setStoryStop(stop.storyStop)
   }
 
@@ -253,26 +214,43 @@ export function SynapseWorkspace() {
   function storyProject(index: number): string {
     return (walkthrough.stories[index] as TourCue).project ?? walkthrough.stories_project_path
   }
-  /** Leaves the threat investigation for the other stories, each shown in the Threads of the project it happened in. */
-  function startStories() {
-    setAnalysisFinish(false)
-    setScopePath(storyProject(0))
+  /** Moves to the beat after the one showing, each read in the Threads of the project it happened in. */
+  function advanceStory() {
+    if (storyStop === null || storyStop + 1 >= walkthrough.stories.length) {
+      exitTour()
+      return
+    }
+    setScopePath(storyProject(storyStop + 1))
     setThreadPage(1)
-    setThreadFilter('all')
-    setStoryStop(0)
+    setTaskVerified(false)
+    setStoryStop(storyStop + 1)
   }
+  /** The Fleet segment runs inside the beat that follows `fleet_segment_after`; every other beat moves straight on. */
   function nextStory() {
-    if (storyStop !== null && storyStop + 1 < walkthrough.stories.length) {
-      setScopePath(storyProject(storyStop + 1))
-      setThreadPage(1)
-      setStoryStop(storyStop + 1)
-    } else exitTour()
+    if (storyStop !== walkthrough.fleet_segment_after) {
+      advanceStory()
+      return
+    }
+    setScopePath(walkthrough.project_path)
+    setThreadPage(1)
+    setProfileReading(0)
+    setOrientation(0)
+  }
+  function finishFleetSegment() {
+    setOverview([])
+    setProfileReading(0)
+    setOrientation(null)
+    advanceStory()
   }
 
   const previousStop = tourHistory.index - (stopKey ? 1 : 0)
   const nextStop = stopKey ? tourHistory.stops[tourHistory.index + 1] : undefined
   const orientationActions: Record<number, string> = { 3: 'roster', 4: 'select', 5: 'skill', 6: 'skill-close', 7: 'whisper', 8: 'whisper-close' }
   function advanceFleetOrientation(action: string) {
+    if (orientation === 8 && action === 'whisper-close') {
+      finishFleetSegment()
+      return
+    }
     setOrientation(step => {
       if (step === 6 && action === 'skill-cancel') return 5
       if (step === 8 && action === 'whisper-cancel') return 7
@@ -285,19 +263,10 @@ export function SynapseWorkspace() {
       return
     }
     if (profileReadings) setProfileReading(0)
-    if (orientation === 9) setOverview([])
-    if (orientation === 14) {
-      setOrientation(null)
-      setTourIndex(1)
-    } else if (orientation !== null) setOrientation(orientation + 1)
+    if (orientation !== null) setOrientation(orientation + 1)
   }
-  const canAdvanceOrientation = orientation !== null && ([1, 2].includes(orientation) || orientation >= 9)
+  const canAdvanceOrientation = orientation !== null && [1, 2].includes(orientation)
   function setProjectPath(path: string | null) {
-    if (handoffId !== null && path !== walkthrough.project_path) exitTour()
-    else if (tourIndex !== null && path !== walkthrough.project_path) {
-      setTourIndex(path ? 1 : 0)
-      setArrival(false)
-    }
     setScopePath(path)
     setThreadPage(1)
   }
@@ -316,15 +285,26 @@ export function SynapseWorkspace() {
     return () => lifecycle.abort()
   }, [modal])
 
+  // A beat that works in a Synapse view opens it; a beat that reads Threads shows the Plexus again.
+  useEffect(() => {
+    if (orientation !== null || storyBeat === null) return
+    const { page } = storyBeat
+    if (!page) {
+      setOverview(previous => previous.length > 0 ? [] : previous)
+      return
+    }
+    const task = page === 'tasks' ? beatTask.data?.task : undefined
+    if (page === 'tasks' && !task) return
+    setOverview(previous => previous.length === 1 && previous[0].page === page && previous[0].task?.task_id === task?.task_id
+      ? previous : [{ page, task }])
+  }, [orientation, storyBeat, beatTask.data])
+
   function closeOverview() {
-    if (reviewingTask) setAnalysisFinish(true)
-    else if (orientation === 9) setOrientation(10)
-    else if (orientation !== null && orientation >= 1 && orientation < 9) {
-      // Closing Fleet early must not silently skip the rest of the introduction.
+    if (orientation !== null && orientation >= 1 && orientation < 9) {
+      // Closing Fleet early must not silently skip the rest of the segment.
       setPlaying(false)
       setProfileReading(0)
       setOrientation(0)
-      setTourHistory({ stops: [], index: -1 })
     } else exitTour()
     setOverview(previous => previous.slice(0, -1))
   }
@@ -346,7 +326,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && tourIndex === null && orientation === null && storyStop === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
+    {import.meta.env.VITE_SHOWCASE && orientation === null && storyStop === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     {import.meta.env.VITE_SHOWCASE
@@ -383,9 +363,7 @@ export function SynapseWorkspace() {
       </div>
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus}
         projects={dialog.request.mode === 'new' ? servedProjects : projectRead.data?.projects ?? null}
-        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close}
-        handoff={tourIndex === 4 && handoffId === null && dialog.request.mode === 'new' ? walkthrough.handoff : undefined}
-        onHandoffPosted={setHandoffId} />}
+        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close} />}
       {modal !== null && <OverviewModal<{ id: string }> open historyDepth={overview.length} view={modal === 'advisor' ? 'advisor' : undefined}
         historyView={{ key: overviewHistoryKey, value: overview.map(entry => entry.page) }}
         onClose={closeOverview}
@@ -397,8 +375,8 @@ export function SynapseWorkspace() {
           <div key={`${index}:${page}:${restoredOverview}`} data-overview-pane hidden={index !== overview.length - 1}>
             <ErrorBoundary title="This view could not render">
               {page === 'tasks' && <TaskBoard initialTask={task ?? null} onExit={closeOverview}
-                revisionDraft={reviewingTask ? walkthrough.task_review.addition : undefined}
-                onRevisionSaved={reviewingTask ? () => setTaskVerified(true) : undefined} />}
+                revisionDraft={revising ? storyCue?.revise?.draft : undefined}
+                onRevisionSaved={revising ? () => setTaskVerified(true) : undefined} />}
               {page === 'fleet' && <FleetBoard projects={projectRead.data?.projects ?? NO_PROJECTS} scope={scope ?? null}
                 initialAgent={agent} onClearScope={() => setOverview(entries => entries.map((entry, position) => position === index ? { ...entry, scope: null } : entry))}
                 onOpenTask={openTask} onTourAction={orientation !== null ? advanceFleetOrientation : undefined} />}
@@ -423,27 +401,19 @@ export function SynapseWorkspace() {
           <Button variant="quiet" onClick={() => setTourIntroOpen(false)}>{walkthrough.intro.exit_label}</Button>
         </div>
       </Dialog>}
-      {activeCue && (modal === null || orientationCue || taskCue) && (!dialog.request?.open || composingHandoff) && <WalkthroughCallout cue={activeCue}
+      {activeCue && !dialog.request?.open && <WalkthroughCallout cue={activeCue}
         viewKey={tourViewKey} skipToken={tourSkipToken}
-        inDialog={modal !== null || Boolean(composingHandoff)}
-        step={tourStepNumber({ orientation, profileReading, tourIndex, arrivalVisible: Boolean(arrivalVisible),
-          handoffPosted: handoffId !== null, reviewingTask, taskVerified, analysisFinish, storyStop })} total={TOUR_STEP_COUNT}
+        inDialog={modal !== null}
+        step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}
         playing={playing} playbackSpeed={playbackSpeed} onPlayback={() => setPlaying(value => !value)}
         pointerTarget={pointerTarget} onCopy={setTourCopyText}
         onSpeedChange={setPlaybackSpeed}
         onBack={!insideFleetAction && previousStop >= 0 ? () => restoreStop(previousStop) : undefined}
         onForward={nextStop ? () => restoreStop(tourHistory.index + 1) : undefined}
         terminalExample={orientation === 1 ? walkthrough.terminal_example : undefined}
-        onNext={storyCue ? nextStory : analysisFinish ? startStories : taskCue && taskVerified ? closeOverview : canAdvanceOrientation ? nextOrientation : arrivalVisible ? () => setTourIndex(4) :
-          handoffCue && !analysisFinish && !modal && incidentTask.data ? () => {
-            const task = incidentTask.data?.task
-            if (task) setOverview([{ page: 'tasks', task }])
-          } : undefined}
-        nextLabel={storyCue ? (lastStory ? walkthrough.labels.finish : walkthrough.labels.next_story) :
-          analysisFinish ? walkthrough.labels.more_stories : orientation === 9 ? walkthrough.labels.show_threads :
-          arrivalVisible ? walkthrough.labels.forward_findings : taskCue ? walkthrough.labels.return_to_analysis :
-          handoffCue ? walkthrough.labels.verify_task : undefined}
-        requireExpanded={Boolean(arrivalVisible) || orientation === 14 || analysisFinish || Boolean(storyCue)}
+        onNext={revising ? (taskVerified ? advanceStory : undefined) : storyCue ? nextStory : canAdvanceOrientation ? nextOrientation : undefined}
+        nextLabel={storyCue ? (lastStory ? walkthrough.labels.finish : walkthrough.labels.next_story) : undefined}
+        requireExpanded={Boolean(storyCue) && (!storyCue?.page || storyCue.act === true)}
         finished={lastStory} onExit={exitTour} />}
     </SiteShell>
   )

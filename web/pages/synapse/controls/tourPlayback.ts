@@ -31,9 +31,9 @@ export function planTourStep(orientation: number | null, selector: string, hando
 
   // These introductory readings advance through the tour controls, never through
   // an unrelated button in the application modal.
-  if (orientation !== null && [1, 2, 9, 10, 11, 12, 13].includes(orientation)) {
+  if (orientation !== null && [1, 2].includes(orientation)) {
     const advance = guide && Array.from(guide.querySelectorAll<HTMLButtonElement>('button'))
-      .find(item => usable(item) && ['Next', walkthrough.labels.show_threads].includes(item.textContent?.trim() ?? ''))
+      .find(item => usable(item) && item.textContent?.trim() === 'Next')
     return advance && usable(advance) ? press(advance) : null
   }
 
@@ -50,7 +50,7 @@ export function planTourStep(orientation: number | null, selector: string, hando
     const invoke = button('Invoke skill')
     if (usable(invoke)) return press(invoke)
     const skill = [...root.querySelectorAll<HTMLButtonElement>('.cortex-choice-tile')]
-      .find(item => item.querySelector('.cortex-choice-tile__name')?.textContent?.trim() === 'cortex-toolbox:api-standards')
+      .find(item => item.querySelector('.cortex-choice-tile__name')?.textContent?.trim() === walkthrough.skill_id)
     return usable(skill) && skill.getAttribute('aria-pressed') !== 'true' ? press(skill) : null
   }
   if (orientation === 8) {
