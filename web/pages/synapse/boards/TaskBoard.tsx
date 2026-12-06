@@ -3,6 +3,7 @@ import { Button } from '@/core/components/Button'
 import { ColumnHeading } from '@/core/components/ColumnHeading'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { RadioGroup, type RadioOption } from '../controls/RadioGroup'
+import { TaskCreateDialog } from '../tasks/TaskCreateDialog'
 import { TaskDetailView } from '../tasks/TaskDetailView'
 import { TaskEfficiencyView } from '../tasks/TaskEfficiencyView'
 import { TaskFilters } from '../tasks/TaskFilters'
@@ -29,6 +30,7 @@ function isTextEntry(target: EventTarget): boolean {
 /** The Tasks overlay: list, filters, selection, efficiency and live task detail. */
 export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved }: { initialTask: TaskRow | null; onExit: () => void; revisionDraft?: string; onRevisionSaved?: () => void }) {
   const [view, setView] = useState<View>('tasks')
+  const [creating, setCreating] = useState(false)
   const [selectedId, setSelectedId] = useState<number | null>(initialTask?.task_id ?? null)
   const [selection, setSelection] = useState<TaskListRequest>(() => initialTask ? { ...initialRequest, project_path: initialTask.project_path } : initialRequest)
   const [ticked, setTicked] = useState<ReadonlySet<number>>(() => new Set())
@@ -84,6 +86,10 @@ export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved 
   return <div ref={root} className="cortex-task-view" tabIndex={-1} onKeyDown={selected ? onDetailKey : undefined}>
     {selected === null && <div className="cortex-task-view__bar">
       <RadioGroup label="Tasks view" options={views} value={view} onChange={setView} />
+      {import.meta.env.VITE_SHOWCASE && view === 'tasks' && <>
+        <span className="cortex-task-view__spacer" />
+        <Button variant="primary" size="small" onClick={() => setCreating(true)}>New task</Button>
+      </>}
     </div>}
     {selected !== null && <TaskDetailView key={selected.task_id} task={detail ? { ...selected, ...detail.task } : selected} detail={detail}
       onBack={goBack} revisionDraft={revisionDraft} onRevisionSaved={onRevisionSaved} onStep={canStep ? step : undefined} />}
@@ -108,5 +114,8 @@ export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved 
         <Button variant="quiet" size="small" onClick={() => setTicked(new Set())}>Clear selection</Button>
       </div>
     </div>}
+    {creating && <TaskCreateDialog initialProject={request.project_path} projects={projects}
+      onCreated={task => { setSelection({ ...initialRequest, project_path: task.project_path }); setCreating(false) }}
+      onClose={() => setCreating(false)} />}
   </div>
 }

@@ -1,18 +1,20 @@
 import { RecessedWell } from '@/core/components/RecessedWell'
-import { Card } from '@/core/components/Surface'
+import { Card, Well } from '@/core/components/Surface'
 import { Feed, FeedItem } from '@/core/components/DataSurfaces'
 import { IdentityLabel } from '@/core/components/IdentityLabel'
 import { SectionHeader } from '@/core/components/SectionHeader'
 import { CardHelpButton } from '../help/CardHelp'
 import { ContentState } from '@/core/components/ContentState'
+import { MessageDialog } from '@/core/components/MessageDialog'
 import { useEffect, useRef, useState } from 'react'
 import { synapseRequest, useSynapseResponse } from '../data/liveApi'
 import { OPERATOR_SESSION_PATH, OperatorSession, operatorWriteHeaders } from '../boards/OperatorSession'
 import { Button } from '@/core/components/Button'
-import { sendJson, useLiveResponse } from '@/core/runtime/useApiRows'
+import { fetchResponse, sendJson, useLiveResponse } from '@/core/runtime/useApiRows'
 import { useQueryClient } from '@tanstack/react-query'
 import { DirectMessageDialog } from '../threads/DirectMessageDialog'
 import { activityTone, statusIconKey } from '../format/stateTone'
+import { logError } from '@modules/tslogger/browser'
 import '@/core/components/Popouts.css'
 
 interface AdvisorViewProps {
@@ -46,7 +48,43 @@ interface Conversation { agent_id: string | null; messages: readonly AdvisorMess
 interface Attention { current: readonly AdvisorMessage[]; earlier: readonly AdvisorMessage[]; current_count: number; earlier_count: number }
 interface Recipient { agentId: string; label: string }
 
-function AdvisorMessages({ messages }: { messages: readonly AdvisorMessage[] }) {
+interface AdvisorAttachment { name: string; caption: string | null }
+interface AttachmentBody { name: string; caption?: string | null; mime?: string | null; bytes?: number | null; content?: string | null }
+
+function AdvisorAttachmentDialog({ attachment, onClose }: { attachment: AdvisorAttachment; onClose: () => void }) {
+  const [data, setData] = useState<AttachmentBody | null>(null)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+    fetchResponse<AttachmentBody>(synapseRequest('advisor', 'attachment', { name: attachment.name }), controller.signal)
+      .then(result => { if (!controller.signal.aborted) setData(result) })
+      .catch(failure => {
+        if (controller.signal.aborted) return
+        const message = failure instanceof Error ? failure.message : 'Could not load attachment.'
+        logError(new Error(message), { source: 'Synapse advisor attachment' })
+        setError(message)
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [attachment.name])
+
+  return <MessageDialog open title={attachment.caption || attachment.name} onClose={onClose} widePreview>
+    <div className="cortex-respond__result">
+      <RecessedWell tone="frost">{attachment.name}{data?.bytes != null ? ` · ${data.bytes.toLocaleString()} bytes` : ''}</RecessedWell>
+      {loading && <ContentState status="loading" detail="Loading attachment…" />}
+      {!loading && error && <ContentState status="unavailable" detail={error} />}
+      {!loading && !error && data?.content != null && <Well className="cortex-respond__preview" role="region" aria-label="Attachment preview" tabIndex={0}>{data.content}</Well>}
+      <div className="cortex-respond__actions">
+        <Button variant="primary" size="small" onClick={onClose}>Done</Button>
+      </div>
+    </div>
+  </MessageDialog>
+}
+
+function AdvisorMessages({ messages, onOpenAttachment }: { messages: readonly AdvisorMessage[]; onOpenAttachment?: (attachment: AdvisorAttachment) => void }) {
   return messages.length ? <Feed aria-label="Advisor messages">{messages.map(message => {
     const outgoing = message.sender_id === 'dashboard-operator'
     return <FeedItem key={message.message_id} direction={outgoing ? 'outgoing' : 'incoming'}
@@ -58,8 +96,10 @@ function AdvisorMessages({ messages }: { messages: readonly AdvisorMessage[] }) 
       </>}>
       <p data-walkthrough-target={message.body.startsWith('Overnight recap') ? 'advisor-recap' : undefined}>{message.body}</p>
       {message.attachments?.map(attachment => <p key={attachment.name}>
-        <Button href={synapseRequest('advisor', 'attachment', { name: attachment.name })}
-          target="_blank" rel="noopener noreferrer" variant="secondary" size="small">{attachment.caption || attachment.name}</Button>
+        {import.meta.env.VITE_SHOWCASE && onOpenAttachment
+          ? <Button variant="secondary" size="small" onClick={() => onOpenAttachment(attachment)}>{attachment.caption || attachment.name}</Button>
+          : <Button href={synapseRequest('advisor', 'attachment', { name: attachment.name })}
+            target="_blank" rel="noopener noreferrer" variant="secondary" size="small">{attachment.caption || attachment.name}</Button>}
       </p>)}
     </FeedItem>
   })}</Feed> : <ContentState status="empty" detail="Synapse returned no messages." />
@@ -67,6 +107,7 @@ function AdvisorMessages({ messages }: { messages: readonly AdvisorMessage[] }) 
 
 export function AdvisorView({ openFleet }: AdvisorViewProps) {
   const [recipient, setRecipient] = useState<Recipient | null>(null)
+  const [openAttachment, setOpenAttachment] = useState<AdvisorAttachment | null>(null)
   const conversationBody = useRef<HTMLDivElement>(null)
   const client = useQueryClient()
   const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
@@ -111,7 +152,7 @@ export function AdvisorView({ openFleet }: AdvisorViewProps) {
           title={agentId ? undefined : 'A reachable advisor is required to send a message'}
           onClick={() => { if (agentId) setRecipient({ agentId, label: recipientName ?? agentId }) }}>Message advisor</Button>
       </div>}>
-      {conversation.data ? <AdvisorMessages messages={conversation.data.messages} />
+      {conversation.data ? <AdvisorMessages messages={conversation.data.messages} onOpenAttachment={setOpenAttachment} />
         : <ContentState status={conversation.pending || session.isPending ? 'loading' : 'unavailable'}
           detail={conversation.error ?? sessionDetail} />}
     </Card>
@@ -140,9 +181,9 @@ export function AdvisorView({ openFleet }: AdvisorViewProps) {
       }} />}>
         {attention.data ? <>
           <SectionHeader title="Current session" meta={<RecessedWell tone="frost">{attention.data.current_count}</RecessedWell>} />
-          <AdvisorMessages messages={attention.data.current} />
+          <AdvisorMessages messages={attention.data.current} onOpenAttachment={setOpenAttachment} />
           <SectionHeader title="Earlier sessions" meta={<RecessedWell>{attention.data.earlier_count}</RecessedWell>} />
-          <AdvisorMessages messages={attention.data.earlier} />
+          <AdvisorMessages messages={attention.data.earlier} onOpenAttachment={setOpenAttachment} />
         </> : <ContentState status={attention.pending || conversation.pending || session.isPending ? 'loading' : 'unavailable'}
           detail={attention.error ?? conversation.error ?? (authenticated ? 'No current advisor is available to resolve the attention queue.' : sessionDetail)} />}
       </Card>
@@ -163,5 +204,6 @@ export function AdvisorView({ openFleet }: AdvisorViewProps) {
     </aside>
     {recipient && <DirectMessageDialog title="Message advisor" destination={recipient.label}
       onSend={body => post(body, recipient)} onClose={() => setRecipient(null)} />}
+    {openAttachment && <AdvisorAttachmentDialog attachment={openAttachment} onClose={() => setOpenAttachment(null)} />}
   </div>
 }

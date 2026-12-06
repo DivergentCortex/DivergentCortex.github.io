@@ -125,11 +125,13 @@ export function SynapseWorkspace() {
   // The story replays on the page's clock until the guided tour takes over; the tour then needs every row, and the clock does not restart.
   const touring = orientation !== null || tourIndex !== null || storyStop !== null || handoffId !== null || analysisFinish
   const [clockStopped, setClockStopped] = useState(false)
+  const [clockPaused, setClockPaused] = useState(false)
   useEffect(() => { if (touring) setClockStopped(true) }, [touring])
-  useReplayClock(!clockStopped)
+  useReplayClock(!clockStopped, clockPaused)
 
   function startTour(autoplay = false) {
     setPlaying(autoplay)
+    setClockPaused(false)
     setTourIntroOpen(false)
     setTourHistory({ stops: [], index: -1 })
     setProfileReading(0)
@@ -318,7 +320,9 @@ export function SynapseWorkspace() {
     {import.meta.env.VITE_SHOWCASE && tourIndex === null && orientation === null && storyStop === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
-    <Action disabled>Pause</Action>
+    {import.meta.env.VITE_SHOWCASE
+      ? <Action disabled={clockStopped} onClick={() => setClockPaused(paused => !paused)}>{clockPaused ? 'Resume' : 'Pause'}</Action>
+      : <Action disabled>Pause</Action>}
     <OperatorSessionIndicator onOpen={() => openPage('settings')} />
   </div>
   return (

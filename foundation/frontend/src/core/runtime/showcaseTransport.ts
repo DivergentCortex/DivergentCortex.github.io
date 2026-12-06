@@ -20,6 +20,9 @@ const demoMcpServers = [
 ]
 const skillDispatches = new Map<string, number>()
 const edits = new Map<number, Row>()
+const createdTasks: Row[] = []
+const createdTaskBundles = new Map<string, { detail: Row; ledger: Row; status_history: Row; accountability: Row; reviews: Row }>()
+let nextTaskId = 3150
 const taskRevisions = new Map<string, { sequence: number; specification: Row; entries: Row[] }>()
 const taskRevisionKey = (project: unknown, id: unknown) => JSON.stringify([project, Number(id)])
 let nextMessageId = -1
@@ -110,12 +113,17 @@ async function tasksAsOf(rows: Row[], at: string, project_path: string): Promise
   }))
 }
 
+function createdTasksFor(projectPath: string): Row[] {
+  return createdTasks.filter(task => task.project_path === projectPath)
+}
+
 async function taskList(params: Record<string, string>) {
   const source = await read<ItemResponse>('tasks', 'list', { project_path: params.project_path })
   const term = params.q?.trim().toLowerCase()
   const at = await replayTimeNow()
   const visible = at === null ? source.items : await tasksAsOf(source.items, at, params.project_path)
-  const items = visible.filter(item =>
+  const combined = [...createdTasksFor(params.project_path), ...visible]
+  const items = combined.filter(item =>
     (!params.status || item.status === params.status) &&
     (!params.owner_id || item.owner_id === params.owner_id) &&
     (!term || [item.task_id, item.title, item.owner_id].some(value => String(value ?? '').toLowerCase().includes(term.replace(/^#/, '')))))
@@ -172,9 +180,13 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   const params = Object.fromEntries(url.searchParams)
   if (route === 'thread' && view === 'messages') return threadMessages(params)
   if (route === 'tasks' && view === 'list' && params.project_path) return taskList(params)
-  if (route === 'tasks' && (view === 'ledger' || view === 'detail')) {
-    const source = await read<Row>(route, view, params)
-    const saved = taskRevisions.get(taskRevisionKey(params.project_path, params.task_id))
+  if (route === 'tasks' && (view === 'detail' || view === 'ledger' || view === 'status-history' || view === 'accountability' || view === 'reviews')) {
+    const key = taskRevisionKey(params.project_path, params.task_id)
+    const bundle = createdTaskBundles.get(key)
+    const bundleField = view === 'status-history' ? 'status_history' : view
+    const source = bundle ? bundle[bundleField] : await read<Row>(route, view, params)
+    if (view !== 'detail' && view !== 'ledger') return source
+    const saved = taskRevisions.get(key)
     if (!saved) return source
     if (view === 'detail') return { ...source, task: { ...(source.task as Row), revision_seq: saved.sequence,
       description: saved.specification.description } }
@@ -182,6 +194,59 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     return { ...source, current_revision: saved.specification.label, effective_specification: saved.specification,
       ledger: [...saved.entries, ...(source.ledger as Row[] ?? [])],
       ledger_views: { ...ledgerViews, R: [...saved.entries, ...(ledgerViews?.R ?? [])] } }
+  }
+  if (route === 'tasks' && view === 'board' && params.project_path) {
+    const source = await read<{ items: { board_lane: string; task_count: number; tasks?: Row[]; project_task_count?: number }[] } & Row>(route, view, params)
+    const added = createdTasksFor(params.project_path)
+    if (added.length === 0) return source
+    const lanes = source.items.map(lane => ({ ...lane, tasks: [...(lane.tasks ?? [])] }))
+    for (const task of added) {
+      const laneName = String(task.lane ?? 'general')
+      const existing = lanes.find(lane => lane.board_lane === laneName)
+      if (existing) {
+        existing.task_count += 1
+        existing.tasks.unshift(task)
+      } else {
+        lanes.unshift({ board_lane: laneName, task_count: 1, tasks: [task], project_task_count: added.length })
+      }
+    }
+    const projectTotal = (source.items[0]?.project_task_count ?? 0) + added.length
+    return { ...source, items: lanes.map(lane => ({ ...lane, project_task_count: projectTotal })) }
+  }
+  if (route === 'tasks' && view === 'attention' && params.project_path) {
+    const source = await read<{ counts: Record<string, number> } & Row>(route, view, params)
+    const added = createdTasksFor(params.project_path)
+    if (added.length === 0) return source
+    const openCount = added.filter(task => !task.owner_id).length
+    const activeCount = added.length - openCount
+    return {
+      ...source,
+      counts: {
+        ...source.counts,
+        active: (source.counts.active ?? 0) + added.length,
+        open_unassigned: (source.counts.open_unassigned ?? 0) + openCount,
+        in_progress: (source.counts.in_progress ?? 0) + activeCount,
+      },
+    }
+  }
+  if (route === 'projects' && view === 'list' && relievedAgents.size > 0) {
+    const source = await read<{ projects: (Row & { project_path: string; active_agents?: number | null })[] } & Row>(route, view, params)
+    const online = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
+    const removedByProject = new Map<string, number>()
+    for (const seat of online.items) {
+      if (relievedAgents.has(String(seat.agent_id)) && typeof seat.project_path === 'string') {
+        removedByProject.set(seat.project_path, (removedByProject.get(seat.project_path) ?? 0) + 1)
+      }
+    }
+    return {
+      ...source,
+      projects: source.projects.map(project => {
+        const drop = removedByProject.get(project.project_path) ?? 0
+        return drop && typeof project.active_agents === 'number'
+          ? { ...project, active_agents: Math.max(0, project.active_agents - drop) }
+          : project
+      }),
+    }
   }
   if (route === 'agents' && view === 'roster') {
     const query = params.q && params.project_path ? { project_path: params.project_path, agent_id: null }
@@ -268,13 +333,162 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     await new Promise(resolve => window.setTimeout(resolve, 1300))
     return { ok: true }
   }
+  if (method === 'POST' && path === '/api/synapse/tasks/demo-create') {
+    const { project_path, title, description, lane, priority, owner_id } = body
+    const registry = await read<{ projects: { project_path: string; display_name: string | null }[] }>('projects', 'list', {})
+    const project = registry.projects.find(candidate => candidate.project_path === project_path)
+    if (!project) throw new Error('Choose a demo project.')
+    if (typeof title !== 'string' || !title.trim()) throw new Error('Enter a task title.')
+    const cleanTitle = title.trim()
+    const cleanDescription = typeof description === 'string' && description.trim() ? description.trim() : cleanTitle
+    const cleanLane = typeof lane === 'string' && lane.trim() ? lane.trim() : 'general'
+    const numericPriority = typeof priority === 'number' && Number.isSafeInteger(priority) && priority >= 1 && priority <= 9 ? priority : 4
+    let ownerRow: Row | undefined
+    if (typeof owner_id === 'string' && owner_id.trim()) {
+      const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
+      ownerRow = roster.items.find(row => row.agent_id === owner_id && !relievedAgents.has(String(row.agent_id)))
+      if (!ownerRow) throw new Error('Choose an online demo agent or leave the task unassigned.')
+    }
+    const task_id = nextTaskId++
+    const now = new Date().toISOString()
+    const status = ownerRow ? 'claimed' : 'open'
+    const revision_id = task_id * 10
+    const ownerId = ownerRow ? String(ownerRow.agent_id) : null
+    const ownerPresentation = ownerRow ? {
+      canonical_agent_id: ownerId,
+      display_name: String(ownerRow.display_name ?? ownerId),
+      specialty: ownerRow.name_agent ?? null,
+      runtime_client: String(ownerRow.name_provider ?? ownerRow.model_provider ?? 'agent'),
+      provider: String(ownerRow.model_provider ?? 'unknown'),
+      model: String(ownerRow.running_version ?? ownerRow.model_provider ?? 'demo'),
+      role: String(ownerRow.role ?? 'specialist'),
+    } : null
+    const task: Row = {
+      task_id,
+      project_path: project.project_path,
+      project_name: project.display_name ?? project.project_path.split('/').filter(Boolean).at(-1) ?? project.project_path,
+      title: cleanTitle,
+      description: cleanDescription,
+      owner_id: ownerId,
+      lane: cleanLane,
+      milestone: 'R0',
+      roadmap_milestone: null,
+      queue_position: null,
+      status,
+      target_phase: null,
+      artifact_path: null,
+      review_attempts: 0,
+      created_at: now,
+      claimed_at: ownerId ? now : null,
+      completed_at: null,
+      priority: numericPriority,
+      needs_operator: false,
+      activity_at: now,
+      last_activity_at: now,
+      updated_at: now,
+      created_age: 'just now',
+      updated_age: 'just now',
+      last_activity_age: 'just now',
+      age_severity: 'fresh',
+      age_severity_label: 'fresh',
+      creator_id: 'synapse-operator',
+      revision_id,
+      revision_seq: 0,
+      stage_executor_id: null,
+      stage_executor_ids: [],
+      stage_executor_presentation: null,
+      owner_presentation: ownerPresentation,
+    }
+    const specification: Row = {
+      revision_id,
+      task_id,
+      revision_seq: 0,
+      label: 'R0',
+      change_kind: 'initial',
+      title: cleanTitle,
+      description: cleanDescription,
+      artifact_path: null,
+      test_evidence: null,
+      parent_revision_id: null,
+      caused_by_rework_id: null,
+      author_id: 'synapse-operator',
+      created_at: now,
+    }
+    const initialEntry: Row = {
+      type: 'R',
+      label: 'R0',
+      title: 'Initial specification',
+      change_kind: 'initial',
+      summary: cleanDescription,
+      author_id: 'synapse-operator',
+      created_at: now,
+    }
+    const key = taskRevisionKey(project.project_path, task_id)
+    createdTasks.unshift(task)
+    createdTaskBundles.set(key, {
+      detail: {
+        ok: true,
+        task: { ...task, relations: [], axon_evidence: [], axon_operations: [], manifests: [], attestations: [] },
+        view_version: null,
+        service_version: null,
+      },
+      ledger: {
+        ok: true,
+        task_id,
+        current_revision: 'R0',
+        effective_specification: specification,
+        operational_state: status,
+        ledger: [initialEntry],
+        ledger_views: { R: [initialEntry] },
+        revisions: [specification],
+        view_version: null,
+        service_version: null,
+      },
+      status_history: {
+        ok: true,
+        task_id,
+        current_status: status,
+        lacks_recorded_authority: false,
+        status_history: [
+          {
+            history_id: task_id * 100,
+            previous_status: null,
+            new_status: status,
+            actor_id: 'synapse-operator',
+            rationale: ownerId ? `Created in demo sandbox and assigned to ${ownerId}.` : 'Created in demo sandbox.',
+            revisit_trigger: null,
+            successor_task_id: null,
+            changed_at: now,
+          },
+        ],
+        service_version: null,
+      },
+      accountability: {
+        ok: true,
+        task_id,
+        project_path: project.project_path,
+        status,
+        original_builder_id: ownerId,
+        current_owner_id: ownerId,
+        review_executor_ids: [],
+        documentation_executor_ids: [],
+        sync_executor_ids: [],
+        resolved_at: null,
+        resolved_by_id: null,
+        ownership_transfers: [],
+        service_version: null,
+      },
+      reviews: { ok: true, task_id, reviews: [], service_version: null },
+    })
+    return { ok: true, task_id, task }
+  }
   if (method === 'POST' && path === '/api/synapse/tasks/demo-revision') {
     const { project_path, task_id, addition, revision } = body
     if (typeof project_path !== 'string' || typeof task_id !== 'number' || !Number.isSafeInteger(task_id) ||
         typeof addition !== 'string' || !addition.trim() || typeof revision !== 'string') throw new Error('Enter a specification addition.')
     const params = { task_id, project_path }
-    const ledger = await read<Row>('tasks', 'ledger', params)
     const key = taskRevisionKey(project_path, task_id)
+    const ledger = createdTaskBundles.get(key)?.ledger ?? await read<Row>('tasks', 'ledger', params)
     const saved = taskRevisions.get(key)
     const specification = saved?.specification ?? ledger.effective_specification as Row | null
     const current = saved?.specification.label ?? ledger.current_revision
@@ -326,14 +540,18 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     const now = new Date()
     paneOverrides.set(String(target), {
       model_displayed: model.display_name, effort_displayed: command[2],
-      last_seen_at: new Date(now.getTime() + 1).toISOString(),
+      state: 'idle', reading_status: 'read', reading_age_seconds: 1, reading_stale_seconds: 60,
+      last_seen_at: new Date(now.getTime() + 1000).toISOString(),
     })
     return { ok: true, result: 'delivered', target_session: pane.session, created_at: now.toISOString() }
   }
   if (method === 'POST' && (path === '/api/synapse/skills/invoke' || path === '/api/synapse/command/send-message')) {
     const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
     const target = path.endsWith('/invoke') ? body.agent_id : body.recipient_id
-    if (!roster.items.some(row => row.agent_id === target && row.lifecycle === 'active')) throw new Error('Choose an active demo agent.')
+    if (typeof target !== 'string' || relievedAgents.has(target)
+      || !roster.items.some(row => row.agent_id === target && row.lifecycle === 'active')) {
+      throw new Error('Choose an active demo agent.')
+    }
     if (path.endsWith('/invoke')) {
       const skill = demoSkills.find(({ skill_id }) => skill_id === body.skill_id)
       if (!skill) throw new Error('Choose a skill from the demo catalog.')
@@ -350,10 +568,37 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     const registry = await read<{ projects: { project_path: string; display_name: string }[] }>('projects', 'list', {})
     const project = registry.projects.find(candidate => candidate.project_path === body.project_path)
     if (!project || typeof body.topic !== 'string' || typeof body.kind !== 'string') throw new Error('Choose a demo project.')
+    const now = new Date().toISOString()
+    if (body.kind === 'system') {
+      const delivered: { project_path: string; message_id: number }[] = []
+      let primaryId = 0
+      for (const candidate of registry.projects) {
+        const message_id = nextMessageId--
+        if (candidate.project_path === project.project_path || primaryId === 0) primaryId = message_id
+        posts.push({
+          message_id, body: body.body, topic: body.topic, kind: body.kind, ref_message_id: body.ref_message_id ?? null,
+          project_path: candidate.project_path, project_name: candidate.display_name, created_at: now,
+          sender_id: 'synapse-operator', sender_display_name: 'Demo operator', sender_role: 'operator',
+          is_sent: true, operator_unread: false, response_requested: false, unread_agent_count: 0,
+        })
+        delivered.push({ project_path: candidate.project_path, message_id })
+      }
+      return {
+        ok: true,
+        message_id: primaryId,
+        system_directive: {
+          targets: delivered.length,
+          delivered,
+          already_present: [],
+          failed: [],
+          summary_error: null,
+        },
+      }
+    }
     const message_id = nextMessageId--
     posts.push({
       message_id, body: body.body, topic: body.topic, kind: body.kind, ref_message_id: body.ref_message_id,
-      project_path: project.project_path, project_name: project.display_name, created_at: new Date().toISOString(),
+      project_path: project.project_path, project_name: project.display_name, created_at: now,
       sender_id: 'synapse-operator', sender_display_name: 'Demo operator', sender_role: 'operator',
       is_sent: true, operator_unread: false, response_requested: false, unread_agent_count: 0,
     })
