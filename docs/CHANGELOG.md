@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1440] - Record the Synapse tour presentation phase, pulse and content-paced dwell in INDEX.md (#4048)
+Record the Synapse tour presentation phase, pulse and content-paced dwell in INDEX.md (#4048)
+
+docs/INDEX.md (Synapse guided tour) now maps useTourPresentationPhase.ts (preview, entering, presented), states the preview_ms 3000 and transition_ms 550 pacing, the pulse halo drawn by TourSpotlight, the dwell formula in tourPacing.ts, and the useTourAnchors.ts re-centering when a sticky header covers a target. Source landed in d4b37eb, a5e9f50, f3d470d and cb1e8b7. This component has no native manifest; its version is the changelog slot.
+
 ## [2026.12.06.1439] - Keep the tour's spotlight on a control that sits under a sticky table header (#4048)
 Keep the tour's spotlight on a control that sits under a sticky table header (#4048)
 
