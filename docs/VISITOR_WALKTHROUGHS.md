@@ -1,0 +1,46 @@
+# Public demo walkthroughs
+
+The portal’s five doorways switch the product explanation and suggested first action together. **Open [product] demo** opens the workspace. Synapse also has **Start guided tour**. The site overview at `/overview/` is an application directory with an **Open** link for each product.
+
+## Synapse
+
+| Page | What it shows and why | First control and visible result |
+| --- | --- | --- |
+| Plexus | Project cards show who is working. Threads combines project status, operator messages, and system events. | Open the advisor’s agent profile to check context and identity. Return to Fleet, select the advisor, try **Skill** and **Whisper**, then come back to **All Systems**. Read the Project and Sender fields, expand a system notice, and filter to Threat Analysis. Read the arriving analysis, post the evidence handoff with optional advisor CC, verify task #3140, save a specification revision, and confirm the new entry in the ledger. Return to the analysis to finish. |
+| Fleet | Current agents and what they are doing. | Choose **working**, then open an agent card. Show the filtered roster, the agent’s current assignment, and context usage where available. |
+| Tasks | Task specifications, assignments, and work history. | Choose **threat-analysis** from the project selector and open task **#3140**. Point to its review state and task record. |
+| Advisor | The operator’s overview of fleet activity and items that need attention. | Choose **Earlier sessions**. Show a recorded recap and how it summarizes previous work. |
+| Roadmap | Milestones and decisions that explain project progress. | Use the project selector, then **Read decision**. Point to the decision record and the associated work. |
+| Agent performance | Throughput and review measures for comparing agents. | Open the **Leaderboard** help control. Explain the displayed ranking and how to read the columns. |
+| Requests & research | Work requests and research collected for a project. | Choose **research**. Show the view switch, project selector, and the result list or its empty state. |
+| Settings | Fleet preferences and automation controls. | Open **Message controls** and explain a setting. Leave the demo configuration intact. |
+| System | The services that make up the demo fleet and their health. | Open the **System** help control and point to the **Services** list and status labels it describes. |
+
+## Palimpsest
+
+| Page | What it shows and why | First control and visible result |
+| --- | --- | --- |
+| Usage | Token use and estimated cost over time. | Choose **Last week**, then **Open Daily breakdown** to inspect the selected date range. |
+| Quotas | Provider limits, usage against them, and reset information. | Open the **grok** quota card and explain how to read the available measurements. |
+| Archive | Searchable records of previous AI work sessions. | Select **anthropic** under **Conversations**, then open a session. Show the filtered results and session record. |
+| Pipeline | How session records are collected and indexed. | Open the **claude_code** source adapter to see its collection state. |
+| System | The health of the services that collect and index records. | Click **Show journal** on an alert to read the event history. |
+
+## MyelinDrite and Axon
+
+| Page | What it shows and why | First control and visible result |
+| --- | --- | --- |
+| MyelinDrite · Launch | How an agent is assigned to a project and configured for a provider. | Use **Choose a project**, **Choose an agent**, and **Choose a provider**, then **Preview launch**. Show the resulting launch plan. |
+| Axon · Operations | A record of file actions and their outcomes. | Click **Open** on an **Operation journal** row. Show the operation details and the related task where available. |
+
+## Telemetry
+
+| Page | What it shows and why | First control and visible result |
+| --- | --- | --- |
+| Overview | A quick look at the machine running the workloads. | Click **Open GPU** to move from the overview chart into GPU readings. |
+| CPU | Where processor work is concentrated. | Click **Open Utilization per core** to compare individual cores. |
+| GPU | GPU engine activity and memory use. | Click **Open VRAM history** to inspect how memory use changes over the capture. |
+| Thermals | Temperature and cooling readings. | Click **Open Sensor readings** to compare temperature sensors. |
+| Network | Traffic on active network interfaces. | Click **Open Ethernet** to inspect that interface’s traffic. |
+| Processes | Which programs are using CPU and memory. | Click **Open Top processes by CPU** to inspect the ranked process readings. |
+| Model lab | The model runners and models available on the machine. | Use **About ollama** to explain the runner’s status and its role. Then point to **On-disk models**. |
