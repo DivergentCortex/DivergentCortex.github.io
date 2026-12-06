@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1445] - Show bullets on the points list inside the portal depth view (#4042)
+Show bullets on the points list inside the portal depth view (#4042)
+
+The points an architecture or engineering item carries now read as a bulleted list inside its section, not as run-on lines, on the Synapse, MyelinDrite, Axon and Telemetry doorways.
+
 ## [2026.12.06.1444] - Add the engineering depth view to the portal doorways (#4042)
 Add the engineering depth view to the portal doorways (#4042)
 
