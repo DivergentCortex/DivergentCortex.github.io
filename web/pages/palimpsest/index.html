@@ -1,29 +1,4 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="data:,">
-    <style>html,body{background:#06060c}</style>
-    <title>Palimpsest | Divergent Cortex</title>
-    <script type="module">
-      try {
-        const response = await fetch('./dist/version.json', { cache: 'no-store' })
-        if (!response.ok) throw new Error('Palimpsest asset versions are unavailable')
-        const version = await response.json()
-        const style = document.createElement('link')
-        style.rel = 'stylesheet'
-        style.href = './dist/palimpsest.css?v=' + encodeURIComponent(version.css)
-        document.head.append(style)
-        await import('./dist/palimpsest.js?v=' + encodeURIComponent(version.js))
-      } catch (error) {
-        const root = document.getElementById('root')
-        if (root) root.textContent = 'Palimpsest could not load. Reload the page to try again.'
-        throw error
-      }
-    </script>
-  </head>
-  <body class="cortex-links-plain">
-    <!-- Foundation Loader skeleton markup (core/loading/Loader.tsx), shown until the page bundle mounts. --><div id="root"><div class="loader loader--skeleton" role="status" aria-label="Loading"><span class="loader__bar"></span><span class="loader__bar"></span><span class="loader__bar"></span></div></div>
-  </body>
-</html>
+<html lang="en"><meta charset="utf-8"><title>Divergent Cortex</title>
+<script>location.replace("../../../palimpsest/" + location.search + location.hash)</script>
+<a href="../../../palimpsest/">Open palimpsest</a></html>

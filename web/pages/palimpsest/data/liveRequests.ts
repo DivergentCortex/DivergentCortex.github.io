@@ -1,0 +1,189 @@
+import { LIVE_OPERATIONS_ROUTES, operationsRequest } from './useOperations'
+import { USAGE_RANGE_ROUTES, usageRangeRequest, type UsageRange, type UsageRangeRoute } from './usageRequests'
+
+export type AreaId = 'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'
+
+/** Route identifiers used by the board layouts and source dialogs. */
+export const ROUTE_IDS = [
+  'usage-summary',
+  'usage-daily-state',
+  'projects',
+  'usage-project-daily-by-scope',
+  'usage-calendar',
+  'usage-flow',
+  'usage-models',
+  'usage-model-prices',
+  'usage-daily-by-lane',
+  'usage-daily-by-lane-series',
+  'usage-cost-by-provider',
+  'usage-cost-by-provider-series',
+  'usage-day-models',
+  'usage-day-models-by-date',
+  'usage-daily',
+  'usage-burn',
+  'adapter-status',
+  'component-health',
+  'sweeps',
+  'agent-sessions',
+  'provider-usage-latest',
+  'claude-rate-limits-live',
+  'claude-context-sessions',
+  'claude-token-check-alerts',
+  'health',
+  'codex-rate-limits-live',
+  'claude-session-windows',
+  'collector-status',
+  'engine-runs',
+  'ingest-failures',
+  'ingest-file-state',
+  'corpus-cortex-sessions',
+  'corpus-coverage',
+  'block-composition',
+  'activity-by-agent',
+  'cap-forensics-daily',
+  'cap-forensics-weekly',
+  'cap-forensics-intervals',
+  'quota-capture-gaps',
+  'claude-usage-latest',
+  'claude-alerts',
+  'engine-commands',
+  'source-file-changes',
+  'source-keys',
+  'sweeps-summary',
+  'ingest-failures-summary',
+  'audit-session-agent-binding',
+  'audit-session-agent-binding-totals',
+  'audit-title-coverage',
+  'audit-subagent-metadata',
+] as const
+export type RouteId = typeof ROUTE_IDS[number]
+
+/** Provider reads needed by each board. */
+export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
+  usage: [
+    'health',
+    'usage-summary',
+    'usage-daily-state',
+    'usage-daily-by-lane',
+    'usage-daily-by-lane-series',
+    'usage-cost-by-provider',
+    'usage-cost-by-provider-series',
+    'usage-day-models',
+    'usage-day-models-by-date',
+    'projects',
+    'usage-project-daily-by-scope',
+    'usage-calendar',
+    'usage-flow',
+    'usage-models',
+    'usage-daily',
+    'block-composition',
+    'activity-by-agent',
+    'agent-sessions',
+    'claude-usage-latest',
+    'claude-alerts',
+    'claude-token-check-alerts',
+  ],
+  quotas: [
+    'health',
+    'usage-daily-state',
+    'provider-usage-latest',
+    'claude-rate-limits-live',
+    'codex-rate-limits-live',
+    'claude-session-windows',
+    'cap-forensics-daily',
+    'cap-forensics-weekly',
+    'cap-forensics-intervals',
+    'quota-capture-gaps',
+    'claude-usage-latest',
+    'claude-alerts',
+    'claude-token-check-alerts',
+  ],
+  archive: [
+    'health',
+    'usage-daily-state',
+    'corpus-cortex-sessions',
+    'corpus-coverage',
+    'claude-alerts',
+    'claude-token-check-alerts',
+  ],
+  pipeline: [
+    'health',
+    'usage-daily-state',
+    'adapter-status',
+    'collector-status',
+    'sweeps',
+    'engine-runs',
+    'engine-commands',
+    'ingest-failures',
+    'source-file-changes',
+    'source-keys',
+    'sweeps-summary',
+    'ingest-failures-summary',
+    'audit-session-agent-binding',
+    'audit-session-agent-binding-totals',
+    'audit-title-coverage',
+    'audit-subagent-metadata',
+    'claude-alerts',
+    'claude-token-check-alerts',
+  ],
+  system: [
+    'health',
+    'usage-daily-state',
+    'component-health',
+    'claude-alerts',
+    'claude-token-check-alerts',
+    'engine-runs',
+  ],
+}
+
+
+export const SNAPSHOT_REQUESTS = {
+  'agent-sessions': '/api/agent?view=sessions',
+  'provider-usage-latest': '/api/provider-usage/latest',
+  'claude-rate-limits-live': '/api/cli?view=rate-limits-live&source=claude',
+  'codex-rate-limits-live': '/api/cli?view=rate-limits-live&source=codex',
+  'claude-session-windows': '/api/cli?view=session-windows&source=claude',
+  'claude-context-sessions': '/api/cli?view=context-sessions&source=claude',
+  'cap-forensics-daily': '/api/forensics?view=cap-forensics-daily&limit=2000',
+  'cap-forensics-intervals': '/api/forensics?view=cap-forensics-intervals&limit=2000',
+  'quota-capture-gaps': '/api/forensics?view=quota-capture-gaps',
+  'corpus-cortex-sessions': '/api/corpus?view=cortex-sessions&limit=1000',
+  'corpus-coverage': '/api/corpus?view=coverage',
+  'usage-daily': '/api/usage?view=daily',
+} as const
+
+export type SnapshotRoute = keyof typeof SNAPSHOT_REQUESTS
+
+export function snapshotRequest(route: SnapshotRoute): string {
+  return `/upstream/palimpsest${SNAPSHOT_REQUESTS[route]}`
+}
+
+export const COMMON_REQUESTS = {
+  health: '/upstream/palimpsest/api/health',
+  'component-health': '/upstream/palimpsest/api/operations?view=component-health',
+  'usage-daily-state': '/upstream/palimpsest/api/usage?view=daily-state',
+  'claude-alerts': '/upstream/palimpsest/api/cli?view=alerts&source=claude',
+  'claude-token-check-alerts': '/upstream/palimpsest/api/forensics?view=token-check-alerts',
+  'claude-usage-latest': '/upstream/palimpsest/api/cli?view=usage-latest&source=claude',
+  'cap-forensics-weekly': '/upstream/palimpsest/api/forensics?view=cap-forensics-weekly',
+} as const
+
+export function formatRequestLine(route: string, project: string, range?: UsageRange): string | undefined {
+  if (USAGE_RANGE_ROUTES.includes(route as UsageRangeRoute)) {
+    return range?.from && range.to
+      ? usageRangeRequest(route as UsageRangeRoute, { ...range, project: project === 'all projects' ? undefined : project })
+      : undefined
+  }
+  if (route === 'activity-by-agent') {
+    const query = new URLSearchParams()
+    if (project !== 'all projects') query.set('project', project)
+    return `/upstream/palimpsest/api/agent/activity-by-agent?${query}`
+  }
+  if (route === 'block-composition' && range?.from && range.to) {
+    return `/upstream/palimpsest/api/forensics?${new URLSearchParams({ view: 'block-composition', from: range.from, to: range.to })}`
+  }
+  const operationsRoute = LIVE_OPERATIONS_ROUTES.find(candidate => candidate === route)
+  if (operationsRoute) return operationsRequest(operationsRoute)
+  if (Object.hasOwn(SNAPSHOT_REQUESTS, route)) return snapshotRequest(route as SnapshotRoute)
+  return COMMON_REQUESTS[route as keyof typeof COMMON_REQUESTS]
+}
