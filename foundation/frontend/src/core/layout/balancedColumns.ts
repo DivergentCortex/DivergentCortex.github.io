@@ -64,7 +64,6 @@ export function useBalancedColumns(deps: DependencyList) {
     observer.observe(container)
     update()
     return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 
   return { frame, grid, probe }

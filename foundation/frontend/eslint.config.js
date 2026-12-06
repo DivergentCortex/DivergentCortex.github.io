@@ -49,6 +49,7 @@ export default [{
         '^cortex-respond__recipient-(?:fields|actions)$',
         '^cortex-(?:lane(?:__(?:header|agents|agent|messages))?|lanes|row(?:__(?:main|chips|body))?|message-list__count|threads__foot|handoff__actions)$',
         '^cortex-tone--(?:quiet|violet|frost|sodium|ok|warning|critical)$',
+        '^cortex-(?:action-menu|agent-card|balanced-card-frame|balanced-card-grid|balanced-card-probe|breakdown|chart-observations|column-heading|data-card-chart|data-card-evidence-row|data-card-note|data-card-reading-row|data-card-stat|data-card-stats|fact-strip|fact-strip-frame|fact-strip-probe|identity-label|ink-text|limit-gauge|limit-gauges|list-detail|page|page-header|page-section|page-toolbar|panel|pick-list|pick-row|provider-name|provider-quota|record-block|section-header|selection-list|served-table|snapshot-stamp|state-mark|state-value|status-strip|unserved|value-state-label|workspace-frame)(?:__[a-z-]+|--[a-z-]+)?$',
         '^cv-(?:icon|status|provider|time|provider-badge)$',
       ],
     }],

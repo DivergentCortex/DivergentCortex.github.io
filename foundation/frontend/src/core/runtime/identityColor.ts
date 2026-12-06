@@ -5,10 +5,11 @@
 const projectTokens: Record<string, string> = {
   myelindrite: 'var(--cortex-project-myelindrite)',
   'cortex-axon': 'var(--cortex-project-cortex-axon)',
-  'sample-tracker': 'var(--cortex-project-sample-tracker)',
+  palimpsest: 'var(--cortex-project-palimpsest)',
   'cortex-toolbox': 'var(--cortex-project-cortex-toolbox)',
   'cortex-pg-mcp': 'var(--cortex-project-cortex-pg-mcp)',
-  'dowser-vscode': 'var(--cortex-project-dowser-vscode)',
+  'office-2026': 'var(--cortex-project-office-2026)',
+  'threat-analysis': 'var(--cortex-project-threat-analysis)',
 }
 const providerTokens: Record<string, string> = {
   'anthropic/claude': 'var(--cortex-seat-claude)',
