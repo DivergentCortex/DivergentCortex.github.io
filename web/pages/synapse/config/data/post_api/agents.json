@@ -163,7 +163,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               }
             ],
             "page": null,
@@ -238,7 +245,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               },
               {
                 "agent_id": "office-2026-powershell-7-expert-i1-gemini",
@@ -516,7 +530,14 @@
               "surface": "terminal",
               "running_version": null,
               "diverged_count": null,
-              "last_activity_tool": "record_task_work"
+              "last_activity_tool": "record_task_work",
+              "model": "GPT-6.1 Terra",
+              "codex_controls": {
+                "eligible": true,
+                "reason": "Terminal watched",
+                "reload_eligible": true,
+                "reload_reason": "Terminal watched"
+              }
             },
             {
               "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -560,7 +581,14 @@
               "surface": "terminal",
               "running_version": null,
               "diverged_count": null,
-              "last_activity_tool": "record_task_work"
+              "last_activity_tool": "record_task_work",
+              "model": "GPT-6.1 Terra",
+              "codex_controls": {
+                "eligible": true,
+                "reason": "Terminal watched",
+                "reload_eligible": true,
+                "reload_reason": "Terminal watched"
+              }
             },
             {
               "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -764,7 +792,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               },
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -808,7 +843,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               },
               {
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1012,7 +1054,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               },
               {
                 "agent_id": "office-2026-sccm-engineer-i1-codex",
@@ -1056,7 +1105,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               },
               {
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
@@ -1619,7 +1675,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               }
             ],
             "page": null,
@@ -1692,7 +1755,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               }
             ],
             "page": null,
@@ -1899,7 +1969,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               }
             ],
             "page": null,
@@ -1971,7 +2048,14 @@
                 "surface": "terminal",
                 "running_version": null,
                 "diverged_count": null,
-                "last_activity_tool": "record_task_work"
+                "last_activity_tool": "record_task_work",
+                "model": "GPT-6.1 Terra",
+                "codex_controls": {
+                  "eligible": true,
+                  "reason": "Terminal watched",
+                  "reload_eligible": true,
+                  "reload_reason": "Terminal watched"
+                }
               }
             ],
             "page": null,
@@ -3548,7 +3632,7 @@
                 "agent_id": "threat-analysis-security-engineer-i1-gemini",
                 "tasks_worked": 16,
                 "tasks_resolved": 12,
-                "tasks_reviewed": 11,
+                "tasks_reviewed": 12,
                 "work_submissions": 31,
                 "rework_submissions": 1,
                 "assigned_total_tokens_observed_sum": null,

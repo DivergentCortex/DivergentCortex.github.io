@@ -112,6 +112,15 @@ const allSeats = seatIDs.map(agent_id => {
     running_version: null,
     diverged_count: null,
     last_activity_tool: latestSynapseTool(agent_id),
+    ...(runtimeClient === 'codex' && {
+      model: observations[agent_id].model,
+      codex_controls: {
+        eligible: isOnline,
+        reason: isOnline ? 'Terminal watched' : 'Seat is offline',
+        reload_eligible: isOnline,
+        reload_reason: isOnline ? 'Terminal watched' : 'Seat is offline',
+      },
+    }),
   }
 })
 
