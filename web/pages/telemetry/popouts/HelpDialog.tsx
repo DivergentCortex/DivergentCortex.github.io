@@ -35,6 +35,7 @@ export function HelpDialog({ helpId, route, apiData, definitions, requestPath, o
   // A history card names its own read. A section whose help covers several reads has no one served row.
   const served = route ?? entry.route
   const sample = firstRow(apiData, served)
+  const showcase = Boolean(import.meta.env.VITE_SHOWCASE)
   const paths = [...new Set((route ? [route] : entry.reads ?? [entry.route]).flatMap(id => definitions[id as TelemetryRoute]?.paths ?? []))].map(requestPath)
   const definition = definitions[served as TelemetryRoute]
   const processRanking = definition && 'processMetric' in definition
@@ -46,15 +47,15 @@ export function HelpDialog({ helpId, route, apiData, definitions, requestPath, o
   return (
     <SourceDialog
       title={entry.route}
-      tag={paths.length && !apiData[served]?.error ? { label: 'Netdata live', tone: 'ok' } : { label: 'Provider unavailable', tone: 'warning' }}
+      tag={showcase && !apiData[served]?.error ? { label: 'Showcase snapshot', tone: 'frost' } : paths.length && !apiData[served]?.error ? { label: 'Netdata live', tone: 'ok' } : { label: 'Provider unavailable', tone: 'warning' }}
       shows={entry.shows}
-      read={processRanking ? entry.read : paths.length ? 'Live Netdata chart dimensions for this host.' : 'No verified live endpoint provides this reading.'}
-      request={paths.length ? paths.join(' · ') : undefined}
+      read={showcase ? 'Archived sample readings with machine and process identifiers replaced.' : processRanking ? entry.read : paths.length ? 'Live Netdata chart dimensions for this host.' : 'No verified live endpoint provides this reading.'}
+      request={showcase ? requestPath('') : paths.length ? paths.join(' · ') : undefined}
       sqlView={null}
       fields={fields}
       served={sample !== null}
       filters={entry.filters}
-      freshness={processRanking ? entry.freshness : paths.length ? 'Refetched while the board is open.' : 'Unavailable'}
+      freshness={showcase ? 'Fixed snapshot for the showcase.' : processRanking ? entry.freshness : paths.length ? 'Refetched while the board is open.' : 'Unavailable'}
       caveats={apiData[served]?.error ? [apiData[served]!.error!.message] : []}
       notReported={NOT_REPORTED}
       onClose={onClose}
