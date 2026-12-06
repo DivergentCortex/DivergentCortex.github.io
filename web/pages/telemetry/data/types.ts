@@ -1,4 +1,4 @@
-export type AreaId = 'overview' | 'cpu' | 'gpu' | 'disk' | 'thermals' | 'processes' | 'lab'
+export type AreaId = 'overview' | 'cpu' | 'gpu' | 'thermals' | 'network' | 'processes' | 'lab'
 
 /** One served record, keyed by the view's own column names. */
 export type Row = Record<string, unknown>
@@ -33,6 +33,7 @@ export interface ColumnSpec {
 export interface SeriesRow extends Row {
   unit: string
   sample_clocks: string[]
+  sample_timestamps?: number[]
   values: (number | null)[]
 }
 
@@ -68,6 +69,9 @@ export interface RowsSpec {
   tables?: readonly DetailTableSpec[]
   /** The history read to draw large. */
   trend?: string
+  trendFilter?: NonNullable<DetailTableSpec['filter']>
+  additionalTrends?: readonly { title: string; route: string }[]
+  relatedTrend?: { title: string; route: string }
   route?: string
   columns?: readonly ColumnSpec[]
   /** The served column that identifies a row of the route; a route that serves none keys its rows by position. */
