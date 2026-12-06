@@ -1,16 +1,20 @@
-/* Foundation agent card. Transparent, no border and no accent stripe: colour sits only on the provider name, the status icon and the served values. Selection reads as a faint inner glow. */
-.cortex-agent-card { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md); border-radius: var(--cortex-radius-md); background: color-mix(in srgb, var(--cortex-tile-top) 45%, transparent); }
+/* Foundation agent card. No border or accent stripe: colour sits only on the provider name, the status icon and the served values. Selection reads as a faint inner glow. */
+.cortex-agent-card { display: flex; align-items: flex-start; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md); border-radius: var(--cortex-radius-md); background: linear-gradient(160deg, var(--cortex-tile-top), var(--cortex-tile-bottom)); box-shadow: var(--cortex-control-depth); }
+.cortex-agent-card:hover { box-shadow: var(--cortex-control-depth-hover); }
 .cortex-agent-card[data-selected='true'] { background: color-mix(in srgb, var(--cortex-threshold-deep) 60%, transparent); box-shadow: inset 0 0 0 var(--cortex-hairline) color-mix(in srgb, var(--cortex-threshold-luminous) 45%, transparent); }
 .cortex-agent-card > .cortex-select-box { margin-top: var(--cortex-space-xs); }
-.cortex-agent-card__open { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-agent-card__open { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-sm); padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font: var(--cortex-text-label) var(--cortex-font-mono); }
 .cortex-agent-card__open:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-bloom); outline-offset: var(--cortex-stripe); }
 
 .cortex-agent-card__head { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-agent-card__name { min-width: 0; font-size: var(--cortex-text-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cortex-agent-card__name .cortex-provider-name { max-inline-size: 100%; }
+.cortex-agent-card__name .cortex-provider-name__text { overflow: hidden; text-overflow: ellipsis; }
 .cortex-agent-card__instance { flex: none; color: var(--cortex-steel); }
 .cortex-agent-card__state { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: var(--cortex-space-xs); color: var(--cortex-steel-bright); font-variant-numeric: tabular-nums; }
 
 .cortex-agent-card__identity { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); }
+.cortex-agent-card__identity:empty { display: none; }
 .cortex-agent-card__chip { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: 0 var(--cortex-space-xs); border-radius: var(--cortex-radius-sm); background: color-mix(in srgb, var(--cortex-void) 70%, transparent); color: var(--cortex-mist); }
 .cortex-agent-card__chip .cortex-overview__swatch { inline-size: 6px; block-size: 6px; }
 .cortex-agent-card__chip[data-role='platform'], .cortex-agent-card__chip[data-role='behavior'] { color: var(--cortex-threshold-bloom); }
@@ -18,25 +22,21 @@
 .cortex-agent-card__chip[data-role='advisor'] { color: var(--cortex-far-sodium); }
 .cortex-agent-card__chip[data-role='security'] { color: var(--cortex-status-warning); }
 .cortex-agent-card__chip[data-role='quality'] { color: var(--cortex-status-ok); }
+.cortex-agent-card__provider { align-self: flex-start; max-inline-size: 100%; white-space: nowrap; }
+.cortex-agent-card__provider .cortex-provider-name__text { overflow: hidden; text-overflow: ellipsis; }
 
 .cortex-agent-card__task { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; color: var(--cortex-text-primary); }
-.cortex-agent-card__task-id { flex: none; font-size: var(--cortex-text-data); color: var(--cortex-text-primary); }
 .cortex-agent-card__chip[data-task-status='in_progress'], .cortex-agent-card__chip[data-task-status='claimed'] { color: var(--cortex-status-ok); }
 .cortex-agent-card__chip[data-task-status='rework'] { color: var(--cortex-status-warning); }
 
-/* Terminal and Tools: icon, name, the served samples, then the served label and age in their band. Rows line up across cards through the shared columns. */
-.cortex-agent-card__signals { display: flex; flex-direction: column; gap: 2px; }
-.cortex-agent-card__signal { display: grid; grid-template-columns: 13px 4.5em minmax(0, 1fr) auto; align-items: center; gap: var(--cortex-space-xs); color: var(--cortex-steel-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The icon identifies the signal and the strip shows its recent samples. */
+.cortex-agent-card__signals { display: flex; flex-direction: column; gap: var(--cortex-stripe); }
+.cortex-agent-card__signal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cortex-space-xs); }
 .cortex-agent-card__signal-icon { color: var(--cortex-steel); }
-.cortex-agent-card__signal-name { color: var(--cortex-steel); }
-.cortex-agent-card__signal-value { justify-self: end; }
 
 .cortex-agent-card__unmonitored { color: var(--cortex-steel-bright); }
-.cortex-agent-card__tokens { flex: none; color: var(--cortex-steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* A missing value is a short dashed mark: a gap the eye reads at once, with its name for assistive tech. */
 .cortex-agent-card__empty { display: inline-block; inline-size: var(--cortex-space-lg); block-size: 0; border-top: var(--cortex-hairline) dashed var(--cortex-steel); vertical-align: middle; }
 
-.cortex-agent-card__context { display: flex; padding-top: 2px; font-size: var(--cortex-text-data); align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cortex-agent-card__context .cortex-meter { flex: 1; min-width: 0; }
-.cortex-agent-card__context-label { flex: none; color: var(--cortex-steel); }
+.cortex-agent-card__context { display: grid; grid-template-columns: auto minmax(var(--cortex-space-lg), 1fr) auto; padding-block-start: var(--cortex-space-xs); font-size: var(--cortex-text-data); align-items: center; gap: var(--cortex-space-sm); color: var(--cortex-steel-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }

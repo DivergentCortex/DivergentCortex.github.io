@@ -9,9 +9,5 @@
   font-size: var(--cortex-text-body);
   overflow-wrap: anywhere;
 }
-
-/* Moved from Synapse's unserved.css. */
-/* A named unserved read wraps its route inside the well instead of widening its card. */
 .cortex-unserved { justify-content: flex-start; white-space: normal; overflow-wrap: anywhere; text-align: start; }
-/* The disclosure kind leads the well in caps, so unserved, wrong scope and wrong meaning read apart at a glance. */
 .cortex-unserved__lead { font-weight: 600; letter-spacing: 0.04em; }

@@ -60,6 +60,8 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
   description?: string
   /** The full text shown on hover and focus. */
   tooltip?: string
+  /** A separate control next to the tile, such as a button for details. */
+  accessory?: ReactNode
   selected: boolean
   /** An image file, drawn as an img. */
   icon?: string
@@ -76,7 +78,7 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
 }
 
 /** A large pressable key: a mark, the name in full, a plain detail line, its purpose in a recessed well, and the full text on hover. */
-export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, selected, icon, artwork, mark: givenMark, accent: givenAccent, provider, project, style, ...props }: ChoiceTileProps) {
+export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, accessory, selected, icon, artwork, mark: givenMark, accent: givenAccent, provider, project, style, ...props }: ChoiceTileProps) {
   const providerKey = resolveProvider(provider)
   const mark = givenMark ?? (providerKey ? <ProviderIcon provider={providerKey} size={28} /> : undefined)
   const accent = givenAccent ?? (providerKey ? providerColor(providerKey) ?? undefined : project ? projectColor(project) : undefined)
@@ -99,5 +101,6 @@ export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, descriptio
       </span>
     </button>
   )
-  return tooltip ? <Tooltip text={tooltip}>{tile}</Tooltip> : tile
+  const choice = tooltip ? <Tooltip text={tooltip}>{tile}</Tooltip> : tile
+  return accessory ? <div className="cortex-choice-tile__with-action">{choice}{accessory}</div> : choice
 }

@@ -14,6 +14,14 @@
   color: var(--cortex-steel-bright); text-align: left; cursor: pointer; font: inherit;
 }
 .cortex-choice-tile[data-plain] { grid-template-columns: minmax(0, 1fr); padding-inline-start: var(--cortex-space-md); }
+.cortex-choice-tile__with-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--cortex-space-xs);
+  min-inline-size: 0;
+}
+.cortex-choice-tile__with-action > .cortex-choice-tile { align-self: stretch; align-items: center; }
 .cortex-choice-tile__icon, .cortex-choice-tile__mark { display: grid; place-items: center; width: var(--cortex-choice-mark, calc(var(--cortex-space-lg) + var(--cortex-space-sm))); aspect-ratio: 1; border-radius: var(--cortex-radius-sm); object-fit: cover; }
 .cortex-choice-tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; }
 .cortex-choice-tile__name { overflow-wrap: anywhere; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-body) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--choice-tile-ink, var(--cortex-text-primary)); }
@@ -48,6 +56,7 @@
 .cortex-terminal__bar { display: flex; align-items: center; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md); border-bottom: var(--cortex-hairline) solid var(--cortex-cold-slate); color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-terminal__bar > :last-child { margin-inline-start: auto; }
 .cortex-terminal__body { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: var(--cortex-stripe); min-height: var(--terminal-height, 22rem); padding: var(--cortex-space-md); font: var(--cortex-text-data) / var(--cortex-leading-data) var(--cortex-font-mono); color: var(--cortex-steel-bright); }
+.cortex-terminal__body[data-stream] { max-height: var(--terminal-height, 22rem); overflow-y: auto; justify-content: flex-start; }
 .cortex-terminal__line { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: var(--cortex-space-sm); overflow-wrap: anywhere; }
 .cortex-terminal__tag { color: var(--cortex-steel); }
 .cortex-terminal__line[data-tone='ok'] .cortex-terminal__tag { color: var(--cortex-status-ok); }
@@ -59,8 +68,8 @@
 .cortex-terminal__cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: var(--cortex-door-light-verdant); }
 
 /* Proposed Foundation addition (handoff): the uppercase mono field label DESIGN.md specifies (filter-label), for labelled control groups. */
-
-.cortex-section-label { display: flex; white-space: nowrap; align-items: center; gap: var(--cortex-space-sm); margin: 0; color: var(--cortex-text-primary); font: 500 var(--cortex-text-heading) / var(--cortex-leading-heading) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-section, 0.08em); text-transform: uppercase; }
+.cortex-field-label { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label); text-transform: uppercase; }
+.cortex-section-label { display: flex; white-space: nowrap; align-items: center; gap: var(--cortex-space-sm); margin: 0; color: var(--cortex-text-primary); font: var(--cortex-weight-medium) var(--cortex-text-heading) / var(--cortex-leading-heading) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-section); text-transform: uppercase; }
 .cortex-section-label::before { content: ''; flex: none; width: var(--cortex-stripe); height: 1em; background: var(--cortex-threshold-luminous); box-shadow: 0 0 var(--cortex-glow-compact) var(--cortex-glow-rest); }
 
 /* Proposed Foundation addition (handoff): a readiness list. Each step shows a mark, a name and its value; the mark carries state
@@ -96,8 +105,9 @@
 .cortex-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--cortex-space-sm); margin: 0; padding: 0; list-style: none; }
 .cortex-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--cortex-stripe) var(--cortex-space-sm); align-items: center; width: 100%; min-height: calc(var(--cortex-control-height) * 2); padding: var(--cortex-space-sm) var(--cortex-space-md); border: var(--cortex-hairline) solid var(--cortex-control-edge); border-radius: var(--cortex-radius-md); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel), var(--cortex-control-depth); color: var(--cortex-steel-bright); text-align: left; font: inherit; cursor: pointer; }
 .cortex-step__n { grid-row: span 3; display: grid; place-content: center; width: var(--cortex-space-lg); height: var(--cortex-space-lg); border-radius: var(--cortex-radius-pill); border: var(--cortex-hairline) solid var(--cortex-control-edge); font: var(--cortex-text-label) / 1 var(--cortex-font-mono); color: var(--cortex-steel); }
-.cortex-step__value { overflow-wrap: break-word; min-width: 0; font: var(--cortex-weight-regular) var(--cortex-text-heading) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-steel); }
-.cortex-step__meta { overflow-wrap: break-word; min-width: 0; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-step__label { color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label, 0.04em); text-transform: uppercase; }
+.cortex-step__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--cortex-weight-regular) var(--cortex-text-heading) / 1.25 var(--cortex-font-display); letter-spacing: 0.03em; color: var(--cortex-steel); }
+.cortex-step__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
 .cortex-step:hover:not(:disabled) { background: var(--cortex-surface-elevated); border-color: var(--cortex-steel); }
 .cortex-step[data-state='done'] .cortex-step__value { color: var(--cortex-text-primary); }
 .cortex-step[data-state='done'] .cortex-step__n { border-color: var(--cortex-status-ok); background: var(--cortex-status-ok-deep); color: var(--cortex-status-ok); }
@@ -124,9 +134,8 @@
 .cortex-terminal { display: flex; flex-direction: column; }
 .cortex-terminal__bar { flex: none; }
 .cortex-terminal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-/* Proposed (handoff): a stepper holds its steps on one row while they fit. Steps share the width equally and wrap to a second row
-   rather than scroll, so no step's label is cut off behind a scrollbar. */
-.cortex-readiness { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); grid-auto-flow: row; overflow-x: visible; }
+/* Proposed (handoff): a stepper holds its steps on one row. Steps share the width equally; the row scrolls sideways only when it truly cannot fit. */
+.cortex-readiness { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); overflow-x: auto; }
 .cortex-readiness__name { font-size: var(--cortex-text-data); line-height: 1.25; }
 
 .cortex-choice-tiles-scroll[data-density='compact'] { --tile-min: 8rem; }
