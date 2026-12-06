@@ -7,9 +7,22 @@ const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = pr
 const source = readFileSync(new URL(sourcePath, root), 'utf8')
 const output = pathToFileURL(resolve(destination) + '/')
 if (!source.includes('<title></title>')) throw new Error('Build entry HTML has no title placeholder.')
+if (!source.includes('<div id="root"></div>')) throw new Error('Build entry HTML has no root element.')
 
 const metadata = JSON.parse(readFileSync(new URL('web/config/showcase-metadata.json', root), 'utf8'))
+const { overview } = JSON.parse(readFileSync(new URL('web/pages/portal/showcase.json', root), 'utf8'))
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+/** The portal's overview as plain page text, so it is in the built HTML before any script runs; the app replaces it on load. */
+const overviewHtml = [
+  '<main>',
+  '<h1>Divergent Cortex</h1>',
+  `<p>${escape(overview.text)}</p>`,
+  '<ul>',
+  ...overview.pieces.map(piece => `<li><a href="${escape(piece.href)}">${escape(piece.title)}</a>: ${escape(piece.text)}</li>`),
+  '</ul>',
+  '</main>',
+].join('')
 
 for (const [route, { title, description }] of Object.entries(metadata.pages)) {
   const url = new URL(route, metadata.public_origin)
@@ -24,5 +37,6 @@ for (const [route, { title, description }] of Object.entries(metadata.pages)) {
     `<meta property="og:description" content="${escape(description)}">`,
     `<meta property="og:url" content="${escape(url.href)}">`,
   ]
-  writeFileSync(new URL('index.html', dir), source.replace('<title></title>', tags.join('\n    ')))
+  const page = source.replace('<title></title>', tags.join('\n    '))
+  writeFileSync(new URL('index.html', dir), route === '/' ? page.replace('<div id="root"></div>', `<div id="root">${overviewHtml}</div>`) : page)
 }
