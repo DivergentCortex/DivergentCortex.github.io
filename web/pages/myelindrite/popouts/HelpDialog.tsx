@@ -1,6 +1,6 @@
 import { SourceDialog, type SourceTone } from '@/core/components/SourceDialog'
 import { cardHelp, dialogText } from '../data/launcherData'
-import { useLauncherInventory, useSessionHistory, SESSION_HISTORY_REQUEST } from '../data/liveInventory'
+import { isShowcaseLauncher, useLauncherInventory, useSessionHistory, SESSION_HISTORY_REQUEST } from '../data/liveInventory'
 import type { SourceValue } from '@/core/components/SourceDialog'
 import type { CardId } from '../data/types'
 
@@ -17,17 +17,17 @@ export function HelpDialog({ card, onClose }: HelpDialogProps) {
   return (
     <SourceDialog
       title={entry.title}
-      tag={{ label: route ? 'Live provider' : 'Provider unavailable', tone: (route ? 'ok' : 'warning') as SourceTone }}
+      tag={{ label: isShowcaseLauncher ? 'Showcase data' : route ? 'Live provider' : 'Provider unavailable', tone: (isShowcaseLauncher || route ? 'ok' : 'warning') as SourceTone }}
       shows={entry.shows}
       read={entry.read}
-      request={route}
+      request={isShowcaseLauncher && card === 'history' ? 'MyelinDrite demo session fixture' : route}
       sqlView={null}
       fields={entry.fields.map(field => ({ ...field, value: row?.[field.name] }))}
       served={Boolean(row)}
       filters={entry.filters}
       formula={entry.formula}
       freshness={entry.freshness}
-      caveats={error ? [error, ...entry.caveats] : entry.caveats}
+      caveats={isShowcaseLauncher ? ['Project and seat identities are fictional. Launch and resume stop at a browser-local preview.'] : error ? [error, ...entry.caveats] : entry.caveats}
       notReported={dialogText.not_reported}
       onClose={onClose}
     />
