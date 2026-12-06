@@ -1,3 +1,5 @@
+import walkthrough from '../config/walkthrough.json'
+
 /** One thing the tour does for the visitor: the control it points at, and the action it performs there. */
 export interface TourStepPlan {
   target: HTMLElement
@@ -49,7 +51,7 @@ export function planTourStep(orientation: number | null, selector: string, hando
       return {
         target: field,
         run: () => {
-          Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set?.call(field, 'Please send a short summary of the current handoff.')
+          Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set?.call(field, walkthrough.whisper_note)
           field.dispatchEvent(new Event('input', { bubbles: true }))
         },
       }
@@ -76,7 +78,7 @@ export function planTourStep(orientation: number | null, selector: string, hando
     if (usable(found)) return press(found)
   }
   if (guide) {
-    for (const label of ['Next', 'Show Threads', 'Forward findings', 'Verify task #3140', 'Return to analysis', 'Finish tour']) {
+    for (const label of ['Next', ...Object.values(walkthrough.labels)]) {
       const found = button(label, guide)
       if (usable(found)) return press(found)
     }

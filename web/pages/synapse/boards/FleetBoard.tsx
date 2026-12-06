@@ -105,10 +105,10 @@ export interface AgentTokens {
   measured_sessions?: number | null
   measured_segments?: number | null
 }
-interface FleetBoardProps { projects: readonly ServedProject[]; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
+interface FleetBoardProps { onTourAction?: (action: string) => void; projects: readonly ServedProject[]; scope: FleetScope | null; initialAgent?: AgentRow | null; onClearScope: () => void; onOpenTask: (task: TaskRow) => void }
 
 
-export function FleetBoard({ projects, scope, initialAgent = null, onClearScope, onOpenTask }: FleetBoardProps) {
+export function FleetBoard({ projects, scope, initialAgent = null, onClearScope, onOpenTask, onTourAction }: FleetBoardProps) {
   const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
   const signedIn = !session.isError && session.data?.authenticated === true
   const worker = useLiveResponse<{ ok: boolean; worker_state: string }>('/api/synapse/settings/codex-compaction', 15000, signedIn)
@@ -117,7 +117,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
   const compactionUnavailable = worker.isError || (worker.data !== undefined && !compactionAvailable)
   const [agent, setAgent] = useState<AgentRow | null>(initialAgent)
   const [drilled, setDrilled] = useState(false)
-  function backToRoster() { setAgent(null); setDrilled(false) }
+  function backToRoster() { setAgent(null); setDrilled(false); onTourAction?.('roster') }
   useModalHistory(drilled && agent ? 1 : 0, backToRoster)
   const [filter, setFilter] = useState<FleetFilter>(scope?.activity ?? 'all')
   const [modelSearch, setModelSearch] = useState('')
@@ -157,6 +157,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     setSelected(allSelected ? new Map() : new Map(suppliedRows.map(item => [item.agent_id, item] as const)))
   }
   function toggle(item: AgentRow) {
+    if (!selected.has(item.agent_id)) onTourAction?.('select')
     setSelected(previous => {
       const next = new Map(previous)
       if (next.has(item.agent_id)) next.delete(item.agent_id)
@@ -165,6 +166,9 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     })
   }
   const selectedAgent = selectedRows.length === 1 ? selectedRows[0] : undefined
+  const reliefTargets = import.meta.env.VITE_SHOWCASE && filter !== 'offline'
+    ? selectedRows
+    : selectedAgent?.relief?.eligible ? [selectedAgent] : []
   if (agent) return <FleetAgentDetail agent={agent} onBack={backToRoster} onOpenTask={onOpenTask} />
   return <>
     <FleetToolbar filter={filter} onFilter={next => { setFilter(next); setSelected(new Map()) }} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused(previous => !previous)}
@@ -229,18 +233,18 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     {modelQuery && displayedView && displayedView.items.length > 0 && suppliedRows.length === 0 &&
       <RecessedWell tone="quiet" role="status">No agents match this model or effort.</RecessedWell>}
     {selectedRows.length > 0 && <div className="cortex-agent-actions" aria-label="Agent controls"><RecessedWell>{selectedRows.length} selected</RecessedWell>
-      {commandActions.map(([id, label]) => <Button key={id} variant="secondary" size="small"
-        disabled={(id === 'relieve' && !selectedAgent?.relief?.eligible) || (id === 'model' && (filter === 'offline' || modelTargets.length === 0))}
-        title={id === 'relieve' ? selectedAgent?.relief?.refused_reason ?? 'Select one eligible agent to relieve'
+      {commandActions.map(([id, label]) => <Button key={id} data-tour-fleet-command={id} variant="secondary" size="small"
+        disabled={(id === 'relieve' && reliefTargets.length === 0) || (id === 'model' && (filter === 'offline' || modelTargets.length === 0))}
+        title={id === 'relieve' ? reliefTargets.length ? 'Relieve selected agents' : selectedAgent?.relief?.refused_reason ?? 'Select an eligible agent to relieve'
           : id === 'model' ? 'Selected Codex sessions with watched terminals' : undefined}
-        onClick={() => { if (id === 'model') setModelSelection(modelTargets); setCommand(id) }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Map())}>Clear selection</Button>
+        onClick={() => { if (id === 'model') setModelSelection(modelTargets); setCommand(id); onTourAction?.(id) }}>{label}</Button>)}<Button variant="quiet" size="small" onClick={() => setSelected(new Map())}>Clear selection</Button>
     </div>}
-    {command === 'relieve' && selectedAgent && <SeatReliefDialog agent={selectedAgent}
+    {command === 'relieve' && reliefTargets.length > 0 && <SeatReliefDialog agent={reliefTargets[0]} agents={reliefTargets}
       onClose={() => setCommand(null)} onRelieved={() => { setSelected(new Map()); setCommand(null) }} />}
     {command === 'whisper' && <DirectMessageDialog title="Whisper"
       destination={selectedRows.map(item => `${item.display_name ?? item.agent_id} (${seatModelLabel(signals.models.get(item.agent_id))})`).join(', ')}
-      onSend={whisper} onClose={() => setCommand(null)} />}
+      onSend={whisper} onClose={() => { setCommand(null); onTourAction?.('whisper-close') }} />}
     {command === 'model' && <CodexModelDialog agents={modelSelection} onClose={() => setCommand(null)} />}
-    {(command === 'skill' || command === 'mcp') && <FleetCommandDialog key={command} action={command} agents={selectedRows} models={signals.models} onClose={() => setCommand(null)} />}
+    {(command === 'skill' || command === 'mcp') && <FleetCommandDialog key={command} action={command} agents={selectedRows} models={signals.models} onClose={() => { setCommand(null); if (command === 'skill') onTourAction?.('skill-close') }} />}
   </>
 }

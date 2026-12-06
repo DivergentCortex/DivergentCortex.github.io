@@ -1,0 +1,36 @@
+.synapse-command-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--cortex-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.synapse-command-targets li {
+  display: grid;
+  gap: var(--cortex-space-xs);
+  padding: var(--cortex-space-sm);
+  border-inline-start: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  border-radius: var(--cortex-radius-sm);
+  background: var(--cortex-surface-elevated);
+}
+
+.synapse-reconnect-status {
+  display: flex;
+  align-items: center;
+  gap: var(--cortex-space-sm);
+  padding: var(--cortex-space-md);
+  color: var(--cortex-status-ok);
+  border-inline-start: var(--cortex-stripe) solid currentColor;
+  background: var(--cortex-surface-elevated);
+}
+
+.synapse-reconnect-status[data-failed] { color: var(--cortex-status-warning); }
+.synapse-reconnect-status:has(.synapse-reconnect-spinner) { color: var(--cortex-data-frost); }
+.synapse-reconnect-spinner { animation: synapse-reconnect-spin 1s linear infinite; }
+@keyframes synapse-reconnect-spin { to { rotate: 1turn; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .synapse-reconnect-spinner { animation: none; }
+}

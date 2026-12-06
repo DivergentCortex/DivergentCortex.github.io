@@ -6,7 +6,7 @@ const OPENING = walkthrough.orientation.length - 2 +
 const POSTED = OPENING + (walkthrough.steps.length - 1)
 
 /** Every step the tour can show, in the order it shows them. */
-export const TOUR_STEP_COUNT = POSTED + 4
+export const TOUR_STEP_COUNT = POSTED + 4 + walkthrough.stories.length
 
 export interface TourPlace {
   orientation: number | null
@@ -17,12 +17,15 @@ export interface TourPlace {
   reviewingTask: boolean
   taskVerified: boolean
   analysisFinish: boolean
+  /** Which of the stories after the threat investigation is showing; null before them. */
+  storyStop: number | null
 }
 
 /** Where the visitor is in the tour, counted from one. */
 export function tourStepNumber(place: TourPlace): number {
   const contexts = walkthrough.context_readings.length
   const identities = walkthrough.identity_readings.length
+  if (place.storyStop !== null) return POSTED + 4 + 1 + place.storyStop
   if (place.reviewingTask) return POSTED + (place.taskVerified ? 3 : 2)
   if (place.orientation !== null) {
     const { orientation, profileReading } = place

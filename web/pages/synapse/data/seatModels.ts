@@ -39,5 +39,5 @@ export function seatModel(seat: SeatIdentity, pane: PaneModelReading): SeatModel
 }
 
 export function seatModelLabel(reading?: SeatModel): string {
-  return reading ? `${reading.model} · ${reading.effort ?? 'effort not reported'}` : 'Model not reported'
+  return reading ? [reading.model, reading.effort].filter(Boolean).join(' · ') : 'Model not reported'
 }
