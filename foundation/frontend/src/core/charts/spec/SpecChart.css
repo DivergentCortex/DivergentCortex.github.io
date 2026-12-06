@@ -1,4 +1,0 @@
-.cortex-spec-chart { inline-size: 100%; min-inline-size: 0; }
-.cortex-spec-chart[data-size='fill'] { block-size: var(--cortex-spec-chart-height, 100%); }
-.cortex-spec-chart[data-size='hero'] { flex: none; block-size: var(--cortex-spec-chart-height, var(--cortex-chart-hero-height)); }
-.cortex-spec-chart[data-size='modal'] { flex: none; block-size: var(--cortex-spec-chart-height, var(--cortex-chart-modal-height)); }
