@@ -1,0 +1,33 @@
+{
+  "route": "/api/dispatch/fleet",
+  "capture": {
+    "run": "synapse-demo",
+    "api": "/api/synapse",
+    "illustrative": true
+  },
+  "views": {
+    "fleet": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "gates": {
+          "review": {
+            "enabled": true,
+            "set_at": null,
+            "set_by": null
+          },
+          "sync": {
+            "enabled": true,
+            "set_at": null,
+            "set_by": null
+          },
+          "documentation": {
+            "enabled": false,
+            "set_at": null,
+            "set_by": null
+          }
+        }
+      }
+    }
+  }
+}

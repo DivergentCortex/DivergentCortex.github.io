@@ -1,4 +1,0 @@
-{
-  "endpoint": "/api/client-log",
-  "context": "telemetry.page"
-}

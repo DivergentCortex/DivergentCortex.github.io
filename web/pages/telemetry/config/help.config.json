@@ -39,8 +39,8 @@
   "gpu": {
     "route": "gpu",
     "sql_view": "telemetry.v_gpu",
-    "shows": "The GPU's engines, clocks, power, temperature and PCIe link, from NVML.",
-    "read": "The dials are served percentages. Power is drawn against the card's limit. Expand for their values, temperature, clocks, power draw and the PCIe link.",
+    "shows": "Utilization, clocks, thermal readings and device-specific readings from the selected GPU’s Netdata charts.",
+    "read": "Use the device selector to switch between the GPU charts found in the Netdata inventory.",
     "fields": {
       "gpu_model": "the card",
       "sm_util_percent": "streaming multiprocessor utilisation",
@@ -123,7 +123,6 @@
   },
   "history": {
     "route": "history",
-    "request": "/api/telemetry/history?metric={metric}&window=15m",
     "reads": [
       "history_vram_mb",
       "history_gpu_temp_c",
@@ -138,8 +137,8 @@
       "history_gpu_decoder_percent"
     ],
     "sql_view": "telemetry.v_history",
-    "shows": "One metric over the last 15 minutes, one point every 30 seconds.",
-    "read": "Hover a point for its value. Expand for the newest value in its served band and every point.",
+    "shows": "The Netdata chart dimensions in the selected Telemetry period.",
+    "read": "Hover a point for its value. Open the chart for the larger history view.",
     "fields": {
       "metric": "the metric drawn",
       "unit": "its unit",
@@ -148,15 +147,15 @@
       "latest_value": "the newest value",
       "latest_value_state": "the band the view serves for this value: good, warning or critical"
     },
-    "filters": "window 15m",
+    "filters": "Uses the shared Telemetry time range.",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
   },
   "sensors": {
     "route": "sensors",
     "sql_view": "telemetry.v_sensors",
-    "shows": "Every temperature sensor the collector reads, hottest first.",
-    "read": "Each chip is one sensor in its served band.",
+    "shows": "Temperature sensors discovered in Netdata’s inventory.",
+    "read": "Read each sensor by its reported label and device group.",
     "fields": {
       "sensor_label": "sensor name",
       "sensor_group": "what it sits on",
@@ -167,11 +166,24 @@
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
   },
+  "sensor_voltages": {
+    "route": "sensor_voltages",
+    "sql_view": null,
+    "shows": "Voltage channels discovered in Netdata’s sensor inventory.",
+    "read": "Each reading is in volts and uses the collector’s channel label.",
+    "fields": {
+      "sensor_label": "Label reported by Netdata",
+      "voltage_v": "Voltage in volts"
+    },
+    "filters": "Netdata sensor voltage context.",
+    "freshness": "Refreshed while Thermals is open.",
+    "caveats": []
+  },
   "fans": {
     "route": "fans",
     "sql_view": "telemetry.v_fans",
-    "shows": "Every fan and the pump, with speed and duty.",
-    "read": "Speed is RPM; duty is the share of full speed the controller asks for.",
+    "shows": "Live fan and pump speeds in RPM, plus fan duty where Netdata reports it.",
+    "read": "RPM measures rotation speed. Duty is the controller's reported setting as a percentage.",
     "fields": {
       "fan_label": "fan name",
       "rpm": "speed",
@@ -198,19 +210,16 @@
   },
   "top_cpu": {
     "route": "top_cpu",
-    "sql_view": "telemetry.v_processes",
-    "shows": "The busiest processes by CPU.",
-    "read": "CPU above 100% means the process uses more than one thread.",
+    "sql_view": null,
+    "shows": "The ten processes with the highest current CPU usage.",
+    "read": "100% is the capacity of one logical CPU. A process can use more than 100%.",
     "fields": {
-      "pid": "process id (example values here)",
-      "process_name": "process",
-      "cpu_percent": "CPU in use",
-      "mem_percent": "share of memory",
-      "gpu_mb": "VRAM held, when any",
-      "cpu_value_state": "the band the view serves for this value: good, warning or critical"
+      "PID": "Process ID",
+      "Cmd": "Process name",
+      "CPU": "CPU usage as a percentage of one logical CPU"
     },
-    "filters": "sort cpu, limit 12",
-    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "filters": "Highest CPU first, up to ten processes.",
+    "freshness": "Netdata's processes function is fetched every five seconds while this board is visible.",
     "caveats": []
   },
   "gpu_processes": {
@@ -230,17 +239,16 @@
   },
   "top_rss": {
     "route": "memory_processes",
-    "sql_view": "telemetry.v_processes",
-    "shows": "The processes with the most resident memory.",
-    "read": "The bar is relative to the largest process.",
+    "sql_view": null,
+    "shows": "The ten processes with the most resident RAM.",
+    "read": "Resident set size includes shared pages. Read each bar as physical memory mapped into that process.",
     "fields": {
-      "process_name": "process",
-      "rss_mb": "resident memory",
-      "rss_relative_percent": "RSS over the largest, from the view",
-      "rss_value_state": "the band the view serves for this value: good, warning or critical"
+      "PID": "Process ID",
+      "Cmd": "Process name",
+      "Resident": "Resident set size in MiB"
     },
-    "filters": "sort rss, limit 5",
-    "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "filters": "Highest resident memory first, up to ten processes.",
+    "freshness": "Netdata's processes function is fetched every five seconds while this board is visible.",
     "caveats": []
   },
   "runtimes": {
@@ -305,8 +313,8 @@
   "disk": {
     "route": "disk",
     "sql_view": "telemetry.v_disk",
-    "shows": "Disk capacity and current read/write throughput.",
-    "read": "The dial is used over total. The mini trend below is read and write throughput over the last 15 minutes; expand the full card for both lines together.",
+    "shows": "Read and write throughput for the discovered disk, preferring an NVMe device.",
+    "read": "The expanded chart shows read and write throughput over the selected period.",
     "fields": {
       "disk_label": "the mount drawn",
       "disk_total_gb": "disk capacity",
@@ -323,8 +331,8 @@
   "network": {
     "route": "network",
     "sql_view": "telemetry.v_network",
-    "shows": "The primary network interface's link and current throughput.",
-    "read": "The dials are download and upload as a share of link speed. The mini trend below is download and upload over the last 15 minutes; expand the full card for both lines together.",
+    "shows": "Primary interface throughput, with aggregate physical traffic and individual interface readings in the drilldown.",
+    "read": "The history follows the selected period. Use the interface tab for the current rates on each discovered interface.",
     "fields": {
       "interface_label": "the interface drawn",
       "link_speed_mbps": "the interface's link speed",
@@ -335,6 +343,72 @@
     },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
+    "caveats": []
+  },
+  "network_interfaces": {
+    "route": "network_interfaces",
+    "reads": ["network_interfaces", "history_network_aggregate", "history_network_interface", "history_network_interface_drops", "history_network_interface_errors"],
+    "sql_view": null,
+    "shows": "Aggregate and interface throughput, operational state, drops and errors reported by Netdata.",
+    "read": "Active cards show interfaces with a throughput sample of at least 1 kb/s. Open a card for its readings and history. Link state and traffic activity are separate measurements.",
+    "fields": {
+      "interface_label": "Interface name from the Netdata chart family.",
+      "operational_state": "Current state from the interface operational-state chart.",
+      "rx_mbps": "Current received throughput in megabits per second.",
+      "tx_mbps": "Current sent throughput in megabits per second."
+    },
+    "filters": "The selected time range determines interface activity and history.",
+    "freshness": "Read from Netdata while Network is open.",
+    "caveats": ["The aggregate follows Netdata's system.net coverage. Localhost remains visible when Netdata does not report loopback throughput.", "IPv4 and IPv6 route labels report the kernel's route to representative public addresses."]
+  },
+  "zeek_bandwidth": {
+    "shows": "Measured IP bytes by destination for completed Zeek flows, plus a separate rate chart for sampled open flows.",
+    "read": "Upload and download are relative to the workstation. Destination totals rank completed flows by sent plus received bytes. The rate chart uses differences between consecutive snapshots.",
+    "fields": {
+      "destination": "Peer IP address",
+      "sent_bytes": "Bytes sent from a workstation address across counted completed flows",
+      "received_bytes": "Bytes received by a workstation address across counted completed flows",
+      "rate_series": "Open-flow counter deltas divided by the time between samples, grouped by the later sample"
+    },
+    "filters": "External uses globally routable peers outside the host's directly connected subnets. LAN uses peers in those subnets. A completed flow must fit wholly within the selected range.",
+    "freshness": "Visage refreshes every 30 seconds. Open-flow rates cover up to five minutes of Zeek snapshots.",
+    "caveats": [
+      "Physical capture counts VPN traffic at the outer endpoint and does not report destinations hidden inside an encrypted tunnel.",
+      "Zeek flow records do not identify applications. These bytes are unattributed.",
+      "Long-running and boundary-crossing flows are excluded from completed totals. Open-flow samples are counted separately and may miss short transfers.",
+      "Host addresses and connected routes come from the current kernel inventory."
+    ]
+  },
+  "network_sockets": {
+    "shows": "Live TCP and peer-connected UDP sockets grouped by the application name reported by Linux.",
+    "read": "Open an application to see each PID and connection. Connection counts show socket ownership. They do not measure traffic volume.",
+    "fields": {
+      "application": "Process name reported by iproute2",
+      "connection_count": "Peer-connected sockets belonging to this application",
+      "pid": "Kernel process ID",
+      "protocol": "TCP or UDP",
+      "state": "State reported by Linux",
+      "local": "Local IP address and port",
+      "remote": "Peer IP address and port",
+      "unattributed": "Peer-connected sockets for which Visage cannot see an owner"
+    },
+    "filters": "Includes loopback. Excludes listeners, closed sockets and UDP sockets without a fixed peer.",
+    "freshness": "The current socket snapshot refreshes every five seconds while Network is open. The history selector applies to the charts above.",
+    "caveats": [
+      "Process visibility is limited to the network namespace and permissions of the Visage API service.",
+      "A shared socket can appear under each visible owner. Short-lived connections may close between snapshots.",
+      "Netdata supplies no process-attributed traffic rates or historical byte totals on this host."
+    ]
+  },
+  "network_tcp": {
+    "route": "history_network_tcp_connections",
+    "reads": ["history_network_tcp_connections", "history_network_tcp_errors", "history_network_tcp_handshakes"],
+    "sql_view": null,
+    "shows": "Netdata TCP socket counts, packet errors, retransmissions, failed attempts and resets.",
+    "read": "These are host counters. Individual connections and application protocol events require Zeek records.",
+    "fields": {},
+    "filters": "Selected time range.",
+    "freshness": "Read from Netdata while Network is open.",
     "caveats": []
   },
   "gpu_spec": {

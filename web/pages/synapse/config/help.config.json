@@ -1,38 +1,18 @@
 {
   "efficiency": {
     "button": "What do these figures mean?",
-    "warning": "Example rates are not verified against the provider formula. Do not use them to judge performance.",
-    "meaning": "Each row shows example figures for resolved tasks. These are sample data, not live results.",
-    "rate": "The provider calculates its no-rework rate as tasks with a recorded pass and no recorded rework divided by tasks with a recorded pass, multiplied by 100 and rounded to one decimal. The sample rates do not match that definition.",
-    "pass": "Recorded pass counts resolved tasks with at least one recorded PASS. It does not mean all other tasks were never reviewed.",
-    "clean": "No rework counts resolved tasks with a recorded PASS and no recorded REWORK verdict.",
-    "reviews": "Reviews per task is the average number of entries into review for resolved tasks. Rework per task is the average number of recorded REWORK verdicts.",
-    "times": "Created and claimed times are averages to resolution. Claimed time includes any idle time.",
-    "missing": "Total pass and failed review verdicts, the time range, and freshness are not reported in these examples.",
-    "source": "Provider definition: task efficiency summary view. This showcase uses configured examples; the provider route is not connected.",
-    "warning_label": "Example rates need verification",
-    "example_label": "First example: no rework / recorded pass / displayed rate",
-    "summary_warning": "Example rates do not match the provider formula.",
-    "summary_source": "Sample values · not live",
-    "example_title": "Example row",
-    "example_result": "Displayed rate",
-    "rate_details": "How the rate works",
-    "metric_details": "Other measurements",
-    "source_details": "Source and limitations",
     "title": "Task efficiency",
-    "status": "captured sample",
-    "route": "GET /api/synapse/agents?view=performance&project_path=/srv/fleet/cortex-plugins/myelindrite",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=performance&project_path=<project_path>",
     "sql_view": "public.v_agent_performance",
     "shows": "The agent performance response supplies every figure and the first-pass rate. A dash means the response did not report the figure. The page calculates nothing.",
-    "read": "Captured agent performance, not a live reading.",
-    "filters": "One row per agent_persona, project_path and model_provider. This capture is narrowed to project_path /srv/fleet/cortex-plugins/myelindrite.",
+    "read": "Live Synapse response.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "first_pass_rate_pct = round(100.0 * first_pass_tasks / NULLIF(reviewed_completed_tasks, 0), 1)\navg_review_iterations = round(review_rounds_total / NULLIF(reviewed_completed_tasks, 0), 2)\navg_completion_seconds = round(completion_seconds_total / NULLIF(completion_timed_tasks, 0))::bigint\navg_completion_time = fn_humanize_seconds(avg_completion_seconds)\nobserved_runtime = fn_humanize_seconds(observed_seconds)",
-    "freshness": "Captured 2026-11-21.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "first_pass_rate_pct is not reported when no reviewed task exists.",
-      "review_rounds_total, completion_seconds_total and completion_timed_tasks are the operands behind avg_review_iterations and avg_completion_seconds; the view does not return them, so their values cannot be shown. Provider gap.",
-      "project_name and project_color are values carried with this capture, not columns the performance view computes.",
-      "The served values are the first row of this capture, shown as an example."
+      "review_rounds_total, completion_seconds_total and completion_timed_tasks are the operands behind avg_review_iterations and avg_completion_seconds; the view does not return them, so their values cannot be shown. Provider gap."
     ],
     "fields": [
       {
@@ -45,11 +25,11 @@
       },
       {
         "name": "project_name",
-        "meaning": "The project display name carried with this capture."
+        "meaning": "The project display name carried with the provider response."
       },
       {
         "name": "project_color",
-        "meaning": "The project color token carried with this capture."
+        "meaning": "The project color token carried with the provider response."
       },
       {
         "name": "model_provider",
@@ -119,18 +99,15 @@
   },
   "fleet_detail_overview": {
     "title": "Fleet agent detail",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "One online seat: who it is, whether it is live, what it is doing, and which provider and project it serves.",
-    "read": "Check whether the seat is live, working or needing attention, and which provider and project it serves.",
-    "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items, looked up by agent_id. Online seats only.",
+    "read": "Check whether the seat is live, working or needing attention, and which provider and project it serves. The running model and effort come from the latest matching terminal reading.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Reported directly by read_roster from the agents table, surface resolver and v_advisor_reachability; no client calculation.",
-    "freshness": "Captured in run {run}.",
-    "caveats": [
-      "Offline seats are absent because the capture ran with only_online=true; GET /api/synapse/agents?view=roster&only_online=false is not captured."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "agent_id",
@@ -168,15 +145,14 @@
   },
   "fleet_detail_identity": {
     "title": "Identity",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "Who the seat is: its model provider, role, terminal surface and whether the advisor can reach it.",
     "read": "Confirm provider identity, fleet role and whether the seat can receive advisor traffic.",
-    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Reported directly by read_roster and v_advisor_reachability; no client calculation.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -203,18 +179,15 @@
   },
   "fleet_detail_liveness": {
     "title": "Liveness",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true | GET /api/synapse/agents?view=readiness&agent_id=<agent_id>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false | GET /upstream/synapse/api/synapse/agents?view=readiness&agent_id=<agent_id>",
     "sql_view": "agents (roster) + check_agent_readiness (readiness)",
     "shows": "Whether the seat is connected, its lifecycle, when it was last seen and whether it can take tool calls.",
     "read": "Verify whether the seat's process binding is live and ready to accept tool calls.",
-    "filters": "Capture file config/data/post_api/agents.json, keys roster, readiness and readiness_by_project, looked up by agent_id.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Reported directly by the server; no client calculation or timezone conversion.",
-    "freshness": "Captured in run {run}.",
-    "caveats": [
-      "The capture reads readiness for one seed seat per project; other seats show UNSERVED."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "status",
@@ -234,7 +207,7 @@
       },
       {
         "name": "ready",
-        "meaning": "Boolean MCP initialization readiness when readiness was captured for this seat."
+        "meaning": "Boolean MCP initialization readiness when readiness was reported for this seat."
       },
       {
         "name": "reason",
@@ -248,15 +221,14 @@
   },
   "fleet_detail_work": {
     "title": "Current work",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
     "sql_view": "agents + seat_relief",
     "shows": "What the seat is doing now, why it needs attention, and which tasks it holds.",
     "read": "See what the seat is actively doing or why terminal observation is unavailable.",
-    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Reported directly by list_agents_page and seat_relief.relief_summary; no client calculation.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "activity_reason.task_id is the task the activity note names; relief.task_ids are the tasks the seat holds. They are shown separately."
     ],
@@ -285,15 +257,14 @@
   },
   "fleet_detail_version": {
     "title": "Version",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
     "sql_view": "agents",
     "shows": "The release the seat is running, its seat key, instance number and divergence count.",
     "read": "Spot seats running an older release version or with non-zero diverged_count.",
-    "filters": "Capture file config/data/post_api/agents.json, the seat's roster row.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Reported directly from the agents record; no client calculation.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -316,17 +287,15 @@
   },
   "fleet_detail_tokens": {
     "title": "Observed work and tokens",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=tokens&agent_id=<agent_id>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=tokens&agent_id=<agent_id>",
     "sql_view": "public.v_agent_token_performance",
     "shows": "The tasks this seat worked, resolved and had reviewed, and the tokens Palimpsest has bound to it.",
     "read": "Review token consumption and task throughput attributed to this specific seat.",
-    "filters": "Capture file config/data/post_api/agents.json, keys tokens and tokens_by_project, looked up by agent_id.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Aggregated in SQL view public.v_agent_token_performance over agent_token_intervals and task work records; no client arithmetic.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "The capture reads tokens for one seed seat per project; other seats show UNSERVED.",
       "assigned_total_tokens_observed_sum and assigned_output_tokens_observed_sum are null when Palimpsest has not yet bound token intervals to this seat."
     ],
     "fields": [
@@ -366,17 +335,16 @@
   },
   "fleet_detail_tasks": {
     "title": "Owned tasks",
-    "status": "unserved in capture",
+    "status": "live Synapse",
     "tone": "warning",
-    "route": "GET /api/synapse/tasks?view=list&project_path=<project_path>&owner_id=<agent_id>",
+    "route": "GET /upstream/synapse/api/synapse/tasks?view=list&project_path=<project_path>&owner_id=<agent_id>",
     "sql_view": "fn_task_list_read",
     "shows": "The tasks this seat owns. This is ownership, not a history of what the seat executed.",
     "read": "Inspect the tasks assigned to this seat, filtered by the server.",
-    "filters": "Capture file config/data/post_api/tasks.json. The per-owner list read is not captured.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Server-filtered task list keyed by project_path and owner_id; the page does not filter task lists.",
-    "freshness": "Not captured.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "UNSERVED in capture: config/data/post_api/tasks.json does not hold the list read with both project_path and owner_id.",
       "The route serves total, not available."
     ],
     "fields": [
@@ -396,39 +364,36 @@
   },
   "advisor_overview": {
     "title": "Advisor",
-    "status": "unserved in capture",
-    "tone": "warning",
-    "route": "GET /api/synapse/advisor?view=agents",
+    "status": "Synapse API",
+    "tone": "frost",
+    "route": "GET /upstream/synapse/api/synapse/advisor?view=agents",
     "sql_view": "agents (role advisor, online) + v_advisor_reachability",
-    "shows": "The advisor is one role that serves every project. A message to it goes to every live advisor seat.",
-    "read": "The header names the role once. The seats card lists who currently holds it, when a read supplies them.",
-    "filters": "No advisor read is captured in config/data/post_api.",
+    "shows": "One advisory office for the fleet. Synapse identifies the current reachable advisor for direct messages.",
+    "read": "Open Message advisor to contact the current advisor. The Conversation card keeps history across advisor changes and projects.",
+    "filters": "Fleet-wide.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "Advisor reads need an operator session, so the capture run does not request them."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "agents",
         "meaning": "The live advisor seats the read returns."
       }
-    ]
+    ],
+    "foot": "Sign in to Synapse to open the fleet's Advisor office."
   },
   "advisor_seats": {
     "title": "Live advisor seats",
-    "status": "unserved in capture",
-    "tone": "warning",
-    "route": "GET /api/synapse/advisor?view=agents",
+    "status": "Synapse API",
+    "tone": "frost",
+    "route": "GET /upstream/synapse/api/synapse/advisor?view=agents",
     "sql_view": "agents (role advisor, online) + v_advisor_reachability",
-    "shows": "Every seat that currently holds the advisor role.",
-    "read": "All listed seats receive a message sent to the advisor.",
-    "filters": "With no project_path the server lists live advisors across every project. Not captured.",
+    "shows": "Advisor seats Synapse currently reports as online, across all projects.",
+    "read": "Reachable means Synapse can route a message to that seat. The served example shows the current advisor when available, or one of the other seats on the card.",
+    "filters": "Fleet-wide. Synapse filters to online seats with the advisor role.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "The read needs an operator session."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "agent_id",
@@ -454,100 +419,69 @@
         "name": "routing_suppressed",
         "meaning": "Whether the operator has stopped routing to the seat."
       }
-    ]
+    ],
+    "foot": "The source request requires a signed-in Synapse operator."
   },
   "advisor_conversation": {
-    "title": "Conversation",
-    "status": "unserved in capture",
-    "tone": "warning",
-    "route": "GET /api/synapse/advisor?view=conversation",
+    "title": "Fleet conversation",
+    "status": "Synapse API",
+    "tone": "frost",
+    "route": "GET /upstream/synapse/api/synapse/advisor?view=conversation",
     "sql_view": "inbox_messages",
-    "shows": "Messages between you and the advisor, and the box for a new message.",
-    "read": "The send button prepares a showcase message and delivers nothing.",
-    "filters": "The served read is scoped to one project's advisors. No global read exists, and none is captured. The topic choices come from the Watch topics capture and are not an advisor read.",
+    "shows": "Private conversation history between the dashboard operator and the fleet's advisors, including previous advisors.",
+    "read": "Choose Message advisor to write to the reachable advisor Synapse selected. The count compares messages loaded in the card with the total in Synapse.",
+    "filters": "Fleet-wide. Visage sends no project or agent filter for conversation history.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "The read needs an operator session.",
-      "Its history is keyed to a project, which does not match a global advisor."
-    ],
+    "freshness": "Read from Synapse while this view is open and refreshed after sending a message.",
+    "caveats": [],
     "fields": [
       {
-        "name": "message_id",
-        "meaning": "The message's identifier."
+        "name": "agent_id",
+        "meaning": "The advisor selected to receive your next message. Null means no advisor is currently reachable."
       },
       {
-        "name": "sender_id",
-        "meaning": "Who sent it."
-      },
-      {
-        "name": "recipient_id",
-        "meaning": "Who it was sent to."
-      },
-      {
-        "name": "body",
-        "meaning": "The message text."
-      },
-      {
-        "name": "kind",
-        "meaning": "The message kind."
-      },
-      {
-        "name": "created_at",
-        "meaning": "When it was sent."
+        "name": "total",
+        "meaning": "Total messages in the fleet conversation."
       }
-    ]
+    ],
+    "foot": "Conversation history requires operator sign-in. Sending also requires a reachable advisor."
   },
   "advisor_attention": {
-    "title": "Attention",
-    "status": "wrong semantics",
-    "route": "GET /api/synapse/advisor?view=attention&project_path=<project_path>",
+    "title": "Current advisor’s attention",
+    "status": "Synapse API",
+    "route": "GET /upstream/synapse/api/synapse/advisor?view=attention",
     "sql_view": "fn_advisor_attention_read",
     "shows": "Unacknowledged attention messages the advisor has raised to you.",
-    "read": "A global list would show everything waiting on you, whichever project raised it.",
-    "filters": "The served read requires one project_path. No global read exists, and none is captured.",
+    "read": "Review what the current advisor flagged for you. Earlier sessions lists items that remain unacknowledged from previous sessions.",
+    "filters": "The provider scopes attention to the current advisor's project. The conversation is fleet-wide.",
     "formula": "The SQL function splits messages into the active session and earlier ones.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "A single project's list does not answer for a global advisor."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
-        "name": "current",
-        "meaning": "Attention messages from the active session."
+        "name": "current_count",
+        "meaning": "Attention items returned for the active session."
       },
       {
-        "name": "earlier",
-        "meaning": "Attention messages from earlier sessions."
-      },
-      {
-        "name": "returned",
-        "meaning": "Messages in this response."
-      },
-      {
-        "name": "available",
-        "meaning": "Messages the server counted."
-      },
-      {
-        "name": "complete",
-        "meaning": "True when all of them are in this response."
+        "name": "earlier_count",
+        "meaning": "Attention items returned for earlier sessions."
       }
-    ]
+    ],
+    "tone": "frost",
+    "foot": "This queue follows the current advisor’s project."
   },
   "advisor_authority": {
     "title": "Authority",
-    "status": "unserved in capture",
-    "tone": "warning",
-    "route": "GET /api/synapse/advisor?view=capabilities&agent_id=<agent_id>",
+    "status": "Synapse API",
+    "tone": "frost",
+    "route": "GET /upstream/synapse/api/synapse/advisor?view=agents",
     "sql_view": null,
     "shows": "What an advisor seat is allowed to do.",
-    "read": "Authority is held per seat. This page shows it only as served and changes nothing.",
-    "filters": "One read per advisor seat. Not captured.",
+    "read": "Compare permissions by seat in the card. The served example names the capabilities for the current advisor when available, or one of the other seats on the card.",
+    "filters": "Fleet-wide seat list. Capabilities are reported individually for each seat.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "The read needs an operator session."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "agent_id",
@@ -557,23 +491,21 @@
         "name": "capabilities",
         "meaning": "The capabilities recorded for the seat."
       }
-    ]
+    ],
+    "foot": "The source request requires a signed-in Synapse operator."
   },
   "roadmap_overview": {
     "title": "Roadmap",
-    "status": "unserved in capture",
+    "status": "live Synapse",
     "tone": "warning",
-    "capture": "fleet",
-    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "Where each project stands: progress, milestones, blockers, next steps and recent decisions.",
-    "read": "Only the decisions are captured today. Each other panel names the read it waits for.",
-    "filters": "Decisions come from config/data/post_api/fleet.json, key decisions (run {run}). The roadmap view is not captured.",
+    "read": "Live Synapse response.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation on the page.",
-    "freshness": "Decisions captured in run {run}.",
-    "caveats": [
-      "The running service refuses view=roadmap with a 400, so no roadmap record is captured."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "stage",
@@ -591,14 +523,14 @@
   },
   "roadmap_facts": {
     "title": "Progress and approval",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "Resolved share, blocker count, tasks in review and whether approval is pending.",
     "read": "One project at a time, the counts exactly as the roadmap read serves them.",
-    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "The SQL view computes every count and share.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -617,40 +549,36 @@
         "name": "approval_required",
         "meaning": "Whether approval is pending."
       }
-    ],
-    "capture": "projects"
+    ]
   },
   "roadmap_milestones": {
     "title": "Milestones",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "Each named milestone and how many of its tasks are resolved.",
     "read": "The milestones the roadmap read serves for the chosen project; an empty list says it serves none.",
-    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "The SQL view groups tasks by milestone.",
-    "freshness": "Captured in run {run}.",
-    "caveats": [
-      "No milestone is captured."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "milestones",
         "meaning": "Milestone name with total_tasks, resolved_tasks and resolved_pct."
       }
-    ],
-    "capture": "projects"
+    ]
   },
   "roadmap_blocking": {
-    "title": "Blocking forward movement",
-    "status": "wrong semantics",
-    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "title": "Work in rework",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
-    "shows": "What stops a project from moving forward.",
-    "read": "The served list is rework tasks. A task in rework is being fixed and is not a blocker.",
+    "shows": "Tasks the selected project has in rework.",
+    "read": "Synapse serves the rework count and up to 10 task records.",
     "filters": "The view lists at most 10 rework tasks.",
     "formula": "blocker_count counts every task with status rework.",
-    "freshness": "Not captured.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "A read of real dependencies does not exist."
     ],
@@ -666,15 +594,15 @@
     ]
   },
   "roadmap_next": {
-    "title": "Next steps",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/projects?view=roadmap&project_path=<project_path>",
+    "title": "Current work",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=roadmap&project_path=<project_path>",
     "sql_view": "v_project_roadmap_summary",
     "shows": "The work in hand for each project.",
     "read": "The current_work rows the roadmap read serves for the chosen project.",
-    "filters": "Capture file config/data/post_api/projects.json, view roadmap: one read per captured project. Choose the project above the cards.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation on the page.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "There is no served assign action, so no assign control is shown."
     ],
@@ -683,20 +611,18 @@
         "name": "current_work",
         "meaning": "Tasks the view lists as current work."
       }
-    ],
-    "capture": "projects"
+    ]
   },
   "roadmap_decisions": {
     "title": "Recent decisions",
-    "status": "captured post_api",
-    "capture": "fleet",
-    "route": "GET /api/synapse/fleet?view=decisions&project_path=<project_path>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/fleet?view=decisions",
     "sql_view": null,
     "shows": "The latest recorded decisions of one project, with who recorded each and when.",
     "read": "Read decision opens the rationale, consequences and source message.",
-    "filters": "Capture file config/data/post_api/fleet.json, key decisions: one project's first page.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation. returned, available and complete are served.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "This is one page. complete=false means more decisions exist."
     ],
@@ -717,18 +643,18 @@
   },
   "fleet_overview": {
     "title": "Fleet",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=roster&project_path=<project_path>&only_online=true",
     "sql_view": "agents + v_advisor_reachability",
     "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
-    "read": "Each card is one seat. The top line is the agent and its instance, in its provider's colour and mark, then the status icon and the working or silent counter: how long since the terminal or a tool call last moved. Under it: project, role and provider. A seat holding a task shows the task number, its status and its review count. Terminal and Tools are the two signals Synapse watches: whether the tmux frame changed and whether the seat made a tool call, each with eight bars for the last two minutes and its served label and age. The last line is Context, the share of the context window in use, coloured by its served band, with tokens per minute beside it. A Not monitored seat is a desktop or VS Code (Marauder) seat that Synapse does not watch, so it shows identity only. Hover the status for the activity and any served note, Terminal and Tools for what they watch and the last tool.",
-    "filters": "Capture file config/data/post_api/agents.json, keys roster.items and roster_by_project.<project_path>.items. Online seats only.",
-    "formula": "Reported directly by the roster read; no client calculation.",
-    "freshness": "Captured in run {run}.",
+    "read": "Terminal and Tools show the signals and observation ages reported by the Synapse watcher. When the watcher has no tool signal, the card can show the last tool recorded in the roster. Model and effort show the values printed by the current terminal. Context shows used or remaining capacity, with the window and token count when supplied.",
+    "filters": "Scope and filters come from the current view.",
+    "formula": "The providers report activity, token counts and context percentages. The meter visualizes the share used.",
+    "freshness": "Terminal signals and pane readings refresh every five seconds while Fleet is open. Live session context refreshes every fifteen seconds.",
     "caveats": [
-      "Offline seats are absent because the capture ran with only_online=true.",
-      "Illustrative: name_project, name_agent, name_instance, name_provider, seat_kind, quiet_display, quiet_value_state, terminal_frame_samples, tool_call_samples, the terminal and tool signals on seats fleet.json does not cover, task_status, task_review_attempts, tokens_per_minute_display, tokens_total_display, context_used_percent, context_used_percent_display and context_used_percent_value_state are not served by the roster view yet; agents.json carries stand-ins listed under its illustrative key. The Terminal and Tools signals for four seats are copied from fleet.json frames."
+      "Terminal and tool watcher data come from Synapse fleet terminal-frames and terminal-inventory. Desktop or VS Code agents may have no watched terminal.",
+      "Model and effort come from Synapse fleet terminal-panes when the seat and session match and the reading is fresh. A terminal can report its model without reporting its reasoning effort.",
+      "Context sources are Synapse agents context for signed-in operators, Synapse fleet terminal-panes, and live, attributed Palimpsest context sessions. Native Codex lookups use the 100 newest session rows. A seat without a current reading shows an empty context value."
     ],
     "fields": [
       {
@@ -754,10 +680,6 @@
       {
         "name": "activity",
         "meaning": "Served activity state of the seat; it picks the status icon."
-      },
-      {
-        "name": "seat_kind",
-        "meaning": "monitored for seats Synapse watches; marauder for desktop and VS Code seats it does not, which show identity and Not monitored only."
       },
       {
         "name": "quiet_display",
@@ -788,28 +710,12 @@
         "meaning": "Time since the terminal frame last changed."
       },
       {
-        "name": "terminal_movement_value_state",
-        "meaning": "Band of the terminal signal."
-      },
-      {
-        "name": "terminal_frame_samples",
-        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when the frame changed."
-      },
-      {
         "name": "tool_activity_label",
         "meaning": "Tool signal from the tool-call watcher, with the same labels as Terminal."
       },
       {
         "name": "tool_activity_age_display",
         "meaning": "Time since the seat's last tool call."
-      },
-      {
-        "name": "tool_activity_value_state",
-        "meaning": "Band of the tool signal."
-      },
-      {
-        "name": "tool_call_samples",
-        "meaning": "Eight 15-second samples over the last two minutes, oldest first: 1 when a tool call was recorded."
       },
       {
         "name": "tool_last_name",
@@ -828,33 +734,31 @@
         "meaning": "Served task number and title, code and summary of what the seat is doing."
       },
       {
-        "name": "context_used_percent",
-        "meaning": "Share of the seat's context window in use, 0 to 100; it fills the Context bar."
+        "name": "percent_used / context_used_pct / used_percentage",
+        "meaning": "Context window in use, as returned by the source."
       },
       {
-        "name": "context_used_percent_display",
-        "meaning": "The same share as display text (62%)."
+        "name": "percent_remaining / context_left_pct / remaining_percentage",
+        "meaning": "Context remaining, used when the source reports remaining capacity."
       },
       {
-        "name": "context_used_percent_value_state",
-        "meaning": "Band of the context share (good, warning, critical); it colours the bar and the percent."
+        "name": "context_window_tokens / context_window / model_context_window / context_window_size",
+        "meaning": "Context capacity as returned by the source."
       }
     ]
   },
   "system_overview": {
     "title": "System",
-    "status": "captured post_api",
-    "capture": "fleet",
-    "route": "GET /api/synapse/fleet?view=services",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/fleet?view=services",
     "sql_view": "not reported",
-    "shows": "The Synapse services, their run state, transport and memory.",
-    "read": "One row per service, as the server sends them.",
-    "filters": "Capture file config/data/post_api/fleet.json, key services.services.",
+    "shows": "Synapse service status, Postgres connections, event bus saturation, and module divergence.",
+    "read": "Service rows come from fleet services. The facts above them come from the postgres, event-bus, and modules telemetry views.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation on the page.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "Service controls are not offered on this site.",
-      "GET /api/synapse/fleet?view=health answered 503 (projection not installed), so no health summary is captured."
+      "Service controls are not offered on this site."
     ],
     "fields": [
       {
@@ -871,19 +775,36 @@
       }
     ]
   },
+  "settings_codex_compaction": {
+    "title": "Automatic Codex compaction",
+    "status": "live Synapse",
+    "route": "GET /api/synapse/settings/codex-compaction",
+    "sql_view": null,
+    "shows": "The wake bridge worker's last heartbeat, verified compaction time and uncertain deliveries for current seat generations.",
+    "read": "The switch and threshold are operator settings. The status comes from the worker separately.",
+    "filters": "Fleet-wide. Uncertain deliveries are counted for current seat generations.",
+    "formula": "Synapse marks a heartbeat stale after 90 seconds. A completion requires a new terminal completion marker and a reduced context reading for the same seat generation.",
+    "freshness": "Refreshed while the operator settings are open.",
+    "caveats": ["Manual Compact queues the same worker. It waits for an idle prompt and refuses to duplicate a request that is being sent or remains uncertain."],
+    "fields": [
+      {"name": "worker_state", "meaning": "The last state reported by the worker, or stale or unknown when heartbeat evidence is missing."},
+      {"name": "checked_at", "meaning": "When the worker last reported its state."},
+      {"name": "last_completed_at", "meaning": "The most recent terminal reading that verified compaction completion."},
+      {"name": "uncertain_seats", "meaning": "Current seat generations with an unverified delivery."}
+    ]
+  },
   "settings_overview": {
     "title": "Settings",
-    "status": "captured post_api",
-    "capture": "projects",
-    "route": "GET /api/synapse/projects?view=auto-sync|auto-wait|review-dispatch|documentation-dispatch|quota-override&project_path=<project_path>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/projects?view=auto-sync|auto-wait|review-dispatch|documentation-dispatch|quota-override&project_path=<project_path>",
     "sql_view": "not reported",
-    "shows": "Each project's served switches: auto sync, auto wait, review dispatch, documentation dispatch and the review quota override.",
-    "read": "One row per project; each well is one served switch, on or off.",
-    "filters": "Capture file config/data/post_api/projects.json: each settings view holds one read per captured project.",
+    "shows": "Fleet-wide automation gates and the selected project's switches. Open Message controls to edit announcements, templates and notification settings. Open Operator configuration for other catalog settings.",
+    "read": "Fleet-wide gates come from GET /upstream/synapse/api/dispatch/fleet. Both dialogs read setting groups, effective values, and provenance from GET /api/synapse/settings/catalog, which uses the existing operator session. Each project well shows the switch from its own provider read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation on the page.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "Read only. Settings change in Synapse itself, not from this site."
+      "A signed-in operator can change fleet-wide gates, project automation switches and globally editable catalog entries. The project quota override shows its effective state."
     ],
     "fields": [
       {
@@ -910,18 +831,15 @@
   },
   "perf_overview": {
     "title": "Agent performance",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "How many output tokens each agent persona and provider spends to resolve a task, with its review and rework record.",
     "read": "Rows are ranked fewest output tokens per resolved task first, as the server sends them.",
-    "filters": "Capture file config/data/post_api/agents.json, key scoreboard.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Every figure is computed in the SQL view from Palimpsest token intervals and task work records.",
-    "freshness": "Captured in run {run}.",
-    "caveats": [
-      "The summary cards need the scoreboard summary read, which is not captured."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": [
       {
         "name": "board_rank",
@@ -931,14 +849,14 @@
   },
   "perf_card_resolved": {
     "title": "Tasks resolved, measured",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard-summary",
     "sql_view": "v_agent_scoreboard_summary",
     "shows": "Resolved tasks across the fleet that have measured token intervals.",
     "read": "Only measured work counts toward the board.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard-summary, the sampler's primary read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "The SQL view sums tasks_resolved over the board rows.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "fields": [
       {
         "name": "tasks_resolved",
@@ -949,54 +867,54 @@
         "meaning": "Measured tasks."
       }
     ],
-    "capture": "agents"
+    "caveats": []
   },
   "perf_card_output": {
     "title": "Output tokens per resolved task",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard-summary",
     "sql_view": "v_agent_scoreboard_summary",
     "shows": "The fleet's output tokens on tasks for each resolved task.",
     "read": "Lower means fewer tokens spent to finish a task.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard-summary, the sampler's primary read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "SUM(output_tokens_on_tasks) / SUM(tasks_resolved), rounded, in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "fields": [
       {
         "name": "output_tokens_per_resolved_task",
         "meaning": "Fleet output tokens per resolved task."
       }
     ],
-    "capture": "agents"
+    "caveats": []
   },
   "perf_card_no_task": {
     "title": "Output with no task",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard-summary",
     "sql_view": "v_agent_scoreboard_summary",
     "shows": "The share of fleet output tokens spent outside any task.",
     "read": "A high share means much work is not tied to a task.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard-summary, the sampler's primary read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "100 * no-task output / (task output + no-task output), rounded, in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "fields": [
       {
         "name": "no_task_output_pct",
         "meaning": "Share of output tokens with no task."
       }
     ],
-    "capture": "agents"
+    "caveats": []
   },
   "perf_card_agents": {
     "title": "Coding specialists ranked",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard-summary",
     "sql_view": "v_agent_scoreboard_summary",
     "shows": "How many coding specialists are ranked on the board.",
     "read": "Each ranked row is one agent persona and model provider.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard-summary, the sampler's primary read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "COUNT of board rows in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "The summary view serves agents_on_board, every persona and provider pair on the board, not a count of coding specialists."
     ],
@@ -1005,38 +923,36 @@
         "name": "agents_on_board",
         "meaning": "Rows on the board."
       }
-    ],
-    "capture": "agents"
+    ]
   },
   "perf_card_waiting": {
     "title": "Segments still measuring",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/agents?view=scoreboard-summary",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard-summary",
     "sql_view": "v_agent_scoreboard_summary",
     "shows": "Work segments whose token counts have not been measured yet.",
     "read": "They are not counted in any figure until measured.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard-summary, the sampler's primary read.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "COUNT of v_agent_token_segments_due.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "fields": [
       {
         "name": "segments_waiting",
         "meaning": "Segments waiting to be measured."
       }
     ],
-    "capture": "agents"
+    "caveats": []
   },
   "perf_leaderboard": {
     "title": "Leaderboard",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "One row per agent persona and model provider.",
     "read": "Read across a row: cost per resolved task first, then resolved, review pass, time held, no-task share and rework.",
-    "filters": "Capture file config/data/post_api/agents.json, view scoreboard, the sampler's primary read, in served order.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation on the page; returned, available and complete are served.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "Rows without measured token output are not on the board."
     ],
@@ -1057,15 +973,14 @@
   },
   "perf_col_agent": {
     "title": "Agent",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "The agent persona and the model provider it ran on.",
     "read": "The provider icon and colour identify the model family.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Grouped by persona and provider in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -1080,15 +995,14 @@
   },
   "perf_col_output": {
     "title": "Output tokens per resolved task",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "Output tokens spent on tasks for each resolved task. The bar compares it with the board's highest.",
     "read": "Shorter bars are cheaper.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "output_tokens_on_tasks / tasks_resolved, rounded; the bar width is output_per_task_pct_of_max, both from the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "Not reported when the row has no resolved task."
     ],
@@ -1105,15 +1019,14 @@
   },
   "perf_col_resolved": {
     "title": "Resolved",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "Resolved tasks out of the tasks measured for the row.",
     "read": "Shown as resolved of measured.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "Both counts come from the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -1128,15 +1041,14 @@
   },
   "perf_col_first_pass": {
     "title": "First-review pass",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "Share of reviewed tasks that passed their first review.",
     "read": "The colour is the served band. Shown with the number of tasks reviewed.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "100 * tasks_first_verdict_pass / tasks_reviewed, rounded, in the SQL view; the band comes from the view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "No band below the view's minimum number of reviewed tasks."
     ],
@@ -1157,15 +1069,14 @@
   },
   "perf_col_held": {
     "title": "Median time held",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "The middle active time spent on a resolved task.",
     "read": "Half the resolved tasks took less, half more.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "percentile_cont(0.5) of active work seconds over resolved tasks, in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -1176,15 +1087,14 @@
   },
   "perf_col_no_task": {
     "title": "No-task output",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "Share of the row's output tokens spent outside any task.",
     "read": "The colour is the served band.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "100 * output_tokens_no_task / all measured output, rounded, in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -1199,15 +1109,14 @@
   },
   "perf_col_rework": {
     "title": "Rework",
-    "status": "captured post_api",
-    "capture": "agents",
-    "route": "GET /api/synapse/agents?view=scoreboard",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/agents?view=scoreboard",
     "sql_view": "v_agent_scoreboard",
     "shows": "Rework submissions recorded on the row's measured tasks.",
     "read": "Each is one return to fix after review.",
-    "filters": "Capture key scoreboard.items.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "SUM of rework_submissions in the SQL view.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [],
     "fields": [
       {
@@ -1218,31 +1127,29 @@
   },
   "requests_overview": {
     "title": "Requests and research",
-    "status": "unserved in capture",
+    "status": "live Synapse",
     "tone": "warning",
-    "route": "GET /api/synapse/tasks?view=list&status=deferred and GET /api/synapse/research?view=search",
+    "route": "GET /upstream/synapse/api/synapse/tasks?view=list&status=deferred and GET /upstream/synapse/api/synapse/research?view=search",
     "sql_view": "v_task_board and v_research_current",
     "shows": "Two tabs: requests, which are deferred tasks, and research records.",
     "read": "Pick a tab, then open a row to read its record.",
-    "filters": "Not captured.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
-    "caveats": [
-      "Neither list is in the grouped capture, so no count or row is shown."
-    ],
+    "freshness": "Read from Synapse while this view is open.",
+    "caveats": [],
     "fields": []
   },
   "requests_list": {
     "title": "Requests",
-    "status": "unserved in capture",
+    "status": "live Synapse",
     "tone": "warning",
-    "route": "GET /api/synapse/tasks?view=list&status=deferred",
+    "route": "GET /upstream/synapse/api/synapse/tasks?view=list&project_path=<project_path>&status=deferred",
     "sql_view": "v_task_board",
     "shows": "Tasks that were deferred and wait for a decision.",
     "read": "Each row is one deferred task.",
-    "filters": "Status deferred. Not captured: the capture holds no deferred response.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation; total, returned and complete come from the server.",
-    "freshness": "Not captured.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "A missing response does not mean there are no deferred tasks."
     ],
@@ -1275,16 +1182,16 @@
   },
   "research_list": {
     "title": "Research records",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/research?view=search&project_path=<project_path>",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/research?view=search&project_path=<project_path>",
     "sql_view": "v_research_current",
     "shows": "Research records, newest first, independent of task review and status.",
-    "read": "Each row is one record as the search read serves it; view=detail is not captured, so a record does not open.",
-    "filters": "Capture file config/data/post_api/research.json, view search: one read per captured project. Choose the project at the top of the card.",
+    "read": "Live Synapse response.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation; returned, available and complete come from the server.",
-    "freshness": "Captured in run {run}.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "The read is per project; the pop-out is fleet-wide and no fleet-wide research read exists."
+      "Research reads require an operator session and use the selected project."
     ],
     "fields": [
       {
@@ -1319,22 +1226,21 @@
         "name": "complete",
         "meaning": "True when all of them are in this response."
       }
-    ],
-    "capture": "research"
+    ]
   },
   "fleet_detail_thread": {
     "title": "Recent thread activity",
-    "status": "unserved in capture",
+    "status": "live Synapse",
     "tone": "warning",
-    "route": "GET /api/synapse/thread?view=messages&sender_id=<agent_id>",
+    "route": "GET /upstream/synapse/api/synapse/thread?view=messages&sender_id=<agent_id>",
     "sql_view": "messages",
-    "shows": "Thread posts this seat sent or was sent. No grouped read serves both directions.",
-    "read": "An author-only list does not show what was sent to the seat, so the card stays unserved.",
-    "filters": "Capture file config/data/post_api/messages.json. No read of this seat's authored posts is captured.",
+    "shows": "Recent posts authored by the seat.",
+    "read": "Live Synapse response.",
+    "filters": "Scope and filters come from the current view.",
     "formula": "No calculation.",
-    "freshness": "Not captured.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
-      "UNSERVED: the grouped thread read filters by sender_id only; a read of both directions for one agent does not exist."
+      "This request filters by author. It contains no incoming messages."
     ],
     "fields": [
       {
@@ -1353,34 +1259,26 @@
   },
   "threads_overview": {
     "title": "Threads",
-    "status": "captured post_api",
-    "route": "GET /api/synapse/thread?view=messages[&project_path=<project_path>]; Respond's thread picker: ?view=topics",
+    "status": "live Synapse",
+    "route": "GET /upstream/synapse/api/synapse/thread?view=messages[&project_path=<project_path>]; Respond's thread picker: ?view=topics",
     "sql_view": null,
-    "shows": "The thread messages held in this capture, for all projects or the selected one.",
+    "shows": "Values returned by the Synapse provider for the selected scope.",
     "read": "Read a message, or use Respond on it. Respond and Steer prepare the message on this page; nothing is delivered.",
-    "filters": "Capture file config/messages.json. It holds the all-projects and per-project responses with filter all, newest first. Another filter, order or topic shows that no response is supplied for it.",
-    "formula": "No calculation. The counts below are the served values of the response on screen.",
-    "freshness": "Static capture: this page does not refresh. capture.run below is the sampler run that read it.",
+    "filters": "Synapse applies the project scope and response-request filter. Show system messages controls whether Plexus displays system senders from the loaded page.",
+    "formula": "The fields below describe Synapse’s response. When system rows are hidden, the toolbar shows how many rows are visible on this page.",
+    "freshness": "Read from Synapse while this view is open.",
     "caveats": [
       "The topics read carries no message id, so linking Respond to another thread is by topic.",
       "A missing value below reads not reported; it is not zero."
     ],
     "fields": [
       {
-        "name": "capture.run",
-        "meaning": "The sampler run stamp, in UTC as recorded."
-      },
-      {
-        "name": "capture.complete",
-        "meaning": "True when the whole capture run read everything it asked for."
-      },
-      {
         "name": "service_version",
         "meaning": "The service version the response on screen carried."
       },
       {
         "name": "returned",
-        "meaning": "Messages in the response on screen."
+        "meaning": "Messages returned by Synapse on this page, including system senders."
       },
       {
         "name": "available",

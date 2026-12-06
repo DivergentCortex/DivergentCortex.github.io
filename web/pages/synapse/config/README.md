@@ -1,0 +1,17 @@
+# Synapse showcase configuration
+
+The local showcase reads API-shaped JSON from `data/post_api/`. Each route file contains a `views` object. A view pairs its `query` with the matching `response`, including additional project or ID reads where present. The production Visage build uses the API.
+
+| File | Data |
+| --- | --- |
+| `data/post_api/projects.json` | Project registry, roadmap, and project settings |
+| `data/post_api/agents.json` | Fleet roster and agent reads |
+| `data/post_api/tasks.json` | Task lists, detail, ledger, accountability, and reviews |
+| `data/post_api/thread.json` | Messages, topics, and transcripts |
+| `data/post_api/fleet.json` | Fleet health, status, and decisions |
+| `data/post_api/advisor.json` | Advisor conversation and attention |
+| `data/post_api/sessions.json` | Demo session records |
+| `data/post_api/research.json` | Demo research brief |
+| `walkthrough.json` | Walkthrough steps, contextual hints, and playback interval |
+
+Edit the scenario in `captures/demo/tasks/` and `captures/demo/rows/`, then rebuild its served files before replacing the matching JSON. Demo messages and edits stay in the current tab and clear on reload.
