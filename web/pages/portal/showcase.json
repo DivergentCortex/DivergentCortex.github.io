@@ -190,6 +190,25 @@
           ]
         },
         {
+          "title": "Independent review: why there are two reviewers",
+          "text": "Every task in review goes to Huginn and Muninn, two reviewers with opposite philosophies who read the same change and never see each other's report.",
+          "points": [
+            "Huginn is the inventor. It hunts opportunity, simplification and stronger architecture, and asks what code should not exist at all.",
+            "Muninn is the skeptic. It hunts hidden flaws, failure modes and operational danger, and draws on transcripts, changelogs and recorded decisions as memory.",
+            "Two separate reports from two lenses surface what one reviewer's habits would miss. A gap between their verdicts is signal, and the advisor reads the split instead of averaging it.",
+            "Their names come from the two ravens of Norse myth, thought and memory."
+          ]
+        },
+        {
+          "title": "Behavioral improvement: Doctor and Mentor",
+          "text": "When an agent's behavior is the problem rather than its code, the repair goes to the behavioral pair, who work as collaborators and not as sequential gates.",
+          "points": [
+            "Doctor reads the record an agent left, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior.",
+            "Mentor checks that diagnosis against the work the agent should have left and what it left. Whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other.",
+            "The advisor sends behavioral cases to this pair rather than correcting the agent in place."
+          ]
+        },
+        {
           "title": "Advisor authority, cross-project routing, and Axon evidence",
           "text": "Human operators retain direct control across every registered project while delegating routine coordination to scoped advisors.",
           "points": [
@@ -227,12 +246,12 @@
         }
       ],
       "differs": "Conventional multi-agent tools rely on single-provider frameworks, ephemeral chat loops, or ticket boards where one model checks its own work. Synapse binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief.",
-      "status": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard. Current known limits in source: automatic Codex compaction defaults to off, records delivery without independently verifying completion, and leaves uncertain sends unretried; Claude auto-compaction does not detect an already-queued /compact in the pane; Claude interactive Stop and mid-turn text-probe hooks default to off and Codex and Gemini have no turn-end hook equivalent; chatter detector tracking state is in memory and resets on bridge restart; Connexon capability families are built while full provider-token measurements, live client activation, and legacy-surface retirement remain open; and doctrine edits do not yet store a separate last-editor column for coordinator updates.",
+      "status": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard. Current known limits in source: automatic Codex compaction defaults to off, records delivery without independently verifying completion, and leaves uncertain sends unretried; Claude auto-compaction does not detect an already-queued /compact in the pane; Claude interactive Stop and mid-turn text-probe hooks default to off and Codex and Gemini have no turn-end hook equivalent; chatter detector tracking state is in memory and resets on bridge restart; Connexon capability families are built while full provider-token measurements, live client activation, and legacy-surface retirement remain open; and doctrine edits do not yet store a separate last-editor column for coordinator updates. Design and planned work: a reviewer's identity is kept apart from the AI provider that runs it, so providers can be swapped without changing who the reviewer is. Randomizing which provider runs each reviewer is planned, not running, and so is the comparative evaluation of reviewers and of behavioral corrections across models. Both are engineering direction, with no results to report yet.",
       "explore": [
         {
-          "title": "Guided walkthrough (26 steps)",
+          "title": "Guided walkthrough (52 steps)",
           "href": "/synapse/?tour=1",
-          "text": "Follow DET-77031, live Fleet context readings, the Office 2026 pilot hold, and the Axon #3112 review split and handoff."
+          "text": "Follow one overnight scenario on a scenario clock from 17:02 to 07:15: the DET-77031 investigation, the Office 2026 pilot hold, the Axon #3112 review split and handoff, and the morning briefing."
         },
         {
           "title": "Plexus and live replay clock",
@@ -326,7 +345,16 @@
           "text": "MyelinDrite separates static authority metadata from behavioral instruction prose so dispatch is explicit and auditable.",
           "points": [
             "config/agents.json is the sole authoritative roster (65 registered definitions, 64 enabled across 21 authority roles including engineering, advisors, Huginn and Muninn reviewers, Doctor and Mentor behavioral specialists, documentation, infrastructure, research, exhibition, security, observability, quality, council, and platform).",
-            "config/projects.json maps 46 registered project workspaces and default contexts; filesystem files alone never authorize a specialist."
+            "config/projects.json maps 46 registered project workspaces and default contexts; filesystem files alone never authorize a specialist.",
+            "Advisors: the one standing System Advisor owns whether the fleet's work fits together. It dispatches and reassigns builders across projects, and sends behavioral problems to Doctor or Mentor rather than fixing them itself.",
+            "Maestros: each owns one platform or domain and decides whether a block or failure there is correct policy or a defect, such as the Axon, MyelinDrite, Palimpsest and testing maestros. Engineering for a platform stays with its maestro, while independent review stays with the Ravens.",
+            "Ravens: Huginn and Muninn are the review pair. Each reads the same change and writes a separate report, one hunting simplification and stronger design, the other hidden flaws and operational danger. The advisor reads both, and neither is a builder of the work it reviews.",
+            "Doctor and Mentor: the behavioral pair. They observe how agents actually behaved, reconstruct failures from the record, and write verified corrections to agent and skill definitions. Either may complete a repair, and each can consult the other.",
+            "Architects: backend, API, DevOps, PowerShell module and Python UI architects design the contract or structure first. Engineers then build against it, so a route contract written by the API designer is implemented by an API engineer.",
+            "Engineers: API, security, SCCM, TypeScript, Python, PowerShell and observability specialists build, change and debug code in their own domain, and take their design contracts from the architects and their reviews from the Ravens.",
+            "Researchers: Verity Vulture investigates a question across sources and reports with provenance and confidence. A separate research chain runs from library and native-primitive reports, through one binding platform decision, to implementation research and a build task graph.",
+            "Scenographers: UI specialists for visual composition, layout, tokens and accessibility, working from the project's design system and approved references.",
+            "Horologists: React specialists for hooks, state, live data and burst stability. A scenographer and a horologist can each carry a whole frontend task, with visual composition or React behavior as the emphasis."
           ]
         },
         {
