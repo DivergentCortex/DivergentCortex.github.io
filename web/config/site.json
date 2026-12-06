@@ -21,6 +21,7 @@
     ]
   },
   "areas": [
+    { "id": "axon", "display_name": "Axon", "route_namespace": "/axon" },
     {
       "id": "palimpsest",
       "display_name": "Palimpsest",

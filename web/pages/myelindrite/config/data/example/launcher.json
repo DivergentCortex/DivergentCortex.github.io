@@ -1,0 +1,55 @@
+{
+  "providers": [
+    {
+      "provider_name": "claude",
+      "provider_vendor": "Anthropic",
+      "effort_supported": true,
+      "models": ["claude-opus-5-5", "claude-sonnet-5-5"],
+      "advisor_default_model": "claude-opus-5-5",
+      "agent_default_model": "claude-sonnet-5-5"
+    },
+    {
+      "provider_name": "codex",
+      "provider_vendor": "OpenAI",
+      "effort_supported": true,
+      "models": ["gpt-6.1-terra", "gpt-6.2-sol"],
+      "advisor_default_model": "gpt-6.2-sol",
+      "agent_default_model": "gpt-6.1-terra"
+    },
+    {
+      "provider_name": "gemini",
+      "provider_vendor": "Google",
+      "effort_supported": false,
+      "models": ["gemini"],
+      "advisor_default_model": "gemini",
+      "agent_default_model": "gemini"
+    },
+    {
+      "provider_name": "grok",
+      "provider_vendor": "xAI",
+      "effort_supported": false,
+      "models": ["grok"],
+      "advisor_default_model": "grok",
+      "agent_default_model": "grok"
+    }
+  ],
+  "effort_levels": ["low", "medium", "high"],
+  "default_effort": "medium",
+  "execution_modes": ["Auto", "Headless"],
+  "preview": {
+    "title": "Demo launch complete",
+    "terminal_mode": "Browser preview",
+    "log_name": "Demo launch log",
+    "stages": [
+      { "stage_name": "Selection validated", "stage_value": "Project, seats and provider are set" },
+      { "stage_name": "Launch plan prepared", "stage_value": "Instructions and launch options composed" },
+      { "stage_name": "Demo receipt", "stage_value": "Preview complete. No agent process was started." }
+    ],
+    "instructions": [
+      { "part_name": "Project brief", "text": "Read the selected project's handoff and confirm its scope before accepting work." },
+      { "part_name": "Seat instructions", "text": "Take the next assigned task. Record what changed, the validation result and any remaining risk." },
+      { "part_name": "Fleet handoff", "text": "Keep the advisor informed of decisions, blockers and completed work." }
+    ],
+    "warning_bytes": 40960
+  }
+}
