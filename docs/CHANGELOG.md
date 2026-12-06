@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1465] - Rebuild pages-release showcase bundle and refresh .github/pages-public.sha256 manifest
+Rebuild pages-release showcase bundle and refresh .github/pages-public.sha256 manifest
+
+Rebuilt the static showcase artifact under pages-release/ from current main (including #4053 walkthrough, #4059 portal Synapse copy, and cleaned Foundation tokens and help text), scrubbed private labels via ops/scrub-pages-candidate.py, archived the superseded pages-release/ snapshot, and regenerated .github/pages-public.sha256 across all 84 files.
+
 ## [2026.12.06.1464] - Archive superseded Nov 29 internal audit checklists and clean remaining en dashes in docs/DESIGN.md
 Archive superseded Nov 29 internal audit checklists and clean remaining en dashes in docs/DESIGN.md
 
