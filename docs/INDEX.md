@@ -89,6 +89,28 @@ Paths in the Callers column are under `web/pages/synapse/src/`. Showcase actions
 | [`controls/CapturedHealth.tsx`](../web/pages/synapse/src/controls/CapturedHealth.tsx) | Captured fleet-health pill, not rendered by the page | No importer |
 | [`tests/slices.test.ts`](../web/pages/synapse/tests/slices.test.ts) | Checks `capturedSlice` against the base capture files | Node test runner |
 
+## Synapse guided tour
+
+The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). The Walkthrough button in the Watch tray, or a `tour` query parameter, opens the intro dialog; its Start button plays the tour automatically and its manual button leaves each click to the visitor. The tour layer is page-local and changes no Foundation component. Paths are under `web/pages/synapse/`. [`config/walkthrough.json`](../web/pages/synapse/config/walkthrough.json) holds the intro, every step's copy, the context and identity readings, the terminal example and the `pacing` values (typing, reading, pointer and retry milliseconds).
+
+| File | What it does | Callers |
+|---|---|---|
+| `controls/WalkthroughCallout.tsx` | Composes one step: spotlight, step panel with the what-it-is and why-it-matters lines, tour controls and terminal pop-out | `SynapseWorkspace.tsx` |
+| `controls/ShowcaseWalkthrough.tsx` | Earlier step card with Previous, Play, Next and Exit tour; its stylesheet is still imported by `SynapseWorkspace.tsx` | No importer |
+| `controls/TourSpotlight.tsx` | Dims the page except the highlighted controls, rings each in its reading colour and draws the pointer on the control about to be clicked | `controls/WalkthroughCallout.tsx` |
+| `controls/TourTransport.tsx` | Always-visible Back, Play or Pause, advance, Slower and Faster (0.5x to 2x in 0.25 steps) and Exit | `controls/WalkthroughCallout.tsx` |
+| `controls/TourTerminal.tsx` | Kitty-style terminal pop-out for the Context step, from `terminal_example` | `controls/WalkthroughCallout.tsx` |
+| `controls/GuideText.tsx` | Types step text out character by character; reduced-motion and screen-reader readers get it whole | `controls/WalkthroughCallout.tsx` |
+| `controls/useTourAnchors.ts` | Finds the real target controls, marks them, and measures their boxes and the dialog offset | `controls/WalkthroughCallout.tsx` |
+| `controls/useTourAutoplay.ts` | Autoplay: waits out typing plus reading dwell, rests the pointer, performs the real action, repeats; a trusted click or key press outside the playback controls pauses; pauses after 12 failed looks for a control | `SynapseWorkspace.tsx` |
+| `controls/tourPlayback.ts` | `planTourStep`: picks the control to press or text to enter for the current step | `controls/useTourAutoplay.ts` |
+| `controls/tourPacing.ts` | Typing, dwell (bounded by the configured minimum and maximum), pointer and retry durations, divided by the playback speed | `controls/useTourAutoplay.ts`, `controls/GuideText.tsx`, `controls/WalkthroughCallout.tsx` |
+| `controls/tourCopy.ts` | Chooses the words a step shows: introduction, opened state or result | `controls/WalkthroughCallout.tsx` |
+| `controls/tourOutline.ts` | `TOUR_STEP_COUNT` and `tourStepNumber`, the visitor's position counted from one | `SynapseWorkspace.tsx` |
+| `controls/tourPlacement.ts` | Chooses the side of the target where the step panel fits and the edge the controls use | `controls/WalkthroughCallout.tsx` |
+| `controls/tourTypes.ts` | `TourCue`, `TourLegendEntry`, `TerminalExample` and `TourRect` types | The other `controls/tour*` files |
+| `controls/*.css` | `ShowcaseWalkthrough`, `WalkthroughCallout`, `TourSpotlight`, `TourTransport` and `GuideText` styles | The matching components |
+
 ## Area configuration
 
 - [Palimpsest](../web/pages/palimpsest/config/README.md): screens, sources, routes and captured samples.
