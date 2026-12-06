@@ -18,6 +18,7 @@
   "stories": [
     {
       "clock": "17:02",
+      "rows": ["17:02"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41092']",
       "title": "Back to the start of the evening: a specialist is launched",
@@ -27,6 +28,7 @@
     },
     {
       "clock": "17:10",
+      "rows": ["17:10"],
       "selector": "[data-walkthrough-target='message-41095']",
       "title": "The operator briefs the advisor",
       "before": "At 17:10 the operator gave the advisor its first directive and then left until morning: service desk ticket SD-4412, malware blocked on WS-FIN-014 and the machine contained. Take it, confirm containment, and sweep the VLAN.",
@@ -35,6 +37,7 @@
     },
     {
       "clock": "17:18",
+      "rows": ["17:16", "17:18"],
       "selector": "[data-walkthrough-target='message-41116']",
       "title": "The evening dispatch is confirmed",
       "before": "The advisor confirmed that all three directives were routed across three projects: threat-analysis, office-2026 and axon.",
@@ -43,6 +46,7 @@
     },
     {
       "clock": "17:22",
+      "rows": ["17:22"],
       "selector": "[data-walkthrough-target='message-41122']",
       "title": "Holding a rollout (Office 2026)",
       "before": "The advisor put the Office 2026 pilot, task #3126, on hold while the threat investigation runs.",
@@ -51,6 +55,7 @@
     },
     {
       "clock": "17:44",
+      "rows": ["17:44"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41142']",
       "title": "The advisor splits an investigation",
@@ -60,6 +65,7 @@
     },
     {
       "clock": "17:46",
+      "rows": ["17:46"],
       "selector": "[data-walkthrough-target='message-41145']",
       "title": "A provider limit holds a launch",
       "before": "Synapse held a launch request because both Gemini seats were already in use.",
@@ -68,6 +74,7 @@
     },
     {
       "clock": "18:04",
+      "rows": ["18:04"],
       "selector": "[data-walkthrough-target='message-41160']",
       "title": "Two teams share one fact",
       "before": "The Office 2026 engineer matched the pilot machine list against the investigation's network range, and the advisor passed the result to the security seat.",
@@ -76,6 +83,7 @@
     },
     {
       "clock": "19:06",
+      "rows": ["19:03", "19:06"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41190']",
       "title": "A duplicate ticket is merged",
@@ -85,6 +93,7 @@
     },
     {
       "clock": "19:14",
+      "rows": ["19:14"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41201']",
       "title": "New evidence points at email",
@@ -94,6 +103,7 @@
     },
     {
       "clock": "19:30",
+      "rows": ["19:30"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41212']",
       "title": "The first sweep results",
@@ -103,6 +113,7 @@
     },
     {
       "clock": "20:29",
+      "rows": ["20:29"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41243']",
       "title": "The advisor challenges the evidence",
@@ -112,6 +123,7 @@
     },
     {
       "clock": "21:04",
+      "rows": ["21:04"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41262']",
       "title": "The advisor decides against waking a laptop",
@@ -121,6 +133,7 @@
     },
     {
       "clock": "22:15",
+      "rows": ["22:15"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41309']",
       "title": "The advisor asks for more evidence",
@@ -130,6 +143,7 @@
     },
     {
       "clock": "23:25",
+      "rows": ["23:25"],
       "project": "/srv/fleet/it-ops/office-2026",
       "selector": "[data-walkthrough-target='message-41337']",
       "title": "One specialist warns another",
@@ -139,14 +153,16 @@
     },
     {
       "clock": "23:52",
+      "rows": ["23:52"],
       "selector": "[data-walkthrough-target='message-41346']",
       "title": "Behavioral specialists: Doctor and Mentor (illustrative)",
       "before": "Illustrative scenario: the demo data records no Doctor or Mentor intervention, so this one is told in words. An agent keeps sending work back to review incomplete, with the same clear feedback each time, and the advisor sees the pattern. The highlighted row is a real advisor catch of that kind, powershell-7-expert repeating one status read 37 times with zero edits. Behavioral cases go to Doctor or Mentor.",
       "why": "Doctor reads the record the agent left behind, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior. Mentor checks the diagnosis against the work the agent should have left and what it actually left. Neither is a gate: whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other. Telling a configuration problem from a model problem is where our evaluation work is heading.",
-      "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The highlighted row is real: the advisor caught powershell-7-expert after 37 repeated reads with zero edits and redirected the work. Comparing corrections like these across models is part of our engineering direction."
+      "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The demo data holds no such follow-up, so this part is told in words only. Comparing corrections like these across models is part of our engineering direction."
     },
     {
       "clock": "00:31",
+      "rows": ["00:31"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41375']",
       "title": "The original attachment is recovered",
@@ -156,6 +172,7 @@
     },
     {
       "clock": "01:21",
+      "rows": ["01:21"],
       "selector": "[data-walkthrough-target='message-41399']",
       "title": "Opposing reviewers: Huginn and Muninn (Axon)",
       "before": "Each task in review goes to two independent reviewers who read the same change and write separate reports, with no shared findings channel. Huginn and Muninn take their names from the two ravens of Norse myth, thought and memory. Huginn is the inventor: it hunts opportunity, simplification and stronger architecture. Muninn is the skeptic: it hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions.",
@@ -164,6 +181,7 @@
     },
     {
       "clock": "01:31",
+      "rows": ["01:31"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41405']",
       "title": "The delivery method is confirmed",
@@ -173,6 +191,7 @@
     },
     {
       "clock": "02:15",
+      "rows": ["02:15"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41435']",
       "title": "A second suspicious task, and a research question",
@@ -182,6 +201,7 @@
     },
     {
       "clock": "02:38",
+      "rows": ["02:38"],
       "project": "/srv/fleet/it-ops/office-2026",
       "selector": "[data-walkthrough-target='message-41460']",
       "title": "One specialist corrects another's work",
@@ -191,6 +211,7 @@
     },
     {
       "clock": "03:10",
+      "rows": ["03:10"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41479']",
       "title": "Findings go to independent review",
@@ -200,6 +221,7 @@
     },
     {
       "clock": "03:18",
+      "rows": ["03:18"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41491']",
       "title": "The advisor challenges an overly broad conclusion",
@@ -209,6 +231,7 @@
     },
     {
       "clock": "04:08",
+      "rows": ["04:08", "04:12"],
       "selector": "[data-walkthrough-target='message-41536']",
       "title": "A seat stands down and queued work starts",
       "before": "The PowerShell specialist finished its reduced task and stood down at 04:08. At 04:12 the advisor released the queued mail search, #3143, to the security engineer as a second session.",
@@ -217,6 +240,7 @@
     },
     {
       "clock": "04:55",
+      "rows": ["04:55"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41560']",
       "title": "More malicious messages are removed",
@@ -226,6 +250,7 @@
     },
     {
       "clock": "05:44",
+      "rows": ["05:40", "05:44"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41583']",
       "title": "The advisor asks what not checked contains",
@@ -235,6 +260,7 @@
     },
     {
       "clock": "06:38",
+      "rows": ["06:38"],
       "selector": "[data-walkthrough-target='message-41617']",
       "title": "Specialist families and cross-provider handoff",
       "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
@@ -243,6 +269,7 @@
     },
     {
       "clock": "06:45",
+      "rows": ["06:42", "06:45"],
       "project": "/srv/fleet/it-ops/threat-analysis",
       "selector": "[data-walkthrough-target='message-41618']",
       "title": "Huginn reviews the security findings",
@@ -252,6 +279,7 @@
     },
     {
       "clock": "06:55",
+      "rows": ["06:55"],
       "project": "/srv/fleet/cortex-mcp/axon",
       "selector": "[data-walkthrough-target='message-41631']",
       "title": "A seat stands down after handing over",
@@ -261,6 +289,7 @@
     },
     {
       "clock": "07:15",
+      "rows": ["07:15"],
       "selector": "[data-walkthrough-target='message-41650']",
       "title": "The morning briefing",
       "before": "The advisor's morning recap covers the night from 17:15 to 07:15: what is done, what is in progress, what is still open, and one question for the operator.",
@@ -281,7 +310,7 @@
   },
   "intro": {
     "title": "Welcome to Synapse",
-    "description": "Synapse is where specialized AI agents across multiple providers and the people directing them coordinate real engineering and operations work. Conversations, tasks, independent reviews, and behavioral interventions stay in one shared workspace. This tour follows an automatically generated security alert from agent dispatch through human investigation input to review.",
+    "description": "What happens when AI agents stop working as isolated assistants and start operating as a coordinated engineering organization? Synapse is where specialized agents across multiple providers and the people directing them coordinate real engineering and operations work. Conversations, tasks, independent reviews, and behavioral interventions stay in one shared workspace. This tour follows one overnight scenario, from a security alert at 17:15 to the advisor's briefing at 07:15, on a scenario clock.",
     "guidance": "When a new page or dialog opens, the tour shows the full application view clearly first, then highlights one control at a time and explains why it matters. Pause, step back, or change the speed whenever you like, and exit at any point.",
     "topics": [
       "Specialist agents across providers, context usage, and real fleet skills",

@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1452] - Name the storyboard rows each tour beat covers and open the tour with the coordinated-organization question (#4053)
+Name the storyboard rows each tour beat covers and open the tour with the coordinated-organization question (#4053)
+
+Each Synapse tour story beat now lists the storyboard times it covers in a rows field, so combined beats trace to their rows. The tour introduction opens with the question of what happens when AI agents stop working as isolated assistants and start operating as a coordinated engineering organization. The Doctor and Mentor beat now marks its whole outcome as told in words, since the demo holds no follow-up.
+
 ## [2026.12.06.1451] - Add the specialist families, independent review and behavioral improvement to the portal depth views (#4051)
 Add the specialist families, independent review and behavioral improvement to the portal depth views (#4051)
 
