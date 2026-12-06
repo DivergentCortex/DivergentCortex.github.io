@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { logError } from '@modules/tslogger/browser'
 import { Button } from '@/core/components/Button'
 import { Input, Select } from '@/core/components/FormControls'
@@ -45,6 +46,7 @@ export function CodexModelDialog({ agents, onClose }: { agents: readonly AgentRo
   const [error, setError] = useState('')
   const [outcomes, setOutcomes] = useState<readonly Outcome[] | null>(null)
   const sending = useRef(false)
+  const client = useQueryClient()
   const models = catalog.isError ? [] : catalog.data?.models ?? []
   const model = models.find(item => item.slug === modelId)
   const query = search.trim().toLowerCase()
@@ -53,6 +55,9 @@ export function CodexModelDialog({ agents, onClose }: { agents: readonly AgentRo
   const valid = Boolean(model?.efforts.includes(effort))
   const matchedPane = (agent: AgentRow, rows: readonly PaneRow[]) =>
     rows.find(row => row.agent_id === agent.agent_id && row.session === agent.tmux_session)
+  const canApplyPane = (pane: PaneRow) => import.meta.env.VITE_SHOWCASE
+    ? pane.harness === 'codex' && Boolean(pane.generation_hash)
+    : idleCodexPane(pane)
 
   async function send() {
     if (!signedIn || !valid || sending.current || outcomes || agents.length === 0) return
@@ -69,7 +74,7 @@ export function CodexModelDialog({ agents, onClose }: { agents: readonly AgentRo
       const results: Outcome[] = []
       for (const agent of agents) {
         const pane = matchedPane(agent, rows)
-        if (!pane?.generation_hash || !idleCodexPane(pane) || matchedPane(agent, previous)?.generation_hash !== pane.generation_hash) {
+        if (!pane?.generation_hash || !canApplyPane(pane) || matchedPane(agent, previous)?.generation_hash !== pane.generation_hash) {
           results.push({ agent, error: 'Waiting for the same Codex session to report idle.' })
           continue
         }
@@ -86,6 +91,13 @@ export function CodexModelDialog({ agents, onClose }: { agents: readonly AgentRo
           logError(new Error(message), { source: 'Codex session model command' })
           results.push({ agent, error: message })
         }
+      }
+      if (results.some(entry => !entry.error)) {
+        await client.invalidateQueries({
+          predicate: ({ queryKey }) => queryKey[0] === 'api-response'
+            && typeof queryKey[1] === 'string'
+            && queryKey[1].startsWith('/upstream/synapse/api/synapse/fleet?view=terminal-panes'),
+        })
       }
       setOutcomes(results)
     } catch (failure) {
@@ -132,8 +144,8 @@ export function CodexModelDialog({ agents, onClose }: { agents: readonly AgentRo
     <div className="cortex-respond__actions">
       <Button variant="quiet" disabled={pending} onClick={close}>{outcomes ? 'Done' : 'Cancel'}</Button>
       {!outcomes && <Button disabled={!signedIn || !valid || pending || !agents.length
-        || !agents.some(agent => { const pane = matchedPane(agent, panes.data?.rows ?? []); return pane && idleCodexPane(pane) })}
-        pending={pending} onClick={() => void send()}>Apply to idle sessions</Button>}
+        || !agents.some(agent => { const pane = matchedPane(agent, panes.data?.rows ?? []); return pane && canApplyPane(pane) })}
+        pending={pending} onClick={() => void send()}>{import.meta.env.VITE_SHOWCASE ? 'Apply model' : 'Apply to idle sessions'}</Button>}
     </div>
   </MessageDialog>
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { setReplayCursor } from '@/core/runtime/showcaseReplay'
 import clock from '../config/replay-clock.json'
@@ -8,8 +8,10 @@ import clock from '../config/replay-clock.json'
  * to a recorded thread message, and every Synapse read answers as of it, so thread rows arrive and task
  * statuses move. It replays from the first beat on every load and releases the point after the last beat.
  */
-export function useReplayClock(running: boolean): void {
+export function useReplayClock(running: boolean, paused = false): void {
   const client = useQueryClient()
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
   useEffect(() => {
     if (!import.meta.env.VITE_SHOWCASE || !running) return
     const beats: readonly number[] = clock.beats
@@ -18,6 +20,7 @@ export function useReplayClock(running: boolean): void {
     setReplayCursor(beats[beat])
     refresh()
     const timer = window.setInterval(() => {
+      if (pausedRef.current) return
       beat += 1
       if (beat < beats.length) setReplayCursor(beats[beat])
       else {
