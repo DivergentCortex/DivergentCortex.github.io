@@ -29,6 +29,8 @@ When the build sets `VITE_SHOWCASE`, the portal also renders, from `web/pages/po
 
 All of these change with the active doorway. Every block sits in a card or well.
 
+Each product entry in `showcase.json` also carries a `depth` object (`problem`, `architecture`, `engineering`, `differs`, `status`, `explore`). `Portal.tsx` does not read `depth` as of this revision; the data is present for the depth rendering task. The MyelinDrite `depth.architecture` list opens with an identity item ("Process-bound agent identity (pyidentity and tsidentity)"), and its `problem` text names unaccountable anonymous processes.
+
 Search metadata: the repository-root `index.html` carries the portal title, meta description, canonical link and Open Graph tags, plus the overview text and a link to each product as static markup inside `#root`, so it is indexable before any script runs. Each of `synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/` and `axon/` `index.html` carries its own title, description, canonical and Open Graph tags. The files under `web/pages/<area>/index.html` are redirect stubs and carry none. The overview text in `index.html` is a hand copy of `showcase.json` `overview`; the two are not generated from one another.
 
 ## Foundation layout
