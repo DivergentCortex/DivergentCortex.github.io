@@ -28,3 +28,19 @@
 .cortex-launcher-dialog__title { display: flex; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; gap: var(--cortex-space-sm); }
 .cortex-launcher-dialog__title--stack { flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); }
 
+/* Agent tile: Foundation has no class for the launcher's per-agent chip. Background and shadow follow the Fleet card tile tokens (Fleet.css); the status light's colour comes from the tile's own data-status. */
+.cortex-agent-tile { display: grid; gap: var(--cortex-space-xs); padding: var(--cortex-space-sm) var(--cortex-space-md); border-radius: var(--cortex-radius-md); background: linear-gradient(160deg, var(--cortex-tile-top), var(--cortex-tile-bottom)); box-shadow: inset var(--cortex-hairline) var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 5%, transparent), 0 var(--cortex-stripe) 6px color-mix(in srgb, var(--cortex-void) 50%, transparent); min-width: 0; }
+.cortex-agent-tile__name { color: var(--cortex-text-primary); font: var(--cortex-weight-medium) var(--cortex-text-body) / 1.3 var(--cortex-font-sans); overflow-wrap: anywhere; }
+.cortex-agent-tile__status { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+.cortex-agent-tile__light { inline-size: 8px; block-size: 8px; border-radius: var(--cortex-radius-pill); background: var(--cortex-steel); flex: none; }
+.cortex-agent-tile[data-status='working'] .cortex-agent-tile__light,
+.cortex-agent-tile[data-status='online'] .cortex-agent-tile__light { background: var(--cortex-status-ok); }
+.cortex-agent-tile[data-status='idle'] .cortex-agent-tile__light,
+.cortex-agent-tile[data-status='waiting'] .cortex-agent-tile__light { background: var(--cortex-status-warning); }
+.cortex-agent-tile[data-status='stalled'] .cortex-agent-tile__light,
+.cortex-agent-tile[data-status='stuck'] .cortex-agent-tile__light,
+.cortex-agent-tile[data-status='blocked'] .cortex-agent-tile__light { background: var(--cortex-status-critical-bright); }
+.cortex-launcher-fleet__light[data-status='online'] { background: var(--cortex-status-ok); border-radius: var(--cortex-radius-pill); }
+.cortex-launcher-fleet__light[data-status='offline'] { background: var(--cortex-steel); border-radius: var(--cortex-radius-pill); }
+.cortex-agent-tile__meta { display: flex; flex-direction: column; gap: var(--cortex-stripe); color: var(--cortex-steel); font: var(--cortex-text-caption) / var(--cortex-leading-label) var(--cortex-font-mono); white-space: normal; overflow-wrap: anywhere; }
+

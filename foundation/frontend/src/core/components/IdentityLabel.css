@@ -1,0 +1,28 @@
+.cortex-identity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cortex-space-xs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--cortex-space-xs) var(--cortex-space-sm);
+  border-inline-start: var(--cortex-stripe) solid var(--identity-accent, var(--cortex-mist));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--identity-accent, var(--cortex-steel)) 15%, var(--cortex-surface)), var(--cortex-surface));
+  color: var(--cortex-panel-ink);
+  font: var(--cortex-text-body) / var(--cortex-leading-label) var(--cortex-font-display);
+}
+.cortex-identity-label[data-primary] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--identity-accent, var(--cortex-steel)) 16%, var(--cortex-surface-elevated)), var(--cortex-surface));
+  font-weight: var(--cortex-weight-medium);
+  font-family: var(--cortex-font-sans);
+}
+.cortex-identity-label > svg { flex: none; color: var(--identity-accent, var(--cortex-steel-bright)); }
+.cortex-identity-label > span,
+.cortex-identity-label .cortex-provider-name__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .cortex-identity-label { border-color: CanvasText; }
+}

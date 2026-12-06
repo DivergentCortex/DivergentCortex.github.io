@@ -6,7 +6,7 @@
   border-radius: var(--cortex-radius-sm);
   background: linear-gradient(145deg, var(--cortex-surface-elevated), var(--cortex-void));
   box-shadow: var(--cortex-control-depth), inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent);
-  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--cortex-motion-fast) var(--cortex-ease-meter), box-shadow var(--cortex-motion-fast) var(--cortex-ease-meter);
 }
 .cortex-metric-list__row.cortex-row:hover {
   transform: translateY(calc(-1 * var(--cortex-stripe)));

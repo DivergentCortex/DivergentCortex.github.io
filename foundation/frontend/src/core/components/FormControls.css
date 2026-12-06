@@ -65,6 +65,8 @@
 .cortex-composer__toolbar .cortex-action-toolbar { flex: 1; }
 .cortex-select { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm); text-align: left; cursor: pointer; font: var(--cortex-text-data)/var(--cortex-leading-data) var(--cortex-font-mono); }
 .cortex-field .cortex-select::after { content: ''; position: absolute; inset: auto var(--cortex-space-sm) 0; height: var(--cortex-hairline); background: var(--cortex-threshold-luminous); pointer-events: none; }
+select.cortex-select { appearance: none; width: auto; display: inline-block; flex: none; padding-inline-end: calc(var(--cortex-space-lg) + var(--cortex-space-sm)) !important; background-image: linear-gradient(45deg, transparent 50%, var(--cortex-steel-bright) 50%), linear-gradient(135deg, var(--cortex-steel-bright) 50%, transparent 50%), var(--cortex-control-recess); background-position: right calc(var(--cortex-space-sm) + var(--cortex-space-xs) + var(--cortex-hairline)) center, right var(--cortex-space-sm) center, 0 0; background-size: calc(var(--cortex-space-xs) + var(--cortex-hairline)) calc(var(--cortex-space-xs) + var(--cortex-hairline)), calc(var(--cortex-space-xs) + var(--cortex-hairline)) calc(var(--cortex-space-xs) + var(--cortex-hairline)), 100% 100%; background-repeat: no-repeat; }
+select.cortex-select:disabled { background-image: linear-gradient(45deg, transparent 50%, var(--cortex-mist) 50%), linear-gradient(135deg, var(--cortex-mist) 50%, transparent 50%), var(--cortex-control-recess); opacity: var(--cortex-control-disabled-opacity); }
 .cortex-select svg, .cortex-select__menu svg { width: var(--cortex-space-md); height: var(--cortex-space-md); }
 .cortex-select__menu {
   z-index: var(--cortex-layer-popover);
@@ -81,6 +83,17 @@
 .cortex-select__item { display: flex; justify-content: space-between; gap: var(--cortex-space-md); padding: var(--cortex-space-sm); color: var(--cortex-steel-bright); cursor: pointer; }
 .cortex-select__item[data-highlighted] { background: var(--cortex-threshold-deep); color: var(--cortex-threshold-bloom); outline-offset: calc(-1 * var(--cortex-stripe)); }
 .cortex-select__item[data-disabled] { color: var(--cortex-mist); cursor: not-allowed; }
+.cortex-select__menu[data-fit-trigger] {
+  width: var(--radix-select-trigger-width);
+  min-width: 0;
+  max-height: min(18rem, var(--radix-select-content-available-height));
+}
+.cortex-select__menu[data-fit-trigger] .cortex-select__item > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .cortex-toggle-label, .cortex-choice { display: inline-flex; align-items: center; gap: var(--cortex-space-sm); font-size: var(--cortex-text-data); }
 .cortex-toggle { width: var(--cortex-space-xl); height: var(--cortex-space-lg); padding: var(--cortex-stripe); border: var(--cortex-hairline) solid var(--cortex-control-edge); border-radius: var(--cortex-radius-pill); background: var(--cortex-control-recess); box-shadow: var(--cortex-control-inset); cursor: pointer; flex: none; }
 .cortex-toggle[data-state='checked'] { background: var(--cortex-threshold-deep); border-color: var(--cortex-threshold-luminous); }
@@ -124,10 +137,10 @@
 .cortex-radio-group { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); }
 /* Segmented: the options sit in one well as mono labels; the chosen one is raised. The radio itself covers its label, unseen. */
 .cortex-radio-group[data-segmented] { display: inline-flex; flex-wrap: wrap; gap: var(--cortex-stripe); padding: var(--cortex-stripe); border: 0; border-radius: var(--cortex-radius-md); box-shadow: var(--cortex-panel-well); }
-.cortex-radio-group[data-segmented] .cortex-choice { position: relative; padding: var(--cortex-space-xs) calc(var(--cortex-space-sm) + var(--cortex-stripe)); border-radius: var(--cortex-radius-sm); color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); white-space: nowrap; cursor: pointer; }
+.cortex-radio-group[data-segmented] .cortex-choice { position: relative; padding: var(--cortex-space-xs) calc(var(--cortex-space-sm) + var(--cortex-stripe)); border-radius: var(--cortex-radius-sm); background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel); color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); white-space: nowrap; cursor: pointer; }
 .cortex-radio-group[data-segmented] .cortex-radio { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.cortex-radio-group[data-segmented] .cortex-choice:hover { color: var(--cortex-text-primary); }
-.cortex-radio-group[data-segmented] .cortex-choice:has([data-state='checked']) { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-bevel); color: var(--cortex-threshold-bloom); }
+.cortex-radio-group[data-segmented] .cortex-choice:hover { background: var(--cortex-surface-elevated); color: var(--cortex-text-primary); }
+.cortex-radio-group[data-segmented] .cortex-choice:has([data-state='checked']) { background: var(--cortex-threshold-deep); box-shadow: var(--cortex-control-bevel), inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-luminous); color: var(--cortex-threshold-bloom); }
 .cortex-radio-group[data-segmented] .cortex-choice:has(:focus-visible) { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: calc(-1 * var(--cortex-stripe)); }
 .cortex-input[type='range'] { appearance: none; padding: var(--cortex-space-sm); cursor: pointer; accent-color: var(--cortex-threshold-luminous); }
 .cortex-input[type='range']::-webkit-slider-runnable-track { height: var(--cortex-space-xs); background: var(--cortex-blue-ash); border-radius: var(--cortex-radius-pill); }
@@ -153,49 +166,44 @@
 @media (prefers-contrast: more), (forced-colors: active) {
   .cortex-input, .cortex-select, .cortex-composer, .cortex-input-group, .cortex-select__menu,
   .cortex-radio, .cortex-toggle, .cortex-toggle__thumb, .cortex-radio-group[data-segmented],
+  .cortex-radio-group[data-segmented] .cortex-choice,
   .cortex-radio-group[data-segmented] .cortex-choice:has([data-state='checked']),
   .cortex-input:focus-visible, .cortex-select:focus-visible, .cortex-composer:focus-within, .cortex-input-group:focus-within { box-shadow: none; background: var(--cortex-void); }
+  select.cortex-select, select.cortex-select:disabled { appearance: auto; background-image: none; }
 }
 
-/* Proposed (handoff): every option in a segmented control is a visible key, not bare text. Unchosen options sit on the control face with a
-   bevel; the chosen one is raised and lit. Same rule for chips and native selects, so anything clickable reads as a control everywhere. */
-.cortex-radio-group[data-segmented] .cortex-choice { background: var(--cortex-control-face); box-shadow: var(--cortex-control-bevel); color: var(--cortex-steel-bright); }
-.cortex-radio-group[data-segmented] .cortex-choice:hover { background: var(--cortex-surface-elevated); }
-.cortex-radio-group[data-segmented] .cortex-choice:has([data-state='checked']) { background: var(--cortex-threshold-deep); box-shadow: var(--cortex-control-bevel), inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-luminous); color: var(--cortex-threshold-bloom); }
-select.cortex-select { appearance: none; width: auto; display: inline-block; flex: 0 1 auto; padding-inline-end: calc(var(--cortex-space-lg) + var(--cortex-space-sm)) !important; background-image: linear-gradient(45deg, transparent 50%, var(--cortex-steel-bright) 50%), linear-gradient(135deg, var(--cortex-steel-bright) 50%, transparent 50%), var(--cortex-control-recess); background-position: right calc(var(--cortex-space-sm) + 5px) center, right var(--cortex-space-sm) center, 0 0; background-size: 5px 5px, 5px 5px, 100% 100%; background-repeat: no-repeat; }
-
-/* Proposed (handoff): a disabled native select is still visibly a dropdown: it keeps its face and caret, dimmed. */
-select.cortex-select:disabled { background-image: linear-gradient(45deg, transparent 50%, var(--cortex-mist) 50%), linear-gradient(135deg, var(--cortex-mist) 50%, transparent 50%), var(--cortex-control-recess); opacity: var(--cortex-control-disabled-opacity); }
-
-
-/* A16 (operator, Nov 18): no flat hairline boxes. Text fields and the composer are recessed wells cut into the stone;
-   selects are raised keys on the control face with a bevel and depth. Focus lights the Threshold edge.
-   Every page gets this; no page restyles a field. */
-.cortex-input:not([type='checkbox']):not([type='radio']):not([type='range']), .cortex-composer {
-  border: 0;
-  border-radius: var(--cortex-radius-md);
-  background-color: var(--cortex-void);
-  background-image: var(--cortex-control-recess);
-  box-shadow: var(--cortex-control-inset);
-  transition: box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+.cortex-action-menu {
+  min-inline-size: var(--radix-dropdown-menu-trigger-width);
+  max-inline-size: var(--radix-dropdown-menu-content-available-width);
+  max-block-size: var(--radix-dropdown-menu-content-available-height);
+  font: var(--cortex-text-body) / var(--cortex-leading-label) var(--cortex-font-display);
 }
-.cortex-composer .cortex-textarea { background: transparent; border: 0; }
-select.cortex-select {
-  border: 0;
-  border-radius: var(--cortex-radius-md);
-  box-shadow: var(--cortex-control-depth), var(--cortex-control-bevel);
-  transition: box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+.cortex-action-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cortex-space-md);
+  min-block-size: calc(var(--cortex-space-xl) + var(--cortex-space-xs));
+  padding: var(--cortex-space-xs) var(--cortex-space-sm);
+  border-radius: var(--cortex-radius-sm);
+  background: var(--cortex-control-face);
+  box-shadow: inset 0 0 0 var(--cortex-hairline) var(--cortex-control-edge), var(--cortex-control-bevel);
+  color: var(--cortex-text-primary);
+  cursor: pointer;
 }
-select.cortex-select:hover:not(:disabled) {
-  transform: translateY(var(--cortex-control-lift));
-  box-shadow: var(--cortex-control-depth-hover), var(--cortex-control-bevel), inset 0 calc(-1 * var(--cortex-stripe)) 0 var(--cortex-threshold-luminous);
+.cortex-action-menu__item + .cortex-action-menu__item { margin-block-start: var(--cortex-space-xs); }
+.cortex-action-menu__item:is([data-highlighted], [data-state='open']) {
+  background: var(--cortex-threshold-deep);
+  color: var(--cortex-threshold-bloom);
+  outline: var(--cortex-hairline) solid var(--cortex-threshold-luminous);
+  outline-offset: calc(-1 * var(--cortex-hairline));
 }
-select.cortex-select:active:not(:disabled) { transform: translateY(var(--cortex-control-press)); box-shadow: var(--cortex-control-inset); }
-.cortex-input:not([type='checkbox']):not([type='radio']):not([type='range']):focus-visible, .cortex-composer:focus-within, select.cortex-select:focus-visible {
-  outline: none;
-  box-shadow: var(--cortex-control-inset), 0 0 0 var(--cortex-stripe) var(--cortex-threshold-luminous), 0 0 var(--cortex-glow-compact) var(--cortex-control-light-focus);
+.cortex-action-menu__item[data-disabled] {
+  opacity: var(--cortex-control-disabled-opacity);
+  cursor: not-allowed;
 }
-@media (prefers-reduced-motion: reduce) {
-  .cortex-input, .cortex-composer, select.cortex-select { transition: none; }
-  select.cortex-select:hover:not(:disabled), select.cortex-select:active:not(:disabled) { transform: none; }
+.cortex-action-menu__detail {
+  flex: none;
+  min-inline-size: calc(var(--cortex-space-xl) + var(--cortex-space-sm));
+  justify-content: center;
 }

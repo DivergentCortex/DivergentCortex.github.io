@@ -1,11 +1,12 @@
 /* Watch mockup treatments for the hand-off bar, composer and project lanes. Foundation owns the Watch surface, filter controls and message rows. */
-.cortex-threads__foot { display: flex; justify-content: flex-end; padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-md); }
+.cortex-threads__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--cortex-space-sm); padding: var(--cortex-space-sm) var(--cortex-space-md) var(--cortex-space-md); }
+.cortex-threads__foot > nav { margin-inline-end: auto; }
 .cortex-lane__messages .cortex-row__main > .cortex-button { align-self: flex-start; }
 
 .cortex-lane { background: var(--cortex-panel-surface); backdrop-filter: var(--cortex-panel-backdrop); border-radius: var(--cortex-radius-md); }
 
 .cortex-handoff { display: flex; flex-direction: column; gap: var(--cortex-space-xs); margin: 0 var(--cortex-space-md) var(--cortex-space-sm); }
-.cortex-handoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cortex-handoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
 .cortex-handoff__spacer { flex: 1; }
 .cortex-handoff__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-xs) 14px; color: var(--cortex-steel); font: var(--cortex-text-label) var(--cortex-font-mono); }
 .cortex-handoff__legend > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -41,9 +42,52 @@
 .cortex-lane__agent:hover { background: color-mix(in srgb, var(--cortex-threshold-luminous) 7%, transparent); }
 .cortex-lane__agent:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: calc(-1 * var(--cortex-stripe)); }
 .cortex-lane__agent > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cortex-watch-project__states { flex-wrap: wrap; }
-.cortex-watch-project__state { flex: 1 1 auto; min-width: max-content; }
-.cortex-watch-project__state-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; text-transform: capitalize; font: var(--cortex-text-label) var(--cortex-font-mono); }
+.cortex-plexus-layout { display: flex; flex: 1 1 0; flex-direction: column; min-block-size: 0; }
+.cortex-plexus-layout > :is(.cortex-page-header, .cortex-watch-projects) { flex: none; }
+.cortex-plexus-layout > .cortex-card[data-scroll] { flex: 1 1 0; }
+.cortex-plexus-layout > .cortex-card[data-scroll] > .cortex-card__body,
+.cortex-plexus-layout .cortex-lane__messages { overscroll-behavior-y: contain; }
+.cortex-plexus-layout .cortex-lane { max-block-size: 100%; }
+.cortex-watch-projects { margin-block: var(--cortex-space-md); }
+.cortex-watch-projects .cortex-balanced-card-grid {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, 11rem), 1fr);
+  grid-template-columns: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cortex-watch-projects__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cortex-space-sm);
+  margin-block-end: var(--cortex-space-sm);
+}
+.cortex-watch-overview__scope {
+  color: var(--cortex-steel-bright);
+  font: var(--cortex-text-label) var(--cortex-font-mono);
+}
+.cortex-watch-project__state {
+  gap: var(--cortex-space-xs);
+  font-variant-numeric: tabular-nums;
+}
+.cortex-watch-project__agents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cortex-space-xs);
+  margin: 0;
+  padding: var(--cortex-space-xs) 0 0;
+  list-style: none;
+  box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 10%, transparent);
+}
+.cortex-watch-project__agents .cortex-lane__agent {
+  padding: var(--cortex-space-xs) var(--cortex-space-sm);
+}
+.cortex-watch-project__agent-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .cortex-lane__messages { display: flex; flex: 1; flex-direction: column; gap: var(--cortex-stripe); min-height: 0; overflow-y: auto; padding: 6px var(--cortex-space-sm) 10px; box-shadow: inset 0 var(--cortex-hairline) 0 color-mix(in srgb, var(--cortex-text-primary) 6%, transparent); }
 
 .cortex-well.cortex-handoff { padding: var(--cortex-space-sm); }

@@ -11,15 +11,14 @@ export function Input({ pending = false, compact = false, className = '', ...pro
     readOnly={props.readOnly} className={`cortex-input ${className}`} />
 }
 
-export function Textarea({ toolbar, inline = false, pending = false, compact = false, className = '', ...props }: ComponentProps<'textarea'> & PendingField & { toolbar?: ReactNode; inline?: boolean }) {
-  const Wrapper = inline ? 'span' : 'div'
+export function Textarea({ toolbar, pending = false, compact = false, className = '', ...props }: ComponentProps<'textarea'> & PendingField & { toolbar?: ReactNode }) {
   return (
-    <Wrapper className="cortex-composer" data-disabled={props.disabled || undefined} data-compact={compact || undefined}
+    <div className="cortex-composer" data-disabled={props.disabled || undefined} data-compact={compact || undefined}
       data-invalid={props['aria-invalid'] || undefined} aria-busy={pending || undefined}>
       <textarea {...props} data-slot="textarea" aria-busy={pending || props['aria-busy']}
         readOnly={pending || props.readOnly} className={`cortex-textarea ${className}`} />
-      {toolbar && <Wrapper className="cortex-composer__toolbar">{toolbar}</Wrapper>}
-    </Wrapper>
+      {toolbar && <div className="cortex-composer__toolbar">{toolbar}</div>}
+    </div>
   )
 }
 
@@ -35,12 +34,13 @@ interface SelectProps extends ComponentProps<typeof SelectPrimitive.Root> {
   placeholder?: string
   pending?: boolean
   compact?: boolean
+  fitTrigger?: boolean
   id?: string
   'aria-invalid'?: ComponentProps<'button'>['aria-invalid']
   'aria-describedby'?: string
 }
 
-export function Select({ label, options, placeholder = 'Select', pending = false, compact = false,
+export function Select({ label, options, placeholder = 'Select', pending = false, compact = false, fitTrigger = false,
   id, 'aria-invalid': invalid, 'aria-describedby': describedBy, ...props }: SelectProps) {
   return (
     <SelectPrimitive.Root {...props} disabled={props.disabled || pending}>
@@ -50,11 +50,11 @@ export function Select({ label, options, placeholder = 'Select', pending = false
         <SelectPrimitive.Icon><ChevronDown aria-hidden="true" /></SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
-        <SelectPrimitive.Content className="cortex-select__menu" position="popper" sideOffset={4}>
+        <SelectPrimitive.Content className="cortex-select__menu" data-fit-trigger={fitTrigger || undefined} position="popper" sideOffset={4}>
           <SelectPrimitive.Viewport>
             {options.map((option) => (
               <SelectPrimitive.Item key={option.value} value={option.value} disabled={option.disabled} className="cortex-select__item">
-                <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
+                <SelectPrimitive.ItemText title={fitTrigger ? option.label : undefined}>{option.label}</SelectPrimitive.ItemText>
                 <SelectPrimitive.ItemIndicator><Check aria-hidden="true" /></SelectPrimitive.ItemIndicator>
               </SelectPrimitive.Item>
             ))}
