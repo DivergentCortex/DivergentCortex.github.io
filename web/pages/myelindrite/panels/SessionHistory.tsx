@@ -35,7 +35,7 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
                   onClick={() => l.resumeSession(row)}>Resume</Button></td>
               </tr>
             ))}
-            {!rows.length && <tr><td colSpan={6}>{history.error?.message ?? (history.isPending ? 'Loading sessions…' : 'No sessions returned')}</td></tr>}
+            {!rows.length && <tr><td colSpan={6}>{history.error?.message ?? (history.isPending ? 'Loading sessions...' : 'No sessions returned')}</td></tr>}
           </tbody>
         </table>
       </div>

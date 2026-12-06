@@ -259,7 +259,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   copy
                 </Button>
               </>}>
-              Message block bodies: {NOT_REPORTED} (Palimpsest’s Cortex sessions view provides metadata and counts).
+              Message block bodies: {NOT_REPORTED} (Palimpsest's Cortex sessions view provides metadata and counts).
             </RecordBlock>
             {selected && (
               <RecordBlock label="session metadata" tone="frost" body="mono"

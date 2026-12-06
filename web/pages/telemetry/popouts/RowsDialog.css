@@ -1,5 +1,5 @@
 /* The card expand's title: the standard Dialog layout renders <h2> as a direct child of
-   .cortex-dialog-heading, which only carries size/weight/wrap — not the serif display
+   .cortex-dialog-heading, which only carries size/weight/wrap (not the serif display
    treatment Dialog.css gives a title wrapped in .cortex-dialog-heading__title (the
    DialogHeading path used by custom-layout dialogs elsewhere). Scoped to this dialog only;
    mirrors .cortex-dialog-heading__title h2 in foundation/frontend/src/core/components/Dialog.css. */

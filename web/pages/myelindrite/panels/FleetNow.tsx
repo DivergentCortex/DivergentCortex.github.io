@@ -21,7 +21,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Fleet now</h2>
         <div className="cortex-launcher-section__tags">
-          <RecessedWell tone="ok">{roster.data?.available == null ? (roster.pending ? 'Loading fleet…' : 'Fleet unavailable') : `${FORMAT.count(roster.data.available, 'agent')} online`}</RecessedWell>
+          <RecessedWell tone="ok">{roster.data?.available == null ? (roster.pending ? 'Loading fleet...' : 'Fleet unavailable') : `${FORMAT.count(roster.data.available, 'agent')} online`}</RecessedWell>
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>

@@ -80,7 +80,7 @@ const longColumns = { category: 'category', value: 'value', series: 'series' } a
 const flatColumns = { category: 'category', value: 'value' } as const
 const flowColumns = { node: 'name', category: 'source', series: 'exact_model', value: 'tracked_tokens' } as const
 
-/** area: one line per series (never stacked in this app — every served area spec leaves `stack` unset), drawn over the shared categories. */
+/** area: one line per series (never stacked in this app; every served area spec leaves `stack` unset), drawn over the shared categories. */
 function AreaSpecChart({ spec, mini, compactTrend, label, onPointClick }: { spec: ChartOrModalSpec; mini: boolean; compactTrend: boolean; label?: string; onPointClick?: (point: ChartPoint) => void }) {
   const resolved = useMemo(() => resolveLanes(spec), [spec])
   const tokens = useMemo(() => chartTokens(), [])
@@ -159,7 +159,7 @@ function HbarsSpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrModa
     onSelect={onPointClick ? (row, _origin, meta) => onPointClick({ name: meta.name ?? row.category, data: row.value, dataIndex: meta.dataIndex }) : undefined} />
 }
 
-/** hstack: the canonical horizontal stacked-bar builder, reused as-is — this kind is exactly what it draws. */
+/** hstack: the canonical horizontal stacked-bar builder, reused as-is because this kind is exactly what it draws. */
 function HstackSpecChart({ spec, label, onPointClick, modalObservationWells }: { spec: ChartOrModalSpec; label?: string; modalObservationWells?: boolean; onPointClick?: (point: ChartPoint) => void }) {
   const resolved = useMemo(() => resolveLanes(spec), [spec])
   const cats = resolved.cats ?? []
