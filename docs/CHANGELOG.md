@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.12.06.1474] - Portal Synapse entry explains Synapse and what had to be engineered, with every claim sourced
+Portal Synapse entry explains Synapse and what had to be engineered, with every claim sourced
+The synapse entry in web/pages/portal/showcase.json now opens with what Synapse is and why it exists, carries the missing `also` line, and replaces the four sector scenarios with four that each demonstrate a named capability (threat investigation featured first, Raven reviews, a context-ceiling handover, advisor oversight). The capabilities list is now seven source-confirmed items: identity, providers, lifecycle gates, revisions and handoffs, advisor oversight, context monitoring and relief, and Axon. The unconfirmed Autonomous collaboration, delegate and challenge wording and the Behavioral improvement and Human authority capabilities are removed, the Norse-myth reviewer point is removed from depth, and the explore items now state only what the demo data holds. Portal.tsx and Portal.css are unchanged.
+
 ## [2026.12.06.1473] - Portal Synapse entry: narrow depth claims to what myelindrite source confirms
 Portal Synapse entry: narrow depth claims to what myelindrite source confirms
 Removed claims the source does not support (per-seat wake-result audit summary, doctrine fail-closed predicate, Codex compaction and hook defaults, pricing of chatter violations, comparative-evaluation roadmap, the Connexon activation limit list, the comparison to other multi-agent tools). Corrected create_task admission scope, the Sync-stage (Saga) publication check, the Proving Grounds inventory wording, Doctor and Mentor idle escalation, the @system distribution predicate, advisor review-claim limit, and idle seat release. Verified by a claim-to-source trace against myelindrite source, typecheck, vite build and Camoufox captures at 1440 and 768 with a clean console.
