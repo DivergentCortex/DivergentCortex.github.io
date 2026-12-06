@@ -15,6 +15,7 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const BATCH_DIR = join(HERE, 'tasks')
 const OUT = join(HERE, 'tasks.json')
 const MESSAGES = join(HERE, 'messages.json')
+const SEAT_OBS = JSON.parse(readFileSync(join(HERE, 'seat-observations.json'), 'utf8'))
 
 const NOW = '2026-12-03 07:15:00'
 const VIEW_VERSION = '2026.12.03.4127'
@@ -70,7 +71,7 @@ const idOf = (k) => (k == null ? null : actor(k).id)
 const presentation = (k) => {
   if (k == null) return null
   const a = actor(k)
-  return { role: a.role, model: 'unavailable', provider: a.provider ?? 'unknown', specialty: a.persona ?? 'unknown',
+  return { role: a.role, model: SEAT_OBS[a.id]?.model ?? 'unavailable', provider: a.provider ?? 'unknown', specialty: a.persona ?? 'unknown',
     display_name: a.id, runtime_client: a.client, canonical_agent_id: a.id }
 }
 function age(ts) {
@@ -229,7 +230,7 @@ function row(t) {
     priority: t.pri ?? 5, milestone: t.milestone, claimed_at: t.claimed ?? null, created_at: t.created,
     creator_id: idOf(t.creator), updated_at: t.updated, activity_at: t.updated, created_age: age(t.created),
     description: t.cur.desc, revision_id: t.cur.revision_id, updated_age: age(t.updated),
-    age_severity: sev(t.updated), completed_at: t.completed ?? null, project_path: t.path,
+    age_severity: sev(t.updated), completed_at: t.completed ?? null, project_path: t.path, project_name: PROJECTS[t.p].name,
     revision_seq: t.cur.seq, target_phase: null, artifact_path: t.cur.artifact ?? t.rev.findLast(r => r.artifact)?.artifact ?? null,
     needs_operator: !!t.needs_op, queue_position: t.queue, assignment_time: age(t.claimed),
     review_attempts: t.attempts, last_activity_at: t.updated, last_activity_age: age(t.updated),
@@ -351,6 +352,19 @@ function revisionRow(t, r) {
     created_at: r.at,
   }
 }
+const HANDOFF_DETAILS = {
+  731: {
+    label: 'H1',
+    author: 'max',
+    recipient: 'dev',
+    at: '2026-12-03 06:39:10',
+    ref_thread_message_id: 41613,
+    title: 'Handoff H1: context limit (81%) to axon-mcp-developer-i1-codex',
+    artifact_path: 'branch policy-two-phase-r1 @ e5c81fa',
+    summary: 'Handoff H1 recorded on task #3112 from axon-axon-maestro-i1-claude to axon-mcp-developer-i1-codex at 81% context (486k of 600k). DONE (6): lease swap with no null window (evaluator.ts:142-189), null/expired lease fails closed, bootstrapping ends on first attempt, transport waits for PolicyStore.init(), docs sections 4 and 6, suite 46/46 on branch policy-two-phase-r1 (e5c81fa). OPEN (2): rerun bench/policy-gate.ts with 1s reloads on e5c81fa; write R1 summary mapping each change to muninn finding and submit. CHECK (1): confirm call-before-init test is not flaky with --repeat 50 under --pool=threads. Approved by advisor at 06:41 (#41614); accepted by axon-mcp-developer-i1-codex at 06:52 (#41625/#41627).',
+  },
+}
+
 function ledgerBundle(t, withWork, withEnvelope) {
   const cur = t.cur
   const entries = t.rev.map(r => {
@@ -364,18 +378,37 @@ function ledgerBundle(t, withWork, withEnvelope) {
       artifact_path: w.artifact ?? null, test_evidence: w.tests ?? null, candidate_sha: fullSha(t, w), created_at: w.at,
     })
   }
+  if (t.rework?.handoff != null) {
+    const h = HANDOFF_DETAILS[t.rework.handoff]
+    const xfer = t.xfer.findLast(x => x.note?.includes('Handoff'))
+    entries.push({
+      type: 'H',
+      label: h?.label ?? 'H1',
+      handoff_id: t.rework.handoff,
+      against_revision: revLabel(cur),
+      revision_id: cur.revision_id,
+      author_id: idOf(h?.author ?? t.rework.prev ?? t.owner),
+      recipient_id: idOf(h?.recipient ?? t.owner),
+      title: h?.title ?? `Handoff ${t.rework.handoff}`,
+      summary: h?.summary ?? xfer?.note ?? null,
+      artifact_path: h?.artifact_path ?? null,
+      ref_thread_message_id: h?.ref_thread_message_id ?? null,
+      created_at: h?.at ?? xfer?.at ?? t.updated,
+    })
+  }
   for (const review of t.reviews) entries.push({
     type: review.verdict === 'REWORK' ? 'X' : 'V',
     label: String(review.id), reviewer_id: idOf(review.by), against_revision: `R${review.rev}`,
     verdict: review.verdict, summary: review.text, created_at: review.at,
   })
   entries.sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.type < b.type ? -1 : 1))
+  const specTests = cur.tests ?? t.work.filter(w => w.rev === cur.seq && w.tests).at(-1)?.tests ?? t.work.findLast(w => w.tests)?.tests ?? null
   const b = {
     ok: true, task_id: t.id, current_revision: revLabel(cur),
     effective_specification: {
       revision_id: cur.revision_id, task_id: t.id, revision_seq: cur.seq, label: revLabel(cur), change_kind: cur.kind,
       title: cur.title ?? t.title, description: cur.desc, artifact_path: cur.artifact ?? null,
-      test_evidence: cur.tests ?? null, parent_revision_id: cur.parent, caused_by_rework_id: null,
+      test_evidence: specTests, parent_revision_id: cur.parent, caused_by_rework_id: null,
       author_id: idOf(cur.by), created_at: cur.at,
     },
     operational_state: {
@@ -391,12 +424,13 @@ function ledgerBundle(t, withWork, withEnvelope) {
 }
 function accountability(t) {
   const resolvedBy = t.status === 'resolved' ? t.hist.findLast(h => h[1] === 'resolved') : null
+  const reviewActors = [...t.reviews.map(v => v.by), ...(t.exec && ['huginn', 'muninn'].includes(t.exec) ? [t.exec] : [])]
   let prevOwner = null
   return {
     ok: true, task_id: t.id, project_path: t.path, status: t.status,
     original_builder_id: idOf(t.xfer[0]?.to ?? t.work[0]?.by ?? t.owner),
     current_owner_id: idOf(t.owner),
-    review_executor_ids: [...new Set(t.reviews.map(v => v.by))].map(idOf),
+    review_executor_ids: [...new Set(reviewActors)].map(idOf),
     documentation_executor_ids: [], sync_executor_ids: [],
     resolved_at: t.status === 'resolved' ? t.completed : null,
     resolved_by_id: resolvedBy ? idOf(resolvedBy[2]) : null,
@@ -410,22 +444,36 @@ function accountability(t) {
   }
 }
 function reviews(t) {
-  return {
-    ok: true, task_id: t.id,
-    reviews: t.reviews.map(v => {
-      const boundary = t.submissions.filter(h => h[0] <= v.at).at(-1)
-      return {
-        review_id: v.id, task_id: t.id, verdict: v.verdict, review_text: v.text, model_used: 'agent',
-        artifact_path: `${t.path}/.reviews/${PROJECTS[t.p].name}_${v.by}_${t.id}_R${v.rev}.md`,
-        review_prompt: v.prompt ?? t.work.filter(w => w.rev === v.rev).at(-1)?.summary ?? t.rev[v.rev].desc,
-        runner_pid: null, created_at: v.at, reviewer_id: idOf(v.by), reviewer_persona: null,
-        reviewer_provider: null, reviewer_project: null, in_current_cycle: v.rev === t.cur.seq,
+  const rows = t.reviews.map(v => {
+    const boundary = t.submissions.filter(h => h[0] <= v.at).at(-1)
+    return {
+      review_id: v.id, task_id: t.id, verdict: v.verdict, review_text: v.text, model_used: 'agent',
+      artifact_path: `${t.path}/.reviews/${PROJECTS[t.p].name}_${v.by}_${t.id}_R${v.rev}.md`,
+      review_prompt: v.prompt ?? t.work.filter(w => w.rev === v.rev).at(-1)?.summary ?? t.rev[v.rev].desc,
+      runner_pid: null, created_at: v.at, reviewer_id: idOf(v.by), reviewer_persona: v.by,
+      reviewer_provider: actor(v.by).provider, reviewer_project: t.path, in_current_cycle: v.rev === t.cur.seq,
+      cycle_boundary_at: boundary?.[0] ?? null,
+      cycle_boundary_source: boundary ? (t.submissions.indexOf(boundary) ? 'task_resubmitted_for_review' : 'task_submitted_for_review') : null,
+    }
+  })
+  if (t.status === 'reviewing' && t.exec && ['huginn', 'muninn'].includes(t.exec)) {
+    const started = t.hist.findLast(h => h[1] === 'reviewing')
+    const match = started?.[3]?.match(/\bReview\s+(\d+)\b/i)
+    if (started && match && !rows.some(r => r.review_id === Number(match[1]))) {
+      const boundary = t.submissions.filter(h => h[0] <= started[0]).at(-1)
+      rows.push({
+        review_id: Number(match[1]), task_id: t.id, verdict: null,
+        review_text: `In progress (${started[0]}): ${started[3]}`, model_used: 'agent',
+        artifact_path: null,
+        review_prompt: t.work.filter(w => w.rev === t.cur.seq).at(-1)?.summary ?? t.cur.desc,
+        runner_pid: null, created_at: started[0], reviewer_id: idOf(t.exec), reviewer_persona: t.exec,
+        reviewer_provider: actor(t.exec).provider, reviewer_project: t.path, in_current_cycle: true,
         cycle_boundary_at: boundary?.[0] ?? null,
         cycle_boundary_source: boundary ? (t.submissions.indexOf(boundary) ? 'task_resubmitted_for_review' : 'task_submitted_for_review') : null,
-      }
-    }),
-    service_version: null,
+      })
+    }
   }
+  return { ok: true, task_id: t.id, reviews: rows, service_version: null }
 }
 function statusHistory(t) {
   let prev = 'open'

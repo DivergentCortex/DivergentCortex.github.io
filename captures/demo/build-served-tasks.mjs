@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const t = JSON.parse(readFileSync(join(HERE, 'tasks.json'), 'utf8'))
+const messagesData = JSON.parse(readFileSync(join(HERE, 'messages.json'), 'utf8'))
+const allThreadMessages = messagesData.messages_all?.items ?? []
 const real = JSON.parse(readFileSync(join(HERE, 'served/tasks.json'), 'utf8'))
 mkdirSync(join(HERE, 'served'), { recursive: true })
 const OUT = join(HERE, 'served', 'tasks.json')
@@ -45,8 +47,87 @@ const attentionBucket = (p) => {
 const TASK_IDS = Object.keys(t.detail_slices).map(Number)
 const SEED_TASK = Number(real.views.ledger.query.task_id)
 const slice = (id) => t.detail_slices[id]
-const notes = (id) => ({ ok: true, task_id: id, notes: [], requested: 200, returned: 0, available: 0, complete: true,
-  limited_by: null, returned_bytes: 0, continuation: null, service_version: null })
+const toMs = (ts) => Date.parse(ts.replace(' ', 'T') + 'Z')
+const round2 = (n) => Math.round(n * 100) / 100
+
+const notes = (id) => {
+  const s = slice(id)
+  const task = s.detail.task
+  const items = []
+  const seen = new Set()
+  const addNote = (author_id, body, created_at, key) => {
+    const clean = typeof body === 'string' ? body.trim() : ''
+    if (!clean || !created_at) return
+    const dedup = `${created_at}|${clean}`
+    if (seen.has(dedup)) return
+    seen.add(dedup)
+    items.push({ note_id: `note-${id}-${key}`, task_id: id, author_id: author_id ?? 'synapse-system', body: clean, created_at })
+  }
+  for (const x of s.accountability?.ownership_transfers ?? []) {
+    addNote(x.transferred_by_id, x.note, x.transferred_at, `xfer-${x.transfer_id}`)
+  }
+  for (const h of s['status-history']?.status_history ?? []) {
+    addNote(h.actor_id, h.rationale, h.changed_at, `hist-${h.history_id}`)
+  }
+  if (task?.status === 'deferred') {
+    for (const m of allThreadMessages) {
+      if (m.ref_task_id === id && m.sender_id !== 'synapse-system') {
+        addNote(m.sender_id, m.body, m.created_at, `msg-${m.message_id}`)
+      }
+    }
+  }
+  items.sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.note_id.localeCompare(b.note_id)))
+  const returned_bytes = Buffer.byteLength(JSON.stringify(items), 'utf8')
+  return {
+    ok: true, task_id: id, notes: items, requested: 200, returned: items.length, available: items.length,
+    complete: true, limited_by: null, returned_bytes, continuation: null, service_version: null,
+  }
+}
+
+function efficiencySummary(p) {
+  const rows = t.list_by_project[p].items
+  const res = rows.filter(r => r.status === 'resolved')
+  let reviewed = 0, firstPass = 0, withoutReviews = 0, totalRevEntries = 0, totalRework = 0
+  const createdToResolved = []
+  const claimedToResolved = []
+  for (const r of res) {
+    const completedReviews = (slice(r.task_id)?.reviews?.reviews ?? []).filter(v => v.verdict != null)
+    if (completedReviews.length === 0) {
+      withoutReviews++
+    } else {
+      reviewed++
+      totalRevEntries += completedReviews.length
+      const reworkCount = completedReviews.filter(v => v.verdict === 'REWORK').length
+      const passCount = completedReviews.filter(v => v.verdict === 'PASS').length
+      totalRework += reworkCount
+      if (passCount > 0 && reworkCount === 0) firstPass++
+    }
+    if (r.created_at && r.completed_at) {
+      createdToResolved.push(Math.max(0, (toMs(r.completed_at) - toMs(r.created_at)) / 1000))
+    }
+    if (r.claimed_at && r.completed_at) {
+      claimedToResolved.push(Math.max(0, (toMs(r.completed_at) - toMs(r.claimed_at)) / 1000))
+    }
+  }
+  const avg = (arr) => (arr.length ? round2(arr.reduce((sum, v) => sum + v, 0) / arr.length) : null)
+  return {
+    ok: true,
+    projects: [{
+      project_path: p,
+      resolved_task_count: res.length,
+      reviewed_task_count: reviewed,
+      resolved_with_pass_and_no_recorded_rework_count: firstPass,
+      resolved_without_recorded_reviews_count: withoutReviews,
+      resolved_with_pass_and_no_recorded_rework_rate_pct_of_reviewed: reviewed ? round2((firstPass * 100) / reviewed) : null,
+      avg_review_entry_count: reviewed ? round2(totalRevEntries / reviewed) : null,
+      avg_rework_verdict_count: reviewed ? round2(totalRework / reviewed) : null,
+      avg_created_to_resolved_seconds: avg(createdToResolved),
+      avg_claimed_to_resolved_seconds: avg(claimedToResolved),
+    }],
+    unavailable_metrics: real.views['efficiency-summary'].response.unavailable_metrics,
+    service_version: null,
+  }
+}
 const revision = (id) => {
   const l = slice(id).ledger, cur = l.revisions.find(r => r.label === l.current_revision) ?? l.revisions.at(-1)
   return { ok: true, revision: { ...cur, ...l.effective_specification }, view_version: l.view_version, service_version: null }
@@ -89,12 +170,7 @@ const out = {
     kinds: scoped(() => kinds),
     operations: taskView(id => slice(id).operations),
     'revision-changes': taskView(changes, id => ({ revision_id: slice(id).ledger.effective_specification.revision_id })),
-    'efficiency-summary': scoped(p => { const rows = t.list_by_project[p].items, res = rows.filter(r => r.status === 'resolved')
-      return { ok: true, projects: [{ project_path: p, resolved_task_count: res.length, reviewed_task_count: res.length,
-        resolved_with_pass_and_no_recorded_rework_count: res.length, resolved_without_recorded_reviews_count: 0,
-        resolved_with_pass_and_no_recorded_rework_rate_pct_of_reviewed: res.length ? 100 : null, avg_review_entry_count: 2,
-        avg_rework_verdict_count: 0, avg_created_to_resolved_seconds: null, avg_claimed_to_resolved_seconds: null }],
-        unavailable_metrics: real.views['efficiency-summary'].response.unavailable_metrics, service_version: null } }),
+    'efficiency-summary': scoped(efficiencySummary),
     'duplicate-summary': scoped(() => ({ ok: true, projects: [], service_version: null })),
   },
   not_captured: real.not_captured,
