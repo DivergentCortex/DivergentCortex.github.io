@@ -297,26 +297,132 @@
     }
   },
   "axon": {
-    "purpose": "Axon gives AI agents a consistent way to work with files. It records what they requested and what happened, so someone reviewing the work can trace a change to the operation that made it.",
-    "fits": "It sits between the agents and their files, so a reviewer in Synapse can follow a task to the change that satisfied it.",
+    "purpose": "Axon is governed AI execution infrastructure between autonomous agents and the systems they modify. Its Warden policy engine and persistent Daemon enforce authorization before mutations apply and record durable evidence.",
+    "fits": "Consumes process-bound identity from MyelinDrite and Synapse, enforces policy over file and process operations, and projects evidence to Synapse tasks.",
     "scenarios": [
       {
-        "title": "Reviewing a safety fix",
-        "text": "On the Axon team, change #3112 closed a gap where a tool call could be allowed with no policy checked. Its recorded operations show which files the agent changed and what ran."
+        "title": "Enforcing policy boundaries before mutation",
+        "text": "On task #3112, Axon closed a policy gap so mutations await Warden rules before applying, recording every admitted and refused operation."
       },
       {
-        "title": "Handing work to another agent",
-        "text": "When one agent passes a task to another, the new owner can read the operations already recorded for it instead of starting from the summary alone."
+        "title": "Traceable handoffs and review evidence",
+        "text": "When work passes to a new owner or Raven reviewer, the journal links task ID, verified actor, outcome, and affected resources."
       }
     ],
-    "also": "It applies to any agent work where a reviewer needs a record of file changes and command runs that they can trust.",
+    "also": "Answers how to give autonomous agents enough access to engineer software without unrestricted authority.",
     "capabilities": [
-      { "title": "Operation journal", "text": "Browse recorded operations with the task, kind of operation, outcome, agent, and time for each." },
-      { "title": "Outcome filter", "text": "Show every operation, only the ones that were applied, or only the ones that were refused." },
-      { "title": "Operation record", "text": "Open one operation to read its Synapse task, its outcome, the agent that ran it, and how many resources it affected." },
-      { "title": "Link to the task", "text": "Go from an operation to the Synapse tasks list, where the specification and review for that work live." }
+      {
+        "title": "Governed operation journal",
+        "text": "Inspect recorded operations by Synapse task, operation kind, outcome, verified agent, and timestamp (Operations)."
+      },
+      {
+        "title": "Allowed vs refused enforcement",
+        "text": "Filter the journal to separate applied mutations from operations Warden or admission refused (Outcome filter)."
+      },
+      {
+        "title": "Per-operation accountability",
+        "text": "Open any record to trace its task context, acting seat, status, and affected resource count (Operation record)."
+      },
+      {
+        "title": "Task and review lineage",
+        "text": "Jump directly from recorded operations into Synapse Tasks to inspect the governing specification and verdicts (Link to task)."
+      }
     ],
-    "try": "Open Operations and filter by outcome. Then open a record to read its task, operation, and agent, and follow the link to the Synapse tasks. The records in the demo are an example snapshot."
+    "try": "Open Operations, filter by outcome to compare applied and refused actions, open a record to inspect its actor and task, and follow the link into Synapse. Demo records are an example snapshot.",
+    "depth": {
+      "problem": "How do you give autonomous AI agents enough access to perform meaningful engineering work without giving them unrestricted authority over the systems they operate on? Recording an unauthorized action after it happens is only auditing; preventing an unauthorized action from happening requires enforcement. Axon exists as a governed execution boundary between AI agents and local files, repositories, and processes, enforcing policy before effects run and producing durable evidence linked to agent and task accountability.",
+      "architecture": [
+        {
+          "title": "Warden policy engine and authorization",
+          "text": "Warden owns policy evaluation and administrative rules and never performs the requested file or process mutation itself.",
+          "points": [
+            "Evaluates nine registered rules in order (tool enablement, locked paths, agent paths, file-access patterns, scope boundaries, configuration protection, credential protection, archive protection, and pre-mutation credential protection) plus content redaction for responses.",
+            "Withholds an otherwise allowed operation if decision audit recording fails, enforces secondary checkout admission (blocking worktrees, linked or unregistered Git checkouts, and .git writes), carves out read-only process-ancestry inspection under /proc, and redirects plugin skill reads to canonical registered sources."
+          ]
+        },
+        {
+          "title": "Persistent Daemon execution host",
+          "text": "A singleton persistent Daemon centralizes client sessions, scheduling, queues, journals, snapshots, and crash recovery behind one ownership lock.",
+          "points": [
+            "Separates MCP protocol presentation from execution (MCP submits, Daemon schedules and executes, Warden decides; MCP never calls Warden directly).",
+            "A lost host session fails closed with JSON-RPC -32001 rather than queuing silently or falling back to direct unguarded local writes."
+          ]
+        },
+        {
+          "title": "Identity integration and signed attribution",
+          "text": "Axon establishes caller identity through canonical tsidentity rather than trusting caller-supplied names, headers, or environment variables.",
+          "points": [
+            "The stdio adapter runs tsidentity admission once per connection (with single retry across pipe-interposing launchers), signs the x-axon-attribution claim with HMAC-SHA256 using the Daemon's owner-only handoff key, and checks verifyRetainedBinding before every forwarded request.",
+            "The Daemon verifies the signature in constant time, freezes bindSessionIdentity for the session, refuses unidentified callers on reads and writes alike with HTTP 401, and derives persona grants solely from verified seat IDs via seatPersona."
+          ]
+        },
+        {
+          "title": "Five-family operation registry",
+          "text": "The MCP tool registry exposes governed file, search, process, changelog, and review operations over canonical tsmcp.",
+          "points": [
+            "Declares five families (axon_read, axon_write, axon_process, axon_changelog, axon_review), routing both legacy and family discovery forms to the same registered operations.",
+            "Replaces destructive file deletion with recoverable archival so agent file retirements remain auditable and reversible."
+          ]
+        },
+        {
+          "title": "Admission control and mutation queue",
+          "text": "Every ordinary mutation passes inspection preconditions and scope serialization before touching disk.",
+          "points": [
+            "Edit admission tracks exact inspected versions, line and character ranges, and observed file absence so an agent cannot blindly overwrite an uninspected existing file.",
+            "SharedMutationExecutor and mutation-lock-queue serialize overlapping write scopes, perform safe three-way merges over non-overlapping edits while refusing ambiguous overlaps, and allow independent scopes to proceed concurrently.",
+            "For each ordinary mutation, the Daemon queries Synapse for task and revision admission (currently in record_only mode) without letting the seat adapter forge admission state."
+          ]
+        },
+        {
+          "title": "Durable execution journal and evidence projection",
+          "text": "The edit ledger records BEFORE state, immutable intent artifacts, and observed outcomes so reviewers can trace what actually changed.",
+          "points": [
+            "Crash recovery refuses unstarted PENDING entries instead of replaying them blindly and inspects recorded postconditions on interrupted APPLYING operations.",
+            "The evidence dispatcher projects compact v2 task manifests and secret-redacted unified diff reports (inline within size budgets or marked pull_required with SHA-256 digests and an optional HMAC-signed paged content listener) to Synapse; Change Requests are implemented in source to pause admitted mutations pending Synapse approval."
+          ]
+        },
+        {
+          "title": "Policy management and Control Center",
+          "text": "Warden validates every policy slice through WardenRulebook and exposes administration through an Electron and React Control Center.",
+          "points": [
+            "Preload exposes a bounded API (listSections, getSection, saveSection, getStatusStrip, scanSlop, restartDaemon, getDaemonHealth, log) rather than raw filesystem access.",
+            "Main-process frame and origin checks restrict sovereign_only optimistic-concurrency saves and daemon restarts to the loaded Control Center window and block external navigation."
+          ]
+        }
+      ],
+      "engineering": [
+        {
+          "title": "Centralizing execution and enforcing before effects",
+          "text": "Moving from ad-hoc file tools to a three-engine architecture required isolating policy decisions from execution side effects.",
+          "points": [
+            "Ordinary mutations enter the journal and await Warden authorization and decision audit before transitioning to APPLYING; a response claiming success must agree with the observed filesystem outcome.",
+            "The M1 through M11 structural migration contract splits mixed legacy files cleanly across mcp/, daemon/, and warden/ while keeping legacy handlers and hooks active until replacement rules achieve proven equivalence."
+          ]
+        },
+        {
+          "title": "Defending against forgery, stale reads, and accidental destruction",
+          "text": "Autonomous agents fail in subtle ways under concurrent edits, worktrees, and secret-bearing files.",
+          "points": [
+            "Constant-time HMAC handoff verification prevents unauthenticated session claims within the Daemon transport boundary while keeping identity resolution in Synapse and tsidentity.",
+            "Secret-redaction rules mask sensitive lines before diff hashing and evidence transmission, and secondary checkout guards block writes into unregistered checkouts, linked worktrees, and .git metadata."
+          ]
+        }
+      ],
+      "differs": "Conventional MCP filesystem servers pass agent reads and writes straight to disk, at best appending an after-the-fact log. Axon separates MCP protocol presentation, Daemon execution scheduling, and Warden authorization: verifying caller identity before admitting a connection, serializing overlapping writes in a durable journal, enforcing policy rules before effects apply, replacing deletion with archival, and projecting redacted operation evidence to independent reviewers.",
+      "status": "Core Warden rule evaluation, persistent Daemon hosting, five-family registry, tsidentity admission, durable mutation journal, secondary checkout guards, and Control Center save/health routes are implemented in source and actively migrating under the M1 through M11 contract. Honest current limitations from source: not every policy boundary has finished migrating into the Warden rule list yet (downstream dispatch, handler, and hook checks remain active until equivalent behavioral proof lands); task attribution currently runs in record_only mode so legitimate taskless edits are journaled rather than blocked while end-to-end reviewer evidence is completed, and task-bound manifests generate only for task-associated edits today; Change Requests and the paged pull_required content listener are implemented in source and remain inactive until enabled and restarted; legacy tool discovery remains default while family-surface migration closes; and full live Electron restart proof, configuration-to-consumer propagation audits, and identity cutover checks remain tracked implementation gaps.",
+      "explore": [
+        {
+          "title": "Axon Operations Demo",
+          "href": "/axon/",
+          "text": "Browse the example operation journal, filter applied versus refused records, and inspect per-operation actor and resource summaries."
+        },
+        {
+          "title": "Synapse Task #3112 PolicyGate Review",
+          "href": "/synapse/?open=tasks",
+          "text": "Inspect how Axon safety fix #3112 progressed through opposing Huginn and Muninn reviews, rework, and handoff H1."
+        }
+      ]
+    }
   },
   "telemetry": {
     "purpose": "Telemetry shows how the machine running the agents is doing. CPU load, GPU memory, temperatures, and network activity help you see which resource is under pressure.",
