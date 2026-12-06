@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1450] - Tell the night and morning of the Synapse overnight scenario and the opening evening rows in the tour (#4053)
+Tell the night and morning of the Synapse overnight scenario and the opening evening rows in the tour (#4053)
+
+The Synapse tour now carries every storyboard row from 17:02 to 07:15 in clock order. Three opening beats rewind to 17:02, 17:10 and 17:18. The night beats are the recovered attachment at 00:31, the delivery method at 01:31, the second suspicious task and a research question at 02:15, a peer correction at 02:38, findings sent to review at 03:10, the advisor scoping a conclusion at 03:18, a seat standing down at 04:08, the purged mail at 04:55 and the unchecked machines at 05:44. The morning beats are Huginn reviewing the security findings at 06:45, a seat standing down after a handoff at 06:55 and the morning briefing at 07:15. The guided Plexus steps also show their scenario time.
+
 ## [2026.12.06.1449] - Tell the evening of the Synapse overnight scenario in the tour (#4053)
 Tell the evening of the Synapse overnight scenario in the tour (#4053)
 

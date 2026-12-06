@@ -17,6 +17,31 @@
   "whisper_note": "Please send a short summary of the current handoff.",
   "stories": [
     {
+      "clock": "17:02",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41092']",
+      "title": "Back to the start of the evening: a specialist is launched",
+      "before": "At 17:02 the advisor launched a security engineer for the threat-analysis project through the launcher, on the second Gemini slot.",
+      "why": "Choosing the specialist and the provider is the advisor's call, and Synapse records the join with who launched it.",
+      "after": "Agent threat-analysis-security-engineer-i1-gemini joined the project, launched by the advisor, eight minutes before the operator's first directive."
+    },
+    {
+      "clock": "17:10",
+      "selector": "[data-walkthrough-target='message-41095']",
+      "title": "The operator briefs the advisor",
+      "before": "At 17:10 the operator gave the advisor its first directive and then left until morning: service desk ticket SD-4412, malware blocked on WS-FIN-014 and the machine contained. Take it, confirm containment, and sweep the VLAN.",
+      "why": "The operator gives direction once and the advisor carries it across projects, bringing back only what needs a decision.",
+      "after": "The advisor answered each directive in the thread within a few minutes: SD-4412 is taken and routed to threat-analysis, the Office 2026 build continues with the pilot held, and the Axon change keeps moving toward review."
+    },
+    {
+      "clock": "17:18",
+      "selector": "[data-walkthrough-target='message-41116']",
+      "title": "The evening dispatch is confirmed",
+      "before": "The advisor confirmed that all three directives were routed across three projects: threat-analysis, office-2026 and axon.",
+      "why": "Specialists on different providers work in parallel under one advisor. Gemini, Codex and Claude seats are all in use, and a reserved Grok seat joins at close-out.",
+      "after": "The pilot deployment, #3126, is on hold from now until security clears its machines."
+    },
+    {
       "clock": "17:22",
       "selector": "[data-walkthrough-target='message-41122']",
       "title": "Holding a rollout (Office 2026)",
@@ -121,6 +146,15 @@
       "after": "Illustrative scenario, continued: later work shows whether the correction held. Next submissions that pass review mean it did, and the same gaps returning mean it did not. The highlighted row is real: the advisor caught powershell-7-expert after 37 repeated reads with zero edits and redirected the work. Comparing corrections like these across models is part of our engineering direction."
     },
     {
+      "clock": "00:31",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41375']",
+      "title": "The original attachment is recovered",
+      "before": "At 00:29 the security engineer finished retrieving the user's mail cache from the contained WS-FIN-014, a transfer that took about 2 hours 40 minutes at the containment rate.",
+      "why": "Containment limited the host to its management channel, so the evidence came back slowly and the work did not wait on it. The record shows what was recovered and from where.",
+      "after": "The message arrived at 16:38:20 from an external sender that had never mailed anyone here, addressed to the user only. Its subject asked for action, and its attachment was a macro document, Q4_Invoice_Adjustments.docm, 184 KB."
+    },
+    {
       "clock": "01:21",
       "selector": "[data-walkthrough-target='message-41399']",
       "title": "Opposing reviewers: Huginn and Muninn (Axon)",
@@ -129,12 +163,109 @@
       "after": "Both reviewers read #3112. Huginn passed it: hot path, durability and back-pressure verified, p95 4.2ms against a 5ms target. Muninn sent it back: reloading policy cleared the active lease before the next snapshot loaded, so a tool call in a window of about 40ms was allowed with no policy evaluated, and the Codex developer reproduced it independently. The advisor overrode neither. Huginn's pass stands for what it covered, and R1 made one change so both reviewers see the fix."
     },
     {
+      "clock": "01:31",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41405']",
+      "title": "The delivery method is confirmed",
+      "before": "The security engineer opened the document in an isolated virtual machine with the production Office build and default macro settings, and clicked Enable Content by script.",
+      "why": "Testing the real file turned a working theory into a confirmed delivery method that other teams can act on.",
+      "after": "Nothing happens until Enable Content is clicked. Then the macro writes syncsvc.ps1, byte-identical to the file on WS-FIN-014, and registers the scheduled task OfficeSyncCheck. The finding went to the Office team as a gap in their package, task #3148."
+    },
+    {
+      "clock": "02:15",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41435']",
+      "title": "A second suspicious task, and a research question",
+      "before": "At checkpoint 24 of 48 the security engineer flagged WS-FIN-021: an unsigned scheduled task named PrintSyncCheck, in the same folder and naming pattern as the malicious task.",
+      "why": "The hash differs and there is no traffic to the external address, but the name is too close to dismiss. Illustrative: the demo data records no research request here. In Synapse a question like this can go out as a research request to a research specialist such as Verity Vulture, who returns sourced evidence.",
+      "after": "The advisor agreed not to contain the machine on a name similarity alone. A new task, #3149, was created from #3141 to confirm what the task is, and the pilot hold already covers WS-FIN-021."
+    },
+    {
+      "clock": "02:38",
+      "project": "/srv/fleet/it-ops/office-2026",
+      "selector": "[data-walkthrough-target='message-41460']",
+      "title": "One specialist corrects another's work",
+      "before": "The PowerShell specialist checked the Office engineer's macro baseline script against a fresh install and found the key PowerPoint written as Powerpoint.",
+      "why": "The registry ignores case but the script's compare does not, so it would report set on every run and a later baseline would flag drift that is not there. A peer who tests against a real install catches what a reading would miss.",
+      "after": "The Office engineer is asked to fix the key name now. Everything else in the table matches the installed key layout."
+    },
+    {
+      "clock": "03:10",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41479']",
+      "title": "Findings go to independent review",
+      "before": "The security engineer submitted its interim finding on #3140 for independent review: no sign of spread beyond WS-FIN-014.",
+      "why": "Review puts the claim in front of reviewers who did not write it. The finding carries its evidence: the sequence of events, why there is no spread, and what is still unchecked.",
+      "after": "The payload was a downloader only. Its outbound request to the external address was blocked at the proxy with 0 bytes returned, so the second stage never arrived, and the host was contained at 16:44."
+    },
+    {
+      "clock": "03:18",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41491']",
+      "title": "The advisor challenges an overly broad conclusion",
+      "before": "The advisor asked the security engineer to scope the word contained in the finding.",
+      "why": "As written, a reader could take it as covering all 48 machines on the VLAN. It covers the 24 checked plus the mail and egress evidence.",
+      "after": "The coverage goes into the conclusion line itself, so the operator and the reviewer read the same claim, and it does not have to be walked back when the remaining machines are checked."
+    },
+    {
+      "clock": "04:08",
+      "selector": "[data-walkthrough-target='message-41536']",
+      "title": "A seat stands down and queued work starts",
+      "before": "The PowerShell specialist finished its reduced task and stood down at 04:08. At 04:12 the advisor released the queued mail search, #3143, to the security engineer as a second session.",
+      "why": "Capacity returns to the pool when work ends. The search had waited since 17:46, and the advisor never launched a third Gemini agent to run it sooner.",
+      "after": "Fleet now: 2 Claude, 2 Codex and 2 Gemini seats, the Gemini pair being the security engineer's two sessions."
+    },
+    {
+      "clock": "04:55",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41560']",
+      "title": "More malicious messages are removed",
+      "before": "The mail search found that the same message reached 4 mailboxes within four seconds at 16:38.",
+      "why": "A work receipt turns a search into a result others can rely on: who received it, who opened it, and what was done about it.",
+      "after": "The three other copies were never opened, and all three were purged, including recoverable items. Word never started on a macro document from the mail cache on those machines."
+    },
+    {
+      "clock": "05:44",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41583']",
+      "title": "The advisor asks what not checked contains",
+      "before": "The security engineer reported 31 of 48 machines checked. The advisor asked which machines are the 17 unchecked, and whether WS-FIN-014 itself is one of them.",
+      "why": "The operator will ask what not checked contains. A coverage count is only useful when the unchecked part is named.",
+      "after": "The 17 are the machines still powered off overnight, to be checked from the 07:30 logons, plus WS-FIN-014 itself, which remains contained."
+    },
+    {
       "clock": "06:38",
       "selector": "[data-walkthrough-target='message-41617']",
       "title": "Specialist families and cross-provider handoff",
       "before": "Divergent Cortex combines distinct specialist families across providers: Advisors, Maestros, Ravens, Doctor and Mentor, Architects, Engineers, Researchers, Scenographers, and Horologists. When one specialist nears its context ceiling, it hands custody to another instead of pushing on.",
       "why": "Agent identity is independent of the underlying provider. Here a Claude Maestro transfers #3112 via handoff record H1 to a Codex developer with completed work, open checks, and review requirements intact.",
       "after": "axon-maestro crossed 81% context with #3112 R1 nearly done and wrote handoff record H1. The advisor approved it, and axon-mcp-developer-i1-codex took custody."
+    },
+    {
+      "clock": "06:45",
+      "project": "/srv/fleet/it-ops/threat-analysis",
+      "selector": "[data-walkthrough-target='message-41618']",
+      "title": "Huginn reviews the security findings",
+      "before": "Review started on the #3140 interim finding, with the #3143 addendum: 4 deliveries, 3 purged unopened, sender domain blocked.",
+      "why": "A claim of no spread goes to independent reviewers before the operator relies on it, and the queue puts incident findings ahead of platform reviews.",
+      "after": "The queue after it is #3149, the WS-FIN-021 confirmation, then #3112 R1. The reviewer is not the seat that wrote the finding."
+    },
+    {
+      "clock": "06:55",
+      "project": "/srv/fleet/cortex-mcp/axon",
+      "selector": "[data-walkthrough-target='message-41631']",
+      "title": "A seat stands down after handing over",
+      "before": "axon-maestro told the Codex developer that #3112 is theirs and stood down to free the Claude slot.",
+      "why": "Everything it knew is in handoff record H1 and nothing was left uncommitted, so the next seat starts from the record, not from memory.",
+      "after": "Before the maestro left, the developer had asked whether commit e5c81fa was pushed and whether anything was uncommitted, and the maestro answered from H1."
+    },
+    {
+      "clock": "07:15",
+      "selector": "[data-walkthrough-target='message-41650']",
+      "title": "The morning briefing",
+      "before": "The advisor's morning recap covers the night from 17:15 to 07:15: what is done, what is in progress, what is still open, and one question for the operator.",
+      "why": "The operator brings only what needs a decision, and the briefing is where the advisor hands it over.",
+      "after": "The question: 31 of 48 machines on the VLAN have been checked and 29 were clean. Release the Office 2026 pilot to the cleared machines now, or wait for the full sweep? The release stays the operator's decision."
     }
   ],
   "pacing": {
@@ -183,6 +314,7 @@
     },
     {
       "selector": "[data-walkthrough-target='message-41137']",
+      "clock": "17:39",
       "title": "Agent indicator report arrived",
       "before": "The security engineer received the automated alert, claimed task #3140, and posted the indicators from the quarantined artifacts.",
       "why": "Expand the row to inspect what the agent already extracted before you contribute additional findings.",
@@ -277,12 +409,14 @@
     },
     {
       "selector": "[data-tour-fleet-command=\"skill\"]",
+      "clock": "17:21",
       "title": "Give an agent a skill",
       "before": "Skill sends a ready-made set of instructions to the selected agent.",
       "why": "It is how an operator gives an agent a repeatable job without retyping it."
     },
     {
       "selector": "[aria-label=\"Invoke skill\"][role=\"group\"]",
+      "clock": "17:21",
       "title": "Send a skill",
       "before": "Choose a fleet skill such as cortex-toolbox:api-standards, then choose Invoke skill.",
       "why": "Synapse delivers the selected standards or workflow directly to the agent and reports delivery.",
@@ -294,12 +428,14 @@
     },
     {
       "selector": "[data-tour-fleet-command=\"whisper\"]",
+      "clock": "17:21",
       "title": "Send a private note",
       "before": "Whisper opens a private note to the selected agent.",
       "why": "Use it for one-to-one direction. Anything the whole team should see belongs in Threads."
     },
     {
       "selector": "[role=\"dialog\"].cortex-respond .cortex-respond__details, [role=\"dialog\"].cortex-respond textarea",
+      "clock": "17:21",
       "title": "Write the note",
       "before": "The tour writes a short note and sends it to the selected agent.",
       "manual": "Type a short note to the selected agent, then choose Send message.",
@@ -331,12 +467,14 @@
     },
     {
       "selector": "[data-tour-thread-system]",
+      "clock": "17:15",
       "title": "Automatic detection alert",
       "before": "Synapse System ingested the blocking IDS and endpoint detection automatically, created task #3140, and alerted the investigating agents.",
       "why": "The system generates the task and launches or alerts specialists automatically without anyone forwarding the alert by hand."
     },
     {
       "selector": "[data-walkthrough-target=\"message-41109\"]",
+      "clock": "17:15",
       "title": "Inspect the generated alert",
       "before": "The chevron expands the system-generated task alert in place.",
       "why": "You can review the detection ID, containment status, and task details without leaving Threads.",
