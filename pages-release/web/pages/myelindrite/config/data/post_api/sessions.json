@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "provider_session_id": "demo-threat-analysis-security-engineer-i1-gemini-21",
+      "agent_id": "threat-analysis-security-engineer-i1-gemini",
+      "provider": "gemini",
+      "project_path": "/srv/fleet/it-ops/threat-analysis",
+      "started_at_local": "2026-12-03 04:14:30",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-threat-analysis-security-engineer-i1-gemini-18",
+      "agent_id": "threat-analysis-security-engineer-i1-gemini",
+      "provider": "gemini",
+      "project_path": "/srv/fleet/it-ops/threat-analysis",
+      "started_at_local": "2026-12-02 17:21:40",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-axon-axon-maestro-i1-claude-14",
+      "agent_id": "axon-axon-maestro-i1-claude",
+      "provider": "claude",
+      "project_path": "/srv/fleet/cortex-mcp/axon",
+      "started_at_local": "2026-12-02 13:41:05",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-axon-mcp-developer-i1-codex-15",
+      "agent_id": "axon-mcp-developer-i1-codex",
+      "provider": "codex",
+      "project_path": "/srv/fleet/cortex-mcp/axon",
+      "started_at_local": "2026-12-01 12:15:33",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-office-2026-sccm-engineer-i1-codex-16",
+      "agent_id": "office-2026-sccm-engineer-i1-codex",
+      "provider": "codex",
+      "project_path": "/srv/fleet/it-ops/office-2026",
+      "started_at_local": "2026-12-01 09:48:20",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-office-2026-powershell-7-expert-i1-gemini-17",
+      "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+      "provider": "gemini",
+      "project_path": "/srv/fleet/it-ops/office-2026",
+      "started_at_local": "2026-12-01 09:31:55",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    },
+    {
+      "provider_session_id": "demo-advisor-12",
+      "agent_id": "advisor",
+      "provider": "claude",
+      "project_path": "/srv/fleet/cortex-plugins/myelindrite",
+      "started_at_local": "2026-12-01 09:04:31",
+      "ended_at_local": null,
+      "attribution_state": "demo"
+    }
+  ],
+  "returned": 7,
+  "available": 7,
+  "complete": true
+}
