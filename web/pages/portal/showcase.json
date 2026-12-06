@@ -1,13 +1,33 @@
 {
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex is five connected tools for running teams of AI coding agents. MyelinDrite starts the agents, Synapse is where they coordinate, Axon records the file changes they make, Palimpsest tracks their usage, and Telemetry watches the machine they run on.",
+    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest captures full-session token and transcript telemetry, and Telemetry observes the host.",
     "pieces": [
-      { "title": "MyelinDrite", "href": "/myelindrite/", "text": "Starts the agents. You choose the project, provider, model, and role for each one." },
-      { "title": "Synapse", "href": "/synapse/", "text": "Where the agents and the people directing them coordinate: conversations, assignments, and reviews." },
-      { "title": "Axon", "href": "/axon/", "text": "Records the file changes the agents make, so a reviewer can trace each one to its operation." },
-      { "title": "Palimpsest", "href": "/palimpsest/", "text": "Keeps a searchable record of their sessions and tracks token use and provider quotas." },
-      { "title": "Telemetry", "href": "/telemetry/", "text": "Shows how the machine everything runs on is doing." }
+      {
+        "title": "MyelinDrite",
+        "href": "/myelindrite/",
+        "text": "Solves multi-provider agent orchestration and process-bound identity, launching and monitoring Claude, Codex, Gemini, and Grok seats so no agent can spoof another seat or run unmonitored."
+      },
+      {
+        "title": "Synapse",
+        "href": "/synapse/",
+        "text": "Solves multi-agent coordination and review governance in PostgreSQL, giving cross-provider teams shared threads, versioned task ledgers, opposing Raven reviews, and human steering authority."
+      },
+      {
+        "title": "Axon",
+        "href": "/axon/",
+        "text": "Solves safe execution between autonomous agents and local systems, using its persistent Daemon and Warden policy engine to authorize mutations before they apply and project durable evidence."
+      },
+      {
+        "title": "Palimpsest",
+        "href": "/palimpsest/",
+        "text": "Solves fragmented AI working history across providers, ingesting and normalizing full-session transcripts, tool events, token usage, cost, and quota telemetry into one queryable corpus."
+      },
+      {
+        "title": "Telemetry",
+        "href": "/telemetry/",
+        "text": "Solves real-time workstation observability beneath local models and concurrent agents, tracking CPU, GPU, VRAM, thermals, processes, and network traffic across Netdata, Linux sockets, and Zeek."
+      }
     ]
   },
   "palimpsest": {
@@ -425,26 +445,114 @@
     }
   },
   "telemetry": {
-    "purpose": "Telemetry shows how the machine running the agents is doing. CPU load, GPU memory, temperatures, and network activity help you see which resource is under pressure.",
-    "fits": "It watches the machine that MyelinDrite, Synapse, Axon, and Palimpsest all run on.",
+    "purpose": "Telemetry provides real-time runtime and workstation observability beneath the agent fleet. It tracks CPU scheduling, GPU engines and VRAM, thermals, top processes, and network paths so operators can isolate hardware pressure.",
+    "fits": "Monitors the host running MyelinDrite seats, Synapse, Axon, Palimpsest, and local inference runtimes so hardware bottlenecks stay separate from agent stalls.",
     "scenarios": [
       {
-        "title": "Finding the bottleneck",
-        "text": "When several agents run at once and work slows down, the Overview shows whether the CPU, memory, or GPU is under pressure."
+        "title": "Pinpointing host bottlenecks",
+        "text": "When concurrent seats or local models slow down, Overview and GPU show whether CPU threads, VRAM, RAM, disk, or network carry the load."
       },
       {
-        "title": "Running local models",
-        "text": "The Model lab lists the local model runtimes, the llama-server settings, and the models on disk."
+        "title": "Thermal and process checks",
+        "text": "During sustained runs, Thermals and Processes surface hot sensors, fan curves, and the top-ten CPU and resident RAM consumers."
       }
     ],
-    "also": "It is also the place to check temperatures and fan speeds during a long run, and to see which programs use the most CPU and memory.",
+    "also": "Also includes Model lab for inspecting local runtimes, llama-server settings, and on-disk model specs.",
     "capabilities": [
-      { "title": "Overview", "text": "Read the loaded model, GPU temperature, and the latest sample, with a card for each resource." },
-      { "title": "CPU", "text": "Follow utilization, each core's load and clock, the run queue, and pressure." },
-      { "title": "GPU", "text": "Follow the GPU's engines, temperature, power, memory, and PCIe traffic." },
-      { "title": "Thermals", "text": "Read every temperature sensor and fan, each in the band it belongs to." },
-      { "title": "Network and processes", "text": "See throughput and TCP health by interface, and the ten processes using the most CPU and memory." }
+      {
+        "title": "Overview and bottlenecks",
+        "text": "Inspect 15-minute trend cards for CPU threads, VRAM, RAM, disk, and network, each with drill-down figures (Overview)."
+      },
+      {
+        "title": "CPU and GPU engines",
+        "text": "Follow per-core utilization and clocks, load and pressure, plus GPU SM utilization, VRAM holdings, and PCIe traffic (CPU, GPU)."
+      },
+      {
+        "title": "Thermals and processes",
+        "text": "Compare temperature sensors and fan curves by status band alongside top-ten CPU and resident RAM rankings (Thermals, Processes)."
+      },
+      {
+        "title": "Network and Model lab",
+        "text": "Inspect aggregate and interface throughput plus local runtime status, llama-server parameters, and on-disk models (Network, Model lab)."
+      }
     ],
-    "try": "Start with Overview, then open GPU to compare how busy the device is with how much memory it is using. The readings in the demo are illustrative."
+    "try": "Start on Overview, open GPU to compare engine load against VRAM holdings, and check Thermals or Processes. Demo readings come from an illustrative 15-minute snapshot.",
+    "depth": {
+      "problem": "Running multiple autonomous coding agents alongside local language models puts sustained pressure on host CPU queues, GPU engines, VRAM, cooling, and network links. Without dedicated workstation observability, operators cannot distinguish a thermal throttle, VRAM ceiling, or saturated interface from a stuck agent or slow upstream API. Telemetry separates real-time host instrumentation from agent coordination while keeping measurement boundaries and collection gaps explicit.",
+      "architecture": [
+        {
+          "title": "Netdata live chart inventory and polling",
+          "text": "Live Telemetry adapts to host hardware by reading Netdata's chart catalog rather than hard-coding one machine layout.",
+          "points": [
+            "Polls Netdata's chart inventory every five minutes to discover NVIDIA and AMD GPUs, NVMe disks, CPU C-state charts, temperature and voltage sensors, and network interfaces.",
+            "Refreshes live readings every five seconds and requests aligned 15-minute, one-hour, six-hour, and 24-hour history windows across Netdata v1 and v2 data endpoints."
+          ]
+        },
+        {
+          "title": "Compute, GPU, thermal, and process boards",
+          "text": "Seven dedicated areas organize workstation readings without mixing unrelated scopes.",
+          "points": [
+            "Covers Overview, CPU (per-core utilization and clocks, load, pressure, run queue, context switches, interrupts, forks, C-states), GPU (SM, memory controller, video encoder/decoder, clocks, VRAM process holdings, PCIe, and AMD GTT/power charts), Thermals (temperatures, voltages, fan RPM and duty), Network, Processes, and Model lab.",
+            "Processes ranks the top-ten consumers for CPU and resident RAM directly from Netdata's live processes function."
+          ]
+        },
+        {
+          "title": "Managed Zeek bandwidth by destination",
+          "text": "Operator-authenticated Visage APIs pair Netdata throughput charts with flow-accurate destination accounting from managed Zeek logs.",
+          "points": [
+            "Reads current and rotated gzip conn.log archives on demand with no database indexer, reporting external or LAN completed-flow upload and download totals across 15-minute, one-hour, six-hour, and 24-hour windows.",
+            "Omits completed flows that cross a window boundary instead of misplacing bytes in time, and plots a separate five-minute open-flow rate chart from 15-second conn-snapshots.log counter deltas without adding them to completed totals."
+          ]
+        },
+        {
+          "title": "Linux socket inventory and route diagnostics",
+          "text": "Connection ownership and routing live in separate live reads rather than being inferred from bandwidth counters.",
+          "points": [
+            "An operator-gated Visage API runs Linux ss socket inspection to group peer-connected TCP and UDP sockets (including loopback) by visible application owner, listing PID, protocol, state, and endpoints while counting unattributed sockets explicitly.",
+            "Combines preferred IPv4 and IPv6 route lookup with Netdata TCP connection, retransmission, error, and handshake charts."
+          ]
+        },
+        {
+          "title": "Public showcase snapshot pipeline",
+          "text": "The public Telemetry demo runs from a static, scrubbed 15-minute envelope capture rather than querying live workstation services.",
+          "points": [
+            "Anonymizes process names into generic application labels, scrubs drive and interface identifiers, strips PIDs, and fixes the history selector to a 15-minute snapshot.",
+            "Hides operator-gated live panels (preferred routing, Zeek destination bandwidth, and Linux socket diagnostics) when built in showcase mode."
+          ]
+        }
+      ],
+      "engineering": [
+        {
+          "title": "Explicit measurement boundaries and source dialogs",
+          "text": "Every Telemetry card carries a source dialog stating what it reads, its refresh cadence, and its caveats.",
+          "points": [
+            "Missing collector fields render explicitly as not reported instead of zero, and status bands come from the served view state rather than client guesses.",
+            "Zeek destination bytes stay labeled Unattributed until in-flight process correlation exists; socket counts are never treated as a proxy for bandwidth."
+          ]
+        },
+        {
+          "title": "Hardware-adaptive routing with fail-honest gaps",
+          "text": "Route assembly distinguishes unsupported metrics from live collector failures.",
+          "points": [
+            "Routes without a backing live provider return explicit provider_unavailable responses instead of fabricating empty success rows.",
+            "Live Netdata polls use TanStack Query with abort signals and pause background history anchor updates when the browser tab is hidden."
+          ]
+        }
+      ],
+      "differs": "Generic host monitors either stop at aggregate interface graphs or conflate socket tables with traffic volume. Divergent Cortex Telemetry combines dynamic Netdata hardware discovery, flow-accurate Zeek destination accounting, and live Linux socket inspection under one console while keeping every data source, omitted boundary flow, and unattributed total explicit.",
+      "status": "Live Netdata inventory and chart polling, multi-GPU NVIDIA/AMD route discovery, thermal and fan boards, and Visage's operator-gated Zeek bandwidth and Linux socket APIs are implemented in source, with offline capture replay verifying Zeek completed-flow totals and periodic open-flow rate charts. Honest current limitations from source: the current Telemetry pages are slated for redesign rather than representing a finished UI; as of December 5, 2026, workstation Zeek capture remained Ethernet-only pending administrator provisioning for multi-interface and loopback coverage; Zeek destination bytes remain unattributed to a process; the installed Netdata 1.43.2 processes function returned HTTP 412 requiring bearer-token authorization and process termination is not implemented; live Netdata routes do not supply Model lab runtime or on-disk model entries; and the public showcase displays a static, scrubbed 15-minute snapshot without live routing, Zeek, or socket diagnostics.",
+      "explore": [
+        {
+          "title": "Telemetry Overview Demo",
+          "href": "/telemetry/",
+          "text": "Inspect the illustrative 15-minute CPU thread, VRAM, RAM, disk, and network trend cards."
+        },
+        {
+          "title": "GPU and Thermals Demo",
+          "href": "/telemetry/?area=gpu",
+          "text": "Compare GPU engine utilization, clocks, VRAM holdings, and PCIe bandwidth in the showcase snapshot."
+        }
+      ]
+    }
   }
 }
