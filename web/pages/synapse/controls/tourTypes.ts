@@ -23,6 +23,8 @@ export interface TourCue {
   legend?: readonly TourLegendEntry[]
   /** The scenario time of a story beat, such as 01:21, shown beside the step count. */
   clock?: string
+  /** The storyboard times, such as 19:03 and 19:06, that one story beat covers when rows are combined. */
+  rows?: readonly string[]
   /** The project whose Threads the beat reads from; a story without one uses the story project. */
   project?: string
 }
