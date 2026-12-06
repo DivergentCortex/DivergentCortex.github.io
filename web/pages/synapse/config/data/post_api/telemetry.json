@@ -1,0 +1,53 @@
+{
+  "route": "/api/synapse/telemetry",
+  "capture": {
+    "run": "synapse-demo",
+    "api": "/api/synapse",
+    "illustrative": true
+  },
+  "views": {
+    "postgres": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "telemetry": {
+          "connection_model": null,
+          "database_name": null,
+          "max_connections": null,
+          "total_connections": null,
+          "active_queries": null,
+          "idle_connections": null,
+          "waiting_connections": null,
+          "saturation_percent": null
+        }
+      }
+    },
+    "event-bus": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "telemetry": {
+          "notification_queue_saturation_percent": null,
+          "listener_connections": null,
+          "delivery_latency_ms": null,
+          "delivery_latency_available": false,
+          "delivery_latency_status": "Delivery latency is not measured in the demo."
+        }
+      }
+    },
+    "modules": {
+      "query": {},
+      "response": {
+        "ok": true,
+        "module_health": {
+          "process_start_time": null,
+          "total_modules_tracked": null,
+          "diverged_count": null,
+          "diverged_modules": [],
+          "modules": {},
+          "affected_runtimes_summary": []
+        }
+      }
+    }
+  }
+}

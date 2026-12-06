@@ -1,0 +1,30 @@
+{
+  "step_interval_ms": 12000,
+  "steps": [
+    {
+      "page": "watch",
+      "title": "Plexus",
+      "hint": "The project cards show which teams are active. Open a project to follow its thread, or expand a message to see how a directive turns into work."
+    },
+    {
+      "page": "fleet",
+      "title": "Fleet",
+      "hint": "Open a seat to see its work and recent activity. Switch to Idle to see the seats on standby after their overnight work."
+    },
+    {
+      "page": "tasks",
+      "title": "Tasks",
+      "hint": "Open a resolved task to follow the specification, submitted work, and review decisions in its ledger."
+    },
+    {
+      "page": "advisor",
+      "title": "Advisor",
+      "hint": "Read the operator's conversation with the advisor. The recap pulls together what finished overnight and what still needs a decision."
+    },
+    {
+      "page": "roadmap",
+      "title": "Roadmap",
+      "hint": "Choose a project to see its milestones, work in rework, and the decisions that explain what happens next."
+    }
+  ]
+}

@@ -5,13 +5,17 @@
     "overview": {
       "title": "Overview"
     },
+    "network": {
+      "title": "Network",
+      "description": "Netdata throughput, interface activity and TCP health."
+    },
     "thermals": {
       "title": "Thermals",
       "description": "Every temperature sensor and fan, each in the band the view serves."
     },
     "processes": {
       "title": "Processes",
-      "description": "What is using the CPU, the memory and the GPU right now."
+      "description": "The ten processes using the most CPU and RAM right now."
     },
     "lab": {
       "title": "Model lab",
@@ -24,10 +28,6 @@
     "cpu": {
       "title": "CPU",
       "description": "CPU utilization, each core's load and clock, run queue, pressure and scheduler activity."
-    },
-    "disk": {
-      "title": "Disk",
-      "description": "How full the root disk is, what fills it, every time it ran out of space, and how hard it is working."
     }
   },
   "sections": {
@@ -35,8 +35,6 @@
     "history": "Last 15 minutes",
     "sensors": "Sensors",
     "cooling": "Cooling",
-    "cpu_processes": "By CPU",
-    "memory_gpu": "By memory and GPU",
     "runtimes": "Runtimes",
     "models": "Models on disk",
     "gpu": "GPU",
@@ -51,11 +49,7 @@
     "cpu_utilization": "Utilization",
     "cpu_cores": "Cores",
     "cpu_load": "Load & pressure",
-    "cpu_scheduler": "Scheduler",
-    "disk_space": "Space",
-    "disk_filling": "What fills it",
-    "disk_incidents": "Out of space",
-    "disk_activity": "Activity"
+    "cpu_scheduler": "Scheduler"
   },
   "header": {
     "model": "model",
@@ -72,7 +66,6 @@
     "cpu": "CPU",
     "cpu_temperature": "CPU temperature",
     "ram": "RAM",
-    "disk": "Disk",
     "vram": "VRAM",
     "gpu_temperature": "GPU temperature",
     "last_sample": "Last sample",
@@ -106,7 +99,7 @@
     "fan_history": "Fan history",
     "top_cpu": "Top processes by CPU",
     "gpu_processes": "GPU processes",
-    "top_rss": "Top resident memory",
+    "top_rss": "Top processes by RAM",
     "top_vram": "Top VRAM",
     "cpu_threads": "Per thread",
     "cpu_temperatures": "CPU temperatures",
@@ -118,11 +111,24 @@
     "network": "Network",
     "history_disk_mb_s": "Disk history",
     "history_network_mbps": "Network history",
+    "history_network_aggregate": "Aggregate throughput",
+    "history_network_interface": "Interface throughput",
+    "history_network_interface_drops": "Interface drops",
+    "history_network_interface_errors": "Interface errors",
+    "history_network_tcp_connections": "Established TCP connections",
+    "history_network_tcp_errors": "TCP errors and retransmissions",
+    "history_network_tcp_handshakes": "TCP handshakes and resets",
     "gpu_spec": "GPU specifications",
     "history_gpu_sm_percent": "Core (SM) utilization",
     "history_gpu_mem_ctrl_percent": "Memory controller utilization",
     "history_gpu_encoder_percent": "Encoder (NVENC) utilization",
     "history_gpu_decoder_percent": "Decoder (NVDEC) utilization",
+    "history_gpu_power_state": "GPU power states",
+    "history_gpu_core_clock": "GPU core clock",
+    "history_gpu_memory_clock": "GPU memory clock",
+    "history_gpu_fan": "GPU fan duty",
+    "history_gpu_gtt": "Graphics translation table memory",
+    "history_cpu_idle": "C-state residency",
     "history_pcie_bandwidth": "PCIe bandwidth",
     "history_pcie_bandwidth_percent": "PCIe bandwidth, percent of link",
     "cpu_now": "CPU now",
@@ -136,18 +142,7 @@
     "history_cpu_pressure": "CPU pressure",
     "history_cpu_run_queue": "Run queue",
     "history_cpu_events": "Context switches & interrupts",
-    "history_cpu_forks": "Processes started",
-    "disk_now": "Root disk now",
-    "disk_space": "Root disk space",
-    "disk_folders_root": "Largest top-level folders",
-    "disk_folders_home": "Largest folders in home",
-    "disk_incidents_daily": "\"No space left on device\" errors per day",
-    "disk_incident_sources": "Programs that hit a full disk",
-    "history_disk_io": "Read & write",
-    "history_disk_util": "Disk busy",
-    "history_disk_latency": "Operation time",
-    "history_disk_backlog": "Backlog",
-    "history_disk_daily": "Data moved per day, last 6 months"
+    "history_cpu_forks": "Processes started"
   },
   "unserved_history": {
     "gpu_util": "utilisation history"
