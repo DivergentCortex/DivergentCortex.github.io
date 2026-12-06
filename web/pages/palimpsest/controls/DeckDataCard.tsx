@@ -1,9 +1,9 @@
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
-import { DataCardChart, DataCardEvidenceRow, DataCardExample, DataCardNote, DataCardReadingRow, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
+import { DataCardChart, DataCardEvidenceRow, DataCardNote, DataCardReadingRow, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import { UnservedNotice } from '@/core/components/UnservedNotice'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
-import { SpecChart } from '@/core/charts/spec/SpecChart'
+import { SpecChart } from '../charts/SpecChart'
 import type { TileItem } from '../data/types'
 
 interface DeckDataCardProps {
@@ -33,7 +33,6 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
   return (
     <DataCard title={tile.title} onInfo={tile.onInfo} onOpen={tile.onOpen}>
       <DataCardEvidenceRow>
-        {tile.example && <DataCardExample why={tile.exampleWhy} />}
         <RecessedWell tone="frost" utilityIcon={dateLike ? 'dateRange' : 'session'}
           tooltip={rangeTip} ariaLabel={`${tile.range}. ${rangeTip ?? ''}`} onClick={tile.onInfo}>
           <span>{tile.range}</span>

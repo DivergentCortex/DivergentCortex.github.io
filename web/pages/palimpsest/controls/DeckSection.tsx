@@ -1,4 +1,4 @@
-import helpConfig from '@palimpsest/help'
+import helpConfig from '../config/help.config.json'
 import { PageSection } from '@/core/layout/Page'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { RecessedWell } from '@/core/components/RecessedWell'
