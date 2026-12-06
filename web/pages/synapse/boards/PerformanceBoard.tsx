@@ -1,15 +1,23 @@
+import '@/core/components/StatusCard.css'
+import '@/core/components/StatusCardGrid.css'
+import '@/core/components/MetricList.css'
 import type { CSSProperties } from 'react'
-import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { StatusIcon, UtilityIcon } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import { Meter } from '../../../../../foundation/frontend/src/core/components/Meter'
-import { readPrimaryView } from '../data/postApi'
+import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { StatusIcon, UtilityIcon } from '@/core/components/icons/VisageIcons'
+import { Meter } from '@/core/components/Meter'
+import { useSynapseResponse } from '../data/liveApi'
 import { formatCount } from '../format/count'
 import { formatDuration } from '../format/duration'
 import { NOT_REPORTED_TEXT, bandTone } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
 import { leaderboardColumns, performanceCards } from '../icons/glyphs'
-import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
-import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
+import { UnservedNotice } from '@/core/components/UnservedNotice'
+import { ProviderName } from '@/core/components/ProviderName'
+import { ColumnHeading } from '@/core/components/ColumnHeading'
+import { SectionHeader } from '@/core/components/SectionHeader'
+import { ContentState } from '@/core/components/ContentState'
+import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { OPERATOR_SESSION_PATH, OperatorSession } from './OperatorSession'
 
 interface Score {
   agent_persona: string | null
@@ -63,7 +71,7 @@ function SummaryCard({ card, summary }: { card: (typeof performanceCards)[number
 function ColumnHeader({ column }: { column: (typeof leaderboardColumns)[number] }) {
   return <span role="columnheader" className="cortex-perf__name">
     {column.status ? <StatusIcon status={column.status} /> : <UtilityIcon name={column.utility ?? 'agent'} size={16} />}
-    <span>{column.label}</span>
+    <ColumnHeading>{column.label}</ColumnHeading>
     <CardHelpButton entryKey={column.help} />
   </span>
 }
@@ -90,27 +98,31 @@ function LeaderboardRow({ row }: { row: Score }) {
 const renderColumn = (column: (typeof leaderboardColumns)[number]) => <ColumnHeader key={column.label} column={column} />
 const renderRow = (row: Score) => <LeaderboardRow key={`${row.agent_persona}:${row.model_provider}`} row={row} />
 
-/** Agent performance: the fleet summary cards and the captured scoreboard, one row per agent and provider in served order. */
 export function PerformanceBoard() {
-  const scoreboard = readPrimaryView<Scoreboard>('agents', 'scoreboard')
-  const summary = readPrimaryView<{ items?: readonly ScoreboardSummary[] }>('agents', 'scoreboard-summary')?.items?.[0] ?? null
+  const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
+  const authenticated = !session.isError && session.data?.authenticated === true
+  const scoreRead = useSynapseResponse<Scoreboard>('agents', 'scoreboard', undefined, authenticated)
+  const scoreboard = scoreRead.data
+  const summaryRead = useSynapseResponse<{ items?: readonly ScoreboardSummary[] }>('agents', 'scoreboard-summary', undefined, authenticated)
+  const summary = summaryRead.data?.items?.[0] ?? null
   const served = { returned: scoreboard?.returned ?? null, available: scoreboard?.available ?? null, complete: scoreboard?.complete ?? null }
   return <div className="cortex-metric-list">
-    <section className="status-card-grid cortex-popout__fixed" aria-label="Fleet summary">
+    {!authenticated && !session.isPending && <OperatorSession />}
+    <SectionHeader title="Fleet summary" />
+    {summary && <section className="status-card-grid cortex-popout__fixed" aria-label="Fleet summary">
       {performanceCards.map(card => <SummaryCard key={card.label} card={card} summary={summary} />)}
-    </section>
-    {summary === null && <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=scoreboard-summary response (config/data/post_api/agents.json)</UnservedNotice>}
-    <div className="cortex-popout__section-head">
-      <span className="cortex-perf__name"><UtilityIcon name="builder" size={16} /><h3 className="cortex-popout__section-title">Leaderboard</h3></span>
-      {scoreboard && <RecessedWell tone="violet">{scoreboard.returned} of {scoreboard.available} · {scoreboard.complete ? 'complete' : 'partial'}</RecessedWell>}
-      <CardHelpButton entryKey="perf_leaderboard" served={served} />
-    </div>
+    </section>}
+    {!summary && <ContentState status={summaryRead.pending || session.isPending ? 'loading' : 'unavailable'}
+      detail={summaryRead.error ?? session.error?.message ?? (authenticated ? 'Fleet summary unavailable.' : 'Sign in to read agent performance.')} />}
+    <SectionHeader title="Leaderboard"
+      meta={scoreboard && <RecessedWell tone="frost">{scoreboard.returned} of {scoreboard.available}</RecessedWell>}
+      actions={<CardHelpButton entryKey="perf_leaderboard" served={served} />} />
     {scoreboard ? <div className="cortex-perf__table" role="table" aria-label="Leaderboard">
       <div className="cortex-metric-list__columns" role="row" style={columns}>
         {leaderboardColumns.map(renderColumn)}
       </div>
       {scoreboard.items.map(renderRow)}
       {scoreboard.returned === 0 && <RecessedWell tone="quiet">0 rows returned</RecessedWell>}
-    </div> : <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=scoreboard response (config/data/post_api/agents.json)</UnservedNotice>}
+    </div> : authenticated && <ContentState status={scoreRead.pending ? 'loading' : 'unavailable'} detail={scoreRead.error ?? 'Leaderboard unavailable.'} />}
   </div>
 }

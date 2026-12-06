@@ -1,12 +1,17 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { Button } from '../../../../../foundation/frontend/src/core/components/Button'
-import { RecessedWell, type WellTone } from '../../../../../foundation/frontend/src/core/components/RecessedWell'
-import { Card } from '../../../../../foundation/frontend/src/core/components/Surface'
+import { useState, type ReactNode } from 'react'
+import { Button } from '@/core/components/Button'
+import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
+import { Card } from '@/core/components/Surface'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
-import { UtilityIcon, type StatusKey } from '../../../../../foundation/frontend/src/core/components/icons/VisageIcons'
-import type { SourceValue } from '../../../../../foundation/frontend/src/core/components/SourceDialog'
-import { readSeatDetail, readSeatRow } from '../data/fleetDetail'
-import { readProjectDisplayName } from '../data/postApi'
+import { UtilityIcon, type StatusKey } from '@/core/components/icons/VisageIcons'
+import type { SourceValue } from '@/core/components/SourceDialog'
+import { useSeatDetail } from '../data/fleetDetail'
+import { seatModel, seatModelLabel } from '../data/seatModels'
+import { useSeatSignals, useTerminalPanes } from '../data/seatSignals'
+import { CompactSeatButton } from './CompactSeatButton'
+import { CodexModelDialog } from './CodexModelDialog'
+import type { AgentRow } from './FleetBoard'
+import { SeatRelief } from './SeatRelief'
 import { formatCount } from '../format/count'
 import {
   NOT_REPORTED_TEXT,
@@ -17,11 +22,13 @@ import {
   surfaceTone,
 } from '../format/stateTone'
 import { CardHelpButton } from '../help/CardHelp'
-import { UnservedNotice } from '../../../../../foundation/frontend/src/core/components/UnservedNotice'
-import { ProjectSwatch } from '../../../../../foundation/frontend/src/core/components/ProjectMark'
-import { ProviderName } from '../../../../../foundation/frontend/src/core/components/ProviderName'
+import { UnservedNotice } from '@/core/components/UnservedNotice'
+import { ProjectSwatch } from '@/core/components/ProjectMark'
+import { ProviderName } from '@/core/components/ProviderName'
 import type { TaskRow } from './TaskBoard'
-import { Pressable } from '../../../../../foundation/frontend/src/core/components/Pressable'
+import { Pressable } from '@/core/components/Pressable'
+import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { OPERATOR_SESSION_PATH, OperatorSession } from './OperatorSession'
 
 interface FactRowProps {
   label: string
@@ -34,7 +41,7 @@ interface FactRowProps {
 function FactRow({ label, tone = 'quiet', utilityIcon, statusIcon, children }: FactRowProps) {
   return (
     <div className="cortex-agent-detail__row">
-      <RecessedWell tone="quiet" utilityIcon={utilityIcon} className="cortex-agent-detail__label">{label}</RecessedWell>
+      <span className="cortex-agent-detail__label cortex-field-label">{utilityIcon && <UtilityIcon name={utilityIcon} size={14} />}{label}</span>
       <RecessedWell tone={tone} statusIcon={statusIcon} className="cortex-agent-detail__value">{children}</RecessedWell>
     </div>
   )
@@ -86,30 +93,27 @@ function DetailTrail({ onBack, help }: { onBack: () => void; help: ReactNode }) 
 }
 
 interface FleetAgentDetailProps {
-  agent_id: string
+  agent: AgentRow
   onBack: () => void
   onOpenTask: (task: TaskRow) => void
 }
 
-/** One seat's detail from the grouped-read captures: identity, liveness, current work, version, tokens, owned tasks and thread activity. */
-export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDetailProps) {
-  const agent = readSeatRow(agent_id)
-  if (!agent) {
-    return (
-      <div className="cortex-agent-detail">
-        <DetailTrail onBack={onBack} help={<CardHelpButton entryKey="fleet_detail_overview" />} />
-        <Card title={agent_id}>
-          <UnservedNotice>UNSERVED in capture: no GET /api/synapse/agents?view=roster row for agent_id={agent_id} (config/data/post_api/agents.json)</UnservedNotice>
-        </Card>
-      </div>
-    )
-  }
-
-  const detail = readSeatDetail(agent_id, agent.project_path ?? null)
+export function FleetAgentDetail({ agent: seat, onBack, onOpenTask }: FleetAgentDetailProps) {
+  const [modelOpen, setModelOpen] = useState(false)
+  const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
+  const authenticated = !session.isError && session.data?.authenticated === true
+  const detail = useSeatDetail(seat, authenticated)
+  const agent = detail.agent
+  const panes = useTerminalPanes(agent.project_path, Boolean(agent.tmux_session))
+  const pane = panes.data?.rows.find(row => row.agent_id === agent.agent_id && row.session === agent.tmux_session)
+  const model = pane ? seatModel({ ...agent, name_provider: agent.name_provider ?? seat.name_provider }, pane) : undefined
+  const signals = useSeatSignals(agent.project_path, [agent], true)
+  const context = signals.context.get(agent.agent_id)
+  const terminal = signals.watched.get(agent.agent_id)
+  const codexTerminal = authenticated && pane?.harness === 'codex'
+  const worker = useLiveResponse<{ ok: boolean }>('/api/synapse/settings/codex-compaction', 15000, codexTerminal)
   const agentRecord = toRecord(agent)
-  const tokens = detail?.tokens ?? null
-  const readiness = detail?.readiness ?? null
-  const tasks = detail?.tasks ?? null
+  const { tokens, readiness, tasks } = detail
   const heldTasks = taskRefs(agent.relief?.task_ids)
   const activity = agent.activity ?? NOT_REPORTED_TEXT
   const status = agent.status ?? NOT_REPORTED_TEXT
@@ -122,9 +126,11 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
   return (
     <div className="cortex-agent-detail">
       <DetailTrail onBack={onBack} help={overviewHelp} />
+      <SeatRelief agent={agent} onRelieved={onBack} />
 
       <Card
         title={agent.display_name ?? agent.agent_id}
+        headingTreatment="elevated"
         provider={agent.model_provider}
         actions={
           <>
@@ -142,20 +148,41 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           <RecessedWell tone="quiet" className="cortex-agent-detail__provider">
             <ProviderName provider={agent.model_provider} size={16}>Provider: {agent.model_provider ?? NOT_REPORTED_TEXT}</ProviderName>
           </RecessedWell>
+          <RecessedWell tone={model?.warning ? 'warning' : 'quiet'}>
+            <span>{panes.pending ? 'Reading model…' : seatModelLabel(model)}</span>
+            {model?.warning && <span>{model.warning}</span>}
+          </RecessedWell>
+          {codexTerminal && <>
+            <Button variant="secondary" size="small" onClick={() => setModelOpen(true)}>Select model</Button>
+            <CompactSeatButton agentId={agent.agent_id} available={worker.data?.ok === true} />
+          </>}
           <RecessedWell tone="violet" utilityIcon={roleUtilityIcon(agent.role)}>
             <span>Role: {agent.role ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
           <RecessedWell tone="quiet">
-            <ProjectSwatch project={readProjectDisplayName(agent.project_path)} />
-            <span className="cortex-agent-detail__path">Project: {agent.project_path ?? NOT_REPORTED_TEXT}</span>
+            <ProjectSwatch project={seat.name_project} />
+            <span className="cortex-agent-detail__path">Project: {agent.name_project ?? seat.name_project ?? NOT_REPORTED_TEXT}</span>
           </RecessedWell>
           <RecessedWell tone={surfaceTone(agent.surface)} utilityIcon="terminal">
             <span>Surface: {surface}</span>
           </RecessedWell>
         </div>
       </Card>
+      {modelOpen && <CodexModelDialog agents={[{ ...agent, name_provider: agent.name_provider ?? seat.name_provider }]} onClose={() => setModelOpen(false)} />}
 
       <BalancedCardGrid>
+        <BalancedCardGridItem>
+          <Card title={<GroupHead icon="terminal" title="Terminal and context" />}>
+            <div className="cortex-agent-detail__facts">
+              <FactRow label="Context window" utilityIcon="tokens">{typeof context?.window === 'number' ? formatCount(context.window) : context?.window ?? NOT_REPORTED_TEXT}</FactRow>
+              <FactRow label="Context" utilityIcon="tokens">{context ? `${Math.round(context.percent)}% ${context.remaining ? 'left' : 'used'}` : NOT_REPORTED_TEXT}</FactRow>
+              <FactRow label="Terminal movement" utilityIcon="terminal" tone={terminal?.terminal_movement_state === 'fresh' ? 'ok' : 'quiet'}>
+                {terminal?.terminal_movement_label ?? NOT_REPORTED_TEXT}
+              </FactRow>
+              <FactRow label="Tool activity" utilityIcon="evidence">{terminal?.tool_activity_label ?? NOT_REPORTED_TEXT}</FactRow>
+            </div>
+          </Card>
+        </BalancedCardGridItem>
         <BalancedCardGridItem>
         <Card
           title={<GroupHead icon="agent" title="Identity" />}
@@ -193,7 +220,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
               </>
             ) : (
               <FactRow label="Readiness" tone="warning" utilityIcon="noCapture">
-                UNSERVED in capture: GET /api/synapse/agents?view=readiness&agent_id={agent.agent_id}
+                {detail.readinessError ?? 'Readiness unavailable'}
               </FactRow>
             )}
           </div>
@@ -238,7 +265,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
         actions={
           <>
             <RecessedWell tone={tokens ? 'frost' : 'warning'} utilityIcon={tokens ? 'tokens' : 'noCapture'}>
-              {tokens ? 'captured post_api' : 'UNSERVED for seat'}
+              {tokens ? 'Live' : 'Unavailable'}
             </RecessedWell>
             <CardHelpButton entryKey="fleet_detail_tokens" served={toRecord(tokens)} />
           </>
@@ -256,7 +283,11 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
             <BalancedCardGridItem><ValueRow label="Active work seconds" value={formatCount(tokens.active_work_seconds ?? null)} kind="violet" utilityIcon="history" /></BalancedCardGridItem>
           </BalancedCardGrid>
         ) : (
-          <UnservedNotice>UNSERVED in capture: GET /api/synapse/agents?view=tokens&agent_id={agent.agent_id} (config/data/post_api/agents.json)</UnservedNotice>
+          session.isPending || detail.tokenPending ? <RecessedWell>Loading token data…</RecessedWell> :
+            authenticated ? <UnservedNotice>{detail.tokenError ?? 'No token record reported'}</UnservedNotice> : <>
+              <UnservedNotice>{session.error?.message ?? 'Sign in to read token data.'}</UnservedNotice>
+              <OperatorSession />
+            </>
         )}
       </Card>
 
@@ -271,7 +302,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
                   {tasks.returned} of {tasks.total} · {tasks.complete ? 'complete' : 'partial'}
                 </RecessedWell>
               )}
-              <CardHelpButton entryKey="fleet_detail_tasks" served={tasks ? { returned: tasks.returned, total: tasks.total, complete: tasks.complete } : null} />
+              <CardHelpButton entryKey="fleet_detail_tasks" served={tasks ? { returned: tasks.returned ?? null, total: tasks.total, complete: tasks.complete ?? null } : null} />
             </>
           }
         >
@@ -289,7 +320,7 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
               )}
             </div>
           ) : (
-            <UnservedNotice>UNSERVED in capture: GET /api/synapse/tasks?view=list&project_path={agent.project_path ?? NOT_REPORTED_TEXT}&owner_id={agent.agent_id} (config/data/post_api/tasks.json)</UnservedNotice>
+            <UnservedNotice>{detail.taskError ?? 'Loading owned tasks…'}</UnservedNotice>
           )}
         </Card>
         </BalancedCardGridItem>
@@ -299,7 +330,12 @@ export function FleetAgentDetail({ agent_id, onBack, onOpenTask }: FleetAgentDet
           title={<GroupHead icon="thread" title="Recent thread activity" />}
           actions={<CardHelpButton entryKey="fleet_detail_thread" />}
         >
-          <UnservedNotice>UNSERVED: no grouped read serves both directions of this seat's thread activity. GET /api/synapse/thread?view=messages&sender_id={agent.agent_id} returns authored posts only and is not captured (config/data/post_api/messages.json).</UnservedNotice>
+          {detail.thread ? <ol className="cortex-feed">
+            {detail.thread.items.map(message => <li key={message.message_id} className="cortex-feed__item">
+              <RecessedWell>{message.created_at}</RecessedWell> {message.body}
+            </li>)}
+            {detail.thread.items.length === 0 && <li>No authored posts returned.</li>}
+          </ol> : <UnservedNotice>{detail.threadError ?? 'Loading authored posts…'}</UnservedNotice>}
         </Card>
         </BalancedCardGridItem>
       </BalancedCardGrid>
