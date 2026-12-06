@@ -1,0 +1,6 @@
+{
+  "title": "Run a fleet of coding agents",
+  "description": "Divergent Cortex brings coding agents from multiple providers into one workspace. Follow a directive from the advisor to a task, see the work and review, and check how the fleet used its time and tokens.",
+  "tour_label": "Take the Synapse walkthrough",
+  "tour_href": "/synapse/?tour=1"
+}
