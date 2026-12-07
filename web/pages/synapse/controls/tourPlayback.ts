@@ -22,7 +22,7 @@ function press(element: HTMLElement): TourStepPlan {
 }
 
 /** Works out what the tour does next on the real page, or null when the control it needs is not ready yet. */
-export function planTourStep(orientation: number | null, selector: string, handoffProject: string): TourStepPlan | null {
+export function planTourStep(orientation: number | null, selector: string, handoffProject: string, revising = false): TourStepPlan | null {
   const dialogs = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].filter(visible)
   const root = dialogs.at(-1) ?? document.body
   const guide = document.querySelector('[data-tour-layer]')
@@ -95,7 +95,8 @@ export function planTourStep(orientation: number | null, selector: string, hando
       if (usable(found)) return press(found)
     }
   }
-  const revise = button('Revise specification')
+  // Only the beat that revises the specification opens the revision dialog; other task beats leave it closed.
+  const revise = revising ? button('Revise specification') : undefined
   if (usable(revise)) return press(revise)
   const target = root.querySelector<HTMLElement>(selector)
   return target?.matches('button:not([aria-expanded="true"]), input[type="checkbox"]:not(:checked)') && usable(target) ? press(target) : null

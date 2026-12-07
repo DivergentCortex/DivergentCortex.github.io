@@ -179,7 +179,7 @@ export function SynapseWorkspace() {
   const pausePlayback = useCallback(() => setPlaying(false), [])
   const pointerTarget = useTourAutoplay({
     enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
-    orientation, selector: activeCue?.selector, project: 'threat-analysis', onPause: pausePlayback,
+    orientation, selector: activeCue?.selector, project: 'threat-analysis', revising, onPause: pausePlayback,
   })
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8

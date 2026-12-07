@@ -14,6 +14,8 @@ interface TourAutoplay {
   orientation: number | null
   selector: string | undefined
   project: string
+  /** True while the beat on screen revises a task specification. */
+  revising: boolean
   onPause: () => void
 }
 
@@ -22,7 +24,7 @@ interface TourAutoplay {
  * the real action, and the next step's dwell begins. Any real click or key press from the visitor pauses it.
  * Returns the control the pointer is resting on, when there is one.
  */
-export function useTourAutoplay({ enabled, playing, speed, copy, orientation, selector, project, onPause }: TourAutoplay): HTMLElement | null {
+export function useTourAutoplay({ enabled, playing, speed, copy, orientation, selector, project, revising, onPause }: TourAutoplay): HTMLElement | null {
   const [pointer, setPointer] = useState<HTMLElement | null>(null)
   const [round, setRound] = useState(0)
   const searches = useRef(0)
@@ -35,7 +37,7 @@ export function useTourAutoplay({ enabled, playing, speed, copy, orientation, se
     const unread = copy !== read.current
     const wait = searches.current > 0 || !unread ? retryMilliseconds(speed) : typingMilliseconds(copy, speed) + dwellMilliseconds(copy, speed)
     timers.push(window.setTimeout(() => {
-      const plan = planTourStep(orientation, selector, project)
+      const plan = planTourStep(orientation, selector, project, revising)
       if (!plan) {
         searches.current += 1
         if (searches.current >= SEARCH_LIMIT) onPause()
@@ -55,7 +57,7 @@ export function useTourAutoplay({ enabled, playing, speed, copy, orientation, se
       for (const timer of timers) window.clearTimeout(timer)
       setPointer(null)
     }
-  }, [enabled, playing, speed, copy, orientation, selector, project, round, onPause])
+  }, [enabled, playing, speed, copy, orientation, selector, project, revising, round, onPause])
 
   useEffect(() => {
     if (!enabled || !playing) return

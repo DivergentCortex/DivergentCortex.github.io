@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.06.1477] - Synapse tour: autoplay opens Revise specification only on the beat that revises, so the 01:21 reviews beat expands a verdict and the tour runs 17:02 to 07:15 unattended; the 17:46, 23:52 and 02:15 beats show an Illustrative record panel where the demo has no screen.
+Synapse tour: autoplay opens Revise specification only on the beat that revises, so the 01:21 reviews beat expands a verdict and the tour runs 17:02 to 07:15 unattended; the 17:46, 23:52 and 02:15 beats show an Illustrative record panel where the demo has no screen.
+
+## [2026.12.06.1476] - Synapse walkthrough shows representative records and stops opening the revision dialog on other task beats
+### Synapse walkthrough shows representative records and stops opening the revision dialog on other task beats
+The 17:46 provider-limit, 23:52 Doctor and Mentor, and 02:15 Verity Vulture beats carry an illustrative example record shown beside the step (new optional `example` on a story cue, rendered by the existing tour panel). The 17:16 task beat now says the specification shown is the latest after the 17:44 split. Autoplay opens Revise specification only on the beat that revises a task, so the 01:21 reviewer beat no longer opens a revision dialog over the ledger.
+
 ## [2026.12.06.1475] - Document the Synapse portal entry scenarios and capabilities in docs/ARCHITECTURE.md (task 4043)
 Document the Synapse portal entry scenarios and capabilities in docs/ARCHITECTURE.md (task 4043)
 
