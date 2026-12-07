@@ -8,7 +8,7 @@ The [application areas](../docs/INDEX.md#application-areas) table maps what each
 
 No package.json, core library or design system belongs here. Ordinary component use inherits complete Foundation styling and behavior without local CSS. General-purpose utilities come from the site's one canonical _modules bridge.
 
-The frontend below describes the website-owned Vite entry and shared TypeScript Foundation factory. Generated-site fixtures prove the no-website Foundation build and two site roots' loading, success and failure states; they do not prove persistent runtime uptake. The [Sites guide](../README.md#creating-a-standalone-website-from-the-template) owns the explicit item 7 verification command.
+The frontend below describes the website-owned Vite entry and shared TypeScript Foundation factory. Generated-site fixtures prove the no-website Foundation build and two site roots' loading, success and failure states; they do not prove persistent runtime uptake. The `$VISAGE_SITES` commands and backend test evidence below describe the Visage layout this source came from; the static showcase build here is in [Setup](../docs/SETUP.md).
 
 ## Site configuration and backend startup
 

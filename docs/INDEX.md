@@ -97,7 +97,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | [`data/fleetDetail.ts`](../web/pages/synapse/data/fleetDetail.ts) | One seat's captured roster row and its token, readiness and task records from `post_api`. | `readSeatRow`, `readSeatDetail` | `boards/FleetAgentDetail.tsx` |
 | [`data/messageViews.ts`](../web/pages/synapse/data/messageViews.ts) | Message responses keyed by request parameters, and the hand-off copy projection. | `messageViewKey`, `readMessageViews`, `readCopyProjection` | `SynapseWorkspace.tsx`, `boards/ProjectLanes.tsx`, `threads/` |
 | [`data/threadTopics.ts`](../web/pages/synapse/data/threadTopics.ts) | Captured topic responses, unchanged. | `readThreadTopics` | `SynapseWorkspace.tsx`, `threads/RespondDialog.tsx`; types in `threads/RespondForm.tsx` |
-| [`config/data/post_api/agents.json`](../web/pages/synapse/config/data/post_api/agents.json) | Agent captures. The [area guide](../web/pages/synapse/config/README.md#watch-and-fleet-responses) names the keys Watch and Fleet read. | Top-level keys | `showcaseTransport.ts` |
+| [`config/data/post_api/agents.json`](../web/pages/synapse/config/data/post_api/agents.json) | Agent captures. Watch and Fleet read it through `data/rosterViews.ts` and `data/fleetDetail.ts`; the [area guide](../web/pages/synapse/config/README.md) describes the file layout. | Top-level keys | `showcaseTransport.ts` |
 
 ## Synapse threads and Respond
 
@@ -200,7 +200,7 @@ The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/boards/TaskBoar
 | `tasks/types.ts` | Task request, response and row types | `TaskBoard`, the `tasks/` components and readers, `data/rosterViews.ts` |
 | `controls/RadioGroup.tsx` | Radio group with one tab stop and arrow-key selection | `TaskBoard`, `tasks/TaskFilters.tsx`, `popouts/RequestsView.tsx` |
 
-Each reader in `tasks/readers/` returns captured data from `web/pages/synapse/config/`; [configuration](../web/pages/synapse/config/README.md#captured-views-the-page-reads) records which fields the current capture lacks.
+Each reader in `tasks/readers/` returns captured data from `web/pages/synapse/config/`; the [configuration guide](../web/pages/synapse/config/README.md) lists the route files.
 
 | Reader | Returns | Callers |
 |---|---|---|
@@ -234,6 +234,93 @@ Node scripts under `captures/demo/` write the Synapse demo captures from authore
 | [`seat-observations.json`](../captures/demo/seat-observations.json) | Per-seat terminal movement ages read by the fleet and agents builders |
 
 Fields with no authored basis stay null or empty rather than filled with sample values (operator 85435, decision 464).
+
+## Foundation components
+
+Files are under `foundation/frontend/src/core/components/`; each is imported by its own path. Callers names the areas under `web/pages/` and the Foundation files that import it. "Foundation" means other files under `core/`; "none" means no importer.
+
+| File | What it does | Callers |
+|---|---|---|
+| `ActionMenu.tsx` | Labeled menu of actions and action groups | synapse |
+| `ActivityStrip.tsx` | One bar per time slot, tall when there was activity | `AgentCard`, examples |
+| `AgentCard.tsx` | Compact agent card with terminal, tool and context readings | synapse |
+| `AttentionStrip.tsx` | Alert strip with message and action slots | examples |
+| `BatchActionBar.tsx` | One primary action and quieter siblings over many rows, each with its count | examples |
+| `BrandMark.tsx` | The Divergent Cortex door mark, decorative. Without `light` it fills the container's height; with a door light (`threshold`, `frost`, `verdant`, `sodium`, `nebula`) it is a tinted 26px inline mark | `AppShell`, `SiteShell`, portal, library (`doorIdentity.tsx`, the only `light` caller) |
+| `Breakdown.tsx` | Titled list of the parts of a total | palimpsest |
+| `Button.tsx` | The button; with `href` it renders a link with the button face | Foundation, areas, `web/features/`, test pages |
+| `CardButtons.tsx` | Help and open buttons for cards and section headings | Foundation, palimpsest, synapse, telemetry |
+| `ChipFilterBar.tsx` | Multi-select chips in a well | examples, palimpsest |
+| `ChoiceTile.tsx` | Large pressable choice keys, their artwork, sets and groups | myelindrite, synapse |
+| `CodeSurface.tsx` | Code and terminal surfaces | `TerminalStream` |
+| `ColumnHeading.tsx` | Raised label in a column header | `MessageRow`, synapse |
+| `Composer.tsx` | Mode switch, targets, inputs and one send button | examples |
+| `ContentState.tsx` | Loading, empty, error, unavailable, stale and unknown states | Foundation charts, examples, palimpsest, synapse, telemetry |
+| `DataCard.tsx` | Data card with help and open controls | palimpsest, synapse, telemetry |
+| `DataCardRows.tsx` | Rows, stats, notes, example mark and chart slot inside a `DataCard` | palimpsest, synapse, telemetry |
+| `DataSurfaces.tsx` | Icon badge, pills, table, feed and table skeleton | Foundation, area summaries, examples, synapse |
+| `Dialog.tsx` | Dialog, its heading and close key | Foundation, axon, examples, myelindrite, palimpsest, portal, synapse, telemetry |
+| `ErrorBoundary.tsx` | Keeps one panel's render failure inside the panel | synapse |
+| `ErrorNotice.tsx` | The failure surface: what failed and why | Foundation, overview, examples, test pages |
+| `FormControls.tsx` | Input, textarea, select, toggle, checkbox, radio group, combobox, input group, action toolbar | Foundation, axon, examples, myelindrite, palimpsest, synapse, telemetry |
+| `HelpDisclosure.tsx` | Expandable help text | Foundation charts |
+| `IconTip.tsx` | Icon-only well with the wording as its tooltip and name | none |
+| `IdentityLabel.tsx` | Static identity strip with optional project or provider color | synapse |
+| `InfoButton.tsx` | Labeled information button | `MetricTile`, synapse |
+| `LimitGauge.tsx` | Served percentage as a dial gauge, and a row of them | palimpsest |
+| `MessageDialog.tsx` | Dialog layout for a message | synapse |
+| `MessageEditor.tsx` | Message text editor | `MessageRow`, synapse |
+| `MessageRow.tsx` | Message row, column header, inline editor and confirm | examples, synapse |
+| `Meter.tsx` | Served percentage track and a parts-of-one share bar | `AgentCard`, `Breakdown`, palimpsest, synapse |
+| `MetricTile.tsx` | Labeled metric with note, help and open controls | none |
+| `OverviewModal.tsx` | Grouped card grid with drill-down, its cards and fact wells | axon, examples, palimpsest, synapse, telemetry |
+| `PageHeader.tsx` | Page title, description and actions | axon, library, palimpsest, synapse, telemetry |
+| `PickList.tsx` | Scrolling list with one current row | palimpsest |
+| `Pressable.tsx` | Button semantics for a card, row or chip | `AgentCard`, myelindrite, synapse |
+| `ProjectMark.tsx` | Project color and swatch | Foundation, synapse |
+| `ProviderName.tsx` | Name in its provider's color beside the provider mark | Foundation, myelindrite, palimpsest, synapse |
+| `ProviderQuotaCard.tsx` | One provider quota bucket on a `Card` | palimpsest |
+| `RecessedWell.tsx` | The inset readout, with tones and served value states | Foundation, axon, library, myelindrite, palimpsest, portal, synapse, telemetry |
+| `RecordBlock.tsx` | Labeled block of a record in a well | palimpsest, synapse |
+| `SectionHeader.tsx` | Section title with help and actions | `Page`, axon, synapse, telemetry |
+| `SegmentedButtons.tsx` | Segmented single choice | palimpsest, synapse, telemetry |
+| `SelectBox.tsx` | Tri-state box and its mark | Foundation, examples, synapse |
+| `SelectionList.tsx` | The items an action will go to | none |
+| `ServedTable.tsx` | One-grid table over served rows; `fill` scrolls within its section | axon, palimpsest, telemetry |
+| `SnapshotStamp.tsx` | Served capture time and age | none |
+| `SourceDialog.tsx` | What a card shows and where it comes from | axon, myelindrite, palimpsest, synapse, telemetry |
+| `StateMark.tsx` | Served state as one animated icon | `ProviderQuotaCard` |
+| `StateValue.tsx` | Number in its served state's color, and the state readers | Foundation, palimpsest, synapse, telemetry |
+| `StatusCard.tsx`, `StatusCardGrid.tsx` | Status cards named by their view columns, and their grid | overview, examples |
+| `StatusGlyph.tsx` | Status as glyph, color and word | examples |
+| `Surface.tsx` | `Card` and `Well` | Foundation, examples, library, palimpsest, portal, synapse |
+| `TerminalStream.tsx`, `useTerminalStream.ts` | Append-only terminal and its reader position | none outside the pair |
+| `TextAction.tsx` | Text-styled button. Rejected by the operator as a page control; a page does not add it | `BatchActionBar`, `MessageRow`, examples |
+| `Thumbnails.tsx` | Row of small removable images | none |
+| `Tooltip.tsx` | Tooltip and the chart tooltip surface | Foundation, synapse |
+| `UnservedNotice.tsx` | Names a missing, wrong-scope or wrong-meaning read | palimpsest, synapse |
+| `useEscapeLayer.ts` | Escape steps back one layer | none |
+| `icons.ts`, [`icons/`](../foundation/frontend/src/core/components/icons/README.md) | Shared Lucide exports and the Divergent Cortex icon set | examples; `RecessedWell`, `IconTip` |
+| `DataBoard.css`, `MetricList.css`, `Row.css`, `TaskBoard.css`, `Lanes.css`, `Fleet.css`, `Respond.css`, `Popouts.css`, `Launcher.css` | Stylesheets with no component file of their own | `core/foundation.css`; `Lanes.css` also `SynapseWorkspace.tsx` |
+
+## Foundation layout files
+
+Files are under `foundation/frontend/src/core/layout/`.
+
+| File | What it does | Callers |
+|---|---|---|
+| `AppShell.tsx` | Site shell: brand, project doors, strip, page sidebar. The sidebar lists the current door's pages and the pages under no door, never a `bare` page | `core/runtime/Runtime.tsx` |
+| `app-shell.js` | The shell markup as a custom element for static mockups | none |
+| `SiteShell.tsx` | Shell for an area page: door bar, site sidebar, page tray | axon, myelindrite, palimpsest, synapse, telemetry |
+| `ArrivalVeil.tsx` | Finishes a portal crossing in the door's light | `AppShell` |
+| `Backdrop.tsx`, `useBackdropFilm.ts`, `backdropFilm.js`, `backdropFilm.d.ts` | The shared scene and its film lifecycle | `AppShell`, `SiteShell`, portal |
+| `BalancedCardGrid.tsx`, `balancedColumns.ts` | Card grid that chooses its own column count | `ChoiceTile`, `FactStrip`, library, myelindrite, palimpsest, synapse, telemetry |
+| `FactStrip.tsx` | Balanced row of small fact tiles | axon, myelindrite, palimpsest, synapse, telemetry |
+| `ListDetail.tsx` | List beside the chosen item's detail | palimpsest |
+| `Page.tsx`, `Page.css` | `Page`, `PageSection`; `cortex-page-row` with `data-flex` `tile`, `main`, `aside`, `rail` or `strip`; `data-fit` | axon, library, palimpsest, telemetry |
+| `PageToolbar.tsx` | Sticky page control bar | `WorkspaceFrame`, palimpsest |
+| `Workspace.tsx` | `Workspace`, `WorkspaceSection`, `ControlRow`, `Field` | Foundation charts, examples, library (`ControlRow`), overview, `web/features/`, test pages |
+| `WorkspaceFrame.tsx` | Full-height workspace column (`fit` for a one-viewport dashboard) and `StatusStrip` | axon, library, myelindrite, palimpsest, telemetry |
 
 ## Preserved originals
 

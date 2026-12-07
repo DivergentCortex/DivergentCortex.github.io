@@ -5,6 +5,8 @@ The foundation frontend: the one Vite, React and TypeScript package for every si
 
 Foundation supplies complete canonical appearance, layout, states, accessibility and interactions through component defaults; ordinary applications provide content, data and supported options without local CSS. Missing reusable capabilities are extended here from first use. One website composes project page registrations into this shared runtime through `web/area_registry.ts` ([application areas](../../docs/INDEX.md#application-areas)); the inventory below describes existing code.
 
+Every current `components/` and `layout/` file is mapped in the documentation index under [Foundation components](../../docs/INDEX.md#foundation-components).
+
 ## What this directory owns
 
 - The only `package.json` and lockfile in the tree.
@@ -29,7 +31,7 @@ tsconfig.node.json         TypeScript factory and siteTypecheck.ts.
 eslint.config.js           Token, boundary and no-console rules; applies from whichever directory eslint runs in.
 src/main.tsx, App.tsx      Wiring only.
 src/core/theme/            tokens.css (the only file with raw colour values) and base.css.
-src/core/layout/           AppShell: site name header and the tab ribbon of registered pages.
+src/core/layout/           AppShell and SiteShell navigation, page and workspace frames, balanced grids, backdrop.
 src/core/loading/          Loader: the one spinner and the one skeleton.
 src/core/components/       Button, FormControls, StatusCard, StatusCardGrid, ErrorNotice, DataSurfaces, icons; Dialog, Tooltip, HelpDisclosure, ContentState.
 src/core/charts/shared/    ChartCanvas, ChartPanel, DrillModal, useDrill, token theme/tooltip and stackedBars, bars, areaLine builders.
@@ -59,7 +61,7 @@ Foundation never discovers, scans, imports or depends on `web/`; `web/` is porta
 
 ## Rules
 
-- The foundation is read-only to sites. A global change is made in Visage, then validated against representative sites.
+- Pages do not restate Foundation. A reusable change is made in this repository's Foundation, validated against its consumers, then promoted to Visage.
 - One loader. Every loading state renders `core/loading/Loader`. A site never writes its own spinner or skeleton.
 - Rule 0. The API keys are the SQL column names and props, types and bindings keep them unchanged. `StatusCard` takes `status_card_label`, `status_card_value`, `status_card_state` and `status_card_detail`. No mapping layer, no case conversion.
 - No calculation in a component. Counts, sums, groups, filters and status bands arrive from SQL views. `status_card_state` maps straight to a class and a token.

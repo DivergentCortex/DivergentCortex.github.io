@@ -2,10 +2,9 @@
 
 Built under #2833 R5: Foundation owns the shared FastAPI engine, CORS, error transport and generic routing machinery. The website owns its entry point, configuration, endpoint discovery choices and every HTTP endpoint, including `GET /health`.
 
-Foundation builds without any website directory. It receives resolved settings and a discovery callable; it never locates or depends on `web/`. See [Architecture](../../../docs/ARCHITECTURE.md#foundation-web-baseline-and-module-imports).
+Foundation builds without any website directory. It receives resolved settings and a discovery callable; it never locates or depends on `web/`. This index came with the Foundation snapshot copied from Visage: its `$VISAGE_SITES` commands and task evidence describe that layout, not this repository ([Architecture](../../docs/ARCHITECTURE.md)).
 
-
-The [governing standard](../../../docs/ARCHITECTURE.md#independent-backends-monitoring-and-commands) makes this engine reusable Foundation infrastructure. In the [unified application-area target](../../../docs/ARCHITECTURE.md#application-areas), the global website explicitly assembles project router contributions into one FastAPI runtime and supplies them to Foundation. The current direct-file loader is not nested area discovery. Project data stores, processing and command execution remain independently owned; approved integrations do not require PostgreSQL migration. This is a target contract, not a claim of implemented multi-application assembly.
+This engine is reusable Foundation infrastructure. In the unified application-area target, the global website explicitly assembles project router contributions into one FastAPI runtime and supplies them to Foundation. The current direct-file loader is not nested area discovery. Project data stores, processing and command execution remain independently owned; approved integrations do not require PostgreSQL migration. This is a target contract, not a claim of implemented multi-application assembly.
 
 ## Layout and ownership
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026.12.07.1496] - Fix Synapse walkthrough Fleet introduction regression
+Corrects [2026.12.06.1434].
+
+Fix Synapse walkthrough Fleet introduction regression
+
+Keep the viewport-level tour controls from dismissing the Fleet overview, allow scripted navigation through the visible tour transport during a modal, and preserve the agent introduction, skill delivery and Whisper steps. Cancelled commands return to their preceding tour step; closing Fleet prematurely returns to the introduction instead of skipping it. No application layout changes.
+
+Recorded in the root CHANGELOG.md as [2026.12.06.1434]; that slot in this file belongs to a different entry, so it takes a new one here.
+
+## [2026.12.07.1495] - Document the Library page composition and map the Foundation components and layout files (task 4100)
+Document the Library page composition and map the Foundation components and layout files (task 4100)
+
+- ARCHITECTURE records the Library index cards, the article view's Overview and Current scope columns, and the single Portal link (`/portal/` redirect is `bare`).
+- INDEX maps every file in Foundation `components/` and `layout/` with its callers, `BrandMark light` included, and drops two links to missing Synapse guide headings.
+- The Foundation, frontend, backend and web indexes state that Foundation is formed here and promoted to Visage; broken links in them, in the shared chart index and in DESIGN are repaired.
+- Final release slot of task 4100: `foundation/frontend` takes it, carrying the opt-in `BrandMark light` prop.
+
 ## [2026.12.07.1494] - Repair Foundation and web index links and shell statements; finalize the Foundation frontend version (task 4101)
 Repair Foundation and web index links and shell statements; finalize the Foundation frontend version (task 4101)
 
