@@ -30,7 +30,7 @@ Plexus **New message** has a posting project, repeatable To and CC pickers for a
 
 ## Walkthrough timing profile
 
-The showcase walkthrough autoplays at a pace computed from each step's word count (`pacing` in `config/walkthrough.json`). `config/walkthrough-timing.json` replaces that pace for the steps it names; it ships empty.
+The showcase walkthrough autoplays at a pace computed from each step's word count (`pacing` in `config/walkthrough.json`). `config/walkthrough-timing.json` holds recorded durations that replace the formula values for the steps it names; it ships empty.
 
 ```json
 {
@@ -46,12 +46,14 @@ The showcase walkthrough autoplays at a pace computed from each step's word coun
 | Key | Meaning |
 |---|---|
 | step name | The step's `selector` and `title` from `walkthrough.json`, joined by `\|`. A step keeps its recording when the story is reordered, and loses it when either field changes. |
-| `typing_ms` | How long the step's introduction takes to type. Optional. |
+| `typing_ms` | The step's typing budget at 1x: each typed character takes `typing_ms` divided by the length of the step's `TourCopy.text` (`controls/tourCopy.ts`). Optional. The result and opened-state copy always type at the formula pace. Legend entries type in overlapping runs and their titles appear at once, so a legend step's typing may finish before `typing_ms`; the introduction shown while playback is paused uses the same budget. |
 | `actions` | One entry per action the tour performs under the step, in order. Actions past the end of the list use the formula. |
 | `wait_ms` | From the words appearing, or the previous action, until the pointer rests on the control. |
 | `pointer_ms` | How long the pointer rests before the tour clicks. |
 
-All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins the contract (`node --test web/pages/synapse/tests/`).
+Autoplay consumes one `actions` entry each time it performs an action, in order; an action the visitor performs while the tour is paused does not consume one. A step with `typing_ms` but no `actions` types at the recorded pace, while autoplay's wait remains the formula's: typing time plus reading dwell, or the retry interval once the words have been read.
+
+All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins recorded durations scaled by speed and the formula fallback in `actionTiming` and `characterPace`, and a distinct key for every walkthrough step (`node web/pages/synapse/tests/tourTiming.test.mjs`, run from the repository root).
 
 ## Live routes
 

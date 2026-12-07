@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1502] - Document the walkthrough timing profile and correct the tour story count
+Document the walkthrough timing profile and correct the tour story count
+
+`docs/INDEX.md` maps `controls/tourTiming.ts` and `config/walkthrough-timing.json` in the Synapse guided tour and states that a step plays the durations it records, divided by the playback speed, with the formula for anything unrecorded. `web/pages/synapse/config/README.md` lists the profile file. The page README defines `typing_ms` as a pace budget over `TourCopy.text` (result and opened-state copy keep the formula pace; legend lines overlap and titles appear at once), records the autoplay wait and action-queue rules, and replaces the directory test command with `node web/pages/synapse/tests/tourTiming.test.mjs`, which passes 2/2. The tour's story count in `docs/INDEX.md`, the config guide and `docs/VISITOR_WALKTHROUGHS.md` is corrected from 29 to the 33 entries in `walkthrough.json`. No manifest moves: the Synapse page ships no version manifest, and the unchanged Foundation packages keep their versions.
+
 ## [2026.12.07.1501] - Walkthrough timing profile: format note and contract test
 ### Walkthrough timing profile: format note and contract test
 
