@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1488] - Add the Library visitor walkthrough (task 4096)
+Add the Library visitor walkthrough (task 4096)
+
+docs/VISITOR_WALKTHROUGHS.md gains the Library section (Read article, Current scope, Explore demonstration), verified against web/pages/library/LibraryPage.tsx. Documentation only; this project has no native version manifest for the changed component, so the slot is the version.
+
 ## [2026.12.07.1487] - Map every application area in docs/INDEX.md (task 4096)
 Map every application area in docs/INDEX.md (task 4096)
 

@@ -33,6 +33,12 @@ The portal's doorways switch the explanation and suggested first action together
 | MyelinDrite · Launch | How an agent is assigned to a project and configured for a provider. | Use **Choose a project**, **Choose an agent**, and **Choose a provider**, then **Preview launch**. Show the resulting launch plan. |
 | Axon · Operations | A record of file actions and their outcomes. | Click **Open** on an **Operation journal** row. Show the operation details and the related task where available. |
 
+## Library
+
+| Page | What it shows and why | First control and visible result |
+| --- | --- | --- |
+| Library | How the systems fit together, with an article per system and one on engineering methodology. | Click **Read article** on a system. Show its sections and **Current scope**, then **Explore demonstration** on a product article. |
+
 ## Telemetry
 
 | Page | What it shows and why | First control and visible result |
