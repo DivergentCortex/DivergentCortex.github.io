@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { dwellMilliseconds, pointerMilliseconds, retryMilliseconds, typingMilliseconds } from './tourPacing'
+import { recordedActions, retryMilliseconds, stepActionTiming } from './tourPacing'
 import { planTourStep } from './tourPlayback'
+import type { RecordedAction } from './tourTiming'
 
 /** How many looks for a control that never becomes ready before the tour stops and hands control back. */
 const SEARCH_LIMIT = 12
@@ -11,6 +12,8 @@ interface TourAutoplay {
   speed: number
   /** The words on screen now, or null when no step panel is showing. */
   copy: string | null
+  /** The step's identity in the timing profile. */
+  step: string | undefined
   orientation: number | null
   selector: string | undefined
   project: string
@@ -24,18 +27,23 @@ interface TourAutoplay {
  * the real action, and the next step's dwell begins. Any real click or key press from the visitor pauses it.
  * Returns the control the pointer is resting on, when there is one.
  */
-export function useTourAutoplay({ enabled, playing, speed, copy, orientation, selector, project, revising, onPause }: TourAutoplay): HTMLElement | null {
+export function useTourAutoplay({ enabled, playing, speed, copy, step, orientation, selector, project, revising, onPause }: TourAutoplay): HTMLElement | null {
   const [pointer, setPointer] = useState<HTMLElement | null>(null)
   const [round, setRound] = useState(0)
   const searches = useRef(0)
   const read = useRef<string | null>(null)
 
+  /** The step on screen and its recorded actions the tour has not performed yet. */
+  const pending = useRef<{ step: string | undefined; actions: RecordedAction[] }>({ step: undefined, actions: [] })
+
   useEffect(() => {
+    const current = enabled ? step : undefined
+    if (pending.current.step !== current) pending.current = { step: current, actions: [...recordedActions(current)] }
     if (!enabled || !playing || !selector || copy === null) return
     const timers: number[] = []
     // Words the visitor has already had time to read do not hold the next action back a second time.
-    const unread = copy !== read.current
-    const wait = searches.current > 0 || !unread ? retryMilliseconds(speed) : typingMilliseconds(copy, speed) + dwellMilliseconds(copy, speed)
+    const timing = stepActionTiming(pending.current.actions[0], copy, copy !== read.current, speed)
+    const wait = searches.current > 0 ? retryMilliseconds(speed) : timing.wait
     timers.push(window.setTimeout(() => {
       const plan = planTourStep(orientation, selector, project, revising)
       if (!plan) {
@@ -49,15 +57,16 @@ export function useTourAutoplay({ enabled, playing, speed, copy, orientation, se
       setPointer(plan.target)
       timers.push(window.setTimeout(() => {
         setPointer(null)
+        pending.current.actions.shift()
         plan.run()
         setRound(count => count + 1)
-      }, pointerMilliseconds(speed)))
+      }, timing.pointer))
     }, wait))
     return () => {
       for (const timer of timers) window.clearTimeout(timer)
       setPointer(null)
     }
-  }, [enabled, playing, speed, copy, orientation, selector, project, revising, round, onPause])
+  }, [enabled, playing, speed, copy, step, orientation, selector, project, revising, round, onPause])
 
   useEffect(() => {
     if (!enabled || !playing) return

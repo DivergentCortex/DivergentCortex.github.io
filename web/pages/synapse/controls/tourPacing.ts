@@ -1,6 +1,9 @@
 import walkthrough from '../config/walkthrough.json'
+import timing from '../config/walkthrough-timing.json'
+import { actionTiming, characterPace, type RecordedAction, type RecordedSteps } from './tourTiming'
 
 const { pacing } = walkthrough
+const recorded = timing.steps as RecordedSteps
 
 /** How long a newly entered page or modal stays completely unobstructed before the overlay animates in. */
 export function previewMilliseconds(speed: number): number {
@@ -31,6 +34,27 @@ export function dwellMilliseconds(copy: string, speed: number): number {
 /** How long the pointer rests on a control before the tour clicks it. */
 export function pointerMilliseconds(speed: number): number {
   return pacing.pointer_ms / speed
+}
+
+/** How long one character of a step's words takes: the step's recorded typing when it has one. */
+export function stepTypingPace(step: string, copy: { text: string; changed: boolean }, speed: number): number {
+  return characterPace(recorded[step], copy, speed, typingPace(speed))
+}
+
+/** A step's recorded actions in the order the tour performs them; empty when the step has no recording. */
+export function recordedActions(step: string | undefined): readonly RecordedAction[] {
+  return (step && recorded[step]?.actions) || []
+}
+
+/**
+ * When the pointer moves and how long it rests for one action. Without a recording, words not yet read hold
+ * the action for their typing and reading time, and words already read only for a retry's length.
+ */
+export function stepActionTiming(entry: RecordedAction | undefined, copy: string, unread: boolean, speed: number): { wait: number; pointer: number } {
+  return actionTiming(entry, speed, {
+    wait: unread ? typingMilliseconds(copy, speed) + dwellMilliseconds(copy, speed) : retryMilliseconds(speed),
+    pointer: pointerMilliseconds(speed),
+  })
 }
 
 /** How long the tour waits before it looks again for a control that is not ready. */

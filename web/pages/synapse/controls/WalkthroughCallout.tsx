@@ -7,7 +7,8 @@ import { TourSpotlight } from './TourSpotlight'
 import { TourTerminal } from './TourTerminal'
 import { TourTransport } from './TourTransport'
 import walkthrough from '../config/walkthrough.json'
-import { typingPace } from './tourPacing'
+import { stepTypingPace } from './tourPacing'
+import { stepKey } from './tourTiming'
 import { controlsEdge, placePanel } from './tourPlacement'
 import { tourCopy } from './tourCopy'
 import { useTourAnchors, type TourAnchors } from './useTourAnchors'
@@ -101,7 +102,7 @@ export function WalkthroughCallout({
   const docked = !place || place.side === 'dock'
   const example = terminalExample ?? cue.example
   const terminalSide = example ? terminalPlacement(place, anchors, inDialog) : undefined
-  const pace = typingPace(playbackSpeed)
+  const pace = stepTypingPace(stepKey(cue.selector, cue.title), copy, playbackSpeed)
   // Each line starts typing when the one before it has finished.
   const whyAt = copy.lead.length * pace
   const legendAt = whyAt + (copy.why?.length ?? 0) * pace

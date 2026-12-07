@@ -28,6 +28,31 @@ Settings opens the Control Center. It separates global automation, context autom
 
 Plexus **New message** has a posting project, repeatable To and CC pickers for active agents, and a whole-project picker for additional active projects. Review shows the destination and recipients. Additional projects receive their own post and receipt. **All projects (@system)** is the explicit fleet-wide steering option.
 
+## Walkthrough timing profile
+
+The showcase walkthrough autoplays at a pace computed from each step's word count (`pacing` in `config/walkthrough.json`). `config/walkthrough-timing.json` replaces that pace for the steps it names; it ships empty.
+
+```json
+{
+  "steps": {
+    "<selector>|<title>": {
+      "typing_ms": 3300,
+      "actions": [{ "wait_ms": 7800, "pointer_ms": 800 }]
+    }
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| step name | The step's `selector` and `title` from `walkthrough.json`, joined by `\|`. A step keeps its recording when the story is reordered, and loses it when either field changes. |
+| `typing_ms` | How long the step's introduction takes to type. Optional. |
+| `actions` | One entry per action the tour performs under the step, in order. Actions past the end of the list use the formula. |
+| `wait_ms` | From the words appearing, or the previous action, until the pointer rests on the control. |
+| `pointer_ms` | How long the pointer rests before the tour clicks. |
+
+All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins the contract (`node --test web/pages/synapse/tests/`).
+
 ## Live routes
 
 Browser reads use `/upstream/synapse/api/synapse/`, routed to `http://synapse.api.divergentcortex`. Legacy-only reads, including fleet-wide dispatch, use the same upstream prefix and route to `http://synapse.legacy.divergentcortex`. Site-owned session and authenticated action routes remain under `/api/synapse/`.

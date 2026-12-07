@@ -42,6 +42,7 @@ import { PageHeader } from '@/core/components/PageHeader'
 import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import type { TourCue } from './controls/tourTypes'
 import { useTourAutoplay } from './controls/useTourAutoplay'
+import { stepKey } from './controls/tourTiming'
 import { useReplayClock } from './controls/useReplayClock'
 import { useStoryReplay } from './controls/useStoryReplay'
 import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
@@ -181,7 +182,8 @@ export function SynapseWorkspace() {
   const pausePlayback = useCallback(() => setPlaying(false), [])
   const pointerTarget = useTourAutoplay({
     enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
-    orientation, selector: activeCue?.selector, project: 'threat-analysis', revising, onPause: pausePlayback,
+    orientation, selector: activeCue?.selector, step: activeCue ? stepKey(activeCue.selector, activeCue.title) : undefined,
+    project: 'threat-analysis', revising, onPause: pausePlayback,
   })
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8

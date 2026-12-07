@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.07.1501] - Walkthrough timing profile: format note and contract test
+### Walkthrough timing profile: format note and contract test
+
+`web/pages/synapse/README.md` documents the profile format. `web/pages/synapse/tests/tourTiming.test.mjs` pins recorded durations scaled by speed, the formula fallback, and a distinct profile key for every walkthrough step. Autoplay keeps the step's unplayed recorded actions as a queue.
+
+## [2026.12.07.1500] - Synapse walkthrough: per-step timing profile
+### Synapse walkthrough: per-step timing profile
+
+Autoplay reads recorded durations from `web/pages/synapse/config/walkthrough-timing.json`, keyed by a step's selector and title. A step with a recording uses it, divided by the playback speed: `wait_ms` and `pointer_ms` for each action in order, and `typing_ms` for the introduction. A step without one keeps the pacing formula in `walkthrough.json`. The shipped profile is empty, so the tour plays at the formula pace. Before captures are under `reports/screenshots/`.
+
 ## [2026.12.07.1499] - Clarify which slot the carried walkthrough entry refers to (task 4112)
 Corrects [2026.12.07.1496].
 
