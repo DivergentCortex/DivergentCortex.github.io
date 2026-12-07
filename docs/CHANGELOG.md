@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1489] - Local demonstration hostname http://divergentcortex.demo/
+Local demonstration hostname http://divergentcortex.demo/
+
+Adds the service router route (ops/routing/divergentcortex-demo.conf), a user unit that starts the demo server at boot (ops/systemd/divergentcortex-site.service) and a route check in the reboot that fails the run without rolling a build back. README, Architecture and Setup name the three environments and give the install commands.
+
 ## [2026.12.07.1488] - Add the Library visitor walkthrough (task 4096)
 Add the Library visitor walkthrough (task 4096)
 

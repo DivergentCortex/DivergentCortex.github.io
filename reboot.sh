@@ -234,6 +234,7 @@ if [[ -n "$SERVER_PORT" ]]; then
 fi
 check_service_probes || health_failed "service check $FAILED_PROBE of $FAILED_SERVICE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 check_ready || health_failed "ready check $FAILED_PROBE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
+check_routes || reboot_fail "the site is healthy at $PRIMARY_URL but route check $FAILED_PROBE failed: ${PROBE_RESULT[$FAILED_PROBE]:-see the log}"
 record_loaded_build
 
 log "run=$RUN_ID Site healthy deployment=$DEPLOYMENT_ID url=$PRIMARY_URL loaded_version=${LOADED_VERSION:-unknown} slot=$CHANGELOG_SLOT sha=${GIT_HEAD_SHA:-unknown} rebuilt=$(IFS=,; printf '%s' "${BUILDS_SWAPPED[*]:-none}") restarted=$(IFS=,; printf '%s' "${UNITS_RESTARTED[*]}") server=${SERVER_RESULT:-none}" success

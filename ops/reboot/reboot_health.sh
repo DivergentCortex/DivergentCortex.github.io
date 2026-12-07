@@ -203,6 +203,13 @@ check_ready() {
   run_probe_list "$(jq -c '.ready' <<<"$DECLARATION_JSON")"
 }
 
+# check_routes - the declared .routes: names that reach this deployment through infrastructure it does not start,
+# such as a local hostname on the service router. They run after the site is proven ready, and a failure never
+# rolls a build back, because no build can repair a route.
+check_routes() {
+  run_probe_list "$(jq -c '.routes // []' <<<"$DECLARATION_JSON")"
+}
+
 # record_loaded_build - a deployment with no running process that reports a version (a static site) has no loaded
 # version to read. Its served build is identified instead by the changelog slot the build record holds, which a
 # file probe ties to what is served; the announcement says it is a build slot, not a version a process reported.

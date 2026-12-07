@@ -1,0 +1,13 @@
+[Unit]
+Description=DivergentCortex local demonstration server (127.0.0.1:8000)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=%h/projects/DivergentCortex.github.io
+ExecStart=%h/projects/DivergentCortex.github.io/ops/reboot/site_server.sh 8000 %h/projects/DivergentCortex.github.io divergentcortex-site divergentcortex.site.server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

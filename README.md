@@ -4,6 +4,14 @@ Interactive static showcase for the Divergent Cortex multi-agent engineering pla
 
 Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
 
+## Where it runs
+
+- Visage, live operational system: http://divergentcortex.localhost/
+- Local demonstration: http://divergentcortex.demo/
+- Public demonstration: https://divergentcortex.github.io/
+
+The local demonstration is this repository served on localhost:8000; [Setup](docs/SETUP.md#local-hostname) installs its hostname.
+
 ## Products in the Showcase
 
 - **Palimpsest**: transcript memory, token usage, cost, and provider quotas across sessions.

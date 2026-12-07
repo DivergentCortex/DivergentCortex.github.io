@@ -14,6 +14,24 @@ Build the local bundle from the repository root:
 
 The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages, `sitemap.xml` and `robots.txt`. The bundle goes to the ignored `.runtime/showcase/site`. A GitHub Pages package needs its own approved assets and data.
 
+## Local hostname
+
+http://divergentcortex.demo/ is the local demonstration. The local service router (`divergentcortex-routing.service`, Apache on 127.0.0.2:80) forwards it to the demo server on localhost:8000. The route is versioned in `ops/routing/divergentcortex-demo.conf` and the server's unit in `ops/systemd/divergentcortex-site.service`.
+
+Install both once on a machine, from the repository root. The first command needs no root and starts the demo server at every boot:
+
+```bash
+systemctl --user enable --now "$PWD/ops/systemd/divergentcortex-site.service"
+```
+
+The second needs root. It installs the route, tests the router configuration with the route included before replacing it, adds the hostname to `/etc/hosts` and reloads the router:
+
+```bash
+sudo sh -ec 'd=/etc/divergentcortex-routing; c=$d/divergentcortex-demo.conf; install -m 644 "$1" "$c"; cp -p $d/httpd.conf $d/httpd.conf.candidate; grep -qxF "Include $c" $d/httpd.conf.candidate || printf "\nInclude %s\n" "$c" >> $d/httpd.conf.candidate; apache2 -t -f $d/httpd.conf.candidate; cp -pn $d/httpd.conf $d/httpd.conf.before-demo; mv $d/httpd.conf.candidate $d/httpd.conf; grep -qE "[[:space:]]divergentcortex\.demo([[:space:]]|$)" /etc/hosts || printf "127.0.0.2 divergentcortex.demo\n" >> /etc/hosts; systemctl reload divergentcortex-routing.service' sh "$PWD/ops/routing/divergentcortex-demo.conf"
+```
+
+Run it again after a change to the route file. The router keeps its previous configuration in `/etc/divergentcortex-routing/httpd.conf.before-demo`.
+
 ## Legacy reboot workflow
 
 From the repository root:

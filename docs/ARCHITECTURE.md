@@ -2,6 +2,16 @@
 
 This repository is a static demonstration of the Divergent Cortex interface. Its pages and their Foundation are formed here and promoted to the private Visage site. They are examples, not a running instance of the private services.
 
+## Environments
+
+| Website | Address | Served by |
+|---|---|---|
+| Visage, live operational system | http://divergentcortex.localhost/ | The Visage frontend on 127.0.0.1:80, from the Visage repository |
+| Local demonstration | http://divergentcortex.demo/ | The local service router on 127.0.0.2:80, forwarding to this repository's server on localhost:8000 |
+| Public demonstration | https://divergentcortex.github.io/ | GitHub Pages, from `pages-release/` |
+
+The route file, the server unit and the install commands are in [Setup](SETUP.md#local-hostname). The reboot checks the local hostname after the site itself is ready.
+
 ## Pages and data
 
 The checkout contains a root HTML portal and React and TypeScript page sources under `web/pages/`. The portal configuration in `web/config/site.json` (`portal.doors`) names the doorways and their destinations: the product demonstrations and the [Library](#library). The same list supplies the shell's top-bar doors on every page (`web/site.config.ts`). The [portal](#portal) page is documented below. The approved direction is a React, TypeScript and Vite site; the presence of page sources does not establish that this checkout builds or deploys that site.
