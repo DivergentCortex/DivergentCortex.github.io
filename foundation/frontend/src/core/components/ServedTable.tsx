@@ -16,6 +16,8 @@ interface ServedTableProps<Detail> {
   grid?: string
   /** The narrowest the columns stay readable. A narrower card scrolls the table sideways instead of squeezing it. */
   minWidth?: string
+  /** On a desktop viewport the table fills the height its section leaves and scrolls inside it. */
+  fill?: boolean
   rowKey: (index: number) => string
   /** Opens a row's own detail; the row shows an open button when it has one. */
   onOpenDetail?: (detail: Detail) => void
@@ -23,10 +25,10 @@ interface ServedTableProps<Detail> {
 }
 
 /** A served table laid out on one shared grid: a header row and one row per served record. */
-export function ServedTable<Detail>({ label, columns, rows, grid = '1fr', minWidth, rowKey, onOpenDetail, openLabel = 'open detail' }: ServedTableProps<Detail>) {
+export function ServedTable<Detail>({ label, columns, rows, grid = '1fr', minWidth, fill, rowKey, onOpenDetail, openLabel = 'open detail' }: ServedTableProps<Detail>) {
   return (
     <div role="table" aria-label={label} className="cortex-served-table" data-scroll={minWidth ? true : undefined}
-      tabIndex={minWidth ? 0 : undefined} style={{ '--served-grid': grid, '--served-min': minWidth } as CSSProperties}>
+      data-fill={fill || undefined} tabIndex={minWidth || fill ? 0 : undefined} style={{ '--served-grid': grid, '--served-min': minWidth } as CSSProperties}>
       <div role="row" className="cortex-served-table__head">
         {columns.map(col => <span key={col.label || 'action'} role="columnheader" data-align={col.align}>{col.label}</span>)}
       </div>

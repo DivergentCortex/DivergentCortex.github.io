@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1480] - Axon dashboard fits one desktop viewport; dashboard composition standard documented
+Axon dashboard fits one desktop viewport; dashboard composition standard documented
+
+Axon Operations now fits 1440x900 and 1920x1080 without a page scrollbar: the title and the three fact wells share one row and the 81-row Operation journal scrolls inside its own container with a held header. Nothing was removed. Foundation gained opt-in `WorkspaceFrame fit`, `Page` and `PageSection` `data-fit`, `cortex-page-row` `data-flex="strip"` and `data-align="end"`, and `ServedTable fill`; pages that do not set them render as before. The composition standard is added to docs/DESIGN.md and docs/ARCHITECTURE.md (operator 97930, 97931).
+
 ## [2026.12.06.1479] - Document the Synapse overnight-scenario tour and its story replay point (task 4053)
 Document the Synapse overnight-scenario tour and its story replay point (task 4053)
 

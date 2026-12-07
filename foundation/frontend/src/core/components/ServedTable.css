@@ -8,3 +8,9 @@
 .cortex-served-table [data-align='center'] { text-align: center; }
 .cortex-served-table[data-scroll] { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-steel) transparent; }
 .cortex-served-table[data-scroll] > [role='row'] { box-sizing: border-box; min-width: var(--served-min); }
+/* A fill table takes the height its section leaves and scrolls its rows inside it, the header held at the top. */
+@media (min-width: 1024px) {
+  .cortex-served-table[data-fill] { flex: 1 1 0; min-block-size: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--cortex-steel) transparent; }
+  .cortex-served-table[data-fill] > [role='row'] { flex: none; }
+  .cortex-served-table[data-fill] > .cortex-served-table__head { position: sticky; inset-block-start: 0; z-index: 1; background: var(--cortex-void); }
+}

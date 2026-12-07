@@ -2,9 +2,12 @@ import type { ReactNode } from 'react'
 import { ToolbarSpacer } from './PageToolbar'
 import './WorkspaceFrame.css'
 
-/** The full-height column a site workspace draws inside the shell: the threshold glow behind it and the body type on it. */
-export function WorkspaceFrame({ children }: { children: ReactNode }) {
-  return <div className="cortex-workspace-frame">{children}</div>
+/**
+ * The full-height column a site workspace draws inside the shell: the threshold glow behind it and the body type on it.
+ * `fit` holds a dashboard to the shell's height on a desktop viewport, so its tables and ledgers scroll inside their own regions.
+ */
+export function WorkspaceFrame({ children, fit }: { children: ReactNode; fit?: boolean }) {
+  return <div className="cortex-workspace-frame" data-fit={fit || undefined}>{children}</div>
 }
 
 /** The strip of served status wells across the top of a workspace, with its actions at the far end. */

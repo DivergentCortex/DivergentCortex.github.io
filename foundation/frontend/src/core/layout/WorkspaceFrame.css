@@ -12,6 +12,10 @@
   font-size: var(--cortex-text-body);
   line-height: 1.6;
 }
+/* A fit workspace takes the shell's height on a desktop viewport; below that it stacks and the page scrolls as usual. */
+@media (min-width: 1024px) {
+  .cortex-workspace-frame[data-fit] { block-size: 100%; min-block-size: 0; }
+}
 .cortex-status-strip {
   display: flex;
   align-items: center;

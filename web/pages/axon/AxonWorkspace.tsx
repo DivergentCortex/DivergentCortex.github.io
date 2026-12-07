@@ -29,22 +29,28 @@ export function AxonWorkspace() {
   return (
     <SiteShell siteName={site.site.name} doors={site.portal.doors} pages={pages} sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door}
       currentDoor="axon" currentPage="operations" onPage={() => setOutcome(data.filters[0].value)}>
-      <WorkspaceFrame>
-        <Page>
-          <PageHeader title={data.title} description={data.description}
-            actions={<RecessedWell tone="sodium">{data.sample_label}</RecessedWell>} />
-          <FactStrip size="wide">
-            {data.metrics.map(metric => (
-              <FactWell key={metric.key} label={metric.label} tone={metric.tone === 'ok' ? 'ok' : 'plain'}>
-                {data.counts[metric.key as keyof typeof data.counts]}
-              </FactWell>
-            ))}
-          </FactStrip>
-          <PageSection title={data.section} onInfo={() => setHelpOpen(true)}
+      <WorkspaceFrame fit>
+        <Page data-fit>
+          <div className="cortex-page-row" data-align="end">
+            <div data-flex="main">
+              <PageHeader title={data.title} description={data.description}
+                actions={<RecessedWell tone="sodium">{data.sample_label}</RecessedWell>} />
+            </div>
+            <div data-flex="strip">
+              <FactStrip size="compact">
+                {data.metrics.map(metric => (
+                  <FactWell key={metric.key} label={metric.label} tone={metric.tone === 'ok' ? 'ok' : 'plain'}>
+                    {data.counts[metric.key as keyof typeof data.counts]}
+                  </FactWell>
+                ))}
+              </FactStrip>
+            </div>
+          </div>
+          <PageSection data-fit title={data.section} onInfo={() => setHelpOpen(true)}
             actions={<RadioGroup label={data.selected_filter_label} options={data.filters} value={outcome} onValueChange={setOutcome} segmented />}>
             {records.length === 0
               ? <RecessedWell tone="sodium" role="status">{data.strings.empty}</RecessedWell>
-              : <ServedTable label={data.section} columns={data.columns} grid={layout} minWidth="56rem"
+              : <ServedTable label={data.section} columns={data.columns} grid={layout} minWidth="56rem" fill
                   rowKey={index => records[index].id}
                   rows={records.map(record => ({
                     detail: record,

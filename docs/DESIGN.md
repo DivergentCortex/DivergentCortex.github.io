@@ -911,3 +911,17 @@ Overview places the title and a row of Foundation fact wells together where spac
 The VRAM card's Open GPU action navigates to the GPU page and lets visitors return with Back. The GPU page groups nine history charts by engines, thermal and power, and VRAM and interconnect. Each chart opens its own history and served details. The CPU dialog opens to History, with the full-size chart and latest CPU total. Its view selector stays above the scrolling body. Readings shows current CPU metrics, temperatures and bottleneck readings. Threads and Processes each show their own table. The GPU core utilization detail holds the GPU specifications.
 
 The chart cards retain their served series and axes. Legends and hover values appear in the expanded plots, alongside the related figures and tables. A missing series stays in the chart's missing state.
+
+## Desktop dashboard composition
+
+Operator (97930, 97931): "fit the entire Axon dashboard within one desktop viewport ... Do not remove charts, statistics, tables, functionality or information." He called it "a layout refinement" and set the rule for dashboards in general.
+
+A dashboard page fits one desktop viewport, 1440 by 900 and 1920 by 1080, with no page-level vertical scrollbar. The rules, in the order to apply them:
+
+- Nothing is removed to make it fit. Every chart, figure, table, control and piece of information present before is present after; only size, padding and arrangement change.
+- Related panels sit side by side. The title and its fact wells share one row, as on Telemetry Overview, and card groups use the Foundation balanced grid rather than stacking every component in one column.
+- Charts are compact. The Telemetry precedent is 180 to 204px on the GPU page and up to 260px on Overview. Metric cards and fact wells stay at their compact size, and card and page padding take the reduced step.
+- Tables and ledgers scroll inside their own bounded container, with the header held in view. A table that fills the height its section leaves scrolls its rows there, and the page does not scroll.
+- The rules apply from 1024px up. Below that width the panels stack and the page scrolls as it always has.
+
+Foundation supplies the pieces. `WorkspaceFrame fit` holds the frame to the shell's height, `Page data-fit` and `PageSection data-fit` let the section take the remaining height, `cortex-page-row` with `data-flex="main"` and `data-flex="strip"` places the header beside its fact wells, and `ServedTable fill` makes the table scroll within its section. Pages set no padding, gap or height of their own. Axon Operations is the first dashboard built this way: the header and the three fact wells share one row, and the 81-row Operation journal scrolls inside its own container with its All, Applied and Refused filter and help button unchanged.

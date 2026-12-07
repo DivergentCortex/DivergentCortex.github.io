@@ -53,6 +53,18 @@ Card collections have one layout requirement: Foundation chooses the tracks from
 
 The Quotas provider group calls `BalancedCardGrid` and `ProviderQuotaCard`. The page passes each captured `used_percent` directly to Foundation `Meter`; an absent reading is not zero. The provider help and detail buttons retain their original callbacks. On the local build, all nine provider cards and all five Cap forensics panels opened their details at 1920, 1440, 1024 and 375 pixels. This check does not establish that the separate Cap forensics deck uses the shared grid.
 
+## Desktop dashboard composition
+
+A dashboard page fits one desktop viewport (1440 by 900 and 1920 by 1080) without a page-level vertical scrollbar, and removes no chart, statistic, table, control or information to do it (operator 97930, 97931). The visual rules are in [DESIGN.md](DESIGN.md#desktop-dashboard-composition). The layout mechanism, all in Foundation and all opt-in so pages that do not set the attributes render as before:
+
+- `WorkspaceFrame` takes `fit`, which sets `data-fit` on `.cortex-workspace-frame`. From 1024px the frame is `block-size: 100%` of the shell's main region instead of `min-block-size: 100vh`.
+- `Page` and `PageSection` take `data-fit`. From 1024px the page fills the frame with the reduced padding and gap, and the section marked fit takes the remaining height with `min-block-size: 0`.
+- `cortex-page-row` places related panels side by side; `data-flex="strip"` sizes a fact-well strip beside a header, and `data-align="end"` aligns the row to its bottom edge.
+- `ServedTable` takes `fill`. From 1024px the table takes the section's remaining height, scrolls rows and columns inside itself and holds its header sticky.
+- Below 1024px none of this applies: panels stack and the page scrolls normally.
+
+Axon Operations (`web/pages/axon/AxonWorkspace.tsx`) is the first consumer. Its sources are the Foundation files `core/layout/WorkspaceFrame.{tsx,css}`, `core/layout/Page.css` and `core/components/ServedTable.{tsx,css}`. No Palimpsest or Synapse page file changed.
+
 ## Publishing
 
 The static release tree is `pages-release/`, built by `ops/build-pages-candidate.sh` (Vite showcase build, entry points, `post_api` fixtures and brand media installed under `.runtime/pages-candidate.*`) and scrubbed by `ops/scrub-pages-candidate.py`, which strips private project labels and tokens. `ops/audit-pages-candidate.py <dir>` checks a tree for restricted terms, home paths and loopback URLs, parses every JSON file and validates local HTML and CSS references.

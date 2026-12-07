@@ -6,3 +6,12 @@
 .cortex-page-row > [data-flex='tile'] { flex: 1 1 12rem; min-width: 0; }
 .cortex-page-row > [data-flex='main'] { flex: 2 1 32rem; min-width: 0; }
 .cortex-page-row > [data-flex='aside'] { flex: 1 1 19rem; min-width: 0; }
+.cortex-page-row > [data-flex='strip'] { flex: 1 1 26rem; min-width: 0; }
+.cortex-page-row[data-align='end'] { align-items: flex-end; }
+
+/* A fit page holds one desktop viewport: tighter padding and gap, the page filling its frame, and the section marked
+   fit taking what is left so a table or ledger inside it scrolls within its own bounds. */
+@media (min-width: 1024px) {
+  .cortex-page[data-fit] { flex: 1; min-block-size: 0; gap: var(--cortex-space-md); padding-block: var(--cortex-space-md); }
+  .cortex-page-section[data-fit] { flex: 1; min-block-size: 0; }
+}
