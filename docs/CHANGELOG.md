@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1481] - Index the Axon fit-layout props (task 4079)
+Index the Axon fit-layout props (task 4079)
+
+docs/INDEX.md Axon entry now names the Foundation fit props the page sets (`WorkspaceFrame fit`, `data-fit` on `Page` and `PageSection`, `ServedTable fill`) and links the Desktop dashboard composition section of docs/ARCHITECTURE.md. Verified against core/layout/WorkspaceFrame.tsx, Page.css and WorkspaceFrame.css. Code documented: commit 56e02d37 under slot 2026.12.06.1480. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1480] - Axon dashboard fits one desktop viewport; dashboard composition standard documented
 Axon dashboard fits one desktop viewport; dashboard composition standard documented
 
