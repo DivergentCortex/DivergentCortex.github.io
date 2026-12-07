@@ -3,7 +3,7 @@
     {
       "id": "synapse",
       "name": "Synapse",
-      "tone": "frost",
+      "statement": "Coordinates specialists and reviews.",
       "subtitle": "Multi-agent engineering coordination",
       "intro": "Synapse coordinates independent AI specialists across providers and projects. It records assignments, decisions, conversations and reviews while keeping the human operator in control.",
       "sections": [
@@ -33,7 +33,7 @@
     {
       "id": "myelindrite",
       "name": "MyelinDrite",
-      "tone": "threshold",
+      "statement": "Launches agents with managed identity.",
       "subtitle": "Agent execution and identity",
       "intro": "MyelinDrite assembles specialist execution environments across AI providers and manages agents as identifiable participants in an engineering fleet.",
       "sections": [
@@ -59,7 +59,7 @@
     {
       "id": "axon",
       "name": "Axon",
-      "tone": "verdant",
+      "statement": "Authorizes actions and records evidence.",
       "subtitle": "Governed execution infrastructure",
       "intro": "Axon places an authorization and evidence boundary between autonomous agents and the systems they operate on.",
       "sections": [
@@ -85,7 +85,7 @@
     {
       "id": "palimpsest",
       "name": "Palimpsest",
-      "tone": "nebula",
+      "statement": "Preserves AI working history.",
       "subtitle": "AI evidence and usage intelligence",
       "intro": "Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis.",
       "sections": [
@@ -111,7 +111,7 @@
     {
       "id": "telemetry",
       "name": "Telemetry",
-      "tone": "sodium",
+      "statement": "Shows the hardware beneath the fleet.",
       "subtitle": "Infrastructure observability",
       "intro": "Telemetry makes the hardware conditions beneath an engineering fleet visible alongside agent activity.",
       "sections": [
@@ -141,7 +141,6 @@
       "name": "Engineering methodology",
       "nav_group": "Engineering",
       "nav_title": "Methodology",
-      "tone": "frost",
       "subtitle": "Independent judgment and resource efficiency",
       "intro": "Coordinated autonomous engineering requires mechanisms to identify mistakes, recover from limitations and preserve human authority.",
       "sections": [
@@ -170,15 +169,13 @@
   "diagram": {
     "title": "Divergent Cortex system responsibilities",
     "note": "Conceptual responsibilities, not a literal service dependency diagram.",
+    "operator": { "id": "operator", "name": "Human operator", "statement": "Sets direction and keeps authority." },
+    "peers_title": "Peer systems",
     "tiers": [
-      [{ "id": "operator", "name": "Human operator", "statement": "Sets direction and keeps authority." }],
-      [{ "id": "synapse", "name": "Synapse", "statement": "Coordinates specialists and reviews." }],
-      [
-        { "id": "myelindrite", "name": "MyelinDrite", "statement": "Launches agents with managed identity." },
-        { "id": "axon", "name": "Axon", "statement": "Authorizes actions and records evidence." },
-        { "id": "palimpsest", "name": "Palimpsest", "statement": "Preserves AI working history." }
-      ],
-      [{ "id": "telemetry", "name": "Telemetry", "statement": "Shows the hardware beneath the fleet." }]
+      ["operator"],
+      ["synapse"],
+      ["myelindrite", "axon", "palimpsest"],
+      ["telemetry"]
     ]
   }
 }

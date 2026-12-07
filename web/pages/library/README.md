@@ -1,6 +1,6 @@
 # Library
 
-The Library is the public engineering knowledge area of the existing showcase. It renders in the Foundation shell with Foundation's page composition: `WorkspaceFrame`, `Page`, `PageHeader` and `PageSection`, with `Card` reading surfaces and a `BalancedCardGrid` of article cards. A product's card carries that product's portal doorway light and the shell's lit door mark.
+The Library is the public engineering knowledge area of the existing showcase. It renders in the Foundation shell with Foundation's page composition: `WorkspaceFrame`, `Page`, `PageHeader` and `PageSection`, with `Card` reading surfaces and a `BalancedCardGrid` of article cards. A product's card carries that product's portal doorway light as its top accent and Foundation's `BrandMark light` door mark in its title.
 
 - `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
 - `LibraryPage.tsx`: Library index and article reader.

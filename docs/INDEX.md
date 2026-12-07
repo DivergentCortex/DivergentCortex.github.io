@@ -75,8 +75,9 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | --- | --- | --- | --- |
 | [`registration.tsx`](../web/pages/library/registration.tsx) | Area registration, one route for the index and one per entry, and the `/overview/` summary. | `registerLibrary` | `web/area_registry.ts` |
 | [`LibraryPage.tsx`](../web/pages/library/LibraryPage.tsx) | Index and article reader; sets the document title. | Default export | `registration.tsx` |
-| [`EcosystemDiagram.tsx`](../web/pages/library/EcosystemDiagram.tsx) | SVG of system responsibilities. | `EcosystemDiagram` | `LibraryPage.tsx` |
-| [`library.json`](../web/pages/library/library.json) | Title, description, author, `products[]` and `articles[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `ops/install-library-entrypoints.mjs` |
+| [`EcosystemDiagram.tsx`](../web/pages/library/EcosystemDiagram.tsx) | Rail of system cards from the operator down; peers share one titled card. | `EcosystemDiagram` | `LibraryPage.tsx` |
+| [`doorIdentity.tsx`](../web/pages/library/doorIdentity.tsx) | A product card's title mark and accent in its portal door light. | `doorIdentity` | `LibraryPage.tsx`, `EcosystemDiagram.tsx` |
+| [`library.json`](../web/pages/library/library.json) | Title, description, author, `diagram`, `products[]` and `articles[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `ops/install-library-entrypoints.mjs` |
 | [`ops/install-library-entrypoints.mjs`](../ops/install-library-entrypoints.mjs) | Static article HTML and metadata, `sitemap.xml` and `robots.txt` contents. | `libraryPages`, `discoveryFiles` | `ops/install-showcase-entrypoints.mjs` |
 | [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's `index.html` from the built entry, then the discovery files. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages-candidate.sh`, `reboot.json` `post_swap` |
 

@@ -1,1 +1,8 @@
 .cortex-brand-mark { display: block; width: auto; height: 100%; }
+
+/* A project's mark: the doorway at the shell's door size, turned to that project's door light. */
+.cortex-brand-mark[data-light] { --mark-hue: var(--cortex-door-hue-threshold); display: inline-block; height: 26px; margin-block: -5px; vertical-align: middle; filter: hue-rotate(var(--mark-hue)) saturate(0.75) brightness(0.8); }
+.cortex-brand-mark[data-light='frost'] { --mark-hue: var(--cortex-door-hue-frost); }
+.cortex-brand-mark[data-light='verdant'] { --mark-hue: var(--cortex-door-hue-verdant); }
+.cortex-brand-mark[data-light='sodium'] { --mark-hue: var(--cortex-door-hue-sodium); }
+.cortex-brand-mark[data-light='nebula'] { --mark-hue: var(--cortex-door-hue-nebula); }

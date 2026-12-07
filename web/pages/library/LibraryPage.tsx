@@ -47,7 +47,9 @@ function Article({ entry }: { entry: Entry }) {
         </PageSection>
         <PageSection title="Current scope" data-flex="aside">
           <Card><p>{entry.status}</p></Card>
-          <Card title="Author"><p><a href={library.author.url}>{library.author.name}</a>, creator of Divergent Cortex.</p></Card>
+          <Card title="Author" footer={<Button href={library.author.url} variant="quiet" size="small">{library.author.name}</Button>}>
+            <RecessedWell>Creator of Divergent Cortex</RecessedWell>
+          </Card>
         </PageSection>
       </div>
     </>
@@ -66,11 +68,7 @@ function Home() {
             ))}
           </BalancedCardGrid>
         </PageSection>
-        <PageSection title="How the systems fit together" data-flex="rail">
-          <EcosystemDiagram>
-            <p>Created and engineered by <a href={library.author.url}>{library.author.name}</a>.</p>
-          </EcosystemDiagram>
-        </PageSection>
+        <EcosystemDiagram />
       </div>
     </>
   )

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.07.1492] - Library: draw product marks through Foundation and give the remaining bare text a control or well
+Library: draw product marks through Foundation and give the remaining bare text a control or well
+
+- BrandMark gains an optional `light` prop; BrandMark.css tints the mark for all five door lights from the existing door tokens. Without the prop it renders as before.
+- The Library cards use that mark instead of the shell's door class, so the mark has no hover or press state and Telemetry shows its own colour.
+- The author link is a Foundation Button on both views; diagram statements, note and author line sit in recessed wells; the three peer systems share a titled card.
+- The diagram is its own rail section; its tiers list ids and each product carries its statement. The unused `tone` keys are removed from library.json.
+- README, INDEX, DESIGN and ARCHITECTURE describe the above.
+
 ## [2026.12.07.1491] - Library: compact system diagram in each product's identity, with what each system does
 ### Library: compact system diagram in each product's identity, with what each system does
 
