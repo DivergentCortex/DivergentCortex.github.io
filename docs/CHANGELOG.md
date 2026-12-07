@@ -63,6 +63,10 @@ Give the Codex demo roster seats the 33-field row shape
 
 captures/demo/build-demo-agents.mjs adds the model and codex_controls fields to Codex seats, taking the model from the seat observation and the controls from the seat's online state. The two Codex rows in captures/demo/served/agents.json and web/pages/synapse/config/data/post_api/agents.json now carry 33 fields; the Claude, Gemini and Grok rows keep 31. The rebuild also refreshes the security-engineer tasks_reviewed token count (11 to 12) to agree with the served tasks.json.
 
+## [2026.12.06.1483] - Add the Library doorway and engineering articles
+
+The Library area reuses the showcase Foundation shell and workspace components, with article content maintained in web/pages/library/library.json. The existing entrypoint installer generates indexable article HTML, canonical metadata, sitemap.xml and robots.txt. The portal links to the Library and credits Curtis Leggett. Local build output tracking includes the generated routes. The approved Pages artifacts and manifest are unchanged.
+
 ## [2026.12.06.1468] - Document the Axon page "Axon data coming soon." empty state and correct the Axon page description (task 4064)
 Document the Axon page "Axon data coming soon." empty state and correct the Axon page description (task 4064)
 

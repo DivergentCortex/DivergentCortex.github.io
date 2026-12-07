@@ -30,6 +30,11 @@
       "route": "overview/",
       "entry": "overview/index.html"
     },
+    "library": {
+      "route": "library/",
+      "entry": "library/index.html",
+      "dir": "web/pages/library/"
+    },
     "palimpsest": {
       "route": "palimpsest/",
       "entry": "palimpsest/index.html",

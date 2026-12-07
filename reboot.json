@@ -19,7 +19,9 @@
         "web/tsconfig.json",
         "web/site.config.ts",
         "ops/install-showcase-entrypoints.mjs",
-        "web/config/showcase-metadata.json"
+        "web/config/showcase-metadata.json",
+        "ops/install-library-entrypoints.mjs",
+        "web/pages/library/library.json"
       ],
       "outputs": [
         "index.html",
@@ -32,7 +34,16 @@
         "synapse/index.html",
         "myelindrite/index.html",
         "axon/index.html",
-        "telemetry/index.html"
+        "telemetry/index.html",
+        "library/index.html",
+        "library/synapse/index.html",
+        "library/myelindrite/index.html",
+        "library/axon/index.html",
+        "library/palimpsest/index.html",
+        "library/telemetry/index.html",
+        "library/engineering/index.html",
+        "sitemap.xml",
+        "robots.txt"
       ],
       "post_swap": [
         "node",
@@ -102,6 +113,13 @@
       "path_ref": "pages.telemetry.route",
       "expect": "file",
       "file_ref": "pages.telemetry.entry",
+      "endpoint": "site"
+    },
+    {
+      "label": "library_page",
+      "path_ref": "pages.library.route",
+      "expect": "file",
+      "file_ref": "pages.library.entry",
       "endpoint": "site"
     },
     {

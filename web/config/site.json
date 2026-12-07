@@ -17,7 +17,8 @@
       { "id": "synapse", "display_name": "Synapse", "href": "/synapse", "light": "frost", "action": "Transcend" },
       { "id": "myelindrite", "display_name": "MyelinDrite", "href": "/myelindrite", "light": "verdant", "action": "Ignite" },
       { "id": "axon", "display_name": "Axon", "href": "/axon", "light": "sodium", "action": "Converge" },
-      { "id": "telemetry", "display_name": "Telemetry", "href": "/telemetry", "light": "nebula", "action": "Kindle" }
+      { "id": "telemetry", "display_name": "Telemetry", "href": "/telemetry", "light": "nebula", "action": "Kindle" },
+      { "id": "library", "display_name": "Library", "href": "/library", "light": "threshold", "action": "Explore the Library" }
     ]
   },
   "areas": [
@@ -53,7 +54,8 @@
       "display_name": "MyelinDrite",
       "route_namespace": "/myelindrite",
       "endpoints": "api/endpoints/myelindrite"
-    }
+    },
+    { "id": "library", "display_name": "Library", "route_namespace": "/library" }
   ],
   "home": "/",
   "home_door": "myelindrite",

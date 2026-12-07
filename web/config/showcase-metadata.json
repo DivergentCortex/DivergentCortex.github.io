@@ -3,7 +3,7 @@
   "pages": {
     "/": {
       "title": "Divergent Cortex | Coordinate Teams of AI Agents",
-      "description": "Divergent Cortex lets teams of AI agents and the people directing them work together on real jobs, such as a security investigation or a software deployment. Open a doorway to try Synapse, MyelinDrite, Axon, Palimpsest or Telemetry."
+      "description": "Divergent Cortex lets teams of AI agents and the people directing them work together on real jobs, such as a security investigation or a software deployment. Open a doorway to try Synapse, MyelinDrite, Axon, Palimpsest, Telemetry or the Library."
     },
     "/axon/": {
       "title": "Axon | Governed Agent File Operations",
