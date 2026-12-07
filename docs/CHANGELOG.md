@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1491] - Library: compact system diagram in each product's identity, with what each system does
+### Library: compact system diagram in each product's identity, with what each system does
+
+The ecosystem diagram is Foundation cards in a fixed 22rem rail instead of a full-width SVG: operator, Synapse, then MyelinDrite, Axon and Palimpsest sharing one well, then Telemetry, each with its portal doorway light, door mark and a one-line statement from `library.json` `diagram`. Connector lines are gone; order and the shared well carry the structure. Foundation `Page.css` gains one opt-in value, `data-flex="rail"`; existing values are unchanged.
+
 ## [2026.12.07.1490] - Library: Foundation page composition, product cards in their doorway lights, one Portal link
 ### Library: Foundation page composition, product cards in their doorway lights, one Portal link
 

@@ -1,26 +1,36 @@
-const systems = [
-  { x: 240, y: 12, label: 'Human operator' },
-  { x: 240, y: 94, label: 'Synapse' },
-  { x: 12, y: 190, label: 'MyelinDrite' },
-  { x: 240, y: 190, label: 'Axon' },
-  { x: 468, y: 190, label: 'Palimpsest' },
-  { x: 240, y: 286, label: 'Telemetry' },
-]
+import { Fragment, type ReactNode } from 'react'
+import { Card, Well } from '@/core/components/Surface'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { doorIdentity } from './doorIdentity'
+import library from './library.json'
 
-export function EcosystemDiagram() {
+type System = typeof library.diagram.tiers[number][number]
+
+function SystemCard({ system }: { system: System }) {
+  return <Card {...doorIdentity(system.id, system.name)}><p>{system.statement}</p></Card>
+}
+
+/** The systems from the operator down, one card each. A tier of several peers shares one well. */
+export function EcosystemDiagram({ children }: { children: ReactNode }) {
   return (
-    <figure>
-      <svg viewBox="0 0 700 352" width="100%" role="img" aria-labelledby="library-diagram-title">
-        <title id="library-diagram-title">Divergent Cortex system responsibilities</title>
-        <path d="M350 62V94 M350 144V166H122V190 M350 166V190 M350 166H578V190 M122 240V263H350V286 M350 240V286 M578 240V263H350" fill="none" stroke="var(--cortex-control-edge)" strokeWidth="2" />
-        {systems.map(system => (
-          <g key={system.label}>
-            <rect x={system.x} y={system.y} width="220" height="50" rx="3" fill="var(--cortex-surface)" stroke="var(--cortex-threshold-luminous)" />
-            <text x={system.x + 110} y={system.y + 31} textAnchor="middle" fill="var(--cortex-text-primary)" fontSize="18">{system.label}</text>
-          </g>
-        ))}
-      </svg>
-      <figcaption>Conceptual responsibilities, not a literal service dependency diagram.</figcaption>
-    </figure>
+    <div className="cortex-page-section" role="figure" aria-label={library.diagram.title}>
+      {library.diagram.tiers.map(tier => (
+        <Fragment key={tier[0].id}>
+          {tier.length === 1 ? <SystemCard system={tier[0]} /> : (
+            <Well>
+              <BalancedCardGrid>
+                {tier.map(system => (
+                  <BalancedCardGridItem key={system.id}><SystemCard system={system} /></BalancedCardGridItem>
+                ))}
+              </BalancedCardGrid>
+            </Well>
+          )}
+        </Fragment>
+      ))}
+      <Card>
+        <p>{library.diagram.note}</p>
+        {children}
+      </Card>
+    </div>
   )
 }

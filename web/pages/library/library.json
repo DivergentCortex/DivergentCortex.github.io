@@ -166,5 +166,19 @@
     "url": "https://github.com/kizer88"
   },
   "title": "Library",
-  "description": "Explore the systems, architectural decisions and engineering work behind Divergent Cortex."
+  "description": "Explore the systems, architectural decisions and engineering work behind Divergent Cortex.",
+  "diagram": {
+    "title": "Divergent Cortex system responsibilities",
+    "note": "Conceptual responsibilities, not a literal service dependency diagram.",
+    "tiers": [
+      [{ "id": "operator", "name": "Human operator", "statement": "Sets direction and keeps authority." }],
+      [{ "id": "synapse", "name": "Synapse", "statement": "Coordinates specialists and reviews." }],
+      [
+        { "id": "myelindrite", "name": "MyelinDrite", "statement": "Launches agents with managed identity." },
+        { "id": "axon", "name": "Axon", "statement": "Authorizes actions and records evidence." },
+        { "id": "palimpsest", "name": "Palimpsest", "statement": "Preserves AI working history." }
+      ],
+      [{ "id": "telemetry", "name": "Telemetry", "statement": "Shows the hardware beneath the fleet." }]
+    ]
+  }
 }

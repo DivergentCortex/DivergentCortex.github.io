@@ -6,6 +6,8 @@
 .cortex-page-row > [data-flex='tile'] { flex: 1 1 12rem; min-width: 0; }
 .cortex-page-row > [data-flex='main'] { flex: 2 1 32rem; min-width: 0; }
 .cortex-page-row > [data-flex='aside'] { flex: 1 1 19rem; min-width: 0; }
+/* A rail keeps its width: a side column that never stretches with the page, and shrinks on a narrow one. */
+.cortex-page-row > [data-flex='rail'] { flex: 0 1 22rem; min-width: 0; }
 .cortex-page-row > [data-flex='strip'] { flex: 1 1 26rem; min-width: 0; }
 .cortex-page-row[data-align='end'] { align-items: flex-end; }
 

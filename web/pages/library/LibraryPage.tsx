@@ -8,20 +8,17 @@ import { Page, PageSection } from '@/core/layout/Page'
 import { WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
 import { ControlRow } from '@/core/layout/Workspace'
 import { usePath } from '@/core/runtime/navigation'
-import { doors } from '../portal/doors'
+import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
 
 const entries = [...library.products, ...library.articles]
 type Entry = typeof entries[number]
 
-/** A product's card carries its own portal doorway: the shell's lit door mark and light. */
 function EntryCard({ entry }: { entry: Entry }) {
-  const door = doors.find(item => item.id === entry.id)
   return (
     <Card
-      title={door ? <><span className="app-shell__door" data-light={door.light} aria-hidden="true" /> {entry.name}</> : entry.name}
-      accent={door && `var(--cortex-door-light-${door.light})`}
+      {...doorIdentity(entry.id, entry.name)}
       footer={<Button href={`/library/${entry.id}/`} variant="secondary" size="small">Read article</Button>}>
       <RecessedWell>{entry.subtitle}</RecessedWell>
       <p>{entry.intro}</p>
@@ -69,11 +66,10 @@ function Home() {
             ))}
           </BalancedCardGrid>
         </PageSection>
-        <PageSection title="How the systems fit together" data-flex="aside">
-          <Card>
-            <EcosystemDiagram />
+        <PageSection title="How the systems fit together" data-flex="rail">
+          <EcosystemDiagram>
             <p>Created and engineered by <a href={library.author.url}>{library.author.name}</a>.</p>
-          </Card>
+          </EcosystemDiagram>
         </PageSection>
       </div>
     </>
