@@ -43,6 +43,7 @@ import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import type { TourCue } from './controls/tourTypes'
 import { useTourAutoplay } from './controls/useTourAutoplay'
 import { useReplayClock } from './controls/useReplayClock'
+import { useStoryReplay } from './controls/useStoryReplay'
 import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
 import walkthrough from './config/walkthrough.json'
 import './controls/ShowcaseWalkthrough.css'
@@ -167,6 +168,7 @@ export function SynapseWorkspace() {
   const lastStory = storyStop !== null && storyStop === walkthrough.stories.length - 1
   const savedCue: TourCue | null = storyCue?.revise && taskVerified ? { ...storyCue.revise.saved, clock: storyCue.clock, rows: storyCue.rows } : null
   const activeCue: TourCue | null = orientationCue ?? savedCue ?? storyCue
+  useStoryReplay(activeCue?.clock, touring)
   const tourViewKey = storyCue?.page ? `${storyCue.page}:story:${storyStop}`
     : storyCue ? `plexus:story:${storyStop}`
     : orientation === 6 ? 'dialog:skill'
@@ -243,7 +245,11 @@ export function SynapseWorkspace() {
     advanceStory()
   }
 
-  const previousStop = tourHistory.index - (stopKey ? 1 : 0)
+  // Back returns to the last state of the step before, not to an earlier state of the step on screen.
+  const earlierStops = tourHistory.stops.slice(0, tourHistory.index + (stopKey ? 0 : 1))
+  const previousStop = earlierStops
+    .map(stop => stop.storyStop !== storyStop || stop.orientation !== orientation || stop.profileReading !== profileReading)
+    .lastIndexOf(true)
   const nextStop = stopKey ? tourHistory.stops[tourHistory.index + 1] : undefined
   const orientationActions: Record<number, string> = { 3: 'roster', 4: 'select', 5: 'skill', 6: 'skill-close', 7: 'whisper', 8: 'whisper-close' }
   function advanceFleetOrientation(action: string) {
