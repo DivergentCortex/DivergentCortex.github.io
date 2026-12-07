@@ -11,7 +11,7 @@
 - [Visitor walkthroughs](VISITOR_WALKTHROUGHS.md): what a visitor can try on each page.
 - [Demo data plan](DEMO_DATA_PLAN.md): the demonstration fleet scenario and its directives. A plan, not a statement of what is built.
 - [Design](DESIGN.md): the site's design contract, covering Foundation ownership, typography and light, shell, controls, data and sample states, accessibility and rendered verification.
-- [Changelog](CHANGELOG.md): project history, including the original area handoff changelogs and old-screen inventory.
+- [Changelog](CHANGELOG.md): project history, including the original area handoff changelogs and old-screen inventory. This is the file the reboot and the site read for the current slot. A local checkout can also hold a separate root `CHANGELOG.md`, which Git ignores; it is not a link to this file and new entries do not belong in it.
 
 ## Visage and Foundation handoff
 

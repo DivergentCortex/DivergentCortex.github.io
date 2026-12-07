@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.07.1499] - Clarify which slot the carried walkthrough entry refers to (task 4112)
+Corrects [2026.12.07.1496].
+
+Clarify which slot the carried walkthrough entry refers to (task 4112)
+
+In [2026.12.07.1496], the line `Corrects [2026.12.06.1434]` refers to slot 1434 of the root `CHANGELOG.md`, where that entry was first recorded. Slot 1434 of this file, the Palimpsest portal doorway entry, is not corrected and stands as written.
+
+## [2026.12.07.1498] - Index which changelog is the project history (task 4112)
+Index which changelog is the project history (task 4112)
+
+INDEX states that the reboot and the site read `docs/CHANGELOG.md`, and that a root `CHANGELOG.md` in a local checkout is a separate file Git ignores. The [2026.12.06.1460] entry mentions linking the root file to this one; that link has not been made. What happens to the root file is the operator's decision.
+
 ## [2026.12.07.1497] - Correct the WorkspaceSection default and Button options in the Foundation frontend registry (task 4100)
 Correct the WorkspaceSection default and Button options in the Foundation frontend registry (task 4100)
 
