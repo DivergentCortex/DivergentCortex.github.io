@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1490] - Library: Foundation page composition, product cards in their doorway lights, one Portal link
+### Library: Foundation page composition, product cards in their doorway lights, one Portal link
+
+Library home and article views render in `WorkspaceFrame` and `Page` with `PageHeader` and `PageSection`; text sits in `Card` surfaces and subtitles in `RecessedWell`. Home shows one compact card per entry, product cards carrying their portal doorway light and the shell's door mark, with the system diagram beside them on wide screens. The shell sidebar lists one Portal link (`/portal/` redirect is now `bare`) and shows the methodology article in full as ENGINEERING / Methodology (`nav_group`, `nav_title` in `library.json`). No Foundation file changed. Showcase rebuilt and entry pages reinstalled.
+
 ## [2026.12.07.1489] - Local demonstration hostname http://divergentcortex.demo/
 Local demonstration hostname http://divergentcortex.demo/
 

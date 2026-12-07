@@ -1,40 +1,82 @@
 import { useEffect } from 'react'
 import { Button } from '@/core/components/Button'
+import { PageHeader } from '@/core/components/PageHeader'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import { Card } from '@/core/components/Surface'
-import { Workspace, WorkspaceSection, ControlRow } from '@/core/layout/Workspace'
+import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
+import { Page, PageSection } from '@/core/layout/Page'
+import { WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
+import { ControlRow } from '@/core/layout/Workspace'
 import { usePath } from '@/core/runtime/navigation'
+import { doors } from '../portal/doors'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
 
 const entries = [...library.products, ...library.articles]
 type Entry = typeof entries[number]
 
-function ArticleCards({ items }: { items: Entry[] }) {
-  return <>{items.map(item => (
-    <WorkspaceSection key={item.id} title={item.name} caption={item.subtitle}
-      actions={<Button href={`/library/${item.id}/`} variant="secondary" size="small">Read article</Button>}>
-      <p>{item.intro}</p>
-    </WorkspaceSection>
-  ))}</>
+/** A product's card carries its own portal doorway: the shell's lit door mark and light. */
+function EntryCard({ entry }: { entry: Entry }) {
+  const door = doors.find(item => item.id === entry.id)
+  return (
+    <Card
+      title={door ? <><span className="app-shell__door" data-light={door.light} aria-hidden="true" /> {entry.name}</> : entry.name}
+      accent={door && `var(--cortex-door-light-${door.light})`}
+      footer={<Button href={`/library/${entry.id}/`} variant="secondary" size="small">Read article</Button>}>
+      <RecessedWell>{entry.subtitle}</RecessedWell>
+      <p>{entry.intro}</p>
+    </Card>
+  )
 }
 
 function Article({ entry }: { entry: Entry }) {
   const product = library.products.some(item => item.id === entry.id)
   return (
-    <Workspace title={entry.name} description={entry.subtitle}>
-      <WorkspaceSection title="Overview" wide>
-        <p>{entry.intro}</p>
-        <ControlRow>
-          <Button href="/library/" variant="quiet">Library home</Button>
-          {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
-        </ControlRow>
-      </WorkspaceSection>
-      {entry.sections.map(([title, description]) => (
-        <WorkspaceSection key={title} title={title} wide><p>{description}</p></WorkspaceSection>
-      ))}
-      <WorkspaceSection title="Current scope" wide><p>{entry.status}</p></WorkspaceSection>
-      <Card title="Author"><p><a href={library.author.url}>{library.author.name}</a>, creator of Divergent Cortex.</p></Card>
-    </Workspace>
+    <>
+      <PageHeader title={entry.name} description={entry.subtitle} />
+      <div className="cortex-page-row">
+        <PageSection title="Overview" data-flex="main">
+          <Card footer={
+            <ControlRow>
+              <Button href="/library/" variant="quiet">Library home</Button>
+              {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
+            </ControlRow>
+          }>
+            <p>{entry.intro}</p>
+          </Card>
+          {entry.sections.map(([title, description]) => (
+            <Card key={title} title={title}><p>{description}</p></Card>
+          ))}
+        </PageSection>
+        <PageSection title="Current scope" data-flex="aside">
+          <Card><p>{entry.status}</p></Card>
+          <Card title="Author"><p><a href={library.author.url}>{library.author.name}</a>, creator of Divergent Cortex.</p></Card>
+        </PageSection>
+      </div>
+    </>
+  )
+}
+
+function Home() {
+  return (
+    <>
+      <PageHeader title={library.title} description={library.description} />
+      <div className="cortex-page-row">
+        <PageSection title="Articles" data-flex="main">
+          <BalancedCardGrid>
+            {entries.map(entry => (
+              <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
+            ))}
+          </BalancedCardGrid>
+        </PageSection>
+        <PageSection title="How the systems fit together" data-flex="aside">
+          <Card>
+            <EcosystemDiagram />
+            <p>Created and engineered by <a href={library.author.url}>{library.author.name}</a>.</p>
+          </Card>
+        </PageSection>
+      </div>
+    </>
   )
 }
 
@@ -47,15 +89,11 @@ export default function LibraryPage() {
     return () => { document.title = previousTitle }
   }, [entry])
 
-  if (entry) return <Article entry={entry} />
   return (
-    <Workspace title={library.title} description={library.description}>
-      <WorkspaceSection title="How the systems fit together" wide>
-        <EcosystemDiagram />
-        <p>Created and engineered by <a href={library.author.url}>{library.author.name}</a>.</p>
-      </WorkspaceSection>
-      <ArticleCards items={library.products} />
-      <ArticleCards items={library.articles} />
-    </Workspace>
+    <WorkspaceFrame>
+      <Page>
+        {entry ? <Article entry={entry} /> : <Home />}
+      </Page>
+    </WorkspaceFrame>
   )
 }

@@ -22,7 +22,8 @@ const siteConfig = {
     // The portal's source lives in pages/portal/, but it's served at '/', not '/portal/'. These send
     // anyone who guesses the folder name as a URL to the real route instead of a 404.
     { path: '/portal', title: 'Portal', redirect: '/' },
-    { path: '/portal/', title: 'Portal', redirect: '/' },
+    // bare keeps this second spelling out of the shell sidebar, which lists one Portal link.
+    { path: '/portal/', title: 'Portal', redirect: '/', bare: true },
     {
       path: '/overview',
       title: 'Overview',

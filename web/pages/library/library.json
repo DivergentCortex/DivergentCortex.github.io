@@ -139,6 +139,8 @@
     {
       "id": "engineering",
       "name": "Engineering methodology",
+      "nav_group": "Engineering",
+      "nav_title": "Methodology",
       "tone": "frost",
       "subtitle": "Independent judgment and resource efficiency",
       "intro": "Coordinated autonomous engineering requires mechanisms to identify mistakes, recover from limitations and preserve human authority.",
