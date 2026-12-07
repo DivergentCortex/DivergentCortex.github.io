@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1479] - Document the Synapse overnight-scenario tour and its story replay point (task 4053)
+Document the Synapse overnight-scenario tour and its story replay point (task 4053)
+
+docs/INDEX.md Synapse guided tour: the stale "extra tour stories" description is replaced by the 29-beat 17:02 to 07:15 `stories` array with its `clock`, `rows`, `project`, `page`, `task`, `act`, `revise` and `example` fields, the Fleet segment placement (`fleet_segment_after`), the real Compact control at 06:38 and the Huginn and Muninn verdicts at 01:21; rows added for `controls/useStoryReplay.ts` and `config/story-replay.json`; `tourOutline.ts` (42 steps) and `tourTypes.ts` rows corrected. web/pages/synapse/config/README.md lists story-replay.json and the current walkthrough.json contents. docs/VISITOR_WALKTHROUGHS.md drops the retired More stories and the old Plexus tour steps. Code documented: commits efa8f676, 54f1b5b5 and c5bc70df (SynapseWorkspace.tsx, controls/useStoryReplay.ts, config/story-replay.json, config/walkthrough.json). Verified against tourTypes.ts, tourOutline.ts, useStoryReplay.ts, walkthrough.json and the SynapseWorkspace.tsx import at line 46. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1478] - Synapse tour: Back returns to the previous step, and Threads and Tasks show only what had happened by the step on screen (story replay point per step, released on exit).
 Synapse tour: Back returns to the previous step, and Threads and Tasks show only what had happened by the step on screen (story replay point per step, released on exit).
 
