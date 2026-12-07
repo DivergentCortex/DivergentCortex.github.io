@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1484] - Merge the Library doorway from origin/main into local main and rebuild the showcase entrypoints
+Merge the Library doorway from origin/main into local main and rebuild the showcase entrypoints
+
+Merge commit 318a93f8 brings f4d8bc63 (Library pages and articles) together with the later local showcase work. `.gitignore` keeps both added blocks (`*.previous/` and the generated Library routes). Both changelog histories are kept; the Library entry's slot moved from 2026.12.06.1468 to 2026.12.06.1483 because a local entry already held 1468. The seven tracked entrypoint pages are regenerated for the rebuilt showcase assets.
+
 ## [2026.12.06.1482] - Document the live public site data coverage and correct showcase data-source docs (task 4084)
 Document the live public site data coverage and correct showcase data-source docs (task 4084)
 
