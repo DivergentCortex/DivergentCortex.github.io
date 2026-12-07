@@ -1,5 +1,8 @@
 # Changelog
 
+## [2026.12.06.1478] - Synapse tour: Back returns to the previous step, and Threads and Tasks show only what had happened by the step on screen (story replay point per step, released on exit).
+Synapse tour: Back returns to the previous step, and Threads and Tasks show only what had happened by the step on screen (story replay point per step, released on exit).
+
 ## [2026.12.06.1477] - Synapse tour: autoplay opens Revise specification only on the beat that revises, so the 01:21 reviews beat expands a verdict and the tour runs 17:02 to 07:15 unattended; the 17:46, 23:52 and 02:15 beats show an Illustrative record panel where the demo has no screen.
 Synapse tour: autoplay opens Revise specification only on the beat that revises, so the 01:21 reviews beat expands a verdict and the tour runs 17:02 to 07:15 unattended; the 17:46, 23:52 and 02:15 beats show an Illustrative record panel where the demo has no screen.
 
