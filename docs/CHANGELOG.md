@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1487] - Map every application area in docs/INDEX.md (task 4096)
+Map every application area in docs/INDEX.md (task 4096)
+
+docs/INDEX.md gains an Application areas table covering each area registered in web/config/site.json with what it does and its entry point; Telemetry had no entry. This is the final entry of task 4096. Documentation only; this project has no native version manifest for the changed component, so the slot is the version.
+
 ## [2026.12.07.1486] - Correct the client-log beacon and application-area statements in DESIGN and web/index (task 4096)
 Correct the client-log beacon and application-area statements in DESIGN and web/index (task 4096)
 

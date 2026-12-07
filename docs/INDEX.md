@@ -153,8 +153,22 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 | `controls/tourTypes.ts` | `TourCue` (with `clock`, `rows`, `project`, `page`, `task`, `act`, `revise`, `example`), `TourStepText`, `TourLegendEntry`, `TerminalExample` and `TourRect` types | The other `controls/tour*` files |
 | `controls/*.css` | `ShowcaseWalkthrough`, `WalkthroughCallout`, `TourSpotlight`, `TourTransport` and `GuideText` styles | The matching components |
 
+## Application areas
+
+`web/area_registry.ts` calls each area's registration for the areas listed in `web/config/site.json`; `/overview/` renders each area's summary.
+
+| Area (`web/pages/<id>/`) | What it does | Entry point |
+| --- | --- | --- |
+| `palimpsest` | Usage, quotas, archive, pipeline and system boards over projected fixtures. | `registerPalimpsest` (`registration.ts`), `PalimpsestWorkspace.tsx` |
+| `synapse` | Watch page and its Fleet, Tasks and other pop-outs. | `registerSynapse` (`registration.ts`), `SynapseWorkspace.tsx` |
+| `myelindrite` | Launch preview over example launcher data. | `registerMyelinDrite` (`registration.ts`), `MyelinDriteWorkspace.tsx` |
+| `axon` | Operation journal over example data. | `registerAxon` (`registration.ts`), `AxonWorkspace.tsx` |
+| `telemetry` | Overview, CPU, GPU, thermals, network, processes and model lab boards (`areas/`), selected by `?area=`. The showcase reads `config/data/post_api/showcase.json` and shows a fixed 15 minute snapshot. | `registerTelemetry` (`registration.ts`), `TelemetryWorkspace.tsx` |
+| `library` | Engineering articles; see [Library](#library). | `registerLibrary` (`registration.tsx`), `LibraryPage.tsx` |
+
 ## Area configuration
 
+- Telemetry (`web/pages/telemetry/config/`): `help.config.json`, `page-text.json` and the `data/post_api/showcase.json` capture.
 - Palimpsest (`web/pages/palimpsest/config/`): `help.config.json`, `page-text.json`, `showcase-range.json`, the projected fixtures in `data/post_api/` and `build-showcase-fixtures.py`, the public-safety projection run by hand with a captures directory and an output directory. `data/showcase.ts` (`readPalimpsestShowcase`, called by `showcaseTransport.ts`) answers the page's reads from the fixtures.
 - [Synapse](../web/pages/synapse/config/README.md): captured responses and page configuration. See also [configuration](CONFIGURATION.md#synapse-response-files).
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): panel help, `data/example/launcher.json` and the `data/post_api/sessions.json` fixture.
