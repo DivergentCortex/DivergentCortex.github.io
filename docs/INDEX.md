@@ -46,6 +46,7 @@ The operator's normative contract for ledgers and value states is the CSV set in
 | [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | Manual Pages deploy gated on `PAGES_APPROVED_MANIFEST_SHA256` and the manifest; see [Architecture](ARCHITECTURE.md#publishing). | `workflow_dispatch` |
 | [`.github/pages-public.sha256`](../.github/pages-public.sha256) | Allowlist of `pages-release/` files with SHA-256 digests. | `deploy-pages.yml`, `ci.yml` |
 | [`pages-release/`](../pages-release) | Built static showcase deployed to Pages. | `deploy-pages.yml` |
+| [`ops/build-showcase.sh`](../ops/build-showcase.sh) | Builds the local showcase into `.runtime/showcase/site` and installs the entry pages. | Developer; see [Setup](SETUP.md) |
 | [`ops/build-pages-candidate.sh`](../ops/build-pages-candidate.sh) | Builds a candidate under `.runtime/pages-candidate.*`. | Release operator |
 | [`ops/scrub-pages-candidate.py`](../ops/scrub-pages-candidate.py) | Removes private labels and project tokens from a candidate. | `ops/build-pages-candidate.sh` |
 | [`ops/audit-pages-candidate.py`](../ops/audit-pages-candidate.py) | Restricted-term, JSON and reference audit of a tree. | `ci.yml`, release operator |
@@ -56,19 +57,28 @@ The operator's normative contract for ledgers and value states is the CSV set in
 | File | What it does | Entry point | Callers |
 | --- | --- | --- | --- |
 | [`PortalPage.tsx`](../web/pages/portal/PortalPage.tsx) | Default export for `/`. | `PortalPage` | The portal page entry |
-| [`Portal.tsx`](../web/pages/portal/Portal.tsx) | Revolving doorways and, when `VITE_SHOWCASE` is set, the side panels, the overview well and, for a door with `depth`, the "Go deeper" control that opens `DepthView`. | `Portal` | `PortalPage.tsx` |
+| [`Portal.tsx`](../web/pages/portal/Portal.tsx) | Revolving doorways and, when `VITE_SHOWCASE` is set, the side panels, the overview card and, for a door with `depth`, the "Go deeper" control that opens `DepthView`. | `Portal` | `PortalPage.tsx` |
 | [`DepthView.tsx`](../web/pages/portal/DepthView.tsx) | Foundation `Dialog` holding the door's engineering depth: problem, architecture and engineering sections, how it differs, where it stands, explore links. Escape, close key, scrim and Back close it. | `DepthView` | `Portal.tsx` |
 | [`DepthSection.tsx`](../web/pages/portal/DepthSection.tsx) | One architecture or engineering item: title button (`aria-expanded`, `aria-controls`) over a hidden-until-open region with `text` and optional `points` list. | `DepthSection` | `DepthView.tsx` |
 | [`depthTypes.ts`](../web/pages/portal/depthTypes.ts) | Types for the `depth` object as `showcase.json` serves it. | `DepthItem`, `DepthLink`, `ProductDepth` | `Portal.tsx`, `DepthView.tsx`, `DepthSection.tsx` |
-| [`doors.ts`](../web/pages/portal/doors.ts) | Reads `portal` in `web/config/site.json`; throws when `portal.doors` is empty. | `doors`, `tagline`, `title`, `PortalDoor` | `Portal.tsx` |
-| [`showcase.json`](../web/pages/portal/showcase.json) | Overview (title, text, one piece per product with its link) and per-product side-panel copy, Telemetry included: purpose, fit, scenarios, capabilities, what to try, tour link, and a `depth` object per product (`problem`, `architecture[]`, `engineering[]` with optional `points[]`, `differs`, `status`, `explore[]`), rendered by `DepthView.tsx`. | Top-level keys `overview` and one per door id | `Portal.tsx` |
+| [`doors.ts`](../web/pages/portal/doors.ts) | Reads `portal` in `web/config/site.json`; throws when `portal.doors` is empty. | `doors`, `tagline`, `title`, `PortalDoor` | `Portal.tsx`, `web/site.config.ts` |
+| [`showcase.json`](../web/pages/portal/showcase.json) | Overview (title, text, one piece per product with its link) and per-product side-panel copy, Telemetry included: purpose, fit, scenarios, capabilities, what to try, tour link, and a `depth` object per product (`problem`, `architecture[]`, `engineering[]` with optional `points[]`, `differs`, `status`, `explore[]`), rendered by `DepthView.tsx`. The `library` entry has no `depth` and sets `capabilities_label`, `try_label` and `demo_label`. | Top-level keys `overview` and one per door id | `Portal.tsx` |
 | [`Portal.css`](../web/pages/portal/Portal.css) | Portal-only styling, including the depth dialog (`.portal__depth*`), lit by the current door's light. | n/a | `Portal.tsx`, `DepthView.tsx`, `DepthSection.tsx` |
 | [`index.html`](../index.html) | Portal title, description, canonical and Open Graph tags, and the overview as static text with links to each product. | n/a | Static host |
 | [`synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/` `index.html`](../synapse/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. | n/a | Static host |
 
 ## Library
 
-- [Library source and build](../web/pages/library/README.md): public engineering articles, Foundation page registration and indexable static HTML generated by the showcase installer.
+Public engineering articles at `/library/` and `/library/<id>/`; the [area guide](../web/pages/library/README.md) and [Architecture](ARCHITECTURE.md#library) describe it.
+
+| File | What it does | Entry point | Callers |
+| --- | --- | --- | --- |
+| [`registration.tsx`](../web/pages/library/registration.tsx) | Area registration, one route for the index and one per entry, and the `/overview/` summary. | `registerLibrary` | `web/area_registry.ts` |
+| [`LibraryPage.tsx`](../web/pages/library/LibraryPage.tsx) | Index and article reader; sets the document title. | Default export | `registration.tsx` |
+| [`EcosystemDiagram.tsx`](../web/pages/library/EcosystemDiagram.tsx) | SVG of system responsibilities. | `EcosystemDiagram` | `LibraryPage.tsx` |
+| [`library.json`](../web/pages/library/library.json) | Title, description, author, `products[]` and `articles[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `ops/install-library-entrypoints.mjs` |
+| [`ops/install-library-entrypoints.mjs`](../ops/install-library-entrypoints.mjs) | Static article HTML and metadata, `sitemap.xml` and `robots.txt` contents. | `libraryPages`, `discoveryFiles` | `ops/install-showcase-entrypoints.mjs` |
+| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's `index.html` from the built entry, then the discovery files. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages-candidate.sh`, `reboot.json` `post_swap` |
 
 ## Synapse Watch and Fleet code
 

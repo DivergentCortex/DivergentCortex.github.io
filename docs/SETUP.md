@@ -12,7 +12,7 @@ Build the local bundle from the repository root:
 ./ops/build-showcase.sh
 ```
 
-The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`. The app uses an ignored local output directory. A GitHub Pages package needs its own approved assets and data.
+The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages, `sitemap.xml` and `robots.txt`. The bundle goes to the ignored `.runtime/showcase/site`. A GitHub Pages package needs its own approved assets and data.
 
 ## Legacy reboot workflow
 
@@ -22,11 +22,11 @@ From the repository root:
 ./reboot.sh --initiator operator
 ```
 
-It checks every page build against the last successful one, rebuilds what is stale, makes sure the site server is up on port 8000, checks that the site and its data answer, and posts the outcome to Synapse. No page folder needs to be entered.
+It checks each build declared in `reboot.json` (one, `showcase`) against the last successful one, rebuilds it when stale, makes sure the site server is up on port 8000, checks that the site and its data answer, and posts the outcome to Synapse.
 
-A build is rebuilt when there is no record of it, a declared output is missing, the changelog slot moved, a file it compiled changed, or its build configuration, dependencies or the shared Foundation and logger inputs changed. The files a build compiled are the ones Vite bundled into it (page source, Foundation and module sources, imported data, CSS and assets): every page's `vite.config.ts` includes `rebootBuildInputs()` from `ops/reboot/buildInputs.ts`, which writes that list when the reboot runs the build, and the build record keeps it. A data file a page serves but never imports, such as most of `config/data/post_api`, is not build input, so refreshing it rebuilds nothing. A type-only import is erased before bundling, so it is not on the list either. Dependencies are reinstalled when `node_modules` is missing or `package.json` or `package-lock.json` changed. New output is built into `dist.next` and replaces `dist` only after every build succeeded; the output it replaced stays in `dist.previous`. A failed build leaves the running site exactly as it was.
+A build is rebuilt when there is no record of it, a declared output is missing, the changelog slot moved, a file it compiled changed, or its build configuration, dependencies or the shared Foundation and logger inputs changed. The files a build compiled are the ones Vite bundled into it (page source, Foundation and module sources, imported data, CSS and assets): `web/vite.showcase.config.mts` includes `rebootBuildInputs()` from `ops/reboot/buildInputs.ts`, which writes that list when the reboot runs the build, and the build record keeps it. A data file a page serves but never imports, such as most of `config/data/post_api`, is not build input, so refreshing it rebuilds nothing. A type-only import is erased before bundling, so it is not on the list either. Dependencies are reinstalled when `node_modules` is missing or `package.json` or `package-lock.json` changed. New output is built into `.runtime/showcase/site.next` and replaces `.runtime/showcase/site` only after the build succeeded; the output it replaced stays in `site.previous`. The declared `post_swap` step then installs the entry pages, Library routes included. A failed build leaves the running site exactly as it was.
 
-When a check fails after the restart, the reboot puts back the `dist.previous` of every page it rebuilt, with that page's earlier build record entry, keeps the output that failed in `dist.failed`, serves the earlier output and runs every check again. The run still exits 1; its message and Synapse post say which pages were rolled back and whether the site is healthy on them. A page with no earlier output stays on its new build. The reboot reads the changelog slot, each page's manifest version and the Git SHA; it never allocates a slot or writes a version.
+When a check fails after the restart, the reboot puts back `site.previous` with its earlier build record entry, keeps the output that failed in `site.failed`, reinstalls the entry pages, serves the earlier output and runs every check again. The run still exits 1; its message and Synapse post say which builds were rolled back and whether the site is healthy on them. A build with no earlier output stays on its new output. The reboot reads the changelog slot, the build folder's manifest version and the Git SHA; it never allocates a slot or writes a version.
 
 | Exit | Meaning |
 |---|---|

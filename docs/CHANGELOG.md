@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.07.1486] - Correct the client-log beacon and application-area statements in DESIGN and web/index (task 4096)
+Correct the client-log beacon and application-area statements in DESIGN and web/index (task 4096)
+
+docs/DESIGN.md: the tslogger browser beacon is started only in builds without VITE_SHOWCASE (web/site.config.ts), not by the showcase build. web/index.md: the two-area roster is replaced by a pointer to config/site.json, and the Library is noted as an area without endpoints. Documentation only; this is the final entry of task 4096. This project has no native version manifest for the changed component; the slot is the version.
+
+## [2026.12.07.1485] - Document the Library area and correct showcase documentation drift (task 4096)
+Document the Library area and correct showcase documentation drift (task 4096)
+
+Records the Library doorway and articles merged from f4d8bc63 in README, ARCHITECTURE, INDEX, SETUP, CONFIGURATION, VISITOR_WALKTHROUGHS, DESIGN and the portal and Library READMEs, including that the committed pages-release tree does not carry the Library. Corrects: five/four doorway counts, the overview block described as a well (it is a Card), the root-page overview described as a hand copy (the entrypoint installer generates it), the removed "Not yet open" label, and the reboot description of per-page dist folders (one showcase build under .runtime/showcase/site). Documentation only; no source, capture or manifest changed. No component with a native version manifest changed (foundation/frontend and foundation/backend are untouched by this task), so the slot is the version.
+
 ## [2026.12.07.1484] - Merge the Library doorway from origin/main into local main and rebuild the showcase entrypoints
 Merge the Library doorway from origin/main into local main and rebuild the showcase entrypoints
 

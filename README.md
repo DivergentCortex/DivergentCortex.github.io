@@ -1,6 +1,6 @@
 # Divergent Cortex Showcase
 
-Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets.
+Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets, and read about their engineering in the Library.
 
 Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
 
@@ -12,7 +12,11 @@ Public site: https://divergentcortex.github.io/. Every value shown is demonstrat
 - **Axon**: governed execution and audited file mutations.
 - **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.
 
-Each doorway on the portal includes a "Go deeper" engineering depth view covering problem framing, architecture, engineering tradeoffs, differences, and current status.
+Each product doorway on the portal includes a "Go deeper" engineering depth view covering problem framing, architecture, engineering tradeoffs, differences, and current status.
+
+## Library
+
+The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). It is in this source tree and the local showcase build. The committed `pages-release/` tree does not contain it; see [Publishing](docs/ARCHITECTURE.md#publishing).
 
 ## Prerequisites
 
@@ -21,7 +25,7 @@ Each doorway on the portal includes a "Go deeper" engineering depth view coverin
 
 ## Installation and Quickstart
 
-Clone the repository and serve the compiled showcase locally:
+Clone the repository and serve the committed release tree locally (to run the current source, Library included, see [Setup](docs/SETUP.md)):
 
 ```bash
 git clone https://github.com/DivergentCortex/DivergentCortex.github.io.git

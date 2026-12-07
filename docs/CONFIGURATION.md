@@ -4,7 +4,9 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 
 | Area | Files | Purpose |
 | --- | --- | --- |
-| Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
+| Portal | [`web/config/site.json`](../web/config/site.json) | Area, door and page definitions. The portal reads door names, actions, lights, and destinations from this file. |
+| Search metadata | [`web/config/showcase-metadata.json`](../web/config/showcase-metadata.json) | Public origin, and title and description per installed route outside the Library. |
+| Library | [`web/pages/library/library.json`](../web/pages/library/library.json) | Article content, introduction and author attribution. Published text: no private captures or internal documents. |
 | Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Demo response files plus help, walkthrough, replay and client logging settings. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | Panel help, launcher examples and the session history fixture. |
 | Palimpsest | `web/pages/palimpsest/config/` | Panel help, page text, the captured date range and the fixture builder. |

@@ -2,7 +2,7 @@
 
 This directory is the unified DivergentCortex web environment: global entry/configuration, the Portal front page at `/`, the Overview page at `/overview` and complete project application areas. It consumes the canonical Foundation and template contracts. All areas share its frontend and FastAPI runtime; domain backends retain independent services and data stores.
 
-Palimpsest and Synapse are integrated as application areas, registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and its endpoints in `api/endpoints/<area id>/`. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
+Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) is a static area with none. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 
 The [application-area contract](../../docs/ARCHITECTURE.md#application-areas) specifies standardized pages, assets, configuration, endpoints, tests, navigation, summaries and permissions. Global website code must explicitly assemble these contributions through existing Foundation interfaces. `area_registry.ts` assembles each configured area's pages and `area_routers.py` mounts its endpoints under `/api/<area id>`.
 
