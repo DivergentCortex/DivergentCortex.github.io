@@ -7,7 +7,9 @@
 
 - [README](../README.md): what the public demo shows and how to open it.
 - [Architecture](ARCHITECTURE.md): site boundaries, data, publishing and remaining public cleanup.
-- [Configuration](CONFIGURATION.md): local data, samples and privacy requirements.
+- [Configuration](CONFIGURATION.md): local data, fixtures and privacy requirements.
+- [Visitor walkthroughs](VISITOR_WALKTHROUGHS.md): what a visitor can try on each page.
+- [Demo data plan](DEMO_DATA_PLAN.md): the demonstration fleet scenario and its directives. A plan, not a statement of what is built.
 - [Design](DESIGN.md): the site's design contract, covering Foundation ownership, typography and light, shell, controls, data and sample states, accessibility and rendered verification.
 - [Changelog](CHANGELOG.md): project history, including the original area handoff changelogs and old-screen inventory.
 
@@ -104,7 +106,7 @@ Paths in the Callers column are under `web/pages/synapse/`. Showcase actions cha
 
 | File | What it does | Callers |
 |---|---|---|
-| [`boards/PerformanceBoard.tsx`](../web/pages/synapse/boards/PerformanceBoard.tsx) | Unserved summary cards and the captured scoreboard | `SynapseWorkspace.tsx` |
+| [`boards/PerformanceBoard.tsx`](../web/pages/synapse/boards/PerformanceBoard.tsx) | Fleet summary cards from the scoreboard-summary view and the scoreboard leaderboard | `SynapseWorkspace.tsx` |
 | [`boards/SystemBoard.tsx`](../web/pages/synapse/boards/SystemBoard.tsx) | Service rows without service controls | `SynapseWorkspace.tsx` |
 | [`tasks/EfficiencyHelp.tsx`](../web/pages/synapse/tasks/EfficiencyHelp.tsx) | Efficiency help in the Foundation source dialog | `tasks/TaskEfficiencyView.tsx` |
 | [`popouts/readers/fleetDecisionsReader.ts`](../web/pages/synapse/popouts/readers/fleetDecisionsReader.ts) | Captured decisions response | `popouts/RoadmapView.tsx` |
@@ -139,9 +141,9 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 
 ## Area configuration
 
-- Palimpsest (`web/pages/palimpsest/config/`): screens, sources, routes and captured samples.
+- Palimpsest (`web/pages/palimpsest/config/`): `help.config.json`, `page-text.json`, `showcase-range.json`, the projected fixtures in `data/post_api/` and `build-showcase-fixtures.py`, the public-safety projection run by hand with a captures directory and an output directory. `data/showcase.ts` (`readPalimpsestShowcase`, called by `showcaseTransport.ts`) answers the page's reads from the fixtures.
 - [Synapse](../web/pages/synapse/config/README.md): captured responses and page configuration. See also [configuration](CONFIGURATION.md#synapse-response-files).
-- [MyelinDrite](../web/pages/myelindrite/config/README.md): mock registry, projects and agents.
+- [MyelinDrite](../web/pages/myelindrite/config/README.md): panel help, `data/example/launcher.json` and the `data/post_api/sessions.json` fixture.
 - Axon (`web/pages/axon/`): `AxonWorkspace.tsx` renders the Operation journal page and `AxonSummary.tsx` the summary table, both from `config/operations.json` (example data; `strings.empty` is the "Axon data coming soon." notice); `registration.ts` registers the area. The page sets the Foundation fit props (`WorkspaceFrame fit`, `data-fit` on `Page` and `PageSection`, `ServedTable fill`) so it holds one desktop viewport; the rules are in [ARCHITECTURE.md](ARCHITECTURE.md#desktop-dashboard-composition). Called from the showcase area registry and the `axon/index.html` entry. It has no separate configuration guide.
 
 ## Synapse Tasks surface

@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.06.1482] - Document the live public site data coverage and correct showcase data-source docs (task 4084)
+Document the live public site data coverage and correct showcase data-source docs (task 4084)
+
+The read-only audit of https://divergentcortex.github.io/ (thread 98085, corrected by 98141) counts 100 panel rows: 57 filled, 38 placeholder, 5 empty, 0 failed; and 31 Agent performance key rows: 19 drawn, 5 present but not drawn, 7 absent. docs/ARCHITECTURE.md gains a Showcase data coverage section (Palimpsest public-safety projection, views with no capture, the seven absent scoreboard keys, example data). Drift corrected in ARCHITECTURE, CONFIGURATION, INDEX, README and the Synapse READMEs: retired mockup/samples, api.json, src/ and migration-document references, the Palimpsest, Synapse and MyelinDrite data sources, the performance summary cards, and the public deployment state. No source or capture file changed. This project has no native version manifest; the slot is the version.
+
 ## [2026.12.06.1481] - Index the Axon fit-layout props (task 4079)
 Index the Axon fit-layout props (task 4079)
 

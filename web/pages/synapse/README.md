@@ -32,10 +32,10 @@ Plexus **New message** has a posting project, repeatable To and CC pickers for a
 
 Browser reads use `/upstream/synapse/api/synapse/`, routed to `http://synapse.api.divergentcortex`. Legacy-only reads, including fleet-wide dispatch, use the same upstream prefix and route to `http://synapse.legacy.divergentcortex`. Site-owned session and authenticated action routes remain under `/api/synapse/`.
 
-The original captures and request metadata are archived at the repository root. See [the migration inventory](../../../../docs/SYNAPSE_JSON_TRANSFER_LIST.md) for historical capture-to-route mappings.
+The showcase build sends none of these: it answers from the demo files listed in [config/README.md](config/README.md).
 
 ## Left behind from the old Watch Board
 
-The prior implementation (`WatchPage.tsx`, `Watch.css`, `api.ts`, `types.ts`, `board.ts`, `handoff.ts`, and the rest of `docs/SYNAPSE_MIGRATION_CONTRACT.md` Section 1.3's list) was deleted outright by operator decision rather than replaced slice by slice; nothing from it was carried into the rebuild. The migration contract's Table 1a Foundation-owner mapping (which Foundation component each piece should route through) was written against that older plan and has not been re-verified row by row against the rebuilt tree; see that file's 2026-12-02 status update before trusting its "Destination" column.
+The prior implementation (`WatchPage.tsx`, `Watch.css`, `api.ts`, `types.ts`, `board.ts`, `handoff.ts` and related files) was deleted outright by operator decision rather than replaced slice by slice; nothing from it was carried into the rebuild.
 
 See [config/README.md](config/README.md) and the page standards in [../../../../docs/ARCHITECTURE.md](../../../../docs/ARCHITECTURE.md).

@@ -2,6 +2,8 @@
 
 Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets.
 
+Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
+
 ## Products in the Showcase
 
 - **Palimpsest**: transcript memory, token usage, cost, and provider quotas across sessions.

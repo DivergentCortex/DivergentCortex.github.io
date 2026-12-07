@@ -11,7 +11,10 @@ The local showcase reads API-shaped JSON from `data/post_api/`. Each route file 
 | `data/post_api/fleet.json` | Fleet health, status, and decisions |
 | `data/post_api/advisor.json` | Advisor conversation and attention |
 | `data/post_api/sessions.json` | Demo session records |
-| `data/post_api/research.json` | Demo research brief |
+| `data/post_api/research.json` | Demo research dossiers |
+| `data/post_api/settings.json` | Settings catalog and Control Center reads |
+| `data/post_api/telemetry.json` | Illustrative Postgres, event bus and module readings |
+| `data/post_api/dispatch.json` | Project dispatch settings |
 | `demo-skills.json` | Local skill catalog used by the Fleet walkthrough |
 | `walkthrough.json` | Tour intro, 29 story beats from 17:02 to 07:15 (each with `clock` and `rows`), the Fleet segment readings, incident brief, and pacing |
 | `story-replay.json` | Scenario clock label to the thread message id held as the replay point for that tour step |

@@ -1,34 +1,37 @@
 # Showcase configuration
 
-The checkout contains local JSON and captured responses. Some configuration contains operational data and must not be assumed safe for publication or treated as current live service state. The root [`config/paths.json`](../config/paths.json) records site and area paths. The approved process uses operational data to validate layouts and null handling first, then sanitizes and reviews the public material before deployment. That later pass is not authorized by this documentation audit.
+The checkout contains local JSON, demonstration data and projected captures. None of it is current live service state. The root [`config/paths.json`](../config/paths.json) records site and area paths. The repository is public, so any new capture is sanitized and reviewed before it is committed.
 
 | Area | Files | Purpose |
 | --- | --- | --- |
 | Portal | [`web/config/site.json`](../web/config/site.json) | Door and page definitions. The portal reads door names, actions, lights, and mockup destinations from this file. |
-| Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Eight API response files plus help, labels, popouts, and client logging settings. |
-| MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | The mock path registry, projects, and agent catalog. The stand-in endpoint supplies additional example data. |
-| Palimpsest | `web/pages/palimpsest/config/` | Page definitions, source explanations, route metadata, and example prices. |
-| Palimpsest samples | `web/pages/palimpsest/config/data/post_api/` | Captured response bodies read by the showcase endpoint. |
+| Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Demo response files plus help, walkthrough, replay and client logging settings. |
+| MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | Panel help, launcher examples and the session history fixture. |
+| Palimpsest | `web/pages/palimpsest/config/` | Panel help, page text, the captured date range and the fixture builder. |
+| Palimpsest fixtures | `web/pages/palimpsest/config/data/post_api/` | Projected response bodies read by `web/pages/palimpsest/data/showcase.ts`. |
+| Axon | `web/pages/axon/config/operations.json` | Example operations, counts and page strings. |
 
 ## Synapse response files
 
-Synapse loads eight route files from `web/pages/synapse/config/` on startup. The source setting is `pages.synapse.capture_source` in [config/paths.json](../config/paths.json). See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
+The showcase transport reads Synapse route files from `web/pages/synapse/config/data/post_api/` as requests need them. See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
 
-Palimpsest's `api.json` currently selects `mock` mode. The endpoint constructs sample paths from the route name and `samples_dir`; a route without a sample reports a missing sample. The file also describes a live mode used by the original handoff. This showcase is intended to use mock data and does not require a private API.
+## Palimpsest fixtures
+
+`python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw captures (one `<family>.json` per route family) into public fixtures and writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `post_api/cli.json` and `post_api/operations.json` are not rewritten without an operator order that names them.
 
 ### Palimpsest system and adapter data
 
 System health and service indicators are examples. The handoff calls for the source to provide each label, value, tone, and note, rather than the page counting services or alerts. Its example service tones classify running, idle, and scheduled as healthy, and failed or stopped as warning or critical.
 
-The `adapter-status` sample represents `GET /api/adapter/status` and retains the API list envelope: `ok`, `rows`, `returned`, `available`, `offset`, `complete`, and `next_offset`. The November 17 capture had 16 source rows. Tile fields include `source`, `kind` (`tail` or `documents`), `adapter_state`, `freshness`, `percent_done`, `files_done`, `files_discovered`, `failures_since_success`, `last_error`, and `last_failure_at`. Detail adds `roots`, `indexed_lines`, `changes_24h`, `new_keys`, `missing_keys`, and `current_file_path`. The original handoff described a tone rule: failures since success indicate critical, non-current freshness indicates warning, and an older error with no failures since success is history rather than a current fault. This is a recorded design rule, not proof that the demo currently obtains the tone from its data source.
+The `adapter-status` view in `post_api/operations.json` retains the API list envelope: `ok`, `rows`, `returned`, `available`, `offset`, `complete`, and `next_offset`. The November 17 capture had 16 source rows. Tile fields include `source`, `kind` (`tail` or `documents`), `adapter_state`, `freshness`, `percent_done`, `files_done`, `files_discovered`, `failures_since_success`, `last_error`, and `last_failure_at`. Detail adds `roots`, `indexed_lines`, `changes_24h`, `new_keys`, `missing_keys`, and `current_file_path`. The original handoff described a tone rule: failures since success indicate critical, non-current freshness indicates warning, and an older error with no failures since success is history rather than a current fault. This is a recorded design rule, not proof that the demo currently obtains the tone from its data source.
 
 The handoff recorded an adapter-status response taking 19.5 seconds on November 17. Its proposed behavior was to keep the last result visible during refresh and improve or cache the source. This measurement is historical, not a current performance claim. Public-facing paths and identifiers still need review; retain the captured numbers and timestamps.
 
 ### Sample provenance and privacy
 
-Palimpsest's sample inventory is the sample directory itself. Check the sample directory and route configuration together; a captured response is not proof of a live provider response.
+Palimpsest's fixture inventory is the `post_api/` directory itself. A captured response is not proof of a live provider response.
 
-Earlier cleanup and capture notes do not establish that the current files are safe to publish or that any particular response is present. Preserve the captured data unchanged during documentation work. Review the current files separately before any public deployment.
+Earlier cleanup and capture notes do not establish that any particular response is present. Preserve the captured data unchanged during documentation work.
 
 Check the relevant area configuration and the consuming page before changing a data contract.
 
