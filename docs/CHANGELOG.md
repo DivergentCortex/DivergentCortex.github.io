@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1497] - Correct the WorkspaceSection default and Button options in the Foundation frontend registry (task 4100)
+Correct the WorkspaceSection default and Button options in the Foundation frontend registry (task 4100)
+
+The registry said `WorkspaceSection` defaults to atmospheric; it defaults to `panel`. The `Button` row now lists every variant and option and the `href` form the Library uses. Final release slot of task 4100 for `foundation/frontend`.
+
 ## [2026.12.07.1496] - Fix Synapse walkthrough Fleet introduction regression
 Corrects [2026.12.06.1434].
 
