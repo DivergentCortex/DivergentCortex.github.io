@@ -24,7 +24,7 @@ Each product doorway on the portal includes a "Go deeper" engineering depth view
 
 ## Library
 
-The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). It is in this source tree and the local showcase build. The committed `pages-release/` tree does not contain it; see [Publishing](docs/ARCHITECTURE.md#publishing).
+The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). The committed `pages-release/` tree contains an earlier build of it than the current source; see [Publishing](docs/ARCHITECTURE.md#publishing).
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ The portal's Library doorway opens `/library/`: engineering articles on the syst
 
 ## Installation and Quickstart
 
-Clone the repository and serve the committed release tree locally (to run the current source, Library included, see [Setup](docs/SETUP.md)):
+Clone the repository and serve the committed release tree locally (to run the current source, see [Setup](docs/SETUP.md)):
 
 ```bash
 git clone https://github.com/DivergentCortex/DivergentCortex.github.io.git

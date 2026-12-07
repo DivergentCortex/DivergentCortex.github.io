@@ -15,7 +15,7 @@ Nothing executes these files today. The foundation backend's SQLite connector, w
 
 Belongs: a table or view the site needs, the seed rows an example or demo needs, and every calculation behind a number or label on screen.
 
-Does not belong: authoritative domain schemas or views copied from contributing projects, database connectors, or calculations written in routes/pages. Projects own their data and views; Foundation owns reusable API machinery, not domain SQL. See [Module ownership](../../../docs/ARCHITECTURE.md#module-ownership-cortex-modules-foundation-and-site-web).
+Does not belong: authoritative domain schemas or views copied from contributing projects, database connectors, or calculations written in routes/pages. Projects own their data and views; Foundation owns reusable API machinery, not domain SQL. See [Module ownership](../../docs/ARCHITECTURE.md#design-and-handoff-material).
 
 ## Files and views
 

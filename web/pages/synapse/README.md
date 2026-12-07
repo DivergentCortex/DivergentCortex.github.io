@@ -38,4 +38,4 @@ The showcase build sends none of these: it answers from the demo files listed in
 
 The prior implementation (`WatchPage.tsx`, `Watch.css`, `api.ts`, `types.ts`, `board.ts`, `handoff.ts` and related files) was deleted outright by operator decision rather than replaced slice by slice; nothing from it was carried into the rebuild.
 
-See [config/README.md](config/README.md) and the page standards in [../../../../docs/ARCHITECTURE.md](../../../../docs/ARCHITECTURE.md).
+See [config/README.md](config/README.md) and the page standards in [../../../docs/ARCHITECTURE.md](../../../docs/ARCHITECTURE.md).

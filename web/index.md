@@ -4,7 +4,7 @@ This directory is the unified DivergentCortex web environment: global entry/conf
 
 Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) is a static area with none. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 
-The [application-area contract](../../docs/ARCHITECTURE.md#application-areas) specifies standardized pages, assets, configuration, endpoints, tests, navigation, summaries and permissions. Global website code must explicitly assemble these contributions through existing Foundation interfaces. `area_registry.ts` assembles each configured area's pages and `area_routers.py` mounts its endpoints under `/api/<area id>`.
+The [application areas](../docs/INDEX.md#application-areas) table maps what each area does and its entry point. Global website code must explicitly assemble these contributions through existing Foundation interfaces. `area_registry.ts` assembles each configured area's pages and `area_routers.py` mounts its endpoints under `/api/<area id>`.
 
 No package.json, core library or design system belongs here. Ordinary component use inherits complete Foundation styling and behavior without local CSS. General-purpose utilities come from the site's one canonical _modules bridge.
 
@@ -62,13 +62,13 @@ bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/f
 
 The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. It checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
 
-Read [Architecture](../../docs/ARCHITECTURE.md#foundation-web-baseline-and-module-imports) and [DESIGN.md](../../docs/DESIGN.md) before changing a site. The Glimpses reference feature remains specified, not built.
+Read [Architecture](../docs/ARCHITECTURE.md#pages-and-data) and [DESIGN.md](../docs/DESIGN.md) before changing a site. The Glimpses reference feature remains specified, not built.
 
 ## Frontend parts (site.config.ts, pages/, features/, assets/)
 
 ### What this directory owns
 
-- `site.config.ts`: the site name and the registered pages. The Foundation runtime loads the explicitly supplied module through `virtual:cortex-site` and builds the tab ribbon from `pages`.
+- `site.config.ts`: the site name and the registered pages. The Foundation runtime loads the explicitly supplied module through `virtual:cortex-site` and builds the shell sidebar from `pages` and the top-bar doors from `doors`.
 - `pages/`: one directory per page, each exporting a default component that `site.config.ts` lazy-loads. An application area keeps all of its pages in `pages/<area id>/`.
 - `features/`: components reused within this site only. A component other sites could use belongs in `foundation/frontend/`.
 - `assets/`: this site's static files.
@@ -85,7 +85,7 @@ Imports react and foundation components only. The website Vite entry supplies it
 
 ### Rules
 
-- The `foundation` link is read-only. A change that is reusable across sites is made in Visage.
+- A change that is reusable across sites is made in this repository's `foundation/frontend/`; nothing is copied from Visage ([Architecture](../docs/ARCHITECTURE.md#pages-and-data)).
 - One loader: show `@/core/loading/Loader` for every loading state.
 - Rule 0: a page spreads an API row straight into the props of a foundation component, and the keys are the SQL column names (`status_card_label`, `status_card_value`, `status_card_state`, `status_card_detail`). No renaming and no mapping function.
 - No calculation in a page. Counts, totals, filters and status bands come from a view through the API.
@@ -93,7 +93,7 @@ Imports react and foundation components only. The website Vite entry supplies it
 
 ### Example
 
-`pages/overview/OverviewPage.tsx` reads `GET /api/status/cards` (not served until `pypostgres` is adopted, so the page shows its error notice) through the foundation `useApiRows` hook, shows the foundation `Loader` while it loads, and renders one `StatusCard` per row.
+`pages/overview/OverviewPage.tsx` reads `GET /api/status/cards` (not served until `pypostgres` is adopted, so the page shows its error notice) through the foundation `useApiRows` hook, shows the foundation `Loader` while it loads, and renders one `StatusCard` per row. Below the cards it lists each registered area with its summary.
 
 ### Cinematic chart example
 
@@ -114,4 +114,4 @@ npm run dev -- --config $VISAGE_SITES/web/vite.config.ts
 
 The website Vite entry reads `config/site.json` through canonical tsconfig, resolves against its own directory through tspaths, initializes `cfg.frontend.log` in the configured site-root logs directory and supplies resolved paths to Foundation's `createViteConfig.ts`. That TypeScript factory validates absolute paths through tsvalidate, invokes `siteTypecheck.ts` to generate and check `<paths.runtime>/tsconfig.site.json` against the selected Foundation and site profiles, and returns Vite configuration. Changing `foundation.dir` alone relocates both build and compiler inheritance; the site's `tsconfig.json` contains no separate Foundation location.
 
-Once `pypostgres` is adopted and the route returns, `http://127.0.0.1/` shows one status card per row of `GET /api/status/cards`.
+Once `pypostgres` is adopted and the route returns, `http://127.0.0.1/overview` shows one status card per row of `GET /api/status/cards`.

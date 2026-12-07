@@ -4,7 +4,7 @@
 
 The website owns every HTTP endpoint in `endpoints/`, including baseline `GET /health`. These files travel with a copied website. Foundation owns the shared FastAPI engine, middleware, error transport and generic loader; the website chooses discovery and supplies the resulting routers through a callable.
 
-Shared routing lives in `foundation/backend/visage_foundation/`; general utilities come from canonical Cortex Modules. See [Architecture](../../../docs/ARCHITECTURE.md#module-ownership-cortex-modules-foundation-and-site-web).
+Shared routing lives in `foundation/backend/visage_foundation/`; general utilities come from canonical Cortex Modules. See [Architecture](../../docs/ARCHITECTURE.md#design-and-handoff-material).
 
 ## Site response envelope contract
 

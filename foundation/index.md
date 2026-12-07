@@ -3,7 +3,7 @@
 The permanent shared platform of every Visage website. This directory is the canonical source, changed only in Visage and consumed read-only by websites. It is never copied or forked into a website.
 
 
-[ARCHITECTURE.md](../../docs/ARCHITECTURE.md#independent-backends-monitoring-and-commands) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. The [application-area target contract](../../docs/ARCHITECTURE.md#application-areas) specifies how project areas will compose within one frontend and FastAPI runtime; it does not claim that integration is built. Standalone scaffolding below remains supported.
+Foundation and templates are the primary product; the central portal is a deployment of them ([Architecture](../docs/ARCHITECTURE.md#pages-and-data) records this repository's snapshot). The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. Project areas compose within one frontend through `web/area_registry.ts`; the [index](../docs/INDEX.md#application-areas) maps them. Standalone scaffolding below remains supported.
 
 ## Ownership and built surface
 
@@ -11,7 +11,7 @@ The permanent shared platform of every Visage website. This directory is the can
 - `frontend/`: the one Vite/React/TypeScript package and Cortex Core. Its current built inventory and #2834 frontend boundary contract are in [Frontend index](frontend/index.md).
 - `tools/` and `visage.sh`: explicit-argument scaffolding. The shell launcher uses canonical shpaths; the Python CLI configures the caller's selected template.
 
-Foundation owns reusable website functionality. General-purpose utilities belong to Cortex Modules; website configuration, entries, pages, SQL and HTTP endpoints belong to the website. Read [Architecture](../../docs/ARCHITECTURE.md#foundation-web-baseline-and-module-imports) and [DESIGN.md](../../docs/DESIGN.md) before changing it.
+Foundation owns reusable website functionality. General-purpose utilities belong to Cortex Modules; website configuration, entries, pages, SQL and HTTP endpoints belong to the website. Read [Architecture](../docs/ARCHITECTURE.md#pages-and-data) and [DESIGN.md](../docs/DESIGN.md) before changing it.
 
 ## Boundary and dependencies
 

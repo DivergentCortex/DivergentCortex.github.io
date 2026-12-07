@@ -13,7 +13,7 @@ The front page at `/`. Revolving doorways, one per application area, built from 
 | `DepthSection.tsx` | One architecture or engineering item: its title is a `Button` (`aria-expanded`, `aria-controls`) that opens its `text` and, when present, its `points` as a bulleted list. All sections start closed. |
 | `depthTypes.ts` | Types for the `depth` object as `showcase.json` serves it. |
 | `Portal.css` | Portal-only styling, including the depth dialog (`.portal__depth*`). Colours are `var(--cortex-*)` tokens. |
-| `doors.ts` | The one reader of the `portal` key in `../../config/site.json`. Throws when `portal.doors` is empty. `web/site.config.ts` uses its `doors` for the shell's top-bar doors. |
+| `doors.ts` | The one reader of the `portal` key in `../../config/site.json`. Throws when `portal.doors` is empty. `web/site.config.ts` uses its `doors` for the shell's top-bar doors, and the Library's `doorIdentity.tsx` uses them for each product card's light. |
 
 It uses Foundation `Button`, `BrandMark`, `Backdrop`, `Card`, `RecessedWell` and `Dialog` (`@/core/components/*`, `@/core/layout/Backdrop`).
 

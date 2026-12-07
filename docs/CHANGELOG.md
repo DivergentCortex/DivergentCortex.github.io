@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.07.1494] - Repair Foundation and web index links and shell statements; finalize the Foundation frontend version (task 4101)
+Repair Foundation and web index links and shell statements; finalize the Foundation frontend version (task 4101)
+
+- foundation and web indexes: links to ARCHITECTURE and DESIGN sections that do not exist here now resolve; the missing activity extraction contract is named as absent.
+- Shell statements match the code: one sidebar and top-bar doors, Foundation changes are made in this repository, status cards sit on `/overview`.
+- This is the final entry of task 4101: `foundation/frontend` (BrandMark `light`, Page `data-flex="rail"`) takes this slot in `package.json` and `package-lock.json`.
+
+## [2026.12.07.1493] - Record the Library system cards and correct documentation drift (task 4101)
+Record the Library system cards and correct documentation drift (task 4101)
+
+- ARCHITECTURE, INDEX, the Library and portal READMEs and the Foundation frontend registry describe the diagram rail, its two content sources, `BrandMark light` and `data-flex="rail"`.
+- README and ARCHITECTURE: the committed `pages-release/` tree holds the Library routes in a build older than the current source; both had said it held none.
+- DESIGN records that `AppShell.css` and `ArrivalVeil.css` have no `nebula` rule.
+- Broken links to ARCHITECTURE in the web api, features, sql, index and Synapse documents now resolve.
+
 ## [2026.12.07.1492] - Library: draw product marks through Foundation and give the remaining bare text a control or well
 Library: draw product marks through Foundation and give the remaining bare text a control or well
 
