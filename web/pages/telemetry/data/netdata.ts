@@ -10,7 +10,7 @@ const NETWORK = 'net.enp5s0'
 /** Netdata answers with millisecond timestamps and unaligned sample windows. */
 const SERVED_TIME = 'unaligned|ms'
 
-export const NETDATA_ALARMS = `${BASE}/v1/alarms?all=true`
+export const NETDATA_ALARMS = `${BASE}/v1/alarms?all`
 
 export function chart(name: string, points = 1, options?: string): string {
   const query = new URLSearchParams({ chart: name, after: points === 1 ? '-10' : '-900', points: String(points), format: 'json' })

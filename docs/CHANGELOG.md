@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1532] - Telemetry reads Netdata alarms with ?all
+### Telemetry reads Netdata alarms with ?all
+
+The live branch requests `v1/alarms?all`. Through the `/upstream/telemetry` proxy on `divergentcortex.localhost`, `?all=true` answers an HTML page, so interface utilization had no source; `?all` answers the alarms JSON.
+
 ## [2026.12.07.1531] - Telemetry showcase before captures from the replaced bundle
 ### Telemetry showcase before captures from the replaced bundle
 
