@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type WheelEvent } from 'react'
 import { Button } from '@/core/components/Button'
 import { Card } from '@/core/components/Surface'
-import { RecessedWell } from '@/core/components/RecessedWell'
 import showcase from './showcase.json'
 import { BrandMark } from '@/core/components/BrandMark'
 import { Backdrop, backdropArtwork as artwork } from '@/core/layout/Backdrop'
 import { doors, tagline, title } from './doors'
-import { DepthView } from './DepthView'
-import type { ProductDepth } from './depthTypes'
 import './Portal.css'
 
 /** The portal's own film: the doors turning in the fog, as on the showcase portal. */
@@ -32,7 +29,6 @@ interface ProductCopy {
   tour_href?: string
   scenarios?: readonly { title: string; text: string; featured?: boolean }[]
   also?: string
-  depth?: ProductDepth
 }
 
 function offsetOf(index: number, position: number, count: number): number {
@@ -45,7 +41,6 @@ export function Portal() {
   const count = doors.length
   const [position, setPosition] = useState(() => Math.max(0, doors.findIndex(door => door.id === 'synapse')))
   const [entering, setEntering] = useState(false)
-  const [depthOpen, setDepthOpen] = useState(false)
   const dwell = useRef<number | undefined>(undefined)
   const departure = useRef<number | undefined>(undefined)
   const lastWheel = useRef(0)
@@ -75,7 +70,7 @@ export function Portal() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (entering || depthOpen) return
+      if (entering) return
       if (event.target instanceof Element && event.target.closest('.portal__panel')) return
       if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return
       if (event.key === 'ArrowRight') step(1)
@@ -84,7 +79,7 @@ export function Portal() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [entering, depthOpen, step, enter])
+  }, [entering, step, enter])
 
   useEffect(() => () => {
     window.clearTimeout(dwell.current)
@@ -118,7 +113,7 @@ export function Portal() {
     const now = Date.now()
     if (window.matchMedia('(max-width: 72rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const delta = event.deltaY || event.deltaX
-    if (entering || depthOpen || now - lastWheel.current < WHEEL_GAP_MS || Math.abs(delta) < WHEEL_THRESHOLD) return
+    if (entering || now - lastWheel.current < WHEEL_GAP_MS || Math.abs(delta) < WHEEL_THRESHOLD) return
     lastWheel.current = now
     step(delta > 0 ? 1 : -1)
   }
@@ -154,21 +149,20 @@ export function Portal() {
       {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
         <div className="portal__panel" tabIndex={0} role="region" aria-label="Product explanation">
           <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}
-            actions={product.depth && <Button variant="secondary" size="small" aria-haspopup="dialog"
-              aria-label={`Go deeper: how ${current.display_name} is built`} onClick={() => setDepthOpen(true)}>Go deeper</Button>}>
+            actions={current.id !== 'library' && <Button href={`/library/${current.id}/`} variant="secondary" size="small">Engineering article</Button>}>
             <p>{product.purpose}</p>
             <p>{product.fits}</p>
           </Card>
           {product.scenarios && <Card className="portal__product-scenarios" title="Where it is used">
             {product.scenarios.map(scenario => <p key={scenario.title}>
-              {scenario.featured && <RecessedWell tone="sodium">Featured</RecessedWell>} <strong>{scenario.title}.</strong> {scenario.text}
+              {scenario.title}{scenario.text && <>. {scenario.text}</>}
             </p>)}
             {product.also && <p>{product.also}</p>}
           </Card>}
         </div>
         <div className="portal__panel" tabIndex={0} role="region" aria-label="Product capabilities and examples">
           <Card className="portal__product-capabilities" title={product.capabilities_label ?? 'What you can do'}>
-            {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
+            {product.capabilities.map(capability => <p key={capability.title}>{capability.title}{capability.text && <>. {capability.text}</>}</p>)}
           </Card>
           <Card className="portal__product-example" title={product.try_label ?? 'What to try'}
 >
@@ -193,12 +187,10 @@ export function Portal() {
           ))}
         </nav>
         {import.meta.env.VITE_SHOWCASE && <Card className="portal__overview">
-          <p><strong>{overview.title}.</strong> {overview.text}</p>
+          <p>{overview.text} <Button href="/library/" variant="quiet" size="small">Explore the engineering Library</Button></p>
         </Card>}
         <Button href="https://github.com/kizer88" variant="quiet" size="small">Created and engineered by Curtis Leggett</Button>
       </div>
-      {import.meta.env.VITE_SHOWCASE && product?.depth && <DepthView open={depthOpen} onClose={() => setDepthOpen(false)}
-        name={current.display_name} depth={product.depth} />}
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>
   )

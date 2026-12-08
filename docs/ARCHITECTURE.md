@@ -138,6 +138,8 @@ Axon Operations (`web/pages/axon/AxonWorkspace.tsx`) is the first consumer. Its 
 
 ## Publishing
 
+Portal copy is a concise introduction and demonstration invitation. Full technical explanations, scenarios and architecture belong to the corresponding Library article in `web/pages/library/library.json`; both React and the static entrypoint generator read that same structured article. Preserve the Library card layout and do not replace the portal with decorative diagrams.
+
 The website source is in `web/` and `foundation/`. The bundled TypeScript dependencies in `_modules/ts/` make a clean checkout buildable without private repository access.
 
 A push to `main` triggers `.github/workflows/deploy-pages.yml`. It installs dependencies, runs frontend linting, and executes `ops/build-pages.sh`. The script compiles Vite, generates entrypoints, installs the selected demonstration fixtures and brand assets, sanitizes the public output with `ops/scrub-pages.py`, and validates required routes, restricted text, JSON and asset references using `ops/audit-pages.py`. The ignored `.runtime/pages-site/` is the disposable build output, uploaded directly to GitHub Pages. No compiled release tree or checksum approval variable is maintained in Git. Do not reintroduce either mechanism: edit source, build from that source, and publish the audited output. The first corrected deployment succeeded in [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197); the operator confirmed the public Library matches the local card layout.

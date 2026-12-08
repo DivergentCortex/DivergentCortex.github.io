@@ -26,6 +26,19 @@ function EntryCard({ entry }: { entry: Entry }) {
   )
 }
 
+function ProductDetails({ detail }: { detail: NonNullable<typeof library.products[number]['detail']> }) {
+  return <>
+    <Card title="Problem and system relationships"><p>{detail.problem}</p><p>{detail.purpose}</p><p>{detail.fits}</p></Card>
+    <Card title="Architecture">{detail.architecture.map(section => <section key={section.title}><h3>{section.title}</h3><p>{section.text}</p>{'points' in section && section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</section>)}</Card>
+    <Card title="Engineering decisions">{detail.engineering.map(section => <section key={section.title}><h3>{section.title}</h3><p>{section.text}</p>{'points' in section && section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</section>)}</Card>
+    <Card title="Capabilities">{detail.capabilities.map(item => <section key={item.title}><h3>{item.title}</h3><p>{item.text}</p></section>)}</Card>
+    <Card title="Practical scenarios">{detail.scenarios.map(item => <section key={item.title}><h3>{item.title}</h3><p>{item.text}</p></section>)}{'also' in detail && <p>{detail.also}</p>}</Card>
+    <Card title="How it differs"><p>{detail.differs}</p></Card>
+    <Card title="Implementation status"><p>{detail.status}</p></Card>
+    <Card title="Explore the demonstration"><p>{detail.try}</p>{detail.explore.map(item => <section key={item.title}><h3><Button href={item.href} variant="quiet">{item.title}</Button></h3><p>{item.text}</p></section>)}</Card>
+  </>
+}
+
 function Article({ entry }: { entry: Entry }) {
   const product = library.products.some(item => item.id === entry.id)
   return (
@@ -44,6 +57,7 @@ function Article({ entry }: { entry: Entry }) {
           {entry.sections.map(([title, description]) => (
             <Card key={title} title={title}><p>{description}</p></Card>
           ))}
+          {'detail' in entry && <ProductDetails detail={entry.detail} />}
         </PageSection>
         <PageSection title="Current scope" data-flex="aside">
           <Card><p>{entry.status}</p></Card>
@@ -67,6 +81,7 @@ function Home() {
               <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
             ))}
           </BalancedCardGrid>
+          <Card title={library.overview.title}><p>{library.overview.text}</p></Card>
         </PageSection>
         <EcosystemDiagram />
       </div>
