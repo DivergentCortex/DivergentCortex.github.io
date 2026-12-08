@@ -91,7 +91,8 @@ export function SynapseWorkspace() {
     else if (healthRead.data?.ok === false) logError(new Error('Synapse health read failed'), { source: 'SynapseWorkspace health' })
   }, [healthRead.error, healthRead.data])
   const health = healthRead.isError || !healthRead.data?.ok ? null : healthRead.data.health_status?.overall ?? null
-  const [tourRequested] = useState(() => Boolean(import.meta.env.VITE_SHOWCASE && new URLSearchParams(window.location.search).has('tour')))
+  // Every entry into the public demonstration starts the walkthrough, regardless of its link.
+  const tourRequested = Boolean(import.meta.env.VITE_SHOWCASE)
   const [overview, setOverview] = useState<OverviewEntry[]>(() => {
     if (tourRequested) return []
     const saved = readModalView(overviewHistoryKey)
