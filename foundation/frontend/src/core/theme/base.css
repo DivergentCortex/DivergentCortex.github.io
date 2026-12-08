@@ -10,6 +10,11 @@
   box-sizing: border-box;
 }
 
+/* Preserve individual letterforms: Almendra's default ct/st/ft ligatures distort the t. */
+html {
+  font-variant-ligatures: none;
+}
+
 body {
   margin: 0;
   background: var(--cortex-void);

@@ -547,6 +547,8 @@ The boundary between those two lighting environments is part of the visual langu
 
 ## Typography
 
+Keep the approved display face, but disable ligatures throughout the site using `font-variant-ligatures: none` in Foundation `base.css`. Almendra's default joined `ct`, `st` and `ft` glyphs alter the shape of the lowercase t; use the individual letterforms instead. Do not substitute another typeface or re-enable decorative ligatures in page styles.
+
 Three families with named roles.
 
 **Almendra is the display face, the face of the product's identity.** The operator decided it (#73723): "Almendra Is what we are using over there." It is self-hosted Almendra Regular (SIL Open Font License), one weight (400), loaded by the `@font-face` rule at `foundation/frontend/src/core/theme/base.css:3` from `core/theme/fonts/Almendra-Regular.woff2`. The file holds a single weight, so the face has no medium or bold: hierarchy in it comes from size, tracking and colour, which is why `display`, `heading` and the other Almendra tokens carry weight 400. It sets, by source line: page titles (`Workspace.css:4`), section and panel titles (`Workspace.css:6`), Card titles (`Surface.css:7`), overview dialog titles (`OverviewModal.css:13`), error notice titles (`ErrorNotice.css:18`), the headline value on a status card (`StatusCard.css:83`), every Button label (`Button.css:25`), the shell header with the brand and the tray (`AppShell.css:4`), the project door names (`AppShell.css:85`), the sidebar page links (`AppShell.css:43`), the Synapse project lane titles (`web/pages/synapse/src/styles/threads.css:39`) and the whole front-page portal (`web/pages/portal/src/Portal.css:153`). A new title, button or navigation label takes `--cortex-font-display`; it never names the family.
