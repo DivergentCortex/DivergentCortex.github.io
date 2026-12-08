@@ -24,7 +24,7 @@ Each product doorway on the portal includes a "Go deeper" engineering depth view
 
 ## Library
 
-The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). The committed `pages-release/` tree contains an earlier build of it than the current source; see [Publishing](docs/ARCHITECTURE.md#publishing).
+The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). GitHub Pages is built from the current source; see [Publishing](docs/ARCHITECTURE.md#publishing).
 
 ## Prerequisites
 
@@ -33,23 +33,24 @@ The portal's Library doorway opens `/library/`: engineering articles on the syst
 
 ## Installation and Quickstart
 
-Clone the repository and serve the committed release tree locally (to run the current source, see [Setup](docs/SETUP.md)):
+Clone the repository and build the public website locally:
 
 ```bash
 git clone https://github.com/DivergentCortex/DivergentCortex.github.io.git
 cd DivergentCortex.github.io
-python3 -m http.server 8000 --directory pages-release
+npm --prefix foundation/frontend ci
+./ops/build-pages.sh
+python3 -m http.server 8000 --directory .runtime/pages-site
 ```
 
 Then open `http://127.0.0.1:8000/` in your browser.
 
-To run frontend linting and release manifest verification:
+To run frontend linting and validate a fresh public build:
 
 ```bash
 npm --prefix foundation/frontend ci
 npm --prefix foundation/frontend run lint
-sha256sum --check --strict .github/pages-public.sha256
-python3 ops/audit-pages-candidate.py pages-release
+./ops/build-pages.sh
 ```
 
 ## Configuration and Documentation

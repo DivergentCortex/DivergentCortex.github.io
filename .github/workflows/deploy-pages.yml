@@ -1,53 +1,47 @@
-name: Deploy Pages
+name: Build and publish public website
 
 on:
-  # Manual only. Pushing to main never publishes. Run this workflow by hand to deploy.
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    name: Build and validate public website
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-        id: pages
-      - name: Assemble approved Pages files
-        env:
-          APPROVED_MANIFEST_SHA256: ${{ vars.PAGES_APPROVED_MANIFEST_SHA256 }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          manifest=.github/pages-public.sha256
-          [[ "$GITHUB_REF" == "refs/heads/main" ]]
-          [[ "$APPROVED_MANIFEST_SHA256" =~ ^[a-f0-9]{64}$ ]]
-          printf '%s  %s\n' "$APPROVED_MANIFEST_SHA256" "$manifest" | sha256sum --check --strict
-          mkdir _site
-          declare -A included=()
-          while IFS= read -r entry || [[ -n "$entry" ]]; do
-            [[ "$entry" =~ ^([a-f0-9]{64})"  "([a-zA-Z0-9][a-zA-Z0-9._/\ -]*)$ ]]
-            digest=${BASH_REMATCH[1]}
-            asset=${BASH_REMATCH[2]}
-            [[ -z "${included[$asset]+x}" && -f "$asset" ]]
-            [[ "$(realpath -e -- "$asset")" == "$PWD/$asset" ]]
-            [[ "$asset" == pages-release/* ]]
-            relative="${asset#pages-release/}"
-            install -D -m 0644 -- "$asset" "_site/$relative"
-            printf '%s  %s\n' "$digest" "_site/$relative" | sha256sum --check --strict
-            included["$asset"]=1
-          done < "$manifest"
-          for route in index.html overview/index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html; do
-            [[ -n "${included[pages-release/$route]+x}" ]] || { echo "Missing required Pages file: $route" >&2; exit 1; }
-          done
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: _site
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: foundation/frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm --prefix foundation/frontend ci
+      - name: Lint frontend
+        run: npm --prefix foundation/frontend run lint
+      - name: Build and audit website from source
+        run: bash ops/build-pages.sh
+      - name: Upload website
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: .runtime/pages-site
 
   deploy:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

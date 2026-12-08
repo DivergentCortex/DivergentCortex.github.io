@@ -1,12 +1,12 @@
-"""Remove private source labels from an already assembled Pages candidate."""
+"""Remove private source labels from the generated public website."""
 import json
 import re
 import sys
 from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
-if not root.name.startswith("pages-candidate.") or root.parent.name != ".runtime":
-    raise SystemExit("Expected an assembled Pages candidate under .runtime")
+if root != (Path(__file__).resolve().parent.parent / ".runtime" / "pages-site").resolve():
+    raise SystemExit("Expected the generated website at .runtime/pages-site")
 
 allowed_project_tokens = {
     "fallback", "myelindrite", "axon", "cortex-axon", "identity", "sccm",

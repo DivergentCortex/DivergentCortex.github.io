@@ -8,7 +8,7 @@ This repository is a static demonstration of the Divergent Cortex interface. Its
 |---|---|---|
 | Visage, live operational system | http://divergentcortex.localhost/ | The Visage frontend on 127.0.0.1:80, from the Visage repository |
 | Local demonstration | http://divergentcortex.demo/ | The local service router on 127.0.0.2:80, forwarding to this repository's server on localhost:8000 |
-| Public demonstration | https://divergentcortex.github.io/ | GitHub Pages, from `pages-release/` |
+| Public demonstration | https://divergentcortex.github.io/ | GitHub Pages, built from `main` |
 
 The route file, the server unit and the install commands are in [Setup](SETUP.md#local-hostname). The reboot checks the local hostname after the site itself is ready.
 
@@ -34,7 +34,7 @@ The repository includes a Foundation snapshot under `foundation/frontend/src/cor
 
 ## Showcase data coverage
 
-The public site at https://divergentcortex.github.io/ serves the built release, which can lag the page sources here. A panel without a value has one of these causes:
+The public site at https://divergentcortex.github.io/ serves the latest successful deployment from `main`. A panel without a value has one of these causes:
 
 - **Palimpsest public-safety projection.** `web/pages/palimpsest/config/build-showcase-fixtures.py` writes the committed fixtures. Its `PublicFixture.value()` keeps numbers, dates, booleans, mapped project names, aliased identifiers and allowlisted vocabulary, and turns every other string into null. Provider bucket, adapter, collector, component, corpus lane and alert names outside the allowlists therefore show as not reported, and working directories and free text are withheld. This projection keeps private strings off a public site. A change to it adds individually reviewed public vocabulary per field and never passes strings through.
 - **No captured response.** Palimpsest index freshness, database and table rows, and conversation message bodies have none. Outside the showcase build, the MyelinDrite launcher has no HTTP API.
@@ -138,13 +138,11 @@ Axon Operations (`web/pages/axon/AxonWorkspace.tsx`) is the first consumer. Its 
 
 ## Publishing
 
-The static release tree is `pages-release/`, built by `ops/build-pages-candidate.sh` (Vite showcase build, entry points, `post_api` fixtures and brand media installed under `.runtime/pages-candidate.*`) and scrubbed by `ops/scrub-pages-candidate.py`, which strips private project labels and tokens. `ops/audit-pages-candidate.py <dir>` checks a tree for restricted terms, home paths and loopback URLs, parses every JSON file and validates local HTML and CSS references.
+The website source is in `web/` and `foundation/`. The bundled TypeScript dependencies in `_modules/ts/` make a clean checkout buildable without private repository access.
 
-`.github/pages-public.sha256` is the allowlist: one `sha256  path` line per `pages-release/` file. `.github/workflows/deploy-pages.yml` runs on `workflow_dispatch` only; a push to `main` never starts it. Its build job requires `refs/heads/main`, requires the repository variable `PAGES_APPROVED_MANIFEST_SHA256` to match the manifest's own digest, installs only manifest-listed files into `_site`, re-checks each digest, and fails when any of the seven entry pages is absent. Actions are pinned to commit SHAs and each job sets least-privilege `permissions`. `.github/workflows/ci.yml` runs on push and pull request to `main`: frontend `npm ci` and lint, `sha256sum --check --strict` on the manifest, and the audit script on `pages-release/`.
+A push to `main` triggers `.github/workflows/deploy-pages.yml`. It installs dependencies, runs frontend linting, and executes `ops/build-pages.sh`. The script compiles Vite, generates entrypoints, installs the selected demonstration fixtures and brand assets, sanitizes the public output with `ops/scrub-pages.py`, and validates required routes, restricted text, JSON and asset references using `ops/audit-pages.py`. The ignored `.runtime/pages-site/` is the disposable build output, uploaded directly to GitHub Pages. No compiled release tree or checksum approval variable is maintained in Git.
 
-The committed `pages-release/` tree and its manifest hold the Library routes, `sitemap.xml` and `robots.txt` (commit `8de7119b`). That release predates the Library's current page composition and system cards: its Library bundle still draws the earlier full-width SVG diagram. The workflow's required-page list names no Library route, so a tree without them would still deploy. A new candidate from `ops/build-pages-candidate.sh` is built from current source; replacing the release tree and manifest is a separate release step.
-
-Source inspection establishes this configuration, not which build is deployed. Setting the approval variable, changing visibility and running the Pages deploy are operator actions. The repository is public and Pages serves https://divergentcortex.github.io/ from the workflow build.
+Pull requests run the same build and audit without publishing. Manual workflow runs on `main` are also supported. A failed build or audit cannot deploy. GitHub Pages retains the last successful deployment until a new one succeeds.
 
 ## Repository history
 
@@ -154,7 +152,7 @@ The git history was rewritten once for public release (operator 97197, task 3750
 
 Page design is settled in this repository and then promoted to the private Visage repository. Promotion copies the approved page with the styles, components, assets and interactions it actually uses, and preserves how it looks and behaves. When shared pieces are promoted into Visage Foundation, the working implementation is the source. The page code and its dependencies carry the design, so no separate recreation guide is kept. The showcase's [design](DESIGN.md) is the current design contract, and the [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md) and [harness mapping](FOUNDATION_HARNESS_MAPPING.md) record how the pages use Foundation today and which harness fits each element.
 
-The approved data workflow uses operational responses in local configuration to validate layout and null handling first, then requires a public sanitization pass before publication. Data in `pages-release/` passed the audit script and the secret scans; the working-tree fixtures were not separately cleared. Preserve the original values while working on documentation.
+The approved data workflow uses operational responses in local configuration to validate layout and null handling first, then requires a public sanitization pass before publication. The former release passed the audit script and secret scans; the working-tree fixtures were not separately cleared at that time. Current deployments sanitize and audit the generated artifact. New fixture content must be reviewed before committing to the public repository. Preserve the original values while working on documentation.
 
 The approved architecture forms reusable UI in this repository's Foundation, shaped around the working Palimpsest and Synapse pages, and promotes it to Visage Foundation, with area pages promoted to Visage web. Cortex Modules owns shared engineering behavior. SQL views provide computed values and their field names pass unchanged through the API and frontend. Page code must not calculate data values; existing exceptions require correction at their owning layer. These are requirements, not a claim that every current page conforms.
 

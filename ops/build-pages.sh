@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# Assemble the static candidate from the showcase build and reviewed fixture locations.
+# Compile the website source into the ignored public deployment output.
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$root"
-candidate="$(mktemp -d "$root/.runtime/pages-candidate.XXXXXX")"
+output="$root/.runtime/pages-site"
+mkdir -p "$root/.runtime"
+[[ ! -L "$root/.runtime" && ! -L "$output" ]]
+rm -rf -- "$output"
+mkdir -p "$output"
 foundation/frontend/node_modules/.bin/vite build \
   --config web/vite.showcase.config.mts \
   --base /showcase/ \
-  --outDir "$candidate/showcase"
-node ops/install-showcase-entrypoints.mjs "$candidate/showcase/index.html" "$candidate"
-rm "$candidate/showcase/index.html"
+  --outDir "$output/showcase"
+node ops/install-showcase-entrypoints.mjs "$output/showcase/index.html" "$output"
+rm "$output/showcase/index.html"
 
 for area in synapse palimpsest myelindrite telemetry; do
   fixtures="web/pages/$area/config/data/post_api"
-  while IFS= read -r -d '' file; do install -D -m 0644 "$file" "$candidate/$file"; done \
+  while IFS= read -r -d '' file; do install -D -m 0644 "$file" "$output/$file"; done \
     < <(find "$fixtures" -maxdepth 1 -type f -name '*.json' -print0)
 done
 for asset in \
@@ -24,8 +28,9 @@ for asset in \
   brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4 \
   brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png
 do
-  install -D -m 0644 "$asset" "$candidate/$asset"
+  install -D -m 0644 "$asset" "$output/$asset"
 done
-python3 ops/scrub-pages-candidate.py "$candidate"
-touch "$candidate/.nojekyll"
-printf 'Pages candidate built at %s\n' "$candidate"
+python3 ops/scrub-pages.py "$output"
+touch "$output/.nojekyll"
+python3 ops/audit-pages.py "$output"
+printf 'Public website built and audited at %s\n' "$output"

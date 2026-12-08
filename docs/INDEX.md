@@ -42,14 +42,11 @@ The operator's normative contract for ledgers and value states is the CSV set in
 | [`README.md`](../README.md) | Front door: products, prerequisites, quickstart, verification commands, license. | Readers |
 | [`SECURITY.md`](../SECURITY.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md), [`LICENSE`](../LICENSE) | Private reporting policy, contribution rules, conduct code, MIT license. | GitHub community profile |
 | [`.github/CODEOWNERS`](../.github/CODEOWNERS), [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE), [`dependabot.yml`](../.github/dependabot.yml) | Review ownership, PR and issue templates, dependency updates. | GitHub |
-| [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Push and PR check: frontend lint, manifest digest check, release audit. | GitHub Actions |
-| [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | Manual Pages deploy gated on `PAGES_APPROVED_MANIFEST_SHA256` and the manifest; see [Architecture](ARCHITECTURE.md#publishing). | `workflow_dispatch` |
-| [`.github/pages-public.sha256`](../.github/pages-public.sha256) | Allowlist of `pages-release/` files with SHA-256 digests. | `deploy-pages.yml`, `ci.yml` |
-| [`pages-release/`](../pages-release) | Built static showcase deployed to Pages. | `deploy-pages.yml` |
+| [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | Builds and audits source on push or PR; publishes successful main builds to Pages. | GitHub Actions |
 | [`ops/build-showcase.sh`](../ops/build-showcase.sh) | Builds the local showcase into `.runtime/showcase/site` and installs the entry pages. | Developer; see [Setup](SETUP.md) |
-| [`ops/build-pages-candidate.sh`](../ops/build-pages-candidate.sh) | Builds a candidate under `.runtime/pages-candidate.*`. | Release operator |
-| [`ops/scrub-pages-candidate.py`](../ops/scrub-pages-candidate.py) | Removes private labels and project tokens from a candidate. | `ops/build-pages-candidate.sh` |
-| [`ops/audit-pages-candidate.py`](../ops/audit-pages-candidate.py) | Restricted-term, JSON and reference audit of a tree. | `ci.yml`, release operator |
+| [`ops/build-pages.sh`](../ops/build-pages.sh) | Builds and audits disposable public output under `.runtime/pages-site/`. | GitHub Actions, developer |
+| [`ops/scrub-pages.py`](../ops/scrub-pages.py) | Removes private labels and project tokens from generated public output. | `ops/build-pages.sh` |
+| [`ops/audit-pages.py`](../ops/audit-pages.py) | Required-route, restricted-term, JSON and reference audit of public output. | `ops/build-pages.sh` |
 | [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) | Local pre-commit hooks. | Contributors |
 
 ## Portal
@@ -79,7 +76,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | [`doorIdentity.tsx`](../web/pages/library/doorIdentity.tsx) | A product card's title mark and accent in its portal door light. | `doorIdentity` | `LibraryPage.tsx`, `EcosystemDiagram.tsx` |
 | [`library.json`](../web/pages/library/library.json) | Title, description, author, `diagram`, `products[]` (each with a diagram `statement`) and `articles[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `EcosystemDiagram.tsx`, `ops/install-library-entrypoints.mjs` |
 | [`ops/install-library-entrypoints.mjs`](../ops/install-library-entrypoints.mjs) | Static article HTML and metadata, `sitemap.xml` and `robots.txt` contents. | `libraryPages`, `discoveryFiles` | `ops/install-showcase-entrypoints.mjs` |
-| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's `index.html` from the built entry, then the discovery files. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages-candidate.sh`, `reboot.json` `post_swap` |
+| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's `index.html` from the built entry, then the discovery files. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages.sh`, `reboot.json` `post_swap` |
 
 ## Synapse Watch and Fleet code
 

@@ -1,6 +1,6 @@
 # Local showcase setup
 
-The checkout includes React, TypeScript and Vite pages alongside earlier static implementations. The manual Pages workflow assembles prebuilt files using an approved checksum manifest. Local operational captures require sanitization and publication review. See [Architecture](ARCHITECTURE.md) for the Foundation snapshot and its relationship to Visage.
+The checkout includes React, TypeScript and Vite pages alongside earlier static implementations. GitHub Actions builds and publishes the website source on pushes to main. Local operational captures require sanitization and publication review. See [Architecture](ARCHITECTURE.md) for the Foundation snapshot and its relationship to Visage.
 
 ## Local Visage showcase
 
@@ -12,7 +12,7 @@ Build the local bundle from the repository root:
 ./ops/build-showcase.sh
 ```
 
-The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages, `sitemap.xml` and `robots.txt`. The bundle goes to the ignored `.runtime/showcase/site`. A GitHub Pages package needs its own approved assets and data.
+The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages, `sitemap.xml` and `robots.txt`. The bundle goes to the ignored `.runtime/showcase/site`. For the public build, run `npm --prefix foundation/frontend ci` followed by `./ops/build-pages.sh`. The generated `.runtime/pages-site/` is ignored by Git and can be served with `python3 -m http.server 8000 --directory .runtime/pages-site`. The same command is used by GitHub Actions.
 
 ## Local hostname
 

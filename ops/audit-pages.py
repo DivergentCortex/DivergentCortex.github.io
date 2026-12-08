@@ -1,4 +1,4 @@
-"""Check the release tree that will be copied by the manual Pages workflow."""
+"""Validate the generated public website before deployment."""
 import json
 import re
 import sys
@@ -8,12 +8,17 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
+if not root.is_dir():
+    raise SystemExit(f"Missing generated website: {root}")
 files = sorted(path for path in root.rglob("*") if path.is_file())
 terms = ("career", "vulture", "livery", "curts", "resume", "b&r", "job hunt", "synapse-advisor", "real home path")
 home = str(Path.home())
 counts = Counter(dict.fromkeys(terms, 0))
 restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb&r\b|job hunt|synapse-advisor|/home/[^/]+/|https?://127\.0\.0\.1:", re.I)
 errors = []
+for route in ("index.html", "overview/index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
+    if not (root / route).is_file():
+        errors.append((route, "missing required public file"))
 json_count = 0
 checked = 0
 css_checked = 0
@@ -62,7 +67,7 @@ for path in files:
             if not target.is_file():
                 errors.append((path.relative_to(root), ref))
 
-print(f"Release files scanned: {len(files)}")
+print(f"Public files scanned: {len(files)}")
 for term in terms:
     print(f"{term}: {counts[term]}")
 print(f"JSON: {json_count} parsed")
