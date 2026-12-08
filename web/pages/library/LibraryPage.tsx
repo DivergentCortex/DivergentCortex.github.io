@@ -15,6 +15,15 @@ import library from './library.json'
 const entries = [...library.products, ...library.articles]
 type Entry = typeof entries[number]
 
+const articleDiagrams: Record<string, readonly string[]> = {
+  synapse: ['architecture', 'task'],
+  myelindrite: ['identity'],
+  axon: ['execution'],
+  palimpsest: ['collection'],
+  telemetry: ['observability'],
+  engineering: ['research', 'behavior', 'task'],
+}
+
 function EntryCard({ entry }: { entry: Entry }) {
   return (
     <Card
@@ -31,6 +40,7 @@ function Article({ entry }: { entry: Entry }) {
   return (
     <>
       <PageHeader title={entry.name} description={entry.subtitle} />
+      {articleDiagrams[entry.id] && <EcosystemDiagram key={entry.id} diagramIds={articleDiagrams[entry.id]} title="Architecture and workflow" />}
       <div className="cortex-page-row">
         <PageSection title="Overview" data-flex="main">
           <Card footer={
@@ -60,7 +70,7 @@ function Home() {
   return (
     <>
       <PageHeader title={library.title} description={library.description} />
-      <EcosystemDiagram />
+      <EcosystemDiagram title="Engineering workflow explorer" />
       <PageSection title="Engineering articles">
         <BalancedCardGrid>
           {entries.map(entry => (
