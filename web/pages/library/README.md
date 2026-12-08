@@ -4,7 +4,7 @@ The Library is the public engineering knowledge area of the existing showcase. I
 
 - `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
 - `LibraryPage.tsx`: Library index and article reader.
-- `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
+- `EcosystemDiagram.tsx`: interactive Synapse architecture and task, research and behavioral lifecycle views. Select nodes to inspect their responsibilities and connected components. Layout and public explanations are stored in `library.json` under `diagrams`; `EcosystemDiagram.css` uses Foundation theme tokens. The maps explain responsibilities, not literal service-call sequences.
 - `doorIdentity.tsx`: a product card's door mark and light.
 - `registration.tsx`: area registration and article routes.
 

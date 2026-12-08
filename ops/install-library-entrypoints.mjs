@@ -6,6 +6,7 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
 const articleRoute = item => `/library/${item.id}/`
 const articleList = () => '<ul>' + entries.map(item => `<li>${link(articleRoute(item), item.name)}: ${escape(item.intro)}</li>`).join('') + '</ul>'
+const architecture = () => library.diagrams.map(diagram => `<section><h2>${escape(diagram.title)}</h2><p>${escape(diagram.intro)}</p><dl>${diagram.nodes.map(node => `<dt>${escape(node.title)}</dt><dd>${escape(node.description)}</dd>`).join('')}</dl></section>`).join('')
 const author = () => `<p>Created and engineered by ${link(library.author.url, library.author.name)}.</p>`
 
 export function libraryPages() {
@@ -13,7 +14,7 @@ export function libraryPages() {
     '/library/': {
       title: 'Library | Divergent Cortex',
       description: library.description,
-      html: `<main><h1>${escape(library.title)}</h1><p>${escape(library.description)}</p><h2>Explore the systems and engineering</h2>${articleList()}${author()}<p>${link('/', 'Return to portal')}</p></main>`,
+      html: `<main><h1>${escape(library.title)}</h1><p>${escape(library.description)}</p>${architecture()}<h2>Explore the systems and engineering</h2>${articleList()}${author()}<p>${link('/', 'Return to portal')}</p></main>`,
       author: library.author.name,
     },
   }

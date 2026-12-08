@@ -60,16 +60,17 @@ function Home() {
   return (
     <>
       <PageHeader title={library.title} description={library.description} />
-      <div className="cortex-page-row">
-        <PageSection title="Articles" data-flex="main">
-          <BalancedCardGrid>
-            {entries.map(entry => (
-              <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
-            ))}
-          </BalancedCardGrid>
-        </PageSection>
-        <EcosystemDiagram />
-      </div>
+      <EcosystemDiagram />
+      <PageSection title="Engineering articles">
+        <BalancedCardGrid>
+          {entries.map(entry => (
+            <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
+          ))}
+        </BalancedCardGrid>
+      </PageSection>
+      <Card footer={<Button href={library.author.url} variant="quiet" size="small">{library.author.name}</Button>}>
+        <p>Created and engineered by Curtis Leggett.</p>
+      </Card>
     </>
   )
 }

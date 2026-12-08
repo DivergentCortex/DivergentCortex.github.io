@@ -165,17 +165,887 @@
     "url": "https://github.com/kizer88"
   },
   "title": "Library",
-  "description": "Explore the systems, architectural decisions and engineering work behind Divergent Cortex.",
-  "diagram": {
-    "title": "Divergent Cortex system responsibilities",
-    "note": "Conceptual responsibilities, not a literal service dependency diagram.",
-    "operator": { "id": "operator", "name": "Human operator", "statement": "Sets direction and keeps authority." },
-    "peers_title": "Peer systems",
-    "tiers": [
-      ["operator"],
-      ["synapse"],
-      ["myelindrite", "axon", "palimpsest"],
-      ["telemetry"]
-    ]
-  }
+  "description": "Explore how Synapse coordinates a workforce of independent specialists, and how engineering, research and behavioral improvement move through the system.",
+  "diagrams": [
+    {
+      "id": "architecture",
+      "title": "Synapse architecture",
+      "intro": "The operator, advisor, projects and specialists participate in one coordination environment. Select a node to inspect its role and connections.",
+      "height": 430,
+      "nodes": [
+        {
+          "id": "operator",
+          "x": 30,
+          "y": 60,
+          "title": "Human operator",
+          "sub": "Objectives and authority",
+          "description": "Sets strategic direction and retains reserved decisions. Can steer specialists directly through Synapse.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "advisor",
+          "x": 420,
+          "y": 60,
+          "title": "System advisor",
+          "sub": "Workforce management",
+          "description": "Selects and assigns specialists, manages seat lifecycles and provider capacity, and coordinates exceptions. Specialists own engineering and independent reviewers own verdicts.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "core",
+          "x": 810,
+          "y": 60,
+          "title": "Synapse core",
+          "sub": "Communication and state",
+          "description": "Maintains project threads, direct messages, task state and coordination signals. Routine mechanical operations need not pass through the advisor.",
+          "tone": "core",
+          "article": "synapse"
+        },
+        {
+          "id": "runtime",
+          "x": 30,
+          "y": 202,
+          "title": "MyelinDrite",
+          "sub": "Identity and execution",
+          "description": "Launches and resumes process-bound agent seats with project, persona, provider and model identity. Connects the workforce to inference providers.",
+          "tone": "infra",
+          "article": "myelindrite"
+        },
+        {
+          "id": "projects",
+          "x": 420,
+          "y": 202,
+          "title": "Registered projects",
+          "sub": "Workspaces and boards",
+          "description": "Projects scope work, conversations, task revisions and research records. They are organizational boundaries, not sequential processing stages.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "visage",
+          "x": 810,
+          "y": 202,
+          "title": "Visage",
+          "sub": "Operator interface",
+          "description": "Presents communications, fleet activity, task state and infrastructure observations. The public showcase illustrates these surfaces.",
+          "tone": "observe",
+          "article": "telemetry"
+        },
+        {
+          "id": "axon",
+          "x": 30,
+          "y": 344,
+          "title": "Axon",
+          "sub": "Trust and file integrity",
+          "description": "Enforces permissions and governed operation boundaries throughout execution, protecting files and preserving attribution. It is not a one-time task stage.",
+          "tone": "infra",
+          "article": "axon"
+        },
+        {
+          "id": "workers",
+          "x": 420,
+          "y": 344,
+          "title": "Specialist workforce",
+          "sub": "Engineering and research",
+          "description": "Engineers, researchers, reviewers, documentation specialists, Doctor and Mentor perform distinct assignments. Their lifecycles are shown in the other views.",
+          "tone": "work",
+          "article": "engineering"
+        },
+        {
+          "id": "palimpsest",
+          "x": 810,
+          "y": 344,
+          "title": "Palimpsest",
+          "sub": "Evidence and usage",
+          "description": "Preserves provider working history and normalizes usage and context observations. Evidence supports operational analysis and resource decisions.",
+          "tone": "observe",
+          "article": "palimpsest"
+        }
+      ],
+      "edges": [
+        {
+          "from": "operator",
+          "to": "core",
+          "path": "M145 60 V24 H925 V60",
+          "label": "Direct steering",
+          "lx": 535,
+          "ly": 18,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "operator",
+          "to": "advisor",
+          "path": "M260 92 H420",
+          "label": "Direction",
+          "lx": 340,
+          "ly": 84,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "advisor",
+          "to": "core",
+          "path": "M650 92 H810",
+          "label": "Exceptions / state",
+          "lx": 730,
+          "ly": 84,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "advisor",
+          "to": "projects",
+          "path": "M535 124 V202",
+          "label": "Staffing",
+          "lx": 535,
+          "ly": 165,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "core",
+          "to": "projects",
+          "path": "M810 112 H745 V234 H650",
+          "label": "Boards / threads",
+          "lx": 745,
+          "ly": 180,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "core",
+          "to": "visage",
+          "path": "M925 124 V202",
+          "label": "State / control",
+          "lx": 925,
+          "ly": 165,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "projects",
+          "to": "workers",
+          "path": "M535 266 V344",
+          "label": "Assignments",
+          "lx": 535,
+          "ly": 307,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "runtime",
+          "to": "workers",
+          "path": "M260 234 H340 V376 H420",
+          "label": "Launch / resume",
+          "lx": 340,
+          "ly": 300,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "axon",
+          "to": "workers",
+          "path": "M260 376 H420",
+          "label": "Governed actions",
+          "lx": 340,
+          "ly": 368,
+          "both": true,
+          "dashed": false
+        },
+        {
+          "from": "workers",
+          "to": "palimpsest",
+          "path": "M650 376 H810",
+          "label": "Usage / history",
+          "lx": 730,
+          "ly": 368,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "palimpsest",
+          "to": "visage",
+          "path": "M925 344 V266",
+          "label": "Observations",
+          "lx": 925,
+          "ly": 307,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "title": "Task lifecycle",
+      "intro": "Claiming establishes ownership, not a frozen specification. Revisions and evidence accumulate alongside the lifecycle, before or after claiming. Review findings return to the specialist.",
+      "height": 432,
+      "nodes": [
+        {
+          "id": "create",
+          "x": 30,
+          "y": 48,
+          "title": "Create task",
+          "sub": "Permanent objective",
+          "description": "A canonical task records the deliverable and acceptance.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "revision",
+          "x": 290,
+          "y": 48,
+          "title": "Initial revision",
+          "sub": "R0 / acceptance",
+          "description": "The current revision establishes the effective specification. Later revisions preserve earlier specifications.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "claim",
+          "x": 550,
+          "y": 48,
+          "title": "Claim / assignment",
+          "sub": "Ownership",
+          "description": "A specialist claims or is assigned the work. Later revisions do not necessarily change its owner.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "work",
+          "x": 810,
+          "y": 48,
+          "title": "Implementation",
+          "sub": "Work and receipts",
+          "description": "Executes the current revision; records work evidence and handoffs when custody changes.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "verify",
+          "x": 810,
+          "y": 182,
+          "title": "Verification",
+          "sub": "Source and behavior",
+          "description": "Read back the edit, verify behavior and check for regressions.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "preflight",
+          "x": 550,
+          "y": 182,
+          "title": "Peer preflight",
+          "sub": "Independent peer",
+          "description": "A peer checks the complete candidate against acceptance before formal review.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "ravens",
+          "x": 290,
+          "y": 182,
+          "title": "Raven reviews",
+          "sub": "Huginn and Muninn",
+          "description": "Independent verdicts bind to the current revision and candidate.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "verdict",
+          "x": 30,
+          "y": 182,
+          "title": "Review result",
+          "sub": "Pass or rework",
+          "description": "Both PASS verdicts permit documentation. REWORK returns to the specialist; repeated failure can require advisor intervention.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "docs",
+          "x": 30,
+          "y": 328,
+          "title": "Documentation",
+          "sub": "Record delivered behavior",
+          "description": "Update the relevant contracts, guides and history after accepted review.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "sync",
+          "x": 290,
+          "y": 328,
+          "title": "Synchronization",
+          "sub": "Verified landing",
+          "description": "Synchronize the accepted candidate and verify its landing.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "resolved",
+          "x": 550,
+          "y": 328,
+          "title": "Resolved",
+          "sub": "Verified result",
+          "description": "The permanent task retains evidence and history after seats depart.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "ledger",
+          "x": 810,
+          "y": 328,
+          "title": "Revision / evidence ledger",
+          "sub": "R / W / H / V / X",
+          "description": "Revisions, work receipts, handoffs, verdicts and rework records remain linked to the task. Revisions may occur before or after claiming.",
+          "tone": "core",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "create",
+          "to": "revision",
+          "path": "M260 80 H290",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "revision",
+          "to": "claim",
+          "path": "M520 80 H550",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "claim",
+          "to": "work",
+          "path": "M780 80 H810",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "work",
+          "to": "verify",
+          "path": "M925 112 V182",
+          "label": "Evidence",
+          "lx": 925,
+          "ly": 147,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "verify",
+          "to": "preflight",
+          "path": "M810 214 H780",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "preflight",
+          "to": "ravens",
+          "path": "M550 214 H520",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "ravens",
+          "to": "verdict",
+          "path": "M290 214 H260",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "verdict",
+          "to": "work",
+          "path": "M145 182 V18 H925 V48",
+          "label": "REWORK: correct findings",
+          "lx": 535,
+          "ly": 13,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "verdict",
+          "to": "docs",
+          "path": "M145 246 V328",
+          "label": "Both PASS",
+          "lx": 145,
+          "ly": 287,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "docs",
+          "to": "sync",
+          "path": "M260 360 H290",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "sync",
+          "to": "resolved",
+          "path": "M520 360 H550",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "work",
+          "to": "ledger",
+          "path": "M1040 80 H1060 V360 H1040",
+          "label": "Work records",
+          "lx": 1002,
+          "ly": 302,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "ravens",
+          "to": "ledger",
+          "path": "M405 246 V284 H925 V328",
+          "label": "Verdicts / revisions / handoffs",
+          "lx": 665,
+          "ly": 278,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research lifecycle",
+      "intro": "Liber Aerie supports both standalone investigation and a six-specialist engineering research run. The latter uses four gated stages, with an operator decision before implementation discovery.",
+      "height": 420,
+      "nodes": [
+        {
+          "id": "objective",
+          "x": 30,
+          "y": 46,
+          "title": "Research objective",
+          "sub": "Scope and evidence needs",
+          "description": "Define the question and the deliverable. Standalone investigations can use Verity Vulture; engineering research runs use the gated pipeline.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "auris",
+          "x": 420,
+          "y": 46,
+          "title": "Auris / Sidero",
+          "sub": "Independent discovery",
+          "description": "Two independent specialists investigate ecosystems and primitives. Both reports must exist before the platform decision.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "strata",
+          "x": 810,
+          "y": 46,
+          "title": "Strata",
+          "sub": "Platform decision / ADR",
+          "description": "Synthesizes architectural findings into an accepted or blocked architecture decision record.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "standalone",
+          "x": 30,
+          "y": 182,
+          "title": "Standalone investigation",
+          "sub": "Verity Vulture",
+          "description": "Search, read primary sources, triangulate conflicting claims, assess confidence and synthesize findings.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "approval",
+          "x": 810,
+          "y": 182,
+          "title": "Operator ADR sign-off",
+          "sub": "Reserved decision",
+          "description": "Implementation discovery begins only after the operator accepts the architecture decision.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "tecton",
+          "x": 420,
+          "y": 182,
+          "title": "Tecton / Pyxis",
+          "sub": "Independent implementation",
+          "description": "Investigate engine mechanics and boundaries independently against the accepted ADR.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "report",
+          "x": 30,
+          "y": 328,
+          "title": "Research report",
+          "sub": "Sources and confidence",
+          "description": "A durable report records evidence, provenance and uncertainty. Standalone findings are delivered through Synapse.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "store",
+          "x": 420,
+          "y": 328,
+          "title": "Synapse Research",
+          "sub": "Persistent evidence",
+          "description": "For a gated research run each full report is stored on disk and in the research store, linked to the objective task.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "corvus",
+          "x": 810,
+          "y": 328,
+          "title": "Corvus",
+          "sub": "Blueprint / task graph",
+          "description": "Produces the build blueprint and ordered engineering task graph from the accepted architecture and discovery reports.",
+          "tone": "work",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "objective",
+          "to": "auris",
+          "path": "M260 78 H420",
+          "label": "Engineering run",
+          "lx": 340,
+          "ly": 70,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "auris",
+          "to": "strata",
+          "path": "M650 78 H810",
+          "label": "Both reports",
+          "lx": 730,
+          "ly": 70,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "strata",
+          "to": "approval",
+          "path": "M925 110 V182",
+          "label": "Accepted ADR",
+          "lx": 925,
+          "ly": 145,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "approval",
+          "to": "tecton",
+          "path": "M810 214 H650",
+          "label": "Sign-off",
+          "lx": 730,
+          "ly": 206,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "tecton",
+          "to": "corvus",
+          "path": "M535 246 V286 H925 V328",
+          "label": "Both reports",
+          "lx": 730,
+          "ly": 280,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "objective",
+          "to": "standalone",
+          "path": "M145 110 V182",
+          "label": "Standalone",
+          "lx": 145,
+          "ly": 145,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "standalone",
+          "to": "report",
+          "path": "M145 246 V328",
+          "label": "Synthesis",
+          "lx": 145,
+          "ly": 287,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "report",
+          "to": "store",
+          "path": "M260 360 H420",
+          "label": "Research record",
+          "lx": 340,
+          "ly": 352,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "corvus",
+          "to": "store",
+          "path": "M810 360 H650",
+          "label": "Blueprint / links",
+          "lx": 730,
+          "ly": 352,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "auris",
+          "to": "store",
+          "path": "M420 102 H384 V340 H420",
+          "label": "Stage reports",
+          "lx": 384,
+          "ly": 290,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "behavior",
+      "title": "Agent behavior lifecycle",
+      "intro": "Behavioral improvement begins with observed evidence, not a new policy every time an agent makes a mistake. Doctor and Mentor distinguish execution errors from weaknesses in instructions or mechanical systems.",
+      "height": 420,
+      "nodes": [
+        {
+          "id": "execution",
+          "x": 30,
+          "y": 48,
+          "title": "Agent execution",
+          "sub": "Observed work",
+          "description": "Specialists perform their assignments. Comparable behavior supplies evidence of improvement.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "evidence",
+          "x": 420,
+          "y": 48,
+          "title": "Behavioral evidence",
+          "sub": "Trace and expected result",
+          "description": "Preserve the concrete deficiency, current task and revision, and expected behavior; avoid duplicate cases.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "doctor",
+          "x": 810,
+          "y": 48,
+          "title": "Doctor / Mentor",
+          "sub": "Root-cause investigation",
+          "description": "Evaluate the primary evidence independently. Determine whether a sound rule was not applied, an instruction is deficient, or a mechanical defect exists.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "executionfix",
+          "x": 30,
+          "y": 182,
+          "title": "Execution correction",
+          "sub": "Apply the existing rule",
+          "description": "Correct the immediate action within current authority; continue independent work.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "instructionfix",
+          "x": 420,
+          "y": 182,
+          "title": "Definition / skill repair",
+          "sub": "Owning configuration",
+          "description": "Repair the instruction or specialist definition through its authorized owner.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "mechanical",
+          "x": 810,
+          "y": 182,
+          "title": "Mechanical repair",
+          "sub": "Owning engineer",
+          "description": "Route a system defect to the engineering specialist responsible for that component.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "observe",
+          "x": 30,
+          "y": 328,
+          "title": "Observe next behavior",
+          "sub": "Comparable evidence",
+          "description": "Determine whether the next comparable action demonstrates improvement. A source change alone is not proof of changed behavior.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "review",
+          "x": 420,
+          "y": 328,
+          "title": "Independent verification",
+          "sub": "Read-back and review",
+          "description": "Verify authorized changes against the evidence and relevant acceptance.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "record",
+          "x": 810,
+          "y": 328,
+          "title": "Persistent case",
+          "sub": "Correction and outcome",
+          "description": "Record the correction, owner and next comparable proof in the existing case; preserve unresolved findings.",
+          "tone": "core",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "execution",
+          "to": "evidence",
+          "path": "M260 80 H420",
+          "label": "Observed miss",
+          "lx": 340,
+          "ly": 72,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "evidence",
+          "to": "doctor",
+          "path": "M650 80 H810",
+          "label": "Case evidence",
+          "lx": 730,
+          "ly": 72,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "doctor",
+          "to": "executionfix",
+          "path": "M925 112 V144 H145 V182",
+          "label": "Unapplied rule",
+          "lx": 275,
+          "ly": 138,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "doctor",
+          "to": "instructionfix",
+          "path": "M925 144 H535 V182",
+          "label": "Instruction defect",
+          "lx": 625,
+          "ly": 138,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "doctor",
+          "to": "mechanical",
+          "path": "M925 112 V182",
+          "label": "System defect",
+          "lx": 1000,
+          "ly": 150,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "executionfix",
+          "to": "observe",
+          "path": "M145 246 V328",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "instructionfix",
+          "to": "review",
+          "path": "M535 246 V328",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "mechanical",
+          "to": "review",
+          "path": "M925 246 V286 H535 V328",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "review",
+          "to": "observe",
+          "path": "M420 360 H260",
+          "label": "Verify behavior",
+          "lx": 340,
+          "ly": 352,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "observe",
+          "to": "record",
+          "path": "M145 392 V405 H925 V392",
+          "label": "Outcome evidence",
+          "lx": 535,
+          "ly": 416,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "observe",
+          "to": "execution",
+          "path": "M30 360 H12 V80 H30",
+          "label": "Next work",
+          "lx": 65,
+          "ly": 300,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    }
+  ]
 }
