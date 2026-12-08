@@ -4,6 +4,7 @@ import { Page, PageSection } from '@/core/layout/Page'
 import strings from '../config/page-text.json'
 import { HistoryCard } from '../controls/HistoryCard'
 import type { AreaId, ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
+import { AMD_VRAM, SERVED } from '../data/units'
 
 type AreaLabels = Record<AreaId, { title: string; description?: string }>
 const areas = (strings as { areas: AreaLabels }).areas
@@ -18,14 +19,14 @@ const GPU_FIGURES: readonly ColumnSpec[] = [
   { col: 'power_limit_w', unit: 'W' }, { col: 'sm_clock_mhz', unit: 'MHz', state: 'clock_value_state' },
   { col: 'mem_clock_mhz', unit: 'MHz', state: 'clock_value_state' }, { col: 'encoder_percent', unit: '%', state: 'encoder_value_state' },
   { col: 'decoder_percent', unit: '%', state: 'decoder_value_state' }, { col: 'pcie_gen', state: 'pcie_link_value_state' },
-  { col: 'pcie_width', state: 'pcie_link_value_state' }, { col: 'pcie_tx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' },
-  { col: 'pcie_rx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' }, { col: 'throttle_reason', state: 'throttle_value_state' }]
-const VRAM_FIGURES: readonly ColumnSpec[] = [
-  { col: 'vram_used_percent', unit: '%', state: 'vram_value_state' }, { col: 'vram_used_gb', unit: 'GiB', state: 'vram_value_state' },
-  { col: 'vram_free_gb', unit: 'GiB' }, { col: 'vram_total_gb', unit: 'GiB' }]
+  { col: 'pcie_width', state: 'pcie_link_value_state' }, { col: 'pcie_tx_kbps', unit: SERVED.pcieUnit, state: 'pcie_bw_value_state' },
+  { col: 'pcie_rx_kbps', unit: SERVED.pcieUnit, state: 'pcie_bw_value_state' }, { col: 'throttle_reason', state: 'throttle_value_state' }]
+const vramFigures = ({ vramUsed, vramFree, vramTotal }: typeof AMD_VRAM): readonly ColumnSpec[] => [
+  { col: 'vram_used_percent', unit: '%', state: 'vram_value_state' }, { ...vramUsed, state: 'vram_value_state' },
+  vramFree, vramTotal]
 const PCIE_FIGURES: readonly ColumnSpec[] = [
   { col: 'pcie_gen', state: 'pcie_link_value_state' }, { col: 'pcie_width', state: 'pcie_link_value_state' },
-  { col: 'pcie_tx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' }, { col: 'pcie_rx_kbps', unit: 'KB/s', state: 'pcie_bw_value_state' },
+  { col: 'pcie_tx_kbps', unit: SERVED.pcieUnit, state: 'pcie_bw_value_state' }, { col: 'pcie_rx_kbps', unit: SERVED.pcieUnit, state: 'pcie_bw_value_state' },
   { col: 'pcie_bw_percent', unit: '%', state: 'pcie_bw_value_state' }]
 
 const GPU_SPEC_FIGURES: readonly ColumnSpec[] = [
@@ -71,8 +72,8 @@ export function GpuArea({ apiData, onHelp, onRows, amd }: { apiData: ApiData; on
       <PageSection title={SECTIONS.gpu_vram_io} onInfo={() => onHelp('vram')}>
         <BalancedCardGrid>
           <HistoryCard route="history_vram_mb" apiData={apiData} onRows={onRows}
-            drill={{ helpId: 'vram', figures: { route: 'vram', columns: VRAM_FIGURES },
-              route: amd ? undefined : 'vram_processes', columns: [{ col: 'process_name' }, { col: 'vram_mb', unit: 'MiB' }, { col: 'vram_share_percent', unit: '%' }] }} />
+            drill={{ helpId: 'vram', figures: { route: 'vram', columns: vramFigures(amd ? AMD_VRAM : SERVED) },
+              route: amd ? undefined : 'vram_processes', columns: [{ col: 'process_name' }, SERVED.processVram, { col: 'vram_share_percent', unit: '%' }] }} />
           {amd ? <HistoryCard route="history_gpu_gtt" {...chart} /> : <>
             <HistoryCard route="history_pcie_bandwidth" {...chart}
               drill={{ helpId: 'pcie', figures: { route: 'gpu', columns: PCIE_FIGURES } }} />

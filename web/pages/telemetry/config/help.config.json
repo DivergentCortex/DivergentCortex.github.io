@@ -14,6 +14,10 @@
       "sample_age_seconds": "seconds since the sample was taken",
       "vram_value_state": "the band the view serves for this value: good, warning or critical"
     },
+    "live_fields": {
+      "vram_used_gb": ["vram_used_mib", "VRAM in use, MiB"],
+      "vram_total_gb": ["vram_total_mib", "VRAM on the card, MiB"]
+    },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
@@ -31,6 +35,9 @@
       "load_5m": "5 minute load average",
       "load_15m": "15 minute load average",
       "util_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "live_fields": {
+      "clock_ghz": ["clock_mhz", "current clock, MHz"]
     },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
@@ -60,6 +67,10 @@
       "pcie_tx_kbps": "PCIe transmit, KB/s",
       "pcie_rx_kbps": "PCIe receive, KB/s"
     },
+    "live_fields": {
+      "pcie_tx_kbps": ["pcie_tx_kbps", "PCIe transmit, KiB/s"],
+      "pcie_rx_kbps": ["pcie_rx_kbps", "PCIe receive, KiB/s"]
+    },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": [
@@ -79,6 +90,17 @@
       "process_name": "process holding VRAM",
       "vram_mb": "VRAM the process holds",
       "vram_share_percent": "its share of used VRAM, from the view"
+    },
+    "live_fields": {
+      "vram_total_gb": ["vram_total_mib", "VRAM on the card, MiB"],
+      "vram_used_gb": ["vram_used_mib", "VRAM in use, MiB"],
+      "vram_free_gb": ["vram_free_mib", "VRAM free, MiB"],
+      "vram_mb": ["vram_mib", "VRAM the process holds, MiB"]
+    },
+    "amd_fields": {
+      "vram_total_gb": ["vram_total_bytes", "VRAM on the card, bytes"],
+      "vram_used_gb": ["vram_used_bytes", "VRAM in use, bytes"],
+      "vram_free_gb": ["vram_free_bytes", "VRAM free, bytes"]
     },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
@@ -100,6 +122,15 @@
       "swap_used_gb": "swap in use",
       "swap_used_percent": "swap used over swap size",
       "swap_value_state": "the band the view serves for this value: good, warning or critical"
+    },
+    "live_fields": {
+      "mem_total_gb": ["mem_total_mib", "installed memory, MiB"],
+      "mem_used_gb": ["mem_used_mib", "memory in use, MiB"],
+      "mem_cached_gb": ["mem_cached_mib", "page cache, MiB"],
+      "mem_buffers_gb": ["mem_buffers_mib", "kernel buffers, MiB"],
+      "mem_available_gb": ["mem_available_mib", "memory available to new work, MiB"],
+      "swap_total_gb": ["swap_total_mib", "swap size, MiB"],
+      "swap_used_gb": ["swap_used_mib", "swap in use, MiB"]
     },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
@@ -233,6 +264,9 @@
       "vram_mb": "VRAM held",
       "vram_relative_percent": "VRAM over the largest holder, from the view"
     },
+    "live_fields": {
+      "vram_mb": ["vram_mib", "VRAM held, MiB"]
+    },
     "filters": "limit 10",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
@@ -324,6 +358,10 @@
       "read_mb_s": "current read throughput",
       "write_mb_s": "current write throughput"
     },
+    "live_fields": {
+      "read_mb_s": ["read_kib_s", "current read throughput, KiB/s"],
+      "write_mb_s": ["write_kib_s", "current write throughput, KiB/s"]
+    },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
@@ -341,6 +379,13 @@
       "rx_percent": "download over link speed",
       "tx_percent": "upload over link speed"
     },
+    "live_fields": {
+      "link_speed_mbps": ["link_speed_kilobits_s", "the interface's link speed, kilobits per second"],
+      "rx_mbps": ["rx_kilobits_s", "current download throughput, kilobits per second"],
+      "tx_mbps": ["tx_kilobits_s", "current upload throughput, kilobits per second"],
+      "rx_percent": ["rx_percent", "download over link speed, as Netdata's 1 minute traffic alarm serves it"],
+      "tx_percent": ["tx_percent", "upload over link speed, as Netdata's 1 minute traffic alarm serves it"]
+    },
     "filters": "none",
     "freshness": "sampled every 5 seconds by the collector; the page shows the sample named in the header",
     "caveats": []
@@ -356,6 +401,10 @@
       "operational_state": "Current state from the interface operational-state chart.",
       "rx_mbps": "Current received throughput in megabits per second.",
       "tx_mbps": "Current sent throughput in megabits per second."
+    },
+    "live_fields": {
+      "rx_mbps": ["rx_kilobits_s", "Current received throughput in kilobits per second."],
+      "tx_mbps": ["tx_kilobits_s", "Current sent throughput in kilobits per second."]
     },
     "filters": "The selected time range determines interface activity and history.",
     "freshness": "Read from Netdata while Network is open.",
@@ -450,6 +499,10 @@
       "pcie_tx_kbps": "PCIe transmit, KB/s",
       "pcie_rx_kbps": "PCIe receive, KB/s",
       "pcie_bw_percent": "percent of the current link in use"
+    },
+    "live_fields": {
+      "pcie_tx_kbps": ["pcie_tx_kbps", "PCIe transmit, KiB/s"],
+      "pcie_rx_kbps": ["pcie_rx_kbps", "PCIe receive, KiB/s"]
     },
     "filters": "window 15m",
     "freshness": "live from this machine's Netdata agent (nvidia_smi.pci_bandwidth) where reachable; an illustrative fallback otherwise",

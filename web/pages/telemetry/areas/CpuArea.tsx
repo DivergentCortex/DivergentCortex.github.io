@@ -11,6 +11,7 @@ import { BarsChart } from '../controls/BarsChart'
 import { HistoryCard } from '../controls/HistoryCard'
 import { firstRow, stateOf, text } from '../data/served'
 import type { AreaId, ApiData, ColumnSpec, OpenHelp, OpenRows } from '../data/types'
+import { SERVED } from '../data/units'
 
 type AreaLabels = Record<AreaId, { title: string; description?: string }>
 const areas = (strings as { areas: AreaLabels }).areas
@@ -18,14 +19,14 @@ const CARDS: Record<string, string> = (strings as { cards: Record<string, string
 const SECTIONS: Record<string, string> = (strings as { sections: Record<string, string> }).sections
 
 const CPU_NOW: readonly ColumnSpec[] = [
-  { col: 'util_percent', unit: '%', state: 'util_value_state' }, { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' },
+  { col: 'util_percent', unit: '%', state: 'util_value_state' }, { ...SERVED.clock, state: 'clock_value_state' },
   { col: 'cpu_threads' }, { col: 'load_1m', state: 'load_1m_value_state' }, { col: 'load_5m', state: 'load_5m_value_state' },
   { col: 'load_15m', state: 'load_15m_value_state' }, { col: 'pressure_10s_percent', unit: '%', state: 'pressure_value_state' },
   { col: 'context_switches_per_s', unit: '/s', state: 'context_switches_value_state' },
   { col: 'interrupts_per_s', unit: '/s', state: 'interrupts_value_state' }, { col: 'processes_running', state: 'running_value_state' }]
 const CORE_COLUMNS: readonly ColumnSpec[] = [
   { col: 'core_index', id: true }, { col: 'util_percent', unit: '%', state: 'util_value_state' },
-  { col: 'clock_ghz', unit: 'GHz', state: 'clock_value_state' }]
+  { ...SERVED.clock, state: 'clock_value_state' }]
 
 export function CpuArea({ apiData, onHelp, onRows, idleCpus, idleCpu, onIdleCpu }: {
   apiData: ApiData
@@ -71,7 +72,7 @@ export function CpuArea({ apiData, onHelp, onRows, idleCpus, idleCpu, onIdleCpu 
           </BalancedCardGridItem>
           <BalancedCardGridItem>
             <DataCard title={CARDS.cpu_core_clock} chartSurface="transparent" onInfo={() => onHelp('cpu')} onOpen={openCores}>
-              <BarsChart title={CARDS.cpu_core_clock} units="GHz" envelope={apiData.cpu_cores} category="core_index" value="clock_ghz" state="clock_value_state"
+              <BarsChart title={CARDS.cpu_core_clock} units={SERVED.clock.unit} envelope={apiData.cpu_cores} category="core_index" value={SERVED.clock.col} state="clock_value_state"
                 upright />
             </DataCard>
           </BalancedCardGridItem>

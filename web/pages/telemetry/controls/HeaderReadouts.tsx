@@ -4,6 +4,7 @@ import { FactStrip } from '@/core/layout/FactStrip'
 import strings from '../config/page-text.json'
 import { firstRow, rowsOf, stateOf, text } from '../data/served'
 import type { ApiData } from '../data/types'
+import { SERVED } from '../data/units'
 
 const factTone: Partial<Record<ValueState, 'ok' | 'warning' | 'critical'>> = {
   ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical',
@@ -28,7 +29,7 @@ export function HeaderReadouts({ apiData }: { apiData: ApiData }) {
     {Boolean(summary?.model_loaded) && <FactWell label={labels.model}>{text(summary?.model_loaded)}</FactWell>}
     {summary?.tokens_per_second != null && <FactWell label={labels.tokens_per_second}>{text(summary.tokens_per_second)}</FactWell>}
     <FactWell label={labels.cpu} tone={factTone[stateOf(cpu, 'util_value_state', 'util_percent')]}
-      note={cpu?.clock_ghz == null ? undefined : text(cpu.clock_ghz, 'GHz')}>
+      note={cpu?.[SERVED.clock.col] == null ? undefined : text(cpu[SERVED.clock.col], SERVED.clock.unit)}>
       {text(cpu?.util_percent, '%')}
     </FactWell>
     <FactWell label={labels.cpu_temperature} tone={factTone[stateOf(cpuTemperature, 'temp_value_state', 'temp_c')]}>
@@ -36,11 +37,11 @@ export function HeaderReadouts({ apiData }: { apiData: ApiData }) {
     </FactWell>
     <FactWell label={labels.ram} tone={factTone[stateOf(memory, 'mem_value_state', 'mem_used_percent')]}
       note={memory?.mem_used_percent == null ? undefined : text(memory.mem_used_percent, '%')}>
-      {pair(memory?.mem_used_gb, memory?.mem_total_gb, 'GiB')}
+      {pair(memory?.[SERVED.memUsed.col], memory?.[SERVED.memTotal.col], SERVED.memTotal.unit)}
     </FactWell>
     <FactWell label={labels.vram} tone={factTone[stateOf(summary, 'vram_value_state', 'vram_used_percent')]}
       note={summary?.vram_used_percent == null ? undefined : text(summary.vram_used_percent, '%')}>
-      {pair(summary?.vram_used_gb, summary?.vram_total_gb, 'GiB')}
+      {pair(summary?.[SERVED.vramUsed.col], summary?.[SERVED.vramTotal.col], SERVED.vramTotal.unit)}
     </FactWell>
     <FactWell label={labels.gpu_temperature} tone={factTone[stateOf(summary, 'gpu_temp_value_state', 'gpu_temp_c')]}>
       {text(summary?.gpu_temp_c, '°C')}

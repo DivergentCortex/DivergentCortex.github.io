@@ -7,18 +7,20 @@ const GPU = 'nvidia_smi.gpu0_'
 const CPU_SENSOR = 'sensors.k10temp-pci-00c3_temperature'
 const FAN_SENSOR = 'sensors.nct6687-isa-0a20_fan'
 const NETWORK = 'net.enp5s0'
-const MIB_PER_GIB = 1024
-const KIB_PER_MB = 1e6 / 2 ** 10
+/** Netdata answers with millisecond timestamps and unaligned sample windows. */
+const SERVED_TIME = 'unaligned|ms'
+
+export const NETDATA_ALARMS = `${BASE}/v1/alarms?all=true`
 
 export function chart(name: string, points = 1, options?: string): string {
   const query = new URLSearchParams({ chart: name, after: points === 1 ? '-10' : '-900', points: String(points), format: 'json' })
-  if (options) query.set('options', options)
+  query.set('options', options ? `${options}|${SERVED_TIME}` : SERVED_TIME)
   return `${BASE}/v1/data?${query}`
 }
 
-function sum(contexts: string, points = 1, group = 'selected', dimensions?: string): string {
+export function sum(contexts: string, points = 1, group = 'selected', dimensions?: string): string {
   const query = new URLSearchParams({
-    contexts, after: points === 1 ? '-10' : '-900', points: String(points), group_by: group, aggregation: 'sum', options: 'unaligned',
+    contexts, after: points === 1 ? '-10' : '-900', points: String(points), group_by: group, aggregation: 'sum', options: SERVED_TIME,
   })
   if (dimensions) query.set('dimensions', dimensions)
   return `${BASE}/v2/data?${query}`
@@ -36,6 +38,7 @@ const paths = {
   processes: chart('system.processes'),
   ram: chart('system.ram'),
   ramTotal: sum('system.ram'),
+  ramPercent: chart('system.ram', 1, 'percentage'),
   available: chart('mem.available'),
   swap: chart('mem.swap'),
   swapTotal: sum('mem.swap'),
@@ -62,10 +65,16 @@ const paths = {
 type Value = number | null
 type Point = readonly [number, ...(Value | readonly Value[])[]]
 interface Samples { labels: string[]; data: Point[]; point?: { value: number } }
-export interface NetdataResponse extends NetdataProcessResponse { labels?: string[]; data?: Point[]; result?: Samples }
+export interface NetdataResponse extends NetdataProcessResponse {
+  labels?: string[]
+  data?: Point[]
+  result?: Samples
+  alarms?: Record<string, { value: Value }>
+}
 
 type Read = (path: string) => Samples | undefined
-type ChartRoute = { paths: readonly string[]; rows: (read: Read) => Row[] }
+type ResponseRead = (path: string) => NetdataResponse | undefined
+type ChartRoute = { paths: readonly string[]; rows: (read: Read, response: ResponseRead) => Row[] }
 export type Route = ChartRoute | { paths: readonly [string]; processMetric: 'CPU' | 'Resident' }
 
 function samples(response: NetdataResponse | undefined): Samples | undefined {
@@ -80,39 +89,41 @@ function value(point: Point | undefined, index: number, valueIndex = 0): Value {
   return (typeof cell === 'number' ? cell : cell?.[valueIndex]) ?? null
 }
 
-export function latest(read: Read, path: string, label: string | readonly string[], unitScale = 1): Value {
+export function latest(read: Read, path: string, label: string | readonly string[]): Value {
   const data = read(path)
   const names = typeof label === 'string' ? [label] : label
-  const cell = value(data?.data[0], data?.labels.findIndex(name => names.includes(name)) ?? -1, data?.point?.value)
-  return cell === null ? null : cell / unitScale
+  return value(data?.data[0], data?.labels.findIndex(name => names.includes(name)) ?? -1, data?.point?.value)
 }
 
 const clock = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
 
-function history(read: Read, path: string, unit: string, scale = 1, dimension?: string | readonly string[]): SeriesRow[] {
+/** The served time of a path's newest sample, as a local clock. */
+function sampledClock(read: Read, path: string): string | null {
+  const served = read(path)?.data[0]?.[0]
+  return served === undefined ? null : clock.format(served)
+}
+
+function history(read: Read, path: string, unit: string, dimension?: string | readonly string[]): SeriesRow[] {
   const data = read(path)
   if (!data?.data.length) return []
   const points = [...data.data].reverse()
-  const sample_clocks = points.map(point => clock.format(point[0] * 1000))
+  const sample_clocks = points.map(point => clock.format(point[0]))
   return data.labels.slice(1).flatMap((label, index) => {
     if (dimension && !(typeof dimension === 'string' ? dimension === label : dimension.includes(label))) return []
-    const values = points.map(point => {
-      const cell = value(point, index + 1, data.point?.value)
-      return cell === null ? null : cell / scale
-    })
+    const values = points.map(point => value(point, index + 1, data.point?.value))
     return [{ metric: label.split('@')[0], unit, sample_clocks, sample_timestamps: points.map(point => point[0]), values, latest_value: values.at(-1) ?? null }]
   })
 }
 
-export function series(path: string, unit: string, scale = 1, dimension?: string | readonly string[]): ChartRoute {
-  return { paths: [path], rows: read => history(read, path, unit, scale, dimension) }
+export function series(path: string, unit: string, dimension?: string | readonly string[]): ChartRoute {
+  return { paths: [path], rows: read => history(read, path, unit, dimension) }
 }
 
 const vramSources = [paths.vram, paths.vramTotal, paths.vramPercent]
 const vramRow = (read: Read) => ({
-  vram_used_gb: latest(read, paths.vram, ['used', 'gpu0_fb_memory_used'], MIB_PER_GIB),
-  vram_free_gb: latest(read, paths.vram, ['free', 'gpu0_fb_memory_free'], MIB_PER_GIB),
-  vram_total_gb: latest(read, paths.vramTotal, 'selected', MIB_PER_GIB),
+  vram_used_mib: latest(read, paths.vram, ['used', 'gpu0_fb_memory_used']),
+  vram_free_mib: latest(read, paths.vram, ['free', 'gpu0_fb_memory_free']),
+  vram_total_mib: latest(read, paths.vramTotal, 'selected'),
   vram_used_percent: latest(read, paths.vramPercent, ['used', 'gpu0_fb_memory_used']),
 })
 const processRoute: Route = {
@@ -120,7 +131,7 @@ const processRoute: Route = {
   rows: read => (read(paths.gpuProcesses)?.labels.slice(1) ?? []).flatMap(label => {
     // The provider labels NVIDIA processes with PID and command. Render the executable only.
     const [, pid, executable] = /^(\d+)\s+(\S+)/.exec(label) ?? []
-    return pid ? [{ pid, process_name: executable.split('/').at(-1), vram_mb: latest(read, paths.gpuProcesses, label) }] : []
+    return pid ? [{ pid, process_name: executable.split('/').at(-1), vram_mib: latest(read, paths.gpuProcesses, label) }] : []
   }),
 }
 const cpuNow: Route = {
@@ -140,8 +151,15 @@ const perCpu: Route = {
   paths: [paths.cores, paths.frequency],
   rows: read => (read(paths.cores)?.labels.slice(1) ?? []).map(label => {
     const cpu = label.split('@')[0].replace(/^cpu\./, '')
-    return { core_index: cpu, thread_index: cpu, util_percent: latest(read, paths.cores, label), clock_ghz: latest(read, paths.frequency, cpu, 1000) }
+    return { core_index: cpu, thread_index: cpu, util_percent: latest(read, paths.cores, label), clock_mhz: latest(read, paths.frequency, cpu) }
   }),
+}
+const networkNow: Route = {
+  paths: [paths.net, paths.netSpeed],
+  rows: read => [{
+    interface_label: 'enp5s0', link_speed_kilobits_s: latest(read, paths.netSpeed, 'speed'),
+    rx_kilobits_s: latest(read, paths.net, 'received'), tx_kilobits_s: latest(read, paths.net, 'sent'),
+  }],
 }
 
 const eventCharts = [chart('system.ctxt', 30), chart('system.intr', 30)]
@@ -152,28 +170,25 @@ export const NETDATA_ROUTES: Partial<Record<TelemetryRoute, Route>> = {
   summary: {
     paths: [...vramSources, paths.temperature],
     rows: read => [{ ...vramRow(read), gpu_temp_c: latest(read, paths.temperature, ['temp', 'gpu0_gpu_temp']),
-      sampled_at: read(paths.temperature)?.data[0] ? new Date(read(paths.temperature)!.data[0][0] * 1000).toISOString() : null }],
+      sampled_at: sampledClock(read, paths.temperature) }],
   },
   cpu: cpuNow,
   cpu_now: cpuNow,
   cpu_cores: perCpu,
   cpu_threads: perCpu,
   memory: {
-    paths: [paths.ram, paths.ramTotal, paths.available, paths.swap, paths.swapTotal, paths.swapPercent],
-    rows: read => {
-      const total = latest(read, paths.ramTotal, 'selected', MIB_PER_GIB)
-      const available = latest(read, paths.available, ['avail', 'MemAvailable'], MIB_PER_GIB)
-      const used = total == null || available == null ? null : Math.max(0, total - available)
-      return [{
-        mem_total_gb: total, mem_used_gb: used, mem_available_gb: available,
-        mem_used_percent: used != null && total ? 100 * used / total : null,
-        mem_cached_gb: latest(read, paths.ram, 'cached', MIB_PER_GIB),
-        mem_buffers_gb: latest(read, paths.ram, 'buffers', MIB_PER_GIB),
-        swap_total_gb: latest(read, paths.swapTotal, 'selected', MIB_PER_GIB),
-        swap_used_gb: latest(read, paths.swap, 'used', MIB_PER_GIB),
-        swap_used_percent: latest(read, paths.swapPercent, 'used'),
-      }]
-    },
+    paths: [paths.ram, paths.ramTotal, paths.ramPercent, paths.available, paths.swap, paths.swapTotal, paths.swapPercent],
+    rows: read => [{
+      mem_total_mib: latest(read, paths.ramTotal, 'selected'),
+      mem_used_mib: latest(read, paths.ram, 'used'),
+      mem_used_percent: latest(read, paths.ramPercent, 'used'),
+      mem_available_mib: latest(read, paths.available, ['avail', 'MemAvailable']),
+      mem_cached_mib: latest(read, paths.ram, 'cached'),
+      mem_buffers_mib: latest(read, paths.ram, 'buffers'),
+      swap_total_mib: latest(read, paths.swapTotal, 'selected'),
+      swap_used_mib: latest(read, paths.swap, 'used'),
+      swap_used_percent: latest(read, paths.swapPercent, 'used'),
+    }],
   },
   gpu: {
     paths: [paths.gpu, paths.memoryController, paths.codec, paths.temperature, paths.gpuFan, paths.clocks, paths.pcie, paths.pciePercent],
@@ -213,25 +228,13 @@ export const NETDATA_ROUTES: Partial<Record<TelemetryRoute, Route>> = {
   fan_history: { paths: [fanHistory], rows: read => history(read, fanHistory, 'RPM').map(row => ({ ...row, fan_label: row.metric })) },
   disk: {
     paths: [paths.io],
-    rows: read => [{ disk_label: 'All disks', read_mb_s: latest(read, paths.io, 'in', KIB_PER_MB), write_mb_s: latest(read, paths.io, 'out', KIB_PER_MB) }],
+    rows: read => [{ disk_label: 'All disks', read_kib_s: latest(read, paths.io, 'in'), write_kib_s: latest(read, paths.io, 'out') }],
   },
-  network: {
-    paths: [paths.net, paths.netSpeed],
-    rows: read => [{
-      interface_label: 'enp5s0', link_speed_mbps: latest(read, paths.netSpeed, 'speed', 1000),
-      rx_mbps: latest(read, paths.net, 'received', 1000), tx_mbps: latest(read, paths.net, 'sent', 1000),
-    }],
-  },
-  network_interfaces: {
-    paths: [paths.net, paths.netSpeed],
-    rows: read => [{
-      interface_label: 'enp5s0', link_speed_mbps: latest(read, paths.netSpeed, 'speed', 1000),
-      rx_mbps: latest(read, paths.net, 'received', 1000), tx_mbps: latest(read, paths.net, 'sent', 1000),
-    }],
-  },
+  network: networkNow,
+  network_interfaces: networkNow,
   history_gpu_power_state: series(chart(GPU + 'power_state', 30), 'state'),
-  history_gpu_core_clock: series(chart(GPU + 'clocks', 30), 'MHz', 1, ['sm', 'gpu0_sm_clock']),
-  history_gpu_memory_clock: series(chart(GPU + 'clocks', 30), 'MHz', 1, ['mem', 'gpu0_mem_clock']),
+  history_gpu_core_clock: series(chart(GPU + 'clocks', 30), 'MHz', ['sm', 'gpu0_sm_clock']),
+  history_gpu_memory_clock: series(chart(GPU + 'clocks', 30), 'MHz', ['mem', 'gpu0_mem_clock']),
   history_gpu_fan: series(chart(GPU + 'fan_speed', 30), '%'),
   history_cpu_percent: series(sum('system.cpu', 30, 'selected', ACTIVE_CPU_DIMENSIONS), '%'),
   history_cpu_threads: series(sum('cpu.cpu', 90, 'instance', ACTIVE_CPU_DIMENSIONS), '%'),
@@ -247,13 +250,13 @@ export const NETDATA_ROUTES: Partial<Record<TelemetryRoute, Route>> = {
   history_cpu_run_queue: series(chart('system.processes', 30), 'processes'),
   history_gpu_sm_percent: series(chart(GPU + 'gpu_utilization', 30), '%'),
   history_gpu_mem_ctrl_percent: series(chart(GPU + 'mem_utilization', 30), '%'),
-  history_gpu_encoder_percent: series(chart(GPU + 'encoder_utilization', 30), '%', 1, ['encoder', 'gpu0_encoder_util']),
-  history_gpu_decoder_percent: series(chart(GPU + 'encoder_utilization', 30), '%', 1, ['decoder', 'gpu0_decoder_util']),
+  history_gpu_encoder_percent: series(chart(GPU + 'encoder_utilization', 30), '%', ['encoder', 'gpu0_encoder_util']),
+  history_gpu_decoder_percent: series(chart(GPU + 'encoder_utilization', 30), '%', ['decoder', 'gpu0_decoder_util']),
   history_gpu_temp_c: series(chart(GPU + 'temperature', 30), '°C'),
-  history_vram_mb: series(chart(GPU + 'mem_usage', 30), 'GiB', MIB_PER_GIB),
-  history_memory_mb: series(chart('system.ram', 30), 'GiB', MIB_PER_GIB),
-  history_disk_mb_s: series(chart('system.io', 30, 'absolute'), 'MB/s', KIB_PER_MB),
-  history_network_mbps: series(chart(NETWORK, 30, 'absolute'), 'Mb/s', 1000),
+  history_vram_mb: series(chart(GPU + 'mem_usage', 30), 'MiB'),
+  history_memory_mb: series(chart('system.ram', 30), 'MiB'),
+  history_disk_mb_s: series(chart('system.io', 30, 'absolute'), 'KiB/s'),
+  history_network_mbps: series(chart(NETWORK, 30, 'absolute'), 'kilobits/s'),
   history_pcie_bandwidth: series(chart(GPU + 'pci_bandwidth', 30, 'absolute'), 'KiB/s'),
   history_pcie_bandwidth_percent: series(chart(GPU + 'pci_bandwidth_percent', 30, 'absolute'), '%'),
 }
@@ -261,5 +264,5 @@ export const NETDATA_ROUTES: Partial<Record<TelemetryRoute, Route>> = {
 export function telemetryEnvelope(route: Route, responses: ReadonlyMap<string, NetdataResponse | undefined>): Envelope {
   if ('processMetric' in route) return rankedProcesses(responses.get(route.paths[0]), route.processMetric)
   const read = (path: string) => samples(responses.get(path))
-  return { rows: route.rows(read) }
+  return { rows: route.rows(read, path => responses.get(path)) }
 }

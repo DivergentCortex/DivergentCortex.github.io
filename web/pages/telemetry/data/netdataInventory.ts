@@ -1,4 +1,4 @@
-import { chart, latest, NETDATA_ROUTES, series, type Route } from './netdata'
+import { chart, latest, NETDATA_ALARMS, NETDATA_ROUTES, series, sum, type Route } from './netdata'
 import type { TelemetryRoute } from './routes'
 
 export const NETDATA_INVENTORY = '/upstream/telemetry/api/v1/charts'
@@ -49,17 +49,18 @@ function amdRoutes(charts: readonly NetdataChart[], gpu: string): Partial<Record
   const gtt = source(AMD_CONTEXTS.gtt)
   const core = source(AMD_CONTEXTS.coreClock)
   const memory = source(AMD_CONTEXTS.memoryClock)
-  const amdCount = charts.filter(item => item.context === AMD_UTILIZATION).length
+  // Sensor charts and the context sum name no card, so both are attributed only when no other AMD card is listed.
+  const onlyAmdCard = charts.every(item => item.context !== AMD_UTILIZATION || item.id === gpu)
   const amdSensor = (context: string) => {
-    const matches = charts.filter(item => item.context === context && item.id.startsWith('sensors.amdgpu-'))
-    return amdCount === 1 && matches.length === 1 ? matches[0] : undefined
+    const [match, other] = charts.filter(item => item.context === context && item.id.startsWith('sensors.amdgpu-'))
+    return onlyAmdCard && !other ? match : undefined
   }
   const temperature = amdSensor('sensors.temperature')
   const power = amdSensor('sensors.power')
-  const history = (item: NetdataChart | undefined, unit: string, scale = 1) =>
-    item ? series(chart(item.id, 30), unit, scale) : undefined
-  const vramScale = 2 ** 30
+  const history = (item: NetdataChart | undefined, unit = item?.units ?? '') =>
+    item ? series(chart(item.id, 30), unit) : undefined
   const vramPath = vram ? chart(vram.id) : null
+  const totalPath = onlyAmdCard ? sum(AMD_CONTEXTS.vram) : null
   const percentPath = vramPercent ? chart(vramPercent.id) : null
   const temperaturePath = temperature ? chart(temperature.id) : null
   const powerPath = power ? chart(power.id) : null
@@ -77,25 +78,22 @@ function amdRoutes(charts: readonly NetdataChart[], gpu: string): Partial<Record
       }],
     } : undefined,
     vram: vram && vramPath ? {
-      paths: percentPath ? [vramPath, percentPath] : [vramPath],
-      rows: read => {
-        const used = latest(read, vramPath, dimensions(vram, 'used'), vramScale)
-        const free = latest(read, vramPath, dimensions(vram, 'free'), vramScale)
-        return [{
-          vram_used_gb: used, vram_free_gb: free,
-          vram_total_gb: used == null || free == null ? null : used + free,
-          vram_used_percent: vramPercent && percentPath ? latest(read, percentPath, dimensions(vramPercent, 'usage')) : null,
-        }]
-      },
+      paths: [vramPath, ...(totalPath ? [totalPath] : []), ...(percentPath ? [percentPath] : [])],
+      rows: read => [{
+        vram_used_bytes: latest(read, vramPath, dimensions(vram, 'used')),
+        vram_free_bytes: latest(read, vramPath, dimensions(vram, 'free')),
+        vram_total_bytes: totalPath ? latest(read, totalPath, 'selected') : null,
+        vram_used_percent: vramPercent && percentPath ? latest(read, percentPath, dimensions(vramPercent, 'usage')) : null,
+      }],
     } : undefined,
     vram_processes: undefined,
     history_gpu_sm_percent: history(usage, '%'),
-    history_gpu_core_clock: history(core, 'MHz'),
-    history_gpu_memory_clock: history(memory, 'MHz'),
-    history_gpu_gtt: history(gtt, 'GiB', vramScale),
+    history_gpu_core_clock: history(core),
+    history_gpu_memory_clock: history(memory),
+    history_gpu_gtt: history(gtt),
     history_gpu_temp_c: history(temperature, '°C'),
     history_power_w: history(power, 'W'),
-    history_vram_mb: history(vram, 'GiB', vramScale),
+    history_vram_mb: history(vram),
     history_gpu_mem_ctrl_percent: undefined,
     history_gpu_encoder_percent: undefined,
     history_gpu_decoder_percent: undefined,
@@ -123,34 +121,33 @@ export function telemetryRoutes(inventory: NetdataInventory | undefined, gpu: st
     ?? charts.find(item => item.context === 'disk.io')
   if (disk) {
     const now = chart(disk.id, 1, 'absolute')
-    const scale = 1e6 / 1024
     routes.disk = {
       paths: [now],
-      rows: read => [{ disk_label: disk.family, read_mb_s: latest(read, now, dimensions(disk, 'reads'), scale),
-        write_mb_s: latest(read, now, dimensions(disk, 'writes'), scale) }],
+      rows: read => [{ disk_label: disk.family, read_kib_s: latest(read, now, dimensions(disk, 'reads')),
+        write_kib_s: latest(read, now, dimensions(disk, 'writes')) }],
     }
-    routes.history_disk_mb_s = series(chart(disk.id, 30, 'absolute'), 'MB/s', scale)
+    routes.history_disk_mb_s = series(chart(disk.id, 30, 'absolute'), disk.units)
   }
   const interfaces = charts.filter(item => item.context === 'net.net')
   const aggregate = charts.find(item => item.context === 'system.net')
   const network = interfaces.find(item => item.family === 'enp5s0') ?? aggregate ?? interfaces[0]
-  if (network) routes.history_network_mbps = series(chart(network.id, 30, 'absolute'), 'Mb/s', 1000)
-  if (aggregate) routes.history_network_aggregate = series(chart(aggregate.id, 30, 'absolute'), 'Mb/s', 1000)
+  if (network) routes.history_network_mbps = series(chart(network.id, 30, 'absolute'), network.units)
+  if (aggregate) routes.history_network_aggregate = series(chart(aggregate.id, 30, 'absolute'), aggregate.units)
   const link = (name: string, context: string) => charts.find(item => item.context === context && item.family === name)
-  const history = (source: NetdataChart | undefined, scale = 1, unit = source?.units ?? '') =>
-    source ? series(chart(source.id, 30, 'absolute'), unit, scale) : undefined
+  const history = (source: NetdataChart | undefined) =>
+    source ? series(chart(source.id, 30, 'absolute'), source.units) : undefined
   const devices = networkDevices(inventory)
-  const interfaceHistory = (context: string, scale = 1, unit?: string): Route | undefined => {
+  const interfaceHistory = (context: string): Route | undefined => {
     const sources = devices.flatMap(({ id }) => {
-      const definition = history(link(id, context), scale, unit)
+      const definition = history(link(id, context))
       return definition ? [{ id, definition }] : []
     })
     if (!sources.length) return undefined
     return { paths: sources.flatMap(({ definition }) => definition.paths),
-      rows: read => sources.flatMap(({ id, definition }) =>
-        definition.rows(read).map(row => ({ ...row, interface_label: id }))) }
+      rows: (read, response) => sources.flatMap(({ id, definition }) =>
+        definition.rows(read, response).map(row => ({ ...row, interface_label: id }))) }
   }
-  routes.history_network_interface = interfaceHistory('net.net', 1000, 'Mb/s')
+  routes.history_network_interface = interfaceHistory('net.net')
   routes.history_network_interface_drops = interfaceHistory('net.drops')
   routes.history_network_interface_errors = interfaceHistory('net.errors')
   routes.history_network_tcp_connections = history(inventory.charts['ip.tcpsock'])
@@ -163,20 +160,25 @@ export function telemetryRoutes(inventory: NetdataInventory | undefined, gpu: st
   if (networkRows.length) {
     const current = (item: NetdataChart) => chart(item.id, 1, 'absolute')
     routes.network_interfaces = {
-      paths: networkRows.flatMap(({ bandwidth, state, speed }) =>
-        [bandwidth, state, speed].flatMap(item => item ? [current(item)] : [])),
-      rows: read => networkRows.map(({ id, bandwidth, state, speed }) => {
-        const rx = bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'received'), 1000) : null
-        const tx = bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'sent'), 1000) : null
-        const stateKey = state && Object.keys(state.dimensions)
-          .find(key => latest(read, current(state), dimensions(state, key)) === 1)
-        const speedKey = speed && Object.keys(speed.dimensions)[0]
-        const speedMbps = speed && speedKey ? latest(read, current(speed), dimensions(speed, speedKey), 1000) : null
-        return { interface_label: id, operational_state: stateKey ?? null, rx_mbps: rx, tx_mbps: tx,
-          link_speed_mbps: speedMbps != null && speedMbps > 0 ? speedMbps : null,
-          rx_percent: speedMbps != null && speedMbps > 0 && rx != null ? rx / speedMbps * 100 : null,
-          tx_percent: speedMbps != null && speedMbps > 0 && tx != null ? tx / speedMbps * 100 : null }
-      }),
+      paths: [...networkRows.flatMap(({ bandwidth, state, speed }) =>
+        [bandwidth, state, speed].flatMap(item => item ? [current(item)] : [])), NETDATA_ALARMS],
+      rows: (read, response) => {
+        const alarms = response(NETDATA_ALARMS)?.alarms
+        return networkRows.map(({ id, bandwidth, state, speed }) => {
+          const stateKey = state && Object.keys(state.dimensions)
+            .find(key => latest(read, current(state), dimensions(state, key)) === 1)
+          const speedKey = speed && Object.keys(speed.dimensions)[0]
+          const linkSpeed = speed && speedKey ? latest(read, current(speed), dimensions(speed, speedKey)) : null
+          // Netdata's traffic overflow alarms carry each direction's share of the link speed.
+          const utilization = (direction: 'received' | 'sent') =>
+            alarms?.[`net.${id}.1m_${direction}_traffic_overflow`]?.value ?? null
+          return { interface_label: id, operational_state: stateKey ?? null,
+            rx_kilobits_s: bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'received')) : null,
+            tx_kilobits_s: bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'sent')) : null,
+            link_speed_kilobits_s: linkSpeed != null && linkSpeed > 0 ? linkSpeed : null,
+            rx_percent: utilization('received'), tx_percent: utilization('sent') }
+        })
+      },
     }
   }
 

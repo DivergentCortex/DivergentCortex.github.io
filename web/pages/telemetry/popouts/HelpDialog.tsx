@@ -11,6 +11,10 @@ interface HelpEntry {
   shows: string
   read: string
   fields: Record<string, string>
+  /** Where the live source serves a field under another name or unit: its live name and meaning. */
+  live_fields?: Record<string, [string, string]>
+  /** The same for an AMD card, whose video memory Netdata serves in bytes. */
+  amd_fields?: Record<string, [string, string]>
   filters: string
   freshness: string
   caveats: string[]
@@ -39,11 +43,11 @@ export function HelpDialog({ helpId, route, apiData, definitions, requestPath, o
   const paths = [...new Set((route ? [route] : entry.reads ?? [entry.route]).flatMap(id => definitions[id as TelemetryRoute]?.paths ?? []))].map(requestPath)
   const definition = definitions[served as TelemetryRoute]
   const processRanking = definition && 'processMetric' in definition
-  const fields = Object.entries(entry.fields).map(([name, meaning]) => ({
-    name,
-    meaning,
-    value: (sample?.[name] ?? null) as SourceValue,
-  }))
+  const renamed = showcase ? undefined : sample && 'vram_total_bytes' in sample ? entry.amd_fields : entry.live_fields
+  const fields = Object.entries(entry.fields).map(([field, described]) => {
+    const [name, meaning] = renamed?.[field] ?? [field, described]
+    return { name, meaning, value: (sample?.[name] ?? null) as SourceValue }
+  })
   return (
     <SourceDialog
       title={entry.route}

@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026.12.07.1530] - Telemetry served-units showcase captures and installed entry points
+### Telemetry served-units showcase captures and installed entry points
+
+Showcase captures of Telemetry overview, CPU, GPU, network, CPU help and memory readings are in `reports/screenshots/telemetry-served-units/`. The showcase entry pages point at the rebuilt bundle.
+
+## [2026.12.07.1529] - Telemetry network and PCIe help list the live names
+### Telemetry network and PCIe help list the live names
+
+Network, interface and PCIe card help list the live column names and units.
+
+## [2026.12.07.1528] - Telemetry header and card help read the served columns
+### Telemetry header and card help read the served columns
+
+The header readings and card help take the column names and units each build serves.
+
+## [2026.12.07.1527] - Telemetry live path shows Netdata's units, percentages and clocks as served
+### Telemetry live path shows Netdata's units, percentages and clocks as served
+
+The live path asks Netdata for millisecond timestamps, takes memory use as its served percentage and per-direction link utilization from the 1 minute traffic overflow alarms, and carries MiB, MHz, KiB/s, kilobits/s and AMD bytes under unit-named fields with no scaling in the page. `data/units.ts` names the column and unit each build reads; the showcase keeps its capture's columns and units. Card help lists the live names where they differ.
+
+## [2026.12.07.1526] - Telemetry attributes AMD sensor charts without counting cards
+### Telemetry attributes AMD sensor charts without counting cards
+
+`data/netdataInventory.ts` no longer counts AMD GPU charts to decide whether a sensor chart belongs to the selected card. It checks that no other AMD card is listed and that only one matching sensor chart exists.
+
 ## [2026.12.07.1525] - Punctuate the timing module's index row
 Punctuate the timing module's index row
 

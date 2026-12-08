@@ -8,6 +8,7 @@ const LABELS: LabelMap = {
   AttemptFails: 'Failed connection attempts', SynRetrans: 'Handshake retries', TCPSynRetrans: 'Handshake retries',
   interface_label: 'Interface', operational_state: 'Link state', rx_mbps: 'Received', tx_mbps: 'Sent',
   link_speed_mbps: 'Link speed', rx_percent: 'Receive utilization', tx_percent: 'Send utilization',
+  rx_kilobits_s: 'Received', tx_kilobits_s: 'Sent', link_speed_kilobits_s: 'Link speed',
 }
 
 /** The screen label for a served column name. */

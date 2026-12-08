@@ -16,6 +16,7 @@ import { TrendChart } from '../controls/TrendChart'
 import { fieldLabel } from '../format/labels'
 import { rowsOf, text } from '../data/served'
 import type { ApiData, OpenHelp, OpenRows, Row, RowsSpec, SeriesRow } from '../data/types'
+import { SERVED } from '../data/units'
 
 type PreferredRoutes = { ipv4_interface: string | null; ipv6_interface: string | null }
 
@@ -33,8 +34,8 @@ const trafficScopes = [
 ] as const
 type TrafficScope = typeof trafficScopes[number]['id']
 const interfaceColumns = [
-  { col: 'interface_label' }, { col: 'operational_state' }, { col: 'rx_mbps', unit: 'Mb/s' },
-  { col: 'tx_mbps', unit: 'Mb/s' }, { col: 'link_speed_mbps', unit: 'Mb/s' },
+  { col: 'interface_label' }, { col: 'operational_state' }, SERVED.rx,
+  SERVED.tx, SERVED.linkSpeed,
   { col: 'rx_percent', unit: '%' }, { col: 'tx_percent', unit: '%' },
 ] as const
 
@@ -59,7 +60,7 @@ function seriesFor(apiData: ApiData, route: string, id?: string) {
 function interfaceActivity(rows: readonly SeriesRow[]) {
   // Ignore background trickles below 1 kb/s. The selected history window holds
   // a card through short idle periods instead of following the latest bucket.
-  if (rows.some(row => row.values.some(value => value != null && Math.abs(value) >= 0.001))) return 'active'
+  if (rows.some(row => row.values.some(value => value != null && Math.abs(value) >= SERVED.activeThroughput))) return 'active'
   return rows.some(row => row.values.some(value => value != null)) ? 'inactive' : 'unmeasured'
 }
 
@@ -95,9 +96,9 @@ function InterfaceCard({ row, apiData, onRows, preferred }: { row: Row; apiData:
           statusIcon={state === 'up' ? 'completed' : state == null || state === 'unknown' ? 'idle' : 'attention'}>
           {state == null ? 'Link state unavailable' : fieldLabel(String(state))}
         </RecessedWell>
-        <RecessedWell tone="frost">↓ {text(row.rx_mbps, 'Mb/s')}</RecessedWell>
-        <RecessedWell tone="violet">↑ {text(row.tx_mbps, 'Mb/s')}</RecessedWell>
-        {row.link_speed_mbps != null && <RecessedWell>{text(row.link_speed_mbps, 'Mb/s')} link</RecessedWell>}
+        <RecessedWell tone="frost">↓ {text(row[SERVED.rx.col], SERVED.rx.unit)}</RecessedWell>
+        <RecessedWell tone="violet">↑ {text(row[SERVED.tx.col], SERVED.tx.unit)}</RecessedWell>
+        {row[SERVED.linkSpeed.col] != null && <RecessedWell>{text(row[SERVED.linkSpeed.col], SERVED.linkSpeed.unit)} link</RecessedWell>}
         {row.rx_percent != null && row.tx_percent != null && <RecessedWell>Utilization ↓ {text(row.rx_percent, '%')} ↑ {text(row.tx_percent, '%')}</RecessedWell>}
         {[{ label: 'Drops', route: drops }, { label: 'Errors', route: errors }].map(item => {
           const readings = seriesFor(apiData, item.route, id)
@@ -109,7 +110,7 @@ function InterfaceCard({ row, apiData, onRows, preferred }: { row: Row; apiData:
         })}
       </FactStrip>
       {samples.some(series => series.values.some(value => value != null))
-        ? <TrendChart title={label} envelope={{ rows: samples }} series="metric" unit="Mb/s" short />
+        ? <TrendChart title={label} envelope={{ rows: samples }} series="metric" unit={SERVED.rx.unit} short />
         : <RecessedWell tone="quiet">Throughput unavailable</RecessedWell>}
     </DataCard>
   </BalancedCardGridItem>
@@ -143,8 +144,8 @@ export function NetworkArea({ apiData, onHelp, onRows, rangeSeconds }: { apiData
     <PageHeader title={strings.areas.network.title} description={strings.areas.network.description} />
     <PageSection title="Traffic" onInfo={() => onHelp('network_interfaces')}>
       <FactStrip size="roomy" aria-label="Network summary">
-        <RecessedWell tone="frost"><ArrowDown size={16} aria-hidden="true" /> Received {text(inbound?.latest_value, 'Mb/s')}</RecessedWell>
-        <RecessedWell tone="violet"><ArrowUp size={16} aria-hidden="true" /> Sent {text(outbound?.latest_value, 'Mb/s')}</RecessedWell>
+        <RecessedWell tone="frost"><ArrowDown size={16} aria-hidden="true" /> Received {text(inbound?.latest_value, SERVED.rx.unit)}</RecessedWell>
+        <RecessedWell tone="violet"><ArrowUp size={16} aria-hidden="true" /> Sent {text(outbound?.latest_value, SERVED.tx.unit)}</RecessedWell>
         <RecessedWell><Network size={16} aria-hidden="true" /> TCP connections · {text(established?.latest_value)} (latest bucket average)</RecessedWell>
         <RecessedWell tone={active.length ? 'ok' : 'quiet'}>Active interfaces · {measured ? `${active.length}/${measured} measured` : 'Unavailable'}</RecessedWell>
         <RecessedWell tone={dropsSeen.some(value => value > 0) ? 'warning' : 'quiet'}>Interface drops · {dropsSeen.some(value => value > 0) ? 'Observed in range' : dropsSeen.length ? 'None observed in reporting interfaces' : 'Unavailable'}</RecessedWell>
@@ -156,7 +157,7 @@ export function NetworkArea({ apiData, onHelp, onRows, rangeSeconds }: { apiData
       </FactStrip>}
       <DataCard title="Aggregate throughput" chartSurface="transparent" density="compact"
         onOpen={() => onRows(history('Aggregate throughput', aggregate, 'network_interfaces'))}>
-        <TrendChart title="Aggregate throughput" envelope={{ rows: traffic }} series="metric" unit="Mb/s" short />
+        <TrendChart title="Aggregate throughput" envelope={{ rows: traffic }} series="metric" unit={SERVED.rx.unit} short />
       </DataCard>
     </PageSection>
     <PageSection title="Active interfaces">
