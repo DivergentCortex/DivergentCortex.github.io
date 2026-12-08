@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1531] - Telemetry showcase before captures from the replaced bundle
+### Telemetry showcase before captures from the replaced bundle
+
+`reports/screenshots/telemetry-served-units/` holds before captures of the Telemetry overview, CPU, network and GPU pages rendered from the replaced showcase bundle `index-BQQarvq5.js`, beside the captures of the current bundle. The temporary page that loaded the replaced bundle is archived.
+
 ## [2026.12.07.1530] - Telemetry served-units showcase captures and installed entry points
 ### Telemetry served-units showcase captures and installed entry points
 
