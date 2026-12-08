@@ -1,0 +1,29 @@
+/* Placement only: the panel's surfaces and controls are Foundation's. */
+.synapse-tour-layer > .synapse-timing-recorder {
+  position: fixed;
+  /* Bottom corner: step panels follow their targets along the top and right, and the tour controls are centred. */
+  inset-block-end: var(--cortex-space-md);
+  inset-inline-start: var(--cortex-space-md);
+  z-index: calc(var(--cortex-layer-tooltip) + 3);
+  inline-size: min(20rem, calc(100vw - var(--cortex-space-lg) * 2));
+  max-block-size: calc(100vh - 8rem);
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.synapse-timing-recorder__row,
+.synapse-timing-recorder__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cortex-space-xs);
+}
+
+/* A long recording scrolls in place, so the panel never grows over the controls the tour points at. */
+.synapse-timing-recorder__list {
+  display: grid;
+  gap: var(--cortex-space-xs);
+  max-block-size: 12rem;
+  overflow: auto;
+  list-style: none;
+}

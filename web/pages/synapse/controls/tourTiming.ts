@@ -16,6 +16,16 @@ export interface RecordedStep {
 
 export type RecordedSteps = Readonly<Record<string, RecordedStep | undefined>>
 
+/**
+ * One recorded action from the moment its clock started to the author's click. The click lands at the same
+ * moment in playback: the pointer rests for the last part of that span, no longer than the span itself.
+ */
+export function recordedAction(startedAt: number, clickedAt: number, rest: number): RecordedAction {
+  const span = clickedAt - startedAt
+  const pointer = Math.min(span, rest)
+  return { wait_ms: Math.round(span - pointer), pointer_ms: Math.round(pointer) }
+}
+
 /** The identity a step keeps in the timing profile, whatever its place in the story. */
 export function stepKey(selector: string, title: string): string {
   return `${selector}|${title}`

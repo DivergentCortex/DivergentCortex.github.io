@@ -1,9 +1,15 @@
 import walkthrough from '../config/walkthrough.json'
 import timing from '../config/walkthrough-timing.json'
-import { actionTiming, characterPace, type RecordedAction, type RecordedSteps } from './tourTiming'
+import { actionTiming, characterPace, type RecordedAction, type RecordedStep, type RecordedSteps } from './tourTiming'
+import { currentStep } from './tourTimingStore'
 
 const { pacing } = walkthrough
-const recorded = timing.steps as RecordedSteps
+export const shippedSteps = timing.steps as RecordedSteps
+
+/** This browser's recording of a step when it has one, otherwise the shipped profile's. */
+function stepRecording(step: string): RecordedStep | undefined {
+  return currentStep(step) ?? shippedSteps[step]
+}
 
 /** How long a newly entered page or modal stays completely unobstructed before the overlay animates in. */
 export function previewMilliseconds(speed: number): number {
@@ -38,12 +44,12 @@ export function pointerMilliseconds(speed: number): number {
 
 /** How long one character of a step's words takes: the step's recorded typing when it has one. */
 export function stepTypingPace(step: string, copy: { text: string; changed: boolean }, speed: number): number {
-  return characterPace(recorded[step], copy, speed, typingPace(speed))
+  return characterPace(stepRecording(step), copy, speed, typingPace(speed))
 }
 
 /** A step's recorded actions in the order the tour performs them; empty when the step has no recording. */
 export function recordedActions(step: string | undefined): readonly RecordedAction[] {
-  return (step && recorded[step]?.actions) || []
+  return (step && stepRecording(step)?.actions) || []
 }
 
 /**

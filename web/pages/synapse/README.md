@@ -53,7 +53,24 @@ The showcase walkthrough autoplays at a pace computed from each step's word coun
 
 Autoplay consumes one `actions` entry each time it performs an action, in order; an action the visitor performs while the tour is paused does not consume one. A step with `typing_ms` but no `actions` types at the recorded pace, while autoplay's wait remains the formula's: typing time plus reading dwell, or the retry interval once the words have been read.
 
-All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins recorded durations scaled by speed and the formula fallback in `actionTiming` and `characterPace`, and a distinct key for every walkthrough step (`node web/pages/synapse/tests/tourTiming.test.mjs`, run from the repository root).
+All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins recorded durations scaled by speed and the formula fallback in `actionTiming` and `characterPace`, how a recorded click splits into wait and pointer rest, and a distinct key for every walkthrough step (`node web/pages/synapse/tests/tourTiming.test.mjs`, run from the repository root).
+
+### Recording timings
+
+Open the showcase on this machine with `?tour&author`, for example `http://127.0.0.1:8000/synapse/?tour&author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
+
+Start the walkthrough by hand, press **Start recording**, then drive the tour with its own controls. Each click on the page ends one action of the step on screen, timed from the words appearing or from the click before. Back, Exit, the playback controls and the recorder's own buttons are not recorded.
+
+| Control | What it does |
+|---|---|
+| Pause recording, Resume recording | Stops and restarts the clock. |
+| Stop recording | Ends the session and keeps what was recorded. |
+| A step name in the list, or Back | Returns to that step. Acting there again replaces that step alone. The list can return to steps recorded since the page loaded. |
+| Save recording | Keeps the timings in this browser. Playback on this machine reads them ahead of the shipped profile. |
+| Preview | Restarts the walkthrough in autoplay on the current timings, at the speed set in the tour controls. |
+| Export timings | Downloads `walkthrough-timing.json`: the shipped profile with this browser's steps over it. |
+
+To ship an export, replace `web/pages/synapse/config/walkthrough-timing.json` with the downloaded file and build the showcase. The recorder records action timings, not `typing_ms`.
 
 ## Live routes
 

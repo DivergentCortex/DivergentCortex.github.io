@@ -43,6 +43,9 @@ import { WalkthroughCallout } from './controls/WalkthroughCallout'
 import type { TourCue } from './controls/tourTypes'
 import { useTourAutoplay } from './controls/useTourAutoplay'
 import { stepKey } from './controls/tourTiming'
+import { authoringRequested } from './controls/tourTimingStore'
+import { useTimingRecorder } from './controls/useTimingRecorder'
+import { TimingRecorderPanel } from './controls/TimingRecorderPanel'
 import { useReplayClock } from './controls/useReplayClock'
 import { useStoryReplay } from './controls/useStoryReplay'
 import { TOUR_STEP_COUNT, tourStepNumber } from './controls/tourOutline'
@@ -106,6 +109,8 @@ export function SynapseWorkspace() {
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
   const [tourSkipToken, setTourSkipToken] = useState(0)
   const [restoredOverview, setRestoredOverview] = useState(0)
+  // A preview replays from the opening state, so it remounts Threads to close the messages left open.
+  const [previewRun, setPreviewRun] = useState(0)
   const [profileReading, setProfileReading] = useState(0)
   /** The step of the Fleet segment the tour is in; null while a story beat is showing. */
   const [orientation, setOrientation] = useState<number | null>(null)
@@ -180,11 +185,14 @@ export function SynapseWorkspace() {
     : 'plexus:all'
   const [tourCopyText, setTourCopyText] = useState<string | null>(null)
   const pausePlayback = useCallback(() => setPlaying(false), [])
+  const activeStep = activeCue ? stepKey(activeCue.selector, activeCue.title) : undefined
   const pointerTarget = useTourAutoplay({
     enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
-    orientation, selector: activeCue?.selector, step: activeCue ? stepKey(activeCue.selector, activeCue.title) : undefined,
+    orientation, selector: activeCue?.selector, step: activeStep,
     project: 'threat-analysis', revising, onPause: pausePlayback,
   })
+  const [authoring] = useState(() => Boolean(import.meta.env.VITE_SHOWCASE) && authoringRequested())
+  const recorder = useTimingRecorder({ step: activeStep, copy: tourCopyText, stop: tourHistory.index })
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8
   const replayableStop = activeCue && (orientation === null || orientation < 5)
@@ -364,7 +372,7 @@ export function SynapseWorkspace() {
           {projectRead.error && <UnservedNotice>{projectRead.error}</UnservedNotice>}
           {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">Synapse returned no projects with active agents.</p>}
         </header>
-        {view === 'stream' ? <ThreadsPanel title="Threads" label="Threads" view={shown} pending={threadsPending} error={threadsError} selection={threads}
+        {view === 'stream' ? <ThreadsPanel key={previewRun} title="Threads" label="Threads" view={shown} pending={threadsPending} error={threadsError} selection={threads}
           page={threadPage} onPage={setThreadPage} showSystemMessages={showSystemMessages} onToggleSystemMessages={toggleSystemMessages}
           openFleet={() => openPage('fleet')} onCompose={opener => dialog.compose(project_path, opener)} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} showSystemMessages={showSystemMessages}
           onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'all' }, agent)} />}
@@ -422,7 +430,10 @@ export function SynapseWorkspace() {
         onNext={revising ? (taskVerified ? advanceStory : undefined) : storyCue ? nextStory : canAdvanceOrientation ? nextOrientation : undefined}
         nextLabel={storyCue ? (lastStory ? walkthrough.labels.finish : walkthrough.labels.next_story) : undefined}
         requireExpanded={Boolean(storyCue) && (!storyCue?.page || storyCue.act === true)}
-        finished={lastStory} onExit={exitTour} />}
+        finished={lastStory} onExit={exitTour}
+        recorder={authoring && <TimingRecorderPanel recorder={recorder} title={activeCue.title}
+          step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}
+          onChoose={restoreStop} onPreview={() => { setPreviewRun(run => run + 1); startTour(true) }} />} />}
     </SiteShell>
   )
 }

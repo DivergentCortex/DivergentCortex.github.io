@@ -26,7 +26,7 @@ export function TourTransport({ edge, step, total, playing, speed, onBack, advan
     <div className="synapse-tour-transport" data-edge={edge} role="toolbar" aria-label="Tour controls">
       <progress className="synapse-tour-transport__progress" max={total} value={step} aria-label={`Tour progress, step ${step} of ${total}`} />
       <div className="synapse-tour-transport__row">
-        <Button variant="secondary" size="small" disabled={!onBack} onClick={onBack}>Back</Button>
+        <Button variant="secondary" size="small" data-tour-not-action disabled={!onBack} onClick={onBack}>Back</Button>
         <Button variant="primary" size="small" data-tour-playback-control aria-pressed={playing} onClick={onPlayback}>{playing ? 'Pause' : 'Play'}</Button>
         <Button variant="secondary" size="small" disabled={!advance.ready} onClick={advance.onClick}>{advance.label}</Button>
         <span className="synapse-tour-transport__speed" data-tour-playback-control>
@@ -34,7 +34,7 @@ export function TourTransport({ edge, step, total, playing, speed, onBack, advan
           <output aria-label="Playback speed">{speed}×</output>
           <Button variant="quiet" size="small" disabled={speed >= FASTEST} onClick={() => onSpeed(speed + SPEED_STEP)}>Faster</Button>
         </span>
-        <Button variant="quiet" size="small" onClick={onExit}>{exitLabel}</Button>
+        <Button variant="quiet" size="small" data-tour-not-action onClick={onExit}>{exitLabel}</Button>
       </div>
     </div>
   )

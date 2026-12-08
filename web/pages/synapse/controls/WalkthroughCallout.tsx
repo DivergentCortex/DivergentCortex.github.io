@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Card } from '@/core/components/Surface'
 import { RecessedWell } from '@/core/components/RecessedWell'
@@ -54,11 +54,13 @@ interface WalkthroughCalloutProps {
   pointerTarget: HTMLElement | null
   onCopy: (copy: string | null) => void
   onExit: () => void
+  /** The timing recorder panel, present only while the tour is being authored on this machine. */
+  recorder?: ReactNode
 }
 
 export function WalkthroughCallout({
   cue, viewKey, skipToken, step, total, onNext, onBack, onForward, nextLabel = 'Next', requireExpanded = false, finished, inDialog = false,
-  playing, playbackSpeed, onPlayback, onSpeedChange, terminalExample, pointerTarget, onCopy, onExit,
+  playing, playbackSpeed, onPlayback, onSpeedChange, terminalExample, pointerTarget, onCopy, onExit, recorder,
 }: WalkthroughCalloutProps) {
   const id = useId()
   const [panel, setPanel] = useState<HTMLDivElement | null>(null)
@@ -143,6 +145,7 @@ export function WalkthroughCallout({
           {example && terminalSide && <TourTerminal example={example} side={terminalSide} />}
         </div>
       )}
+      {recorder}
       <TourTransport edge={edge} step={step} total={total} playing={playing} speed={playbackSpeed} onBack={handleBack} advance={advance}
         onPlayback={onPlayback} onSpeed={onSpeedChange} exitLabel={finished && ready ? 'Finish tour' : 'Exit tour'} onExit={onExit} />
     </div>,

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
-import { actionTiming, characterPace, stepKey } from '../controls/tourTiming.ts'
+import { actionTiming, characterPace, recordedAction, stepKey } from '../controls/tourTiming.ts'
 
 const formula = { wait: 9000, pointer: 800 }
 const introduction = { text: 'x'.repeat(100), changed: false }
@@ -15,6 +15,11 @@ test('a recorded step plays its recorded durations divided by speed, and anythin
   assert.deepEqual(actionTiming(undefined, 2, formula), formula)
   assert.equal(characterPace(undefined, introduction, 2, 6), 6)
   assert.equal(characterPace(recorded, { ...introduction, changed: true }, 2, 6), 6)
+})
+
+test('a recorded click replays at the same moment: its wait and pointer rest add back to the time it took', () => {
+  assert.deepEqual(recordedAction(1000, 6000.4, 800), { wait_ms: 4200, pointer_ms: 800 })
+  assert.deepEqual(recordedAction(1000, 1300, 800), { wait_ms: 0, pointer_ms: 300 })
 })
 
 test('every walkthrough step has its own timing profile key', () => {

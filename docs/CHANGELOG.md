@@ -1,5 +1,50 @@
 # Changelog
 
+## [2026.12.07.1511] - Walkthrough timing preview replays from closed messages
+### Walkthrough timing preview replays from closed messages
+
+Preview in the Record Timing panel remounts Threads before it starts autoplay, so a message opened while recording is closed again and every recorded action of its step plays. `web/pages/synapse/SynapseWorkspace.tsx`.
+
+## [2026.12.07.1510] - Timing recorder buttons sit at the foot of a narrower panel
+Timing recorder buttons sit at the foot of a narrower panel
+
+The panel is anchored at the bottom of the screen, so buttons placed last stay where they are while the list of recorded steps grows. The narrower panel clears the first step panel.
+
+## [2026.12.07.1509] - Timing recorder panel sits in the bottom corner clear of the step panels
+Timing recorder panel sits in the bottom corner clear of the step panels
+
+At the top right the recorder covered step panels that point at controls on the right edge.
+
+## [2026.12.07.1508] - Timing recorder panel holds its buttons in place and keeps a short height
+Timing recorder panel holds its buttons in place and keeps a short height
+
+The clock and file buttons sit directly under the panel title, so they do not move when the reading grows, and a long list of recorded steps scrolls inside the panel.
+
+## [2026.12.07.1507] - Timing recorder keeps its clock button in place across start, pause and resume
+Timing recorder keeps its clock button in place across start, pause and resume
+
+Pressing Start recording over an open view closed the view and ended the tour, because the pressed button left the page before the dialog checked where the click came from. One button now serves start, pause and resume, and Stop recording is disabled while idle instead of hidden.
+
+## [2026.12.07.1506] - Timing recorder list shows readings only for steps that hold recorded actions
+Timing recorder list shows readings only for steps that hold recorded actions
+
+A saved step carrying only a typing time lists its name without an empty reading.
+
+## [2026.12.07.1505] - Document walkthrough timing recording and pin how a recorded click splits
+Document walkthrough timing recording and pin how a recorded click splits
+
+The Synapse page guide says how to open the recorder, what each control does and where an exported profile goes. The project index lists the three recorder files, and the timing test covers the wait and pointer split of a recorded click.
+
+## [2026.12.07.1504] - Walkthrough Record Timing mode: recorder panel and wiring, local authoring only
+Walkthrough Record Timing mode: recorder panel and wiring, local authoring only
+
+Adding `?author` to the showcase walkthrough address on a local host shows a recorder panel built from Foundation Card, RecessedWell and Button. It records how long each step stays up while the author drives the tour, re-records a single step on return, pauses, saves to this browser, previews through autoplay and exports the timing profile. Without the switch the walkthrough renders as before.
+
+## [2026.12.07.1503] - Walkthrough timing recorder foundations: browser store, playback override and recorder hook
+Walkthrough timing recorder foundations: browser store, playback override and recorder hook
+
+The Synapse walkthrough gains the pieces a local timing recorder needs: a browser-only store for recorded step timings, playback that reads a recording from this browser ahead of the shipped profile, a hook that times each tour action as the operator performs it, and the recorder panel placement.
+
 ## [2026.12.07.1502] - Document the walkthrough timing profile and correct the tour story count
 Document the walkthrough timing profile and correct the tour story count
 
