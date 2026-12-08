@@ -20,6 +20,7 @@ The checkout contains a root HTML portal and React and TypeScript page sources u
 - **Synapse** is designed and built first in this checkout using React, TypeScript, Vite and shared Foundation. In the showcase build `foundation/frontend/src/core/runtime/showcaseTransport.ts` answers its reads from the route files in `web/pages/synapse/config/data/post_api/`; the [area guide](../web/pages/synapse/config/README.md) lists them. The same page code goes to Visage, where it consumes the corresponding `/api/synapse` views. Visual and interaction parity with the reference mockups is not established. Fleet looks a roster response up by its request key and renders the supplied groups without filtering rows or mapping activities; a key with no response shows an unavailable state.
 - **MyelinDrite** in the showcase build reads the Synapse demo roster and project registry, provider, model, effort, mode and instruction examples from `web/pages/myelindrite/config/data/example/launcher.json`, and session history from `config/data/post_api/sessions.json`. Launch produces a browser-local receipt; no agent process starts.
 - **Axon Operations** is a React page, `web/pages/axon/AxonWorkspace.tsx`, registered by `registration.ts` and built into the showcase entry `axon/index.html`. It reads `web/pages/axon/config/operations.json`, whose `status` is `example`: the 81 operations, counts and details are labeled "Example data" on the page. The All, Applied and Refused filter narrows the Operation journal. When the selected filter holds no records (Refused holds none), the journal shows `strings.empty`, "Axon data coming soon.", in a sodium `RecessedWell` with `role="status"`. The Axon statistics are built in Visage first and migrate here afterward. No `web/pages/axon/mockup/` directory exists in this checkout.
+- **Telemetry** in the showcase build reads one capture, `web/pages/telemetry/config/data/post_api/showcase.json`. Outside it, the same page polls Netdata and the site API; see [Telemetry](#telemetry).
 
 Synapse's `web/pages/synapse/` holds the page composition (`SynapseWorkspace.tsx`, `SynapseSummary.tsx`) and the `boards/`, `tasks/`, `threads/`, `popouts/`, `controls/` and `data/` folders beside `config/`. The Tasks surface is mapped in the [index](INDEX.md#synapse-tasks-surface): its list reader returns the supplied response for a request or none, and its task actions change page state for the session only.
 
@@ -77,6 +78,43 @@ The Library is an area of the same bundle, listed in `web/config/site.json` (`ar
 - Local builds write `library/`, `sitemap.xml` and `robots.txt` at the repository root. Git ignores them; the other installed entry pages are tracked.
 
 The page calls no endpoint. The diagram states its own limit: conceptual responsibilities, not a literal service dependency diagram.
+
+## Telemetry
+
+`web/pages/telemetry/TelemetryWorkspace.tsx` draws seven areas (`areas/`), selected by `?area=`. `data/useTelemetryData.ts` picks one of two readers at build time on `VITE_SHOWCASE`. Files and callers are in the [index](INDEX.md#telemetry-code).
+
+**Showcase build.** `data/useShowcaseTelemetryData.ts` fetches the capture once and does not poll. The area loader shows until that fetch has settled. A route the capture does not hold, or every route when the fetch fails, shows an unavailable reading.
+
+**Live build.** The reads are:
+
+| Read | Source | Refresh |
+| --- | --- | --- |
+| Chart inventory, `/upstream/telemetry/api/v1/charts` | Netdata | 5 minutes |
+| Latest readings and the process table | Netdata | 5 s |
+| History series (more than one point) | Netdata | 5 s at the 15 minute range, 30 s at longer ranges; the history clock stops while the tab is hidden |
+| `/api/telemetry/routing` (Network) | `web/api/endpoints/telemetry/routing.py` | 30 s |
+| `/api/synapse/operator/network-sockets` (Network diagnostics, while open) | Site API, operator session | 5 s |
+| `/api/synapse/operator/zeek-bandwidth` (External and LAN bandwidth) | Site API, operator session | 30 s |
+
+The Vite configuration `web/vite.config.ts` proxies the Netdata reads to `netdata_url` in `web/config/site.json`: GET and HEAD only, with cookie and authorization headers removed. `data/netdata.ts` names the charts of one workstation (NVIDIA GPU 0, the `enp5s0` interface and its sensor chips); `data/netdataInventory.ts` replaces some of them, and adds routes, from the served inventory. A route with no definition reads "No live provider supplies this Telemetry view."
+
+**A refresh keeps what is drawn.** TanStack Query returns a read that has never succeeded to pending, with its error cleared, each time it refetches. The page therefore gates on `isFetched`:
+
+- The area loader and the two operator cards show a loader only before a read's first result.
+- `data/useHeldFailures.ts` keeps the last failure message of such a read until it settles again. The Netdata reads and both operator cards use it, and each logs its failure.
+- When an inventory refresh adds an unfetched path to a route, the route keeps its last result until the path settles. The held result is keyed on the visitor's choices (range, GPU, sensor set, and the processor for idle-state history), so choosing another range loads afresh.
+- Choosing another processor reloads the idle-state card alone. The CPU area stays drawn.
+
+A route is unavailable only when all of its paths failed. With some failed, it draws what the others returned, under a page notice that some readings are unavailable.
+
+Known limits, read from source:
+
+- A route that had no definition before the inventory arrived holds no earlier result, so the inventory adding it can return the drawn area to the loader.
+- Reopening Network diagnostics or a bandwidth card while its never-successful read is refetching shows neither a loader nor the failure until the read settles.
+- The idle-state detail dialog says it has no live samples while that history is still loading.
+- The live adapter computes in the page: unit scaling, RAM used and percent, AMD VRAM total, link utilization, the process ranking, interface order and some labels. This is a gap against the rule that calculations belong to SQL views or the served source.
+
+The local and public demonstrations are showcase builds. This checkout serves no live-branch demo, so the live behavior above rests on source and a passing build, not on a rendered page.
 
 ## Foundation layout
 

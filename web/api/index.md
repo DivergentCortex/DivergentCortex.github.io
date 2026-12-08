@@ -243,6 +243,10 @@ The website suite starts two independent copies consuming one Foundation. It che
 
 `GET /api/synapse/operator/network-sockets` requires the existing Visage operator session and accepts no parameters. The API reads `ss -H -a -t -u -n -p -O` in its own network namespace. It groups peer-connected TCP and UDP sockets by the process names visible to the service and includes loopback. Each application has a `connection_count` and a `sockets` list with `pid`, `local`, `remote`, `protocol` and `state`. A socket shared by two PIDs appears under each owner, and counts once per application. `unattributed` counts eligible sockets with no visible owner. The response is a private, uncached snapshot. It supplies ownership and endpoints. Netdata remains the source for throughput and historical charts.
 
+## Host preferred routes
+
+`GET /api/telemetry/routing` (`endpoints/telemetry/routing.py`) takes no parameters, and its handler declares no operator session check. It asks `ip route get` for one public IPv4 and one public IPv6 address and returns `ipv4_interface` and `ipv6_interface`, each null when the lookup fails or `ip` is not installed.
+
 ## Zeek bandwidth by destination
 
 `GET /api/synapse/operator/zeek-bandwidth` requires the existing operator session. It accepts `scope=external|lan` and `seconds=900|3600|21600|86400`. It reads the managed Zeek capture manifest and `conn.log` files, including rotated gzip logs. The response includes upload and download bytes for completed flows wholly contained in the requested window, up to ten destinations, and the number of classified flows omitted at the boundaries. `rate_series` uses only periodic open-flow counter deltas from `conn-snapshots.log` across the latest five minutes. Endpoints and bytes are never logged by this API. The response is private and uncached.

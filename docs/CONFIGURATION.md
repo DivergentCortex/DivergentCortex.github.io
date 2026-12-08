@@ -12,6 +12,8 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 | Palimpsest | `web/pages/palimpsest/config/` | Panel help, page text, the captured date range and the fixture builder. |
 | Palimpsest fixtures | `web/pages/palimpsest/config/data/post_api/` | Projected response bodies read by `web/pages/palimpsest/data/showcase.ts`. |
 | Axon | `web/pages/axon/config/operations.json` | Example operations, counts and page strings. |
+| Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `data/post_api/showcase.json`. |
+| Telemetry live source | [`web/config/site.json`](../web/config/site.json) | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 ## Synapse response files
 

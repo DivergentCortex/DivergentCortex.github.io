@@ -172,6 +172,46 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 | `telemetry` | Overview, CPU, GPU, thermals, network, processes and model lab boards (`areas/`), selected by `?area=`. The showcase reads `config/data/post_api/showcase.json` and shows a fixed 15 minute snapshot. | `registerTelemetry` (`registration.ts`), `TelemetryWorkspace.tsx` |
 | `library` | Engineering articles; see [Library](#library). | `registerLibrary` (`registration.tsx`), `LibraryPage.tsx` |
 
+## Telemetry code
+
+Paths are under `web/pages/telemetry/`. [Architecture](ARCHITECTURE.md#telemetry) describes the two data branches and the refresh behavior.
+
+| File | What it does | Entry point | Callers |
+| --- | --- | --- | --- |
+| `registration.ts` | Area registration and its one route. | `registerTelemetry` | `web/area_registry.ts` |
+| `TelemetryWorkspace.tsx` | Shell, area and range selection, area loader, failure notice and dialogs. | `TelemetryWorkspace` | `registration.ts` |
+| `TelemetrySummary.tsx` | GPU temperature and VRAM table on `/overview/`. | `TelemetrySummary` | `registration.ts` |
+| `pages.ts` | Sidebar entry per area. | `telemetryPages` | `TelemetryWorkspace.tsx` |
+| `areas/OverviewArea.tsx` | CPU, VRAM, RAM, disk and network history cards. | `OverviewArea` | `TelemetryWorkspace.tsx` |
+| `areas/CpuArea.tsx` | Utilization, per-core bars, load, scheduler and idle states. | `CpuArea` | `TelemetryWorkspace.tsx` |
+| `areas/GpuArea.tsx` | Engine, thermal, power and VRAM history; a reduced set for AMD. | `GpuArea` | `TelemetryWorkspace.tsx` |
+| `areas/ThermalsArea.tsx` | Sensors, voltages, fans and fan history. | `ThermalsArea` | `TelemetryWorkspace.tsx` |
+| `areas/NetworkArea.tsx` | Traffic and interface cards; outside the showcase, preferred routes, bandwidth by scope and diagnostics. | `NetworkArea` | `TelemetryWorkspace.tsx` |
+| `areas/ProcessesArea.tsx` | Top processes by CPU and RAM. | `ProcessesArea` | `TelemetryWorkspace.tsx` |
+| `areas/LabArea.tsx` | Model runtimes, llama-server and on-disk models. | `LabArea` | `TelemetryWorkspace.tsx` |
+| `controls/HeaderReadouts.tsx` | Machine readings above every area except Network. | `HeaderReadouts` | `TelemetryWorkspace.tsx` |
+| `controls/OverviewReadouts.tsx` | A shorter readings strip. Not rendered by the page. | `OverviewReadouts` | No importer |
+| `controls/HistoryCard.tsx` | One history chart card with its detail or destination action. | `HistoryCard` | Overview, CPU and GPU areas |
+| `controls/TrendChart.tsx` | Time series lines; a loader without a result, unavailable without samples. | `TrendChart` | `HistoryCard`, Network and Thermals areas, `ZeekBandwidth`, `RowsDialog` |
+| `controls/BarsChart.tsx` | Ranked or per-item bars. | `BarsChart` | CPU and Processes areas, `RowsDialog` |
+| `controls/NetworkApplications.tsx` | Open sockets by application, with a per-application dialog. | `NetworkApplications` | `NetworkArea` |
+| `controls/ZeekBandwidth.tsx` | Bandwidth by destination and sampled open flows. | `ZeekBandwidth` | `NetworkArea` |
+| `popouts/HelpDialog.tsx` | Card help from `help.config.json` in the Foundation source dialog. | `HelpDialog` | `TelemetryWorkspace.tsx` |
+| `popouts/RowsDialog.tsx`, `RowsDialog.css` | A card's expanded history, figures and tables. | `RowsDialog`, `servedTable` | `TelemetryWorkspace.tsx`; `LabArea` uses `servedTable` |
+| `data/useTelemetryData.ts` | Chooses the reader; the live reader polls Netdata and holds results through a refresh. | `useTelemetryData` | `TelemetryWorkspace.tsx`, `TelemetrySummary.tsx` |
+| `data/useShowcaseTelemetryData.ts` | Reads the showcase capture. | `useShowcaseTelemetryData` | `useTelemetryData.ts` |
+| `data/useHeldFailures.ts` | Keeps a polled read's last failure while it refetches; the second hook also logs it. | `useHeldFailures`, `useLoggedFailure` | `useTelemetryData.ts`; `NetworkApplications` and `ZeekBandwidth` use `useLoggedFailure` |
+| `data/netdata.ts` | Static route definitions and Netdata response adapter. | `NETDATA_ROUTES`, `telemetryEnvelope` | `useTelemetryData.ts`, `netdataInventory.ts`; types in `HelpDialog` |
+| `data/netdataInventory.ts` | Route and device definitions from the chart inventory. | `telemetryRoutes`, `gpuDevices`, `networkDevices` | `useTelemetryData.ts` |
+| `data/netdataProcesses.ts` | Top ten rows from Netdata's process table. | `rankedProcesses` | `netdata.ts` |
+| `data/routes.ts` | Route names and the routes each area reads. | `ROUTES`, `AREA_ROUTES`, `HEADER_ROUTES` | `TelemetryWorkspace.tsx`; types in the data files and `HelpDialog` |
+| `data/served.ts` | Row access and value formatting. | `rowsOf`, `firstRow`, `text`, `stateOf` | Areas, controls, dialogs, summary |
+| `data/types.ts` | Envelope, row and dialog types. | Types | The files above |
+| `format/labels.ts` | Screen labels for served names. | `fieldLabel` | CPU, Network and Lab areas, `TrendChart`, `RowsDialog` |
+| `charts/chartTokens.ts` | Chart colors from Foundation tokens. | `chartTokens`, `paletteColor`, `stateColor`, `fade` | `TrendChart`, `BarsChart` |
+
+The site API side is `web/api/endpoints/telemetry/routing.py` (`GET /api/telemetry/routing`); the socket and Zeek routes are in [the API index](../web/api/index.md#host-socket-inventory).
+
 ## Area configuration
 
 - Telemetry (`web/pages/telemetry/config/`): `help.config.json`, `page-text.json` and the `data/post_api/showcase.json` capture.

@@ -1,5 +1,30 @@
 # Changelog
 
+## [2026.12.07.1519] - Document the Telemetry live branch and its refresh behavior
+Document the Telemetry live branch and its refresh behavior
+
+ARCHITECTURE.md gains a Telemetry section: the showcase and live readers, each live read and its refresh interval, what a refresh keeps drawn, and the limits read from source, including one exception to 2026.12.07.1514: a route with no definition before the inventory arrived can return a drawn area to the loader. INDEX.md maps every Telemetry page file with its entry point and callers, CONFIGURATION.md lists the Telemetry configuration and Netdata source, and web/api/index.md records GET /api/telemetry/routing. Release slot for the Telemetry refresh change in cortex-ui.
+
+## [2026.12.07.1518] - Test: a stored timing profile is accepted only in the profile shape
+Test: a stored timing profile is accepted only in the profile shape
+
+Covers the shape check the recorder applies to the saved recording.
+
+## [2026.12.07.1517] - Synapse walkthrough autoplay plays a step's latest recording
+Synapse walkthrough autoplay plays a step's latest recording
+
+A step recorded again plays from the new recording without a restart.
+
+## [2026.12.07.1516] - Synapse walkthrough recorder: documented in DESIGN.md and the page README
+Synapse walkthrough recorder: documented in DESIGN.md and the page README
+
+DESIGN.md records the authoring-only recorder panel. The README states what is recorded, how a return reopens a step and what Discard recording does. Autoplay takes a step's recorded actions afresh in each replay run.
+
+## [2026.12.07.1515] - Synapse walkthrough recorder: returns reopen a step, Preview uses the new timing, recorder operations are logged
+Synapse walkthrough recorder: returns reopen a step, Preview uses the new timing, recorder operations are logged
+
+For an author, Back, Forward and the recorded list now reopen a step as it first appeared and start its take over. Preview replays the latest recording, also from step 1 and a second time. Only clicks on enabled controls are recorded, the elapsed reading covers the whole step, and leaving the tour ends the session. The panel marks the step being recorded, reports what the browser refused and can discard the recording. A stored profile is shape-checked, and load, save, discard, export, start and stop are logged.
+
 ## [2026.12.07.1514] - Telemetry processor labels come from Netdata; refresh holds follow the visitor's choices
 ### Telemetry processor labels come from Netdata; refresh holds follow the visitor's choices
 
