@@ -9,7 +9,7 @@ Fixes #
 ## Verification
 
 - [ ] `npm --prefix foundation/frontend run lint` passes
-- [ ] `sha256sum --check --strict .github/pages-public.sha256` passes
-- [ ] `python3 ops/audit-pages-candidate.py pages-release` passes
+- [ ] `./ops/build-pages.sh` builds and audits the public website
+- [ ] Changes are in source files, not generated deployment output
 - [ ] No secrets, personal paths, or private operational data introduced
 - [ ] Documentation updated where applicable

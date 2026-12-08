@@ -1,7 +1,9 @@
 # Default repository owner
 * @kizer88
 
-# Security, workflows, and release manifest
+# Security and public deployment
 /.github/ @kizer88
 /SECURITY.md @kizer88
-/pages-release/ @kizer88
+/ops/build-pages.sh @kizer88
+/ops/scrub-pages.py @kizer88
+/ops/audit-pages.py @kizer88
