@@ -6,7 +6,6 @@ import '@/core/components/Lanes.css'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { OverviewModal } from '@/core/components/OverviewModal'
-import { Dialog } from '@/core/components/Dialog'
 import { Button } from '@/core/components/Button'
 import { ErrorBoundary } from '@/core/components/ErrorBoundary'
 import { RadioGroup } from '@/core/components/FormControls'
@@ -103,18 +102,7 @@ export function SynapseWorkspace() {
     return page ? [{ page }] : []
   })
   const modal = overview.at(-1)?.page ?? null
-  const [tourIntroOpen, setTourIntroOpen] = useState(() => {
-    if (!import.meta.env.VITE_SHOWCASE) return false
-    if (tourRequested) return true
-    try { return sessionStorage.getItem('synapse.tour.offered') !== '1' }
-    catch { return true }
-  })
-  useEffect(() => {
-    if (!tourIntroOpen) return
-    try { sessionStorage.setItem('synapse.tour.offered', '1') }
-    catch (error) { logError(error, { source: 'Synapse walkthrough invitation' }) }
-  }, [tourIntroOpen])
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(tourRequested)
   const [playbackSpeed, setPlaybackSpeed] = useState(1)
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
   const [tourSkipToken, setTourSkipToken] = useState(0)
@@ -126,7 +114,7 @@ export function SynapseWorkspace() {
   /** The step of the Fleet segment the tour is in; null while a story beat is showing. */
   const [orientation, setOrientation] = useState<number | null>(null)
   /** The story beat the tour is showing; during the Fleet segment, the beat that segment follows. */
-  const [storyStop, setStoryStop] = useState<number | null>(null)
+  const [storyStop, setStoryStop] = useState<number | null>(tourRequested ? 0 : null)
   const [taskVerified, setTaskVerified] = useState(false)
   const storyBeat = storyStop === null ? null : walkthrough.stories[storyStop] as TourCue
   const beatTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail', {
@@ -134,7 +122,7 @@ export function SynapseWorkspace() {
   }, orientation === null && storyBeat?.task !== undefined)
   // The story replays on the page's clock until the guided tour takes over; the clock does not restart.
   const touring = orientation !== null || storyStop !== null
-  const [clockStopped, setClockStopped] = useState(false)
+  const [clockStopped, setClockStopped] = useState(tourRequested)
   const [clockPaused, setClockPaused] = useState(false)
   useEffect(() => { if (touring) setClockStopped(true) }, [touring])
   useReplayClock(!clockStopped, clockPaused)
@@ -142,7 +130,7 @@ export function SynapseWorkspace() {
   function startTour(autoplay = false) {
     setPlaying(autoplay)
     setClockPaused(false)
-    setTourIntroOpen(false)
+    setOpeningRun(run => run + 1)
     setTourHistory({ stops: [], index: -1 })
     setProfileReading(0)
     setOrientation(null)
@@ -165,11 +153,11 @@ export function SynapseWorkspace() {
     setTaskVerified(false)
   }
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
-  const [project_path, setScopePath] = useState<string | null>(null)
+  const [project_path, setScopePath] = useState<string | null>(() => tourRequested ? storyProject(0) : null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [threadFilter, setThreadFilter] = useState<ThreadFilter>('all')
   const [threadPage, setThreadPage] = useState(1)
-  const [showSystemMessages, setShowSystemMessages] = useState(false)
+  const [showSystemMessages, setShowSystemMessages] = useState(tourRequested)
   const toggleSystemMessages = () => setShowSystemMessages(show => !show)
   const projectRead = useActiveProjects()
   const servedProjects = projectRead.rows
@@ -367,7 +355,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && <Action onClick={() => { if (touring) exitTour(); setTourIntroOpen(true) }}>Guided tour</Action>}
+    {import.meta.env.VITE_SHOWCASE && <Action onClick={() => startTour(true)}>Guided tour</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     {import.meta.env.VITE_SHOWCASE
@@ -430,18 +418,6 @@ export function SynapseWorkspace() {
             </ErrorBoundary>
           </div>
         ))}</>} />}
-      {import.meta.env.VITE_SHOWCASE && <Dialog open={tourIntroOpen} onClose={() => setTourIntroOpen(false)}
-        title={walkthrough.intro.title} description={walkthrough.intro.description} className="synapse-walkthrough-intro" focusPanel>
-        <p>{walkthrough.intro.guidance}</p>
-        <ul className="synapse-walkthrough-intro__topics" aria-label="What the tour covers">
-          {walkthrough.intro.topics.map(topic => <li key={topic}>{topic}</li>)}
-        </ul>
-        <div className="synapse-walkthrough-intro__actions">
-          <Button variant="primary" onClick={() => startTour(true)}>{walkthrough.intro.start_label}</Button>
-          <Button variant="secondary" onClick={() => startTour()}>{walkthrough.intro.manual_label}</Button>
-          <Button variant="quiet" onClick={() => setTourIntroOpen(false)}>{walkthrough.intro.exit_label}</Button>
-        </div>
-      </Dialog>}
       {activeCue && !dialog.request?.open && <WalkthroughCallout cue={activeCue}
         viewKey={tourViewKey} skipToken={tourSkipToken}
         inDialog={modal !== null}
@@ -458,7 +434,7 @@ export function SynapseWorkspace() {
         finished={lastStory} onExit={exitTour}
         recorder={authoring && <TimingRecorderPanel recorder={recorder} title={activeCue.title}
           step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}
-          onChoose={returnToStop} onPreview={() => { setOpeningRun(run => run + 1); startTour(true) }} />} />}
+          onChoose={returnToStop} onPreview={() => startTour(true)} />} />}
     </SiteShell>
   )
 }

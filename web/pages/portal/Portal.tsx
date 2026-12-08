@@ -68,10 +68,10 @@ export function Portal() {
     if (entering || !current.href) return
     setEntering(true)
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const destination = new URL(current.href, window.location.href)
+    const destination = new URL(import.meta.env.VITE_SHOWCASE && product?.tour_href ? product.tour_href : current.href, window.location.href)
     destination.searchParams.set('portal', current.light)
     departure.current = window.setTimeout(() => window.location.assign(destination), reduced ? ENTER_MS_REDUCED : ENTER_MS)
-  }, [entering, current])
+  }, [entering, current, product?.tour_href])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -114,6 +114,7 @@ export function Portal() {
 
   const onWheel = (event: WheelEvent<HTMLElement>) => {
     if (event.target instanceof Element && event.target.closest('.portal__panel')) return
+    if (window.matchMedia('(max-width: 72rem), (max-height: 54rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const now = Date.now()
     if (window.matchMedia('(max-width: 72rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const delta = event.deltaY || event.deltaX
@@ -170,9 +171,7 @@ export function Portal() {
             {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
           </Card>
           <Card className="portal__product-example" title={product.try_label ?? 'What to try'}
-            footer={<>
-              <Button href={current.href} variant="secondary" size="small">{product.demo_label ?? `Open ${current.display_name} demo`}</Button>
-            </>}>
+>
             <p>{product.try}</p>
           </Card>
         </div>
@@ -181,8 +180,7 @@ export function Portal() {
         <span className="portal__counter">{ROMAN[active]} / {ROMAN[count - 1]}</span>
         <h1 className="portal__title">{current.display_name}</h1>
         <div className="portal__entry-actions">
-          {import.meta.env.VITE_SHOWCASE && product?.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
-          <Button variant="ghost" disabled={!current.href} onClick={enter}>
+          <Button variant="primary" className="portal__demo-action" disabled={!current.href} onClick={enter}>
             {import.meta.env.VITE_SHOWCASE && current.id !== 'library' ? `Open ${current.display_name} demo` : current.action}
           </Button>
         </div>
