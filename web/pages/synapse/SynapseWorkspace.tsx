@@ -6,6 +6,7 @@ import '@/core/components/Lanes.css'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { OverviewModal } from '@/core/components/OverviewModal'
+import { Dialog } from '@/core/components/Dialog'
 import { Button } from '@/core/components/Button'
 import { ErrorBoundary } from '@/core/components/ErrorBoundary'
 import { RadioGroup } from '@/core/components/FormControls'
@@ -84,6 +85,40 @@ function Action({ children, onClick, disabled = false, indicator = false }: { ch
   return <Button variant="secondary" size="small" onClick={onClick} disabled={disabled}>{indicator && <span className="cortex-tone--ok" aria-hidden="true">●</span>}{children}</Button>
 }
 
+/** The welcome is the first scene of autoplay, not a separate decision to enter the demo. */
+function WelcomeScene({ playing, speed, onPlayback, onContinue, onExit }: {
+  playing: boolean
+  speed: number
+  onPlayback: () => void
+  onContinue: () => void
+  onExit: () => void
+}) {
+  const [remaining, setRemaining] = useState(12000)
+  useEffect(() => {
+    if (!playing) return
+    const interval = window.setInterval(() => setRemaining(value => Math.max(0, value - 100 * speed)), 100)
+    return () => window.clearInterval(interval)
+  }, [playing, speed])
+  useEffect(() => {
+    if (playing && remaining === 0) onContinue()
+  }, [playing, remaining, onContinue])
+  return <Dialog open onClose={onExit} dismissOnBackdrop={false} focusPanel
+    title="Welcome to the Synapse walkthrough" className="synapse-walkthrough-intro"
+    description="Follow an overnight engineering operation as AI specialists investigate a security incident, coordinate across providers, review changes and report to a human operator.">
+    <p>{walkthrough.intro.guidance}</p>
+    <ul className="synapse-walkthrough-intro__topics" aria-label="What the walkthrough covers">
+      {walkthrough.intro.topics.map(topic => <li key={topic}>{topic}</li>)}
+    </ul>
+    <progress className="synapse-walkthrough-intro__progress" max={12000} value={12000 - remaining} aria-label="Welcome scene progress" />
+    <div className="synapse-walkthrough-intro__actions">
+      <Button variant="primary" onClick={onPlayback}>{playing ? 'Pause' : 'Resume'}</Button>
+      <Button variant="secondary" onClick={onContinue}>Continue</Button>
+      <Button variant="quiet" onClick={onExit}>Exit walkthrough</Button>
+      <span role="status">{playing ? 'Walkthrough starts automatically' : 'Playback paused'}</span>
+    </div>
+  </Dialog>
+}
+
 export function SynapseWorkspace() {
   const healthRead = useLiveResponse<{ ok: boolean; health_status?: { overall?: string | null } }>('/upstream/synapse/api/synapse/fleet?view=health', 5000)
   useEffect(() => {
@@ -103,6 +138,7 @@ export function SynapseWorkspace() {
     return page ? [{ page }] : []
   })
   const modal = overview.at(-1)?.page ?? null
+  const [welcomeOpen, setWelcomeOpen] = useState(tourRequested)
   const [playing, setPlaying] = useState(tourRequested)
   const [playbackSpeed, setPlaybackSpeed] = useState(1)
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
@@ -115,7 +151,7 @@ export function SynapseWorkspace() {
   /** The step of the Fleet segment the tour is in; null while a story beat is showing. */
   const [orientation, setOrientation] = useState<number | null>(null)
   /** The story beat the tour is showing; during the Fleet segment, the beat that segment follows. */
-  const [storyStop, setStoryStop] = useState<number | null>(tourRequested ? 0 : null)
+  const [storyStop, setStoryStop] = useState<number | null>(null)
   const [taskVerified, setTaskVerified] = useState(false)
   const storyBeat = storyStop === null ? null : walkthrough.stories[storyStop] as TourCue
   const beatTask = useSynapseResponse<{ task: TaskRow }>('tasks', 'detail', {
@@ -129,6 +165,7 @@ export function SynapseWorkspace() {
   useReplayClock(!clockStopped, clockPaused)
 
   function startTour(autoplay = false) {
+    setWelcomeOpen(false)
     setPlaying(autoplay)
     setClockPaused(false)
     setOpeningRun(run => run + 1)
@@ -145,16 +182,24 @@ export function SynapseWorkspace() {
     setOverview([])
     recorder.newRun()
   }
+  function restartTour() {
+    exitTour()
+    setOverview([])
+    setScopePath(null)
+    setPlaying(true)
+    setWelcomeOpen(true)
+  }
   function exitTour() {
     // The recorder's panel leaves with the tour, so its session ends here.
     recorder.finish()
+    setWelcomeOpen(false)
     setPlaying(false)
     setOrientation(null)
     setStoryStop(null)
     setTaskVerified(false)
   }
   const [requestsTab, setRequestsTab] = useState<RequestsTab>('req')
-  const [project_path, setScopePath] = useState<string | null>(() => tourRequested ? storyProject(0) : null)
+  const [project_path, setScopePath] = useState<string | null>(null)
   const [view, setView] = useState<'stream' | 'lanes'>('stream')
   const [threadFilter, setThreadFilter] = useState<ThreadFilter>('all')
   const [threadPage, setThreadPage] = useState(1)
@@ -356,7 +401,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && <Action onClick={() => startTour(true)}>Guided tour</Action>}
+    {import.meta.env.VITE_SHOWCASE && <Action onClick={restartTour}>Guided tour</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     {import.meta.env.VITE_SHOWCASE
@@ -419,6 +464,9 @@ export function SynapseWorkspace() {
             </ErrorBoundary>
           </div>
         ))}</>} />}
+      {welcomeOpen && <WelcomeScene playing={playing} speed={playbackSpeed}
+        onPlayback={() => setPlaying(value => !value)}
+        onContinue={() => startTour(playing)} onExit={exitTour} />}
       {activeCue && !dialog.request?.open && <WalkthroughCallout cue={activeCue}
         viewKey={tourViewKey} skipToken={tourSkipToken}
         inDialog={modal !== null}
