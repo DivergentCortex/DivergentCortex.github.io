@@ -16,8 +16,8 @@
 .library-map-node[data-tone='infra'] { --node-color: var(--cortex-threshold-luminous); }
 .library-map-node[data-tone='review'] { --node-color: var(--cortex-threshold-bloom); }
 .library-map-node[data-tone='observe'] { --node-color: var(--cortex-series-4); }
-.library-map-node rect { fill: color-mix(in srgb, var(--node-color) 9%, var(--cortex-surface)); stroke: var(--node-color); stroke-opacity: .65; }
-.library-map-node:hover rect, .library-map-node:focus-visible rect, .library-map-node[data-selected='true'] rect { fill: color-mix(in srgb, var(--node-color) 19%, var(--cortex-surface)); stroke-width: 2; stroke-opacity: 1; }
+.library-map-node rect, .library-map-node .library-map-gate { fill: color-mix(in srgb, var(--node-color) 9%, var(--cortex-surface)); stroke: var(--node-color); stroke-opacity: .65; }
+.library-map-node:hover rect, .library-map-node:focus-visible rect, .library-map-node[data-selected='true'] rect, .library-map-node:hover .library-map-gate, .library-map-node:focus-visible .library-map-gate, .library-map-node[data-selected='true'] .library-map-gate { fill: color-mix(in srgb, var(--node-color) 19%, var(--cortex-surface)); stroke-width: 2; stroke-opacity: 1; }
 .library-map-node:focus-visible { outline: none; }
 .library-map-title { fill: var(--cortex-text-primary); font-size: 15px; font-weight: 600; pointer-events: none; }
 .library-map-subtitle { fill: var(--node-color); font-size: 11px; pointer-events: none; }
@@ -27,3 +27,9 @@
 .library-map-detail p { margin: 0; line-height: 1.6; }
 .library-map-connections { display: flex; flex-wrap: wrap; align-content: start; align-items: start; gap: .4rem; }
 @media (max-width: 700px) { .library-map-detail { grid-template-columns: minmax(0, 1fr); } }
+
+.library-map-edge[data-flow='rework'] path { stroke: var(--cortex-status-critical-bright); stroke-width: 2; }
+.library-map-edge[data-flow='rework'] text { fill: var(--cortex-status-critical-bright); }
+.library-map-edge[data-flow='accepted'] path { stroke: var(--cortex-status-ok); stroke-width: 2; }
+.library-map-edge[data-flow='accepted'] text { fill: var(--cortex-status-ok); }
+.library-map-node[data-tone='authority'] .library-map-gate { stroke: var(--cortex-far-sodium); }
