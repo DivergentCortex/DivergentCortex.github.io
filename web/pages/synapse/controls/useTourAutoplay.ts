@@ -14,6 +14,8 @@ interface TourAutoplay {
   copy: string | null
   /** The step's identity in the timing profile. */
   step: string | undefined
+  /** Changes when the tour replays from an opening state, so a step's actions start over. */
+  run: number
   orientation: number | null
   selector: string | undefined
   project: string
@@ -27,18 +29,24 @@ interface TourAutoplay {
  * the real action, and the next step's dwell begins. Any real click or key press from the visitor pauses it.
  * Returns the control the pointer is resting on, when there is one.
  */
-export function useTourAutoplay({ enabled, playing, speed, copy, step, orientation, selector, project, revising, onPause }: TourAutoplay): HTMLElement | null {
+export function useTourAutoplay({ enabled, playing, speed, copy, step, run, orientation, selector, project, revising, onPause }: TourAutoplay): HTMLElement | null {
   const [pointer, setPointer] = useState<HTMLElement | null>(null)
   const [round, setRound] = useState(0)
   const searches = useRef(0)
   const read = useRef<string | null>(null)
 
-  /** The step on screen and its recorded actions the tour has not performed yet. */
-  const pending = useRef<{ step: string | undefined; actions: RecordedAction[] }>({ step: undefined, actions: [] })
+  /** The step on screen in this run, its recording, and the actions of it the tour has not performed yet. */
+  const pending = useRef<{ key: string; recording: readonly RecordedAction[]; actions: RecordedAction[] }>(
+    { key: '', recording: [], actions: [] })
 
   useEffect(() => {
     const current = enabled ? step : undefined
-    if (pending.current.step !== current) pending.current = { step: current, actions: [...recordedActions(current)] }
+    const key = current ? `${run}|${current}` : ''
+    const recording = recordedActions(current)
+    // A step the author has just recorded again is played from its new recording.
+    if (pending.current.key !== key || pending.current.recording !== recording) {
+      pending.current = { key, recording, actions: [...recording] }
+    }
     if (!enabled || !playing || !selector || copy === null) return
     const timers: number[] = []
     // Words the visitor has already had time to read do not hold the next action back a second time.
@@ -66,7 +74,7 @@ export function useTourAutoplay({ enabled, playing, speed, copy, step, orientati
       for (const timer of timers) window.clearTimeout(timer)
       setPointer(null)
     }
-  }, [enabled, playing, speed, copy, step, orientation, selector, project, revising, round, onPause])
+  }, [enabled, playing, speed, copy, step, run, orientation, selector, project, revising, round, onPause])
 
   useEffect(() => {
     if (!enabled || !playing) return

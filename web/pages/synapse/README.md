@@ -59,16 +59,17 @@ All values are milliseconds at 1x; the playback speed divides them. A control th
 
 Open the showcase on this machine with `?tour&author`, for example `http://127.0.0.1:8000/synapse/?tour&author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
 
-Start the walkthrough by hand, press **Start recording**, then drive the tour with its own controls. Each click on the page ends one action of the step on screen, timed from the words appearing or from the click before. Back, Exit, the playback controls and the recorder's own buttons are not recorded.
+Start the walkthrough by hand, press **Start recording**, then drive the tour with its own controls. Each click on an enabled control ends one action of the step on screen, timed from the words appearing or from the click before. The step already on screen when recording starts is timed from the Start press. Back, Exit, the playback controls, the recorder's own buttons and clicks on text or empty space are not recorded. Leaving the tour ends the session and keeps the recording.
 
 | Control | What it does |
 |---|---|
 | Pause recording, Resume recording | Stops and restarts the clock. |
 | Stop recording | Ends the session and keeps what was recorded. |
-| A step name in the list, or Back | Returns to that step. Acting there again replaces that step alone. The list can return to steps recorded since the page loaded. |
+| A step name in the list, or Back | Returns to that step as it first opened, with messages and dialogs closed, and starts its take over. Acting there replaces that step alone. The list can return to steps recorded in the current run of the tour; a restart or Preview begins a new run. |
 | Save recording | Keeps the timings in this browser. Playback on this machine reads them ahead of the shipped profile. |
 | Preview | Restarts the walkthrough in autoplay on the current timings, at the speed set in the tour controls. |
 | Export timings | Downloads `walkthrough-timing.json`: the shipped profile with this browser's steps over it. |
+| Discard recording | Available while not recording. Removes the recording from this browser, so playback returns to the shipped profile. |
 
 To ship an export, replace `web/pages/synapse/config/walkthrough-timing.json` with the downloaded file and build the showcase. The recorder records action timings, not `typing_ms`.
 

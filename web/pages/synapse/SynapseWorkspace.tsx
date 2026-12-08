@@ -109,8 +109,9 @@ export function SynapseWorkspace() {
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
   const [tourSkipToken, setTourSkipToken] = useState(0)
   const [restoredOverview, setRestoredOverview] = useState(0)
-  // A preview replays from the opening state, so it remounts Threads to close the messages left open.
-  const [previewRun, setPreviewRun] = useState(0)
+  // A preview, and an author's return to a step, replay from the opening state: Threads and the open view
+  // remount, which closes the messages and dialogs left open.
+  const [openingRun, setOpeningRun] = useState(0)
   const [profileReading, setProfileReading] = useState(0)
   /** The step of the Fleet segment the tour is in; null while a story beat is showing. */
   const [orientation, setOrientation] = useState<number | null>(null)
@@ -143,8 +144,11 @@ export function SynapseWorkspace() {
     setThreadFilter('all')
     setShowSystemMessages(true)
     setOverview([])
+    recorder.newRun()
   }
   function exitTour() {
+    // The recorder's panel leaves with the tour, so its session ends here.
+    recorder.finish()
     setPlaying(false)
     setOrientation(null)
     setStoryStop(null)
@@ -188,16 +192,16 @@ export function SynapseWorkspace() {
   const activeStep = activeCue ? stepKey(activeCue.selector, activeCue.title) : undefined
   const pointerTarget = useTourAutoplay({
     enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
-    orientation, selector: activeCue?.selector, step: activeStep,
+    orientation, selector: activeCue?.selector, step: activeStep, run: openingRun,
     project: 'threat-analysis', revising, onPause: pausePlayback,
   })
   const [authoring] = useState(() => Boolean(import.meta.env.VITE_SHOWCASE) && authoringRequested())
-  const recorder = useTimingRecorder({ step: activeStep, copy: tourCopyText, stop: tourHistory.index })
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8
   const replayableStop = activeCue && (orientation === null || orientation < 5)
   const stopKey = replayableStop ? JSON.stringify([orientation, profileReading, project_path, modal,
     activeCue.selector, taskVerified, storyStop]) : null
+  const recorder = useTimingRecorder({ step: activeStep, copy: tourCopyText, stop: stopKey ? tourHistory.index : undefined })
   useEffect(() => {
     if (!stopKey || dialog.request?.open) return
     const stop = { key: stopKey, orientation, profileReading, project: project_path, overview, taskVerified, storyStop }
@@ -220,6 +224,13 @@ export function SynapseWorkspace() {
     setOverview(stop.overview)
     setTaskVerified(stop.taskVerified)
     setStoryStop(stop.storyStop)
+  }
+  /** Back, Forward and the recorder's list. For an author the step opens as it first did and its take starts over. */
+  function returnToStop(index: number) {
+    restoreStop(index)
+    if (!authoring) return
+    setOpeningRun(run => run + 1)
+    recorder.retake()
   }
 
   /** The project a story beat reads its Threads from: its own, or the story project. */
@@ -260,6 +271,10 @@ export function SynapseWorkspace() {
   const previousStop = earlierStops
     .map(stop => stop.storyStop !== storyStop || stop.orientation !== orientation || stop.profileReading !== profileReading)
     .lastIndexOf(true)
+  // An author records a step from its first state, so Back goes to that one.
+  let backStop = previousStop
+  while (authoring && backStop > 0 && (['storyStop', 'orientation', 'profileReading', 'taskVerified'] as const)
+    .every(field => tourHistory.stops[backStop - 1][field] === tourHistory.stops[backStop][field])) backStop -= 1
   const nextStop = stopKey ? tourHistory.stops[tourHistory.index + 1] : undefined
   const orientationActions: Record<number, string> = { 3: 'roster', 4: 'select', 5: 'skill', 6: 'skill-close', 7: 'whisper', 8: 'whisper-close' }
   function advanceFleetOrientation(action: string) {
@@ -372,7 +387,7 @@ export function SynapseWorkspace() {
           {projectRead.error && <UnservedNotice>{projectRead.error}</UnservedNotice>}
           {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">Synapse returned no projects with active agents.</p>}
         </header>
-        {view === 'stream' ? <ThreadsPanel key={previewRun} title="Threads" label="Threads" view={shown} pending={threadsPending} error={threadsError} selection={threads}
+        {view === 'stream' ? <ThreadsPanel key={openingRun} title="Threads" label="Threads" view={shown} pending={threadsPending} error={threadsError} selection={threads}
           page={threadPage} onPage={setThreadPage} showSystemMessages={showSystemMessages} onToggleSystemMessages={toggleSystemMessages}
           openFleet={() => openPage('fleet')} onCompose={opener => dialog.compose(project_path, opener)} onRespond={dialog.respond} /> : <ProjectLanes projects={project_path === null ? projects : projects.filter(project => project.project_path === project_path)} showSystemMessages={showSystemMessages}
           onRespond={dialog.respond} onOpen={path => { setProjectPath(path); setView('stream') }} onOpenAgent={(path, agent) => openProjectFleet({ project_path: path, activity: 'all' }, agent)} />}
@@ -388,7 +403,7 @@ export function SynapseWorkspace() {
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<>{import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.synapse[modal as keyof typeof visitorPages.synapse]}</p>}{overview.map(({ page, scope, agent, task }, index) => (
-          <div key={`${index}:${page}:${restoredOverview}`} data-overview-pane hidden={index !== overview.length - 1}>
+          <div key={`${index}:${page}:${restoredOverview}:${openingRun}`} data-overview-pane hidden={index !== overview.length - 1}>
             <ErrorBoundary title="This view could not render">
               {page === 'tasks' && <TaskBoard initialTask={task ?? null} onExit={closeOverview}
                 revisionDraft={revising ? storyCue?.revise?.draft : undefined}
@@ -424,8 +439,8 @@ export function SynapseWorkspace() {
         playing={playing} playbackSpeed={playbackSpeed} onPlayback={() => setPlaying(value => !value)}
         pointerTarget={pointerTarget} onCopy={setTourCopyText}
         onSpeedChange={setPlaybackSpeed}
-        onBack={!insideFleetAction && previousStop >= 0 ? () => restoreStop(previousStop) : undefined}
-        onForward={nextStop ? () => restoreStop(tourHistory.index + 1) : undefined}
+        onBack={!insideFleetAction && previousStop >= 0 ? () => returnToStop(backStop) : undefined}
+        onForward={nextStop ? () => returnToStop(tourHistory.index + 1) : undefined}
         terminalExample={orientation === 1 ? walkthrough.terminal_example : undefined}
         onNext={revising ? (taskVerified ? advanceStory : undefined) : storyCue ? nextStory : canAdvanceOrientation ? nextOrientation : undefined}
         nextLabel={storyCue ? (lastStory ? walkthrough.labels.finish : walkthrough.labels.next_story) : undefined}
@@ -433,7 +448,7 @@ export function SynapseWorkspace() {
         finished={lastStory} onExit={exitTour}
         recorder={authoring && <TimingRecorderPanel recorder={recorder} title={activeCue.title}
           step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}
-          onChoose={restoreStop} onPreview={() => { setPreviewRun(run => run + 1); startTour(true) }} />} />}
+          onChoose={returnToStop} onPreview={() => { setOpeningRun(run => run + 1); startTour(true) }} />} />}
     </SiteShell>
   )
 }

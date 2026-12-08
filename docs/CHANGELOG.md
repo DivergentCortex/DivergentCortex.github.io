@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.07.1522] - Walkthrough timing recorder: visitor view capture
+### Walkthrough timing recorder: visitor view capture
+
+reports/screenshots/walkthrough-timing/non-authoring-step1-final.jpg shows step 1 of the walkthrough without authoring mode on the served build, with no recorder panel.
+
+## [2026.12.07.1521] - Correct the Telemetry design description
+### Correct the Telemetry design description
+
+docs/DESIGN.md now describes the Telemetry source as it stands: Overview carries its page header above its cards under the status strip, the GPU page draws twelve history charts for NVIDIA and seven for AMD, and the Overview CPU card opens the CPU page.
+
+## [2026.12.07.1520] - Synapse walkthrough recorder: authoring records reach the browser console
+Synapse walkthrough recorder: authoring records reach the browser console
+
+The showcase has no log route, so an authoring visit sends the canonical logger's records to the console.
+
 ## [2026.12.07.1519] - Document the Telemetry live branch and its refresh behavior
 Document the Telemetry live branch and its refresh behavior
 

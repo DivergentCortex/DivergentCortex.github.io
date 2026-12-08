@@ -906,11 +906,17 @@ Operator (92169): "Historical charts are good. I like historical charts for this
 
 At the illustrated desktop width, CPU and VRAM split the first row equally. RAM, disk and network share the second row. Each row uses a Foundation balanced grid to reflow at narrower widths. Overview and GPU use transparent chart cards with reduced card padding and plot insets. High-contrast displays retain the card surface. Overview charts grow with viewport height up to 260px, while GPU charts keep the 180 to 204px compact size. Expanded charts use the regular trend size and insets.
 
-Overview places the title and a row of Foundation fact wells together where space permits. Each well has its label above the value, with VRAM utilization and the illustrative-data note below their respective readings. Model and token rate appear there when the capture supplies them. The other Telemetry areas keep the status strip above their headers.
+Overview places its page header above its cards. Every Telemetry area except Network, Overview included, shows the status strip above its header.
 
-The VRAM card's Open GPU action navigates to the GPU page and lets visitors return with Back. The GPU page groups nine history charts by engines, thermal and power, and VRAM and interconnect. Each chart opens its own history and served details. The CPU dialog opens to History, with the full-size chart and latest CPU total. Its view selector stays above the scrolling body. Readings shows current CPU metrics, temperatures and bottleneck readings. Threads and Processes each show their own table. The GPU core utilization detail holds the GPU specifications.
+The VRAM card's Open GPU action navigates to the GPU page and lets visitors return with Back. The GPU page groups its history charts by engines, thermal and power, and VRAM and interconnect: twelve for an NVIDIA device and seven for an AMD device. Each chart opens its own history and served details. The Overview CPU card opens the CPU page. A CPU history chart there opens its expanded history with the CPU help entry, and the core bar cards open the per-core rows. The GPU core utilization detail holds the GPU specifications.
 
 The chart cards retain their served series and axes. Legends and hover values appear in the expanded plots, alongside the related figures and tables. A missing series stays in the chart's missing state.
+
+## Walkthrough timing recorder
+
+Operator (98919): "Add a local authoring mode to the existing guided walkthrough that allows me to manually perform the walkthrough and record its timing." and "Keep the recording controls local to the authoring environment."
+
+The recorder is an authoring-only panel on the Synapse walkthrough, fixed in the bottom inline-start corner, composed of a Foundation `Card`, `Button` and `RecessedWell`. It shows the step counter and title, the elapsed time, the recorded list with the current step marked, and its controls along the foot. Visitors never see it. `web/pages/synapse/README.md` describes its use.
 
 ## Desktop dashboard composition
 
@@ -919,7 +925,7 @@ Operator (97930, 97931): "fit the entire Axon dashboard within one desktop viewp
 A dashboard page fits one desktop viewport, 1440 by 900 and 1920 by 1080, with no page-level vertical scrollbar. The rules, in the order to apply them:
 
 - Nothing is removed to make it fit. Every chart, figure, table, control and piece of information present before is present after; only size, padding and arrangement change.
-- Related panels sit side by side. The title and its fact wells share one row, as on Telemetry Overview, and card groups use the Foundation balanced grid rather than stacking every component in one column.
+- Related panels sit side by side. The title and its fact wells share one row, and card groups use the Foundation balanced grid rather than stacking every component in one column.
 - Charts are compact. The Telemetry precedent is 180 to 204px on the GPU page and up to 260px on Overview. Metric cards and fact wells stay at their compact size, and card and page padding take the reduced step.
 - Tables and ledgers scroll inside their own bounded container, with the header held in view. A table that fills the height its section leaves scrolls its rows there, and the page does not scroll.
 - The rules apply from 1024px up. Below that width the panels stack and the page scrolls as it always has.

@@ -26,6 +26,18 @@ export function recordedAction(startedAt: number, clickedAt: number, rest: numbe
   return { wait_ms: Math.round(span - pointer), pointer_ms: Math.round(pointer) }
 }
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const isDuration = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && value >= 0
+
+/** Whether stored data has the profile's step shape, so playback can read it. */
+export function isRecordedSteps(value: unknown): value is RecordedSteps {
+  return isObject(value) && Object.values(value).every(step => isObject(step)
+    && (step.typing_ms === undefined || isDuration(step.typing_ms))
+    && (step.actions === undefined || (Array.isArray(step.actions)
+      && step.actions.every(action => isObject(action) && isDuration(action.wait_ms) && isDuration(action.pointer_ms)))))
+}
+
 /** The identity a step keeps in the timing profile, whatever its place in the story. */
 export function stepKey(selector: string, title: string): string {
   return `${selector}|${title}`
