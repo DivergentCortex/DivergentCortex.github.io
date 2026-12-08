@@ -17,7 +17,7 @@ The local showcase reads API-shaped JSON from `data/post_api/`. Each route file 
 | `data/post_api/dispatch.json` | Project dispatch settings |
 | `demo-skills.json` | Local skill catalog used by the Fleet walkthrough |
 | `walkthrough.json` | Tour intro, 33 story beats from 17:02 to 07:15 (each with `clock` and `rows`), the Fleet segment readings, incident brief, and the pacing formula |
-| `walkthrough-timing.json` | Per-step recorded durations at 1x, keyed by a step's `selector` and `title`; empty by default. A step's recorded values replace the formula's. Format: [the page guide](../README.md#walkthrough-timing-profile). |
+| `walkthrough-timing.json` | Per-step recorded durations at 1x, keyed by a step's `selector` and `title`; empty by default. A step's recorded values replace the formula's. On a local host, a step saved in the browser by the [timing recorder](../README.md#recording-timings) takes precedence over this file. Format: [the page guide](../README.md#walkthrough-timing-profile). |
 | `story-replay.json` | Scenario clock label to the thread message id held as the replay point for that tour step |
 
 Edit the scenario in `captures/demo/tasks/` and `captures/demo/rows/`, then rebuild its served files before replacing the matching JSON. Demo messages and edits stay in the current tab and clear on reload.

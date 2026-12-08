@@ -4,7 +4,7 @@ The Synapse application area: fleet coordination (agents, tasks, threads, adviso
 
 ## Built
 
-`SynapseWorkspace.tsx` is registered by `registration.ts` and `area_registry.ts`, rendered `bare` and `immersive` (edge-to-edge, no shell chrome or sidebar) at the area's one route. It composes project cards, a thread stream/lanes toggle, a respond dialog, and an overview modal that routes nine sub-pages, reached through the `?open=` query parameter rather than separate routes (`pages.ts`): Plexus (watch), Fleet, Tasks, Advisor, Roadmap, Agent performance, Requests & research, Settings, System.
+`SynapseWorkspace.tsx` is registered by `registration.ts` and `area_registry.ts` at the area's one route, flagged `bare` and `immersive`; the page draws its own Foundation `SiteShell` (door bar, site sidebar and page tray). It composes project cards, a thread stream/lanes toggle, a respond dialog, and an overview modal that routes nine sub-pages, reached through the `?open=` query parameter rather than separate routes (`pages.ts`): Plexus (watch), Fleet, Tasks, Advisor, Roadmap, Agent performance, Requests & research, Settings, System.
 
 | Area | Component(s) | Reads |
 |---|---|---|
@@ -51,9 +51,9 @@ The showcase walkthrough autoplays at a pace computed from each step's word coun
 | `wait_ms` | From the words appearing, or the previous action, until the pointer rests on the control. |
 | `pointer_ms` | How long the pointer rests before the tour clicks. |
 
-Autoplay consumes one `actions` entry each time it performs an action, in order; an action the visitor performs while the tour is paused does not consume one. A step with `typing_ms` but no `actions` types at the recorded pace, while autoplay's wait remains the formula's: typing time plus reading dwell, or the retry interval once the words have been read.
+Autoplay consumes one `actions` entry each time it performs an action, in order; an action the visitor performs while the tour is paused does not consume one. The step's list starts over when another step comes up, when Preview or an author's return to a step replays it, and when the step is recorded again. A step with `typing_ms` but no `actions` types at the recorded pace, while autoplay's wait remains the formula's: typing time plus reading dwell, or the retry interval once the words have been read.
 
-All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins recorded durations scaled by speed and the formula fallback in `actionTiming` and `characterPace`, how a recorded click splits into wait and pointer rest, and a distinct key for every walkthrough step (`node web/pages/synapse/tests/tourTiming.test.mjs`, run from the repository root).
+All values are milliseconds at 1x; the playback speed divides them. A control that is not ready yet is retried at the formula's retry interval. `tests/tourTiming.test.mjs` pins recorded durations scaled by speed and the formula fallback in `actionTiming` and `characterPace`, how a recorded click splits into wait and pointer rest, the shape stored data must have to count as a profile, and a distinct key for every walkthrough step (`node web/pages/synapse/tests/tourTiming.test.mjs`, run from the repository root).
 
 ### Recording timings
 
@@ -65,13 +65,20 @@ Start the walkthrough by hand, press **Start recording**, then drive the tour wi
 |---|---|
 | Pause recording, Resume recording | Stops and restarts the clock. |
 | Stop recording | Ends the session and keeps what was recorded. |
-| A step name in the list, or Back | Returns to that step as it first opened, with messages and dialogs closed, and starts its take over. Acting there replaces that step alone. The list can return to steps recorded in the current run of the tour; a restart or Preview begins a new run. |
-| Save recording | Keeps the timings in this browser. Playback on this machine reads them ahead of the shipped profile. |
-| Preview | Restarts the walkthrough in autoplay on the current timings, at the speed set in the tour controls. |
-| Export timings | Downloads `walkthrough-timing.json`: the shipped profile with this browser's steps over it. |
-| Discard recording | Available while not recording. Removes the recording from this browser, so playback returns to the shipped profile. |
+| A step name in the list, Back, or Next after a return | Returns to that step as it first opened, with messages and dialogs closed, and starts its take over. Acting there replaces that step alone. The list can return to steps recorded in the current run of the tour; a restart or Preview begins a new run. |
+| Save recording | Keeps the timings in this browser (`localStorage` key `synapse.walkthrough.timing`). Playback on a local host reads them ahead of the shipped profile, with or without `author`. |
+| Preview | Ends the recording session and restarts the walkthrough in autoplay on the current timings, saved or not, at the speed set in the tour controls. |
+| Export timings | Downloads `walkthrough-timing.json`: the shipped profile with the recorded steps over it. |
+| Discard recording | Available while not recording and a step is held. Removes the recording from this browser, so playback returns to the shipped profile. |
 
-To ship an export, replace `web/pages/synapse/config/walkthrough-timing.json` with the downloaded file and build the showcase. The recorder records action timings, not `typing_ms`.
+A take that is not saved is lost on reload. The browser keeps storage per address, so a recording saved at `127.0.0.1:8000` is not read at `divergentcortex.demo`. The recorder records action timings, not `typing_ms`, and a recorded step replaces the shipped entry for that step whole, including any `typing_ms` it held. To ship an export, replace `web/pages/synapse/config/walkthrough-timing.json` with the downloaded file and build the showcase.
+
+Known limits, read from source:
+
+- The last four Fleet segment steps (the skill and private note controls and their dialogs) have no return position. Their list entries stay disabled, so they cannot be reopened on their own.
+- After a return to an earlier step and a different path forward, a later list entry can hold a position that no longer exists or now belongs to another step. Choosing a missing one still closes open messages and dialogs and restarts the current take.
+- When the saved data fails the shape check, the list is empty and Discard recording is disabled. The next Save overwrites the entry.
+- With a step's view open, the recorder panel covers the lower part of the walkthrough card.
 
 ## Live routes
 

@@ -4,6 +4,8 @@ The Synapse, Palimpsest and MyelinDrite pages previously used raw operational ca
 
 Telemetry is already done and is out of scope.
 
+Status: this is the original plan, kept as the record of the scenario and its rules. The checkout holds no `config/demo-scenario.json` and no `ops/demo/` generator, shape check or leak scan, so [How the work is built](#how-the-work-is-built) and the work packages do not describe the current tooling. The demo builders under `captures/demo/` and the served roster are mapped in the [index](INDEX.md).
+
 ## Target
 
 ### What the demo has to prove
@@ -142,6 +144,8 @@ Run the leak scan on the served JSON. Ask the operator to run `./reboot.sh`, the
 4. Push and run the Deploy Pages workflow.
 
 ## Later: a guided walkthrough (not designed yet)
+
+Superseded: the Synapse page now has a guided tour with autoplay and manual modes, described in the [index](INDEX.md#synapse-guided-tour). The text below is the idea as first written, not the tour's specification.
 
 Once the demo data is in, visitors need a way to see the 12 coordination moments without hunting for them. The idea so far, to be designed separately:
 

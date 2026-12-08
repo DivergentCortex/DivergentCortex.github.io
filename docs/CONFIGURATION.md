@@ -19,6 +19,10 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 
 The showcase transport reads Synapse route files from `web/pages/synapse/config/data/post_api/` as requests need them. See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
 
+## Synapse walkthrough timing
+
+`web/pages/synapse/config/walkthrough-timing.json` is the shipped timing profile. On a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name), the browser's `localStorage` key `synapse.walkthrough.timing` overrides it step by step, and `author` in the showcase address opens the recorder that writes the key. See [Recording timings](../web/pages/synapse/README.md#recording-timings).
+
 ## Palimpsest fixtures
 
 `python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw captures (one `<family>.json` per route family) into public fixtures and writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `post_api/cli.json` and `post_api/operations.json` are not rewritten without an operator order that names them.

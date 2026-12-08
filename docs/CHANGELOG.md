@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.07.1525] - Punctuate the timing module's index row
+Punctuate the timing module's index row
+
+docs/INDEX.md: a missing comma in the `controls/tourTiming.ts` row. Final release slot of task 4114 for the showcase site.
+
+## [2026.12.07.1524] - Document the walkthrough timing recorder and correct documentation drift
+Document the walkthrough timing recorder and correct documentation drift
+
+The Synapse page guide records what the recorder keeps, where it keeps it, which steps cannot be reopened and the other limits read from source. ARCHITECTURE, CONFIGURATION, INDEX and the config guide record the timing precedence (browser recording, shipped profile, formula) and the recorder's files and callers. The page guide no longer says the Synapse page has no shell chrome or sidebar, and DEMO_DATA_PLAN marks its unbuilt generator pipeline and superseded walkthrough idea. Release slot of task 4114 for the showcase site; no native manifest changes, since the task touched no packaged component.
+
 ## [2026.12.07.1523] - Walkthrough timing recorder: panel state captures
 ### Walkthrough timing recorder: panel state captures
 
