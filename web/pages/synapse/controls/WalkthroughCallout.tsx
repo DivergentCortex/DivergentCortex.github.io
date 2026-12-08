@@ -113,7 +113,7 @@ export function WalkthroughCallout({
   // A step that waits for the visitor's own click says so once the words above it have typed.
   const asksForClick = presented && !playing && !advance.ready && !cue.manual
   const promptAt = legendAt + (copy.legend ? (copy.legend.length + 2) * LEGEND_STAGGER * pace : 0)
-  const actionableTarget = Boolean(anchors?.actionable || (!advance.ready && !cue.legend))
+  const actionableTarget = Boolean(anchors?.actionable || (!expanded && !advance.ready && !cue.legend))
 
   return createPortal(
     <div className="synapse-tour-layer" data-tour-layer data-tour-phase={phase}>

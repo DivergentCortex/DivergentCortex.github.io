@@ -4,6 +4,8 @@ The portal's doorways switch the explanation and suggested first action together
 
 ## Synapse
 
+The spotlight dims surrounding content lightly. When a thread message opens, it illuminates the complete message row, including sender, project and body, while playback still uses the original disclosure control. The evening dispatch is a consolidated report to the operator, distinct from project-specific instructions.
+
 | Page | What it shows and why | First control and visible result |
 | --- | --- | --- |
 | Plexus | Project cards show who is working. Threads combines project status, operator messages, and system events. | Start the tour. It follows the overnight scenario beat by beat: intake creates task #3140 (17:15), the Fleet segment inspects the threat-analysis security engineer and sends it a security skill and a private note (17:21), a specification revision is saved (17:44), and the 07:15 advisor briefing ends it. Free-roam opens after the tour. |

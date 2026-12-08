@@ -54,9 +54,9 @@
       "rows": ["17:18"],
       "selector": "[data-walkthrough-target='message-41116']",
       "title": "The evening dispatch is confirmed",
-      "before": "The advisor confirmed that all three directives were routed across three projects: threat-analysis, office-2026 and axon.",
-      "why": "Specialists on different providers work in parallel under one advisor. Gemini, Codex and Claude seats are all in use, and a reserved Grok seat joins at close-out.",
-      "after": "The pilot deployment, #3126, is on hold from now until security clears its machines."
+      "before": "In the MyelinDrite thread, the advisor reports the evening dispatch to the operator. This is a consolidated status report, not an instruction addressed to multiple teams.",
+      "why": "Each project receives its own instructions. The operator can read one report to understand assignments and provider capacity across the fleet.",
+      "after": "Read the expanded report: the Office 2026 entry says pilot task #3126 is on hold until security clears its machines. The next step shows the advisor's separate instruction in the Office project."
     },
     {
       "clock": "17:22",

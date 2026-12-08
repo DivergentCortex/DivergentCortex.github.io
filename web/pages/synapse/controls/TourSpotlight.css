@@ -8,7 +8,7 @@
 }
 
 .synapse-tour-scrim__veil {
-  fill: color-mix(in srgb, var(--cortex-void) 76%, transparent);
+  fill: color-mix(in srgb, var(--cortex-void) 28%, transparent);
 }
 
 .synapse-tour-scrim__hole,

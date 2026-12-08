@@ -117,8 +117,12 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, acti
       const result = cue.result ? scope.querySelector<HTMLElement>(cue.result.selector) : null
       const nextLead = result ?? scope.querySelector<HTMLElement>(cue.selector)
       const legendHoles = cue.legend?.map(entry => scope.querySelector<HTMLElement>(`[data-tour-reading="${entry.reading}"]`)).filter(isElement)
-      const holes = result ? [result] : legendHoles?.length ? legendHoles : nextLead ? [nextLead] : []
-      const scrolled = mark(holes[0] ?? null, holes)
+      // Once a thread message opens, illuminate the evidence, not its disclosure button.
+      // Keep nextLead as the action anchor so existing expansion and playback semantics remain intact.
+      const message = nextLead?.matches('[data-walkthrough-target^="message-"]') && nextLead.getAttribute('aria-expanded') === 'true'
+        ? nextLead.closest<HTMLElement>('.cortex-message') : null
+      const holes = result ? [result] : legendHoles?.length ? legendHoles : message ? [message] : nextLead ? [nextLead] : []
+      const scrolled = mark(message ?? holes[0] ?? null, holes)
       const seen = holes.filter(hole => hole.getBoundingClientRect().height > 0)
       // A control tucked under a sticky header is scrolled to the middle of the view once, so the frame sits on what the visitor can see.
       const covered = seen.find(isCovered)
