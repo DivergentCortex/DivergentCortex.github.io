@@ -30,6 +30,8 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
   const anchor = Math.floor(now / historyRefreshSeconds) * historyRefreshSeconds
   const refreshedAnchor = useRef(anchor)
   const client = useQueryClient()
+  const [heldFailures] = useState(() => new Map<string, string>())
+  const [heldEnvelopes] = useState(() => new Map<string, Envelope>())
   useEffect(() => {
     const updateClock = () => {
       if (!document.hidden) setNow(historyClock())
@@ -66,21 +68,42 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
     void client.invalidateQueries({ queryKey: ['telemetry-history'] })
   }, [anchor, client])
   const responses = new Map(paths.map((path, index) => [path, results[index].isError ? undefined : results[index].data]))
-  const pendingPaths = new Set(paths.filter((_, index) => results[index].isPending))
-  const failures = new Map(paths.flatMap((path, index) => results[index].error ? [[path, results[index].error!.message]] : []))
+  // isFetched, not isPending: a refetch of a path that has never succeeded is pending again and would unmount the area.
+  const pendingPaths = new Set(paths.filter((_, index) => !results[index].isFetched))
+  // That refetch also clears the error, so the last failure is held until the path settles again.
+  const failures = new Map(paths.flatMap((path, index) => {
+    const read = results[index]
+    if (read.error) heldFailures.set(path, read.error.message)
+    else if (read.isSuccess || !read.isFetched) heldFailures.delete(path)
+    const message = heldFailures.get(path)
+    return message === undefined ? [] : [[path, message] as const]
+  }))
   const apiData: Record<string, Envelope> = {}
+  const views = new Set<string>()
   for (const route of routes) {
     const definition = definitions[route]
     if (!definition) {
       apiData[route] = { error: { code: 'provider_unavailable', message: 'No live provider supplies this Telemetry view.' } }
       continue
     }
-    if (definition.paths.some(path => pendingPaths.has(path))) continue
+    // A path the inventory refresh adds is unfetched, so the route keeps its last envelope meanwhile.
+    // Another range, GPU, processor or sensor set is another view and loads afresh.
+    const view = [route, range, selectedGpu?.id ?? gpu, selectedIdleCpu?.id, allSensors].join(' ')
+    views.add(view)
+    if (definition.paths.some(path => pendingPaths.has(path))) {
+      const held = heldEnvelopes.get(view)
+      if (held) apiData[route] = held
+      continue
+    }
     const failed = definition.paths.find(path => failures.has(path))
     const data = telemetryEnvelope(definition, responses)
     apiData[route] = definition.paths.every(path => failures.has(path))
       ? { error: { code: 'netdata_unavailable', message: failures.get(failed!) ?? 'Netdata request failed.' } }
       : data
+    heldEnvelopes.set(view, apiData[route])
+  }
+  for (const view of heldEnvelopes.keys()) {
+    if (!views.has(view)) heldEnvelopes.delete(view)
   }
   const errorText = [...new Set(failures.values())].join(' · ')
   useEffect(() => {

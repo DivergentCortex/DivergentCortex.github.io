@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1512] - Telemetry live reads keep shown content through a refresh
+### Telemetry live reads keep shown content through a refresh
+
+The live branch shows a loader only before a path's first result. A refetch of a path that has never succeeded keeps its failure message instead of returning the area to a loader, and a path added by an inventory refresh leaves the area's last content in place. The showcase branch is unchanged. `web/pages/telemetry/data/useTelemetryData.ts`.
+
 ## [2026.12.07.1511] - Walkthrough timing preview replays from closed messages
 ### Walkthrough timing preview replays from closed messages
 
