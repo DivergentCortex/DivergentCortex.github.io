@@ -27,8 +27,17 @@ class References(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.headings = 0
+        self.paragraphs = 0
+        self.canonical = 0
+        self.description = 0
 
     def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == 'h1': self.headings += 1
+        if tag == 'p': self.paragraphs += 1
+        if tag == 'link' and attrs.get('rel') == 'canonical': self.canonical += 1
+        if tag == 'meta' and attrs.get('name') == 'description' and attrs.get('content'): self.description += 1
         for key, value in attributes:
             if key in ("href", "src") and value:
                 self.links.append(value)
@@ -56,6 +65,8 @@ for path in files:
     if path.suffix == ".html":
         parser = References()
         parser.feed(text)
+        if path.name == 'index.html' and (parser.headings != 1 or not parser.paragraphs or parser.canonical != 1 or parser.description != 1):
+            errors.append((path.relative_to(root), 'missing or duplicate static SEO content'))
         for ref in parser.links:
             url = urlsplit(ref)
             if not url.path or url.scheme or url.netloc:

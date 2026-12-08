@@ -6,28 +6,28 @@
       "description": "Divergent Cortex lets teams of AI agents and the people directing them work together on real jobs, such as a security investigation or a software deployment. Open a doorway to try Synapse, MyelinDrite, Axon, Palimpsest, Telemetry or the Library."
     },
     "/axon/": {
-      "title": "Axon | Governed Agent File Operations",
-      "description": "Explore a fictional Axon operation journal and follow the task evidence behind agent file changes."
+      "title": "Axon | Governed AI Agent Execution and Authorization",
+      "description": "Explore policy enforcement, agent file operation authorization and auditable execution evidence in the Divergent Cortex demonstration."
     },
     "/overview/": {
       "title": "Divergent Cortex | Fleet Overview",
       "description": "See the services that coordinate agent work, launcher seats, usage, and operational telemetry."
     },
     "/synapse/": {
-      "title": "Synapse | Coordinate AI Agents on Real Work",
-      "description": "See how a team of AI agents and its operator work a security threat investigation and a software deployment in one shared workspace. Take the guided tour or explore the Synapse demo on your own."
+      "title": "Synapse | Multi-agent AI Coordination and Engineering Governance",
+      "description": "Explore cross-provider AI agent coordination, task revisions, independent reviews and human oversight through an interactive engineering demonstration."
     },
     "/palimpsest/": {
-      "title": "Palimpsest | Agent Token Usage and Cost",
-      "description": "Explore how Divergent Cortex tracks agent transcripts, token usage, cost, and provider quotas."
+      "title": "Palimpsest | AI Session Memory, Token Usage and Cost",
+      "description": "Explore AI session transcripts, evidence preservation, token usage, cost and provider quota analysis across multiple AI providers."
     },
     "/myelindrite/": {
-      "title": "MyelinDrite | AI Agent Launcher",
-      "description": "Explore how Divergent Cortex assigns AI coding agents, providers, and roles to projects."
+      "title": "MyelinDrite | Multi-provider AI Agent Orchestration and Identity",
+      "description": "Explore AI agent orchestration across providers, process-bound identity, specialist launch configuration and session lifecycle."
     },
     "/telemetry/": {
-      "title": "Divergent Cortex | Workstation Telemetry",
-      "description": "Explore workstation telemetry for the system running the Divergent Cortex fleet."
+      "title": "AI Infrastructure Monitoring, GPU and Network Telemetry | Divergent Cortex",
+      "description": "Explore CPU scheduling, GPU and VRAM utilization, thermal sensors, processes and network observability for a multi-agent AI engineering fleet."
     }
   }
 }
