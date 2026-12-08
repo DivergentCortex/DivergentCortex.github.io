@@ -13,7 +13,7 @@ async function loadCapture({ signal }: { signal: AbortSignal }): Promise<Record<
 export function useShowcaseTelemetryData(routes: readonly TelemetryRoute[]) {
   const capture = useQuery({ queryKey: ['showcase-telemetry'], queryFn: loadCapture, staleTime: Infinity })
   const apiData: Record<string, Envelope> = {}
-  if (!capture.isPending) {
+  if (capture.isFetched) {
     for (const route of routes) {
       apiData[route] = capture.data?.[route] ?? { error: {
         code: 'not_captured', message: 'This reading is unavailable in the showcase capture.',

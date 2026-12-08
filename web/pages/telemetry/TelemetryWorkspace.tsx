@@ -74,7 +74,8 @@ export function TelemetryWorkspace() {
   }, [])
 
   const headerReady = HEADER_ROUTES.every(routeId => apiData[routeId] !== undefined)
-  const areaReady = AREA_ROUTES[area].every(routeId => apiData[routeId] !== undefined)
+  // The idle-state history follows the processor picker, so its own card waits and the area stays drawn.
+  const areaReady = AREA_ROUTES[area].every(routeId => routeId === 'history_cpu_idle' || apiData[routeId] !== undefined)
 
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={telemetryPages}

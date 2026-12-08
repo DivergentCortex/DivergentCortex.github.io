@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1514] - Telemetry processor labels come from Netdata; refresh holds follow the visitor's choices
+### Telemetry processor labels come from Netdata; refresh holds follow the visitor's choices
+
+Idle-state processor names are the served `chart_labels.cpu` in served order. A drawn area keeps its content when the inventory resolves a device, choosing another processor reloads only the idle-state card, and the showcase hook waits on `isFetched`. `web/pages/telemetry/data/useTelemetryData.ts`, `data/netdataInventory.ts`, `data/useShowcaseTelemetryData.ts`, `controls/TrendChart.tsx`, `TelemetryWorkspace.tsx`.
+
 ## [2026.12.07.1513] - Telemetry socket and Zeek cards keep their failure through a refresh
 ### Telemetry socket and Zeek cards keep their failure through a refresh
 

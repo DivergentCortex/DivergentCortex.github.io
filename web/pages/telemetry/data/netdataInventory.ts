@@ -9,6 +9,7 @@ interface NetdataChart {
   family: string
   units: string
   dimensions: Record<string, { name: string }>
+  chart_labels?: Record<string, string>
 }
 
 export interface NetdataInventory { charts: Record<string, NetdataChart> }

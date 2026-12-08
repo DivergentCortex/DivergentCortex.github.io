@@ -20,8 +20,7 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
   const devices = useMemo(() => gpuDevices(inventory.data), [inventory.data])
   const selectedGpu = devices.find(device => device.id === gpu) ?? devices.at(0)
   const idleCpus = useMemo(() => Object.values(inventory.data?.charts ?? {}).filter(item => item.context === 'cpuidle.cpu_cstate_residency_time')
-    .map(item => ({ id: item.id, label: item.id.replace(/^cpu\.|_cpuidle$/g, '') }))
-    .sort((left, right) => left.label.localeCompare(right.label, undefined, { numeric: true })), [inventory.data])
+    .map(item => ({ id: item.id, label: item.chart_labels?.cpu ?? item.id })), [inventory.data])
   const selectedIdleCpu = idleCpus.find(item => item.id === idleCpu) ?? idleCpus.at(0)
   const definitions = useMemo(() => telemetryRoutes(inventory.data, selectedGpu?.id ?? gpu, allSensors, selectedIdleCpu?.id),
     [inventory.data, selectedGpu?.id, gpu, allSensors, selectedIdleCpu?.id])
@@ -84,8 +83,9 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
       continue
     }
     // A path the inventory refresh adds is unfetched, so the route keeps its last envelope meanwhile.
-    // Another range, GPU, processor or sensor set is another view and loads afresh.
-    const view = [route, range, selectedGpu?.id ?? gpu, selectedIdleCpu?.id, allSensors].join(' ')
+    // Another range, GPU or sensor set is another view and loads afresh, as is another processor for its
+    // idle history. The key holds what the visitor chose, so the inventory resolving a device keeps it.
+    const view = [route, range, gpu, allSensors, route === 'history_cpu_idle' ? idleCpu : ''].join(' ')
     views.add(view)
     if (definition.paths.some(path => pendingPaths.has(path))) {
       const held = heldEnvelopes.get(view)

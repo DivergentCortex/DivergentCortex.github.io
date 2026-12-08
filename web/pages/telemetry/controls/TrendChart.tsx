@@ -66,6 +66,7 @@ export function TrendChart({ title, envelope, series, unit, compact = false, nam
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, compact, tokens, unit, series, single, name])
 
+  if (!envelope) return <ContentState status="loading" />
   if (!rows.some(row => row.values.some(value => value !== null))) {
     return <ContentState status="unavailable" detail={envelope?.error?.message ?? `${title} has no live samples.`} />
   }
