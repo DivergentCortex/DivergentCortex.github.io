@@ -379,156 +379,136 @@
     },
     {
       "id": "task",
-      "title": "Task lifecycle",
-      "intro": "Claiming establishes ownership, not a frozen specification. Revisions and evidence accumulate alongside the lifecycle, before or after claiming. Review findings return to the specialist.",
-      "height": 432,
+      "title": "Engineering task lifecycle",
+      "intro": "One REWORK returns the candidate immediately. Two distinct PASS verdicts permit documentation and synchronization. The specification can change throughout the task; the ledger preserves the history.",
+      "height": 590,
       "nodes": [
         {
           "id": "create",
           "x": 30,
-          "y": 48,
+          "y": 35,
           "title": "Create task",
-          "sub": "Permanent objective",
-          "description": "A canonical task records the deliverable and acceptance.",
-          "tone": "core",
-          "article": ""
-        },
-        {
-          "id": "revision",
-          "x": 290,
-          "y": 48,
-          "title": "Initial revision",
-          "sub": "R0 / acceptance",
-          "description": "The current revision establishes the effective specification. Later revisions preserve earlier specifications.",
+          "sub": "Objective / R0",
+          "description": "Establish the permanent objective and initial specification.",
           "tone": "core",
           "article": ""
         },
         {
           "id": "claim",
-          "x": 550,
-          "y": 48,
+          "x": 420,
+          "y": 35,
           "title": "Claim / assignment",
-          "sub": "Ownership",
-          "description": "A specialist claims or is assigned the work. Later revisions do not necessarily change its owner.",
+          "sub": "Specialist ownership",
+          "description": "Ownership does not freeze the specification.",
           "tone": "work",
           "article": ""
         },
         {
           "id": "work",
-          "x": 810,
-          "y": 48,
+          "x": 420,
+          "y": 140,
           "title": "Implementation",
-          "sub": "Work and receipts",
-          "description": "Executes the current revision; records work evidence and handoffs when custody changes.",
+          "sub": "Current specification",
+          "description": "Execute the current revision and record work receipts.",
           "tone": "work",
           "article": ""
         },
         {
           "id": "verify",
+          "x": 420,
+          "y": 245,
+          "title": "Verification / preflight",
+          "sub": "Candidate evidence",
+          "description": "Verify behavior and regressions before formal review.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "huginn",
+          "x": 30,
+          "y": 350,
+          "title": "Huginn",
+          "sub": "Architecture / simplification",
+          "description": "Independent reviewer examines the candidate without seeing the other report.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "muninn",
+          "x": 420,
+          "y": 350,
+          "title": "Muninn",
+          "sub": "Failure modes / integrity",
+          "description": "Independent reviewer examines the same candidate and revision.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "gate",
           "x": 810,
-          "y": 182,
-          "title": "Verification",
-          "sub": "Source and behavior",
-          "description": "Read back the edit, verify behavior and check for regressions.",
-          "tone": "work",
-          "article": ""
-        },
-        {
-          "id": "preflight",
-          "x": 550,
-          "y": 182,
-          "title": "Peer preflight",
-          "sub": "Independent peer",
-          "description": "A peer checks the complete candidate against acceptance before formal review.",
-          "tone": "review",
-          "article": ""
-        },
-        {
-          "id": "ravens",
-          "x": 290,
-          "y": 182,
-          "title": "Raven reviews",
-          "sub": "Huginn and Muninn",
-          "description": "Independent verdicts bind to the current revision and candidate.",
-          "tone": "review",
-          "article": ""
-        },
-        {
-          "id": "verdict",
-          "x": 30,
-          "y": 182,
-          "title": "Review result",
-          "sub": "Pass or rework",
-          "description": "Both PASS verdicts permit documentation. REWORK returns to the specialist; repeated failure can require advisor intervention.",
-          "tone": "review",
-          "article": ""
-        },
-        {
-          "id": "docs",
-          "x": 30,
-          "y": 328,
-          "title": "Documentation",
-          "sub": "Record delivered behavior",
-          "description": "Update the relevant contracts, guides and history after accepted review.",
-          "tone": "work",
-          "article": ""
-        },
-        {
-          "id": "sync",
-          "x": 290,
-          "y": 328,
-          "title": "Synchronization",
-          "sub": "Verified landing",
-          "description": "Synchronize the accepted candidate and verify its landing.",
-          "tone": "work",
-          "article": ""
-        },
-        {
-          "id": "resolved",
-          "x": 550,
-          "y": 328,
-          "title": "Resolved",
-          "sub": "Verified result",
-          "description": "The permanent task retains evidence and history after seats depart.",
-          "tone": "observe",
+          "y": 350,
+          "title": "Review quorum",
+          "sub": "Two PASS / one REWORK",
+          "description": "One REWORK returns work; two distinct non-owner PASS verdicts permit documentation.",
+          "tone": "authority",
           "article": ""
         },
         {
           "id": "ledger",
           "x": 810,
-          "y": 328,
+          "y": 140,
           "title": "Revision / evidence ledger",
           "sub": "R / W / H / V / X",
-          "description": "Revisions, work receipts, handoffs, verdicts and rework records remain linked to the task. Revisions may occur before or after claiming.",
-          "tone": "core",
+          "description": "Persistent revisions, work receipts, handoffs, verdicts and rework records. Revisions may occur before or after assignment.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "docs",
+          "x": 810,
+          "y": 490,
+          "title": "Documentation",
+          "sub": "Accepted behavior",
+          "description": "Record delivered behavior after review acceptance.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "sync",
+          "x": 420,
+          "y": 490,
+          "title": "Synchronization",
+          "sub": "Verified landing",
+          "description": "Synchronize and verify publication.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "done",
+          "x": 30,
+          "y": 490,
+          "title": "Resolved",
+          "sub": "Durable result",
+          "description": "Evidence and history persist after seats depart.",
+          "tone": "observe",
           "article": ""
         }
       ],
       "edges": [
         {
           "from": "create",
-          "to": "revision",
-          "path": "M260 80 H290",
-          "label": "",
-          "lx": 0,
-          "ly": 0,
-          "both": false,
-          "dashed": false
-        },
-        {
-          "from": "revision",
           "to": "claim",
-          "path": "M520 80 H550",
-          "label": "",
-          "lx": 0,
-          "ly": 0,
+          "path": "M260 67 H420",
+          "label": "Open task",
+          "lx": 340,
+          "ly": 59,
           "both": false,
           "dashed": false
         },
         {
           "from": "claim",
           "to": "work",
-          "path": "M780 80 H810",
+          "path": "M535 99 V140",
           "label": "",
           "lx": 0,
           "ly": 0,
@@ -538,17 +518,27 @@
         {
           "from": "work",
           "to": "verify",
-          "path": "M925 112 V182",
-          "label": "Evidence",
-          "lx": 925,
-          "ly": 147,
+          "path": "M535 204 V245",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
           "both": false,
           "dashed": false
         },
         {
           "from": "verify",
-          "to": "preflight",
-          "path": "M810 214 H780",
+          "to": "huginn",
+          "path": "M480 309 V330 H145 V350",
+          "label": "Independent dispatch",
+          "lx": 292,
+          "ly": 322,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "verify",
+          "to": "muninn",
+          "path": "M590 309 V350",
           "label": "",
           "lx": 0,
           "ly": 0,
@@ -556,49 +546,49 @@
           "dashed": false
         },
         {
-          "from": "preflight",
-          "to": "ravens",
-          "path": "M550 214 H520",
-          "label": "",
-          "lx": 0,
-          "ly": 0,
+          "from": "huginn",
+          "to": "gate",
+          "path": "M260 382 H280 V437 H785 V395 H810",
+          "label": "Verdict",
+          "lx": 360,
+          "ly": 429,
           "both": false,
           "dashed": false
         },
         {
-          "from": "ravens",
-          "to": "verdict",
-          "path": "M290 214 H260",
-          "label": "",
-          "lx": 0,
-          "ly": 0,
+          "from": "muninn",
+          "to": "gate",
+          "path": "M650 382 H810",
+          "label": "Verdict",
+          "lx": 730,
+          "ly": 374,
           "both": false,
           "dashed": false
         },
         {
-          "from": "verdict",
+          "from": "gate",
           "to": "work",
-          "path": "M145 182 V18 H925 V48",
-          "label": "REWORK: correct findings",
-          "lx": 535,
-          "ly": 13,
+          "path": "M1040 382 H1060 V115 H690 V172 H650",
+          "label": "REWORK: either reviewer",
+          "lx": 854,
+          "ly": 107,
           "both": false,
           "dashed": false
         },
         {
-          "from": "verdict",
+          "from": "gate",
           "to": "docs",
-          "path": "M145 246 V328",
+          "path": "M925 414 V490",
           "label": "Both PASS",
-          "lx": 145,
-          "ly": 287,
+          "lx": 965,
+          "ly": 455,
           "both": false,
           "dashed": false
         },
         {
           "from": "docs",
           "to": "sync",
-          "path": "M260 360 H290",
+          "path": "M810 522 H650",
           "label": "",
           "lx": 0,
           "ly": 0,
@@ -607,8 +597,8 @@
         },
         {
           "from": "sync",
-          "to": "resolved",
-          "path": "M520 360 H550",
+          "to": "done",
+          "path": "M420 522 H260",
           "label": "",
           "lx": 0,
           "ly": 0,
@@ -616,22 +606,32 @@
           "dashed": false
         },
         {
-          "from": "work",
+          "from": "create",
           "to": "ledger",
-          "path": "M1040 80 H1060 V360 H1040",
-          "label": "Work records",
-          "lx": 1002,
-          "ly": 302,
+          "path": "M145 99 V125 H925 V140",
+          "label": "R0 / subsequent revisions",
+          "lx": 345,
+          "ly": 117,
           "both": false,
           "dashed": true
         },
         {
-          "from": "ravens",
+          "from": "work",
           "to": "ledger",
-          "path": "M405 246 V284 H925 V328",
-          "label": "Verdicts / revisions / handoffs",
-          "lx": 665,
-          "ly": 278,
+          "path": "M650 172 H810",
+          "label": "Work receipts",
+          "lx": 730,
+          "ly": 164,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "gate",
+          "to": "ledger",
+          "path": "M925 350 V204",
+          "label": "Verdicts / rework",
+          "lx": 978,
+          "ly": 275,
           "both": false,
           "dashed": true
         }
@@ -1042,6 +1042,796 @@
           "label": "Next work",
           "lx": 65,
           "ly": 300,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identity and seat lifecycle",
+      "intro": "Identity is established before launch, not asserted by the model. MCP admission and retained bindings enforce the verified seat; Synapse supervises the running session.",
+      "height": 465,
+      "nodes": [
+        {
+          "id": "request",
+          "x": 30,
+          "y": 40,
+          "title": "Operator / advisor",
+          "sub": "Launch request",
+          "description": "Select project, specialist, provider and permitted launch surface.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "compose",
+          "x": 420,
+          "y": 40,
+          "title": "Launch composition",
+          "sub": "Persona / project / provider",
+          "description": "Assemble instructions and provider-specific launch command.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "enroll",
+          "x": 810,
+          "y": 40,
+          "title": "Identity enrollment",
+          "sub": "Reservation / host binding",
+          "description": "Record host process ancestry and seat identity before starting the client.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "client",
+          "x": 810,
+          "y": 160,
+          "title": "Provider client",
+          "sub": "Bound process host",
+          "description": "Start the selected client beneath its recorded host process.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "admit",
+          "x": 420,
+          "y": 160,
+          "title": "MCP admission",
+          "sub": "Process verification",
+          "description": "Adopt recorded identity and verify the connection. Caller-supplied names are not proof.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "refuse",
+          "x": 30,
+          "y": 160,
+          "title": "Refused / revoked",
+          "sub": "Fail closed",
+          "description": "Unverified or revoked bindings cannot perform protected calls.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "monitor",
+          "x": 420,
+          "y": 280,
+          "title": "Synapse supervision",
+          "sub": "Context / terminal / work",
+          "description": "Observe session activity and context; coordinate continuation and relief.",
+          "tone": "core",
+          "article": "synapse"
+        },
+        {
+          "id": "continue",
+          "x": 810,
+          "y": 280,
+          "title": "Continue / compact",
+          "sub": "Same authorized session",
+          "description": "Where supported, coordinate context compaction or resume an existing session.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "release",
+          "x": 30,
+          "y": 280,
+          "title": "Seat release",
+          "sub": "Close reservation",
+          "description": "Release eligible seats or escalate reserved decisions; revoke the binding when closed.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "record",
+          "x": 420,
+          "y": 390,
+          "title": "Persistent session record",
+          "sub": "Identity / launch provenance",
+          "description": "Retain launch and session history independently of the lifetime of the terminal.",
+          "tone": "observe",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "request",
+          "to": "compose",
+          "path": "M260 72 H420",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "compose",
+          "to": "enroll",
+          "path": "M650 72 H810",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "enroll",
+          "to": "client",
+          "path": "M925 104 V160",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "client",
+          "to": "admit",
+          "path": "M810 192 H650",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "admit",
+          "to": "refuse",
+          "path": "M420 192 H260",
+          "label": "Invalid binding",
+          "lx": 340,
+          "ly": 184,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "admit",
+          "to": "monitor",
+          "path": "M535 224 V280",
+          "label": "Verified",
+          "lx": 570,
+          "ly": 252,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "monitor",
+          "to": "continue",
+          "path": "M650 312 H810",
+          "label": "Continue",
+          "lx": 730,
+          "ly": 304,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "continue",
+          "to": "client",
+          "path": "M1040 312 H1060 V192 H1040",
+          "label": "Resume",
+          "lx": 1020,
+          "ly": 254,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "monitor",
+          "to": "release",
+          "path": "M420 312 H260",
+          "label": "Relieve",
+          "lx": 340,
+          "ly": 304,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "release",
+          "to": "record",
+          "path": "M145 344 V422 H420",
+          "label": "Closure",
+          "lx": 280,
+          "ly": 414,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "enroll",
+          "to": "record",
+          "path": "M1040 72 H1065 V445 H650 V422",
+          "label": "Launch record",
+          "lx": 850,
+          "ly": 437,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "monitor",
+          "to": "record",
+          "path": "M535 344 V390",
+          "label": "Observations",
+          "lx": 583,
+          "ly": 370,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Governed operation lifecycle",
+      "intro": "The MCP adapter presents the operation, Warden decides policy and Daemon executes admitted work. Ordinary mutations are journaled and serialized. Task admission currently records attribution rather than universally blocking taskless changes.",
+      "height": 500,
+      "nodes": [
+        {
+          "id": "request",
+          "x": 30,
+          "y": 40,
+          "title": "Agent operation",
+          "sub": "MCP request",
+          "description": "An authenticated agent requests a registered operation.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "identity",
+          "x": 420,
+          "y": 40,
+          "title": "Identity admission",
+          "sub": "Retained seat binding",
+          "description": "Verify the caller through tsidentity and retain attribution in the daemon session.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "warden",
+          "x": 810,
+          "y": 40,
+          "title": "Warden",
+          "sub": "Policy / decision audit",
+          "description": "Evaluate applicable policy before governed effects; withhold an allowed action if decision audit fails.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "denied",
+          "x": 810,
+          "y": 170,
+          "title": "Refused operation",
+          "sub": "No governed effect",
+          "description": "Return refusal rather than falling back to unguarded writes.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "queue",
+          "x": 420,
+          "y": 170,
+          "title": "Daemon admission",
+          "sub": "Inspection / mutation queue",
+          "description": "For ordinary mutations validate inspected state and coordinate overlapping scopes. Task attribution is record_only.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "execute",
+          "x": 30,
+          "y": 170,
+          "title": "Execution",
+          "sub": "Admitted operation",
+          "description": "Execute the operation within its authorized scope.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "journal",
+          "x": 30,
+          "y": 300,
+          "title": "Operation journal",
+          "sub": "Intent / observed outcome",
+          "description": "Retain mutation intent, before-state and observed result; recover interrupted operations by inspecting postconditions.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "result",
+          "x": 420,
+          "y": 300,
+          "title": "Result to caller",
+          "sub": "Applied / refused / failed",
+          "description": "Return the actual result, not a success claim unsupported by the operation.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "evidence",
+          "x": 810,
+          "y": 300,
+          "title": "Synapse evidence",
+          "sub": "Task-bound projection",
+          "description": "Project compact, redacted evidence for associated tasks and reviewers.",
+          "tone": "observe",
+          "article": "synapse"
+        }
+      ],
+      "edges": [
+        {
+          "from": "request",
+          "to": "identity",
+          "path": "M260 72 H420",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "identity",
+          "to": "warden",
+          "path": "M650 72 H810",
+          "label": "Verified session",
+          "lx": 730,
+          "ly": 64,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "warden",
+          "to": "denied",
+          "path": "M925 104 V170",
+          "label": "Refuse",
+          "lx": 965,
+          "ly": 140,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "warden",
+          "to": "queue",
+          "path": "M810 72 H780 V202 H650",
+          "label": "Allow",
+          "lx": 741,
+          "ly": 194,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "queue",
+          "to": "execute",
+          "path": "M420 202 H260",
+          "label": "Admitted",
+          "lx": 340,
+          "ly": 194,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "execute",
+          "to": "journal",
+          "path": "M145 234 V300",
+          "label": "Observed result",
+          "lx": 206,
+          "ly": 270,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "journal",
+          "to": "result",
+          "path": "M260 332 H420",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "denied",
+          "to": "result",
+          "path": "M925 234 V265 H535 V300",
+          "label": "Refusal",
+          "lx": 770,
+          "ly": 257,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "journal",
+          "to": "evidence",
+          "path": "M145 364 V410 H925 V364",
+          "label": "Redacted task evidence",
+          "lx": 535,
+          "ly": 402,
+          "both": false,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "title": "Evidence and usage pipeline",
+      "intro": "Provider records are preserved before reporting. Each source has its own collection health. PostgreSQL owns derived figures; HTTP and MCP serve the same view contracts.",
+      "height": 500,
+      "nodes": [
+        {
+          "id": "providers",
+          "x": 30,
+          "y": 40,
+          "title": "Provider source records",
+          "sub": "Transcripts / usage",
+          "description": "Read provider-native transcripts and usage records without rewriting their files.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "quota",
+          "x": 30,
+          "y": 170,
+          "title": "Quota observations",
+          "sub": "Capture journal",
+          "description": "Record observations before database storage so temporary outages do not discard readings.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "adapters",
+          "x": 420,
+          "y": 40,
+          "title": "Collection adapters",
+          "sub": "Incremental ingestion",
+          "description": "Read new source records using adapter-specific positions and normalize provider fields.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "replay",
+          "x": 420,
+          "y": 170,
+          "title": "Journal replay",
+          "sub": "Idempotent storage",
+          "description": "Store captured quota readings with original timestamps and avoid duplicate observations.",
+          "tone": "work",
+          "article": ""
+        },
+        {
+          "id": "store",
+          "x": 810,
+          "y": 100,
+          "title": "PostgreSQL evidence store",
+          "sub": "Original + typed records",
+          "description": "Retain source records alongside normalized columns; persist file progress atomically with new rows.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "health",
+          "x": 420,
+          "y": 300,
+          "title": "Collection integrity",
+          "sub": "Per-source state",
+          "description": "Report stalled, unavailable, idle or failing adapters; missing evidence remains explicit.",
+          "tone": "review",
+          "article": ""
+        },
+        {
+          "id": "views",
+          "x": 810,
+          "y": 250,
+          "title": "SQL serving views",
+          "sub": "Usage / cost / quotas",
+          "description": "Calculate reporting values in database views; costs are estimates, missing values are not zero.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "http",
+          "x": 420,
+          "y": 420,
+          "title": "HTTP API",
+          "sub": "Operator reporting",
+          "description": "Expose read contracts to Synapse and Visage.",
+          "tone": "observe",
+          "article": "synapse"
+        },
+        {
+          "id": "mcp",
+          "x": 810,
+          "y": 420,
+          "title": "Read-only MCP",
+          "sub": "Agent queries",
+          "description": "Expose the same governed serving views to agents; newer retrieval remains planned.",
+          "tone": "observe",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "providers",
+          "to": "adapters",
+          "path": "M260 72 H420",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "quota",
+          "to": "replay",
+          "path": "M260 202 H420",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "adapters",
+          "to": "store",
+          "path": "M650 72 H735 V132 H810",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "replay",
+          "to": "store",
+          "path": "M650 202 H735 V152 H810",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "adapters",
+          "to": "health",
+          "path": "M420 72 H395 V332 H420",
+          "label": "Adapter state",
+          "lx": 350,
+          "ly": 285,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "replay",
+          "to": "health",
+          "path": "M535 234 V300",
+          "label": "Capture health",
+          "lx": 590,
+          "ly": 269,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "store",
+          "to": "views",
+          "path": "M925 164 V250",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "views",
+          "to": "http",
+          "path": "M810 282 H775 V452 H650",
+          "label": "HTTP",
+          "lx": 749,
+          "ly": 443,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "views",
+          "to": "mcp",
+          "path": "M925 314 V420",
+          "label": "MCP",
+          "lx": 954,
+          "ly": 369,
+          "both": false,
+          "dashed": false
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "Live infrastructure observability",
+      "intro": "Three distinct measurement paths feed operator-visible observations. Netdata measures host utilization, Zeek accounts for observed flows, and Linux diagnostics inspect sockets and routes. Socket ownership is not a bandwidth measurement.",
+      "height": 490,
+      "nodes": [
+        {
+          "id": "netdata",
+          "x": 30,
+          "y": 35,
+          "title": "Netdata",
+          "sub": "Host metrics / inventory",
+          "description": "Discover available charts and poll compute, memory, GPU, thermals, storage and interface readings.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "zeek",
+          "x": 420,
+          "y": 35,
+          "title": "Zeek",
+          "sub": "Connection records",
+          "description": "Observe completed flows and separate open-flow snapshots on configured capture interfaces.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "linux",
+          "x": 810,
+          "y": 35,
+          "title": "Linux diagnostics",
+          "sub": "Sockets / routes",
+          "description": "Inspect socket ownership and preferred IP routes under operator-controlled access.",
+          "tone": "infra",
+          "article": ""
+        },
+        {
+          "id": "charts",
+          "x": 30,
+          "y": 165,
+          "title": "Chart data",
+          "sub": "Live series / history",
+          "description": "Use Netdata chart data and history; hardware support and collector coverage vary.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "flows",
+          "x": 420,
+          "y": 165,
+          "title": "Destination accounting",
+          "sub": "Completed / open flows",
+          "description": "Visage APIs report completed-flow bytes and separate open-flow rates; process attribution remains unavailable.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "routes",
+          "x": 810,
+          "y": 165,
+          "title": "Socket / route API",
+          "sub": "Ownership / reachability",
+          "description": "Return observed socket details and route diagnostics, not inferred bytes per process.",
+          "tone": "core",
+          "article": ""
+        },
+        {
+          "id": "live",
+          "x": 420,
+          "y": 305,
+          "title": "Visage live telemetry",
+          "sub": "Operator-only view",
+          "description": "Present the distinct measurement sources and their limitations without inventing missing values.",
+          "tone": "observe",
+          "article": ""
+        },
+        {
+          "id": "snapshot",
+          "x": 30,
+          "y": 420,
+          "title": "Sanitized capture",
+          "sub": "Public-safe subset",
+          "description": "Project approved captured data, remove private identifiers and omit live-only panels.",
+          "tone": "authority",
+          "article": ""
+        },
+        {
+          "id": "demo",
+          "x": 810,
+          "y": 420,
+          "title": "Public showcase",
+          "sub": "Static demonstration",
+          "description": "Render a fixed sanitized snapshot; no live workstation access.",
+          "tone": "observe",
+          "article": ""
+        }
+      ],
+      "edges": [
+        {
+          "from": "netdata",
+          "to": "charts",
+          "path": "M145 99 V165",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "zeek",
+          "to": "flows",
+          "path": "M535 99 V165",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "linux",
+          "to": "routes",
+          "path": "M925 99 V165",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "charts",
+          "to": "live",
+          "path": "M145 229 V275 H470 V305",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "flows",
+          "to": "live",
+          "path": "M535 229 V305",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "routes",
+          "to": "live",
+          "path": "M925 229 V275 H600 V305",
+          "label": "",
+          "lx": 0,
+          "ly": 0,
+          "both": false,
+          "dashed": false
+        },
+        {
+          "from": "live",
+          "to": "snapshot",
+          "path": "M420 337 H145 V420",
+          "label": "Selected capture",
+          "lx": 265,
+          "ly": 329,
+          "both": false,
+          "dashed": true
+        },
+        {
+          "from": "snapshot",
+          "to": "demo",
+          "path": "M260 452 H810",
+          "label": "Release artifact",
+          "lx": 535,
+          "ly": 444,
           "both": false,
           "dashed": true
         }
