@@ -36,5 +36,5 @@ export const SERVED = showcase ? {
 
 /** Netdata serves AMD video memory in bytes. */
 export const AMD_VRAM = {
-  vramUsed: column('vram_used_bytes', 'B'), vramFree: column('vram_free_bytes', 'B'), vramTotal: column('vram_total_bytes', 'B'),
+  vramUsed: column('vram_used_bytes', 'bytes'), vramFree: column('vram_free_bytes', 'bytes'), vramTotal: column('vram_total_bytes', 'bytes'),
 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.12.07.1536] - Telemetry network captures and rebuilt showcase entry points
+### Telemetry network captures and rebuilt showcase entry points
+
+Captures of the Network page and its interface help, with the two utilization fields, are in `reports/screenshots/telemetry-served-units/`. The showcase entry pages point at the rebuilt bundle.
+
+## [2026.12.07.1535] - Telemetry live CPU route returns the average thread clock
+### Telemetry live CPU route returns the average thread clock
+
+The CPU route returns `clock_mhz` from Netdata's average of the `cpufreq.cpufreq` context.
+
+## [2026.12.07.1534] - Telemetry live CPU clock and network utilization match their help
+### Telemetry live CPU clock and network utilization match their help
+
+The CPU route reads Netdata's average of the thread clocks, so live CPU clock readouts have a served value. The network route reads the 1 minute traffic alarms. Interface help lists the two utilization fields and says they are 1 minute averages.
+
+## [2026.12.07.1533] - Telemetry live reads follow the selected GPU and interface chart
+### Telemetry live reads follow the selected GPU and interface chart
+
+AMD video memory total is Netdata's sum over the selected card's chart instance. Interface utilization alarms are keyed on the bandwidth chart id. AMD video memory is labelled `bytes`, as served. The CPU route no longer requests the frequency chart it did not read.
+
 ## [2026.12.07.1532] - Telemetry reads Netdata alarms with ?all
 ### Telemetry reads Netdata alarms with ?all
 

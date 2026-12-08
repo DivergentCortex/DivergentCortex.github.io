@@ -49,7 +49,7 @@ function amdRoutes(charts: readonly NetdataChart[], gpu: string): Partial<Record
   const gtt = source(AMD_CONTEXTS.gtt)
   const core = source(AMD_CONTEXTS.coreClock)
   const memory = source(AMD_CONTEXTS.memoryClock)
-  // Sensor charts and the context sum name no card, so both are attributed only when no other AMD card is listed.
+  // Sensor charts name no card, so they are attributed only when no other AMD card is listed.
   const onlyAmdCard = charts.every(item => item.context !== AMD_UTILIZATION || item.id === gpu)
   const amdSensor = (context: string) => {
     const [match, other] = charts.filter(item => item.context === context && item.id.startsWith('sensors.amdgpu-'))
@@ -60,7 +60,7 @@ function amdRoutes(charts: readonly NetdataChart[], gpu: string): Partial<Record
   const history = (item: NetdataChart | undefined, unit = item?.units ?? '') =>
     item ? series(chart(item.id, 30), unit) : undefined
   const vramPath = vram ? chart(vram.id) : null
-  const totalPath = onlyAmdCard ? sum(AMD_CONTEXTS.vram) : null
+  const totalPath = vram ? sum(AMD_CONTEXTS.vram, 1, 'selected', undefined, vram.id) : null
   const percentPath = vramPercent ? chart(vramPercent.id) : null
   const temperaturePath = temperature ? chart(temperature.id) : null
   const powerPath = power ? chart(power.id) : null
@@ -171,7 +171,7 @@ export function telemetryRoutes(inventory: NetdataInventory | undefined, gpu: st
           const linkSpeed = speed && speedKey ? latest(read, current(speed), dimensions(speed, speedKey)) : null
           // Netdata's traffic overflow alarms carry each direction's share of the link speed.
           const utilization = (direction: 'received' | 'sent') =>
-            alarms?.[`net.${id}.1m_${direction}_traffic_overflow`]?.value ?? null
+            bandwidth ? alarms?.[`${bandwidth.id}.1m_${direction}_traffic_overflow`]?.value ?? null : null
           return { interface_label: id, operational_state: stateKey ?? null,
             rx_kilobits_s: bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'received')) : null,
             tx_kilobits_s: bandwidth ? latest(read, current(bandwidth), dimensions(bandwidth, 'sent')) : null,

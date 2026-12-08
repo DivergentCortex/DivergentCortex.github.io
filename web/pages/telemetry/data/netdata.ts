@@ -18,16 +18,20 @@ export function chart(name: string, points = 1, options?: string): string {
   return `${BASE}/v1/data?${query}`
 }
 
-export function sum(contexts: string, points = 1, group = 'selected', dimensions?: string): string {
+export function sum(contexts: string, points = 1, group = 'selected', dimensions?: string, instances?: string): string {
   const query = new URLSearchParams({
     contexts, after: points === 1 ? '-10' : '-900', points: String(points), group_by: group, aggregation: 'sum', options: SERVED_TIME,
   })
   if (dimensions) query.set('dimensions', dimensions)
+  if (instances) query.set('instances', instances)
   return `${BASE}/v2/data?${query}`
 }
 
 const ACTIVE_CPU_DIMENSIONS = 'guest_nice|guest|steal|softirq|irq|user|system|nice'
 const paths = {
+  clockAverage: `${BASE}/v2/data?${new URLSearchParams({
+    contexts: 'cpufreq.cpufreq', after: '-10', points: '1', group_by: 'selected', aggregation: 'avg', options: SERVED_TIME,
+  })}`,
   cpu: sum('system.cpu', 1, 'selected', ACTIVE_CPU_DIMENSIONS),
   cores: sum('cpu.cpu', 1, 'instance', ACTIVE_CPU_DIMENSIONS),
   frequency: chart('cpu.cpufreq'),
@@ -135,9 +139,10 @@ const processRoute: Route = {
   }),
 }
 const cpuNow: Route = {
-  paths: [paths.cpu, paths.frequency, paths.load, paths.pressure, paths.switches, paths.interrupts, paths.processes],
+  paths: [paths.cpu, paths.clockAverage, paths.load, paths.pressure, paths.switches, paths.interrupts, paths.processes],
   rows: read => [{
     util_percent: latest(read, paths.cpu, 'selected'),
+    clock_mhz: latest(read, paths.clockAverage, 'selected'),
     load_1m: latest(read, paths.load, 'load1'),
     load_5m: latest(read, paths.load, 'load5'),
     load_15m: latest(read, paths.load, 'load15'),
@@ -155,11 +160,16 @@ const perCpu: Route = {
   }),
 }
 const networkNow: Route = {
-  paths: [paths.net, paths.netSpeed],
-  rows: read => [{
-    interface_label: 'enp5s0', link_speed_kilobits_s: latest(read, paths.netSpeed, 'speed'),
-    rx_kilobits_s: latest(read, paths.net, 'received'), tx_kilobits_s: latest(read, paths.net, 'sent'),
-  }],
+  paths: [paths.net, paths.netSpeed, NETDATA_ALARMS],
+  rows: (read, response) => {
+    const alarms = response(NETDATA_ALARMS)?.alarms
+    return [{
+      interface_label: 'enp5s0', link_speed_kilobits_s: latest(read, paths.netSpeed, 'speed'),
+      rx_kilobits_s: latest(read, paths.net, 'received'), tx_kilobits_s: latest(read, paths.net, 'sent'),
+      rx_percent: alarms?.[`${NETWORK}.1m_received_traffic_overflow`]?.value ?? null,
+      tx_percent: alarms?.[`${NETWORK}.1m_sent_traffic_overflow`]?.value ?? null,
+    }]
+  },
 }
 
 const eventCharts = [chart('system.ctxt', 30), chart('system.intr', 30)]
