@@ -103,7 +103,17 @@ export function SynapseWorkspace() {
     return page ? [{ page }] : []
   })
   const modal = overview.at(-1)?.page ?? null
-  const [tourIntroOpen, setTourIntroOpen] = useState(tourRequested)
+  const [tourIntroOpen, setTourIntroOpen] = useState(() => {
+    if (!import.meta.env.VITE_SHOWCASE) return false
+    if (tourRequested) return true
+    try { return sessionStorage.getItem('synapse.tour.offered') !== '1' }
+    catch { return true }
+  })
+  useEffect(() => {
+    if (!tourIntroOpen) return
+    try { sessionStorage.setItem('synapse.tour.offered', '1') }
+    catch (error) { logError(error, { source: 'Synapse walkthrough invitation' }) }
+  }, [tourIntroOpen])
   const [playing, setPlaying] = useState(false)
   const [playbackSpeed, setPlaybackSpeed] = useState(1)
   const [tourHistory, setTourHistory] = useState<{ stops: TourStop[]; index: number }>({ stops: [], index: -1 })
@@ -357,7 +367,7 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && orientation === null && storyStop === null && <Action onClick={() => setTourIntroOpen(true)}>Walkthrough</Action>}
+    {import.meta.env.VITE_SHOWCASE && <Action onClick={() => { if (touring) exitTour(); setTourIntroOpen(true) }}>Guided tour</Action>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     {import.meta.env.VITE_SHOWCASE

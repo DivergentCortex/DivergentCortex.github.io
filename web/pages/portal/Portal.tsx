@@ -43,7 +43,7 @@ function offsetOf(index: number, position: number, count: number): number {
 
 export function Portal() {
   const count = doors.length
-  const [position, setPosition] = useState(0)
+  const [position, setPosition] = useState(() => Math.max(0, doors.findIndex(door => door.id === 'synapse')))
   const [entering, setEntering] = useState(false)
   const [depthOpen, setDepthOpen] = useState(false)
   const dwell = useRef<number | undefined>(undefined)
@@ -76,6 +76,7 @@ export function Portal() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (entering || depthOpen) return
+      if (event.target instanceof Element && event.target.closest('.portal__panel')) return
       if (event.target instanceof HTMLElement && event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return
       if (event.key === 'ArrowRight') step(1)
       else if (event.key === 'ArrowLeft') step(-1)
@@ -112,6 +113,7 @@ export function Portal() {
   }, [])
 
   const onWheel = (event: WheelEvent<HTMLElement>) => {
+    if (event.target instanceof Element && event.target.closest('.portal__panel')) return
     const now = Date.now()
     if (window.matchMedia('(max-width: 72rem)').matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return
     const delta = event.deltaY || event.deltaX
@@ -149,7 +151,7 @@ export function Portal() {
         })}
       </div>
       {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
-        <div className="portal__panel">
+        <div className="portal__panel" tabIndex={0} role="region" aria-label="Product explanation">
           <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}
             actions={product.depth && <Button variant="secondary" size="small" aria-haspopup="dialog"
               aria-label={`Go deeper: how ${current.display_name} is built`} onClick={() => setDepthOpen(true)}>Go deeper</Button>}>
@@ -163,13 +165,12 @@ export function Portal() {
             {product.also && <p>{product.also}</p>}
           </Card>}
         </div>
-        <div className="portal__panel">
+        <div className="portal__panel" tabIndex={0} role="region" aria-label="Product capabilities and examples">
           <Card className="portal__product-capabilities" title={product.capabilities_label ?? 'What you can do'}>
             {product.capabilities.map(capability => <p key={capability.title}><strong>{capability.title}.</strong> {capability.text}</p>)}
           </Card>
           <Card className="portal__product-example" title={product.try_label ?? 'What to try'}
             footer={<>
-              {product.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
               <Button href={current.href} variant="secondary" size="small">{product.demo_label ?? `Open ${current.display_name} demo`}</Button>
             </>}>
             <p>{product.try}</p>
@@ -179,9 +180,12 @@ export function Portal() {
       <div className="portal__caption">
         <span className="portal__counter">{ROMAN[active]} / {ROMAN[count - 1]}</span>
         <h1 className="portal__title">{current.display_name}</h1>
-        <Button variant="ghost" disabled={!current.href} onClick={enter}>
-          {import.meta.env.VITE_SHOWCASE && current.id !== 'library' ? `Open ${current.display_name} demo` : current.action}
-        </Button>
+        <div className="portal__entry-actions">
+          {import.meta.env.VITE_SHOWCASE && product?.tour_href && <Button href={product.tour_href} variant="primary" size="small">Start guided tour</Button>}
+          <Button variant="ghost" disabled={!current.href} onClick={enter}>
+            {import.meta.env.VITE_SHOWCASE && current.id !== 'library' ? `Open ${current.display_name} demo` : current.action}
+          </Button>
+        </div>
         <nav className="portal__nav" aria-label="Doorways">
           {doors.map((door, index) => (
             <Button key={door.id} variant={index === active ? 'primary' : 'quiet'} size="small"

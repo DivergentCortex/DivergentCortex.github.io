@@ -1,5 +1,7 @@
 # Portal page
 
+The portal opens on Synapse. Its guided-tour action sits next to the central doorway action, not below the side-panel copy. At desktop widths, each side panel scrolls within the viewport; scrolling a side panel does not rotate the doorways. At narrow widths the panels return to document flow. The Synapse workspace offers its existing walkthrough on first arrival and through its Guided tour header control.
+
 The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It calls no endpoint. In a build with `VITE_SHOWCASE` set, side panels explain the current doorway's product from `showcase.json` and an overview card sits under the doorway chips (see [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md#portal)).
 
 ## Built

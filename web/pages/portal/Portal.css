@@ -192,11 +192,13 @@
   position: absolute;
   inset-inline: var(--cortex-space-lg);
   inset-block-start: 17%;
+  inset-block-end: var(--cortex-space-lg);
+  min-block-size: 0;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(2, clamp(18rem, 27vw, 34rem));
   justify-content: space-between;
-  align-items: start;
+  align-items: stretch;
   pointer-events: none;
 }
 
@@ -224,7 +226,19 @@
   display: grid;
   gap: var(--cortex-space-md);
   align-content: start;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
+
+.portal__entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cortex-space-sm);
+}
+.portal__caption .portal__entry-actions .cortex-button { opacity: 1; }
 
 :is(.portal__showcase, .portal__depth) p {
   margin: 0;
@@ -248,6 +262,7 @@
     inline-size: min(calc(100% - 2 * var(--cortex-space-lg)), 58rem);
     margin-block-end: var(--cortex-space-lg);
   }
+  .portal__panel { overflow: visible; }
   .portal__caption { grid-row: 2; }
 }
 
