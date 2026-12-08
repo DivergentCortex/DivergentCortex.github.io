@@ -1,0 +1,9 @@
+[
+  {"name": "address set wins over runtime dir", "env": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/custom/bus", "XDG_RUNTIME_DIR": "/run/user/2000"}, "uid": 1000, "expected": "unix:path=/custom/bus"},
+  {"name": "address unset, runtime dir set", "env": {"XDG_RUNTIME_DIR": "/run/user/1234"}, "uid": 1000, "expected": "unix:path=/run/user/1234/bus"},
+  {"name": "both unset uses uid fallback", "env": {}, "uid": 1000, "expected": "unix:path=/run/user/1000/bus"},
+  {"name": "uid fallback follows the uid", "env": {}, "uid": 4242, "expected": "unix:path=/run/user/4242/bus"},
+  {"name": "blank address and blank runtime dir count as unset", "env": {"DBUS_SESSION_BUS_ADDRESS": "   ", "XDG_RUNTIME_DIR": ""}, "uid": 1000, "expected": "unix:path=/run/user/1000/bus"},
+  {"name": "address is trimmed", "env": {"DBUS_SESSION_BUS_ADDRESS": "  unix:abstract=/tmp/dbus-x  "}, "uid": 1000, "expected": "unix:abstract=/tmp/dbus-x"},
+  {"name": "non-unix address passes through unchanged", "env": {"DBUS_SESSION_BUS_ADDRESS": "tcp:host=localhost,port=55555"}, "uid": 1000, "expected": "tcp:host=localhost,port=55555"}
+]

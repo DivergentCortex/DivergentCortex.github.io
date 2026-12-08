@@ -1,0 +1,1 @@
+export declare const configureLogging: (value: import("./types.js").LoggingConfiguration) => void, reportLogFailure: (stage: string) => void, configuredContext: () => string | undefined, configuredTarget: (name: string) => import("./types.js").LazyLogTarget | undefined, deliverRecord: (record: import("./types.js").LogRecord) => void;

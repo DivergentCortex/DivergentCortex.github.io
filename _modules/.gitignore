@@ -1,0 +1,117 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Prebuilt TypeScript runtime contracts for rootDir-limited consumers
+!ts/tslogger/dist/
+ts/tslogger/dist/tests/
+# Emitted beside the root barrels and test sources by `npm test` in ts/tslogger
+/ts/tslogger/index.js
+/ts/tslogger/logger.js
+/ts/tslogger/cleanup.js
+/ts/tslogger/tests/logger.test.js
+/ts/tslogger/tests/cleanup.test.js
+/ts/tslogger/tests/delivery.test.js
+!ts/tsprocess/dist/
+!ts/tsconfig/dist/
+!ts/tsdates/dist/
+ts/tsdates/dist/tests/
+!ts/tspaths/dist/
+ts/tspaths/dist/tests/
+!ts/tsvalidate/dist/
+
+# Node / JavaScript / TypeScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# Test caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Claude Code session artifacts
+.claude/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Logs (generated output, not source)
+*.log
+!ps/DivergentCortex.Witness/examples/logs/*.log
+
+# PowerShell runtime logs
+ps/**/logs/
+!ps/**/examples/logs/
+
+py/tests/*
+.archive
+.archives
+.pytest_cache
+.reviews/*
+.ruff_cache
+.candidate-2728/
+# npm pack output of the ts families, staged for consumers that vendor tarballs
+.packed/
+py/pyidentity/tests/
+ts/tsidentity/tests/
+py/os
+
+# Keep the canonical database regression suites in source control.
+!py/pydb/tests/
+!py/pydb/tests/*.py
+!py/pydb/tests/integration/
+!py/pydb/tests/integration/*.py
+
+brand-media/DivergentCortex_Media.zip
+# Track process-instance verification despite the fleet-wide tests ignore.
+!py/pyprocess/tests/
+py/pyprocess/tests/*
+!py/pyprocess/tests/test_process_identity.py
+!py/pyprocess/tests/test_stdio_peer.py
+!py/pyprocess/tests/test_session_bus.py
+!py/pyprocess/tests/test_process_results.py
+
+# Prebuilt dist for the identity and MCP families Axon loads at runtime
+!ts/tsidentity/dist/
+!ts/tssecrets/dist/
+!ts/tspostgres/dist/
+!ts/tsmcp/dist/
+ts/tsmcp/dist/tests/
+ts/tsmcp/dist/examples/
+
+# Track the identity suites and the shared parity fixtures
+!ts/tsidentity/tests/
+!py/pyidentity/tests/
+
+# Added by Local Commit: a commit hook refuses these
+/ts/tsidentity/test-dist/identity.test.js
+
+# Added by Local Commit: a commit hook refuses these
+/py/pylogger/tests/test_redaction.py

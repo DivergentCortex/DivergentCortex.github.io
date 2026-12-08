@@ -1,0 +1,18 @@
+{
+  "name": "@divergent-cortex/tsidentity",
+  "version": "2026.11.16-2059",
+  "canonicalVersion": "2026.11.16.2059",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

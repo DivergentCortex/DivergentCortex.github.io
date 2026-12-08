@@ -1,0 +1,29 @@
+{
+  "next_local": [
+    {"name": "same day pm", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:00.000Z", "hour": 3, "minute": 30, "meridiem": "pm", "expected": "2026-03-10T23:30:00.000Z"},
+    {"name": "passed am rolls to next day", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:00.000Z", "hour": 11, "minute": 0, "meridiem": "am", "expected": "2026-03-11T19:00:00.000Z"},
+    {"name": "equal to now rolls to next day", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:00.000Z", "hour": 12, "minute": 0, "meridiem": "pm", "expected": "2026-03-11T20:00:00.000Z"},
+    {"name": "12 am is midnight", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:00.000Z", "hour": 12, "minute": 0, "meridiem": "AM", "expected": "2026-03-11T08:00:00.000Z"},
+    {"name": "24 hour without meridiem", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:00.000Z", "hour": 23, "minute": 59, "meridiem": null, "expected": "2026-03-11T07:59:00.000Z"},
+    {"name": "seconds and ms of now are ignored", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:59.999Z", "hour": 12, "minute": 1, "meridiem": null, "expected": "2026-03-10T20:01:00.000Z"},
+    {"name": "summer time same day", "tz": "America/Los_Angeles", "now": "2026-07-15T19:00:00.000Z", "hour": 1, "minute": 15, "meridiem": "pm", "expected": "2026-07-15T20:15:00.000Z"},
+    {"name": "summer time next day", "tz": "America/Los_Angeles", "now": "2026-07-15T19:00:00.000Z", "hour": 9, "minute": 0, "meridiem": "am", "expected": "2026-07-16T16:00:00.000Z"},
+    {"name": "roll across the fall-back day keeps wall clock", "tz": "America/Los_Angeles", "now": "2026-10-31T20:00:00.000Z", "hour": 12, "minute": 0, "meridiem": "pm", "expected": "2026-11-01T20:00:00.000Z"}
+  ],
+  "elapsed": [
+    {"start": 1000, "now": 4500, "expected": 3500},
+    {"start": 4500, "now": 1000, "expected": -3500},
+    {"start": 1785000000000, "now": 1785000000000, "expected": 0}
+  ],
+  "invalid": [
+    {"hour": 0, "minute": 0, "meridiem": "am", "error": "range"},
+    {"hour": 13, "minute": 0, "meridiem": "pm", "error": "range"},
+    {"hour": 24, "minute": 0, "meridiem": null, "error": "range"},
+    {"hour": -1, "minute": 0, "meridiem": null, "error": "range"},
+    {"hour": 1, "minute": 60, "meridiem": null, "error": "range"},
+    {"hour": 1, "minute": 0, "meridiem": "noon", "error": "range"},
+    {"hour": 1.5, "minute": 0, "meridiem": null, "error": "type"},
+    {"hour": 1, "minute": "30", "meridiem": null, "error": "type"},
+    {"hour": 1, "minute": 0, "meridiem": 5, "error": "type"}
+  ]
+}

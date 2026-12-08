@@ -1,0 +1,42 @@
+{
+  "leaf": [
+    {"value": "/repo/app", "expected": "app"},
+    {"value": "/repo/app/", "expected": "app"},
+    {"value": "/repo//app//", "expected": "app"},
+    {"value": "app", "expected": "app"},
+    {"value": "app/", "expected": "app"},
+    {"value": "/repo/app.tar.gz", "expected": "app.tar.gz"},
+    {"value": "/repo/.hidden", "expected": ".hidden"},
+    {"value": "/repo/ spaced name ", "expected": " spaced name "},
+    {"value": "/repo/file.py:17", "expected": "file.py:17"},
+    {"value": "/repo/a\\b", "expected": "a\\b"},
+    {"value": "/repo/app/.", "expected": "app"},
+    {"value": "/repo/app/..", "expected": ".."},
+    {"value": "./app", "expected": "app"},
+    {"value": "", "expected": ""},
+    {"value": ".", "expected": ""},
+    {"value": "/", "expected": ""},
+    {"value": "//", "expected": ""}
+  ],
+  "leaf_invalid": [null, 5, ["/a"], {"path": "/a"}],
+  "path_list": [
+    {"entries": ["/a", "/b"], "expected": "/a:/b"},
+    {"entries": ["/only"], "expected": "/only"},
+    {"entries": [], "expected": ""},
+    {"entries": ["/a", "/a"], "expected": "/a:/a"},
+    {"entries": ["rel/path", "../up"], "expected": "rel/path:../up"},
+    {"entries": ["/repo/ spaced ", "/x"], "expected": "/repo/ spaced :/x"},
+    {"entries": ["/a/b/", "/c//d"], "expected": "/a/b/:/c//d"}
+  ],
+  "path_list_invalid": [
+    {"entries": ["/a", 5], "error": "type"},
+    {"entries": ["/a", null], "error": "type"},
+    {"entries": ["/a", ""], "error": "type"},
+    {"entries": ["   "], "error": "type"},
+    {"entries": "/a:/b", "error": "type"},
+    {"entries": null, "error": "type"},
+    {"entries": ["/a:b"], "error": "range"},
+    {"entries": ["/a", "/b:c"], "error": "range"},
+    {"entries": ["/a\u0000b"], "error": "range"}
+  ]
+}

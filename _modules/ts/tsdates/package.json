@@ -1,0 +1,10 @@
+{
+  "name": "@divergent-cortex/tsdates",
+  "version": "2026.11.1-1535",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "npm run build && TZ=America/Los_Angeles node --test tests/*.test.mjs dist/tests/*.test.js" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.7.2" }
+}

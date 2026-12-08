@@ -1,0 +1,1 @@
+../../docs/architecture/logger-contract.md

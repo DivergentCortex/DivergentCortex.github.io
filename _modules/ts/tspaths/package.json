@@ -1,0 +1,21 @@
+{
+  "name": "@divergent-cortex/tspaths",
+  "version": "2026.11.15-1982",
+  "canonicalVersion": "2026.11.15.1982",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./paths.js": "./dist/paths.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.tests.json && node dist/tests/paths.test.js && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

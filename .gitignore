@@ -1,6 +1,3 @@
-# Local developer module bridge (machine-local symlink; never tracked)
-_modules
-
 # Dependencies and virtual environments
 node_modules/
 .venv/

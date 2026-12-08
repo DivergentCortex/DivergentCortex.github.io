@@ -1,0 +1,20 @@
+{
+  "name": "@divergent-cortex/tsmcp",
+  "version": "2026.11.1-1495",
+  "canonicalVersion": "2026.11.01.1495",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/index.js" },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext tests/types.ts && node --test tests/*.test.mjs",
+    "probe": "npm run build && node dist/examples/probe.js"
+  },
+  "dependencies": { "zod": "^3.25.0", "zod-to-json-schema": "^3.25.0" },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

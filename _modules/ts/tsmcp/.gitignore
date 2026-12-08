@@ -1,0 +1,7 @@
+/node_modules/
+/dist/tests/
+/dist/examples/
+/logs/*
+!/logs/README.md
+/examples/logs/*
+!/examples/logs/README.md

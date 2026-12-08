@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "rootDir": ".",
+    "outDir": ".",
+    "noEmitOnError": true,
+    "skipLibCheck": true
+  },
+  "include": ["tests/logger.test.ts", "tests/cleanup.test.ts", "tests/delivery.test.ts"],
+  "exclude": ["node_modules"]
+}

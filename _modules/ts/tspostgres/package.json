@@ -1,0 +1,25 @@
+{
+  "name": "@divergent-cortex/tspostgres",
+  "version": "2026.11.16-2033",
+  "canonicalVersion": "2026.11.16.2033",
+  "private": true,
+  "files": ["dist", "src", "README.md", "CONTRACT.md", "OWNERSHIP.md", "CHANGELOG.md"],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.0",
+    "pg-connection-string": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.7.2"
+  }
+}

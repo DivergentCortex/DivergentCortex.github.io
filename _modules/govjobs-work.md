@@ -1,0 +1,344 @@
+- generic [ref=f4e1]:
+  - form
+  - link [ref=f4e2] [cursor=pointer]:
+    - paragraph [ref=f4e3]: Skip to main content
+  - generic [ref=f4e5]:
+    - text: ✉ 
+    - main [ref=f4e6]:
+      - generic [ref=f4e7]:
+        - generic [ref=f4e9]:
+          - navigation "job details" [ref=f4e10]:
+            - generic [ref=f4e11]:
+              - heading "Systems Administrator" [level=1] [ref=f4e12]
+              - link "Click here to open the job details in a new tab" [ref=f4e14] [cursor=pointer]:
+                - /url: "#"
+                - text: Job Details
+          - navigation [ref=f4e15]:
+            - generic [ref=f4e16]:
+              - generic [ref=f4e17]:
+                - text: "Applying as: Joe Leggett |"
+                - link "Click here to open the support page in a new tab" [ref=f4e18] [cursor=pointer]:
+                  - /url: /home/applicationguide
+                  - text: Support
+                - text: ❓
+              - button "Close" [ref=f4e19] [cursor=pointer]: ␡
+        - generic "online application" [ref=f4e33]:
+          - text: 💼 💼 📖 … 📎 ❓ 📤
+          - tablist [ref=f4e34]:
+            - generic "You are currently on the Info tab which is the tab 1 out of 9 for your job application" [ref=f4e35]
+            - tab "Info section has been successfully completed" [ref=f4e36] [cursor=pointer]:
+              - text: ℹ Info
+              - generic [ref=f4e37]: section has been successfully completed
+            - generic [ref=f4e38]: ✓
+            - tab "You are now on Work section. Work Experience block is opened. 9items added." [active] [selected] [ref=f4e39]:
+              - generic [ref=f4e40]: 💼
+              - text: Work (9)
+              - generic [ref=f4e41]: items added.
+            - tab "Education (1) items added." [ref=f4e42] [cursor=pointer]:
+              - generic [ref=f4e43]: 📖
+              - text: Education (1)
+              - generic [ref=f4e44]: items added.
+            - tab "Additional" [ref=f4e45] [cursor=pointer]:
+              - generic [ref=f4e46]: …
+              - text: Additional
+            - tab "References (3) items added." [ref=f4e47] [cursor=pointer]:
+              - text:  References (3)
+              - generic [ref=f4e48]: items added.
+            - tab "Attachments" [ref=f4e49] [cursor=pointer]:
+              - generic [ref=f4e50]: 📎
+              - text: Attachments
+            - tab "Questions" [ref=f4e51] [cursor=pointer]:
+              - generic [ref=f4e52]: ❓
+              - text: Questions
+            - tab "Review" [ref=f4e53] [cursor=pointer]:  Review
+            - tab "Certify" [disabled]:
+              - generic: 📤
+              - text: Certify
+          - generic "Online application" [ref=f4e54]:
+            - text: ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎
+            - navigation "Work tab" [ref=f4e56]:
+              - heading "Work Experience" [level=2] [ref=f4e57]: Work Experience +
+              - text: +
+              - button "Add work experience" [ref=f4e58] [cursor=pointer]: +Add work experience
+              - generic [ref=f4e60]:
+                - button "edit LinkUs Technologies work experience" [ref=f4e61] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e62]:
+                  - term [ref=f4e63]: Company/Agency
+                  - definition [ref=f4e64]: LinkUs Technologies
+                  - term [ref=f4e65]: Address
+                  - definition [ref=f4e66]:
+                    - generic [ref=f4e67]:
+                      - generic [ref=f4e68]: 1263 SW Lake Rd
+                      - generic [ref=f4e69]: Redmond, OR 97756
+                      - generic [ref=f4e70]: US
+                  - term [ref=f4e71]: Phone
+                  - definition [ref=f4e72]: "5594763098"
+                  - term [ref=f4e73]: Website
+                  - definition
+                  - term [ref=f4e74]: Position
+                  - definition [ref=f4e75]: Installation & Repair Technician
+                  - term [ref=f4e76]: Hours/Week
+                  - definition [ref=f4e77]: "45"
+                  - term [ref=f4e78]: Employees Supervised
+                  - definition
+                  - term [ref=f4e79]: Dates
+                  - definition [ref=f4e80]: February 2020 - May 2020
+                  - term [ref=f4e81]: Supervisor
+                  - definition [ref=f4e82]: Jacob, Field Service Manager
+                  - term [ref=f4e83]: Reason For Leaving
+                  - definition [ref=f4e84]: Needed to relocate to Eugene to be closer to my Mother which has health issues and needs someone close by to help out. Also, I like the Eugene/Valley area.
+                  - term [ref=f4e85]: May we contact this employer?
+                  - definition [ref=f4e86]: "No"
+                  - term [ref=f4e87]: Duties Summary
+                  - definition [ref=f4e88]: •Meet with new and existing customers to assess best possible location for optimal satellite signal and aesthetically pleasing cabling. •Install, position, troubleshoot and setup receivers in homes, garages, mobile homes and shops. •Upsell customers on newer products and video/audio upgrades whenever possible.
+              - generic [ref=f4e90]:
+                - button "edit InfoSys Technologies Ltd. work experience" [ref=f4e91] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e92]:
+                  - term [ref=f4e93]: Company/Agency
+                  - definition [ref=f4e94]: InfoSys Technologies Ltd.
+                  - term [ref=f4e95]: Address
+                  - definition [ref=f4e96]:
+                    - generic [ref=f4e97]:
+                      - generic [ref=f4e98]: 2700 SE S St.
+                      - generic [ref=f4e99]: Bentonville, OR 72712
+                      - generic [ref=f4e100]: US
+                  - term [ref=f4e101]: Phone
+                  - definition [ref=f4e102]: "4792714600"
+                  - term [ref=f4e103]: Website
+                  - definition
+                  - term [ref=f4e104]: Position
+                  - definition [ref=f4e105]: Infrastructure Technology Specialist
+                  - term [ref=f4e106]: Hours/Week
+                  - definition [ref=f4e107]: "40"
+                  - term [ref=f4e108]: Employees Supervised
+                  - definition
+                  - term [ref=f4e109]: Dates
+                  - definition [ref=f4e110]: June 2018 - December 2018
+                  - term [ref=f4e111]: Supervisor
+                  - definition [ref=f4e112]: Ram, Team Supervisor
+                  - term [ref=f4e113]: Reason For Leaving
+                  - definition [ref=f4e114]: Contract End/Completed, Returned back to Oregon
+                  - term [ref=f4e115]: May we contact this employer?
+                  - definition [ref=f4e116]: "No"
+                  - term [ref=f4e117]: Duties Summary
+                  - definition [ref=f4e118]: •Create and execute plans for change in the RX pharmacy environment including server systems, networking equipment, replacement and decommission. •Create solid documentation on ownership, naming conventions, purpose and location of servers and related systems. •Create scripted automation to monitor server, standalone systems and network performance, downtime and stability. Also, present this information into a database driven web interface. •Imaging and Software deployment and package troubleshooting. •Reporting and breakdown of lab infrastructure systems. •Exporting reports for software installations, image dates and system details. oUsing reports to build custom inventory database specifically for the pharmacy lab clients. oTroubleshoot systems that are in the wrong collections. oDeployment through task sequences and application msi deployment. Updates to software using available .msi or .exe packing. Extracting .msi from .exe executables. •Deploy systems needed for lab testing – Workstations and servers, mimicking the production environment as close as possible. •Responsible for application testing, performance testing, network testing, and stability testing. •Operate within standard operating procedures (SOPs). •Identified and procured the hardware needed to satisfy repairs. •Identified and deployed systems with specifications to emulate the production environment exactly. •Remove old servers and took apart useful parts for recycling. Racked and stacked new servers. •Troubleshot desktop issues by replacing RAM, wiping drives, re-imaging computers and checking power supply. •PowerShell scripting to automate daily tasks (i.e. logging into servers, checking network details and configurations, checking logs and other troubleshooting tasks). •Automate alerts for issues gone unknown until lab/testing impact has occurred. •Worked with physical hardware and virtual machines, VMware, Dell and HP. •Documented and kept detailed records of all work/processes performed.
+              - generic [ref=f4e120]:
+                - button "edit Walmart Corporate Home Office work experience" [ref=f4e121] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e122]:
+                  - term [ref=f4e123]: Company/Agency
+                  - definition [ref=f4e124]: Walmart Corporate Home Office
+                  - term [ref=f4e125]: Address
+                  - definition [ref=f4e126]:
+                    - generic [ref=f4e127]:
+                      - generic [ref=f4e128]: 805 Moberly Ln.
+                      - generic [ref=f4e129]: Bentonville, OR 72712
+                      - generic [ref=f4e130]: US
+                  - term [ref=f4e131]: Phone
+                  - definition [ref=f4e132]: "4792734488"
+                  - term [ref=f4e133]: Website
+                  - definition
+                  - term [ref=f4e134]: Position
+                  - definition [ref=f4e135]: Technician Level VI – Network Operations Center
+                  - term [ref=f4e136]: Hours/Week
+                  - definition [ref=f4e137]: "40"
+                  - term [ref=f4e138]: Employees Supervised
+                  - definition
+                  - term [ref=f4e139]: Dates
+                  - definition [ref=f4e140]: October 2017 - April 2018
+                  - term [ref=f4e141]: Supervisor
+                  - definition [ref=f4e142]: Jerrod, Team Supervisor
+                  - term [ref=f4e143]: Reason For Leaving
+                  - definition [ref=f4e144]: Night Shift! Moved on with opportunities with InfoSys and IDC Technologies.
+                  - term [ref=f4e145]: May we contact this employer?
+                  - definition [ref=f4e146]: "No"
+                  - term [ref=f4e147]: Duties Summary
+                  - definition [ref=f4e148]: •Managed and resolved critical customer incidents, requests, and escalations received through various communications (for example, phone calls, email, system software, walk-ups) working independently. Documented within ServiceNow and Remedy 8. •Troubleshot and resolve complex issues including network equipment, switches and routers, servers and storage capacity issues. •Explain network equipment locations and instructions to non-technical personnel for restarts and local troubleshooting when necessary.
+              - generic [ref=f4e150]:
+                - button "edit Walmart Corporate Home Office work experience" [ref=f4e151] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e152]:
+                  - term [ref=f4e153]: Company/Agency
+                  - definition [ref=f4e154]: Walmart Corporate Home Office
+                  - term [ref=f4e155]: Address
+                  - definition [ref=f4e156]:
+                    - generic [ref=f4e157]:
+                      - generic [ref=f4e158]: 805 Moberly Ln.
+                      - generic [ref=f4e159]: Bentonville, AR 72712
+                      - generic [ref=f4e160]: US
+                  - term [ref=f4e161]: Phone
+                  - definition [ref=f4e162]: "4792734488"
+                  - term [ref=f4e163]: Website
+                  - definition [ref=f4e164]: www.walmart.com
+                  - term [ref=f4e165]: Position
+                  - definition [ref=f4e166]: Intrusion Analyst III - Cyber Security
+                  - term [ref=f4e167]: Hours/Week
+                  - definition [ref=f4e168]: "40"
+                  - term [ref=f4e169]: Employees Supervised
+                  - definition
+                  - term [ref=f4e170]: Dates
+                  - definition [ref=f4e171]: May 2016 - January 2017
+                  - term [ref=f4e172]: Supervisor
+                  - definition [ref=f4e173]: Gavin Clark, SOC Manager
+                  - term [ref=f4e174]: Reason For Leaving
+                  - definition [ref=f4e175]: Moved out of area.
+                  - term [ref=f4e176]: May we contact this employer?
+                  - definition [ref=f4e177]: "No"
+                  - term [ref=f4e178]: Duties Summary
+                  - definition [ref=f4e179]: •SCCM Environment of more than 750,000 clients. •Monitored security of critical systems (e-mail servers, database servers, web servers, etc.); also changed highly sensitive computer and network security controls to ensure appropriate system administrative actions; investigated and reported on noted irregularities and confirmed proper access. •Responsible for SQL injection, port scanning, cross-site scripting, general vulnerabilities and exploits in Windows Operating Systems, IIS and Linux web servers and related operating systems. •Researched types of attacks to evaluate true threats and escalate as needed. •Provided 24/7 network surveillance and configuration recommendations for over 700,000 computers and network area storage devices on a global WAN spanning United States, Mexico, Brazil, China, the UK and more. •Worked with multiple teams/departments to help remediate identified security threats. •Wrote PowerShell scripts to automate checks for Windows patches and other vulnerability data such as OS version and service pack level and possible exploits. •Administered and maintained user access controls and procedures to prevent unauthorized access. •Compiled and generated security reports on system and network access on a weekly basis. •Utilized security Information and Event Management (SIEM), Intrusion Detection & Prevention (IDS / IPS), Data Leakage Prevention (DLP), forensics, sniffers and malware analysis tools. •Assessed and validated threats such as SQL Injection, Cross Site Scripting, Web Server Vulnerabilities, and general Operating System vulnerabilities (Windows & Linux). •Worked with ServiceNow and Remedy.
+              - generic [ref=f4e181]:
+                - button "edit Springdale Public Schools work experience" [ref=f4e182] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e183]:
+                  - term [ref=f4e184]: Company/Agency
+                  - definition [ref=f4e185]: Springdale Public Schools
+                  - term [ref=f4e186]: Address
+                  - definition [ref=f4e187]:
+                    - generic [ref=f4e188]:
+                      - generic [ref=f4e189]: Springdale, AR 72764
+                      - generic [ref=f4e190]: US
+                  - term [ref=f4e191]: Phone
+                  - definition [ref=f4e192]: 479-750-8800
+                  - term [ref=f4e193]: Website
+                  - definition [ref=f4e194]: www.sdale.org
+                  - term [ref=f4e195]: Position
+                  - definition [ref=f4e196]: Enterprise Systems Administration - Assistant Network Engineer
+                  - term [ref=f4e197]: Hours/Week
+                  - definition [ref=f4e198]: "40"
+                  - term [ref=f4e199]: Employees Supervised
+                  - definition
+                  - term [ref=f4e200]: Dates
+                  - definition [ref=f4e201]: November 2013 - May 2016
+                  - term [ref=f4e202]: Supervisor
+                  - definition [ref=f4e203]: Eric Hatch, Technology Director
+                  - term [ref=f4e204]: Reason For Leaving
+                  - definition [ref=f4e205]: Decided to accept an offer from Walmart
+                  - term [ref=f4e206]: May we contact this employer?
+                  - definition [ref=f4e207]: "Yes"
+                  - term [ref=f4e208]: Duties Summary
+                  - definition [ref=f4e209]: "•Responsible for data center and district network infrastructure, server/NAS/SAN maintenance, monitoring and backups on servers and desktop systems. •Create scripted automation to monitor server and network performance, downtime and stability. •Supported the following Windows Operating Systems: Server 2003,2008 r2 & 2012 r2 and other Ubuntu 14 LTS, FreeNAS 9.3, LAMP, CentOS, Dell Equal Logic (used for iSCSI – Network Shares and VM storage VHDs), mix of Dell and HP server hardware. •Virtual Environment: Dell M610 & M710 ESXi, VMware 5.5, Hyper-V 2012 R2. Microsoft System Center Configuration Manager •6,000+ active Windows Clients. •40+ different models of client computer hardware. •Client/Server policies and client health monitoring. Log analysis for troubleshooting and status. •Endpoint protection monitoring and deployment. •Windows Update Services configuration and deployment, monitoring compliance. •Software packaging using the application side of SCCM deployment usually .msi software packages and cmd switches (for custom settings and licensing) and scripted batch files and PowerShell scripts when using .exe files along with cmd switches (for custom deployment settings.) •Windows image capturing and deployment, task-sequences for Windows 7, 8.1 and 10 Enterprise. Driver and Software Management and licensing. •VBS/PowerShell scripting for task sequence deployment and modification. Active Directory and Google Apps. •Windows key management (KMS), Autodesk Licensing Server, EdgeCAM License Server. •Active Directory administration, permissions, user/computer accounts and security groups. •Group Policy administration: Windows Update policies, Deployed Printers, device and user settings/security. •Failover File Sharing Clusters: share permissions, management and quotas. •Office 365 Deployment and licensing (Azure Active Directory). •Google Apps Administration, app deployment, user settings and device configuration for up ~20,000 devices and users. •Smoothwall Firewall and Web Filter configurations and maintenance. Cisco networking environment: •Switches, routers, wireless access points and controllers. •Switch configurations and troubleshooting, VLANs/subnets, wireless access and wired connections. •Configured VLAN helper-address gateways to DHCP. •Configured trunk ports for traffic switches, stack to stack to ensure connectivity across the building and out to the core network •Configured DHCP scopes for wireless and wired devices for organization and expansion when necessary."
+              - generic [ref=f4e211]:
+                - button "edit Tyson Foods Corporate Headquarters work experience" [ref=f4e212] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e213]:
+                  - term [ref=f4e214]: Company/Agency
+                  - definition [ref=f4e215]: Tyson Foods Corporate Headquarters
+                  - term [ref=f4e216]: Address
+                  - definition [ref=f4e217]:
+                    - generic [ref=f4e218]:
+                      - generic [ref=f4e219]: 2200 W Don Tyson Pkwy
+                      - generic [ref=f4e220]: Springdale, AR 72762
+                      - generic [ref=f4e221]: US
+                  - term [ref=f4e222]: Phone
+                  - definition [ref=f4e223]: "4792904000"
+                  - term [ref=f4e224]: Website
+                  - definition
+                  - term [ref=f4e225]: Position
+                  - definition [ref=f4e226]: Windows 7 Technician
+                  - term [ref=f4e227]: Hours/Week
+                  - definition [ref=f4e228]: "40"
+                  - term [ref=f4e229]: Employees Supervised
+                  - definition
+                  - term [ref=f4e230]: Dates
+                  - definition [ref=f4e231]: August 2013 - October 2013
+                  - term [ref=f4e232]: Supervisor
+                  - definition [ref=f4e233]: Tyson Foods Corporate Headquarters, Head Recruiter
+                  - term [ref=f4e234]: Reason For Leaving
+                  - definition [ref=f4e235]: Accepted an offer from Springdale Schools. Tyson was contract to finish.
+                  - term [ref=f4e236]: May we contact this employer?
+                  - definition [ref=f4e237]: "No"
+                  - term [ref=f4e238]: Duties Summary
+                  - definition [ref=f4e239]: •Imaged upwards of 4,000 computers from Windows XP to Windows 7 using Microsoft System Center Configuration Manager (SCCM). Remotely managed these systems using SolarWinds DameWare takeover client (usage/deployment) and Windows. •Manually backed up user data. Checked software to make sure clients did not lose productivity because of software compatibility and availability after the upgrade to Windows 7. •Provided customer support to fix issues that may have happened after the upgrade (i.e. printers not working, software configurations, missing applications, missing documents). Hardware drivers, login issues and software functionality loss were all of the above addressed after upgrades. Documented all issues through the Remedy. •Provided client support through email and phone to ensure customer satisfaction; scheduled time around their work needs, helped them get back to work and keep their computers and software running properly and efficiently.
+              - generic [ref=f4e241]:
+                - button "edit Tri County Computer Nerds and Technicians work experience" [ref=f4e242] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e243]:
+                  - term [ref=f4e244]: Company/Agency
+                  - definition [ref=f4e245]: Tri County Computer Nerds and Technicians
+                  - term [ref=f4e246]: Address
+                  - definition [ref=f4e247]:
+                    - generic [ref=f4e248]:
+                      - generic [ref=f4e249]: 2112 S 28th St
+                      - generic [ref=f4e250]: Redmond, OR 97756
+                      - generic [ref=f4e251]: US
+                  - term [ref=f4e252]: Phone
+                  - definition [ref=f4e253]: "5412281872"
+                  - term [ref=f4e254]: Website
+                  - definition [ref=f4e255]: tricountycomputernerdsd.com
+                  - term [ref=f4e256]: Position
+                  - definition [ref=f4e257]: Owner/Operator Technician
+                  - term [ref=f4e258]: Hours/Week
+                  - definition [ref=f4e259]: "40"
+                  - term [ref=f4e260]: Employees Supervised
+                  - definition
+                  - term [ref=f4e261]: Dates
+                  - definition [ref=f4e262]: October 2006 - June 2013
+                  - term [ref=f4e263]: Supervisor
+                  - definition [ref=f4e264]: Curtis Leggett, Ownwer/Technician
+                  - term [ref=f4e265]: Reason For Leaving
+                  - definition [ref=f4e266]: Moved to Arkansas
+                  - term [ref=f4e267]: May we contact this employer?
+                  - definition [ref=f4e268]: "No"
+                  - term [ref=f4e269]: Duties Summary
+                  - definition [ref=f4e270]: "•Consulting and Deployment of networks and computers. •Computer troubleshooting: backups, re-installs, virus remediation, network troubleshooting and setup. Hardware troubleshooting, repair and replacement. •Computer and Internet issues, dealing with customers, over the phone and/or face to face. •Minor Website development and management, email/internet connectivity, file sharing, printer setup, network shared printer setup and remote assistance."
+              - generic [ref=f4e272]:
+                - button "edit Central Oregon Community College work experience" [ref=f4e273] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e274]:
+                  - term [ref=f4e275]: Company/Agency
+                  - definition [ref=f4e276]: Central Oregon Community College
+                  - term [ref=f4e277]: Address
+                  - definition [ref=f4e278]:
+                    - generic [ref=f4e279]: Bend, OR
+                  - term [ref=f4e281]: Phone
+                  - definition [ref=f4e282]: (541) 383-7700
+                  - term [ref=f4e283]: Website
+                  - definition
+                  - term [ref=f4e284]: Position
+                  - definition [ref=f4e285]: User Services, Technical Support
+                  - term [ref=f4e286]: Hours/Week
+                  - definition [ref=f4e287]: "30"
+                  - term [ref=f4e288]: Employees Supervised
+                  - definition
+                  - term [ref=f4e289]: Dates
+                  - definition [ref=f4e290]: June 2009 - May 2011
+                  - term [ref=f4e291]: Supervisor
+                  - definition [ref=f4e292]: Wade , Network Engineer
+                  - term [ref=f4e293]: Reason For Leaving
+                  - definition [ref=f4e294]: Facebook Contract, Career Advancement Opportunity.
+                  - term [ref=f4e295]: May we contact this employer?
+                  - definition
+                  - term [ref=f4e296]: Duties Summary
+                  - definition [ref=f4e297]: "•Re-imagining over 500 computers from XP to Vista using multiple different OS images depending on the computer model and customer needs. •Installing Deepfreeze and Sophos Antivirus using the associated Admin Consoles, and joining all computers to Active Directory. •Preparing and deploying new machines to the fleet. •General computer hardware troubleshooting and repair. •Trick down (End of Life): machines, preparing them for re-sale (testing all hardware in them and wiping drives) re-imaging them with a fresh image."
+              - generic [ref=f4e299]:
+                - button "edit Facebook Data Center - Tek Systems Contract work experience" [ref=f4e300] [cursor=pointer]: Edit ✎
+                - generic [ref=f4e301]:
+                  - term [ref=f4e302]: Company/Agency
+                  - definition [ref=f4e303]: Facebook Data Center - Tek Systems Contract
+                  - term [ref=f4e304]: Address
+                  - definition [ref=f4e305]:
+                    - generic [ref=f4e306]:
+                      - generic [ref=f4e307]: Prineville, OR 97754
+                      - generic [ref=f4e308]: US
+                  - term [ref=f4e309]: Phone
+                  - definition [ref=f4e310]: "5412281872"
+                  - term [ref=f4e311]: Website
+                  - definition [ref=f4e312]: facebook.com
+                  - term [ref=f4e313]: Position
+                  - definition [ref=f4e314]: Server Technician
+                  - term [ref=f4e315]: Hours/Week
+                  - definition [ref=f4e316]: "40"
+                  - term [ref=f4e317]: Employees Supervised
+                  - definition
+                  - term [ref=f4e318]: Dates
+                  - definition [ref=f4e319]: June 2009 - September 2009
+                  - term [ref=f4e320]: Supervisor
+                  - definition [ref=f4e321]: Nate Dobbert, Lead Tech
+                  - term [ref=f4e322]: Reason For Leaving
+                  - definition [ref=f4e323]: End of Contract - Completed
+                  - term [ref=f4e324]: May we contact this employer?
+                  - definition [ref=f4e325]: "No"
+                  - term [ref=f4e326]: Duties Summary
+                  - definition [ref=f4e327]: "**Contracted through Hewett Packard and Tek Systems Project Highlights Rewiring server racks for power distribution for upwards of 300 racks. Make sure the racks were wired correctly according to their labeling. Organize rack wires to be clean and out of the way for optimal server maintenance and performance. Change power supply units (PSUs) when they were found to be non-operational."
+              - button "Click or press enter to go to next tab" [ref=f4e329] [cursor=pointer]: Next
+            - text: + + + ✎ ⚑ ✎ + + + ✎ ✎ ✎ ✎ ✎ ✎ ✎ + + + ✎ + + + + + + + + + ✎ ✎ ✎ + ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎ + + + ✎ + + + ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎ ✎ + + + ✎ ✎ ✎ ✎ ✎ ✎ ✎ + + + ✎ + + + + + + + + + ✎ ✎ ✎ ⚑ ✎ +
+      - generic: ␡
+  - contentinfo [ref=f4e330]
+  - text: ␡
+  - navigation "Press tab to move to the browser's controls":
+    - link [ref=f4e332]:
+      - paragraph [ref=f4e333]: Press tab to move to the browser's controls

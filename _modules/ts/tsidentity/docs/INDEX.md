@@ -1,0 +1,26 @@
+# tsidentity Index
+
+- [README](README.md): use, host contract, scope and verification.
+- [ARCHITECTURE](ARCHITECTURE.md): modules, the name map and the runtime differences from pyidentity.
+- [TOOLS](TOOLS.md): public API.
+- [CHANGELOG](CHANGELOG.md): allocated project history.
+- [Shared contract](../../../docs/architecture/identity-contract.md): the rules pyidentity and tsidentity keep.
+- ../src/index.ts: public exports.
+- ../src/errors.ts: BindingRefused, refusal sentences and log text helpers.
+- ../src/service-bootstrap.ts: server entry point adoption, dead-host closure after serving, refusal report, claim variables.
+- ../src/adoption.ts: startup adoption with the retry window and the managed tmux seat branch.
+- ../src/binding.ts: managed host binding (`bindManagedHostOnConnection`).
+- ../src/generation.ts: reservation generation lock and canonical project path.
+- ../src/host-lifecycle.ts: `closeBindingIfHostDead`.
+- ../src/presence.ts: joined and left thread records, departure and offline transition.
+- ../src/reservations.ts: reservation read and release.
+- ../src/seat-guard.ts: `SeatAlreadyLive`.
+- ../src/runtime.ts: `initIdentity`, configured atomicWrite and connectFn, identity host, release version, identity log targets.
+- ../src/resolver.ts: recorded-binding resolution, attachment, release recording, notification and detach.
+- ../src/connection.ts: connection state, admission, revocation listener, in-memory verification.
+- ../src/signal.ts: Event, Thread and join counterparts for the Node runtime.
+- ../src/types.ts: the host connection and listener contract.
+- ../tests/*.test.mjs, ../tests/helpers.mjs, ../tests/bootstrap-child.mjs: source tests and fixtures.
+- ../logs/README.md: log target inventory.
+- ../package.json, ../package-lock.json, ../tsconfig.json: reproducible build.
+- ../OWNERSHIP.md: canonical maintenance boundary.

@@ -1,0 +1,10 @@
+{
+  "name": "@divergent-cortex/tsprocess",
+  "version": "2026.11.16-2059",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "npm run build && node --test tests/*.test.mjs" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.7.2" }
+}

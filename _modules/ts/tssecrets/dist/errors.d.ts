@@ -1,0 +1,34 @@
+/**
+ * errors.ts - tssecrets exception hierarchy, a port of py/pysecrets/errors.py.
+ *
+ * Imports nothing from this package. Every message states what was attempted, what blocked it
+ * and the next action. No message ever carries a credential value, a prefix of one or its length:
+ * callers raise these with the credential NAME only, never the value.
+ */
+/**
+ * Base class for every error this module raises. Catch it to handle any tssecrets failure.
+ * No fallback path exists anywhere in this module: every VaultError is a stop, never a signal to
+ * substitute a weaker source.
+ */
+export declare class VaultError extends Error {
+    constructor(message: string);
+}
+/** The credential backend could not be reached: no session bus, no Secret Service, or a timeout. */
+export declare class BackendUnavailable extends VaultError {
+}
+/** The credential collection is locked. This module never drives an unlock prompt. */
+export declare class CollectionLocked extends VaultError {
+}
+/** No credential exists under the requested name. */
+export declare class CredentialNotFound extends VaultError {
+}
+/** The requested name does not satisfy the naming policy; raised before any backend call. */
+export declare class InvalidCredentialName extends VaultError {
+}
+/**
+ * The audit log could not be written. Completes the hierarchy; the logger never raises, so no
+ * call site throws it today. It stays available for an audit sink that must treat a failed write
+ * as fatal.
+ */
+export declare class AuditWriteFailed extends VaultError {
+}
