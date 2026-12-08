@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { readModalView } from '@/core/runtime/modalHistory'
@@ -103,8 +103,8 @@ function WelcomeScene({ playing, speed, onPlayback, onContinue, onExit }: {
     if (playing && remaining === 0) onContinue()
   }, [playing, remaining, onContinue])
   return <Dialog open onClose={onExit} dismissOnBackdrop={false} focusPanel
-    title="Welcome to the Synapse walkthrough" className="synapse-walkthrough-intro"
-    description="Follow an overnight engineering operation as AI specialists investigate a security incident, coordinate across providers, review changes and report to a human operator.">
+    title="Welcome to the Synapse demo" className="synapse-walkthrough-intro"
+    description="We will begin in Fleet Management, where you can see the agents working across our engineering projects. Then we will follow an overnight security investigation through Plexus, Tasks and Settings.">
     <p>{walkthrough.intro.guidance}</p>
     <ul className="synapse-walkthrough-intro__topics" aria-label="What the walkthrough covers">
       {walkthrough.intro.topics.map(topic => <li key={topic}>{topic}</li>)}
@@ -221,9 +221,32 @@ export function SynapseWorkspace() {
   const revising = modal === 'tasks' && storyCue?.revise !== undefined
   const lastStory = storyStop !== null && storyStop === walkthrough.stories.length - 1
   const savedCue: TourCue | null = storyCue?.revise && taskVerified ? { ...storyCue.revise.saved, clock: storyCue.clock, rows: storyCue.rows } : null
-  const activeCue: TourCue | null = orientationCue ?? savedCue ?? storyCue
-  useStoryReplay(activeCue?.clock, touring)
-  const tourViewKey = storyCue?.page ? `${storyCue.page}:story:${storyStop}`
+  const scenarioCue: TourCue | null = orientationCue ?? savedCue ?? storyCue
+  const destination = orientation === null && storyBeat ? storyBeat.page ?? 'watch' : null
+  const currentView = modal ?? 'watch'
+  const changingView = destination !== null && destination !== currentView
+  const navigationTarget = changingView
+    ? modal !== null ? '.cortex-overview__close' : '#site-nav [data-page-id="' + destination + '"]'
+    : null
+  const navigationCue: TourCue | null = useMemo(() => navigationTarget ? {
+    selector: navigationTarget,
+    navigation: true,
+    title: 'Navigate to ' + (pages.find(page => page.id === destination)?.title ?? destination),
+    before: modal !== null
+      ? 'Close the current view to return to Plexus and its navigation.'
+      : 'Select ' + (pages.find(page => page.id === destination)?.title ?? destination) + ' in the left navigation.',
+    manual: modal !== null ? 'Close the current view to continue.' : 'Select the highlighted navigation item to continue.',
+  } : null, [navigationTarget, destination, modal])
+  const activeCue = navigationCue ?? scenarioCue
+  const previousStory = storyStop !== null && storyStop > 0 ? walkthrough.stories[storyStop - 1] as TourCue : null
+  const firstInView = orientation === null && storyStop !== null && (storyStop === 0 || (previousStory?.page ?? 'watch') !== currentView)
+  const introduction = !navigationCue && firstInView
+    ? currentView === 'watch'
+      ? 'This is Plexus, the shared conversation and project activity workspace. The project cards show who is working, and Threads records their conversations and decisions.'
+      : 'This is ' + (pages.find(page => page.id === currentView)?.title ?? currentView) + '. ' + (visitorPages.synapse[currentView as keyof typeof visitorPages.synapse] ?? '')
+    : undefined
+  useStoryReplay(scenarioCue?.clock, touring)
+  const tourViewKey = navigationCue ? `navigation:${currentView}:${destination}` : storyCue?.page ? `${storyCue.page}:story:${storyStop}`
     : storyCue ? `plexus:story:${storyStop}`
     : orientation === 6 ? 'dialog:skill'
     : orientation === 8 ? 'dialog:whisper'
@@ -237,12 +260,12 @@ export function SynapseWorkspace() {
   const pointerTarget = useTourAutoplay({
     enabled: Boolean(import.meta.env.VITE_SHOWCASE && activeCue), playing, speed: playbackSpeed, copy: tourCopyText,
     orientation, selector: activeCue?.selector, step: activeStep, run: openingRun,
-    project: 'threat-analysis', revising, onPause: pausePlayback,
+    project: 'threat-analysis', revising, navigation: Boolean(navigationCue), onPause: pausePlayback,
   })
   const [authoring] = useState(() => Boolean(import.meta.env.VITE_SHOWCASE) && authoringRequested())
   // The skill and Whisper dialogs have their own close controls and recipient state.
   const insideFleetAction = orientation === 6 || orientation === 8
-  const replayableStop = activeCue && (orientation === null || orientation < 5)
+  const replayableStop = !navigationCue && activeCue && (orientation === null || orientation < 5)
   const stopKey = replayableStop ? JSON.stringify([orientation, profileReading, project_path, modal,
     activeCue.selector, taskVerified, storyStop]) : null
   const recorder = useTimingRecorder({ step: activeStep, copy: tourCopyText, stop: stopKey ? tourHistory.index : undefined })
@@ -362,19 +385,17 @@ export function SynapseWorkspace() {
 
   // A beat that works in a Synapse view opens it; a beat that reads Threads shows the Plexus again.
   useEffect(() => {
-    if (orientation !== null || storyBeat === null) return
+    if (orientation !== null || storyBeat === null || changingView) return
     const { page } = storyBeat
-    if (!page) {
-      setOverview(previous => previous.length > 0 ? [] : previous)
-      return
-    }
+    if (!page) return
     const task = page === 'tasks' ? beatTask.data?.task : undefined
     if (page === 'tasks' && !task) return
     setOverview(previous => previous.length === 1 && previous[0].page === page && previous[0].task?.task_id === task?.task_id
       ? previous : [{ page, task }])
-  }, [orientation, storyBeat, beatTask.data])
+  }, [orientation, storyBeat, beatTask.data, changingView])
 
   function closeOverview() {
+    if (changingView && touring) { setOverview([]); return }
     if (orientation !== null && orientation >= 1 && orientation < 9) {
       // Closing Fleet early must not silently skip the rest of the segment.
       setPlaying(false)
@@ -385,6 +406,9 @@ export function SynapseWorkspace() {
   }
   function openTask(task: TaskRow) { exitTour(); setOverview(previous => [...previous, { page: 'tasks', task }]) }
   function openPage(id: string) {
+    if (changingView && touring && id === destination) {
+      setOverview(id === 'watch' ? [] : [{ page: id }]); return
+    }
     exitTour()
     if (id === 'watch') { setOverview([]); return }
     setOverview(previous => previous.at(-1)?.page === id ? previous : [...previous, { page: id }])
@@ -468,7 +492,7 @@ export function SynapseWorkspace() {
         onPlayback={() => setPlaying(value => !value)}
         onContinue={() => startTour(playing)} onExit={exitTour} />}
       {activeCue && !dialog.request?.open && <WalkthroughCallout cue={activeCue}
-        viewKey={tourViewKey} skipToken={tourSkipToken}
+        viewKey={tourViewKey} skipToken={tourSkipToken} pageIntroduction={introduction}
         inDialog={modal !== null}
         step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}
         playing={playing} playbackSpeed={playbackSpeed} onPlayback={() => setPlaying(value => !value)}
@@ -477,9 +501,9 @@ export function SynapseWorkspace() {
         onBack={!insideFleetAction && previousStop >= 0 ? () => returnToStop(backStop) : undefined}
         onForward={nextStop ? () => returnToStop(tourHistory.index + 1) : undefined}
         terminalExample={orientation === 1 ? walkthrough.terminal_example : undefined}
-        onNext={revising ? (taskVerified ? advanceStory : undefined) : storyCue ? nextStory : canAdvanceOrientation ? nextOrientation : undefined}
+        onNext={navigationCue ? undefined : revising ? (taskVerified ? advanceStory : undefined) : storyCue ? nextStory : canAdvanceOrientation ? nextOrientation : undefined}
         nextLabel={storyCue ? (lastStory ? walkthrough.labels.finish : walkthrough.labels.next_story) : undefined}
-        requireExpanded={Boolean(storyCue) && (!storyCue?.page || storyCue.act === true)}
+        requireExpanded={!navigationCue && Boolean(storyCue) && (!storyCue?.page || storyCue.act === true)}
         finished={lastStory} onExit={exitTour}
         recorder={authoring && <TimingRecorderPanel recorder={recorder} title={activeCue.title}
           step={tourStepNumber({ orientation, profileReading, storyStop })} total={TOUR_STEP_COUNT}

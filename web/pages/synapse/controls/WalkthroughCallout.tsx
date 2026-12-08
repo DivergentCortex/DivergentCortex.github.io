@@ -56,11 +56,12 @@ interface WalkthroughCalloutProps {
   onExit: () => void
   /** The timing recorder panel, present only while the tour is being authored on this machine. */
   recorder?: ReactNode
+  pageIntroduction?: string
 }
 
 export function WalkthroughCallout({
   cue, viewKey, skipToken, step, total, onNext, onBack, onForward, nextLabel = 'Next', requireExpanded = false, finished, inDialog = false,
-  playing, playbackSpeed, onPlayback, onSpeedChange, terminalExample, pointerTarget, onCopy, onExit, recorder,
+  playing, playbackSpeed, onPlayback, onSpeedChange, terminalExample, pointerTarget, onCopy, onExit, recorder, pageIntroduction,
 }: WalkthroughCalloutProps) {
   const id = useId()
   const [panel, setPanel] = useState<HTMLDivElement | null>(null)
@@ -69,7 +70,8 @@ export function WalkthroughCallout({
   const presented = phase === 'presented'
   const { host, anchors } = useTourAnchors(cue, id, inDialog, overlayVisible, panel)
   const expanded = anchors?.expanded ?? false
-  const copy = tourCopy(cue, expanded, anchors?.showingResult ?? false, !playing)
+  const baseCopy = tourCopy(cue, expanded, anchors?.showingResult ?? false, !playing)
+  const copy = pageIntroduction && !baseCopy.changed ? { ...baseCopy, lead: `${pageIntroduction} ${baseCopy.lead}`, text: `${pageIntroduction} ${baseCopy.text}` } : baseCopy
   const pointer = useMemo(() => presented && pointerTarget?.isConnected ? pointerTarget.getBoundingClientRect() : null, [presented, pointerTarget])
 
   // Instructional reading and autoplay timers begin ONLY after the unobstructed page preview and overlay entrance complete.

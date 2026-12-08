@@ -92,7 +92,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
             {pages.map(page => {
               const destination = sitePages?.find(item => item.door === currentDoor && item.id === page.id)
               return destination ? (
-                <a className="app-shell__link" data-current-area="" href={destination.href} key={page.id}
+                <a className="app-shell__link" data-current-area="" data-page-id={page.id} href={destination.href} key={page.id}
                   aria-current={page.id === currentPage ? 'page' : undefined} onClick={event => {
                     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                     event.preventDefault()
@@ -101,7 +101,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
                   {page.title}
                 </a>
               ) : (
-                <button type="button" className="app-shell__link" key={page.id}
+                <button type="button" className="app-shell__link" data-page-id={page.id} key={page.id}
                   aria-current={page.id === currentPage ? 'page' : undefined} onClick={() => onPage(page.id)}>
                   {page.title}
                 </button>

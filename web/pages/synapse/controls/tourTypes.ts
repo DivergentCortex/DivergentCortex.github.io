@@ -8,6 +8,8 @@ export interface TourLegendEntry {
 /** A tour step as `config/walkthrough.json` describes it. */
 export interface TourCue {
   selector: string
+  /** A navigation control to activate before presenting the scenario. */
+  navigation?: boolean
   title: string
   /** What the highlighted control is, in one line. */
   before: string

@@ -22,7 +22,11 @@ function press(element: HTMLElement): TourStepPlan {
 }
 
 /** Works out what the tour does next on the real page, or null when the control it needs is not ready yet. */
-export function planTourStep(orientation: number | null, selector: string, handoffProject: string, revising = false): TourStepPlan | null {
+export function planTourStep(orientation: number | null, selector: string, handoffProject: string, revising = false, navigation = false): TourStepPlan | null {
+  if (navigation) {
+    const target = document.querySelector<HTMLElement>(selector)
+    return usable(target) ? press(target) : null
+  }
   const dialogs = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].filter(visible)
   const root = dialogs.at(-1) ?? document.body
   const guide = document.querySelector('[data-tour-layer]')

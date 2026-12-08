@@ -48,6 +48,7 @@
 }
 
 .synapse-tour-pointer__dot {
+  stroke-linejoin: round;
   fill: var(--cortex-text-primary);
   stroke: var(--cortex-void);
   stroke-width: 2px;

@@ -61,7 +61,7 @@ export function TourSpotlight({
       {pointer && (
         <g className="synapse-tour-pointer" style={{ translate: `${pointer.left + pointer.width / 2}px ${pointer.top + pointer.height / 2}px` }}>
           <circle className="synapse-tour-pointer__wave" cx="0" cy="0" r="6" />
-          <circle className="synapse-tour-pointer__dot" cx="0" cy="0" r="5" />
+          <path className="synapse-tour-pointer__dot" d="M0 0 L0 19 L5 14 L10 23 L14 21 L9 12 L16 12 Z" />
         </g>
       )}
     </svg>
