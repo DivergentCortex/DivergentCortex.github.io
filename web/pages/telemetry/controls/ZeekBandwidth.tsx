@@ -9,6 +9,7 @@ import { useLiveResponse } from '@/core/runtime/useApiRows'
 import helpConfig from '../config/help.config.json'
 import { text } from '../data/served'
 import type { SeriesRow } from '../data/types'
+import { useLoggedFailure } from '../data/useHeldFailures'
 import { TrendChart } from './TrendChart'
 
 interface Destination {
@@ -31,12 +32,13 @@ export function ZeekBandwidth({ scope, rangeSeconds }: { scope: 'external' | 'la
   const path = '/api/synapse/operator/zeek-bandwidth?' + new URLSearchParams({ scope, seconds: String(rangeSeconds) })
   const query = useLiveResponse<ZeekRead>(path, 30000)
   const [showHelp, setShowHelp] = useState(false)
+  const failure = useLoggedFailure(path, query, 'ZeekBandwidth read')
   const readings = query.isError ? undefined : query.data
   const help = helpConfig.zeek_bandwidth
   return <>
     <DataCard title="Bandwidth by destination" density="compact" onInfo={() => setShowHelp(true)}>
-      {query.isPending && <ContentState status="loading" />}
-      {query.isError && <ContentState status="unavailable" detail={query.error.message} />}
+      {!query.isFetched && <ContentState status="loading" />}
+      {failure !== undefined && <ContentState status="unavailable" detail={failure} />}
       {readings && <FactStrip size="compact">
         {readings.rows.length > 0 && <>
           <RecessedWell tone="violet">Sent · {text(readings.sent_bytes, 'B')}</RecessedWell>

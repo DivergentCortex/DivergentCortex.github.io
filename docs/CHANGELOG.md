@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1513] - Telemetry socket and Zeek cards keep their failure through a refresh
+### Telemetry socket and Zeek cards keep their failure through a refresh
+
+The live-branch "Open sockets by application" and "Bandwidth by destination" cards show a loader only before their first result and keep a failure notice while a refetch runs; each failure is logged. The held-failure rule now lives in one telemetry module used by these cards and the Netdata reads. `web/pages/telemetry/data/useHeldFailures.ts`, `data/useTelemetryData.ts`, `controls/NetworkApplications.tsx`, `controls/ZeekBandwidth.tsx`.
+
 ## [2026.12.07.1512] - Telemetry live reads keep shown content through a refresh
 ### Telemetry live reads keep shown content through a refresh
 

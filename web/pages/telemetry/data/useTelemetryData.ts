@@ -6,6 +6,7 @@ import { telemetryEnvelope, type NetdataResponse } from './netdata'
 import { gpuDevices, NETDATA_INVENTORY, telemetryRoutes, type NetdataInventory } from './netdataInventory'
 import type { TelemetryRoute } from './routes'
 import type { Envelope } from './types'
+import { useHeldFailures } from './useHeldFailures'
 import { useShowcaseTelemetryData } from './useShowcaseTelemetryData'
 
 const LIVE_REFRESH_MS = 5000
@@ -30,7 +31,7 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
   const anchor = Math.floor(now / historyRefreshSeconds) * historyRefreshSeconds
   const refreshedAnchor = useRef(anchor)
   const client = useQueryClient()
-  const [heldFailures] = useState(() => new Map<string, string>())
+  const heldFailure = useHeldFailures()
   const [heldEnvelopes] = useState(() => new Map<string, Envelope>())
   useEffect(() => {
     const updateClock = () => {
@@ -70,12 +71,8 @@ function useLiveTelemetryData(routes: readonly TelemetryRoute[], range = 900, gp
   const responses = new Map(paths.map((path, index) => [path, results[index].isError ? undefined : results[index].data]))
   // isFetched, not isPending: a refetch of a path that has never succeeded is pending again and would unmount the area.
   const pendingPaths = new Set(paths.filter((_, index) => !results[index].isFetched))
-  // That refetch also clears the error, so the last failure is held until the path settles again.
   const failures = new Map(paths.flatMap((path, index) => {
-    const read = results[index]
-    if (read.error) heldFailures.set(path, read.error.message)
-    else if (read.isSuccess || !read.isFetched) heldFailures.delete(path)
-    const message = heldFailures.get(path)
+    const message = heldFailure(path, results[index])
     return message === undefined ? [] : [[path, message] as const]
   }))
   const apiData: Record<string, Envelope> = {}

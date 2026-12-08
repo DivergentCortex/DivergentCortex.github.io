@@ -8,6 +8,7 @@ import { SourceDialog } from '@/core/components/SourceDialog'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import helpConfig from '../config/help.config.json'
+import { useLoggedFailure } from '../data/useHeldFailures'
 
 const SOCKETS_PATH = '/api/synapse/operator/network-sockets'
 const REFRESH_MS = 5000
@@ -34,6 +35,7 @@ interface NetworkInventory {
 
 export function NetworkApplications() {
   const query = useLiveResponse<NetworkInventory>(SOCKETS_PATH, REFRESH_MS)
+  const failure = useLoggedFailure(SOCKETS_PATH, query, 'NetworkApplications read')
   const inventory = query.isError ? undefined : query.data
   const applications = inventory?.rows ?? []
   const [selected, setSelected] = useState<string | null>(null)
@@ -47,8 +49,8 @@ export function NetworkApplications() {
           {inventory.unattributed} connections with no visible owner
         </RecessedWell>
       </FactStrip>}
-      {query.isPending && <ContentState status="loading" />}
-      {query.isError && <ContentState status="unavailable" detail={query.error.message} />}
+      {!query.isFetched && <ContentState status="loading" />}
+      {failure !== undefined && <ContentState status="unavailable" detail={failure} />}
       {inventory && applications.length === 0 && <ContentState status="empty" detail="No connected sockets with a visible process owner." />}
       {applications.length > 0 && <ServedTable label="Live connections by application"
         columns={[{ label: 'Details' }, { label: 'Application' }, { label: 'Connections', align: 'right' }]}
@@ -60,7 +62,7 @@ export function NetworkApplications() {
         rowKey={index => applications[index].application} onOpenDetail={setSelected} openLabel="Connections" />}
     </DataCard>
     {selected !== null && <Dialog open title={selected} onClose={() => setSelected(null)} focusPanel>
-      {query.isError ? <ContentState status="unavailable" detail={query.error.message} />
+      {failure !== undefined ? <ContentState status="unavailable" detail={failure} />
         : sockets.length === 0 ? <ContentState status="empty" detail="This application has no visible connections in the latest snapshot." />
           : <ServedTable label={`${selected} live sockets`}
             columns={['PID', 'Protocol', 'State', 'Local endpoint', 'Remote endpoint'].map(label => ({ label }))}
