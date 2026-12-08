@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.07.1523] - Walkthrough timing recorder: panel state captures
+### Walkthrough timing recorder: panel state captures
+
+reports/screenshots/walkthrough-timing/ holds the recorder panel idle, recording, paused and with a refused save, taken from the served build.
+
 ## [2026.12.07.1522] - Walkthrough timing recorder: visitor view capture
 ### Walkthrough timing recorder: visitor view capture
 
