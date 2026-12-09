@@ -23,6 +23,14 @@
       "delivery": "Delivered"
     }
   },
+  "presentation": {
+    "density": "comfortable",
+    "panel": "dock",
+    "zoom": {
+      "read": 0.8
+    },
+    "minimap": true
+  },
   "domains": {
     "control": {
       "label": "Operator control",
@@ -147,7 +155,25 @@
       "icon": "user",
       "detail": {
         "meta": "human in control",
-        "body": "The human operator keeps direct control across every registered project and makes the final call. Advisors coordinate routine work inside the authority the operator grants."
+        "body": "The human operator keeps direct control across every registered project and makes the final call. Advisors coordinate routine work inside the authority the operator grants.",
+        "related": [
+          {
+            "node": "advisor",
+            "label": "acts for the operator"
+          }
+        ],
+        "links": [
+          {
+            "label": "Synapse walkthrough",
+            "href": "https://divergentcortex.github.io/synapse/",
+            "kind": "demo"
+          },
+          {
+            "label": "Synapse in the Library",
+            "href": "https://divergentcortex.github.io/library/synapse/",
+            "kind": "docs"
+          }
+        ]
       }
     },
     {
@@ -190,14 +216,44 @@
       "detail": {
         "meta": "scoped authority",
         "body": "An advisor holds up to 12 operator-controlled capabilities. They fail closed and reset on relaunch. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project.",
-        "fields": [
+        "sections": [
           {
-            "label": "Voting weight",
-            "value": "none"
+            "title": "Limits",
+            "collapsible": true,
+            "table": {
+              "headers": [
+                "Advisor",
+                ""
+              ],
+              "rows": [
+                [
+                  "Capabilities",
+                  "up to 12, operator-controlled"
+                ],
+                [
+                  "On relaunch",
+                  "reset, fail closed"
+                ],
+                [
+                  "Voting weight",
+                  "none"
+                ],
+                [
+                  "Can review",
+                  "no"
+                ]
+              ]
+            }
+          }
+        ],
+        "related": [
+          {
+            "node": "operator",
+            "label": "grants its authority"
           },
           {
-            "label": "Can review",
-            "value": "no"
+            "node": "audit",
+            "label": "its record"
           }
         ]
       }
@@ -338,7 +394,20 @@
       "icon": "milestone",
       "detail": {
         "meta": "state: open",
-        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0."
+        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0.",
+        "related": [
+          {
+            "node": "revise",
+            "label": "later revisions"
+          }
+        ],
+        "workflows": [
+          {
+            "label": "Independent review close-up",
+            "config": "synapse-review.json",
+            "select": "opened"
+          }
+        ]
       }
     },
     {
@@ -371,7 +440,17 @@
       "icon": "shield",
       "detail": {
         "meta": "governed execution",
-        "body": "Axon, not Synapse, holds custody of file mutations and owns resource policy. It journals each operation and reports it to Synapse against the task revision."
+        "body": "Axon, not Synapse, holds custody of file mutations and owns resource policy. It journals each operation and reports it to Synapse against the task revision.",
+        "related": [
+          {
+            "node": "journal",
+            "label": "its record"
+          },
+          {
+            "node": "brief",
+            "label": "what reviewers read"
+          }
+        ]
       }
     },
     {
@@ -380,7 +459,13 @@
       "group": "build",
       "label": "Near the context ceiling?",
       "detail": {
-        "body": "Synapse watches the seat's context. A seat near the ceiling hands the task over rather than finishing on a degraded context."
+        "body": "Synapse watches the seat's context. A seat near the ceiling hands the task over rather than finishing on a degraded context.",
+        "related": [
+          {
+            "node": "sweep",
+            "label": "how the fleet watches context"
+          }
+        ]
       }
     },
     {
@@ -422,7 +507,13 @@
       "icon": "history",
       "detail": {
         "meta": "revision ledger",
-        "body": "Rework opens the next numbered revision. A PASS on an earlier revision does not resolve the current one."
+        "body": "Rework opens the next numbered revision. A PASS on an earlier revision does not resolve the current one.",
+        "related": [
+          {
+            "node": "opened",
+            "label": "the ledger starts at R0"
+          }
+        ]
       }
     },
     {
@@ -565,7 +656,13 @@
       "icon": "message-square",
       "detail": {
         "meta": "Claude seats",
-        "body": "Synapse asks the Claude seat for its compaction instructions through `synapse-compact`."
+        "body": "Synapse asks the Claude seat for its compaction instructions through `synapse-compact`.",
+        "related": [
+          {
+            "node": "ceiling",
+            "label": "the builder's own handover"
+          }
+        ]
       }
     },
     {
@@ -636,7 +733,28 @@
       "icon": "radar",
       "detail": {
         "meta": "state: review",
-        "body": "Moving a task to review invokes Proving Grounds headless dispatch. It checks each reviewer's declared MCP inventory and recovers interrupted jobs across restarts."
+        "body": "Moving a task to review invokes Proving Grounds headless dispatch. It checks each reviewer's declared MCP inventory and recovers interrupted jobs across restarts.\n\nThe same materials go to [Huginn](#node:huginn) and [Muninn](#node:muninn), who never see each other's report.",
+        "related": [
+          {
+            "node": "huginn",
+            "label": "reviewer"
+          },
+          {
+            "node": "muninn",
+            "label": "reviewer"
+          },
+          {
+            "node": "brief",
+            "label": "what they read"
+          }
+        ],
+        "workflows": [
+          {
+            "label": "Independent review close-up",
+            "config": "synapse-review.json",
+            "select": "dispatch"
+          }
+        ]
       }
     },
     {
@@ -676,7 +794,13 @@
       "icon": "bird",
       "detail": {
         "meta": "Raven reviewer",
-        "body": "Hunts simplification, deletion and stronger architecture, and asks what code should not exist at all."
+        "body": "Hunts simplification, deletion and stronger architecture, and asks what code should not exist at all.",
+        "related": [
+          {
+            "node": "muninn",
+            "label": "same materials, separate report"
+          }
+        ]
       }
     },
     {
@@ -687,7 +811,13 @@
       "icon": "feather",
       "detail": {
         "meta": "Raven reviewer",
-        "body": "Hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions as memory."
+        "body": "Hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions as memory.",
+        "related": [
+          {
+            "node": "huginn",
+            "label": "same materials, separate report"
+          }
+        ]
       }
     },
     {
@@ -715,7 +845,14 @@
       "group": "review",
       "label": "Two non-owner PASS?",
       "detail": {
-        "body": "PASS needs two distinct non-owner reviewer identities, on the current revision."
+        "body": "PASS needs two distinct non-owner reviewer identities, on the current revision.",
+        "workflows": [
+          {
+            "label": "Independent review close-up",
+            "config": "synapse-review.json",
+            "select": "quorum"
+          }
+        ]
       }
     },
     {
@@ -875,7 +1012,17 @@
       "icon": "file-text",
       "detail": {
         "meta": "review evidence",
-        "body": "Synapse formats evidence briefs for reviewers from the Axon operation history bound to the task revision."
+        "body": "Synapse formats evidence briefs for reviewers from the Axon operation history bound to the task revision.",
+        "related": [
+          {
+            "node": "journal",
+            "label": "where it comes from"
+          },
+          {
+            "node": "dispatch",
+            "label": "who it is for"
+          }
+        ]
       }
     },
     {

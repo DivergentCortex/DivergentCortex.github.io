@@ -24,6 +24,10 @@ export interface FlowStormOptions {
   outline?: boolean
   /** false hides the map of the whole chart shown in screen view while zoomed in. */
   minimap?: boolean
+  /** Address of the config file: pictures, links and other workflows in it resolve against it. */
+  configUrl?: string
+  /** Opens another workflow named in a step's details. Return false to let the chart load it in place. */
+  openWorkflow?: (src: string, link: { label?: string; config?: string; select?: string; href?: string }) => boolean | void
   /** Adds a toolbar link to the chart's own page, for large diagrams. */
   expandHref?: string
   expandLabel?: string

@@ -85,6 +85,55 @@
   background: var(--cortex-panel-surface, linear-gradient(160deg, rgb(18 18 27 / 0.93), rgb(8 8 13 / 0.95)));
   border-radius: 0 var(--cortex-radius-panel, 10px) var(--cortex-radius-panel, 10px) 0;
 }
+/* panel: below puts the details under the chart at every width. */
+.fs-panel-below .fs-stage { grid-template-columns: minmax(0, 1fr) !important; }
+.fs-panel-below .fs-dock { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 16%, transparent); border-radius: 0 0 var(--cortex-radius-panel, 10px) var(--cortex-radius-panel, 10px); }
+.fs-panel-below .fs-details { position: static !important; max-height: none !important; }
+/* panel: overlay floats the details over the chart's right edge and folds away. */
+.fs-panel-overlay .fs-stage { display: block; position: relative; }
+.fs-panel-overlay .fs-dock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: min(300px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  display: flex;
+  border-left: 0;
+  border-radius: var(--cortex-radius-panel, 10px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fs-ink-quiet) 18%, transparent), 0 18px 40px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(8px);
+}
+.fs-panel-overlay .fs-details { position: static !important; max-height: none !important; overflow: auto; width: 100%; }
+.fs-panel-overlay .fs-dock.is-closed { width: auto; }
+.fs-panel-overlay .fs-dock.is-closed .fs-details { padding: 6px; }
+.fs-panel-overlay .fs-dock.is-closed .fs-details > :not(.fs-dock-toggle) { display: none; }
+.fs-panel-overlay .fs-minimap { top: auto; bottom: 12px; }
+.fs-dock-toggle {
+  appearance: none;
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -8px 0 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fs-ink-quiet);
+  font: 10.5px/1 var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fs-dock-toggle:hover { color: var(--fs-ink); background: color-mix(in srgb, var(--fs-ink-quiet) 10%, transparent); }
+.fs-dock.is-closed .fs-dock-toggle { float: none; margin: 0; }
+.fs-dock-toggle .fs-icon { width: 14px; height: 14px; }
+@media (max-width: 959.98px) {
+  .fs-panel-overlay .fs-stage { display: grid; }
+  .fs-panel-overlay .fs-dock { position: static; width: auto; max-height: none; box-shadow: none; border-top: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 16%, transparent); border-radius: 0 0 var(--cortex-radius-panel, 10px) var(--cortex-radius-panel, 10px); }
+  .fs-dock-toggle { display: none; }
+}
 /* Screen view: a chart too big for the page fills one screen; the dock narrows and scrolls on its own. */
 .fs-screen .fs-stage { grid-template-columns: minmax(0, 1fr) 288px; }
 .fs-screen .fs-details { position: static; max-height: calc(100vh - 130px); }
@@ -381,7 +430,35 @@
 }
 .fs-details-meta { font-family: var(--fs-mono); font-size: 11.5px; color: var(--fs-ink-quiet); margin-bottom: 10px; }
 .fs-details-body p { margin: 0 0 10px; }
-.fs-details-body ul { margin: 0 0 10px; padding-left: 18px; }
+.fs-details-body ul, .fs-details-body ol { margin: 0 0 10px; padding-left: 18px; }
+.fs-details-body em { color: var(--fs-ink); font-style: italic; }
+.fs-details-body h4 { margin: 14px 0 6px; font-family: var(--fs-display); font-weight: 400; font-size: 17px; line-height: 1.25; color: var(--fs-ink); }
+.fs-details-body h4.fs-md-h3 { font-family: var(--fs-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fs-ink-quiet); }
+.fs-details a { color: var(--fs-accent, var(--fs-trace)); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; }
+.fs-details a:hover { text-decoration-color: currentColor; }
+.fs-details-body code, .fs-field code { font-family: var(--fs-mono); font-size: 0.88em; color: var(--fs-ink); }
+/* Sections of a step's details; a collapsible one folds under its title. */
+.fs-section { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 14%, transparent); }
+.fs-section-title { margin: 0 0 8px; font-family: var(--fs-mono); font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fs-ink-quiet); }
+details.fs-section > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.fs-section > summary::-webkit-details-marker { display: none; }
+details.fs-section > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 160ms ease; }
+details.fs-section[open] > summary::before { transform: rotate(45deg); }
+details.fs-section > summary:hover { color: var(--fs-ink); }
+details.fs-section:not([open]) > summary { margin-bottom: 0; }
+.fs-table-wrap { margin: 4px 0 12px; overflow-x: auto; border-radius: 6px; background: var(--fs-well); box-shadow: var(--cortex-panel-well, inset 0 2px 8px rgb(0 0 0 / 0.6)); }
+.fs-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
+.fs-table caption { caption-side: top; text-align: left; padding: 6px 10px 0; font-size: 12px; color: var(--fs-ink-quiet); }
+.fs-table th { text-align: left; font-family: var(--fs-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fs-ink-quiet); padding: 7px 10px 5px; border-bottom: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 18%, transparent); }
+.fs-table td { padding: 6px 10px; color: var(--fs-ink); vertical-align: top; border-top: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 9%, transparent); }
+.fs-table tr:first-child td { border-top: 0; }
+/* Pictures and video in a step's details. */
+.fs-media { margin: 4px 0 12px; }
+.fs-media-open { display: block; text-decoration: none; }
+.fs-media-img, .fs-media-video { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--cortex-void, #06060c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fs-ink-quiet) 18%, transparent); }
+.fs-media figcaption { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--fs-ink-quiet); }
+.fs-link-out { text-decoration: none !important; }
+.fs-link-out .fs-icon { width: 14px; height: 14px; flex: none; align-self: center; color: var(--fs-ink-quiet); }
 .fs-details-body li { margin-bottom: 4px; }
 .fs-details-body strong { color: var(--fs-ink); font-weight: 600; }
 .fs-fields { margin: 4px 0 12px; display: grid; gap: 6px; }

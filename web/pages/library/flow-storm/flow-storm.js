@@ -95,23 +95,74 @@
   }
 
   /* Inline text: `code`, **strong**. Everything else is escaped. */
-  function inline(text) {
-    return escapeHtml(text)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  /* A link target a config may use: http(s), mailto, a page-relative path or an in-page anchor.
+     Anything else, such as a javascript: URL, is dropped. */
+  function safeUrl(url) {
+    url = String(url || "").trim();
+    if (!url) return "";
+    if (/^(https?:|mailto:)/i.test(url)) return url;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return "";
+    return url;
+  }
+  /* Resolve a path in a config against the config file's own address. */
+  function resolveUrl(url, base) {
+    url = safeUrl(url);
+    if (!url || !base || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(url)) return url;
+    try { return new URL(url, new URL(base, root.location ? root.location.href : undefined)).href; } catch (err) { return url; }
   }
 
-  /* Body text: paragraphs split on blank lines, "- " lines become a list. */
-  function markdown(text) {
+  /* Inline marks: `code`, **strong**, *emphasis*, [text](url) and [text](#node:id), which selects
+     that step of the chart. */
+  function inline(text, base) {
+    return escapeHtml(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?!\w)/g, "$1<em>$2</em>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (all, label, href) {
+        href = href.replace(/&amp;/g, "&");
+        var node = /^#node:(.+)$/.exec(href);
+        if (node) return '<a href="#" class="fs-node-link" data-fs-node="' + escapeHtml(node[1]) + '">' + label + "</a>";
+        var url = resolveUrl(href, base);
+        if (!url) return label;
+        var external = /^https?:/i.test(url) && !(root.location && url.indexOf(root.location.origin) === 0);
+        return '<a href="' + escapeHtml(url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + label + "</a>";
+      });
+  }
+
+  /* Body text: paragraphs split on blank lines; "- " and "1. " lines become lists, "#" lines
+     headings, and ``` fences code blocks. */
+  function markdown(text, base) {
     if (Array.isArray(text)) text = text.join("\n");
     if (!text) return "";
-    return String(text).split(/\n\s*\n/).map(function (block) {
-      var lines = block.split("\n");
-      if (lines.every(function (l) { return /^\s*- /.test(l); })) {
-        return "<ul>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^\s*- /, "")) + "</li>"; }).join("") + "</ul>";
+    var out = [], para = [], list = null, fence = null;
+    function flush() {
+      if (para.length) { out.push("<p>" + inline(para.join(" "), base) + "</p>"); para = []; }
+      if (list) { out.push("<" + list.tag + ">" + list.items.map(function (i) { return "<li>" + inline(i, base) + "</li>"; }).join("") + "</" + list.tag + ">"); list = null; }
+    }
+    String(text).split("\n").forEach(function (line) {
+      if (fence) {
+        if (/^\s*```/.test(line)) { out.push('<pre class="fs-code">' + escapeHtml(fence.join("\n")) + "</pre>"); fence = null; }
+        else fence.push(line);
+        return;
       }
-      return "<p>" + inline(lines.join(" ")) + "</p>";
-    }).join("");
+      var m;
+      if (/^\s*```/.test(line)) { flush(); fence = []; return; }
+      if (!line.trim()) { flush(); return; }
+      if ((m = /^\s*(#{1,3})\s+(.*)$/.exec(line))) { flush(); out.push('<h4 class="fs-md-h' + m[1].length + '">' + inline(m[2], base) + "</h4>"); return; }
+      if ((m = /^\s*(-|\*|\d+\.)\s+(.*)$/.exec(line))) {
+        var tag = /\d/.test(m[1]) ? "ol" : "ul";
+        if (para.length || (list && list.tag !== tag)) flush();
+        if (!list) list = { tag: tag, items: [] };
+        list.items.push(m[2]);
+        return;
+      }
+      if (list && /^\s{2,}\S/.test(line)) { list.items[list.items.length - 1] += " " + line.trim(); return; }
+      if (list) flush();
+      para.push(line.trim());
+    });
+    if (fence) out.push('<pre class="fs-code">' + escapeHtml(fence.join("\n")) + "</pre>");
+    flush();
+    return out.join("");
   }
 
   var measureCtx = null;
@@ -198,6 +249,21 @@
         if (!nodeIds[id]) errors.push("Scenario `" + (s.label || i + 1) + "` step " + (j + 1) + " names node `" + id + "`, which does not exist.");
       });
     });
+    (config.nodes || []).forEach(function (n) {
+      var d = n && n.detail;
+      if (!d) return;
+      (d.related || []).forEach(function (r) {
+        var id = typeof r === "string" ? r : r && r.node;
+        if (!nodeIds[id]) warnings.push("Node `" + n.id + "` lists related node `" + id + "`, which does not exist.");
+      });
+      (d.workflows || []).forEach(function (w) { if (!w || (!w.config && !w.href)) warnings.push("Node `" + n.id + "` has a workflow link with no `config` or `href`."); });
+      [d].concat(d.sections || []).forEach(function (c) {
+        (c.media || []).forEach(function (m) { if (m && m.type === "image" && !m.alt) warnings.push("Node `" + n.id + "` has a picture with no `alt` text."); });
+      });
+    });
+    var pres = config.presentation;
+    if (pres && pres.panel && ["dock", "below", "overlay"].indexOf(pres.panel) < 0) warnings.push("`presentation.panel` must be dock, below or overlay.");
+    if (pres && pres.density && !DENSITY[pres.density]) warnings.push("`presentation.density` must be compact, comfortable or spacious.");
     return { errors: errors, warnings: warnings };
   }
 
@@ -984,8 +1050,8 @@
       "elk.layered.unnecessaryBendpoints": true,
       "elk.layered.mergeEdges": false,
       "elk.layered.feedbackEdges": true,
-      "elk.spacing.nodeNode": spacing.node || 30,
-      "elk.layered.spacing.nodeNodeBetweenLayers": spacing.layer || 38,
+      "elk.spacing.nodeNode": spacing.node || Math.round(30 * (model.density || 1)),
+      "elk.layered.spacing.nodeNodeBetweenLayers": spacing.layer || Math.round(38 * (model.density || 1)),
       "elk.spacing.edgeNode": 14,
       "elk.spacing.edgeEdge": 10,
       "elk.layered.spacing.edgeNodeBetweenLayers": 14,
@@ -1104,7 +1170,7 @@
    * how little of the canvas is left empty; the best one wins. */
   function arrangeGroups(model, groups) {
     var cfg = model.config;
-    var gap = cfg.gridGap || 44;
+    var gap = cfg.gridGap || Math.round(44 * (model.density || 1));
     groups.forEach(function (g) {
       var pad = g.frame ? METRICS.groupPad : 4;
       g.pad = pad;
@@ -1123,7 +1189,7 @@
     var screen = cfg.view === "screen" || (cfg.view !== "page" && viewW >= 640 && area > viewW * viewH * 1.5);
     model.screen = screen;
     if (screen && model.docked) { viewW += DOCK_WIDTH - SCREEN_DOCK_WIDTH; model.viewW = viewW; }
-    if (screen && !cfg.gridGap) gap = 32;
+    if (screen && !cfg.gridGap) gap = Math.round(32 * (model.density || 1));
     // In screen view the best arrangement is the one that fits the screen at the largest scale.
     function screenScore(W, H, fill) {
       var s = Math.min(maxScale, viewW / W, viewH / H);
@@ -1527,13 +1593,31 @@
   };
   var CONTROLS = { scenarios: true, playback: true, zoom: true, fit: true, fullscreen: true };
 
-  function resolveOptions(options) {
+  /* Host options win over the host's presentation preset, which wins over the config's own
+     presentation block, so a page can always override what a config asks for. */
+  function resolveOptions(options, pres) {
+    pres = pres || {};
     var name = PRESENTATIONS[options.presentation] ? options.presentation : "standalone";
     var preset = PRESENTATIONS[name];
-    var out = Object.assign({}, preset, options, { presentation: name });
-    out.controls = options.controls === false ? false : Object.assign({}, CONTROLS, preset.controls, options.controls);
+    var fromConfig = {};
+    ["legend", "outline", "minimap"].forEach(function (k) { if (typeof pres[k] === "boolean") fromConfig[k] = pres[k]; });
+    var out = Object.assign(fromConfig, preset, options, { presentation: name });
+    if (options.controls === false || (options.controls === undefined && preset.controls === undefined && pres.controls === false)) out.controls = false;
+    else out.controls = Object.assign({}, CONTROLS, typeof pres.controls === "object" ? pres.controls : null, preset.controls, options.controls);
     return out;
   }
+  /* The config's presentation block: zoom settings fill the matching top-level fields. */
+  function withPresentation(config) {
+    var pres = config.presentation;
+    if (!pres || typeof pres !== "object") return config;
+    var out = Object.assign({}, config), zoom = pres.zoom || {};
+    if (out.view === undefined && pres.view) out.view = pres.view;
+    if (out.readScale === undefined && zoom.read) out.readScale = zoom.read;
+    if (out.minScale === undefined && zoom.min != null) out.minScale = zoom.min;
+    if (out.maxScale === undefined && zoom.max) out.maxScale = zoom.max;
+    return out;
+  }
+  var DENSITY = { compact: 0.72, comfortable: 1, spacious: 1.25 };
 
   function FlowChart(host, config, options) {
     this.host = host;
@@ -1548,7 +1632,12 @@
     this.stop();
     this.unbind();
     this.destroyed = false;
-    this.opts = resolveOptions(this.options);
+    config = withPresentation(config);
+    var pres = config.presentation || {};
+    this.opts = resolveOptions(this.options, pres);
+    this.panel = pres.panel === "below" || pres.panel === "overlay" ? pres.panel : "dock";
+    this.host.classList.toggle("fs-panel-below", this.panel === "below");
+    this.host.classList.toggle("fs-panel-overlay", this.panel === "overlay");
     this.host.classList.add("fs-root");
     this.host.setAttribute("data-fs-presentation", this.opts.presentation);
     var report = validate(config);
@@ -1573,7 +1662,8 @@
     model.uid = this.uid;
     // The space the chart will have, so groups can be arranged to read at a good size.
     var hostW = this.host.clientWidth || (root.innerWidth || 1200);
-    model.docked = hostW >= 960;
+    model.docked = this.panel === "dock" && hostW >= 960;
+    model.density = DENSITY[pres.density] || 1;
     model.viewW = (model.docked ? hostW - DOCK_WIDTH : hostW) - 4;
     model.viewH = screenHeight();
     this.model = model;
@@ -1646,6 +1736,13 @@
     if (config.caption) { var fc = h("figcaption", { className: "fs-figcaption" }, figure); fc.innerHTML = inline(config.caption); }
     var aside = h("aside", { className: "fs-dock", "aria-label": "Step details" }, stage);
     this.details = h("div", { className: "fs-details", "aria-live": "polite" }, aside);
+    // A [text](#node:id) link in a detail selects that step.
+    this.details.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("[data-fs-node]");
+      if (!a) return;
+      ev.preventDefault();
+      self.showNode(self.model.nodeById[a.getAttribute("data-fs-node")]);
+    });
     var below = h("div", { className: "fs-below" }, main);
     if (this.opts.legend !== false) buildLegend(model, below);
     if (this.opts.outline !== false) buildOutline(model, below);
@@ -1860,7 +1957,7 @@
     var v = this.view, m = this.model;
     if (m.screen) {
       if (!this.overview || v.w >= this.overview.w - 1) return;
-      return this.setView({ x: clamp(n.x - v.w / 2, -v.w * 0.25, m.width - v.w * 0.75), y: clamp(n.y - v.h / 2, -v.h * 0.25, m.height - v.h * 0.75), w: v.w, h: v.h }, true);
+      return this.setView({ x: clamp(n.x - v.w / 2, 0, Math.max(0, m.width - v.w)), y: clamp(n.y - v.h / 2, 0, Math.max(0, m.height - v.h)), w: v.w, h: v.h }, true);
     }
     if (v.w >= m.width - 1 && v.h >= m.height - 1) return;
     // A wide chart shown at reading scale pans sideways only; the page scrolls it vertically.
@@ -2037,6 +2134,15 @@
   };
 
   /* Keep the current scenario step on screen while it plays, if the chart is in view. */
+  /* Select a step from the details panel and bring it into view. */
+  FlowChart.prototype.showNode = function (n) {
+    if (!n) return;
+    this.pause();
+    this.select(n.id);
+    this.centerOn(n);
+    this.revealNode(n);
+    if (n.el) n.el.focus({ preventScroll: true });
+  };
   FlowChart.prototype.revealNode = function (n) {
     if (!n.el || !this.stage) return;
     var r = this.stage.getBoundingClientRect(), vh = root.innerHeight || 800;
@@ -2049,6 +2155,7 @@
   FlowChart.prototype.selectEdge = function (e) {
     var d = this.details;
     d.innerHTML = "";
+    this.dockHead(d);
     h("div", { className: "fs-details-eyebrow" }, d, EDGE_KINDS[e.kind].label);
     h("h3", { className: "fs-details-title" }, d, e.label || (e.from.label + " to " + e.to.label));
     var body = e.cfg.detail || {};
@@ -2057,24 +2164,58 @@
   };
 
   FlowChart.prototype.renderDetails = function (n) {
-    var self = this, d = this.details, detail = n.cfg.detail || {};
+    var self = this, d = this.details, detail = n.cfg.detail || {}, base = this.options.configUrl;
     d.innerHTML = "";
+    this.dockHead(d);
     var eyebrow = [n.group.label, detail.kind || KINDS[n.kind].label].filter(Boolean).join(" / ");
     var eb = h("div", { className: "fs-details-eyebrow fs-tone-" + n.tone }, d);
     eb.innerHTML = (n.icon ? iconHtml(n.icon, "fs-icon") : "") + "<span>" + escapeHtml(eyebrow) + "</span>";
     h("h3", { className: "fs-details-title" }, d, detail.title || n.label);
     if (detail.meta || n.sub) h("div", { className: "fs-details-meta" }, d, detail.meta || n.sub);
-    if (detail.body) h("div", { className: "fs-details-body" }, d).innerHTML = markdown(detail.body);
-    if (detail.fields && detail.fields.length) {
-      var dl = h("dl", { className: "fs-fields" }, d);
-      detail.fields.forEach(function (f) {
-        var pair = Array.isArray(f) ? { label: f[0], value: f[1] } : f;
-        var row = h("div", { className: "fs-field" + (pair.tone ? " fs-tone-" + pair.tone : "") }, dl);
-        h("dt", null, row, pair.label);
-        h("dd", null, row).innerHTML = inline(String(pair.value));
+    detailContent(d, detail, base);
+    (detail.sections || []).forEach(function (sec) {
+      var box;
+      if (sec.collapsible) {
+        box = h("details", { className: "fs-section", open: !!sec.open }, d);
+        h("summary", { className: "fs-section-title" }, box, sec.title || "More");
+      } else {
+        box = h("section", { className: "fs-section" }, d);
+        if (sec.title) h("h4", { className: "fs-section-title" }, box, sec.title);
+      }
+      detailContent(box, sec, base);
+    });
+    // Related steps, other workflows and outside links the config names.
+    var related = (detail.related || []).map(function (r) {
+      var id = typeof r === "string" ? r : r.node;
+      var node = self.model.nodeById[id];
+      return node ? { dir: "See", node: node, note: typeof r === "string" ? "" : r.label || "" } : null;
+    }).filter(Boolean);
+    if (related.length) this.renderLinks(d, related);
+    if (detail.workflows && detail.workflows.length) {
+      var wf = h("div", { className: "fs-links" }, d);
+      h("div", { className: "fs-links-title" }, wf, "Other workflows");
+      var wul = h("ul", null, wf);
+      detail.workflows.forEach(function (w) {
+        var li = h("li", null, wul);
+        var href = w.href ? resolveUrl(w.href, base) : "";
+        var b = href && !w.config ? h("a", { className: "fs-link fs-link-out", href: href }, li) : h("button", { type: "button", className: "fs-link fs-link-out" }, li);
+        b.innerHTML = iconHtml("workflow", "fs-icon") + "<span>" + escapeHtml(w.label || w.config || w.href) + "</span>";
+        if (w.config) b.addEventListener("click", function () { self.openWorkflow(w); });
       });
     }
-    if (detail.code) h("pre", { className: "fs-code" }, d, Array.isArray(detail.code) ? detail.code.join("\n") : detail.code);
+    if (detail.links && detail.links.length) {
+      var lk = h("div", { className: "fs-links" }, d);
+      h("div", { className: "fs-links-title" }, lk, "Links");
+      var lul = h("ul", null, lk);
+      detail.links.forEach(function (l) {
+        var url = resolveUrl(l.href, base);
+        if (!url) return;
+        var external = /^https?:/i.test(url) && !(root.location && url.indexOf(root.location.origin) === 0);
+        var a = h("a", { className: "fs-link fs-link-out", href: url, target: external ? "_blank" : null, rel: external ? "noopener noreferrer" : null }, h("li", null, lul));
+        var kind = l.kind ? '<span class="fs-link-kind">' + escapeHtml(l.kind) + "</span>" : "";
+        a.innerHTML = kind + "<span>" + escapeHtml(l.label || url) + "</span>";
+      });
+    }
     var links = [];
     function hop(e, forward) {
       var other = forward ? e.to : e.from;
@@ -2085,24 +2226,103 @@
     n.ins.forEach(function (e) { hop(e, false); });
     n.outs.forEach(function (e) { hop(e, true); });
     this.renderLinks(d, links);
-    if (detail.source) { var src = h("div", { className: "fs-details-source" }, d); src.innerHTML = "Source: " + inline(detail.source); }
+    if (detail.source) { var src = h("div", { className: "fs-details-source" }, d); src.innerHTML = "Source: " + inline(detail.source, base); }
+  };
+
+  /* Body, fields, code and media: the content a detail and each of its sections can hold. */
+  function detailContent(parent, c, base) {
+    if (c.body) h("div", { className: "fs-details-body" }, parent).innerHTML = markdown(c.body, base);
+    if (c.list && c.list.length) {
+      var ul = h(c.ordered ? "ol" : "ul", { className: "fs-details-body fs-list" }, parent);
+      c.list.forEach(function (item) { h("li", null, ul).innerHTML = inline(String(item), base); });
+    }
+    if (c.fields && c.fields.length) {
+      var dl = h("dl", { className: "fs-fields" }, parent);
+      c.fields.forEach(function (f) {
+        var pair = Array.isArray(f) ? { label: f[0], value: f[1] } : f;
+        var row = h("div", { className: "fs-field" + (pair.tone ? " fs-tone-" + pair.tone : "") }, dl);
+        h("dt", null, row, pair.label);
+        h("dd", null, row).innerHTML = inline(String(pair.value), base);
+      });
+    }
+    if (c.table && c.table.rows && c.table.rows.length) {
+      var wrapT = h("div", { className: "fs-table-wrap" }, parent);
+      var table = h("table", { className: "fs-table" }, wrapT);
+      if (c.table.caption) h("caption", null, table).innerHTML = inline(c.table.caption, base);
+      if (c.table.headers && c.table.headers.length) {
+        var hr = h("tr", null, h("thead", null, table));
+        c.table.headers.forEach(function (x) { h("th", { scope: "col" }, hr).innerHTML = inline(String(x), base); });
+      }
+      var tb = h("tbody", null, table);
+      c.table.rows.forEach(function (row) {
+        var tr = h("tr", null, tb);
+        (Array.isArray(row) ? row : [row]).forEach(function (x) { h("td", null, tr).innerHTML = inline(String(x == null ? "" : x), base); });
+      });
+    }
+    if (c.code) {
+      var pre = h("pre", { className: "fs-code" }, parent, Array.isArray(c.code) ? c.code.join("\n") : c.code);
+      if (c.language) pre.setAttribute("data-language", c.language);
+    }
+    (c.media || []).forEach(function (m) {
+      var src = resolveUrl(m.src, base);
+      if (!src) return;
+      var fig = h("figure", { className: "fs-media" }, parent);
+      var type = m.type || (/\.(mp4|webm|ogv|mov)(\?|#|$)/i.test(src) ? "video" : "image");
+      if (type === "video") {
+        var v = h("video", { className: "fs-media-video", controls: true, preload: "metadata", playsinline: true, loop: !!m.loop, "aria-label": m.alt || m.caption || null }, fig);
+        if (m.poster) v.poster = resolveUrl(m.poster, base);
+        if (m.autoplay && !prefersReducedMotion()) { v.muted = true; v.autoplay = true; }
+        v.src = src;
+      } else {
+        var a = h("a", { href: src, target: "_blank", rel: "noopener", className: "fs-media-open", title: "Open full size" }, fig);
+        var img = h("img", { className: "fs-media-img", alt: m.alt || "", loading: "lazy", decoding: "async" }, a);
+        if (m.width && m.height) { img.width = m.width; img.height = m.height; }
+        img.src = src;
+      }
+      if (m.caption) h("figcaption", null, fig).innerHTML = inline(m.caption, base);
+    });
+  }
+
+  /* The overlay panel's own control: collapse it to give the chart the room. */
+  FlowChart.prototype.dockHead = function (d) {
+    if (this.panel !== "overlay") return;
+    var self = this, aside = d.parentNode;
+    var b = h("button", { type: "button", className: "fs-dock-toggle", "aria-expanded": aside.classList.contains("is-closed") ? "false" : "true" }, d);
+    b.innerHTML = iconHtml("panel-right", "fs-icon") + "<span>" + (aside.classList.contains("is-closed") ? "Details" : "Hide") + "</span>";
+    b.addEventListener("click", function () {
+      var closed = aside.classList.toggle("is-closed");
+      b.setAttribute("aria-expanded", closed ? "false" : "true");
+      b.lastChild.textContent = closed ? "Details" : "Hide";
+    });
+  };
+
+  /* Open another workflow named in a step's details: the page's own tab for it when it has one,
+     otherwise the host's handler, otherwise in place of this chart. */
+  FlowChart.prototype.openWorkflow = function (w) {
+    var self = this, src = resolveUrl(w.config, this.options.configUrl);
+    if (this.options.openWorkflow && this.options.openWorkflow(src, w) !== false) return;
+    loadConfig(src).then(function (config) {
+      self.options = Object.assign({}, self.options, { configUrl: src });
+      if (w.select) config = Object.assign({}, config, { select: w.select });
+      self.render(config);
+    }).catch(function (err) { if (root.console) console.warn("Flow Storm:", err.message); });
   };
 
   FlowChart.prototype.renderLinks = function (d, links) {
     var self = this;
     if (!links.length) return;
     var wrapEl = h("div", { className: "fs-links" }, d);
-    ["From", "Next", "To"].forEach(function (dir) {
+    ["See", "From", "Next", "To"].forEach(function (dir) {
       var list = links.filter(function (l) { return l.dir === dir; });
       if (!list.length) return;
-      h("div", { className: "fs-links-title" }, wrapEl, dir === "Next" ? "Leads to" : dir === "To" ? "To" : "Comes from");
+      h("div", { className: "fs-links-title" }, wrapEl, dir === "Next" ? "Leads to" : dir === "To" ? "To" : dir === "See" ? "Related steps" : "Comes from");
       var ul = h("ul", null, wrapEl);
       list.forEach(function (l) {
         var li = h("li", null, ul);
         var b = h("button", { type: "button", className: "fs-link fs-tone-" + l.node.tone }, li);
         var kind = l.edge ? l.edge : null;
-        b.innerHTML = (kind ? '<span class="fs-link-kind fs-edge-' + kind.kind + '">' + escapeHtml(kind.label || EDGE_KINDS[kind.kind].label) + "</span>" : "") + "<span>" + escapeHtml(l.node.label) + "</span>";
-        b.addEventListener("click", function () { self.pause(); self.select(l.node.id); if (l.node.el) l.node.el.focus({ preventScroll: true }); });
+        b.innerHTML = (kind ? '<span class="fs-link-kind fs-edge-' + kind.kind + '">' + escapeHtml(kind.label || EDGE_KINDS[kind.kind].label) + "</span>" : l.note ? '<span class="fs-link-kind">' + escapeHtml(l.note) + "</span>" : "") + "<span>" + escapeHtml(l.node.label) + "</span>";
+        b.addEventListener("click", function () { self.showNode(l.node); });
       });
     });
   };
@@ -2270,20 +2490,35 @@
         });
         return b;
       });
-      var open = function (i) {
+      var open = function (i, select) {
         buttons.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
         chartHost.setAttribute("aria-labelledby", buttons[i].id);
-        show(entries[i].src);
+        show(entries[i].src, select);
       };
       ready().then(function () { open(0); });
     } else {
       chartHost = h("div", null, host);
       ready().then(function () { show(entries[0].src); });
     }
-    function show(src) {
+    // A step's details can open another workflow: its tab here when it has one.
+    function openWorkflow(src, w) {
+      if (options.openWorkflow && options.openWorkflow(src, w) !== false) return true;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries.length > 1 && samePath(entries[i].src, src)) { open(i, w.select); return true; }
+      }
+      return false;
+    }
+    // A page may version its config files with a query string; the path alone names the file.
+    function samePath(a, b) {
+      function path(u) { try { return new URL(u, root.location.href).href.split(/[?#]/)[0]; } catch (err) { return String(u); } }
+      return path(a) === path(b);
+    }
+    function show(src, select) {
       return loadConfig(src).then(function (config) {
         if (instance) instance.destroy();
-        instance = new FlowChart(chartHost, config, options);
+        if (select) config = Object.assign({}, config, { select: select });
+        var own = typeof src === "string" && src.charAt(0) !== "#" ? src : options.configUrl;
+        instance = new FlowChart(chartHost, config, Object.assign({}, options, { configUrl: own, openWorkflow: openWorkflow }));
         host.flowChart = instance;
         return instance;
       }).catch(function (err) {
