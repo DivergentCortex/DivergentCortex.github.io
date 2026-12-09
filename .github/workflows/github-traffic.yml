@@ -1,0 +1,111 @@
+name: Collect GitHub traffic history
+
+# GitHub keeps repository traffic (views, clones, referrers, popular paths) for 14 days.
+# This reads it every day for every repository of the owners in ops/github-traffic/owners.json
+# and appends it to a private history repository, so nothing ages out. The run log of this
+# public repository shows counts only; the detailed log is committed to the private history.
+# Setup and data format: ops/github-traffic/README.md.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-traffic
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect traffic into the private history
+    runs-on: ubuntu-latest
+    env:
+      HISTORY_REPO: ${{ vars.TRAFFIC_HISTORY_REPO || 'DivergentCortex/github-traffic' }}
+      HISTORY_DIR: .runtime/traffic-history
+    steps:
+      - name: Check secrets and the history repository
+        id: prepare
+        env:
+          TRAFFIC_TOKEN_DIVERGENTCORTEX: ${{ secrets.TRAFFIC_TOKEN_DIVERGENTCORTEX }}
+          TRAFFIC_TOKEN_KIZER88: ${{ secrets.TRAFFIC_TOKEN_KIZER88 }}
+          HISTORY_TOKEN: ${{ secrets.TRAFFIC_HISTORY_TOKEN || secrets.TRAFFIC_TOKEN_DIVERGENTCORTEX }}
+        run: |
+          missing=()
+          [ -n "$TRAFFIC_TOKEN_DIVERGENTCORTEX" ] || missing+=(TRAFFIC_TOKEN_DIVERGENTCORTEX)
+          [ -n "$TRAFFIC_TOKEN_KIZER88" ] || missing+=(TRAFFIC_TOKEN_KIZER88)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Traffic tokens missing::Add repository secret(s) ${missing[*]} in Settings > Secrets and variables > Actions. Each is a fine-grained personal access token for that owner with access to all repositories and Administration: Read-only; TRAFFIC_TOKEN_DIVERGENTCORTEX also needs Contents: Read and write to push the history. See ops/github-traffic/README.md."
+          fi
+          if [ -z "$HISTORY_TOKEN" ]; then
+            echo "::error title=No token can write the history::Set TRAFFIC_TOKEN_DIVERGENTCORTEX (or TRAFFIC_HISTORY_TOKEN) so the run can push to $HISTORY_REPO."
+            exit 1
+          fi
+          if ! visibility=$(GH_TOKEN="$HISTORY_TOKEN" gh api "repos/$HISTORY_REPO" --jq '.visibility' 2>/dev/null); then
+            echo "::error title=History repository not reachable::Create the private repository $HISTORY_REPO (empty is fine), or set the variable TRAFFIC_HISTORY_REPO to another private repository the history token can write."
+            exit 1
+          fi
+          if [ "$visibility" != "private" ]; then
+            echo "::error title=History repository is not private::$HISTORY_REPO is $visibility. The history names private repositories, so it is written only to a private repository."
+            exit 1
+          fi
+          GH_TOKEN="$HISTORY_TOKEN" gh api "repos/$HISTORY_REPO" --jq '.default_branch' > "$RUNNER_TEMP/history-branch"
+          if [ ${#missing[@]} -eq 2 ]; then exit 1; fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Check out the history repository
+        env:
+          HISTORY_TOKEN: ${{ secrets.TRAFFIC_HISTORY_TOKEN || secrets.TRAFFIC_TOKEN_DIVERGENTCORTEX }}
+        run: |
+          branch=$(cat "$RUNNER_TEMP/history-branch")
+          header=$(printf 'x-access-token:%s' "$HISTORY_TOKEN" | base64 -w0)
+          echo "::add-mask::$header"
+          git init -q "$HISTORY_DIR"
+          cd "$HISTORY_DIR"
+          git remote add origin "https://github.com/$HISTORY_REPO.git"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $header"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            git fetch -q origin "$branch"
+            git checkout -q -B "$branch" FETCH_HEAD
+          else
+            git checkout -q -b "$branch"
+          fi
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Collect traffic
+        env:
+          TRAFFIC_TOKEN_DIVERGENTCORTEX: ${{ secrets.TRAFFIC_TOKEN_DIVERGENTCORTEX }}
+          TRAFFIC_TOKEN_KIZER88: ${{ secrets.TRAFFIC_TOKEN_KIZER88 }}
+        run: node ops/github-traffic/collect.mjs "$HISTORY_DIR"
+
+      - name: Commit the history
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          branch=$(cat "$RUNNER_TEMP/history-branch")
+          cd "$HISTORY_DIR"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "History unchanged"
+            exit 0
+          fi
+          git commit -q -m "Traffic history $(date -u +%F)"
+          for attempt in 1 2 3 4; do
+            if git push -q origin "HEAD:$branch"; then
+              echo "History pushed"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+            git pull -q --rebase origin "$branch" || true
+          done
+          echo "::error title=History push failed::The history commit could not be pushed to $HISTORY_REPO after 4 tries."
+          exit 1

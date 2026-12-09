@@ -10,6 +10,8 @@ Every log this repository writes sits directly in this folder. The fleet logger 
 | `divergentcortex.site.server_YYYYMMDD.log` | The site's own `python3 -m http.server 8000`: its start, every request line, errors and its exit | `ops/reboot/site_server.sh`, started at boot by `divergentcortex-site.service` or by the reboot, through shlogger |
 | `divergentcortex.reboot.log.lock` | The shlogger write lock for the reboot log | shlogger. It is not a log and holds nothing to read |
 
+The GitHub traffic workflow writes no file here either: it runs on GitHub, and its logs, `github.traffic.collection_YYYYMMDD.log` and `github.traffic.summary_YYYYMMDD.log` through tslogger, are committed to `logs/` of the private traffic history repository (`ops/github-traffic/README.md`).
+
 The pages write no file here. Their browser loggers post to `/api/client-log`, which the static demo does not serve, so on the demo those records go nowhere (see Known gaps).
 
 ## Reading a reboot
