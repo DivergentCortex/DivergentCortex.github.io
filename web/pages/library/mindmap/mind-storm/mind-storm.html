@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MyelinDrite v2 — Feature Mindmap</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #05071a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+}
+.side-panel {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,255,208,0.18);
+  border-radius: 10px;
+  padding: 10px 8px;
+  z-index: 100;
+}
+.side-panel-left  { left: 12px; }
+.side-panel-right { right: 12px; }
+.side-panel-divider {
+  height: 1px;
+  background: rgba(0,255,208,0.18);
+  margin: 2px 0;
+}
+.side-panel-row {
+  display: flex;
+  gap: 4px;
+}
+#saveIndicator {
+  font-size: 10px;
+  color: rgba(0,255,208,0.35);
+  letter-spacing: 0.06em;
+  text-align: center;
+  min-height: 14px;
+  margin-top: 2px;
+}
+.tb-btn {
+  background: rgba(0,255,208,0.08);
+  border: 1px solid rgba(0,255,208,0.28);
+  border-radius: 5px;
+  color: #00ffd0;
+  font-size: 11px;
+  padding: 2px 10px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.tb-btn:hover { background: rgba(0,255,208,0.18); }
+.tb-btn.dim { color: rgba(0,255,208,0.45); border-color: rgba(0,255,208,0.16); }
+#canvas {
+  width: 100%;
+  height: 100%;
+}
+.edge {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.node-group { cursor: grab; }
+.node-group:active { cursor: grabbing; }
+.node-rect { transition: filter 0.12s; }
+.node-group:hover .node-rect {
+  filter: drop-shadow(0 0 10px currentColor) !important;
+}
+.node-selected .node-rect {
+  filter: drop-shadow(0 0 14px currentColor) !important;
+  stroke-opacity: 1 !important;
+}
+
+/* ── Floating panels (add / edit) ── */
+.mm-panel {
+  position: fixed;
+  background: rgba(5,7,26,0.97);
+  border: 1px solid rgba(0,255,208,0.25);
+  border-radius: 10px;
+  padding: 18px 20px 14px;
+  color: #e8f4f4;
+  font-size: 12px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  z-index: 500;
+  min-width: 260px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,255,208,0.06);
+}
+.mm-panel-title {
+  color: #00ffd0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.mm-panel-label {
+  display: block;
+  color: rgba(0,255,208,0.6);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+.mm-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(0,255,208,0.2);
+  border-radius: 5px;
+  color: #e8f4f4;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+.mm-input:focus { border-color: rgba(0,255,208,0.5); }
+.mm-input option { background: #05071a; color: #e8f4f4; }
+.mm-panel-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.mm-btn {
+  flex: 1;
+  background: rgba(0,255,208,0.1);
+  border: 1px solid rgba(0,255,208,0.3);
+  border-radius: 5px;
+  color: #00ffd0;
+  font-size: 11px;
+  padding: 5px 0;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  font-family: inherit;
+}
+.mm-btn:hover { background: rgba(0,255,208,0.2); }
+.mm-btn.danger {
+  background: rgba(255,60,60,0.1);
+  border-color: rgba(255,80,80,0.35);
+  color: #ff6060;
+}
+.mm-btn.danger:hover { background: rgba(255,60,60,0.22); }
+.mm-btn.cancel {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.12);
+  color: rgba(200,220,220,0.6);
+}
+.mm-btn.cancel:hover { background: rgba(255,255,255,0.09); }
+.mm-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mm-color-row input[type="color"] {
+  width: 36px;
+  height: 28px;
+  border: 1px solid rgba(0,255,208,0.2);
+  border-radius: 5px;
+  background: rgba(255,255,255,0.06);
+  padding: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mm-color-hint {
+  font-size: 10px;
+  color: rgba(0,255,208,0.5);
+}
+
+/* ── Right-click context menu ── */
+#ctxMenu {
+  position: fixed;
+  background: rgba(5,7,26,0.97);
+  border: 1px solid rgba(0,255,208,0.22);
+  border-radius: 7px;
+  padding: 4px 0;
+  z-index: 600;
+  display: none;
+  min-width: 110px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.65);
+}
+.ctx-item {
+  padding: 6px 16px;
+  font-size: 12px;
+  color: #e8f4f4;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.ctx-item:hover { background: rgba(0,255,208,0.1); color: #00ffd0; }
+.ctx-item.danger:hover { background: rgba(255,60,60,0.12); color: #ff6060; }
+#mapNotice {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  max-width: min(720px, 90vw); padding: 8px 14px; border-radius: 6px;
+  font-size: 12px; color: #cfe; background: rgba(5,7,26,0.92);
+  border: 1px solid rgba(0,255,208,0.35); opacity: 0; pointer-events: none;
+  transition: opacity .2s; z-index: 50;
+}
+#mapNotice.is-shown { opacity: 1; }
+#mapNotice.is-error { border-color: rgba(255,90,90,0.6); color: #ffc9c9; }
+</style>
+</head>
+<body>
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+  <g id="world">
+    <g id="edgeLayer"></g>
+    <g id="nodeLayer"></g>
+  </g>
+</svg>
+<script>
+// Lasso rect element injected here (before main script) so it exists when needed.
+// Actual append happens in the main script after svg reference is available.
+</script>
+
+<script type="application/json" id="mind-config">
+{
+  "title": "MyelinDrite v2 — Feature Mindmap",
+  "storageKey": "myelindrite-mindmap-v1",
+  "center": {
+    "label": "MyelinDrite v2\nLinux + Windows",
+    "color": "#00ffd0"
+  },
+  "branches": [
+    {
+      "id": "core",
+      "label": "Core\nInfrastructure",
+      "color": "#00ffd0",
+      "angle": 330,
+      "leaves": [
+        "OS detect ($IsLinux/$IsWindows)",
+        "platform-linux.json",
+        "platform-windows.json",
+        "Modular helpers/ folder",
+        "~/projects/ root convention"
+      ]
+    },
+    {
+      "id": "ctx",
+      "label": "Context\nInjection",
+      "color": "#00d4ff",
+      "angle": 20,
+      "leaves": [
+        "Base baseline (core/orchestrator)",
+        "Per-project sys_append overlay",
+        "Composed config/composed/<slug>.md",
+        "--append-system-prompt-file (Claude)",
+        "GEMINI_SYSTEM_MD=1 (Gemini)"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "AI\nProviders",
+      "color": "#7c6fff",
+      "angle": 60,
+      "leaves": [
+        "Claude Code (primary)",
+        "Gemini CLI",
+        "Codex CLI (dedicated session)",
+        "Provider routing in launcher",
+        "Session picker (~/.claude/projects/)"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Controlled\nCodex",
+      "color": "#ff6b9d",
+      "angle": 105,
+      "leaves": [
+        "md-codex-review (context-wrapped)",
+        "md-codex-adversarial",
+        "md-codex-rescue",
+        "Ban raw /codex:review in baseline",
+        "Helper false-positive suppression"
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Behavioral\nBaseline",
+      "color": "#ffb347",
+      "angle": 150,
+      "leaves": [
+        "Core baseline (general work)",
+        "Orchestrator baseline (agent-teams)",
+        "Confidence checker (>=90%)",
+        "Reflexion pattern (failure log)",
+        "SuperClaude patterns absorbed"
+      ]
+    },
+    {
+      "id": "forge",
+      "label": "ai_forge\nMonitor",
+      "color": "#ff4f4f",
+      "angle": 195,
+      "leaves": [
+        "Python hooks (Session/Task events)",
+        "Dashboard server :4477",
+        "AGENT_TEAMS=1 env flag",
+        "Teammate briefs + inbox injection",
+        "CHANGELOG enforcer hook"
+      ]
+    },
+    {
+      "id": "cortex",
+      "label": "Cortex\nMemory v2",
+      "color": "#4fffb0",
+      "angle": 240,
+      "leaves": [
+        "Reflexion feed on failure",
+        "~/.claude/projects/ memory files",
+        "MEMORY.md index",
+        "Stale-record detection",
+        "Cross-session context rebuild"
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Interactive\nMenu",
+      "color": "#ffd700",
+      "angle": 280,
+      "leaves": [
+        "Project picker (fzf / PS menu)",
+        "Provider selector",
+        "Mode: solo / monitor / review",
+        "Platform-aware path resolution",
+        "Session resume support"
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "Docs &\nStandards",
+      "color": "#b0c4ff",
+      "angle": 308,
+      "leaves": [
+        "docs/ (CHANGELOG, ROADMAP, ARCH)",
+        "codex_integration_doctrine.md",
+        "POWERSHELL_RUNSPACE_STANDARDS.md",
+        "SuperClaude pattern references",
+        "Platform config schema docs"
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Context menu (static DOM, hidden until needed) -->
+<div id="ctxMenu">
+  <div class="ctx-item" id="ctxEdit" onclick="ctxDoEdit()">Edit</div>
+  <div class="ctx-item danger" id="ctxDelete" onclick="ctxDoDelete()">Delete</div>
+</div>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────────────────
+// Map content comes from the JSON block #mind-config, or from a file passed as
+// ?config=path.json, opened with the Open button, or dropped on the page.
+const BRANCHES = [];
+const CENTER = { label: '', color: '#00ffd0' };
+let MAP_TITLE = '';
+let MAP_SOURCE = null;
+
+// ─── State ───────────────────────────────────────────────────────────────────
+const nodes = {};         // id -> { x, y, el }
+const edgeList = [];      // { el, fromId, toId }
+const initPos = {};       // id -> { x, y } original computed layout
+// Custom node metadata for persistence: id -> { label, color, parentId, isBranch }
+const customNodes = {};
+let panX, panY, zoom;
+let fontScale = 1.0;
+let constrainToViewport = false;
+let wrapWords = 0; // 0 = off (use pixel-based wrap only), otherwise max words per line
+let LS_KEY = 'mind-storm';
+const LAYOUT_VERSION = 2;
+
+const THEMES = {
+  dark:    { bg: '#05071a' },
+  deeper:  { bg: '#000000' },
+  navy:    { bg: '#0a0f2e' },
+  slate:   { bg: '#101820' },
+};
+const THEME_NAMES = Object.keys(THEMES);
+let currentTheme = 'dark';
+
+const svg       = document.getElementById('canvas');
+const world     = document.getElementById('world');
+const edgeLayer = document.getElementById('edgeLayer');
+const nodeLayer = document.getElementById('nodeLayer');
+
+const selectedNodes = new Set();
+let lassoRect = null;
+const lassoEl = svgEl('rect', {
+  id: 'lassoRect',
+  fill: 'rgba(0,255,208,0.06)',
+  stroke: '#00ffd0',
+  'stroke-width': '1',
+  'stroke-dasharray': '4,3',
+  'stroke-opacity': '0.6',
+  display: 'none',
+  'pointer-events': 'none',
+});
+svg.appendChild(lassoEl);
+
+function clearSelection() {
+  for (const id of selectedNodes) {
+    if (nodes[id]) nodes[id].el.classList.remove('node-selected');
+  }
+  selectedNodes.clear();
+}
+
+// ─── View transform ──────────────────────────────────────────────────────────
+function setView(px, py, z) {
+  panX = px; panY = py; zoom = z;
+  world.setAttribute('transform', 'translate(' + px + ',' + py + ') scale(' + z + ')');
+}
+
+// Until the reader pans or zooms, the map is kept fitted to the window.
+let viewTouched = false;
+
+// The part of the window the map may use: clear of the toolbar and the hint.
+function viewRoom() {
+  const pad = 20;
+  let left = pad, bottom = window.innerHeight - pad;
+  const bar = document.querySelector('.side-panel-left');
+  if (bar) { const r = bar.getBoundingClientRect(); if (r.width) left = Math.max(left, r.right + pad); }
+  const hint = document.getElementById('hintBar');
+  if (hint) { const r = hint.getBoundingClientRect(); if (r.height) bottom = Math.min(bottom, r.top - pad / 2); }
+  return { left: left, top: pad, right: window.innerWidth - pad, bottom: bottom };
+}
+
+// Bounds of every node's box, in map coordinates.
+function mapBounds() {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const id of Object.keys(nodes)) {
+    const b = boxSize(id), n = nodes[id];
+    x0 = Math.min(x0, n.x - b.w / 2); x1 = Math.max(x1, n.x + b.w / 2);
+    y0 = Math.min(y0, n.y - b.h / 2); y1 = Math.max(y1, n.y + b.h / 2);
+  }
+  return x0 === Infinity ? null : { x0: x0, y0: y0, x1: x1, y1: y1 };
+}
+
+// Scale and centre the whole map into the room it has, never past 1.5x.
+function fitView() {
+  viewTouched = false;
+  const b = mapBounds();
+  const room = viewRoom();
+  const rw = Math.max(50, room.right - room.left), rh = Math.max(50, room.bottom - room.top);
+  if (!b) { setView(room.left + rw / 2, room.top + rh / 2, 1); return; }
+  const z = Math.min(rw / Math.max(1, b.x1 - b.x0), rh / Math.max(1, b.y1 - b.y0), 1.5);
+  setView(room.left + rw / 2 - (b.x0 + b.x1) / 2 * z, room.top + rh / 2 - (b.y0 + b.y1) / 2 * z, z);
+}
+
+function initView() { fitView(); }
+
+// ─── SVG helpers ─────────────────────────────────────────────────────────────
+function svgEl(tag, attrs) {
+  attrs = attrs || {};
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k of Object.keys(attrs)) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+function makeEdge(fromId, toId, color, isBranch) {
+  const el = svgEl('path', {
+    'class': 'edge',
+    stroke: color,
+    'stroke-width': isBranch ? 2 : 1.2,
+    'stroke-opacity': isBranch ? 0.4 : 0.22,
+    d: 'M0,0 L0,0'
+  });
+  edgeList.push({ el: el, fromId: fromId, toId: toId });
+  edgeLayer.appendChild(el);
+}
+
+// Half the width of a node's box, read from its rect.
+function halfWidth(id) {
+  const n = nodes[id];
+  const r = n && n.el.querySelector('rect');
+  return r ? parseFloat(r.getAttribute('width')) / 2 : 0;
+}
+
+// Each edge leaves the side of its parent that faces the child and enters the
+// child's facing side, as a horizontal S-curve.
+function updateEdges() {
+  for (const e of edgeList) {
+    const a = nodes[e.fromId], b = nodes[e.toId];
+    if (!a || !b) continue;
+    const dir = b.x >= a.x ? 1 : -1;
+    const x1 = a.x + dir * halfWidth(e.fromId), y1 = a.y;
+    const x2 = b.x - dir * halfWidth(e.toId),   y2 = b.y;
+    const mx = (x1 + x2) / 2;
+    e.el.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
+  }
+}
+
+// ─── Node builder ─────────────────────────────────────────────────────────────
+function makeNode(id, rawLabel, x, y, opts) {
+  const color    = opts.color;
+  const isCenter = opts.isCenter || false;
+  const isBranch = opts.isBranch || false;
+
+  const fontSize = isCenter ? 18 : isBranch ? 15 : 13;
+  const maxWidth = isCenter ? 230 : isBranch ? 180 : 250;
+  const padX = 13, padY = 8;
+  const lineH = fontSize * 1.35;
+  const charW = fontSize * 0.56;
+
+  const rawLines = rawLabel.split('\n');
+  const lines = rawLines.flatMap(function(raw) {
+    const words = raw.split(' ');
+    if (wrapWords > 0) {
+      // Chunk by word count
+      const out = [];
+      for (let i = 0; i < words.length; i += wrapWords) {
+        out.push(words.slice(i, i + wrapWords).join(' '));
+      }
+      return out;
+    }
+    // Original pixel-width wrap
+    const out = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? cur + ' ' + w : w;
+      if (test.length * charW > maxWidth - padX * 2 && cur) { out.push(cur); cur = w; }
+      else cur = test;
+    }
+    if (cur) out.push(cur);
+    return out;
+  });
+
+  const widths = lines.map(function(l) { return l.length * charW; });
+  const boxW = Math.min(maxWidth, Math.max.apply(null, widths) + padX * 2);
+  const boxH = lines.length * lineH + padY * 2;
+
+  const g = svgEl('g', { 'class': 'node-group', 'data-id': id, 'data-kind': isCenter ? 'center' : isBranch ? 'branch' : 'leaf' });
+
+  const bgColor = isCenter ? '#020d22' : isBranch ? '#0a1830' : '#0c1a2b';
+  const sw      = isCenter ? 2.5 : isBranch ? 2 : 1.2;
+  const opacity = isCenter ? 1 : isBranch ? 0.9 : 0.65;
+
+  const rect = svgEl('rect', {
+    'class': 'node-rect',
+    x: -boxW / 2, y: -boxH / 2,
+    width: boxW, height: boxH,
+    rx: 8, ry: 8,
+    fill: bgColor,
+    stroke: color,
+    'stroke-width': sw,
+    'stroke-opacity': opacity,
+    style: 'filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7)); color:' + color + ';',
+  });
+  g.appendChild(rect);
+
+  lines.forEach(function(line, i) {
+    const dy = (i - (lines.length - 1) / 2) * lineH;
+    const t = svgEl('text', {
+      x: 0, y: dy,
+      'text-anchor': 'middle',
+      'dominant-baseline': 'middle',
+      'font-size': fontSize,
+      'font-weight': isCenter ? 700 : isBranch ? 600 : 400,
+      'font-family': "'Segoe UI', system-ui, sans-serif",
+      fill: isCenter ? color : isBranch ? '#e8f4f4' : '#c5dde8',
+    });
+    t.textContent = line;
+    g.appendChild(t);
+  });
+
+  g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+  nodes[id] = { x: x, y: y, el: g, label: rawLabel, color: color };
+  initPos[id] = { x: x, y: y };
+  makeDraggable(g, id);
+  nodeLayer.appendChild(g);
+  fitNodeBox(g);
+}
+
+// ─── Auto-size node rect to rendered text ─────────────────────────────────────
+function fitNodeBox(g) {
+  const rect = g.querySelector('rect');
+  const texts = Array.from(g.querySelectorAll('text'));
+  if (!texts.length || !rect) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  texts.forEach(function(t) {
+    try {
+      const bb = t.getBBox();
+      minX = Math.min(minX, bb.x);
+      maxX = Math.max(maxX, bb.x + bb.width);
+      minY = Math.min(minY, bb.y);
+      maxY = Math.max(maxY, bb.y + bb.height);
+    } catch(_) {}
+  });
+  if (minX === Infinity) return;
+  const kind = g.getAttribute('data-kind');
+  const padX = kind === 'leaf' ? 11 : 14;
+  const padY = kind === 'center' ? 12 : kind === 'branch' ? 9 : 6;
+  const w = (maxX - minX) + padX * 2;
+  const h = (maxY - minY) + padY * 2;
+  rect.setAttribute('width', w);
+  rect.setAttribute('height', h);
+  rect.setAttribute('x', -w / 2);
+  rect.setAttribute('y', -h / 2);
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+// A balanced map: branches whose angle points right sit on the right of the
+// centre, the rest on the left, each side ordered top to bottom by angle. A
+// branch's leaves stand in a column beside it, sized from their own boxes, so
+// any number of leaves fits and no two boxes overlap.
+// tree: { id, children: [{ id, angle, children: [...] }] }
+// size(id) -> { w, h }. Returns id -> { x, y } box centres.
+const LAYOUT = { firstGap: 90, columnGap: 56, siblingGap: 6, branchGap: 24 };
+
+function layoutMap(tree, size) {
+  const pos = {};
+  pos[tree.id] = { x: 0, y: 0 };
+  const sides = { right: [], left: [] };
+  let rightLoad = 0, leftLoad = 0;
+  const load = function(n) { return 1 + (n.children || []).reduce(function(t, c) { return t + load(c); }, 0); };
+  tree.children.forEach(function(b) {
+    const c = Math.cos(b.angle * Math.PI / 180);
+    let side;
+    if (c > 1e-6) side = 'right';
+    else if (c < -1e-6) side = 'left';
+    else side = rightLoad <= leftLoad ? 'right' : 'left';
+    sides[side].push(b);
+    if (side === 'right') rightLoad += load(b); else leftLoad += load(b);
+  });
+  const sinOf = function(b) { return Math.sin(b.angle * Math.PI / 180); };
+  sides.right.sort(function(a, b) { return sinOf(a) - sinOf(b); });
+  sides.left.sort(function(a, b) { return sinOf(a) - sinOf(b); });
+
+  const centerHalf = size(tree.id).w / 2;
+  [['right', 1], ['left', -1]].forEach(function(pair) {
+    const list = sides[pair[0]], dir = pair[1];
+    if (!list.length) return;
+    // Widest box at each depth on this side sets that column's width.
+    const colW = [];
+    (function widths(nodesAt, depth) {
+      if (!nodesAt.length) return;
+      colW[depth] = Math.max.apply(null, nodesAt.map(function(n) { return size(n.id).w; }));
+      widths([].concat.apply([], nodesAt.map(function(n) { return n.children || []; })), depth + 1);
+    })(list, 0);
+    const colX = [centerHalf + LAYOUT.firstGap];
+    for (let d = 1; d < colW.length; d++) colX[d] = colX[d - 1] + colW[d - 1] + LAYOUT.columnGap;
+
+    // Height each subtree needs.
+    const need = {};
+    (function measure(n) {
+      const kids = n.children || [];
+      kids.forEach(measure);
+      const stack = kids.reduce(function(t, k) { return t + need[k.id]; }, 0) + Math.max(0, kids.length - 1) * LAYOUT.siblingGap;
+      need[n.id] = Math.max(size(n.id).h, stack);
+    })({ id: '__side', children: list });
+    const total = list.reduce(function(t, b) { return t + need[b.id]; }, 0) + (list.length - 1) * LAYOUT.branchGap;
+
+    // Place top down; a parent sits level with the middle of its children.
+    function place(n, depth, top) {
+      const kids = n.children || [];
+      const w = size(n.id).w;
+      const x = dir * (colX[depth] + w / 2);
+      if (!kids.length) { pos[n.id] = { x: x, y: top + need[n.id] / 2 }; return; }
+      const stack = kids.reduce(function(t, k) { return t + need[k.id]; }, 0) + (kids.length - 1) * LAYOUT.siblingGap;
+      let y = top + (need[n.id] - stack) / 2;
+      kids.forEach(function(k) { place(k, depth + 1, y); y += need[k.id] + LAYOUT.siblingGap; });
+      pos[n.id] = { x: x, y: (pos[kids[0].id].y + pos[kids[kids.length - 1].id].y) / 2 };
+    }
+    let top = -total / 2;
+    list.forEach(function(b) { place(b, 0, top); top += need[b.id] + LAYOUT.branchGap; });
+  });
+  return pos;
+}
+
+// Size of a drawn node's box.
+function boxSize(id) {
+  const r = nodes[id] && nodes[id].el.querySelector('rect');
+  return r ? { w: parseFloat(r.getAttribute('width')), h: parseFloat(r.getAttribute('height')) } : { w: 0, h: 0 };
+}
+
+// Put a node at (x, y), or the nearest free place straight above or below it,
+// so it lands clear of every other box.
+function placeFree(id, x, y) {
+  const me = boxSize(id), gap = LAYOUT.siblingGap;
+  const clear = function(cy) {
+    for (const other of Object.keys(nodes)) {
+      if (other === id) continue;
+      const o = boxSize(other), n = nodes[other];
+      if (Math.abs(n.x - x) < (o.w + me.w) / 2 + gap && Math.abs(n.y - cy) < (o.h + me.h) / 2 + gap) return false;
+    }
+    return true;
+  };
+  for (let step = 0; step < 4000; step++) {
+    const off = Math.ceil(step / 2) * 8 * (step % 2 ? 1 : -1);
+    if (clear(y + off)) { moveNode(id, x, y + off); return; }
+  }
+  moveNode(id, x, y);
+}
+
+function moveNode(id, x, y) {
+  nodes[id].x = x;
+  nodes[id].y = y;
+  nodes[id].el.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+}
+
+// ─── Build graph ──────────────────────────────────────────────────────────────
+function buildGraph() {
+  edgeLayer.textContent = '';
+  nodeLayer.textContent = '';
+  edgeList.length = 0;
+  for (const k of Object.keys(nodes)) delete nodes[k];
+
+  // Draw every node first so the layout can read each box's real size.
+  makeNode('center', CENTER.label, 0, 0, { color: CENTER.color, isCenter: true });
+  const tree = { id: 'center', children: [] };
+  for (const b of BRANCHES) {
+    makeEdge('center', b.id, b.color, true);
+    makeNode(b.id, b.label, 0, 0, { color: b.color, isBranch: true });
+    const branch = { id: b.id, angle: b.angle, children: [] };
+    b.leaves.forEach(function(leaf, i) {
+      const lid = b.id + '_leaf' + i;
+      makeEdge(b.id, lid, b.color, false);
+      makeNode(lid, leaf, 0, 0, { color: b.color });
+      branch.children.push({ id: lid });
+    });
+    tree.children.push(branch);
+  }
+
+  const pos = layoutMap(tree, boxSize);
+  for (const id of Object.keys(pos)) {
+    moveNode(id, pos[id].x, pos[id].y);
+    initPos[id] = { x: pos[id].x, y: pos[id].y };
+  }
+  updateEdges();
+}
+
+// ─── Drag (nodes) ─────────────────────────────────────────────────────────────
+let activeDrag = null;
+let dragMoved  = false; // true once the pointer moves enough during a drag
+
+function makeDraggable(el, id) {
+  el.addEventListener('mousedown', e => {
+    e.stopPropagation();
+    e.preventDefault();
+    if (selectedNodes.size > 0 && !selectedNodes.has(id)) {
+      clearSelection();
+    }
+    dragMoved = false;
+    activeDrag = {
+      id,
+      startWorldX: (e.clientX - panX) / zoom - nodes[id].x,
+      startWorldY: (e.clientY - panY) / zoom - nodes[id].y,
+      groupOffsets: selectedNodes.size > 1
+        ? Object.fromEntries(
+            [...selectedNodes]
+              .filter(sid => sid !== id)
+              .map(sid => [sid, { dx: nodes[sid].x - nodes[id].x, dy: nodes[sid].y - nodes[id].y }])
+          )
+        : {},
+    };
+    el.style.cursor = 'grabbing';
+    nodeLayer.appendChild(el);
+  });
+
+  // Double-click to edit — only if no real drag occurred
+  el.addEventListener('dblclick', function(e) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (dragMoved) return;
+    closeContextMenu();
+    const screenX = nodes[id].x * zoom + panX;
+    const screenY = nodes[id].y * zoom + panY;
+    openEditPanel(id, screenX, screenY);
+  });
+
+  // Right-click context menu
+  el.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    showContextMenu(id, e.clientX, e.clientY);
+  });
+}
+
+// ─── Pan (background drag) ────────────────────────────────────────────────────
+let bgDrag = null;
+
+svg.addEventListener('mousedown', e => {
+  if (activeDrag) return;
+  if (e.shiftKey) {
+    lassoRect = { startX: e.clientX, startY: e.clientY };
+    const svgRect = svg.getBoundingClientRect();
+    lassoEl.setAttribute('x', e.clientX - svgRect.left);
+    lassoEl.setAttribute('y', e.clientY - svgRect.top);
+    lassoEl.setAttribute('width', 0);
+    lassoEl.setAttribute('height', 0);
+    lassoEl.setAttribute('display', 'block');
+  } else {
+    if (!e.target.closest('.node-group')) {
+      clearSelection();
+    }
+    bgDrag = { startX: e.clientX - panX, startY: e.clientY - panY };
+    svg.style.cursor = 'grabbing';
+  }
+});
+
+svg.addEventListener('mousemove', e => {
+  if (lassoRect) {
+    const svgBounds = svg.getBoundingClientRect();
+    const x = Math.min(e.clientX, lassoRect.startX) - svgBounds.left;
+    const y = Math.min(e.clientY, lassoRect.startY) - svgBounds.top;
+    const w = Math.abs(e.clientX - lassoRect.startX);
+    const h = Math.abs(e.clientY - lassoRect.startY);
+    lassoEl.setAttribute('x', x);
+    lassoEl.setAttribute('y', y);
+    lassoEl.setAttribute('width', w);
+    lassoEl.setAttribute('height', h);
+    return;
+  }
+  if (activeDrag) {
+    const rawWx = (e.clientX - panX) / zoom - activeDrag.startWorldX;
+    const rawWy = (e.clientY - panY) / zoom - activeDrag.startWorldY;
+    if (Math.abs(rawWx - nodes[activeDrag.id].x) > 2 || Math.abs(rawWy - nodes[activeDrag.id].y) > 2) {
+      dragMoved = true;
+    }
+    const { x: wx, y: wy } = clampToViewport(rawWx, rawWy, nodes[activeDrag.id].el);
+    nodes[activeDrag.id].x = wx;
+    nodes[activeDrag.id].y = wy;
+    nodes[activeDrag.id].el.setAttribute('transform', `translate(${wx},${wy})`);
+    for (const [sid, off] of Object.entries(activeDrag.groupOffsets || {})) {
+      if (!nodes[sid]) continue;
+      const rawX = wx + off.dx;
+      const rawY = wy + off.dy;
+      const { x: gx, y: gy } = clampToViewport(rawX, rawY, nodes[sid].el);
+      nodes[sid].x = gx;
+      nodes[sid].y = gy;
+      nodes[sid].el.setAttribute('transform', `translate(${gx},${gy})`);
+    }
+    updateEdges();
+    return;
+  }
+  if (bgDrag) {
+    viewTouched = true;
+    setView(e.clientX - bgDrag.startX, e.clientY - bgDrag.startY, zoom);
+    return;
+  }
+});
+
+svg.addEventListener('mouseup', e => {
+  if (lassoRect) {
+    lassoEl.setAttribute('display', 'none');
+    const lx = parseFloat(lassoEl.getAttribute('x'));
+    const ly = parseFloat(lassoEl.getAttribute('y'));
+    const lw = parseFloat(lassoEl.getAttribute('width'));
+    const lh = parseFloat(lassoEl.getAttribute('height'));
+    const lx1 = (lx - panX) / zoom;
+    const ly1 = (ly - panY) / zoom;
+    const lx2 = lx1 + lw / zoom;
+    const ly2 = ly1 + lh / zoom;
+    clearSelection();
+    for (const [id, n] of Object.entries(nodes)) {
+      if (n.x >= lx1 && n.x <= lx2 && n.y >= ly1 && n.y <= ly2) {
+        selectedNodes.add(id);
+        n.el.classList.add('node-selected');
+      }
+    }
+    lassoRect = null;
+    return;
+  }
+  if (activeDrag) {
+    nodes[activeDrag.id].el.style.cursor = 'grab';
+    activeDrag = null;
+    savePositions();
+  }
+  bgDrag = null;
+  svg.style.cursor = 'default';
+});
+
+svg.addEventListener('mouseleave', () => {
+  if (lassoRect) {
+    lassoEl.setAttribute('display', 'none');
+    lassoRect = null;
+  }
+  if (activeDrag) { nodes[activeDrag.id].el.style.cursor = 'grab'; activeDrag = null; }
+  bgDrag = null;
+  svg.style.cursor = 'default';
+});
+
+// Clicking on the SVG background closes menus/panels
+svg.addEventListener('click', function() {
+  closeContextMenu();
+});
+
+// ─── Zoom (scroll wheel) ──────────────────────────────────────────────────────
+svg.addEventListener('wheel', function(e) {
+  e.preventDefault();
+  const delta   = e.deltaY > 0 ? 0.92 : 1.08;
+  const newZoom = Math.max(0.15, Math.min(3, zoom * delta));
+  const mx = e.clientX, my = e.clientY;
+  const newPanX = mx - (mx - panX) * (newZoom / zoom);
+  const newPanY = my - (my - panY) * (newZoom / zoom);
+  viewTouched = true;
+  setView(newPanX, newPanY, newZoom);
+}, { passive: false });
+
+// ─── Persist / restore ────────────────────────────────────────────────────────
+function savePositions() {
+  const data = {
+    layout: LAYOUT_VERSION,
+    nodes: {},
+    pan: { x: panX, y: panY, zoom: zoom },
+    fontScale: fontScale,
+    theme: currentTheme,
+    customNodes: {},
+    constrain: constrainToViewport,
+    wrapWords: wrapWords,
+  };
+  for (const id of Object.keys(nodes)) {
+    data.nodes[id] = { x: nodes[id].x, y: nodes[id].y };
+  }
+  for (const id of Object.keys(customNodes)) {
+    data.customNodes[id] = customNodes[id];
+  }
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+    flashSaveIndicator();
+  } catch (_) {}
+}
+
+function loadPositions() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    // Positions saved from the old spoke layout would bring its overlaps back.
+    return data && data.layout === LAYOUT_VERSION ? data : false;
+  } catch (_) { return false; }
+}
+
+function applyLoadedPositions(data) {
+  // Restore custom nodes first so they exist when we apply positions
+  if (data.customNodes) {
+    for (const id of Object.keys(data.customNodes)) {
+      const cn  = data.customNodes[id];
+      const pos = (data.nodes && data.nodes[id]) ? data.nodes[id] : { x: 0, y: 0 };
+      const edgeToBranch = cn.parentId === 'center';
+      makeEdge(cn.parentId, id, cn.color, edgeToBranch);
+      makeNode(id, cn.label, pos.x, pos.y, {
+        color: cn.color,
+        isBranch: cn.isBranch || false,
+      });
+      customNodes[id] = cn;
+    }
+  }
+
+  if (data.nodes) {
+    for (const id of Object.keys(data.nodes)) {
+      if (!nodes[id]) continue;
+      const pos = data.nodes[id];
+      nodes[id].x = pos.x;
+      nodes[id].y = pos.y;
+      nodes[id].el.setAttribute('transform', 'translate(' + pos.x + ',' + pos.y + ')');
+    }
+  }
+  if (data.fontScale != null) applyFontScale(data.fontScale, false);
+  if (data.theme) applyTheme(data.theme, false);
+  if (data.constrain != null) {
+    constrainToViewport = data.constrain;
+    const btn = document.getElementById('constrainBtn');
+    if (btn) {
+      btn.textContent = constrainToViewport ? 'constrain: on' : 'constrain: off';
+      btn.style.color = constrainToViewport ? '#00ffd0' : '';
+    }
+  }
+  if (data.wrapWords != null) {
+    wrapWords = data.wrapWords;
+    const btn = document.getElementById('wrapBtn');
+    if (btn) {
+      btn.textContent = wrapWords === 0 ? 'wrap: off' : 'wrap: ' + wrapWords + 'w';
+      btn.style.color = wrapWords !== 0 ? '#00ffd0' : '';
+    }
+  }
+  updateEdges();
+}
+
+let saveFlashTimer = null;
+function flashSaveIndicator() {
+  const el = document.getElementById('saveIndicator');
+  el.textContent = 'saved';
+  el.style.color = 'rgba(0,255,208,0.7)';
+  clearTimeout(saveFlashTimer);
+  saveFlashTimer = setTimeout(function() { el.textContent = ''; }, 1200);
+}
+
+// ─── Reset ────────────────────────────────────────────────────────────────────
+function resetToSaved() {
+  const data = loadPositions();
+  if (data) {
+    applyLoadedPositions(data);
+    fitView();
+  } else {
+    resetToOriginal();
+  }
+}
+
+function resetToOriginal() {
+  localStorage.removeItem(LS_KEY);
+  // Remove custom nodes from DOM and state
+  for (const id of Object.keys(customNodes)) {
+    removeNodeFromDOM(id, false);
+  }
+  for (const k of Object.keys(customNodes)) delete customNodes[k];
+
+  for (const id of Object.keys(initPos)) {
+    if (!nodes[id]) continue;
+    const pos = initPos[id];
+    nodes[id].x = pos.x;
+    nodes[id].y = pos.y;
+    nodes[id].el.setAttribute('transform', 'translate(' + pos.x + ',' + pos.y + ')');
+  }
+  applyFontScale(1.0, false);
+  applyTheme('dark', false);
+  constrainToViewport = false;
+  const constrainBtn = document.getElementById('constrainBtn');
+  if (constrainBtn) { constrainBtn.textContent = 'constrain: off'; constrainBtn.style.color = ''; }
+  wrapWords = 0;
+  const wrapBtn = document.getElementById('wrapBtn');
+  if (wrapBtn) { wrapBtn.textContent = 'wrap: off'; wrapBtn.style.color = ''; }
+  initView();
+  updateEdges();
+  const el = document.getElementById('saveIndicator');
+  el.textContent = 'cleared';
+  el.style.color = 'rgba(255,100,100,0.6)';
+  clearTimeout(saveFlashTimer);
+  saveFlashTimer = setTimeout(function() { el.textContent = ''; }, 1400);
+}
+
+// ─── Font scale ───────────────────────────────────────────────────────────────
+function applyFontScale(scale, save) {
+  if (save === undefined) save = true;
+  fontScale = Math.max(0.5, Math.min(2.0, scale));
+  document.querySelectorAll('.node-group text').forEach(function(t) {
+    const base = parseFloat(t.getAttribute('data-base-size') || t.getAttribute('font-size'));
+    if (!t.getAttribute('data-base-size')) t.setAttribute('data-base-size', base);
+    t.setAttribute('font-size', base * fontScale);
+  });
+  Object.values(nodes).forEach(function(n) { fitNodeBox(n.el); });
+  reflowLayout();
+  if (!viewTouched) fitView();
+  if (save) savePositions();
+}
+
+function adjustFontScale(delta) {
+  applyFontScale(fontScale + delta);
+}
+
+// ─── Theme ────────────────────────────────────────────────────────────────────
+function applyTheme(name, save) {
+  if (save === undefined) save = true;
+  currentTheme = THEME_NAMES.indexOf(name) !== -1 ? name : 'dark';
+  document.body.style.background = THEMES[currentTheme].bg;
+  document.getElementById('themeBtn').textContent = currentTheme;
+  if (save) savePositions();
+}
+
+function cycleTheme() {
+  const idx = THEME_NAMES.indexOf(currentTheme);
+  applyTheme(THEME_NAMES[(idx + 1) % THEME_NAMES.length]);
+}
+
+function toggleConstrain() {
+  constrainToViewport = !constrainToViewport;
+  const btn = document.getElementById('constrainBtn');
+  btn.textContent = constrainToViewport ? 'constrain: on' : 'constrain: off';
+  btn.style.color = constrainToViewport ? '#00ffd0' : '';
+  savePositions();
+}
+
+// ─── Word-wrap cycle ─────────────────────────────────────────────────────────
+const WRAP_STEPS = [0, 1, 2, 3, 4];
+function cycleWrap() {
+  const idx = WRAP_STEPS.indexOf(wrapWords);
+  wrapWords = WRAP_STEPS[(idx + 1) % WRAP_STEPS.length];
+  const btn = document.getElementById('wrapBtn');
+  btn.textContent = wrapWords === 0 ? 'wrap: off' : 'wrap: ' + wrapWords + 'w';
+  btn.style.color = wrapWords !== 0 ? '#00ffd0' : '';
+  rebuildAllNodes();
+  if (!viewTouched) fitView();
+  savePositions();
+}
+
+// Ids of nodes the reader has moved away from where the layout put them.
+function movedByHand() {
+  const moved = {};
+  for (const id of Object.keys(nodes)) {
+    const p = initPos[id];
+    if (customNodes[id] || !p || Math.abs(p.x - nodes[id].x) > 0.5 || Math.abs(p.y - nodes[id].y) > 0.5) moved[id] = true;
+  }
+  return moved;
+}
+
+function mapTree() {
+  return {
+    id: 'center',
+    children: BRANCHES.map(function(b) {
+      return { id: b.id, angle: b.angle, children: b.leaves.map(function(_, i) { return { id: b.id + '_leaf' + i }; }) };
+    }),
+  };
+}
+
+// Lay the map out again after box sizes change (text size, wrap), leaving
+// nodes the reader placed by hand where they are.
+function reflowLayout() {
+  if (!nodes.center) return;
+  const moved = movedByHand();
+  const pos = layoutMap(mapTree(), boxSize);
+  for (const id of Object.keys(pos)) {
+    if (!nodes[id]) continue;
+    if (!moved[id]) moveNode(id, pos[id].x, pos[id].y);
+    initPos[id] = { x: pos[id].x, y: pos[id].y };
+  }
+  updateEdges();
+}
+
+function rebuildAllNodes() {
+  const moved = movedByHand();
+  const positions = {};
+  for (const id of Object.keys(nodes)) positions[id] = { x: nodes[id].x, y: nodes[id].y };
+
+  buildGraph();
+  for (const id of Object.keys(customNodes)) {
+    const cn = customNodes[id];
+    makeEdge(cn.parentId, id, cn.color, cn.parentId === 'center');
+    makeNode(id, cn.label, positions[id] ? positions[id].x : 0, positions[id] ? positions[id].y : 0, { color: cn.color, isBranch: cn.isBranch || false });
+  }
+  for (const id of Object.keys(moved)) {
+    if (nodes[id] && positions[id]) moveNode(id, positions[id].x, positions[id].y);
+  }
+  if (fontScale !== 1) applyFontScale(fontScale, false);
+  updateEdges();
+}
+
+// ─── Keyboard shortcuts ───────────────────────────────────────────────────────
+// True while the reader is typing in a field, where letter keys are text.
+function isTypingTarget(el) {
+  if (!el || el === document.body) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { clearSelection(); closeAllPanels(); closeContextMenu(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (isTypingTarget(e.target)) return;
+  if (e.key === 'r' || e.key === 'R') resetToSaved();
+  if (e.key === 'o' || e.key === 'O') resetToOriginal();
+  if (e.key === '+' || e.key === '=') adjustFontScale(0.1);
+  if (e.key === '-' || e.key === '_') adjustFontScale(-0.1);
+  if (e.key === 'f' || e.key === 'F') fitView();
+});
+
+// ─── Resize ───────────────────────────────────────────────────────────────────
+// A resize fits the map again until the reader has panned or zoomed; after
+// that it only keeps the same point of the map in the middle.
+let lastW = window.innerWidth, lastH = window.innerHeight;
+window.addEventListener('resize', function() {
+  if (!viewTouched) fitView();
+  else setView(panX + (window.innerWidth - lastW) / 2, panY + (window.innerHeight - lastH) / 2, zoom);
+  lastW = window.innerWidth; lastH = window.innerHeight;
+});
+
+// ─── Panel state ─────────────────────────────────────────────────────────────
+let openPanel = null;
+
+function closeAllPanels() {
+  if (openPanel && openPanel.parentNode) {
+    openPanel.parentNode.removeChild(openPanel);
+  }
+  openPanel = null;
+}
+
+// Clamp panel position so it stays fully on-screen
+function clampPanelPos(x, y, w, h) {
+  return {
+    x: Math.max(8, Math.min(window.innerWidth  - w - 8, x)),
+    y: Math.max(8, Math.min(window.innerHeight - h - 8, y)),
+  };
+}
+
+function clampToViewport(wx, wy, nodeEl) {
+  if (!constrainToViewport) return { x: wx, y: wy };
+  const rect = nodeEl.querySelector('rect');
+  const hw = rect ? Math.abs(parseFloat(rect.getAttribute('width')) / 2) : 60;
+  const hh = rect ? Math.abs(parseFloat(rect.getAttribute('height')) / 2) : 20;
+  const left   = (0 - panX) / zoom + hw;
+  const right  = (window.innerWidth  - panX) / zoom - hw;
+  const top    = (0 - panY) / zoom + hh;
+  const bottom = (window.innerHeight - panY) / zoom - hh;
+  return {
+    x: Math.max(left, Math.min(right, wx)),
+    y: Math.max(top,  Math.min(bottom, wy)),
+  };
+}
+
+// ─── DOM panel builder helpers ────────────────────────────────────────────────
+// All panel content is created via DOM methods — no innerHTML.
+
+function makeEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls)  el.className   = cls;
+  if (text) el.textContent = text;
+  return el;
+}
+
+function makeLabel(text) {
+  const lbl = makeEl('div', 'mm-panel-label');
+  lbl.textContent = text;
+  return lbl;
+}
+
+function makeTextInput(id, placeholder, value) {
+  const inp = makeEl('input', 'mm-input');
+  inp.type        = 'text';
+  inp.id          = id;
+  inp.placeholder = placeholder || '';
+  inp.value       = value || '';
+  inp.autocomplete = 'off';
+  return inp;
+}
+
+function makeColorRow(inputId, initialColor) {
+  const row   = makeEl('div', 'mm-color-row');
+  const inp   = makeEl('input');
+  inp.type    = 'color';
+  inp.id      = inputId;
+  inp.value   = initialColor || '#00ffd0';
+  const hint  = makeEl('span', 'mm-color-hint', 'accent color');
+  row.appendChild(inp);
+  row.appendChild(hint);
+  return row;
+}
+
+function makeSelectInput(id) {
+  const sel = makeEl('select', 'mm-input');
+  sel.id = id;
+  return sel;
+}
+
+function makePanelBtn(text, cls, onClickFn) {
+  const btn = makeEl('button', 'mm-btn' + (cls ? ' ' + cls : ''), text);
+  btn.addEventListener('click', onClickFn);
+  return btn;
+}
+
+// Create and attach the base panel div, positioned at (x, y)
+function createPanel(titleText, x, y, width) {
+  closeAllPanels();
+  closeContextMenu();
+
+  const panel = makeEl('div', 'mm-panel');
+  panel.style.width = (width || 260) + 'px';
+  panel.style.left  = x + 'px';
+  panel.style.top   = y + 'px';
+
+  const title = makeEl('div', 'mm-panel-title', titleText);
+  panel.appendChild(title);
+
+  document.body.appendChild(panel);
+  openPanel = panel;
+  return panel;
+}
+
+// ─── Feature 1: Add Node panel ────────────────────────────────────────────────
+function openAddPanel() {
+  const pw = 280, ph = 240;
+  const cx = (window.innerWidth  - pw) / 2;
+  const cy = (window.innerHeight - ph) / 2;
+
+  const panel = createPanel('Add Node', cx, cy, pw);
+
+  panel.appendChild(makeLabel('Label'));
+  const labelInp = makeTextInput('addLabel', 'Node label', '');
+  panel.appendChild(labelInp);
+
+  panel.appendChild(makeLabel('Parent'));
+  const parentSel = makeSelectInput('addParent');
+
+  const centerOpt = document.createElement('option');
+  centerOpt.value       = 'center';
+  centerOpt.textContent = 'center (new branch)';
+  parentSel.appendChild(centerOpt);
+
+  for (const b of BRANCHES) {
+    const opt = document.createElement('option');
+    opt.value       = b.id;
+    opt.textContent = b.label.replace('\n', ' ');
+    parentSel.appendChild(opt);
+  }
+  // Also include any existing custom branch nodes
+  for (const id of Object.keys(customNodes)) {
+    if (customNodes[id].isBranch) {
+      const opt = document.createElement('option');
+      opt.value       = id;
+      opt.textContent = customNodes[id].label + ' (custom branch)';
+      parentSel.appendChild(opt);
+    }
+  }
+  panel.appendChild(parentSel);
+
+  panel.appendChild(makeLabel('Color'));
+  panel.appendChild(makeColorRow('addColor', '#00ffd0'));
+
+  const btnRow = makeEl('div', 'mm-panel-row');
+  btnRow.appendChild(makePanelBtn('Add',    '',       confirmAddNode));
+  btnRow.appendChild(makePanelBtn('Cancel', 'cancel', closeAllPanels));
+  panel.appendChild(btnRow);
+
+  requestAnimationFrame(function() { labelInp.focus(); });
+}
+
+function confirmAddNode() {
+  const labelInp  = document.getElementById('addLabel');
+  const parentSel = document.getElementById('addParent');
+  const colorInp  = document.getElementById('addColor');
+
+  const label    = labelInp  ? labelInp.value.trim()  : '';
+  const parentId = parentSel ? parentSel.value        : 'center';
+  const color    = colorInp  ? colorInp.value         : '#00ffd0';
+
+  if (!label) {
+    if (labelInp) { labelInp.style.borderColor = 'rgba(255,80,80,0.6)'; labelInp.focus(); }
+    return;
+  }
+
+  const newId = 'custom_' + Date.now();
+  let isBranch;
+
+  if (parentId === 'center') {
+    // A new branch goes on the lighter side of the centre, level with it.
+    isBranch = true;
+    let right = 0, left = 0;
+    for (const id of Object.keys(nodes)) { if (nodes[id].x > 0) right++; else if (nodes[id].x < 0) left++; }
+    makeEdge('center', newId, color, true);
+    makeNode(newId, label, 0, 0, { color: color, isBranch: true });
+    const dir = right <= left ? 1 : -1;
+    placeFree(newId, dir * (halfWidth('center') + LAYOUT.firstGap + halfWidth(newId)), 0);
+  } else {
+    // A new leaf goes in the next column out from its parent, beside it.
+    const parentNode = nodes[parentId];
+    if (!parentNode) { closeAllPanels(); return; }
+    isBranch = false;
+    makeEdge(parentId, newId, color, false);
+    makeNode(newId, label, 0, 0, { color: color });
+    const dir = parentNode.x >= (nodes.center ? nodes.center.x : 0) ? 1 : -1;
+    placeFree(newId, parentNode.x + dir * (halfWidth(parentId) + LAYOUT.columnGap + halfWidth(newId)), parentNode.y);
+  }
+
+  customNodes[newId] = { label: label, color: color, parentId: parentId, isBranch: isBranch };
+
+  closeAllPanels();
+  updateEdges();
+  if (!viewTouched) fitView();
+  savePositions();
+}
+
+// ─── Feature 2: Edit Node panel ───────────────────────────────────────────────
+function openEditPanel(id, screenX, screenY) {
+  const node = nodes[id];
+  if (!node) return;
+
+  // Read current label text from SVG text elements (space-joined)
+  const textEls    = node.el.querySelectorAll('text');
+  const currentLabel = Array.prototype.map.call(textEls, function(t) {
+    return t.textContent;
+  }).join(' ');
+
+  // Read current stroke color from the rect element
+  const rectEl      = node.el.querySelector('rect');
+  const currentColor = rectEl ? (rectEl.getAttribute('stroke') || '#00ffd0') : '#00ffd0';
+
+  const isCenter = id === 'center';
+  const pw = 260, ph = isCenter ? 180 : 215;
+  const pos = clampPanelPos(screenX + 20, screenY - ph / 2, pw, ph);
+
+  const panel = createPanel('Edit Node', pos.x, pos.y, pw);
+
+  panel.appendChild(makeLabel('Label'));
+  const labelInp = makeTextInput('editLabel', 'Node label', currentLabel);
+  panel.appendChild(labelInp);
+
+  panel.appendChild(makeLabel('Color'));
+  panel.appendChild(makeColorRow('editColor', currentColor));
+
+  const btnRow = makeEl('div', 'mm-panel-row');
+  btnRow.appendChild(makePanelBtn('Save',   '',       function() { confirmEditNode(id); }));
+  if (!isCenter) {
+    btnRow.appendChild(makePanelBtn('Delete', 'danger', function() { confirmDeleteNode(id); }));
+  }
+  btnRow.appendChild(makePanelBtn('Cancel', 'cancel', closeAllPanels));
+  panel.appendChild(btnRow);
+
+  requestAnimationFrame(function() {
+    const inp = document.getElementById('editLabel');
+    if (inp) { inp.focus(); inp.select(); }
+  });
+}
+
+function confirmEditNode(id) {
+  const labelInp = document.getElementById('editLabel');
+  const colorInp = document.getElementById('editColor');
+  const newLabel = labelInp ? labelInp.value.trim() : '';
+  const newColor = colorInp ? colorInp.value        : '#00ffd0';
+
+  if (!newLabel) {
+    if (labelInp) { labelInp.style.borderColor = 'rgba(255,80,80,0.6)'; labelInp.focus(); }
+    return;
+  }
+
+  const node = nodes[id];
+  if (!node) { closeAllPanels(); return; }
+
+  const x = node.x;
+  const y = node.y;
+
+  const isCenter  = id === 'center';
+  const hasBranch = BRANCHES.some(function(b) { return b.id === id; });
+  const customDef = customNodes[id];
+  const isBranch  = hasBranch || (customDef && customDef.isBranch) || false;
+
+  // Remove the old group from the DOM; keep edges (they still reference the id)
+  if (node.el && node.el.parentNode) node.el.parentNode.removeChild(node.el);
+  delete nodes[id];
+
+  // Rebuild at same position
+  makeNode(id, newLabel, x, y, { color: newColor, isCenter: isCenter, isBranch: isBranch });
+
+  // Update edge colors for all edges touching this node
+  for (const e of edgeList) {
+    if (e.fromId === id || e.toId === id) {
+      e.el.setAttribute('stroke', newColor);
+    }
+  }
+
+  // Update custom node record
+  if (customDef) {
+    customNodes[id] = Object.assign({}, customDef, { label: newLabel, color: newColor });
+  }
+
+  // Reapply current font scale to newly created text elements
+  applyFontScale(fontScale, false);
+
+  closeAllPanels();
+  updateEdges();
+  savePositions();
+}
+
+// ─── Feature 2+3: Delete Node ─────────────────────────────────────────────────
+function confirmDeleteNode(id) {
+  closeAllPanels();
+  deleteNode(id);
+}
+
+function deleteNode(id) {
+  if (id === 'center') return;
+
+  // Collect child ids to delete
+  const childIds = [];
+
+  // Original branch leaves follow the naming pattern {branchId}_leaf{i}
+  const branchDef = BRANCHES.find(function(b) { return b.id === id; });
+  if (branchDef) {
+    branchDef.leaves.forEach(function(_, i) {
+      const lid = id + '_leaf' + i;
+      if (nodes[lid]) childIds.push(lid);
+    });
+  }
+
+  // Custom children: any custom node whose parentId is this id
+  for (const cid of Object.keys(customNodes)) {
+    if (customNodes[cid].parentId === id && cid !== id) {
+      childIds.push(cid);
+    }
+  }
+
+  // Delete children first
+  for (const cid of childIds) {
+    removeNodeFromDOM(cid, true);
+  }
+
+  // Delete the target node
+  removeNodeFromDOM(id, true);
+
+  updateEdges();
+  savePositions();
+}
+
+// Remove a single node from DOM, edgeList, nodes map, initPos.
+// Pass cleanCustomRecord=true to also remove from customNodes.
+function removeNodeFromDOM(id, cleanCustomRecord) {
+  const node = nodes[id];
+  if (node && node.el && node.el.parentNode) {
+    node.el.parentNode.removeChild(node.el);
+  }
+  delete nodes[id];
+  delete initPos[id];
+
+  // Remove edges that connect to this node
+  for (let i = edgeList.length - 1; i >= 0; i--) {
+    const e = edgeList[i];
+    if (e.fromId === id || e.toId === id) {
+      if (e.el && e.el.parentNode) e.el.parentNode.removeChild(e.el);
+      edgeList.splice(i, 1);
+    }
+  }
+
+  if (cleanCustomRecord) delete customNodes[id];
+}
+
+// ─── Feature 3: Right-click context menu ──────────────────────────────────────
+const ctxMenu = document.getElementById('ctxMenu');
+let ctxTargetId = null;
+
+function showContextMenu(id, x, y) {
+  closeAllPanels();
+  ctxTargetId = id;
+
+  // Hide Delete for center node
+  document.getElementById('ctxDelete').style.display = (id === 'center') ? 'none' : 'block';
+
+  ctxMenu.style.display = 'block';
+  // Measure after display so offsetWidth is real
+  const mw = ctxMenu.offsetWidth  || 120;
+  const mh = ctxMenu.offsetHeight || 60;
+  ctxMenu.style.left = Math.min(x, window.innerWidth  - mw - 4) + 'px';
+  ctxMenu.style.top  = Math.min(y, window.innerHeight - mh - 4) + 'px';
+}
+
+function closeContextMenu() {
+  ctxMenu.style.display = 'none';
+  ctxTargetId = null;
+}
+
+function ctxDoEdit() {
+  const id = ctxTargetId;
+  closeContextMenu();
+  if (!id || !nodes[id]) return;
+  const screenX = nodes[id].x * zoom + panX;
+  const screenY = nodes[id].y * zoom + panY;
+  openEditPanel(id, screenX, screenY);
+}
+
+function ctxDoDelete() {
+  const id = ctxTargetId;
+  closeContextMenu();
+  if (!id || id === 'center') return;
+  deleteNode(id);
+}
+
+// Close context menu when clicking anywhere that is not inside it
+document.addEventListener('click', function(e) {
+  if (ctxMenu.style.display !== 'none' && !ctxMenu.contains(e.target)) {
+    closeContextMenu();
+  }
+});
+
+// ─── Export PNG ───────────────────────────────────────────────────────────────
+function exportPNG() {
+  var svgEl   = document.getElementById('canvas');
+  var w       = svgEl.clientWidth;
+  var h       = svgEl.clientHeight;
+  var bgColor = document.body.style.background || '#05071a';
+
+  // Clone the SVG so we can mutate it without affecting the live view
+  var clone = svgEl.cloneNode(true);
+  clone.setAttribute('width',  w);
+  clone.setAttribute('height', h);
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+  // Prepend a solid background rect so the PNG is never transparent
+  var bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bgRect.setAttribute('x',      '0');
+  bgRect.setAttribute('y',      '0');
+  bgRect.setAttribute('width',  w);
+  bgRect.setAttribute('height', h);
+  bgRect.setAttribute('fill',   bgColor);
+  clone.insertBefore(bgRect, clone.firstChild);
+
+  // Serialize to an SVG blob
+  var serialized = new XMLSerializer().serializeToString(clone);
+  var blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+  var url  = URL.createObjectURL(blob);
+
+  // Draw into an offscreen canvas then convert to PNG
+  var canvas = document.createElement('canvas');
+  canvas.width  = w;
+  canvas.height = h;
+  var ctx = canvas.getContext('2d');
+
+  var img = new Image();
+  img.onload = function() {
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(pngBlob) {
+      var a       = document.createElement('a');
+      var pngUrl  = URL.createObjectURL(pngBlob);
+      a.href      = pngUrl;
+      a.download  = 'mindmap.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(pngUrl);
+    }, 'image/png');
+  };
+  img.src = url;
+}
+
+// ─── Config: load, validate, export ───────────────────────────────────────────
+function slugify(text) {
+  return String(text || 'map').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'map';
+}
+
+function checkMapConfig(cfg) {
+  const problems = [];
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return ['The config must be a JSON object.'];
+  if (!cfg.center || typeof cfg.center.label !== 'string' || !cfg.center.label.trim()) problems.push('center.label is required.');
+  if (!Array.isArray(cfg.branches)) problems.push('branches must be an array.');
+  const seen = { center: true };
+  (cfg.branches || []).forEach(function(b, i) {
+    const where = 'branches[' + i + ']';
+    if (!b || typeof b !== 'object') { problems.push(where + ' must be an object.'); return; }
+    if (typeof b.label !== 'string' || !b.label.trim()) problems.push(where + ' needs a label.');
+    const id = b.id || slugify(b.label) + '-' + i;
+    if (seen[id]) problems.push(where + ' repeats the id "' + id + '".');
+    seen[id] = true;
+    if (b.angle != null && typeof b.angle !== 'number') problems.push(where + '.angle must be a number of degrees.');
+    if (b.leaves != null && !Array.isArray(b.leaves)) problems.push(where + '.leaves must be an array.');
+    (b.leaves || []).forEach(function(leaf, k) {
+      const text = typeof leaf === 'string' ? leaf : leaf && leaf.label;
+      if (typeof text !== 'string' || !text.trim()) problems.push(where + '.leaves[' + k + '] needs text.');
+    });
+  });
+  return problems;
+}
+
+function applyMapConfig(cfg) {
+  const palette = ['#00ffd0', '#00d4ff', '#7c6fff', '#ff6b9d', '#ffb347', '#7dff8a', '#ff7b54', '#c77dff'];
+  const list = cfg.branches || [];
+  BRANCHES.length = 0;
+  list.forEach(function(b, i) {
+    BRANCHES.push({
+      id: b.id || slugify(b.label) + '-' + i,
+      label: b.label,
+      color: b.color || palette[i % palette.length],
+      angle: typeof b.angle === 'number' ? b.angle : Math.round(-90 + i * 360 / Math.max(1, list.length)),
+      leaves: (b.leaves || []).map(function(leaf) { return typeof leaf === 'string' ? leaf : leaf.label; }),
+    });
+  });
+  CENTER.label = cfg.center.label;
+  CENTER.color = cfg.center.color || '#00ffd0';
+  MAP_TITLE = cfg.title || cfg.center.label.replace(/\n/g, ' ');
+  LS_KEY = cfg.storageKey || 'mind-storm:' + slugify(MAP_TITLE);
+  document.title = MAP_TITLE;
+}
+
+function startMap(cfg) {
+  const problems = checkMapConfig(cfg);
+  if (problems.length) { showMapNotice(problems.join(' '), true); return false; }
+  closeAllPanels();
+  closeContextMenu();
+  clearSelection();
+  for (const k of Object.keys(customNodes)) delete customNodes[k];
+  for (const k of Object.keys(initPos)) delete initPos[k];
+  applyMapConfig(cfg);
+  buildGraph();
+  const saved = loadPositions();
+  if (saved) applyLoadedPositions(saved);
+  else if (cfg.positions) applyLoadedPositions({ nodes: cfg.positions });
+  fitView();
+  return true;
+}
+
+function loadMapConfig() {
+  const params = new URLSearchParams(location.search);
+  const src = params.get('config');
+  if (src) {
+    MAP_SOURCE = src;
+    return fetch(src).then(function(res) {
+      if (!res.ok) throw new Error('Could not load ' + src + ' (' + res.status + ').');
+      return res.json();
+    });
+  }
+  const block = document.getElementById('mind-config');
+  return Promise.resolve(JSON.parse(block.textContent));
+}
+
+// The map as it stands now, edits and added nodes included, in the config format.
+function currentMapConfig() {
+  function labelOf(id, fallback) { return nodes[id] && nodes[id].label != null ? nodes[id].label : fallback; }
+  function colorOf(id, fallback) { return nodes[id] && nodes[id].color ? nodes[id].color : fallback; }
+  function angleOf(id) {
+    const n = nodes[id], c = nodes.center || { x: 0, y: 0 };
+    return n ? Math.round(Math.atan2(n.y - c.y, n.x - c.x) * 180 / Math.PI) : 0;
+  }
+  const out = [];
+  const byId = {};
+  BRANCHES.forEach(function(b) {
+    if (!nodes[b.id]) return;
+    const entry = { id: b.id, label: labelOf(b.id, b.label), color: colorOf(b.id, b.color), angle: b.angle, leaves: [] };
+    b.leaves.forEach(function(leaf, i) {
+      const lid = b.id + '_leaf' + i;
+      if (nodes[lid]) entry.leaves.push(labelOf(lid, leaf));
+    });
+    out.push(entry);
+    byId[b.id] = entry;
+  });
+  const custom = Object.keys(customNodes);
+  custom.filter(function(id) { return customNodes[id].isBranch && nodes[id]; }).forEach(function(id) {
+    const entry = { id: id, label: labelOf(id, customNodes[id].label), color: colorOf(id, customNodes[id].color), angle: angleOf(id), leaves: [] };
+    out.push(entry);
+    byId[id] = entry;
+  });
+  custom.filter(function(id) { return !customNodes[id].isBranch && nodes[id]; }).forEach(function(id) {
+    let parent = customNodes[id].parentId;
+    while (parent && !byId[parent] && customNodes[parent]) parent = customNodes[parent].parentId;
+    const text = labelOf(id, customNodes[id].label);
+    if (byId[parent]) byId[parent].leaves.push(text);
+    else out.push({ id: id, label: text, color: colorOf(id, customNodes[id].color), angle: angleOf(id), leaves: [] });
+  });
+  const positions = {};
+  for (const id of Object.keys(nodes)) positions[id] = { x: Math.round(nodes[id].x), y: Math.round(nodes[id].y) };
+  return {
+    title: MAP_TITLE,
+    storageKey: LS_KEY,
+    center: { label: labelOf('center', CENTER.label), color: colorOf('center', CENTER.color) },
+    branches: out,
+    positions: positions,
+  };
+}
+
+function exportConfig() {
+  const text = JSON.stringify(currentMapConfig(), null, 2) + '\n';
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = slugify(MAP_TITLE) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+}
+
+function readConfigFile(file) {
+  const reader = new FileReader();
+  reader.onload = function() {
+    let cfg;
+    try { cfg = JSON.parse(reader.result); }
+    catch (err) { showMapNotice(file.name + ' is not valid JSON: ' + err.message, true); return; }
+    if (startMap(cfg)) showMapNotice('Opened ' + file.name + '.', false);
+  };
+  reader.readAsText(file);
+}
+
+function openConfigFile() { document.getElementById('configFile').click(); }
+
+let noticeTimer = null;
+function showMapNotice(text, isError) {
+  const el = document.getElementById('mapNotice');
+  el.textContent = text;
+  el.className = isError ? 'is-error is-shown' : 'is-shown';
+  clearTimeout(noticeTimer);
+  if (!isError) noticeTimer = setTimeout(function() { el.className = ''; }, 2600);
+}
+
+document.addEventListener('dragover', function(e) { e.preventDefault(); });
+document.addEventListener('drop', function(e) {
+  e.preventDefault();
+  const file = e.dataTransfer && e.dataTransfer.files[0];
+  if (file) readConfigFile(file);
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+function initMap() {
+  loadMapConfig().then(startMap).catch(function(err) { showMapNotice(err.message, true); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMap);
+else initMap();
+</script>
+
+<!-- Left toolbar -->
+<div class="side-panel side-panel-left">
+  <button class="tb-btn" onclick="openAddPanel()">+ Node</button>
+  <div class="side-panel-divider"></div>
+  <button class="tb-btn" onclick="fitView()" title="Show the whole map (F)">Fit</button>
+  <button class="tb-btn" onclick="resetToSaved()">Reset</button>
+  <button class="tb-btn dim" onclick="resetToOriginal()">Clear</button>
+  <div class="side-panel-divider"></div>
+  <div class="side-panel-row">
+    <button class="tb-btn" onclick="adjustFontScale(-0.1)">A-</button>
+    <button class="tb-btn" onclick="adjustFontScale(0.1)">A+</button>
+  </div>
+  <div class="side-panel-divider"></div>
+  <button class="tb-btn" id="themeBtn" onclick="cycleTheme()">dark</button>
+  <div class="side-panel-divider"></div>
+  <button class="tb-btn dim" onclick="exportPNG()">PNG</button>
+  <button class="tb-btn dim" onclick="exportConfig()" title="Download this map as a JSON config">Export</button>
+  <button class="tb-btn dim" onclick="openConfigFile()" title="Open a JSON config (or drop one on the page)">Open</button>
+  <input type="file" id="configFile" accept=".json,application/json" hidden onchange="if (this.files[0]) readConfigFile(this.files[0]); this.value = '';">
+  <div class="side-panel-divider"></div>
+  <button class="tb-btn dim" id="constrainBtn" onclick="toggleConstrain()" title="Toggle constrain nodes to viewport">constrain: off</button>
+  <div class="side-panel-divider"></div>
+  <button class="tb-btn dim" id="wrapBtn" onclick="cycleWrap()" title="Cycle word-wrap: off / 1 / 2 / 3 / 4 words per line">wrap: off</button>
+  <div id="saveIndicator"></div>
+</div>
+<div id="mapNotice" role="status" aria-live="polite"></div>
+
+<!-- Hint bar -->
+<div id="hintBar" style="
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: rgba(0,255,208,0.3);
+  letter-spacing: 0.07em;
+  pointer-events: none;
+  white-space: nowrap;
+">shift+drag to lasso &middot; esc to deselect &middot; drag &middot; scroll to zoom &middot; drag bg to pan &middot; f to fit &middot; drop a .json config to open it</div>
+</body>
+</html>

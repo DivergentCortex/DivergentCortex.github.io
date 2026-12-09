@@ -37,9 +37,33 @@ for (const product of library.products) {
 }
 pages['/'] = { ...pages['/'], html: overviewHtml, author: library.author.name }
 pages['/overview/'] = { ...pages['/overview/'], html: `<main><h1>Divergent Cortex fleet overview</h1><p>${escape(pages['/overview/'].description)}</p><ul>${library.products.map(product => `<li>${link('/' + product.id + '/', product.name)}: ${escape(product.intro)} — ${link('/library/' + product.id + '/', 'Engineering article')}</li>`).join('')}</ul><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Return to portal')}</p></main>`, author: library.author.name }
+/* Structured data for each route: the site, the trail back to it, and what the page is. */
+const person = { '@type': 'Person', name: library.author.name }
+const website = { '@type': 'WebSite', name: 'Divergent Cortex', url: new URL('/', metadata.public_origin).href, author: person }
+for (const product of library.products) {
+  const route = '/' + product.id + '/'
+  pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
+}
+pages['/overview/'] = { ...pages['/overview/'], schema: { type: 'WebPage', name: 'Fleet overview' }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: 'Fleet overview', route: '/overview/' }] }
+function structuredData(route, url, { title, description, schema, breadcrumbs }) {
+  if (route === '/') return [website]
+  const graph = []
+  if (schema) {
+    const node = { '@type': schema.type, name: schema.name ?? title, headline: schema.name ?? title, description, url: url.href, author: person, isPartOf: { '@type': 'WebSite', name: website.name, url: website.url }, inLanguage: 'en' }
+    if (schema.type === 'TechArticle') { node.about = schema.about; if (schema.sections) node.articleSection = schema.sections }
+    if (schema.type === 'SoftwareSourceCode') Object.assign(node, { programmingLanguage: schema.language, license: schema.license, runtimePlatform: 'Web browser', about: schema.about })
+    if (schema.type === 'WebPage' && schema.about) node.about = schema.about
+    if (schema.type !== 'TechArticle') delete node.headline
+    graph.push(node)
+  }
+  if (breadcrumbs?.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: new URL(item.route, metadata.public_origin).href })) })
+  return graph
+}
+const jsonLd = graph => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>`
 const socialImage = new URL('/brand-media/brand_artwork/divergent-cortex-master-00.png', metadata.public_origin).href
 
-for (const [route, { title, description, html, author }] of Object.entries(pages)) {
+for (const [route, page] of Object.entries(pages)) {
+  const { title, description, html, author, schema } = page
   const url = new URL(route, metadata.public_origin)
   const dir = new URL('.' + route, output)
   mkdirSync(dir, { recursive: true })
@@ -49,7 +73,7 @@ for (const [route, { title, description, html, author }] of Object.entries(pages
     `<link rel="canonical" href="${escape(url.href)}">`,
     '<meta name="robots" content="index, follow">',
     '<meta property="og:site_name" content="Divergent Cortex">',
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${schema?.type === 'TechArticle' ? 'article' : 'website'}">`,
     `<meta property="og:title" content="${escape(title)}">`,
     `<meta property="og:description" content="${escape(description)}">`,
     `<meta property="og:url" content="${escape(url.href)}">`,
@@ -60,10 +84,12 @@ for (const [route, { title, description, html, author }] of Object.entries(pages
     `<meta name="twitter:description" content="${escape(description)}">`,
     `<meta name="twitter:image" content="${escape(socialImage)}">`,
     ...(author ? [`<meta name="author" content="${escape(author)}">`] : []),
+    ...(schema?.type === 'TechArticle' ? [`<meta property="article:author" content="${escape(library.author.name)}">`] : []),
+    jsonLd(structuredData(route, url, page)),
   ]
-  const page = source.replace('<title></title>', tags.join('\n    '))
+  const document = source.replace('<title></title>', () => tags.join('\n    '))
   if (!html) throw new Error('Missing static content for ' + route)
-  writeFileSync(new URL('index.html', dir), page.replace('<div id="root"></div>', `<div id="root">${html}</div>`))
+  writeFileSync(new URL('index.html', dir), document.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`))
 }
 for (const [name, contents] of Object.entries(discoveryFiles(Object.keys(pages), metadata.public_origin))) {
   writeFileSync(new URL(name, output), contents)

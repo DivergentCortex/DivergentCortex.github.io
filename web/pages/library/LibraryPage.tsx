@@ -11,13 +11,27 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
+import { PublicationArticle, publications, type Publication } from './PublicationArticle'
 import { LibraryReference, LibraryWorkspace, openReference } from './workspace/LibraryWorkspace'
 import '@/core/layout/EngineeringArticle.css'
 
 const entries = [...library.products, ...library.articles]
 type Entry = typeof entries[number]
 
-function EntryCard({ entry }: { entry: Entry }) {
+const published = library.publications.map(item => publications[item.id]).filter((page): page is Publication => !!page)
+
+/** The trail back to the Library, matching the crawlable page's breadcrumb. */
+function Breadcrumb({ name }: { name?: string }) {
+  return <nav aria-label="Breadcrumb" className="cortex-library-breadcrumb">
+    <ol>
+      <li><a href="/">Divergent Cortex</a></li>
+      <li>{name ? <a href="/library/">Library</a> : <span aria-current="page">Library</span>}</li>
+      {name && <li><span aria-current="page">{name}</span></li>}
+    </ol>
+  </nav>
+}
+
+function EntryCard({ entry }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 'intro'> }) {
   return (
     <Card
       {...doorIdentity(entry.id, entry.name)}
@@ -80,6 +94,7 @@ function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Works
         <ControlRow>
           <Button href={workspace.demo.href}>{workspace.demo.label}</Button>
           <Button variant="secondary" onClick={openReference}>Technical reference</Button>
+          {'technology' in workspace && workspace.technology && <Button href={workspace.technology.href} variant="secondary">{workspace.technology.label}</Button>}
           <Button href="/library/" variant="quiet">Library home</Button>
         </ControlRow>
       </div>
@@ -122,7 +137,7 @@ function Home() {
     <>
       <PageHeader title={library.title} description={library.description} />
       <div className="cortex-page-row">
-        <PageSection title="Articles" data-flex="main">
+        <PageSection title="Systems" data-flex="main">
           <BalancedCardGrid>
             {entries.map(entry => (
               <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
@@ -132,6 +147,16 @@ function Home() {
         </PageSection>
         <EcosystemDiagram />
       </div>
+      {(['Technology', 'Engineering articles'] as const).map(title => {
+        const items = published.filter(page => (page.kind === 'article') === (title === 'Engineering articles'))
+        return items.length > 0 && <PageSection key={title} title={title}>
+          <BalancedCardGrid>
+            {items.map(page => (
+              <BalancedCardGridItem key={page.id} size="compact"><EntryCard entry={page} /></BalancedCardGridItem>
+            ))}
+          </BalancedCardGrid>
+        </PageSection>
+      })}
     </>
   )
 }
@@ -139,16 +164,19 @@ function Home() {
 export default function LibraryPage() {
   const path = usePath()
   const entry = entries.find(item => path === `/library/${item.id}`)
+  const page = published.find(item => path === `/library/${item.id}`)
   useEffect(() => {
     const previousTitle = document.title
-    document.title = entry ? `${entry.name} | ${entry.subtitle} | Divergent Cortex` : `${library.title} | Divergent Cortex`
+    document.title = page ? (page.kind === 'article' ? `${page.name} | Divergent Cortex` : `${page.name} | ${page.subtitle} | Divergent Cortex`)
+      : entry ? `${entry.name} | ${entry.subtitle} | Divergent Cortex` : `${library.title} | Divergent Cortex`
     return () => { document.title = previousTitle }
-  }, [entry])
+  }, [entry, page])
 
   return (
     <WorkspaceFrame>
       <Page>
-        {entry ? <Article entry={entry} /> : <Home />}
+        <Breadcrumb name={page?.name ?? entry?.name} />
+        {page ? <PublicationArticle page={page} /> : entry ? <Article entry={entry} /> : <Home />}
       </Page>
     </WorkspaceFrame>
   )

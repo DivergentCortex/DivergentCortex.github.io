@@ -26,6 +26,13 @@ export function registerLibrary(area: Pick<AreaRegistration, 'id' | 'display_nam
         group: item.nav_group,
         component: LibraryPage,
       })),
+      // Technology pages and engineering articles built from their sources (ops/library-publication.mjs).
+      ...library.publications.map(item => ({
+        path: `${area.route_namespace}/${item.id}`,
+        title: item.nav_title,
+        group: item.nav_group,
+        component: LibraryPage,
+      })),
     ],
   }
 }

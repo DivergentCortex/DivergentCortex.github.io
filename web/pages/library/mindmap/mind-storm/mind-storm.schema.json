@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mind-storm.schema.json",
+  "title": "Mind Storm map config",
+  "description": "A radial mind map: one centre node, branches around it, leaves on each branch.",
+  "type": "object",
+  "required": [
+    "center",
+    "branches"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Page title."
+    },
+    "storageKey": {
+      "type": "string",
+      "description": "localStorage key for positions and settings. Defaults to one made from the title."
+    },
+    "center": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "\\n breaks the line."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{3,8}$"
+        }
+      }
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{3,8}$"
+          },
+          "angle": {
+            "type": "number",
+            "description": "Degrees clockwise from the right. Pointing right puts the branch on the right of the centre, left on the left; each side runs top to bottom in angle order. Spread evenly when left out."
+          },
+          "leaves": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "object",
+      "description": "Node positions written by Export; used when this browser has no saved layout.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

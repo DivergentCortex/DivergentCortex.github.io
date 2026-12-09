@@ -45,6 +45,28 @@ for asset in flow-storm.js flow-storm.css flow-storm-icons.js vendor/elk.bundled
   v="$(sha256sum "$output/library/synapse/$asset" | cut -c1-10)"
   sed -i "s#\"./$asset\"#\"./$asset?v=$v\"#g" "$output/library/synapse/flow.html"
 done
+# The Mindmap project's pages and downloads for the Library's technology pages: the Flow
+# Storm builder with the site's engine copy, Mind Storm's page, and the example configs,
+# schemas and types those pages offer (web/pages/library/mindmap/, ops/sync-mindmap.sh).
+mindmap=web/pages/library/mindmap
+builder="$output/library/flow-storm/builder"
+install -D -m 0644 "$mindmap/flow-storm/flow-storm.html" "$builder/flow-storm.html"
+install -D -m 0644 "$mindmap/flow-storm/flow-storm-builder.js" "$builder/flow-storm-builder.js"
+for asset in flow-storm.js flow-storm.css flow-storm-icons.js vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
+  install -D -m 0644 "web/pages/library/flow-storm/$asset" "$builder/$asset"
+done
+install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$builder/flow-tokens.css"
+install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$builder/Almendra-Regular.woff2"
+install -D -m 0644 foundation/frontend/src/core/components/Button.css "$builder/flow-button.css"
+install -D -m 0644 foundation/frontend/src/core/components/FormControls.css "$builder/flow-controls.css"
+files="$output/library/flow-storm/files"
+install -D -m 0644 web/pages/library/flow-storm/configs/deploy-example.json "$files/deploy-pipeline.json"
+for asset in configs/synapse-operations.json configs/synapse-review.json flow-storm.schema.json flow-storm.d.ts; do
+  install -D -m 0644 "web/pages/library/flow-storm/$asset" "$files/$(basename "$asset")"
+done
+install -D -m 0644 "$mindmap/mind-storm/mind-storm.html" "$output/library/mind-storm/demo/mind-storm.html"
+install -D -m 0644 "$mindmap/mind-storm/mind-storm.schema.json" "$output/library/mind-storm/files/mind-storm.schema.json"
+install -D -m 0644 "$mindmap/mind-storm/examples/myelindrite-v2.json" "$output/library/mind-storm/files/myelindrite-v2.json"
 python3 ops/scrub-pages.py "$output"
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"

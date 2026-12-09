@@ -19,6 +19,11 @@ errors = []
 for route in ("index.html", "overview/index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
+# Every Library publication has its crawlable page.
+library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.json").read_text())
+for item in library.get("publications", []):
+    if not (root / "library" / item["id"] / "index.html").is_file():
+        errors.append((f"library/{item['id']}/index.html", "missing publication page"))
 json_count = 0
 checked = 0
 css_checked = 0
@@ -67,6 +72,12 @@ for path in files:
         parser.feed(text)
         if path.name == 'index.html' and (parser.headings != 1 or not parser.paragraphs or parser.canonical != 1 or parser.description != 1):
             errors.append((path.relative_to(root), 'missing or duplicate static SEO content'))
+        if path.name == 'index.html':
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+            if len(blocks) != 1:
+                errors.append((path.relative_to(root), 'missing structured data'))
+            for block in blocks:
+                json.loads(block)
         for ref in parser.links:
             url = urlsplit(ref)
             if not url.path or url.scheme or url.netloc:

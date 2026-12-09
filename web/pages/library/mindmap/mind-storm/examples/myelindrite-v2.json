@@ -1,0 +1,128 @@
+{
+  "$schema": "../mind-storm.schema.json",
+  "title": "MyelinDrite v2 — Feature Mindmap",
+  "storageKey": "myelindrite-mindmap-v1",
+  "center": {
+    "label": "MyelinDrite v2\nLinux + Windows",
+    "color": "#00ffd0"
+  },
+  "branches": [
+    {
+      "id": "core",
+      "label": "Core\nInfrastructure",
+      "color": "#00ffd0",
+      "angle": 330,
+      "leaves": [
+        "OS detect ($IsLinux/$IsWindows)",
+        "platform-linux.json",
+        "platform-windows.json",
+        "Modular helpers/ folder",
+        "~/projects/ root convention"
+      ]
+    },
+    {
+      "id": "ctx",
+      "label": "Context\nInjection",
+      "color": "#00d4ff",
+      "angle": 20,
+      "leaves": [
+        "Base baseline (core/orchestrator)",
+        "Per-project sys_append overlay",
+        "Composed config/composed/<slug>.md",
+        "--append-system-prompt-file (Claude)",
+        "GEMINI_SYSTEM_MD=1 (Gemini)"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "AI\nProviders",
+      "color": "#7c6fff",
+      "angle": 60,
+      "leaves": [
+        "Claude Code (primary)",
+        "Gemini CLI",
+        "Codex CLI (dedicated session)",
+        "Provider routing in launcher",
+        "Session picker (~/.claude/projects/)"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Controlled\nCodex",
+      "color": "#ff6b9d",
+      "angle": 105,
+      "leaves": [
+        "md-codex-review (context-wrapped)",
+        "md-codex-adversarial",
+        "md-codex-rescue",
+        "Ban raw /codex:review in baseline",
+        "Helper false-positive suppression"
+      ]
+    },
+    {
+      "id": "baseline",
+      "label": "Behavioral\nBaseline",
+      "color": "#ffb347",
+      "angle": 150,
+      "leaves": [
+        "Core baseline (general work)",
+        "Orchestrator baseline (agent-teams)",
+        "Confidence checker (>=90%)",
+        "Reflexion pattern (failure log)",
+        "SuperClaude patterns absorbed"
+      ]
+    },
+    {
+      "id": "forge",
+      "label": "ai_forge\nMonitor",
+      "color": "#ff4f4f",
+      "angle": 195,
+      "leaves": [
+        "Python hooks (Session/Task events)",
+        "Dashboard server :4477",
+        "AGENT_TEAMS=1 env flag",
+        "Teammate briefs + inbox injection",
+        "CHANGELOG enforcer hook"
+      ]
+    },
+    {
+      "id": "cortex",
+      "label": "Cortex\nMemory v2",
+      "color": "#4fffb0",
+      "angle": 240,
+      "leaves": [
+        "Reflexion feed on failure",
+        "~/.claude/projects/ memory files",
+        "MEMORY.md index",
+        "Stale-record detection",
+        "Cross-session context rebuild"
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Interactive\nMenu",
+      "color": "#ffd700",
+      "angle": 280,
+      "leaves": [
+        "Project picker (fzf / PS menu)",
+        "Provider selector",
+        "Mode: solo / monitor / review",
+        "Platform-aware path resolution",
+        "Session resume support"
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "Docs &\nStandards",
+      "color": "#b0c4ff",
+      "angle": 308,
+      "leaves": [
+        "docs/ (CHANGELOG, ROADMAP, ARCH)",
+        "codex_integration_doctrine.md",
+        "POWERSHELL_RUNSPACE_STANDARDS.md",
+        "SuperClaude pattern references",
+        "Platform config schema docs"
+      ]
+    }
+  ]
+}

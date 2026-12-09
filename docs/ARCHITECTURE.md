@@ -81,6 +81,28 @@ The Library is an area of the same bundle, listed in `web/config/site.json` (`ar
 
 The page calls no endpoint. The diagram states its own limit: conceptual responsibilities, not a literal service dependency diagram.
 
+### Publications: technology pages and engineering articles
+
+`library.json` `publications[]` adds pages whose content already lives somewhere else, so nothing is written twice. Each entry has `id`, `kind` (`project`, `software` or `article`), `name`, `subtitle`, `nav_group`, `nav_title`, an `intro` given as a source, optional `demo`, `workspace` (a Flow Storm workspace, as for a product) and `embed` (a page shown in a frame), `sections[]` and `related[]` (ids of other Library pages). A section is a `title` and a `from` list of sources:
+
+| Source | Resolves to |
+| --- | --- |
+| `{ doc, heading?, exclude? }` | Markdown from the Mindmap docs copy in `web/pages/library/mindmap/`: the subtree under `heading`, or the text before the first `##`; `exclude` drops named subsections |
+| `{ flow, domain }` | A Flow Storm config's domain: introduction, groups and every step, through `flowReference.js` |
+| `{ flow, scenario }` | One scenario: description, narrative and its steps, each linked to the step's entry |
+| `{ product, list, item }` | One titled item from a product's `detail` list |
+| `{ article, section }` | One section of a Library article |
+| `{ schema }` | A JSON Schema as one field table per object |
+| `{ files }`, `{ links }` | Downloads and page links the build publishes |
+
+`ops/library-publication.mjs` resolves every entry once at build time (`publicationPages()`), with its own small GitHub-flavoured markdown renderer for the docs (tables, fenced code, nested lists; everything escaped). The resolved pages reach the React page through the Vite define `__LIBRARY_PUBLICATION__` (`PublicationArticle.tsx`) and the crawlable `index.html` through `publicationHtml()`, so both render the same sections in the same order. A step link whose step is not on the page points at that step in the config's full technical reference on its product page (`/library/synapse/#ref-<id>`). A missing heading, domain, scenario or item fails the build.
+
+Mindmap is the upstream of Flow Storm and Mind Storm. `ops/sync-mindmap.sh <checkout>` copies its docs, the Flow Storm builder page and Mind Storm's page, schema and example into `web/pages/library/mindmap/`; Flow Storm's engine keeps its own copy in `web/pages/library/flow-storm/`. `ops/build-pages.sh` publishes the builder at `/library/flow-storm/builder/flow-storm.html` (with the site's engine copy), Mind Storm at `/library/mind-storm/demo/mind-storm.html`, and the example configs, schemas and types under `/library/flow-storm/files/` and `/library/mind-storm/files/`. A versioned `@divergentcortex/flow-storm` release replaces the copy once it is published (Mindmap `docs/ROADMAP.md`).
+
+### Search metadata
+
+Every installed route gets its title, description, canonical URL, Open Graph and Twitter tags, author, and one JSON-LD block (`ops/install-showcase-entrypoints.mjs`): `WebSite` on `/`; elsewhere the page's own node (`TechArticle` for Library articles, with `og:type` `article`; `SoftwareSourceCode` for the technology pages; `CollectionPage` for the Library index; `WebPage` for product pages) with the author as a `Person` and no profile links, plus a `BreadcrumbList`. Library pages also show that trail as a visible breadcrumb, in the static HTML and in the app. `ops/audit-pages.py` fails the build when a publication has no page or an `index.html` lacks exactly one parseable JSON-LD block. The canonical origin is `public_origin` in `web/config/showcase-metadata.json`; moving to divergentcortex.com changes that one value and every canonical, sitemap and structured-data URL follows.
+
 ## Telemetry
 
 `web/pages/telemetry/TelemetryWorkspace.tsx` draws seven areas (`areas/`), selected by `?area=`. `data/useTelemetryData.ts` picks one of two readers at build time on `VITE_SHOWCASE`. Files and callers are in the [index](INDEX.md#telemetry-code).

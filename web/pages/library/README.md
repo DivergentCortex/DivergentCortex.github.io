@@ -9,6 +9,8 @@ The Library is the public engineering knowledge area of the existing showcase. I
 - `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
 - `doorIdentity.tsx`: a product card's door mark and light.
 - `registration.tsx`: area registration and article routes.
+- `PublicationArticle.tsx`: technology pages (Mindmap, Flow Storm, Mind Storm) and engineering articles, built from `library.json` `publications[]` by `ops/library-publication.mjs`.
+- `mindmap/`: copy of the Mindmap docs and pages those technology pages read; refresh with `ops/sync-mindmap.sh <mindmap checkout>`.
 
 The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcase entrypoint installer (`ops/install-showcase-entrypoints.mjs`, with the Library renderer in `ops/install-library-entrypoints.mjs`) writes static content for those routes, plus sitemap.xml and robots.txt, during the existing local and release-candidate builds. See [Architecture](../../../docs/ARCHITECTURE.md#library).
 
@@ -24,3 +26,11 @@ Synapse is the reference implementation. A product moves to it with no rendering
 2. In `library.json`, replace the product's `sections`, `status` and `detail` with `workspace`: `config` (the file name), `demo` (the one demonstration entry) and `workflows`. Each workflow has an `id` (used as `?workflow=<id>`), a `label`, and optionally `domains` (the config domains it shows; none means the whole map) and `replaces` (other chart files whose step links open this workflow).
 3. Check that nothing was lost: every sentence of the old article should appear in the config word for word. Record where each section went in `coverage/<product>.md`.
 4. Build. The article, its `/library/<id>/` crawlable page with the reference folded under "Technical reference", and the product page's highlights (from the domain introductions) all read the config.
+
+## A page built from existing sources
+
+Technology pages and engineering articles are `publications[]` in `library.json`. A publication names where each section's content already lives (a Mindmap doc heading, a Flow Storm domain or scenario, a product detail item, a schema) and the build assembles it; nothing is copied into `library.json` but the page's name, subtitle and the order of its sections. To add one:
+
+1. Add an entry with `id`, `kind`, `name`, `subtitle`, `nav_group`, `nav_title`, an `intro` source and `sections[]`, each a `title` and a `from` list. [Architecture](../../../docs/ARCHITECTURE.md#publications-technology-pages-and-engineering-articles) lists the source kinds.
+2. Name related Library pages by id in `related[]`.
+3. Build. A heading, domain, scenario or item that does not exist stops the build, and the audit checks the page exists with its structured data.

@@ -66,3 +66,22 @@
 .cortex-library-reference__body :is(th, td) { text-align: start; padding: var(--cortex-space-xs) var(--cortex-space-sm); border-block-end: 1px solid color-mix(in srgb, var(--cortex-blue-ash) 60%, transparent); }
 .cortex-library-reference__body article { scroll-margin-block-start: var(--cortex-space-xl); }
 .cortex-library-product__credit { color: var(--cortex-steel); font-size: 0.875rem; }
+/* Publication pages: code, wide tables and the embedded Mind Storm page. */
+.cortex-library-reference__body pre {
+  overflow-x: auto;
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  background: color-mix(in srgb, var(--cortex-blue-ash) 22%, transparent);
+  border-radius: var(--cortex-radius-sm, 4px);
+}
+.cortex-library-reference__body pre code { font-size: 0.85rem; white-space: pre; }
+.cortex-library-table { overflow-x: auto; max-inline-size: 100%; }
+.cortex-library-embed {
+  inline-size: 100%;
+  block-size: min(78vh, 46rem);
+  border: 1px solid color-mix(in srgb, var(--cortex-blue-ash) 70%, transparent);
+  border-radius: var(--cortex-radius-sm, 4px);
+  background: transparent;
+}
+.cortex-library-breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); list-style: none; margin: 0 0 var(--cortex-space-sm); padding: 0; font-size: 0.8125rem; color: var(--cortex-steel); }
+.cortex-library-breadcrumb li + li::before { content: "/"; margin-inline-end: var(--cortex-space-xs); }
+.cortex-library-breadcrumb a { color: inherit; }

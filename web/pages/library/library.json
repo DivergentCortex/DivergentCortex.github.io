@@ -60,7 +60,11 @@
               "fleet"
             ]
           }
-        ]
+        ],
+        "technology": {
+          "label": "Drawn with Flow Storm",
+          "href": "/library/flow-storm/"
+        }
       }
     },
     {
@@ -745,5 +749,763 @@
         "text": "Solves real-time workstation observability beneath local models and concurrent agents, tracking CPU, GPU, VRAM, thermals, processes, and network traffic across Netdata, Linux sockets, and Zeek."
       }
     ]
-  }
+  },
+  "publications": [
+    {
+      "id": "mindmap",
+      "kind": "project",
+      "name": "Mindmap",
+      "nav_group": "Technology",
+      "nav_title": "Mindmap",
+      "subtitle": "Config-driven diagram modules for the web",
+      "intro": {
+        "doc": "docs/README.md"
+      },
+      "sections": [
+        {
+          "title": "The modules",
+          "from": [
+            {
+              "doc": "docs/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Packaging",
+          "from": [
+            {
+              "doc": "docs/ARCHITECTURE.md",
+              "heading": "Packages"
+            }
+          ]
+        },
+        {
+          "title": "Roadmap and planned distribution",
+          "from": [
+            {
+              "doc": "docs/ROADMAP.md",
+              "heading": "ROADMAP"
+            }
+          ]
+        },
+        {
+          "title": "License",
+          "from": [
+            {
+              "doc": "docs/README.md",
+              "heading": "License"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "flow-storm",
+        "mind-storm",
+        "synapse"
+      ]
+    },
+    {
+      "id": "flow-storm",
+      "kind": "software",
+      "name": "Flow Storm",
+      "nav_group": "Technology",
+      "nav_title": "Flow Storm",
+      "subtitle": "Mindmap module for config-driven engineering flowcharts",
+      "intro": {
+        "doc": "flow-storm/README.md"
+      },
+      "workspace": {
+        "config": "deploy-example.json",
+        "demo": {
+          "label": "Open the builder",
+          "href": "/library/flow-storm/builder/flow-storm.html"
+        },
+        "workflows": [
+          {
+            "id": "pipeline",
+            "label": "example: deployment pipeline"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "title": "Install",
+          "from": [
+            {
+              "doc": "flow-storm/README.md",
+              "heading": "Install"
+            }
+          ]
+        },
+        {
+          "title": "Getting a chart into a page",
+          "from": [
+            {
+              "doc": "flow-storm/README.md",
+              "heading": "Getting a chart in"
+            }
+          ]
+        },
+        {
+          "title": "How the engine works",
+          "from": [
+            {
+              "doc": "docs/ARCHITECTURE.md",
+              "heading": "Flow Storm",
+              "exclude": [
+                "Where Flow Storm is used"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Configuration format",
+          "from": [
+            {
+              "doc": "flow-storm/README.md",
+              "heading": "The config"
+            },
+            {
+              "doc": "flow-storm/README.md",
+              "heading": "The details panel"
+            },
+            {
+              "doc": "flow-storm/README.md",
+              "heading": "Presentation"
+            }
+          ]
+        },
+        {
+          "id": "configuration-schema-reference",
+          "title": "Configuration schema reference",
+          "from": [
+            {
+              "schema": "flow-storm.schema.json"
+            }
+          ]
+        },
+        {
+          "id": "javascript-api-reference",
+          "title": "JavaScript API reference",
+          "from": [
+            {
+              "doc": "docs/TOOLS.md",
+              "heading": "Flow Storm: window.FlowStorm"
+            },
+            {
+              "doc": "docs/TOOLS.md",
+              "heading": "Flow Storm: page attributes and globals"
+            }
+          ]
+        },
+        {
+          "title": "The builder",
+          "from": [
+            {
+              "doc": "docs/TOOLS.md",
+              "heading": "Flow Storm builder (flow-storm.html)"
+            },
+            {
+              "links": [
+                {
+                  "href": "/library/flow-storm/builder/flow-storm.html",
+                  "label": "Open the Flow Storm builder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Example configurations and downloads",
+          "from": [
+            {
+              "files": [
+                {
+                  "href": "/library/flow-storm/files/deploy-pipeline.json",
+                  "label": "Deployment pipeline example config"
+                },
+                {
+                  "href": "/library/flow-storm/files/synapse-operations.json",
+                  "label": "Synapse operational workflow config"
+                },
+                {
+                  "href": "/library/flow-storm/files/synapse-review.json",
+                  "label": "Synapse review workflow config"
+                },
+                {
+                  "href": "/library/flow-storm/files/flow-storm.schema.json",
+                  "label": "Config JSON Schema"
+                },
+                {
+                  "href": "/library/flow-storm/files/flow-storm.d.ts",
+                  "label": "TypeScript definitions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Real-world implementation: Synapse",
+          "from": [
+            {
+              "doc": "docs/ARCHITECTURE.md",
+              "heading": "Where Flow Storm is used"
+            },
+            {
+              "links": [
+                {
+                  "href": "/library/synapse/",
+                  "label": "Synapse workflows in the Library, drawn by Flow Storm"
+                },
+                {
+                  "href": "/library/synapse/?workflow=review",
+                  "label": "Synapse independent review workflow"
+                },
+                {
+                  "href": "/library/synapse/flow.html",
+                  "label": "Synapse operational workflow, full page"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Roadmap",
+          "from": [
+            {
+              "doc": "docs/ROADMAP.md",
+              "heading": "Flow Storm"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "mindmap",
+        "mind-storm",
+        "synapse"
+      ]
+    },
+    {
+      "id": "mind-storm",
+      "kind": "software",
+      "name": "Mind Storm",
+      "nav_group": "Technology",
+      "nav_title": "Mind Storm",
+      "subtitle": "Mindmap module for config-driven mind maps",
+      "intro": {
+        "schema": "mindmap/mind-storm/mind-storm.schema.json"
+      },
+      "embed": {
+        "src": "/library/mind-storm/demo/mind-storm.html",
+        "label": "Open Mind Storm full screen",
+        "title": "Mind Storm map of the MyelinDrite project"
+      },
+      "sections": [
+        {
+          "title": "Using Mind Storm",
+          "from": [
+            {
+              "doc": "docs/README.md",
+              "heading": "Mind Storm"
+            }
+          ]
+        },
+        {
+          "title": "How it works",
+          "from": [
+            {
+              "doc": "docs/ARCHITECTURE.md",
+              "heading": "Mind Storm"
+            }
+          ]
+        },
+        {
+          "id": "configuration-schema-reference",
+          "title": "Configuration schema reference",
+          "from": [
+            {
+              "schema": "mindmap/mind-storm/mind-storm.schema.json"
+            }
+          ]
+        },
+        {
+          "title": "Page parameters",
+          "from": [
+            {
+              "doc": "docs/TOOLS.md",
+              "heading": "Mind Storm (mind-storm.html)"
+            }
+          ]
+        },
+        {
+          "title": "Example configuration and downloads",
+          "from": [
+            {
+              "files": [
+                {
+                  "href": "/library/mind-storm/files/myelindrite-v2.json",
+                  "label": "MyelinDrite example map"
+                },
+                {
+                  "href": "/library/mind-storm/files/mind-storm.schema.json",
+                  "label": "Map JSON Schema"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Roadmap",
+          "from": [
+            {
+              "doc": "docs/ROADMAP.md",
+              "heading": "Mind Storm"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "mindmap",
+        "flow-storm",
+        "myelindrite"
+      ]
+    },
+    {
+      "id": "independent-ai-code-review",
+      "kind": "article",
+      "name": "Independent AI code review",
+      "nav_group": "Engineering",
+      "nav_title": "Independent code review",
+      "subtitle": "Opposing reviewers and evidence-based acceptance for changes written by AI agents",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "detecting defects through independent review"
+      },
+      "demo": {
+        "label": "Open the review workflow",
+        "href": "/library/synapse/?workflow=review"
+      },
+      "sections": [
+        {
+          "title": "Why two independent reviewers",
+          "from": [
+            {
+              "article": "engineering",
+              "section": "Independent review"
+            }
+          ]
+        },
+        {
+          "title": "How review runs in Synapse",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "review"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: the defect one reviewer passed",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "detecting defects through independent review"
+            }
+          ]
+        },
+        {
+          "title": "Review evidence in the execution record",
+          "from": [
+            {
+              "product": "axon",
+              "list": "scenarios",
+              "item": "Traceable handoffs and review evidence"
+            },
+            {
+              "product": "axon",
+              "list": "capabilities",
+              "item": "Task and review lineage"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "engineering-task-lifecycle",
+        "agent-behavior-correction",
+        "flow-storm"
+      ]
+    },
+    {
+      "id": "ai-agent-identity",
+      "kind": "article",
+      "name": "AI agent identity and accountability",
+      "nav_group": "Engineering",
+      "nav_title": "Agent identity",
+      "subtitle": "Process-bound identity, admission and attribution for AI coding agents",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "domain": "identity"
+      },
+      "demo": {
+        "label": "Open the identity workflow",
+        "href": "/library/synapse/?workflow=continuity"
+      },
+      "sections": [
+        {
+          "title": "Identity in the coordination workflow",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "identity"
+            }
+          ]
+        },
+        {
+          "title": "Identity bound to the running process",
+          "from": [
+            {
+              "product": "myelindrite",
+              "list": "architecture",
+              "item": "Process-bound agent identity (pyidentity and tsidentity)"
+            }
+          ]
+        },
+        {
+          "title": "Fail-closed admission and attribution",
+          "from": [
+            {
+              "product": "myelindrite",
+              "list": "engineering",
+              "item": "Fail-closed admission, revocation, and attribution enforcement"
+            }
+          ]
+        },
+        {
+          "title": "Attribution on every change",
+          "from": [
+            {
+              "product": "axon",
+              "list": "architecture",
+              "item": "Identity integration and signed attribution"
+            },
+            {
+              "product": "axon",
+              "list": "capabilities",
+              "item": "Per-operation accountability"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "myelindrite",
+        "axon",
+        "synapse",
+        "human-oversight"
+      ]
+    },
+    {
+      "id": "engineering-task-lifecycle",
+      "kind": "article",
+      "name": "Engineering task lifecycle for AI agents",
+      "nav_group": "Engineering",
+      "nav_title": "Task lifecycle",
+      "subtitle": "Admission, build, review, documentation and publication as one governed record",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "complete engineering task lifecycle"
+      },
+      "demo": {
+        "label": "Open the task lifecycle workflow",
+        "href": "/library/synapse/?workflow=lifecycle"
+      },
+      "sections": [
+        {
+          "title": "Admission, build and close-out",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "coordination"
+            }
+          ]
+        },
+        {
+          "title": "Records and evidence",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "evidence"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: one task from start to finish",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "complete engineering task lifecycle"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: several specialists in parallel",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "coordinating multiple ai specialists"
+            }
+          ]
+        },
+        {
+          "title": "Journaled execution",
+          "from": [
+            {
+              "product": "axon",
+              "list": "architecture",
+              "item": "Durable execution journal and evidence projection"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "independent-ai-code-review",
+        "axon",
+        "palimpsest"
+      ]
+    },
+    {
+      "id": "multi-agent-messaging",
+      "kind": "article",
+      "name": "Multi-agent messaging and real-time delivery",
+      "nav_group": "Engineering",
+      "nav_title": "Agent messaging",
+      "subtitle": "Delivering one AI agent's message into another agent's live terminal",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "real-time agent communication"
+      },
+      "demo": {
+        "label": "Open the messaging workflow",
+        "href": "/library/synapse/?workflow=communications"
+      },
+      "sections": [
+        {
+          "title": "Messaging and the wake bridge",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "comms"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: a message reaches a live terminal",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "real-time agent communication"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "myelindrite",
+        "context-window-management"
+      ]
+    },
+    {
+      "id": "context-window-management",
+      "kind": "article",
+      "name": "Context window management and session handoffs",
+      "nav_group": "Engineering",
+      "nav_title": "Context and handoffs",
+      "subtitle": "Compaction, handoffs and agent relief for long-running AI engineering work",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "preserving work between ai sessions"
+      },
+      "demo": {
+        "label": "Open the continuity workflow",
+        "href": "/library/synapse/?workflow=continuity"
+      },
+      "sections": [
+        {
+          "title": "Context monitoring and agent relief",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "fleet"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: a handoff across providers",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "preserving work between ai sessions"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: compaction only while idle",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "automatic context management"
+            }
+          ]
+        },
+        {
+          "title": "Measuring context and quota",
+          "from": [
+            {
+              "product": "palimpsest",
+              "list": "engineering",
+              "item": "Token counts that mean one thing"
+            },
+            {
+              "product": "palimpsest",
+              "list": "engineering",
+              "item": "Cap forensics"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "palimpsest",
+        "multi-agent-messaging"
+      ]
+    },
+    {
+      "id": "agent-behavior-correction",
+      "kind": "article",
+      "name": "Diagnosing and correcting AI agent behavior",
+      "nav_group": "Engineering",
+      "nav_title": "Behavior correction",
+      "subtitle": "Fixing the instructions behind a failure, then checking whether the fix held",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "diagnosing and correcting agent behavior"
+      },
+      "demo": {
+        "label": "Open the repair workflow",
+        "href": "/library/synapse/?workflow=repair"
+      },
+      "sections": [
+        {
+          "title": "Correct the cause, not the output",
+          "from": [
+            {
+              "article": "engineering",
+              "section": "Behavioral correction"
+            }
+          ]
+        },
+        {
+          "title": "Behavioral repair in Synapse",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "behavior"
+            }
+          ]
+        },
+        {
+          "title": "Worked example",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "diagnosing and correcting agent behavior"
+            }
+          ]
+        },
+        {
+          "title": "Measuring whether a correction helped",
+          "from": [
+            {
+              "article": "engineering",
+              "section": "Measuring efficiency"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "engineering",
+        "independent-ai-code-review",
+        "palimpsest"
+      ]
+    },
+    {
+      "id": "human-oversight",
+      "kind": "article",
+      "name": "Human oversight and delegated authority for AI agents",
+      "nav_group": "Engineering",
+      "nav_title": "Human oversight",
+      "subtitle": "Operator control, advisor limits and policy enforcement before execution",
+      "intro": {
+        "flow": "synapse-operations.json",
+        "scenario": "human oversight and delegated authority"
+      },
+      "demo": {
+        "label": "Open the operational map",
+        "href": "/library/synapse/"
+      },
+      "sections": [
+        {
+          "title": "Operator and advisor authority",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "domain": "control"
+            }
+          ]
+        },
+        {
+          "title": "Worked example: an advisor holds a rollout",
+          "from": [
+            {
+              "flow": "synapse-operations.json",
+              "scenario": "human oversight and delegated authority"
+            }
+          ]
+        },
+        {
+          "title": "Policy enforced before execution",
+          "from": [
+            {
+              "product": "axon",
+              "list": "engineering",
+              "item": "Centralizing execution and enforcing before effects"
+            },
+            {
+              "product": "axon",
+              "list": "scenarios",
+              "item": "Enforcing policy boundaries before mutation"
+            }
+          ]
+        },
+        {
+          "title": "Seat lifecycle under advisor control",
+          "from": [
+            {
+              "product": "myelindrite",
+              "list": "scenarios",
+              "item": "Advisor-driven seat lifecycle"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "synapse",
+        "axon",
+        "myelindrite",
+        "ai-agent-identity"
+      ]
+    }
+  ]
 }
