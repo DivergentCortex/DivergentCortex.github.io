@@ -83,6 +83,8 @@ install -D -m 0644 "$mindmap/mind-storm/mind-storm.html" "$output/library/mind-s
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.schema.json" "$output/library/mind-storm/files/mind-storm.schema.json"
 install -D -m 0644 "$mindmap/mind-storm/examples/myelindrite-v2.json" "$output/library/mind-storm/files/myelindrite-v2.json"
 python3 ops/scrub-pages.py "$output"
+# Every page, generated or copied, carries the one analytics beacon in ops/cloudflare-web-analytics.html.
+python3 ops/install-analytics.py "$output"
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"
 printf 'Public website built and audited at %s\n' "$output"

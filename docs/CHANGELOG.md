@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Cloudflare Web Analytics on every page
+
+Added the Cloudflare Web Analytics beacon to the public site. The snippet lives once, in `ops/cloudflare-web-analytics.html`, and `ops/install-analytics.py` places it before `</head>` in every HTML page of the build: the app's route pages, the Library articles and technology pages, the Flow Storm builder, the Synapse chart page and the Mind Storm demo. The token is Cloudflare's public beacon identifier. The site has no Content Security Policy, so none needed changing. The audit fails when any page lacks the beacon or carries it twice. Nothing else on the pages changed.
+
 ### Unversioned Page titles: each route keeps its own title
 
 The Foundation runtime set the browser title to the site name as soon as the app started, replacing the title written into each route's built HTML. A search engine that runs the page's script, as Google does, saw "Divergent Cortex" on the home page, the product pages and the Library home instead of their own titles. The runtime now uses the site name only when a page has no title.
