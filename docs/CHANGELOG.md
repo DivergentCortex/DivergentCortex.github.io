@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Flow Storm: Portal material in more contrast and forced colours
+
+Under `prefers-contrast: more` and forced colours, Flow Storm steps drop their halo, shadows, tint and bevel, and the lit jamb carries each step. Forced colours draw steps in system colours and mark focus, selection and the playing step with Highlight. Flow Storm's own `DESIGN.md`, in the mindmap repository, records which site frontend standards the engine follows and where it departs and why. Synced from mindmap `2c9053a`.
+
 ### Unversioned Flow Storm: steps as carved Portal plates, groups as raised planes
 
 Flow Storm steps take the Monolithic Portal material from DESIGN.md: a dark plate that is the port boundary, a jamb lit in the step's own light, and a stone face with a bevel. Hover, keyboard focus, selection and the playback step lift the face and bring the jamb to full light. Each step keeps its own light, so selection no longer turns a step Sodium. Domain groups are translucent planes in the shared panel surface with a shadow on the void. Every colour and shadow in `flow-storm.css` reads a Foundation token, and the dock layout follows the chart's own width through container queries. Synced from mindmap `a474834` (commit `2c2f8ab2`).

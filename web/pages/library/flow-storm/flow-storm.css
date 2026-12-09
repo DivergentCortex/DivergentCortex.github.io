@@ -612,8 +612,17 @@ details.fs-section:not([open]) > summary { margin-bottom: 0; }
 
 .fs-root:fullscreen { overflow: auto; padding: 20px; background: var(--cortex-background); }
 
+/* More contrast: no glow, shadow or tint; the jamb and face edges carry the step. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .fs-node-halo, .fs-node-shadow, .fs-group-shadow, .fs-node-tint, .fs-node-bevel-lit, .fs-node-bevel-dark { display: none; }
+  .fs-node-jamb { stroke-opacity: 1; }
+}
 @media (forced-colors: active) {
   .fs-node-body, .fs-edge-line { forced-color-adjust: auto; }
+  .fs-node-jamb, .fs-node-plate { stroke: CanvasText; }
+  .fs-node-face, .fs-node-plate { fill: Canvas; }
+  .fs-node-title, .fs-node-sub { fill: CanvasText; }
+  .fs-node:is(:focus-visible, .is-selected, .is-current) .fs-node-jamb { stroke: Highlight; stroke-width: 3; }
 }
 
 .fs-details-step {
