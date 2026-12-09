@@ -37,6 +37,12 @@ install -D -m 0644 foundation/frontend/src/core/components/Button.css "$output/l
 for asset in flow-storm.js flow-storm.css flow-storm-icons.js flow-storm.schema.json configs/synapse-operations.json configs/synapse-review.json configs/deploy-example.json vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
   install -D -m 0644 "web/pages/library/flow-storm/$asset" "$output/library/synapse/$asset"
 done
+# Version the chart page's own assets by content, so a new engine or config reaches
+# visitors at once instead of after the host's cache expires.
+for asset in flow-storm.js flow-storm.css flow-storm-icons.js vendor/elk.bundled.js configs/synapse-operations.json configs/synapse-review.json configs/deploy-example.json; do
+  v="$(sha256sum "$output/library/synapse/$asset" | cut -c1-10)"
+  sed -i "s#\"./$asset\"#\"./$asset?v=$v\"#g" "$output/library/synapse/flow.html"
+done
 python3 ops/scrub-pages.py "$output"
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"
