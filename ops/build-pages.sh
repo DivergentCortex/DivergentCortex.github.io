@@ -30,6 +30,9 @@ for asset in \
 do
   install -D -m 0644 "$asset" "$output/$asset"
 done
+install -D -m 0644 web/pages/library/synapse-flow.html "$output/library/synapse/flow.html"
+install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$output/library/synapse/flow-tokens.css"
+install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$output/library/synapse/Almendra-Regular.woff2"
 python3 ops/scrub-pages.py "$output"
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"
