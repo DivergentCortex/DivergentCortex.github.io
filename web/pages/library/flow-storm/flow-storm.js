@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.012";
+  var VERSION = "2026.12.09.013";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -1937,15 +1937,16 @@
       this.mapView.setAttribute("width", v.w.toFixed(1)); this.mapView.setAttribute("height", v.h.toFixed(1));
     }
   };
-  /* Semantic zoom. How much the chart says depends on how large it is drawn. Below tileScale
-     each named domain collapses to one summary tile. Up to detailScale its steps show by
-     title. From there the identifiers under each title and the connector labels come back. */
+  /* Semantic zoom, off unless a config asks for it. By default every zoom level, fit included,
+     draws the whole flowchart in full detail. A config that sets presentation.zoom.tiles
+     collapses each named domain to one summary tile below that scale; one that sets
+     presentation.zoom.detail hides the identifiers and connector labels below that scale. */
   FlowChart.prototype.zoomTier = function () {
     var cfg = this.config, v = this.view;
     var k = (this.viewport.clientWidth || v.w) / v.w;
-    var tiles = cfg.tileScale == null ? 0.5 : cfg.tileScale;
-    var detail = Math.min(cfg.detailScale || 0.66, cfg.minScale == null ? 0.7 : cfg.minScale);
-    return k < tiles ? "domains" : k < detail ? "steps" : "detail";
+    if (cfg.tileScale != null && k < cfg.tileScale) return "domains";
+    if (cfg.detailScale != null && k < cfg.detailScale) return "steps";
+    return "detail";
   };
   FlowChart.prototype.updateZoomTier = function () {
     var tier = this.zoomTier();

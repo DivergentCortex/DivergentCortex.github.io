@@ -885,15 +885,15 @@
         "page",
         "screen"
       ],
-      "description": "page draws the chart at reading size down the page. screen shows a big chart in one screen-sized frame, arranged to the screen's shape: it opens at reading size on its first step with a map of the whole chart, Fit shows all of it, and playback follows each step. auto, the default, picks screen when the chart would fill more than about a screen and a half."
+      "description": "page draws the chart down the page. screen shows a big chart in one screen-sized frame, arranged to the screen's shape. Both open fitted with the whole flowchart in view in full detail, and zoom, the map and playback bring steps up to reading size. auto, the default, picks screen when the chart would fill more than about a screen and a half."
     },
     "readScale": {
       "type": "number",
-      "description": "Scale at which labels read comfortably in screen view. A chart that would show smaller than this whole opens here, and playback zooms to it. Default 0.8."
+      "description": "Scale at which labels read comfortably. Playback and opening a domain tile zoom to it. Default 0.8."
     },
     "minScale": {
       "type": "number",
-      "description": "Smallest scale the chart is shown at before it pans sideways instead of shrinking. Default 0.7."
+      "description": "When set, a wide page-view chart is kept at this scale and pans sideways instead of fitting whole. Unset by default."
     },
     "arrange": {
       "enum": [
@@ -953,6 +953,16 @@
             "max": {
               "type": "number",
               "description": "Same as maxScale."
+            },
+            "tiles": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Semantic zoom: below this scale each named domain shows as one summary tile. Unset by default, so domains never collapse."
+            },
+            "detail": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Semantic zoom: from this scale the identifier lines under step titles and the connector labels show. Unset by default, so they always show."
             }
           }
         },

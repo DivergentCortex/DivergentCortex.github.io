@@ -1,5 +1,8 @@
 # Changelog
 
+### Unversioned Flow Storm 2026.12.09.013: the full flowchart at every zoom level
+- Flow Storm no longer collapses domains into summary tiles. The fitted opening view and every zoom level draw the whole flowchart in full detail, every step, identifier line and connector label, as before semantic zoom. Semantic zoom now runs only when a config sets `presentation.zoom.tiles` or `presentation.zoom.detail`, and no Library config sets either (engine synced from kizer88/mindmap)
+
 ### Unversioned Synapse Library hides scenario playback for now
 
 The scenario buttons and the play, step and restart controls are off `/library/synapse/` until every scenario follows edges that exist in the chart and has been watched end to end. The chart, its zoom and fit controls, the side panel and the Technical reference stay up.
