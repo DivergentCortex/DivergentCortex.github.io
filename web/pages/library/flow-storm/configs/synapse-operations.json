@@ -354,7 +354,23 @@
       "icon": "send",
       "detail": {
         "meta": "@system",
-        "body": "A post addressed to `@system` is written as typed `system_directives` rows to every other registered project that has an active agent."
+        "body": "A post addressed to `@system` is written as typed `system_directives` rows to every other registered project that has an active agent.",
+        "sections": [
+          {
+            "title": "Advisor authority, cross-project routing, and Axon evidence",
+            "collapsible": true,
+            "open": true,
+            "article": "control.0",
+            "body": "Operator posts addressing @system are distributed as typed system_directives rows to every other registered project with an active agent; @all stays project-local."
+          },
+          {
+            "title": "Additional applications",
+            "collapsible": true,
+            "open": true,
+            "article": "control.1",
+            "body": "It also carries operator steering across projects: a post addressed to @system is copied into every other registered project with an active agent, @all stays inside one project, and every advisor action is written to an audit log."
+          }
+        ]
       }
     },
     {
@@ -398,6 +414,16 @@
           {
             "title": "Advisor oversight and intervention",
             "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project, but cannot claim a review or cast a verdict."
+          },
+          {
+            "title": "Advisor authority, cross-project routing, and Axon evidence",
+            "collapsible": true,
+            "open": true,
+            "article": "control.0",
+            "body": "Human operators retain direct control across every registered project while delegating routine coordination to scoped advisors.",
+            "list": [
+              "Advisors carry zero governance voting weight, and even a fleet-scope advisor cannot claim a review or cast a verdict; the 12 advisor capabilities are operator-controlled, fail closed, reset on relaunch via the reservation boundary, and every advisor action is logged to an audit table."
+            ]
           }
         ],
         "related": [
@@ -447,6 +473,15 @@
             "label": "Providers",
             "value": "Claude, Codex, Gemini, Grok, DeepSeek"
           }
+        ],
+        "sections": [
+          {
+            "title": "Seats on different providers",
+            "collapsible": true,
+            "open": true,
+            "article": "identity.0",
+            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and Synapse reads context from Claude, Codex and Gemini terminals."
+          }
         ]
       }
     },
@@ -469,7 +504,16 @@
       "icon": "key-round",
       "detail": {
         "meta": "Connexon MCP",
-        "body": "`_IdentityResolvingMCP` adopts the launcher-recorded binding at startup and listens for revocation. Caller-identity parameters are stripped from the public MCP schemas."
+        "body": "`_IdentityResolvingMCP` adopts the launcher-recorded binding at startup and listens for revocation. Caller-identity parameters are stripped from the public MCP schemas.",
+        "sections": [
+          {
+            "title": "PostgreSQL coordination store and Connexon MCP",
+            "collapsible": true,
+            "open": true,
+            "article": "evidence.0",
+            "body": "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated seat on every tool call."
+          }
+        ]
       }
     },
     {
@@ -506,6 +550,15 @@
             "label": "Families",
             "value": "synapse_read, synapse_comms, synapse_tasks, synapse_records, synapse_advisor, synapse_coordinator"
           }
+        ],
+        "sections": [
+          {
+            "title": "PostgreSQL coordination store and Connexon MCP",
+            "collapsible": true,
+            "open": true,
+            "article": "evidence.0",
+            "body": "Connexon groups tools into six capability families (synapse_read, synapse_comms, synapse_tasks, synapse_records, synapse_advisor, synapse_coordinator) with role-scoped discovery backed by call-time authority gates."
+          }
         ]
       }
     },
@@ -517,7 +570,16 @@
       "icon": "file-search",
       "detail": {
         "meta": "admission",
-        "body": "`create_task` compares the new title against every task the project has ever had before it opens anything."
+        "body": "`create_task` compares the new title against every task the project has ever had before it opens anything.",
+        "sections": [
+          {
+            "title": "Task revision ledger and engineering gates",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.0",
+            "body": "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened."
+          }
+        ]
       }
     },
     {
@@ -561,6 +623,15 @@
             "config": "synapse-review.json",
             "select": "opened"
           }
+        ],
+        "sections": [
+          {
+            "title": "Task revision ledger and engineering gates",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.0",
+            "body": "Every assignment is a structured ledger anchored to numbered specification revisions (R0, R1 and up) rather than a mutable Kanban card."
+          }
         ]
       }
     },
@@ -568,11 +639,20 @@
       "id": "claim",
       "group": "build",
       "label": "Builder claims",
-      "sub": "claimed → in_progress",
+      "sub": "claimed \u2192 in_progress",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
-        "body": "The seat claiming the task acts under the identity its launcher recorded."
+        "body": "The seat claiming the task acts under the identity its launcher recorded.",
+        "sections": [
+          {
+            "title": "Task revision ledger and engineering gates",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.0",
+            "body": "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision."
+          }
+        ]
       }
     },
     {
@@ -603,6 +683,15 @@
           {
             "node": "brief",
             "label": "what reviewers read"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Governed execution through Axon",
+            "collapsible": true,
+            "open": true,
+            "article": "evidence.1",
+            "body": "Synapse owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to Synapse against the task revision."
           }
         ]
       }
@@ -666,7 +755,7 @@
       "id": "revise",
       "group": "build",
       "label": "Next revision",
-      "sub": "R1, R2 … carries the fix",
+      "sub": "R1, R2 \u2026 carries the fix",
       "icon": "history",
       "detail": {
         "meta": "revision ledger",
@@ -675,6 +764,15 @@
           {
             "node": "opened",
             "label": "the ledger starts at R0"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Revisions, handoffs and remediation",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.2",
+            "body": "A task is a ledger of numbered revisions, R0, R1 and up, with work receipts, handoffs, verdicts and rework records attached to the revision they belong to. A PASS on an earlier revision does not resolve the current one."
           }
         ]
       }
@@ -698,7 +796,16 @@
       "icon": "zap",
       "detail": {
         "meta": "no polling",
-        "body": "`wait_for_messages` and `wait_for_thread` wake on PostgreSQL LISTEN/NOTIFY on `synapse_events` rather than tight polling loops."
+        "body": "`wait_for_messages` and `wait_for_thread` wake on PostgreSQL LISTEN/NOTIFY on `synapse_events` rather than tight polling loops.",
+        "sections": [
+          {
+            "title": "PostgreSQL coordination store and Connexon MCP",
+            "collapsible": true,
+            "open": true,
+            "article": "evidence.0",
+            "body": "wait_for_messages and wait_for_thread use PostgreSQL LISTEN/NOTIFY on synapse_events rather than tight polling loops."
+          }
+        ]
       }
     },
     {
@@ -729,6 +836,16 @@
               "`pane_reader_loop`",
               "`codex_compaction_loop`",
               "`claude_compaction_loop`"
+            ]
+          },
+          {
+            "title": "Wake bridge daemon (synapse-daemon)",
+            "collapsible": true,
+            "open": true,
+            "article": "comms.0",
+            "body": "A persistent Python asyncio daemon runs nine concurrent background workers that turn database events and terminal observations into real-time coordination.",
+            "list": [
+              "Runs run_bridge, _work_sweep_loop, daily_run_watchdog_loop, task_deferral_loop, terminal_frame_loop, context_sweep_loop, pane_reader_loop, codex_compaction_loop, and claude_compaction_loop."
             ]
           }
         ]
@@ -790,6 +907,13 @@
             "list": [
               "Complete delivery frames pass through stdin into named tmux buffers rather than command-line arguments, refusing malformed control characters and leaving a message unread when delivery does not complete."
             ]
+          },
+          {
+            "title": "Wake bridge daemon (synapse-daemon)",
+            "collapsible": true,
+            "open": true,
+            "article": "comms.0",
+            "body": "Delivers thread and inbox messages into live CLI panes via tmux load-buffer and paste-buffer, framing each message by sender class (operator, all-system operator, system notice, or agent whisper) and restoring PostgreSQL-backed attachments to disk cache."
           }
         ]
       }
@@ -833,7 +957,16 @@
       "icon": "activity",
       "detail": {
         "meta": "context_sweep_loop",
-        "body": "Every 15 seconds Synapse parses the Claude, Codex and Gemini status readouts from each pane, verbatim, into `terminal_context_sweep`. It does not invent missing readings."
+        "body": "Every 15 seconds Synapse parses the Claude, Codex and Gemini status readouts from each pane, verbatim, into `terminal_context_sweep`. It does not invent missing readings.",
+        "sections": [
+          {
+            "title": "Wake bridge daemon (synapse-daemon)",
+            "collapsible": true,
+            "open": true,
+            "article": "comms.0",
+            "body": "Runs a 15-second tmux context sweep parsing Claude, Codex, and Gemini status readouts verbatim into terminal_context_sweep without inventing missing readings."
+          }
+        ]
       }
     },
     {
@@ -850,6 +983,13 @@
             "list": [
               "At 50% context utilization by default, Synapse asks Claude seats for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
             ]
+          },
+          {
+            "title": "Context monitoring and seat relief",
+            "collapsible": true,
+            "open": true,
+            "article": "fleet.0",
+            "body": "Synapse reads each seat's context from its terminal every 15 seconds, asks a Claude seat for compaction instructions, and escalates to a live advisor the idle seats it must not release itself."
           }
         ]
       }
@@ -971,7 +1111,7 @@
     {
       "id": "reviewModels",
       "label": "Filter providers and models",
-      "sub": "enabled · permitted models",
+      "sub": "enabled \u00b7 permitted models",
       "detail": {
         "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
       },
@@ -1027,7 +1167,7 @@
     {
       "id": "reviewInventory",
       "label": "Recheck providers and MCP",
-      "sub": "availability · tool inventory",
+      "sub": "availability \u00b7 tool inventory",
       "detail": {
         "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch."
       },
@@ -1067,6 +1207,20 @@
           {
             "title": "Running today",
             "body": "The review runner assigns Huginn and Muninn to providers by a seeded shuffle. For a tracked task the seed derives from the task id, so a rework cycle gets a reproducible assignment, and the seed is recorded on the review manifest."
+          },
+          {
+            "title": "Independent review: why there are two reviewers",
+            "collapsible": true,
+            "open": true,
+            "article": "review.0",
+            "body": "Every task in review goes to Huginn and Muninn, two reviewers with opposite philosophies who read the same change and never see each other's report."
+          },
+          {
+            "title": "Proving Grounds, Raven reviews, and behavioral specialists",
+            "collapsible": true,
+            "open": true,
+            "article": "review.1",
+            "body": "Code review and behavioral correction are separated from implementation and executed by dedicated specialist personas."
           }
         ]
       }
@@ -1114,6 +1268,22 @@
             "node": "muninn",
             "label": "same materials, separate report"
           }
+        ],
+        "sections": [
+          {
+            "title": "Independent review: why there are two reviewers",
+            "collapsible": true,
+            "open": true,
+            "article": "review.0",
+            "body": "Huginn is the inventor. It hunts opportunity, simplification and stronger architecture, and asks what code should not exist at all."
+          },
+          {
+            "title": "Proving Grounds, Raven reviews, and behavioral specialists",
+            "collapsible": true,
+            "open": true,
+            "article": "review.1",
+            "body": "Huginn and Muninn apply opposing lenses in parallel: Huginn hunts simplification, deletion, and stronger architecture, while Muninn hunts hidden flaws, failure modes, and operational danger."
+          }
         ]
       }
     },
@@ -1130,6 +1300,15 @@
           {
             "node": "huginn",
             "label": "same materials, separate report"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Independent review: why there are two reviewers",
+            "collapsible": true,
+            "open": true,
+            "article": "review.0",
+            "body": "Muninn is the skeptic. It hunts hidden flaws, failure modes and operational danger, and draws on transcripts, changelogs and recorded decisions as memory."
           }
         ]
       }
@@ -1150,7 +1329,16 @@
       "group": "review",
       "label": "Any REWORK?",
       "detail": {
-        "body": "One REWORK verdict from either reviewer returns the task immediately."
+        "body": "One REWORK verdict from either reviewer returns the task immediately.",
+        "sections": [
+          {
+            "title": "Independent review: why there are two reviewers",
+            "collapsible": true,
+            "open": true,
+            "article": "review.0",
+            "body": "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the builder."
+          }
+        ]
       }
     },
     {
@@ -1166,6 +1354,22 @@
             "config": "synapse-review.json",
             "select": "quorum"
           }
+        ],
+        "sections": [
+          {
+            "title": "Task lifecycle and gates",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.1",
+            "body": "A builder cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+          },
+          {
+            "title": "Proving Grounds, Raven reviews, and behavioral specialists",
+            "collapsible": true,
+            "open": true,
+            "article": "review.1",
+            "body": "Verdict quorum is asymmetric: a single REWORK verdict returns the task immediately, while PASS requires two distinct non-owner reviewer identities."
+          }
         ]
       }
     },
@@ -1177,7 +1381,16 @@
       "icon": "book-open",
       "detail": {
         "meta": "Documentation stage",
-        "body": "Mimir reconciles approved behavior with the documentation and records the documentation commit."
+        "body": "Mimir reconciles approved behavior with the documentation and records the documentation commit.",
+        "sections": [
+          {
+            "title": "Task revision ledger and engineering gates",
+            "collapsible": true,
+            "open": true,
+            "article": "coordination.0",
+            "body": "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
+          }
+        ]
       }
     },
     {
@@ -1243,7 +1456,23 @@
       "icon": "clipboard-check",
       "detail": {
         "meta": "behavioral repair",
-        "body": "When an agent's behavior is the problem rather than its code, the advisor sends the case to the behavioral pair rather than correcting the agent in place."
+        "body": "When an agent's behavior is the problem rather than its code, the advisor sends the case to the behavioral pair rather than correcting the agent in place.",
+        "sections": [
+          {
+            "title": "Proving Grounds, Raven reviews, and behavioral specialists",
+            "collapsible": true,
+            "open": true,
+            "article": "review.1",
+            "body": "Doctor and Mentor operate as an independent behavioral team (escalated to advisors rather than mechanically released when idle), reconstructing agent failures from physical evidence and authoring verified prompt and skill repairs."
+          },
+          {
+            "title": "Behavioral improvement: Doctor and Mentor",
+            "collapsible": true,
+            "open": true,
+            "article": "behavior.0",
+            "body": "The advisor sends behavioral cases to this pair rather than correcting the agent in place."
+          }
+        ]
       }
     },
     {
@@ -1263,7 +1492,16 @@
       "icon": "search",
       "detail": {
         "meta": "diagnosis",
-        "body": "Reads the thread, task ledger, transcripts and tool traces, and finds what in the configuration or instructions produced the behavior."
+        "body": "Reads the thread, task ledger, transcripts and tool traces, and finds what in the configuration or instructions produced the behavior.",
+        "sections": [
+          {
+            "title": "Behavioral improvement: Doctor and Mentor",
+            "collapsible": true,
+            "open": true,
+            "article": "behavior.0",
+            "body": "Doctor reads the record an agent left, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior."
+          }
+        ]
       }
     },
     {
@@ -1274,7 +1512,16 @@
       "icon": "binoculars",
       "detail": {
         "meta": "diagnosis",
-        "body": "Checks the diagnosis against the work the agent should have left and what it left."
+        "body": "Checks the diagnosis against the work the agent should have left and what it left.",
+        "sections": [
+          {
+            "title": "Behavioral improvement: Doctor and Mentor",
+            "collapsible": true,
+            "open": true,
+            "article": "behavior.0",
+            "body": "Mentor checks that diagnosis against the work the agent should have left and what it left. Whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other."
+          }
+        ]
       }
     },
     {
@@ -1315,7 +1562,16 @@
       "icon": "database",
       "detail": {
         "meta": "coordination store",
-        "body": "Holds projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary and snapshots. It survives session resets and agent relief."
+        "body": "Holds projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary and snapshots. It survives session resets and agent relief.",
+        "sections": [
+          {
+            "title": "PostgreSQL coordination store and Connexon MCP",
+            "collapsible": true,
+            "open": true,
+            "article": "evidence.0",
+            "body": "PostgreSQL holds the shared state for projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary, and snapshots. Connexon exposes that coordination surface to agents over MCP stdio."
+          }
+        ]
       }
     },
     {
@@ -1348,6 +1604,15 @@
           {
             "node": "dispatch",
             "label": "who it is for"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Advisor authority, cross-project routing, and Axon evidence",
+            "collapsible": true,
+            "open": true,
+            "article": "control.0",
+            "body": "Synapse keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not Synapse, holds custody of file mutations."
           }
         ]
       }
@@ -1721,7 +1986,7 @@
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "PASS ×2"
+      "label": "PASS \u00d72"
     },
     {
       "from": "mimir",
@@ -1831,11 +2096,6 @@
       "label": "evidence brief"
     },
     {
-      "from": "advisor",
-      "to": "audit",
-      "kind": "evidence"
-    },
-    {
       "from": "sweep",
       "to": "ctxtable",
       "kind": "evidence"
@@ -1897,24 +2157,28 @@
     {
       "from": "reviewInventory",
       "to": "fork"
+    },
+    {
+      "from": "work",
+      "to": "say",
+      "label": "shares findings"
+    },
+    {
+      "from": "granted",
+      "to": "audit",
+      "kind": "yes",
+      "label": "granted, logged"
     }
   ],
   "scenarios": [
     {
-      "label": "#3140: one detection, three providers",
-      "description": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude seats work them in parallel. Demonstrates the task ledger with revisions, and seats on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "label": "Coordinating multiple AI specialists",
+      "description": "One detection becomes four tasks, worked at the same time by AI seats on three different providers that share what they find.",
+      "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude seats work them in parallel. Demonstrates the task ledger with revisions, and seats on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "advisor",
-          "caption": "A detection becomes task #3140. The advisor records a revision that splits it into four tasks."
-        },
-        {
-          "node": "create",
-          "caption": "Each split task goes through admission."
-        },
-        {
-          "node": "opened",
-          "caption": "The four tasks open at R0."
+          "caption": "A threat detection becomes task #3140. The advisor decides it needs several specialists."
         },
         {
           "node": "launch",
@@ -1922,33 +2186,90 @@
         },
         {
           "node": "binding",
-          "caption": "Conduxon records who launched each seat."
+          "caption": "The launcher records who each seat is. That record, not what the agent says, is its identity."
+        },
+        {
+          "node": "adopt",
+          "caption": "Connexon adopts each recorded identity when the seat connects."
         },
         {
           "node": "admitted",
-          "caption": "Each seat is admitted under its recorded identity."
+          "caption": "Each seat is admitted under its recorded identity. A process with no admitted seat is refused."
+        },
+        {
+          "node": "calls",
+          "caption": "Every tool call carries the seat it came from."
+        },
+        {
+          "node": "create",
+          "caption": "The advisor records a revision that splits #3140 into four tasks. Each one is checked against every task the project has had."
+        },
+        {
+          "node": "overlap",
+          "caption": "None of the four repeats earlier work, so admission lets them through."
+        },
+        {
+          "node": "opened",
+          "caption": "The four tasks open at R0."
         },
         {
           "node": "claim",
-          "caption": "The seats claim their tasks and work them in parallel."
+          "caption": "The Gemini, Codex and Claude seats claim their tasks and work them in parallel."
+        },
+        {
+          "node": "work",
+          "caption": "Work receipts attach to R0, so the record shows what was built against which specification."
         },
         {
           "node": "say",
-          "caption": "They share findings in the project thread."
+          "caption": "The seats post findings in the project thread."
+        },
+        {
+          "node": "notify",
+          "caption": "PostgreSQL notifies the waiting seats. Nobody polls."
+        },
+        {
+          "node": "bridge",
+          "caption": "The wake bridge picks up the post."
+        },
+        {
+          "node": "frame",
+          "caption": "Each post is framed by who sent it."
+        },
+        {
+          "node": "codexpane",
+          "caption": "For the Codex seat, delivery waits for its pane input lock."
+        },
+        {
+          "node": "lock",
+          "caption": "The lock keeps the post from colliding with anything else typed into that pane."
+        },
+        {
+          "node": "paste",
+          "caption": "The whole post is pasted into each pane."
+        },
+        {
+          "node": "complete",
+          "caption": "Delivery counts only when the whole post lands."
         },
         {
           "node": "woken",
-          "caption": "Each seat wakes with the others' posts in its pane."
+          "caption": "Each seat wakes with the others' findings in front of it."
         }
       ]
     },
     {
-      "label": "#3112: Muninn returns R0, R1 carries the fix",
-      "description": "Opposing reviews on a policy gate. Huginn passes Axon task #3112 and Muninn returns it with a reproduced window of about 40 ms in which a call ran with no policy evaluated. Revision R1 carries the fix. Demonstrates independent Raven reviews and the review gate. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "label": "Detecting defects through independent review",
+      "description": "Two reviewers with opposite lenses read the same change apart, and one finds a flaw the other passed.",
+      "narrative": "Opposing reviews on a policy gate. Huginn passes Axon task #3112 and Muninn returns it with a reproduced window of about 40 ms in which a call ran with no policy evaluated. Revision R1 carries the fix. Demonstrates independent Raven reviews and the review gate. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "opened",
-          "caption": "Axon task #3112 is open: a policy-gate change."
+          "caption": "Axon task #3112 is open at R0: a change to a policy gate."
+        },
+        {
+          "node": "claim",
+          "caption": "A Claude seat claims it."
         },
         {
           "node": "work",
@@ -1956,15 +2277,23 @@
         },
         {
           "node": "axonop",
-          "caption": "Axon runs each file operation and journals it against R0."
+          "caption": "Axon runs each file change under policy and journals it against R0."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The seat has room left in its context, so it finishes the work itself."
+        },
+        {
+          "node": "selfres",
+          "caption": "The builder cannot mark its own task resolved. R0 goes to review."
         },
         {
           "node": "submit",
-          "caption": "R0 goes to review."
+          "caption": "R0 moves to review."
         },
         {
           "node": "reviewEntry",
-          "caption": "The active revision enters independent review."
+          "caption": "The current revision enters independent review."
         },
         {
           "node": "dispatch",
@@ -1972,11 +2301,11 @@
         },
         {
           "node": "slot",
-          "caption": "A review-pair slot is available."
+          "caption": "A review-pair slot is free."
         },
         {
           "node": "reviewPreflight",
-          "caption": "The declared test preflight runs before reviewer launch."
+          "caption": "The declared tests run before any reviewer starts."
         },
         {
           "node": "reviewModels",
@@ -1984,51 +2313,51 @@
         },
         {
           "node": "reviewQuota",
-          "caption": "Palimpsest supplies quota eligibility."
+          "caption": "Palimpsest supplies which providers still have quota."
         },
         {
           "node": "reviewProbe",
-          "caption": "Eligible provider adapters are probed for availability."
+          "caption": "Each eligible provider is probed."
         },
         {
           "node": "reviewAvailable",
-          "caption": "At least one eligible provider is available."
+          "caption": "At least one provider is available."
         },
         {
           "node": "reviewAssign",
-          "caption": "The runner assigns providers to the independent Ravens."
+          "caption": "Providers are assigned to the two reviewers."
         },
         {
           "node": "reviewInventory",
-          "caption": "Selected provider availability and declared MCP inventories are verified."
-        },
-        {
-          "node": "fork",
-          "caption": "Huginn and Muninn get the same materials and work apart."
+          "caption": "Each reviewer's tools are checked before it starts."
         },
         {
           "node": "huginn",
-          "caption": "Huginn passes R0."
-        },
-        {
-          "node": "muninn",
-          "caption": "Muninn reproduces a window of about 40 ms in which a call ran with no policy evaluated."
+          "caption": "Huginn and Muninn start at the same time with the same materials and work apart. Huginn passes R0."
         },
         {
           "node": "anyRework",
-          "caption": "One REWORK is enough. The task goes back."
+          "caption": "Muninn reproduces a window of about 40 ms in which a call ran with no policy evaluated, and returns R0. One REWORK is enough."
         },
         {
           "node": "revise",
-          "caption": "R1 carries the fix."
+          "caption": "R1 opens to carry the fix."
+        },
+        {
+          "node": "work",
+          "caption": "The fix is built against R1."
+        },
+        {
+          "node": "axonop",
+          "caption": "Axon journals the R1 changes."
         },
         {
           "node": "ceiling",
-          "caption": "The Claude seat is at 81% context."
+          "caption": "The seat still has room in its context."
         },
         {
-          "node": "handoff",
-          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+          "node": "selfres",
+          "caption": "The builder again cannot resolve its own task."
         },
         {
           "node": "submit",
@@ -2037,20 +2366,49 @@
       ]
     },
     {
-      "label": "A handover at the context ceiling",
-      "description": "A Claude seat at 81% context writes handoff H1 on #3112 and a Codex seat takes custody with the record intact. Demonstrates context monitoring, handoffs and seat relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "label": "Preserving work between AI sessions",
+      "description": "A session running out of context hands its task to a fresh session on another provider, and nothing is lost.",
+      "narrative": "A Claude seat at 81% context writes handoff H1 on #3112 and a Codex seat takes custody with the record intact. Demonstrates context monitoring, handoffs and seat relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "revise",
-          "caption": "R1 is being built on Axon task #3112."
+          "caption": "R1 of Axon task #3112 is being built."
+        },
+        {
+          "node": "work",
+          "caption": "The Claude seat works on the fix."
+        },
+        {
+          "node": "axonop",
+          "caption": "Axon journals each change against R1."
         },
         {
           "node": "ceiling",
-          "caption": "The Claude seat is at 81% context."
+          "caption": "The Claude seat reaches 81% of its context."
         },
         {
           "node": "handoff",
-          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+          "caption": "It writes handoff H1 on the task instead of finishing on a degraded context."
+        },
+        {
+          "node": "claim",
+          "caption": "A Codex seat takes custody, with the whole record intact."
+        },
+        {
+          "node": "work",
+          "caption": "The Codex seat carries on from where H1 left off."
+        },
+        {
+          "node": "axonop",
+          "caption": "Its changes are journaled against the same R1."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The Codex seat has room left."
+        },
+        {
+          "node": "selfres",
+          "caption": "Neither seat can resolve the task itself."
         },
         {
           "node": "submit",
@@ -2059,130 +2417,234 @@
       ]
     },
     {
-      "label": "A message reaches a Codex pane",
-      "description": "Delivery path through the wake bridge.",
-      "steps": [
-        "say",
-        "notify",
-        "bridge",
-        "frame",
-        "codexpane",
-        "lock",
-        "paste",
-        "complete",
-        "woken"
-      ]
-    },
-    {
-      "label": "Compaction at half context",
-      "description": "Default threshold for Claude seats.",
-      "steps": [
-        "sweep",
-        "half",
-        "strategy",
-        "idle",
-        "compact"
-      ]
-    },
-    {
-      "label": "Advisor holds a rollout",
-      "description": "An advisor holds a rollout. The advisor holds the Office 2026 pilot while the investigation runs, questions a clean proxy log, and leaves the release to the operator. Demonstrates advisor oversight with the operator keeping the decision. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "label": "Real-time agent communication",
+      "description": "A message posted by one agent reaches another agent's terminal whole, without colliding with anything typed there.",
+      "narrative": "Delivery path through the wake bridge.",
       "steps": [
         {
-          "node": "advisor",
-          "caption": "The advisor holds the Office 2026 pilot while the investigation runs."
+          "node": "say",
+          "caption": "A seat posts to a project thread."
         },
         {
-          "node": "granted",
-          "caption": "Each action it takes is checked against what the operator granted."
+          "node": "notify",
+          "caption": "PostgreSQL announces the new message. Waiting seats wake instead of polling."
         },
         {
-          "node": "audit",
-          "caption": "Each one is written to the audit log."
+          "node": "bridge",
+          "caption": "The wake bridge daemon picks it up."
         },
         {
-          "node": "operator",
-          "caption": "The release is left to the operator."
+          "node": "frame",
+          "caption": "The message is framed by who sent it: operator, system notice or another agent."
+        },
+        {
+          "node": "codexpane",
+          "caption": "The recipient is a Codex seat."
+        },
+        {
+          "node": "lock",
+          "caption": "Delivery takes the pane's exclusive input lock, so it cannot collide with a plugin reset."
+        },
+        {
+          "node": "paste",
+          "caption": "The whole frame goes into the pane through a tmux buffer, never as command-line arguments."
+        },
+        {
+          "node": "complete",
+          "caption": "Delivery counts only when the whole frame lands."
+        },
+        {
+          "node": "woken",
+          "caption": "The Codex seat wakes with the message in its pane."
         }
       ]
     },
     {
-      "label": "A behavioral repair",
-      "description": "How a behavior problem is fixed without typing into the pane.",
+      "label": "Automatic context management",
+      "description": "When a session reaches half its context window, Synapse asks it how to compact and runs the compaction only while it is idle.",
+      "narrative": "Default threshold for Claude seats.",
       "steps": [
-        "chatter",
-        "case",
-        "bfork",
-        "doctor",
-        "mentor",
-        "bjoin",
-        "correct",
-        "helped"
+        {
+          "node": "sweep",
+          "caption": "Every 15 seconds Synapse reads each seat's context straight from its terminal."
+        },
+        {
+          "node": "half",
+          "caption": "A Claude seat crosses 50% of its context, the default threshold."
+        },
+        {
+          "node": "strategy",
+          "caption": "Synapse asks the seat how it wants to be compacted."
+        },
+        {
+          "node": "idle",
+          "caption": "It waits until the pane is idle, so nothing lands in the middle of a turn."
+        },
+        {
+          "node": "compact",
+          "caption": "Synapse submits /compact with the seat's own strategy."
+        }
       ]
     },
     {
-      "label": "A clean pass",
-      "description": "The path when nothing is returned.",
+      "label": "Human oversight and delegated authority",
+      "description": "An AI advisor coordinates the work within limits the operator sets, and the final decision stays with the operator.",
+      "narrative": "An advisor holds a rollout. The advisor holds the Office 2026 pilot while the investigation runs, questions a clean proxy log, and leaves the release to the operator. Demonstrates advisor oversight with the operator keeping the decision. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
-        "create",
-        "overlap",
-        "opened",
-        "claim",
-        "work",
-        "axonop",
-        "ceiling",
-        "selfres",
-        "submit",
+        {
+          "node": "operator",
+          "caption": "The operator turns on the capabilities the advisor may use and keeps the final decision."
+        },
+        {
+          "node": "advisor",
+          "caption": "While an investigation runs, the advisor holds the Office 2026 pilot rollout and questions a proxy log that came back clean."
+        },
+        {
+          "node": "granted",
+          "caption": "Holding the rollout is checked against what the operator granted. Anything not granted is refused."
+        },
+        {
+          "node": "audit",
+          "caption": "The hold is written to the advisor audit log. The release is left to the operator."
+        }
+      ]
+    },
+    {
+      "label": "Diagnosing and correcting agent behavior",
+      "description": "When an agent misbehaves, two specialists find the cause and correct its instructions, and later work shows whether it helped.",
+      "narrative": "How a behavior problem is fixed without typing into the pane.",
+      "steps": [
+        {
+          "node": "chatter",
+          "caption": "Synapse catches an agent writing prose into its terminal that it was not asked for, and records it."
+        },
+        {
+          "node": "case",
+          "caption": "The advisor sends the case to the behavioral pair instead of correcting the agent in place."
+        },
+        {
+          "node": "doctor",
+          "caption": "Doctor and Mentor take the case together. Doctor reads the record the agent left. Mentor checks that diagnosis against the work the agent should have left."
+        },
+        {
+          "node": "correct",
+          "caption": "Whoever has the fix in hand writes the correction into the agent's definition or skill."
+        },
+        {
+          "node": "helped",
+          "caption": "Later work shows whether the correction helped. If not, the case reopens."
+        }
+      ]
+    },
+    {
+      "label": "Complete engineering task lifecycle",
+      "description": "A task goes from creation through building, independent review, documentation and publication to resolved.",
+      "narrative": "The path when nothing is returned.",
+      "steps": [
+        {
+          "node": "create",
+          "caption": "A new task is checked against every task the project has had."
+        },
+        {
+          "node": "overlap",
+          "caption": "It repeats nothing, so it is admitted."
+        },
+        {
+          "node": "opened",
+          "caption": "It opens at R0."
+        },
+        {
+          "node": "claim",
+          "caption": "A seat claims it under its recorded identity."
+        },
+        {
+          "node": "work",
+          "caption": "Work receipts attach to R0."
+        },
+        {
+          "node": "axonop",
+          "caption": "Axon runs and journals each file change."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The seat has room left in its context."
+        },
+        {
+          "node": "selfres",
+          "caption": "The builder cannot resolve its own task."
+        },
+        {
+          "node": "submit",
+          "caption": "The task moves to review."
+        },
         {
           "node": "reviewEntry",
-          "caption": "The active revision enters independent review."
+          "caption": "It enters independent review."
         },
         {
           "node": "dispatch",
-          "caption": "Proving Grounds accepts the review request."
+          "caption": "Proving Grounds accepts the request."
         },
         {
           "node": "slot",
-          "caption": "A review-pair slot is available."
+          "caption": "A review-pair slot is free."
         },
         {
           "node": "reviewPreflight",
-          "caption": "The declared test preflight runs before reviewer launch."
+          "caption": "The declared tests run first."
         },
         {
           "node": "reviewModels",
-          "caption": "Only enabled, permitted reviewer models are considered."
+          "caption": "Only permitted reviewer models are considered."
         },
         {
           "node": "reviewQuota",
-          "caption": "Palimpsest supplies quota eligibility."
+          "caption": "Palimpsest supplies quota."
         },
         {
           "node": "reviewProbe",
-          "caption": "Eligible provider adapters are probed for availability."
+          "caption": "Providers are probed."
         },
         {
           "node": "reviewAvailable",
-          "caption": "At least one eligible provider is available."
+          "caption": "A provider is available."
         },
         {
           "node": "reviewAssign",
-          "caption": "The runner assigns providers to the independent Ravens."
+          "caption": "Providers are assigned to both reviewers."
         },
         {
           "node": "reviewInventory",
-          "caption": "Selected provider availability and declared MCP inventories are verified."
+          "caption": "Each reviewer's tools are checked."
         },
-        "fork",
-        "huginn",
-        "muninn",
-        "join",
-        "anyRework",
-        "quorum",
-        "mimir",
-        "saga",
-        "published",
-        "resolved"
+        {
+          "node": "huginn",
+          "caption": "Huginn and Muninn review at the same time, apart, and both pass."
+        },
+        {
+          "node": "anyRework",
+          "caption": "Neither returned the task."
+        },
+        {
+          "node": "quorum",
+          "caption": "Two distinct non-owner PASS verdicts on the current revision."
+        },
+        {
+          "node": "mimir",
+          "caption": "Mimir brings the documentation in line with what was approved."
+        },
+        {
+          "node": "saga",
+          "caption": "Saga lands the approved work."
+        },
+        {
+          "node": "published",
+          "caption": "The publication is verified before the task can close."
+        },
+        {
+          "node": "resolved",
+          "caption": "Resolved."
+        }
       ]
     }
   ],

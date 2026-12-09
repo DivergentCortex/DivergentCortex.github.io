@@ -148,7 +148,7 @@
       "id": "claim",
       "group": "build",
       "label": "Builder claims",
-      "sub": "claimed → in_progress",
+      "sub": "claimed \u2192 in_progress",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
@@ -202,7 +202,7 @@
       "id": "revise",
       "group": "build",
       "label": "Next revision",
-      "sub": "R1, R2 … carries the fix",
+      "sub": "R1, R2 \u2026 carries the fix",
       "icon": "history",
       "detail": {
         "meta": "rework",
@@ -231,7 +231,7 @@
     {
       "id": "reviewModels",
       "label": "Filter providers and models",
-      "sub": "enabled · permitted models",
+      "sub": "enabled \u00b7 permitted models",
       "detail": {
         "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
       },
@@ -287,7 +287,7 @@
     {
       "id": "reviewInventory",
       "label": "Recheck providers and MCP",
-      "sub": "availability · tool inventory",
+      "sub": "availability \u00b7 tool inventory",
       "detail": {
         "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch."
       },
@@ -606,7 +606,7 @@
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "PASS ×2"
+      "label": "PASS \u00d72"
     },
     {
       "from": "mimir",
@@ -694,7 +694,7 @@
   ],
   "scenarios": [
     {
-      "label": "#3112: Muninn returns R0, R1 carries the fix",
+      "label": "Detecting defects through independent review",
       "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
@@ -702,8 +702,16 @@
           "caption": "Axon task #3112 is open: a policy-gate change."
         },
         {
+          "node": "claim",
+          "caption": "A Claude seat claims it."
+        },
+        {
           "node": "work",
           "caption": "R0 is built and its receipts attach to R0."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The seat has room left in its context."
         },
         {
           "node": "submit",
@@ -750,32 +758,36 @@
           "caption": "Selected provider availability and declared MCP inventories are verified."
         },
         {
-          "node": "fork",
-          "caption": "Huginn and Muninn get the same materials and work apart."
-        },
-        {
           "node": "huginn",
-          "caption": "Huginn passes R0: hot path, durability and back-pressure verified."
-        },
-        {
-          "node": "muninn",
-          "caption": "Muninn reproduces a window of about 40 ms during policy reload in which a call ran with no policy evaluated."
+          "caption": "Huginn and Muninn start at the same time with the same materials and work apart. Huginn passes R0."
         },
         {
           "node": "anyRework",
-          "caption": "One REWORK is enough. The task goes back."
+          "caption": "Muninn reproduces a window of about 40 ms in which a call ran with no policy evaluated, and returns R0. One REWORK is enough."
         },
         {
           "node": "revise",
           "caption": "R1 carries the fix and closes two related fail-open paths."
         },
         {
+          "node": "work",
+          "caption": "The fix is built against R1."
+        },
+        {
           "node": "ceiling",
-          "caption": "The Claude seat crosses 80% context at 06:38."
+          "caption": "The Claude seat is at 81% context."
         },
         {
           "node": "handoff",
           "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+        },
+        {
+          "node": "work",
+          "caption": "The Codex seat finishes R1."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The Codex seat has room left."
         },
         {
           "node": "submit",
@@ -784,7 +796,7 @@
       ]
     },
     {
-      "label": "A clean pass",
+      "label": "Complete engineering task lifecycle",
       "description": "The path when nothing is returned.",
       "steps": [
         "request",
@@ -835,10 +847,10 @@
           "node": "reviewInventory",
           "caption": "Selected provider availability and declared MCP inventories are verified."
         },
-        "fork",
-        "huginn",
-        "muninn",
-        "join",
+        {
+          "node": "huginn",
+          "caption": "Huginn and Muninn review at the same time, apart, and both pass."
+        },
         "anyRework",
         "quorum",
         "mimir",

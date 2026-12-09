@@ -32,7 +32,8 @@ export function referenceHtml(config, { markdown, headingLevel = 2, idPrefix = '
     }
     if (c.code) out += `<pre><code>${escape(Array.isArray(c.code) ? c.code.join('\n') : c.code)}</code></pre>`
     for (const m of c.media ?? []) if ((m.type ?? 'image') === 'image') out += `<figure><img src="${escape(m.src)}" alt="${escape(m.alt ?? '')}" loading="lazy">${m.caption ? `<figcaption>${escape(m.caption)}</figcaption>` : ''}</figure>`
-    for (const sec of c.sections ?? []) out += `<section>${sec.title ? h(level, sec.title) : ''}${content(sec, level + 1)}</section>`
+    // A node section copied from its domain's article text is already rendered with the domain.
+    for (const sec of (c.sections ?? []).filter(sec => !sec.article)) out += `<section>${sec.title ? h(level, sec.title) : ''}${content(sec, level + 1)}</section>`
     if (c.related?.length) out += `<p>See also: ${c.related.map(r => typeof r === 'string' ? nodeLink(r) : nodeLink(r.node) + (r.label ? ` (${escape(r.label)})` : '')).join(', ')}.</p>`
     if (c.links?.length) out += `<ul>${c.links.map(l => `<li><a href="${escape(l.href)}">${escape(l.label ?? l.href)}</a></li>`).join('')}</ul>`
     return out
@@ -63,7 +64,7 @@ export function referenceHtml(config, { markdown, headingLevel = 2, idPrefix = '
   if (config.scenarios?.length) {
     html += `<section>${h(0, 'Scenarios')}`
     for (const s of config.scenarios) {
-      html += `<section>${h(1, s.label)}${s.description ? `<p>${escape(s.description)}</p>` : ''}<ol>${s.steps.map(step => {
+      html += `<section>${h(1, s.label)}${s.description ? `<p>${escape(s.description)}</p>` : ''}${s.narrative ? `<p>${escape(s.narrative)}</p>` : ''}<ol>${s.steps.map(step => {
         const id = typeof step === 'string' ? step : step.node
         const caption = typeof step === 'string' ? '' : step.caption ?? ''
         return `<li>${nodeLink(id)}${caption ? ': ' + escape(caption) : ''}</li>`

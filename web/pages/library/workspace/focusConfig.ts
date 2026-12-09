@@ -29,11 +29,21 @@ export function focusConfig<T extends object>(config: T, domains?: readonly stri
   // Related steps outside the workflow stay in the full map; here they would point at nothing.
   const nodes = kept.map(node => node.detail?.related ? { ...node, detail: { ...node.detail, related: node.detail.related.filter(inside) } } : node)
   const edges = (source.edges ?? []).filter(edge => ids.has(edge.from) && ids.has(edge.to))
-  const scenarios = (source.scenarios ?? []).map(s => ({ ...s, steps: s.steps.filter(inside) })).filter(s => s.steps.length >= MIN_STEPS)
+  // Dropping steps from the middle of a scenario would make it jump between unconnected
+  // steps, so a focused workflow keeps only the longest unbroken run inside it.
+  const scenarios = (source.scenarios ?? []).map(s => ({ ...s, steps: longestRun(s.steps, inside) })).filter(s => s.steps.length >= MIN_STEPS)
   const chosen = [select, source.select].find(id => id && ids.has(id)) ?? nodes[0]?.id
   return {
     ...config,
     domains: Object.fromEntries(Object.entries(source.domains ?? {}).filter(([id]) => keep.has(id))),
     groups, nodes, edges, scenarios, select: chosen,
   } as T
+}
+
+function longestRun<S>(steps: readonly S[], inside: (step: S) => boolean): S[] {
+  let best: S[] = [], run: S[] = []
+  for (const step of steps) {
+    if (inside(step)) { run.push(step); if (run.length > best.length) best = run } else run = []
+  }
+  return [...best]
 }

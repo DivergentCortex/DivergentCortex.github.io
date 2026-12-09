@@ -37,7 +37,7 @@
       "label": "git push main",
       "icon": "git-commit-horizontal",
       "detail": {
-        "meta": "trigger · 0s",
+        "meta": "trigger \u00b7 0s",
         "body": "A push or merge to `main` fires the `deploy` workflow. Pushes to other branches stop after CI and never reach the image build.",
         "code": "on:\n  push:\n    branches: [main]"
       }
@@ -45,11 +45,11 @@
     {
       "id": "ci",
       "group": "ci",
-      "label": "CI · lint + typecheck",
-      "sub": "~2 min · ci.yml",
+      "label": "CI \u00b7 lint + typecheck",
+      "sub": "~2 min \u00b7 ci.yml",
       "icon": "list-checks",
       "detail": {
-        "meta": "github actions · ~2 min",
+        "meta": "github actions \u00b7 ~2 min",
         "body": "Runs ESLint and `tsc --noEmit` in parallel. This is the only job that also runs on pull-request branches, so it stays fast on purpose.",
         "code": "jobs:\n  lint:\n    run: pnpm lint && pnpm typecheck"
       }
@@ -58,10 +58,10 @@
       "id": "test",
       "group": "ci",
       "label": "Unit + integration tests",
-      "sub": "~6 min · 3 shards",
+      "sub": "~6 min \u00b7 3 shards",
       "icon": "test-tube",
       "detail": {
-        "meta": "github actions · ~6 min · 3 shards",
+        "meta": "github actions \u00b7 ~6 min \u00b7 3 shards",
         "body": "Vitest unit suite plus the API integration tests against an ephemeral Postgres. Sharded three ways; the slowest shard gates the pipeline.",
         "code": "strategy:\n  matrix:\n    shard: [1, 2, 3]\nrun: pnpm test --shard ${{ matrix.shard }}/3"
       }
@@ -87,7 +87,7 @@
       "icon": "bell",
       "tone": "critical",
       "detail": {
-        "meta": "side-effect · ~5s",
+        "meta": "side-effect \u00b7 ~5s",
         "body": "The `notify` job posts the failing shard's summary to Slack and sets the commit status to `failure`. Pipeline ends.",
         "code": "uses: slackapi/slack-github-action@v1\nwith:\n  channel: '#deploys'"
       }
@@ -99,7 +99,7 @@
       "sub": "ghcr.io/acme/web",
       "icon": "package",
       "detail": {
-        "meta": "github actions · ~4 min",
+        "meta": "github actions \u00b7 ~4 min",
         "body": "Docker buildx with layer caching. Tags the image with the short SHA and pushes to GHCR. This is the first step that produces an artifact.",
         "code": "tags: ghcr.io/acme/web:${{ github.sha }}"
       }
@@ -111,7 +111,7 @@
       "sub": "10 min soak",
       "icon": "activity",
       "detail": {
-        "meta": "argo rollouts · 10 min soak",
+        "meta": "argo rollouts \u00b7 10 min soak",
         "body": "Argo shifts 5% of traffic to the new ReplicaSet and watches the error-rate and p95 SLOs for ten minutes before deciding.",
         "code": "steps:\n  - setWeight: 5\n  - pause: { duration: 10m }\n  - analysis: slo-check"
       }
@@ -123,7 +123,7 @@
       "label": "SLO ok?",
       "tone": "sodium",
       "detail": {
-        "meta": "decision · analysis template",
+        "meta": "decision \u00b7 analysis template",
         "body": "The `slo-check` analysis compares error rate and p95 against the previous revision. Either metric breaching for two consecutive intervals fails the gate.",
         "code": "successCondition: result.error_rate < 0.5\n               && result.p95_ms < 800",
         "title": "Canary healthy?"
@@ -132,11 +132,11 @@
     {
       "id": "promote",
       "group": "release",
-      "label": "Promote 25 → 50 → 100%",
+      "label": "Promote 25 \u2192 50 \u2192 100%",
       "sub": "~8 min",
       "icon": "route",
       "detail": {
-        "meta": "argo rollouts · ~8 min",
+        "meta": "argo rollouts \u00b7 ~8 min",
         "body": "Three more weight steps with a short pause between each. The same analysis runs at every step, so a late regression still aborts.",
         "code": "- setWeight: 25\n- pause: { duration: 2m }\n- setWeight: 50\n- pause: { duration: 2m }\n- setWeight: 100"
       }
@@ -149,7 +149,7 @@
       "icon": "rotate-ccw",
       "tone": "critical",
       "detail": {
-        "meta": "argo rollouts · ~30s",
+        "meta": "argo rollouts \u00b7 ~30s",
         "body": "On a failed analysis Argo flips traffic back to the stable ReplicaSet and marks the rollout `Degraded`. A page goes to the on-call.",
         "code": "abort:\n  scaleDownDelaySeconds: 30"
       }
@@ -158,10 +158,10 @@
       "id": "smoke",
       "group": "release",
       "label": "Smoke tests in prod",
-      "sub": "playwright · 90s",
+      "sub": "playwright \u00b7 90s",
       "icon": "globe",
       "detail": {
-        "meta": "github actions · ~90s",
+        "meta": "github actions \u00b7 ~90s",
         "body": "A tiny Playwright suite hits the public URL: load the homepage, sign in with a synthetic account, create and delete one record.",
         "code": "run: pnpm playwright test smoke/\nenv:\n  BASE_URL: https://acme.app"
       }
@@ -173,9 +173,9 @@
       "label": "Deploy complete",
       "icon": "circle-check",
       "detail": {
-        "meta": "terminal · ~30 min total",
+        "meta": "terminal \u00b7 ~30 min total",
         "body": "Commit status flips to `success`, the rollout is marked `Healthy`, and the SHA is recorded as the new stable revision.",
-        "code": "✓ web@a1b9e3f live on prod"
+        "code": "\u2713 web@a1b9e3f live on prod"
       }
     }
   ],
@@ -289,6 +289,9 @@
           "node": "push",
           "caption": "A merge to `main` starts the deploy workflow."
         },
+        "ci",
+        "test",
+        "gate-tests",
         {
           "node": "build",
           "caption": "CI and tests pass, and the image is built."

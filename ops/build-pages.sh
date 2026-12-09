@@ -3,6 +3,7 @@
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$root"
+node ops/check-flow-scenarios.mjs
 output="$root/.runtime/pages-site"
 mkdir -p "$root/.runtime"
 [[ ! -L "$root/.runtime" && ! -L "$output" ]]

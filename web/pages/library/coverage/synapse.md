@@ -33,10 +33,10 @@ Where each part of the Synapse article (library.json at `245887c7`) lives in `we
 | Capabilities | Advisor oversight and intervention | step `advisor` (Advisor acts) |
 | Capabilities | Context monitoring and seat relief | domain `fleet` (Fleet hygiene) |
 | Capabilities | Governed execution through Axon | domain `evidence` (Records) |
-| Practical scenarios | Threat investigation across three providers | scenario "#3140: one detection, three providers" |
-| Practical scenarios | Opposing reviews on a policy gate | scenario "#3112: Muninn returns R0, R1 carries the fix" |
-| Practical scenarios | A handover at the context ceiling | scenario "A handover at the context ceiling" |
-| Practical scenarios | An advisor holds a rollout | scenario "Advisor holds a rollout" |
+| Practical scenarios | Threat investigation across three providers | scenario "Coordinating multiple AI specialists" (narrative) |
+| Practical scenarios | Opposing reviews on a policy gate | scenario "Detecting defects through independent review" (narrative) |
+| Practical scenarios | A handover at the context ceiling | scenario "Preserving work between AI sessions" (narrative) |
+| Practical scenarios | An advisor holds a rollout | scenario "Human oversight and delegated authority" (narrative) |
 | Demonstration features | Guided walkthrough | overview |
 | Demonstration features | Plexus and live replay clock | domain `comms` (Messaging) |
 | Demonstration features | Task ledgers and Raven verdicts | domain `coordination` (Task lifecycle) |
@@ -46,3 +46,41 @@ Where each part of the Synapse article (library.json at `245887c7`) lives in `we
 
 Legends: drawn by Flow Storm from the config `legend` labels inside the chart.
 Authorship: the page footer credits Curtis Leggett.
+
+## Article text shown on the steps it explains
+
+The architecture and capability text stays in its domain (`domains.<id>.detail.sections`). Each paragraph or bullet is also copied word for word onto the step it explains, as a node section marked `"article": "<domain>.<section index>"`, so the side panel shows it when that step is selected. The technical reference skips marked sections, because it already prints the domain text.
+
+| Article section | Domain section | Shown on |
+| --- | --- | --- |
+| Advisor authority, cross-project routing, and Axon evidence | `control.0` | step `directive` (system_directives rows) |
+| Additional applications | `control.1` | step `directive` (system_directives rows) |
+| Advisor authority, cross-project routing, and Axon evidence | `control.0` | step `advisor` (Advisor acts) |
+| Seats on different providers | `identity.0` | step `launch` (Launch a seat) |
+| PostgreSQL coordination store and Connexon MCP | `evidence.0` | step `adopt` (Connexon adopts it) |
+| PostgreSQL coordination store and Connexon MCP | `evidence.0` | step `calls` (Every tool call) |
+| Task revision ledger and engineering gates | `coordination.0` | step `create` (create_task) |
+| Task revision ledger and engineering gates | `coordination.0` | step `opened` (Task opened at R0) |
+| Task revision ledger and engineering gates | `coordination.0` | step `claim` (Builder claims) |
+| Governed execution through Axon | `evidence.1` | step `axonop` (Axon runs the change) |
+| Revisions, handoffs and remediation | `coordination.2` | step `revise` (Next revision) |
+| PostgreSQL coordination store and Connexon MCP | `evidence.0` | step `notify` (NOTIFY synapse_events) |
+| Wake bridge daemon (synapse-daemon) | `comms.0` | step `bridge` (Wake bridge) |
+| Wake bridge daemon (synapse-daemon) | `comms.0` | step `paste` (Paste into the pane) |
+| Wake bridge daemon (synapse-daemon) | `comms.0` | step `sweep` (Context sweep) |
+| Context monitoring and seat relief | `fleet.0` | step `half` (At 50% context?) |
+| Independent review: why there are two reviewers | `review.0` | step `dispatch` (Proving Grounds dispatch) |
+| Proving Grounds, Raven reviews, and behavioral specialists | `review.1` | step `dispatch` (Proving Grounds dispatch) |
+| Independent review: why there are two reviewers | `review.0` | step `huginn` (Huginn) |
+| Proving Grounds, Raven reviews, and behavioral specialists | `review.1` | step `huginn` (Huginn) |
+| Independent review: why there are two reviewers | `review.0` | step `muninn` (Muninn) |
+| Independent review: why there are two reviewers | `review.0` | step `anyRework` (Any REWORK?) |
+| Task lifecycle and gates | `coordination.1` | step `quorum` (Two non-owner PASS?) |
+| Proving Grounds, Raven reviews, and behavioral specialists | `review.1` | step `quorum` (Two non-owner PASS?) |
+| Task revision ledger and engineering gates | `coordination.0` | step `mimir` (Mimir: documentation) |
+| Proving Grounds, Raven reviews, and behavioral specialists | `review.1` | step `case` (Behavioral case) |
+| Behavioral improvement: Doctor and Mentor | `behavior.0` | step `case` (Behavioral case) |
+| Behavioral improvement: Doctor and Mentor | `behavior.0` | step `doctor` (Doctor) |
+| Behavioral improvement: Doctor and Mentor | `behavior.0` | step `mentor` (Mentor) |
+| PostgreSQL coordination store and Connexon MCP | `evidence.0` | step `store` (PostgreSQL store) |
+| Advisor authority, cross-project routing, and Axon evidence | `control.0` | step `brief` (Evidence brief) |
