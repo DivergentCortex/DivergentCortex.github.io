@@ -25,6 +25,11 @@ const ENGINE_CONTROLS = { scenarios: false, playback: false } as const
    to end; ?scenarios shows it for that review. */
 const SCENARIOS_READY = false
 const showScenarios = () => SCENARIOS_READY || new URLSearchParams(window.location.search).has('scenarios')
+/** `?scenario=N` opens on that scenario (counted from 1), so a link can point at one. */
+const startScenario = (count: number) => {
+  const n = Number(new URLSearchParams(window.location.search).get('scenario')) - 1
+  return Number.isInteger(n) && n >= 0 && n < count ? n : 0
+}
 
 type Scenario = { label: string; description?: string; narrative?: string; steps: readonly unknown[] }
 type Driven = FlowStormChart & {
@@ -83,7 +88,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
   const intro = workflow.domains?.length ? panel?.domains?.[workflow.domains[0]]?.detail?.body : undefined
   const scenarios = ((focused as { scenarios?: Scenario[] } | undefined)?.scenarios ?? [])
   const chart = useRef<Driven | undefined>(undefined)
-  const [scenario, setScenario] = useState(0)
+  const [scenario, setScenario] = useState(() => startScenario(scenarios.length))
   const [play, setPlay] = useState({ step: -1, playing: false })
   const [scenariosShown] = useState(showScenarios)
 
@@ -96,7 +101,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
     const timer = window.setInterval(sync, 400)
     return () => window.clearInterval(timer)
   }, [play.playing, sync])
-  useEffect(() => { setScenario(0); setPlay({ step: -1, playing: false }) }, [focused])
+  useEffect(() => { setScenario(startScenario(scenarios.length)); setPlay({ step: -1, playing: false }) }, [focused, scenarios.length])
 
   function open(id: string, step?: string) {
     setSelect(step)
