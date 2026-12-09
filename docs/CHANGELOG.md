@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Library sidebar: shorter code review label
+
+The sidebar entry for the independent AI code review article read "Independent code revie..." because the label was wider than the column. It is now "Code review". The article title, URL and search metadata are unchanged.
+
 ### Unversioned Library publishing: technology pages, engineering articles and structured data
 
 Added a shared publishing step for the Library. `library.json` `publications[]` names where each page's content already lives, and `ops/library-publication.mjs` assembles it at build time for both the React page and the crawlable HTML, so no documentation is copied by hand. New pages: Mindmap, Flow Storm and Mind Storm (developer pages built from the Mindmap project's own docs, schemas and API tables, with the Flow Storm live example, the builder, Mind Storm in a frame, downloadable configs, schemas and types, Synapse as the real-world implementation, and the roadmap with npm publication marked as planned), and seven engineering articles built from the Synapse workflow config, its scenarios and the product articles: independent AI code review, AI agent identity and accountability, engineering task lifecycle, multi-agent messaging, context window management and handoffs, diagnosing and correcting agent behavior, and human oversight and delegated authority. Every route now carries one JSON-LD block (WebSite, TechArticle, SoftwareSourceCode, CollectionPage or WebPage, with BreadcrumbList), Library articles use `og:type` article, and Library pages show a breadcrumb. The Synapse article links to Flow Storm. The audit fails on a missing publication page or missing structured data. Chart drawing and defaults are unchanged.

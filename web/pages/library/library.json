@@ -1075,7 +1075,7 @@
       "kind": "article",
       "name": "Independent AI code review",
       "nav_group": "Engineering",
-      "nav_title": "Independent code review",
+      "nav_title": "Code review",
       "subtitle": "Opposing reviewers and evidence-based acceptance for changes written by AI agents",
       "intro": {
         "flow": "synapse-operations.json",
