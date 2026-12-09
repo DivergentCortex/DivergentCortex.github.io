@@ -46,7 +46,7 @@ The operator's normative contract for ledgers and value states is the CSV set in
 | [`ops/build-showcase.sh`](../ops/build-showcase.sh) | Builds the local showcase into `.runtime/showcase/site` and installs the entry pages. | Developer; see [Setup](SETUP.md) |
 | [`ops/build-pages.sh`](../ops/build-pages.sh) | Builds and audits disposable public output under `.runtime/pages-site/`. | GitHub Actions, developer |
 | [`ops/scrub-pages.py`](../ops/scrub-pages.py) | Removes private labels and project tokens from generated public output. | `ops/build-pages.sh` |
-| [`ops/install-analytics.py`](../ops/install-analytics.py) | Adds the one analytics beacon, kept in `ops/cloudflare-web-analytics.html`, to every generated or copied HTML page. | `ops/build-pages.sh` |
+| [`ops/install-analytics.py`](../ops/install-analytics.py) | Adds the one analytics beacon, kept in `ops/cloudflare-web-analytics.html`, to every generated or copied HTML page; framed Library embeds load it only as the top window. | `ops/build-pages.sh` |
 | [`ops/audit-pages.py`](../ops/audit-pages.py) | Required-route, restricted-term, JSON, reference and analytics-beacon audit of public output. | `ops/build-pages.sh` |
 | [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) | Local pre-commit hooks. | Contributors |
 

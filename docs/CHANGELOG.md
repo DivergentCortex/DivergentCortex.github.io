@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Analytics: one count per visit, and a site favicon
+
+The Mind Storm demo page is shown inside a frame on the Mind Storm Library page, so each visit there recorded two page views. Pages the Library frames (a publication's `embed` in `library.json`) now load the same Cloudflare beacon only when the page is the top window, so opening the demo directly still counts and the framed copy does not. The audit still requires the beacon token and marker once on every page. The site also serves `/favicon.ico`, the brand mark from the header squared to 16 to 64 pixels (`brand-media/site/favicon.ico`), which ends the 404 that pages without an icon link logged on first load.
+
 ### Unversioned Cloudflare Web Analytics on every page
 
 Added the Cloudflare Web Analytics beacon to the public site. The snippet lives once, in `ops/cloudflare-web-analytics.html`, and `ops/install-analytics.py` places it before `</head>` in every HTML page of the build: the app's route pages, the Library articles and technology pages, the Flow Storm builder, the Synapse chart page and the Mind Storm demo. The token is Cloudflare's public beacon identifier. The site has no Content Security Policy, so none needed changing. The audit fails when any page lacks the beacon or carries it twice. Nothing else on the pages changed.
