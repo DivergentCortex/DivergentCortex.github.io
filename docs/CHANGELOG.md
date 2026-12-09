@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Flow Storm builder opens on the deployment pipeline example
+
+The builder page at /library/flow-storm/builder/ is copied from the Mindmap project, whose page carries an older working Synapse chart inline, with internal labels and demo task numbers in its scenario names. The build now swaps that inline config for the deployment pipeline example the Flow Storm page draws, and the footer's load-a-file hint points at the Synapse config in the downloads beside it. The Mindmap copy and the engine are unchanged.
+
 ### Unversioned Library sidebar: shorter code review label
 
 The sidebar entry for the independent AI code review article read "Independent code revie..." because the label was wider than the column. It is now "Code review". The article title, URL and search metadata are unchanged.

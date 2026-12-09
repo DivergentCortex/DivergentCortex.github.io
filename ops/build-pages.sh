@@ -59,6 +59,21 @@ install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$builder/flow-
 install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$builder/Almendra-Regular.woff2"
 install -D -m 0644 foundation/frontend/src/core/components/Button.css "$builder/flow-button.css"
 install -D -m 0644 foundation/frontend/src/core/components/FormControls.css "$builder/flow-controls.css"
+# The builder page carries the Mindmap project's own working chart inline. On the public site it opens
+# on the deployment pipeline example instead, the same config the Flow Storm page draws, and its footer
+# points at the downloadable configs that sit beside it.
+python3 - "$builder/flow-storm.html" web/pages/library/flow-storm/configs/deploy-example.json <<'PY'
+import json, sys
+page, config = sys.argv[1], sys.argv[2]
+html = open(page, encoding="utf-8").read()
+example = json.dumps(json.load(open(config, encoding="utf-8")), indent=2).replace("</", "<\\/")
+opening = '<script type="application/json" id="flow-config">'
+start = html.index(opening) + len(opening)
+end = html.index("</script>", start)
+html = html[:start] + "\n" + example + "\n" + html[end:]
+html = html.replace("?config=examples/deploy-pipeline.json", "?config=../files/synapse-operations.json")
+open(page, "w", encoding="utf-8").write(html)
+PY
 files="$output/library/flow-storm/files"
 install -D -m 0644 web/pages/library/flow-storm/configs/deploy-example.json "$files/deploy-pipeline.json"
 for asset in configs/synapse-operations.json configs/synapse-review.json flow-storm.schema.json flow-storm.d.ts; do
