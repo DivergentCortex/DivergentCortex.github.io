@@ -5,6 +5,10 @@ import { referenceHtml } from './flowReference.js'
 import { focusConfig } from './focusConfig'
 import './LibraryWorkspace.css'
 
+/* Scenario playback stays off the public page until every scenario follows real edges
+   and has been watched end to end. */
+const SCENARIOS_HIDDEN = { scenarios: false, playback: false } as const
+
 export type Workflow = {
   id: string
   label: string
@@ -83,7 +87,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
         }}>{w.label}</button>)}
     </div>
     <div role="tabpanel" aria-labelledby={`workflow-tab-${workflow.id}`}>
-      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" openWorkflow={openWorkflow} />}
+      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" controls={SCENARIOS_HIDDEN} openWorkflow={openWorkflow} />}
     </div>
   </section>
 }

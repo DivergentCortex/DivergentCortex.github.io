@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse Library hides scenario playback for now
+
+The scenario buttons and the play, step and restart controls are off `/library/synapse/` until every scenario follows edges that exist in the chart and has been watched end to end. The chart, its zoom and fit controls, the side panel and the Technical reference stay up.
+
 ### Unversioned Flow Storm: opens whole, real controls, semantic zoom, playback in view
 
 Synced Flow Storm 2026.12.09.012 from kizer88/mindmap. Every chart opens fitted and fits again while the page settles, until the reader touches it; the screen frame is sized to the visible area less the toolbar. Drawn too small to read, each domain shows as a summary tile (semantic zoom). The scenario picker is the Foundation segmented control and the keys are Monolithic Portal buttons: `FlowStormFigure.tsx` imports `Button.css` and `FormControls.css`, and the standalone chart page links `flow-controls.css`, which `ops/build-pages.sh` installs from Foundation. The map of the whole chart heads the details panel instead of covering the chart. Playback keeps the step, its incoming line and the caption in the window, and returns to the fitted view when a scenario ends or is reset.
