@@ -47,13 +47,13 @@ export function referenceHtml(config, { markdown, headingLevel = 2, idPrefix = '
     if (domain.description) part += `<p>${escape(domain.description)}</p>`
     if (domain.detail) part += (domain.detail.meta ? `<p><strong>${escape(domain.detail.meta)}</strong></p>` : '') + content(domain.detail, 1)
     for (const group of groups.filter(g => g.domain === id)) {
-      const members = (config.nodes ?? []).filter(node => node.group === group.id && node.kind !== 'fork' && node.kind !== 'join')
+      const members = (config.nodes ?? []).filter(node => node.group === group.id && ((node.kind !== 'fork' && node.kind !== 'join') || node.detail))
       if (!members.length) continue
       part += `<section>${h(1, group.label ?? group.id)}`
       for (const node of members) {
         const d = node.detail ?? {}
         part += `<article>${h(2, d.title ?? node.label, anchor(node.id))}`
-        const meta = [node.sub, d.meta].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i)
+        const meta = [node.sub, d.title && node.label !== d.title ? node.label : null, d.meta].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i)
         if (meta.length) part += `<p><em>${escape(meta.join(' · '))}</em></p>`
         part += content(d, 3) + '</article>'
       }
