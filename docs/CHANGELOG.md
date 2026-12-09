@@ -1,5 +1,33 @@
 # Changelog
 
+### Unversioned Flow Storm: steps as carved Portal plates, groups as raised planes
+
+Flow Storm steps take the Monolithic Portal material from DESIGN.md: a dark plate that is the port boundary, a jamb lit in the step's own light, and a stone face with a bevel. Hover, keyboard focus, selection and the playback step lift the face and bring the jamb to full light. Each step keeps its own light, so selection no longer turns a step Sodium. Domain groups are translucent planes in the shared panel surface with a shadow on the void. Every colour and shadow in `flow-storm.css` reads a Foundation token, and the dock layout follows the chart's own width through container queries. Synced from mindmap `a474834` (commit `2c2f8ab2`).
+
+### Unversioned Flow Storm: details panel content blocks and presentation settings
+
+The details panel renders content from the chart config: markdown with headings, lists, code, links and links to other steps; tables; pictures and video with captions; folding sections; related steps; links to other workflows, which open in their tab; and outside links. No HTML is taken from a config. A `presentation` block sets density, panel placement, view and zoom, toolbar controls, legend, outline and map. The Synapse operational workflow uses these with content already in the chart, and its review dispatch opens the review close-up tab. Commit `4557f6f5`.
+
+### Unversioned Flow Storm: reading size, map and top-aligned fit
+
+A chart too small to read whole opens at reading size on its first step, with a map of the whole chart in the corner that moves the view on click or drag. Fit shows the whole chart top-aligned, with no empty band above or below it. Commit `cc935745`.
+
+### Unversioned Flow Storm: the whole Synapse loop in one screen
+
+Large charts fit whole into one screen, arranged to the screen's shape, instead of running down the page. The details dock narrows, Fit eases back to the whole chart, and playback zooms to each step at reading size and follows it, with the step caption floating over the chart. Playback on phones no longer shifts the chart out of view. Commit `c16c7f01`.
+
+### Unversioned Synapse article and flow page lead with the operational workflow
+
+`/library/synapse/flow.html` opens on the Synapse operational workflow, seventy steps in ten groups from operator authority through admission, build, independent review, close-out, message delivery, context relief and behavioral repair, with seven playable scenarios; the review chart stays as a close-up tab. The Synapse article's large figure is the same config at full article width, and the review chart stays beside the explanation of the review gate. Commits `06f7f6ef` and `d56cf235`.
+
+### Unversioned Synapse article draws its review workflow with Flow Storm
+
+The article's hardcoded SVG is replaced by the Flow Storm config the chart page draws, through the reusable `FlowStormFigure` component, which loads the engine on first use, sizes the chart to the article column and destroys it on unmount. The engine is synced from mindmap with its ELK layered layout per group, gutter routing between groups, details dock, embedding options and teardown. ELK is served unminified and loaded by both the article and `flow.html`. The full-page link is icon-only so the toolbar stays on one row. Commits `c3b62ff1` and `956919fc`.
+
+### Unversioned Library flowchart keeps a readable scale on narrow screens
+
+Below a 0.7 scale the chart keeps that size, centres on the selected step and pans sideways. Commit `bb5e4a12`.
+
 ### Unversioned Library flowchart on the Flow Storm engine
 
 `/library/synapse/flow.html` now draws its charts from JSON configs with the Flow Storm engine, kept in `web/pages/library/flow-storm/` and maintained in the mindmap repository. The first tab is the Synapse review workflow, built from the Library's Synapse facts: create_task admission, build with the 80% context handoff, Proving Grounds dispatch with at most two live review pairs, Huginn and Muninn in parallel, the single-REWORK and two non-owner PASS gates, Mimir and Saga close-out with Memexon publication check, and the evidence ledger. Its #3112 scenario follows the authored demo scenario. The second tab keeps the illustrative deployment pipeline. The build copies the engine, configs, schema, tokens, button styles and font into `library/synapse/`.
