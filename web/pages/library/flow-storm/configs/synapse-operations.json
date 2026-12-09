@@ -638,7 +638,7 @@
     {
       "id": "claim",
       "group": "build",
-      "label": "Builder claims",
+      "label": "task assiged",
       "sub": "claimed \u2192 in_progress",
       "icon": "user-check",
       "detail": {
@@ -658,7 +658,7 @@
     {
       "id": "work",
       "group": "build",
-      "label": "Implement",
+      "label": "implementation",
       "sub": "receipts on the active revision",
       "icon": "code",
       "detail": {
@@ -669,7 +669,7 @@
     {
       "id": "axonop",
       "group": "build",
-      "label": "Axon runs the change",
+      "label": "Axon handles the change",
       "sub": "file operation under policy",
       "icon": "shield",
       "detail": {
