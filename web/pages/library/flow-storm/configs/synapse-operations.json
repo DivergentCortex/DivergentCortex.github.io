@@ -737,15 +737,15 @@
       "id": "selfres",
       "kind": "gate",
       "group": "build",
-      "label": "Builder marks resolved?",
+      "label": "task resolved?",
       "detail": {
-        "body": "`update_task_status` redirects builder and coordinator attempts to mark a task resolved back into review. Independent verdicts are the only way forward.",
+        "body": "Synapse rejects all attempts to mark a task resolved prior to passing raven review. Independent verdicts are the only way forward.",
         "sections": [
           {
             "title": "Engineering decision: preventing self-approval and silent feedback loops",
             "body": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
             "list": [
-              "update_task_status redirects builder and coordinator attempts to mark a task resolved back into review, keeping independent review verdicts the sole path forward."
+              "Synapse does not allow a task to gain the 'resolved' status until it has passed review, keeping independent review verdicts the sole path forward."
             ]
           }
         ]
@@ -780,7 +780,7 @@
     {
       "id": "say",
       "group": "comms",
-      "label": "Post to thread or inbox",
+      "label": "post to thread or directly to agent",
       "sub": "synapse_comms",
       "icon": "message-square",
       "detail": {
@@ -811,7 +811,7 @@
     {
       "id": "bridge",
       "group": "comms",
-      "label": "Wake bridge",
+      "label": "wake bridge",
       "sub": "run_bridge in synapse-daemon",
       "icon": "radar",
       "detail": {
