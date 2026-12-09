@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Page titles: each route keeps its own title
+
+The Foundation runtime set the browser title to the site name as soon as the app started, replacing the title written into each route's built HTML. A search engine that runs the page's script, as Google does, saw "Divergent Cortex" on the home page, the product pages and the Library home instead of their own titles. The runtime now uses the site name only when a page has no title.
+
 ### Unversioned Flow Storm builder opens on the deployment pipeline example
 
 The builder page at /library/flow-storm/builder/ is copied from the Mindmap project, whose page carries an older working Synapse chart inline, with internal labels and demo task numbers in its scenario names. The build now swaps that inline config for the deployment pipeline example the Flow Storm page draws, and the footer's load-a-file hint points at the Synapse config in the downloads beside it. The Mindmap copy and the engine are unchanged.

@@ -16,7 +16,8 @@ export function Runtime() {
   const activePage = siteConfig.pages.find((page) => page.path === path)
   const redirectTarget = activePage?.redirect
   const ActivePage = activePage?.component
-  useEffect(() => { document.title = siteConfig.name }, [])
+  // Each route's built HTML carries its own title; the site name is only the fallback for a page without one.
+  useEffect(() => { if (!document.title.trim()) document.title = siteConfig.name }, [])
   useEffect(() => { if (redirectTarget) replace(redirectTarget) }, [redirectTarget])
 
   if (redirectTarget) {
