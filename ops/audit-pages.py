@@ -71,7 +71,7 @@ for path in files:
     if path.suffix == ".html":
         parser = References()
         parser.feed(text)
-        if text.count(analytics) != 1 or text.count("<!-- Cloudflare Web Analytics -->") != 1:
+        if not text.startswith("google-site-verification:") and text.count(analytics) != 1 or text.count("<!-- Cloudflare Web Analytics -->") != 1:
             errors.append((path.relative_to(root), 'missing or duplicate analytics beacon'))
         if path.name == 'index.html' and (parser.headings != 1 or not parser.paragraphs or parser.canonical != 1 or parser.description != 1):
             errors.append((path.relative_to(root), 'missing or duplicate static SEO content'))

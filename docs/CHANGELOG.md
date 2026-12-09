@@ -2,7 +2,7 @@
 
 ### Unversioned Analytics: one count per visit, and a site favicon
 
-The Mind Storm demo page is shown inside a frame on the Mind Storm Library page, so each visit there recorded two page views. Pages the Library frames (a publication's `embed` in `library.json`) now load the same Cloudflare beacon only when the page is the top window, so opening the demo directly still counts and the framed copy does not. The audit still requires the beacon token and marker once on every page. The site also serves `/favicon.ico`, the brand mark from the header squared to 16 to 64 pixels (`brand-media/site/favicon.ico`), which ends the 404 that pages without an icon link logged on first load.
+The Mind Storm demo page is shown inside a frame on the Mind Storm Library page, so each visit there recorded two page views. Pages the Library frames (a publication's `embed` in `library.json`) now load the same Cloudflare beacon only when the page is the top window, so opening the demo directly still counts and the framed copy does not. The audit still requires the beacon token and marker once on every page. The site also serves `/favicon.ico`, the brand mark from the header squared to 16 to 64 pixels (`brand-media/site/favicon.ico`), which ends the 404 that pages without an icon link logged on first load. The Google Search Console ownership file at the repository root (`google*.html`) was not part of the published output; the build now copies it to the site root unchanged, after the beacon step, and the audit leaves it out of the beacon check.
 
 ### Unversioned Cloudflare Web Analytics on every page
 

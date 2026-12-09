@@ -87,6 +87,8 @@ install -D -m 0644 "$mindmap/mind-storm/examples/myelindrite-v2.json" "$output/l
 python3 ops/scrub-pages.py "$output"
 # Every page, generated or copied, carries the one analytics beacon in ops/cloudflare-web-analytics.html.
 python3 ops/install-analytics.py "$output"
+# Search engine ownership files go out byte for byte, after the beacon step, at the site root.
+for file in google*.html; do [[ -f "$file" ]] && install -m 0644 "$file" "$output/$file"; done
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"
 printf 'Public website built and audited at %s\n' "$output"
