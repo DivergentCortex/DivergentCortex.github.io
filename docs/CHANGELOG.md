@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned flowchart density adjustment
+
+Reduced the interactive deployment example SVG height from 880 to 682 units by shortening process nodes and connector gaps, retaining label sizes, decision paths, all twelve interactive steps and the detail panel. No unrelated site changes.
+
 ### Unversioned interactive flowchart styling record
 
 Restyled the existing `web/pages/library/synapse-flow.html` example using the Foundation tokens and Almendra, with semantic decision and outcome colors, illuminated selection, keyboard interaction and a sticky detail panel. Corrected overlapping branch geometry. The existing example remains illustrative rather than a claim about Synapse production. The public build copies the page, shared tokens and font into the disposable `library/synapse/` output. No root-level generated directory is created. Formal version allocation remains pending.

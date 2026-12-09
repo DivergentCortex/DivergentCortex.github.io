@@ -21,8 +21,8 @@
   a { color: var(--cortex-data-frost); }
   .layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); gap: var(--cortex-space-lg); align-items: start; }
   .canvas, aside { border: var(--cortex-hairline) solid var(--cortex-blue-ash); background: var(--cortex-surface); box-shadow: var(--cortex-panel-depth); }
-  .canvas { padding: var(--cortex-space-md); overflow-x: auto; background: radial-gradient(ellipse at 50% 20%, var(--cortex-atmosphere), transparent 65%), var(--cortex-background); border-top-color: var(--cortex-threshold-luminous); }
-  svg.flow { display: block; width: 100%; min-width: 480px; height: auto; }
+  .canvas { padding: var(--cortex-space-sm); overflow-x: auto; background: radial-gradient(ellipse at 50% 20%, var(--cortex-atmosphere), transparent 65%), var(--cortex-background); border-top-color: var(--cortex-threshold-luminous); }
+  svg.flow { display: block; width: 100%; max-width: 760px; min-width: 480px; height: auto; margin-inline: auto; }
   .flow text { font-family: var(--cortex-font-mono); font-size: 12px; fill: var(--cortex-text-primary); pointer-events: none; }
   .flow .sub, .flow .lbl { font-size: 10px; fill: var(--cortex-steel-bright); }
   .flow .lbl.failure { fill: var(--cortex-status-critical-bright); }
@@ -30,7 +30,7 @@
   .node { cursor: pointer; --node-light: var(--cortex-threshold-luminous); }
   .node rect, .node.gate path { fill: var(--cortex-surface-elevated); stroke: var(--node-light); stroke-width: 1.2; transition: fill var(--cortex-motion-control), stroke-width var(--cortex-motion-control), filter var(--cortex-motion-control); }
   .node rect { rx: 3; }
-  .node.term rect { rx: 22; }
+  .node.term rect { rx: 17; }
   .node.gate { --node-light: var(--cortex-far-sodium); }
   .node.gate path { fill: var(--cortex-far-sodium-quiet); }
   .node.ok { --node-light: var(--cortex-status-ok); }
@@ -75,7 +75,7 @@
 
     <div>
       <div class="canvas">
-        <svg class="flow" viewBox="0 0 620 880" role="group" aria-label="Interactive deployment flowchart">
+        <svg class="flow" viewBox="0 0 620 682" role="group" aria-label="Interactive deployment flowchart">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="var(--cortex-data-frost)"/>
@@ -89,89 +89,89 @@
           </defs>
 
           <!-- edges -->
-          <path class="edge" d="M310,56 L310,92"/>
-          <path class="edge" d="M310,140 L310,176"/>
-          <path class="edge" d="M310,224 L310,262"/>
-          <path class="edge yes" d="M310,326 L310,368"/>
-          <text class="lbl success" x="320" y="350">pass</text>
-          <path class="edge no" d="M268,294 C180,294 105,294 105,256"/>
-          <text class="lbl failure" x="110" y="282">fail → status</text>
-          <path class="edge" d="M310,416 L310,452"/>
-          <path class="edge" d="M310,500 L310,538"/>
-          <path class="edge yes" d="M310,602 L310,644"/>
-          <text class="lbl" x="320" y="626">healthy</text>
-          <path class="edge no" d="M352,570 C477,570 477,645 477,690"/>
-          <text class="lbl failure" x="448" y="636">canary fails</text>
-          <path class="edge" d="M310,692 L310,730"/>
-          <path class="edge" d="M310,778 L310,816"/>
+          <path class="edge" d="M310,68 V84"/>
+          <path class="edge" d="M310,122 V150"/>
+          <path class="edge" d="M310,188 V216"/>
+          <path class="edge yes" d="M310,264 V292"/>
+          <text class="lbl success" x="320" y="282">pass</text>
+          <path class="edge no" d="M268,240 H195"/>
+          <text class="lbl failure" x="198" y="229">fail</text>
+          <path class="edge" d="M310,330 V358"/>
+          <path class="edge" d="M310,396 V424"/>
+          <path class="edge yes" d="M310,472 V500"/>
+          <text class="lbl" x="320" y="490">healthy</text>
+          <path class="edge no" d="M352,448 H477 V506"/>
+          <text class="lbl failure" x="485" y="480">canary fails</text>
+          <path class="edge" d="M310,538 V566"/>
+          <path class="edge" d="M310,604 V632"/>
 
           <!-- nodes -->
           <g class="node term" data-k="push" role="button" tabindex="0" aria-pressed="false">
-            <rect x="230" y="12" width="160" height="44"/>
-            <text x="310" y="38" text-anchor="middle">git push main</text>
+            <rect x="230" y="34" width="160" height="34"/>
+            <text x="310" y="55" text-anchor="middle">git push main</text>
           </g>
 
           <g class="node" data-k="ci" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="92" width="200" height="48"/>
-            <text x="310" y="112" text-anchor="middle">CI · lint + typecheck</text>
-            <text class="sub" x="310" y="128" text-anchor="middle">~2 min · ci.yml</text>
+            <rect x="210" y="84" width="200" height="38"/>
+            <text x="310" y="100" text-anchor="middle">CI · lint + typecheck</text>
+            <text class="sub" x="310" y="116" text-anchor="middle">~2 min · ci.yml</text>
           </g>
 
           <g class="node" data-k="test" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="176" width="200" height="48"/>
-            <text x="310" y="196" text-anchor="middle">Unit + integration tests</text>
-            <text class="sub" x="310" y="212" text-anchor="middle">~6 min · 3 shards</text>
+            <rect x="210" y="150" width="200" height="38"/>
+            <text x="310" y="166" text-anchor="middle">Unit + integration tests</text>
+            <text class="sub" x="310" y="182" text-anchor="middle">~6 min · 3 shards</text>
           </g>
 
           <g class="node gate" data-k="gate-tests" role="button" tabindex="0" aria-pressed="false">
-            <path d="M310,262 L352,294 L310,326 L268,294 Z"/>
-            <text x="310" y="298" text-anchor="middle">pass?</text>
+            <path d="M310,216 L352,240 L310,264 L268,240 Z"/>
+            <text x="310" y="244" text-anchor="middle">pass?</text>
           </g>
 
           <g class="node bad" data-k="status" role="button" tabindex="0" aria-pressed="false">
-            <rect x="15" y="208" width="180" height="48"/>
-            <text x="105" y="228" text-anchor="middle">Post failure status</text>
-            <text class="sub" x="105" y="244" text-anchor="middle">slack #deploys</text>
+            <rect x="15" y="222" width="180" height="38"/>
+            <text x="105" y="238" text-anchor="middle">Post failure status</text>
+            <text class="sub" x="105" y="254" text-anchor="middle">slack #deploys</text>
           </g>
 
           <g class="node" data-k="build" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="368" width="200" height="48"/>
-            <text x="310" y="388" text-anchor="middle">Build + push image</text>
-            <text class="sub" x="310" y="404" text-anchor="middle">ghcr.io/acme/web</text>
+            <rect x="210" y="292" width="200" height="38"/>
+            <text x="310" y="308" text-anchor="middle">Build + push image</text>
+            <text class="sub" x="310" y="324" text-anchor="middle">ghcr.io/acme/web</text>
           </g>
 
           <g class="node" data-k="canary" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="452" width="200" height="48"/>
-            <text x="310" y="472" text-anchor="middle">Argo canary 5%</text>
-            <text class="sub" x="310" y="488" text-anchor="middle">10 min soak</text>
+            <rect x="210" y="358" width="200" height="38"/>
+            <text x="310" y="374" text-anchor="middle">Argo canary 5%</text>
+            <text class="sub" x="310" y="390" text-anchor="middle">10 min soak</text>
           </g>
 
           <g class="node gate" data-k="gate-canary" role="button" tabindex="0" aria-pressed="false">
-            <path d="M310,538 L352,570 L310,602 L268,570 Z"/>
-            <text x="310" y="574" text-anchor="middle">SLO ok?</text>
+            <path d="M310,424 L352,448 L310,472 L268,448 Z"/>
+            <text x="310" y="452" text-anchor="middle">SLO ok?</text>
           </g>
 
           <g class="node" data-k="promote" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="644" width="200" height="48"/>
-            <text x="310" y="664" text-anchor="middle">Promote 25 → 50 → 100%</text>
-            <text class="sub" x="310" y="680" text-anchor="middle">~8 min</text>
+            <rect x="210" y="500" width="200" height="38"/>
+            <text x="310" y="516" text-anchor="middle">Promote 25 → 50 → 100%</text>
+            <text class="sub" x="310" y="532" text-anchor="middle">~8 min</text>
           </g>
 
           <g class="node bad" data-k="rollback" role="button" tabindex="0" aria-pressed="false">
-            <rect x="392" y="690" width="170" height="48"/>
-            <text x="477" y="710" text-anchor="middle">Auto-rollback</text>
-            <text class="sub" x="477" y="726" text-anchor="middle">revert image tag</text>
+            <rect x="392" y="506" width="170" height="38"/>
+            <text x="477" y="522" text-anchor="middle">Auto-rollback</text>
+            <text class="sub" x="477" y="538" text-anchor="middle">revert image tag</text>
           </g>
 
           <g class="node" data-k="smoke" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="730" width="200" height="48"/>
-            <text x="310" y="750" text-anchor="middle">Smoke tests in prod</text>
-            <text class="sub" x="310" y="766" text-anchor="middle">playwright · 90s</text>
+            <rect x="210" y="566" width="200" height="38"/>
+            <text x="310" y="582" text-anchor="middle">Smoke tests in prod</text>
+            <text class="sub" x="310" y="598" text-anchor="middle">playwright · 90s</text>
           </g>
 
           <g class="node ok term" data-k="done" role="button" tabindex="0" aria-pressed="false">
-            <rect x="230" y="816" width="160" height="44"/>
-            <text x="310" y="843" text-anchor="middle">Deploy complete</text>
+            <rect x="230" y="632" width="160" height="34"/>
+            <text x="310" y="653" text-anchor="middle">Deploy complete</text>
           </g>
         </svg>
       </div>
