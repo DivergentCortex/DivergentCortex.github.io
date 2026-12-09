@@ -12,7 +12,8 @@
   "use strict";
 
   var SVGNS = "http://www.w3.org/2000/svg";
-  var VERSION = "1.1.0";
+  // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
+  var VERSION = "2026.12.09.010";
 
   /* ------------------------------------------------------------------ vocabulary */
 

@@ -45,11 +45,48 @@ export interface FlowStormChart {
   destroy(): void
 }
 
+export type FlowStormShape = 'pill' | 'rect' | 'diamond' | 'store' | 'doc' | 'bar' | 'note'
+
+export interface FlowStormNodeKind {
+  shape: FlowStormShape
+  /** The legend's name for the kind. */
+  label: string
+}
+
+export interface FlowStormEdgeKind {
+  label: string
+  /** Drawn as a return path (rework, wait). */
+  back?: boolean
+  /** A side link that points at records rather than carrying the work (evidence, telemetry, reference). */
+  soft?: boolean
+}
+
+export type FlowStormTone = 'threshold' | 'frost' | 'verdant' | 'sodium' | 'nebula' | 'ok' | 'warning' | 'critical' | 'steel'
+
+export interface FlowStormReport {
+  errors: string[]
+  warnings: string[]
+}
+
 export interface FlowStormApi {
+  /** The changelog entry that last changed the engine, as YYYY.MM.DD.NNN. */
   version: string
+  /** Node kinds: start, end, step, gate, store, document, fork, join, note. */
+  kinds: Record<string, FlowStormNodeKind>
+  /** Connector kinds: flow, yes, no, parallel, rework, wait, evidence, telemetry, reference, handoff, delivery. */
+  edgeKinds: Record<string, FlowStormEdgeKind>
+  tones: FlowStormTone[]
+  /** Checks a config without drawing it. A config with errors does not draw. */
+  validate(config: unknown): FlowStormReport
   render(host: HTMLElement, config: object, options?: FlowStormOptions): FlowStormChart
   ready(): Promise<unknown>
   loadConfig(source: string | object): Promise<object>
+  /** Turns a [data-flow-storm] element into a chart, or a tab list when it carries data-configs. Returns the host. */
+  mount(host: HTMLElement, options?: FlowStormOptions): HTMLElement
+  /** Mounts every [data-flow-storm] element on the page. */
+  mountAll(options?: FlowStormOptions): void
+  /** The panel's markdown subset as HTML; paths resolve against base. No HTML is taken from the text. */
+  markdown(text: string | string[], base?: string): string
 }
 
 declare global {
