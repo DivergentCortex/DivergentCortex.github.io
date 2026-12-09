@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse terminology and search description refinement
+
+Replaced visitor-facing builder and seat terminology with implementing engineer, specialist or agent in the Synapse workflow configurations. Preserved graph identifiers and executable references. Expanded the canonical Library introduction to describe multi-agent orchestration, task management, independent code review, context management and human oversight in natural language; the same introduction supplies the article and its generated search metadata. No renderer changes or version allocation.
+
 ### Unversioned Synapse workflow terminology refinement
 
 Changed visible Synapse operational and review chart labels to readable engineering language, mostly lowercase with proper names retained. Internal identifiers and original technical labels remain in contextual implementation notes. No node IDs, edges, scenario steps, renderer behavior or underlying engineering documentation removed.

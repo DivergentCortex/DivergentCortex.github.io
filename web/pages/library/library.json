@@ -5,7 +5,7 @@
       "name": "Synapse",
       "statement": "Coordinates specialists and reviews.",
       "subtitle": "Multi-agent engineering coordination",
-      "intro": "Synapse coordinates independent AI specialists across providers and projects. It records assignments, decisions, conversations and reviews while keeping the human operator in control.",
+      "intro": "Synapse is a multi-agent engineering orchestration and coordination system for AI coding agents across model providers and projects. It combines persistent task management, agent communication, independent code review, revision tracking, context management and human oversight, preserving engineering evidence from assignment to verified delivery.",
       "workspace": {
         "config": "synapse-operations.json",
         "demo": {

@@ -88,12 +88,12 @@
             "list": [
               "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened.",
               "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision.",
-              "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
+              "Implementing engineers cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
             ]
           },
           {
             "title": "Task lifecycle and gates",
-            "body": "A builder cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+            "body": "A implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
           },
           {
             "title": "Revisions, handoffs and remediation",
@@ -163,7 +163,7 @@
             "list": [
               "Huginn is the inventor. It hunts opportunity, simplification and stronger architecture, and asks what code should not exist at all.",
               "Muninn is the skeptic. It hunts hidden flaws, failure modes and operational danger, and draws on transcripts, changelogs and recorded decisions as memory.",
-              "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the builder."
+              "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the implementing engineer."
             ]
           },
           {
@@ -680,7 +680,7 @@
       "id": "claim",
       "group": "build",
       "label": "assign task",
-      "sub": "builder takes responsibility",
+      "sub": "specialist takes responsibility",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
@@ -1093,7 +1093,7 @@
         "related": [
           {
             "node": "ceiling",
-            "label": "the builder's own handover"
+            "label": "the implementing engineer's own handover"
           }
         ]
       }
@@ -1153,7 +1153,7 @@
             "title": "Engineering decision: context monitoring, compaction, and deterministic agent relief",
             "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
             "list": [
-              "Idle agent release is deterministic: eligible idle non-operator builders are released, while operator-launched agents and Doctor and Mentor agents are escalated to live advisors instead."
+              "Idle agent release is deterministic: eligible idle non-operator implementing engineers are released, while operator-launched agents and Doctor and Mentor agents are escalated to live advisors instead."
             ]
           }
         ]
@@ -1163,11 +1163,11 @@
       "id": "release",
       "group": "fleet",
       "label": "release idle agent",
-      "sub": "eligible builder",
+      "sub": "eligible idle agent",
       "icon": "circle-stop",
       "detail": {
         "meta": "agent relief",
-        "body": "Eligible idle non-operator builders are released."
+        "body": "Eligible idle non-operator implementing engineers are released."
       }
     },
     {
@@ -1187,7 +1187,7 @@
       "label": "task enters review",
       "sub": "active specification revision",
       "detail": {
-        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
+        "body": "The implementing engineer submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -1449,7 +1449,7 @@
             "collapsible": true,
             "open": true,
             "article": "review.0",
-            "body": "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the builder."
+            "body": "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the implementing engineer."
           }
         ]
       }
@@ -1474,7 +1474,7 @@
             "collapsible": true,
             "open": true,
             "article": "coordination.1",
-            "body": "A builder cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+            "body": "A implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
           },
           {
             "title": "Proving Grounds, Raven reviews, and behavioral specialists",
@@ -1501,7 +1501,7 @@
             "collapsible": true,
             "open": true,
             "article": "coordination.0",
-            "body": "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
+            "body": "Implementing engineers cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
           },
           {
             "title": "Implementation terminology",
@@ -2044,7 +2044,7 @@
       "from": "protected",
       "to": "release",
       "kind": "no",
-      "label": "builder"
+      "label": "implementing engineer"
     },
     {
       "from": "sweep",
@@ -2417,7 +2417,7 @@
         },
         {
           "node": "selfres",
-          "caption": "The builder cannot mark its own task resolved. R0 goes to review."
+          "caption": "The implementing engineer cannot mark its own task resolved. R0 goes to review."
         },
         {
           "node": "submit",
@@ -2489,7 +2489,7 @@
         },
         {
           "node": "selfres",
-          "caption": "The builder again cannot resolve its own task."
+          "caption": "The implementing engineer again cannot resolve its own task."
         },
         {
           "node": "submit",
@@ -2703,7 +2703,7 @@
         },
         {
           "node": "selfres",
-          "caption": "The builder cannot resolve its own task."
+          "caption": "The implementing engineer cannot resolve its own task."
         },
         {
           "node": "submit",

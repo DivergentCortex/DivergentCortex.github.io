@@ -2,7 +2,7 @@
   "$schema": "../flow-storm.schema.json",
   "eyebrow": "Divergent Cortex / Engineering Library / Synapse",
   "title": "How a Synapse task gets to resolved",
-  "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no builder can approve its own work. Select any step for the rule behind it, or play a scenario.",
+  "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no implementing engineer can approve its own work. Select any step for the rule behind it, or play a scenario.",
   "ariaLabel": "Synapse task lifecycle and review flowchart",
   "caption": "States follow the Synapse task lifecycle: open, claimed, in_progress, review, reviewing, documentation, sync, resolved.",
   "select": "create",
@@ -169,15 +169,15 @@
       "id": "claim",
       "group": "build",
       "label": "assign task",
-      "sub": "builder takes responsibility",
+      "sub": "specialist takes responsibility",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
-        "body": "The seat claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted seat is refused.",
+        "body": "The agent claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted agent is refused.",
         "sections": [
           {
             "title": "Implementation terminology",
-            "body": "Builder claims — claimed → in_progress",
+            "body": "Implementing engineer claims — claimed → in_progress",
             "collapsible": true
           }
         ]
@@ -201,7 +201,7 @@
       "label": "near context limit?",
       "detail": {
         "title": "near context limit?",
-        "body": "Synapse reads each seat's context from its terminal every 15 seconds. A seat near the ceiling writes a handoff instead of pushing on.",
+        "body": "Synapse reads each agent's context from its terminal every 15 seconds. A agent near the ceiling writes a handoff instead of pushing on.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -219,7 +219,7 @@
       "icon": "handshake",
       "detail": {
         "meta": "handoff record",
-        "body": "The handoff lists what is done, what is open and what to check. The next seat takes custody with the record intact, on any provider."
+        "body": "The handoff lists what is done, what is open and what to check. The next agent takes custody with the record intact, on any provider."
       }
     },
     {
@@ -230,7 +230,7 @@
       "icon": "send",
       "detail": {
         "meta": "state: review",
-        "body": "A builder cannot resolve its own task. Moving to review is the builder's last step on this revision.",
+        "body": "A implementing engineer cannot resolve its own task. Moving to review is the implementing engineer's last step on this revision.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -257,7 +257,7 @@
       "label": "task enters review",
       "sub": "active specification revision",
       "detail": {
-        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
+        "body": "The implementing engineer submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -428,7 +428,7 @@
       "label": "collect independent verdicts",
       "detail": {
         "title": "collect independent verdicts",
-        "body": "Two separate reports from two lenses. A gap between them is signal that reaches the builder."
+        "body": "Two separate reports from two lenses. A gap between them is signal that reaches the implementing engineer."
       }
     },
     {
@@ -506,7 +506,7 @@
       "icon": "circle-check",
       "detail": {
         "meta": "state: resolved",
-        "body": "Resolved by the gates, not by the builder."
+        "body": "Resolved by the gates, not by the implementing engineer."
       }
     },
     {
@@ -780,7 +780,7 @@
         },
         {
           "node": "claim",
-          "caption": "A Claude seat claims it."
+          "caption": "A Claude agent claims it."
         },
         {
           "node": "work",
@@ -788,7 +788,7 @@
         },
         {
           "node": "ceiling",
-          "caption": "The seat has room left in its context."
+          "caption": "The agent has room left in its context."
         },
         {
           "node": "submit",
@@ -852,19 +852,19 @@
         },
         {
           "node": "ceiling",
-          "caption": "The Claude seat is at 81% context."
+          "caption": "The Claude agent is at 81% context."
         },
         {
           "node": "handoff",
-          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+          "caption": "It writes handoff H1, and a Codex agent takes custody with the record intact."
         },
         {
           "node": "work",
-          "caption": "The Codex seat finishes R1."
+          "caption": "The Codex agent finishes R1."
         },
         {
           "node": "ceiling",
-          "caption": "The Codex seat has room left."
+          "caption": "The Codex agent has room left."
         },
         {
           "node": "submit",
