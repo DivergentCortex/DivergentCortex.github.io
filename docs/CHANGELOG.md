@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse technical reference gets room between paragraphs
+
+The folded Technical reference on `/library/synapse/` set its paragraphs, lists and tables 8 px apart, which read as one block of prose once opened. They now sit `--cortex-space-md` apart.
+
 ### Unversioned Synapse Library becomes a Flow Storm workspace
 
 `/library/synapse/` is no longer an article with charts stacked in it. Under the header and one demonstration button sits one Flow Storm workspace with six workflows as tabs: Operational map, Task lifecycle, Communications, Independent review, Behavioral repair and Agent continuity. Every tab draws from `synapse-operations.json`; a tab other than the map shows only its domains, with the steps, connectors and scenarios inside them, and its address carries `?workflow=<id>`. A step that links to the review close-up opens the Independent review tab in place. Under the workspace, "Technical reference" stays folded until opened and renders the whole config as text; the build's static `/library/synapse/` page carries the same reference inside a folded `<details>`, so search engines read all of it. The `/synapse/` page's highlights now come from the config's domain introductions. A simple footer credits Curtis Leggett. `library.json` keeps only Synapse's card fields and its `workspace` entry, `ReviewWorkflow.tsx` is gone, and `web/pages/library/README.md` documents the pattern for the next product. `workspace/flowReference.js` and `workspace/focusConfig.ts` are interim until the Flow Storm engine ships its reference renderer and workflow focus.

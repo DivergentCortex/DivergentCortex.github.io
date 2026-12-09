@@ -36,7 +36,7 @@
   margin: var(--cortex-space-md) 0 var(--cortex-space-xs);
 }
 .cortex-library-reference__body h3 { font-size: var(--cortex-text-heading, 1.0625rem); color: var(--cortex-data-frost); }
-.cortex-library-reference__body :is(p, ul, ol, dl, table, pre) { margin: 0 0 var(--cortex-space-sm); }
+.cortex-library-reference__body :is(p, ul, ol, dl, table, pre) { margin: 0 0 var(--cortex-space-md); }
 .cortex-library-reference__body :is(ul, ol) { padding-inline-start: var(--cortex-space-lg); }
 .cortex-library-reference__body ul { list-style: disc; }
 .cortex-library-reference__body ol { list-style: decimal; }
