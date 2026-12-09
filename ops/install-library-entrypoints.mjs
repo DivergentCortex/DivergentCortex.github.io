@@ -1,6 +1,31 @@
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { referenceHtml } from '../web/pages/library/workspace/flowReference.js'
 
 const library = JSON.parse(readFileSync(new URL('../web/pages/library/library.json', import.meta.url), 'utf8'))
+// The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
+createRequire(import.meta.url)('../web/pages/library/flow-storm/flow-storm.js')
+const { markdown } = globalThis.FlowStorm
+const productConfig = item => JSON.parse(readFileSync(new URL(`../web/pages/library/flow-storm/configs/${item.workspace.config}`, import.meta.url), 'utf8'))
+
+/** A product's highlights: its at-a-glance sections, or for a workspace product its domain introductions. */
+export function highlights(item) {
+  if (!item.workspace) return item.sections.map(([title, body]) => ({ title, html: `<p>${escape(body)}</p>` }))
+  const byTitle = new Map()
+  for (const domain of Object.values(productConfig(item).domains)) {
+    if (!domain.detail?.body) continue
+    const title = domain.detail.meta ?? domain.label
+    byTitle.set(title, (byTitle.get(title) ?? '') + markdown(domain.detail.body))
+  }
+  return [...byTitle].map(([title, html]) => ({ title, html }))
+}
+
+/** A workspace product's article: its workflows by name, then the whole technical reference from its one config, folded. */
+function workspaceHtml(item) {
+  const config = productConfig(item)
+  const workflows = '<ul>' + item.workspace.workflows.map(w => `<li>${link(`/library/${item.id}/${w.id === item.workspace.workflows[0].id ? '' : '?workflow=' + w.id}`, w.label)}</li>`).join('') + '</ul>'
+  return `<h2>Explore the engineering system</h2>${workflows}<details><summary>Technical reference</summary>${referenceHtml(config, { markdown, headingLevel: 2 })}</details>`
+}
 const entries = [...library.products, ...library.articles]
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
@@ -24,6 +49,15 @@ export function libraryPages() {
     },
   }
   for (const item of entries) {
+    if (item.workspace) {
+      pages[articleRoute(item)] = {
+        title: `${item.name} | ${item.subtitle} | Divergent Cortex`,
+        description: item.intro,
+        html: `<main><h1>${escape(item.name)}</h1><p>${escape(item.subtitle)}</p><p>${escape(item.intro)}</p><p>${link(item.workspace.demo.href, item.workspace.demo.label)}</p>${workspaceHtml(item)}${author()}<p>${link('/library/', 'Library home')}</p></main>`,
+        author: library.author.name,
+      }
+      continue
+    }
     const sections = item.sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${escape(body)}</p></section>`).join('')
     const demo = library.products.includes(item) ? `<p>${link('/' + item.id + '/', 'Explore demonstration')}</p>` : ''
     pages[articleRoute(item)] = {

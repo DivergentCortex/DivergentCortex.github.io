@@ -11,7 +11,7 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
-import { ReviewWorkflow } from './ReviewWorkflow'
+import { LibraryReference, LibraryWorkspace } from './workspace/LibraryWorkspace'
 import '@/core/layout/EngineeringArticle.css'
 
 const entries = [...library.products, ...library.articles]
@@ -67,7 +67,31 @@ function ProductDetails({ detail, accent }: { detail: Detail; accent?: string })
   </>
 }
 
+type Workspace = NonNullable<Extract<Entry, { workspace?: unknown }>['workspace']>
+
+/** A product told through its Flow Storm workspace: one demonstration entry, the workflows, then the full reference folded. */
+function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Workspace }) {
+  return (
+    <div className="cortex-engineering-article cortex-library-product">
+      <PageHeader title={entry.name} description={entry.subtitle} />
+      <div className="cortex-library-product__intro">
+        <p>{entry.intro}</p>
+        <ControlRow>
+          <Button href={workspace.demo.href}>{workspace.demo.label}</Button>
+          <Button href="/library/" variant="quiet">Library home</Button>
+        </ControlRow>
+      </div>
+      <PageSection title="Explore the engineering system">
+        <LibraryWorkspace spec={workspace} label={entry.name} />
+      </PageSection>
+      <LibraryReference spec={workspace} />
+      <footer className="cortex-library-product__credit">Created and engineered by {library.author.name}</footer>
+    </div>
+  )
+}
+
 function Article({ entry }: { entry: Entry }) {
+  if ('workspace' in entry && entry.workspace) return <WorkspaceArticle entry={entry} workspace={entry.workspace} />
   const product = library.products.some(item => item.id === entry.id)
   const accent = doorIdentity(entry.id, entry.name).accent
   return (
@@ -82,7 +106,6 @@ function Article({ entry }: { entry: Entry }) {
         }><p>{entry.intro}</p></Card>
       </PageSection>
       <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />
-      {entry.id === 'synapse' && <ReviewWorkflow />}
       {'detail' in entry && <ProductDetails detail={entry.detail} accent={accent} />}
       <PageSection title="Current scope and authorship">
         <div className="cortex-article-pair">

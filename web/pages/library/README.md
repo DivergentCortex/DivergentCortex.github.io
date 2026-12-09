@@ -4,6 +4,8 @@ The Library is the public engineering knowledge area of the existing showcase. I
 
 - `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
 - `LibraryPage.tsx`: Library index and article reader.
+- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` renders that same config as the technical reference, in the page (folded) and in the build's crawlable HTML; `focusConfig.ts` narrows the config to a workflow's domains. `flowReference.js` and `focusConfig.ts` are interim until the Flow Storm engine ships its own reference renderer and workflow focus.
+- `coverage/<product>.md`: where each section of a product's former article now lives in its config.
 - `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
 - `doorIdentity.tsx`: a product card's door mark and light.
 - `registration.tsx`: area registration and article routes.
@@ -13,3 +15,12 @@ The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcas
 The initial articles need source-backed editorial expansion. Explain what the systems do, why they exist, how they work and their current scope. Use approved sanitized screenshots and diagrams; distinguish implemented, experimental and planned capabilities. Do not publish private captures or internal documentation wholesale.
 
 Run the existing showcase build and inspect the Library doorway and article routes in a browser. The approved Pages release remains a separate manual deployment step.
+
+## A product article on Flow Storm
+
+Synapse is the reference implementation. A product moves to it with no rendering code of its own:
+
+1. Put everything the article says into one Flow Storm config in `flow-storm/configs/`. The config's `overview` holds the problem, what the system is, how it differs, status and scope. Each domain's `detail` is its introduction, with `meta` naming the at-a-glance heading it came from. Engineering decisions and known limits go on the gate or step they govern as titled `sections`. Practical scenarios become `scenarios` with their text as the `description`. Demonstration links go in the detail they demonstrate as markdown links.
+2. In `library.json`, replace the product's `sections`, `status` and `detail` with `workspace`: `config` (the file name), `demo` (the one demonstration entry) and `workflows`. Each workflow has an `id` (used as `?workflow=<id>`), a `label`, and optionally `domains` (the config domains it shows; none means the whole map) and `replaces` (other chart files whose step links open this workflow).
+3. Check that nothing was lost: every sentence of the old article should appear in the config word for word. Record where each section went in `coverage/<product>.md`.
+4. Build. The article, its `/library/<id>/` crawlable page with the reference folded under "Technical reference", and the product page's highlights (from the domain introductions) all read the config.

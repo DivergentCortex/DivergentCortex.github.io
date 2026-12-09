@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { discoveryFiles, libraryPages } from './install-library-entrypoints.mjs'
+import { discoveryFiles, highlights, libraryPages } from './install-library-entrypoints.mjs'
 
 const root = new URL('../', import.meta.url)
 const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = process.argv.slice(2)
@@ -33,7 +33,7 @@ const pages = { ...metadata.pages, ...libraryPages() }
 for (const product of library.products) {
   const route = '/' + product.id + '/'
   if (!pages[route]) throw new Error('Missing product metadata: ' + route)
-  pages[route] = { ...pages[route], author: library.author.name, html: `<main><h1>${escape(product.name)}: ${escape(product.subtitle)}</h1><p>${escape(product.intro)}</p><h2>Engineering capabilities</h2>${product.sections.map(([title, body]) => `<section><h3>${escape(title)}</h3><p>${escape(body)}</p></section>`).join('')}<p>${link('/library/' + product.id + '/', 'Read the ' + product.name + ' engineering article')}</p><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Divergent Cortex portal')}</p></main>` }
+  pages[route] = { ...pages[route], author: library.author.name, html: `<main><h1>${escape(product.name)}: ${escape(product.subtitle)}</h1><p>${escape(product.intro)}</p><h2>Engineering capabilities</h2>${highlights(product).map(({ title, html }) => `<section><h3>${escape(title)}</h3>${html}</section>`).join('')}<p>${link('/library/' + product.id + '/', 'Read the ' + product.name + ' engineering article')}</p><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Divergent Cortex portal')}</p></main>` }
 }
 pages['/'] = { ...pages['/'], html: overviewHtml, author: library.author.name }
 pages['/overview/'] = { ...pages['/overview/'], html: `<main><h1>Divergent Cortex fleet overview</h1><p>${escape(pages['/overview/'].description)}</p><ul>${library.products.map(product => `<li>${link('/' + product.id + '/', product.name)}: ${escape(product.intro)} — ${link('/library/' + product.id + '/', 'Engineering article')}</li>`).join('')}</ul><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Return to portal')}</p></main>`, author: library.author.name }

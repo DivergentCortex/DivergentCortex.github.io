@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContentState } from '@/core/components/ContentState'
-import type { FlowStormApi, FlowStormChart, FlowStormControls, FlowStormPresentation } from './flow-storm/flow-storm.js'
+import type { FlowStormApi, FlowStormChart, FlowStormControls, FlowStormOptions, FlowStormPresentation } from './flow-storm/flow-storm.js'
 import './flow-storm/flow-storm.css'
 // ELK ships as a prebuilt UMD bundle; it is served as is and loaded with a script tag.
 import elkUrl from './flow-storm/vendor/elk.bundled.js?url'
@@ -16,6 +16,8 @@ export type FlowStormFigureProps = {
   /** Link to the chart's own page for exploring a large diagram. */
   expandHref?: string
   expandLabel?: string
+  /** Opens a workflow a step's details link to. Return false to let the chart load it in place. */
+  openWorkflow?: FlowStormOptions['openWorkflow']
 }
 
 let engine: Promise<FlowStormApi> | undefined
@@ -33,7 +35,7 @@ function loadScript(src: string): Promise<void> {
 
 /** One engine for every chart on the site, loaded on first use. ELK comes
  * first so the engine finds it and uses the layered layout. */
-function loadEngine(): Promise<FlowStormApi> {
+export function loadEngine(): Promise<FlowStormApi> {
   engine ??= (window.ELK ? Promise.resolve() : loadScript(elkUrl))
     .then(() => import('./flow-storm/flow-storm-icons.js'))
     .then(() => import('./flow-storm/flow-storm.js'))
@@ -56,7 +58,9 @@ async function loadSource(source: FlowStormSource): Promise<object> {
  * keeps its details dock beside the drawing when there is room and under it
  * when there is not, and is destroyed on unmount.
  */
-export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel }: FlowStormFigureProps) {
+export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel, openWorkflow }: FlowStormFigureProps) {
+  const workflowHandler = useRef(openWorkflow)
+  workflowHandler.current = openWorkflow
   const host = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; detail?: string }>({ status: 'loading' })
   const controlsKey = JSON.stringify(controls ?? null)
@@ -76,6 +80,7 @@ export function FlowStormFigure({ config, presentation = 'expanded', controls, e
           controls: JSON.parse(controlsKey) ?? undefined,
           expandHref,
           expandLabel,
+          openWorkflow: (src, link) => workflowHandler.current ? workflowHandler.current(src, link) : false,
         })
         setState({ status: 'ready' })
       })

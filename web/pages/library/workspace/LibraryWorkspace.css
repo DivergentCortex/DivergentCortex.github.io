@@ -1,0 +1,50 @@
+/* A product's Library article: the Flow Storm workspace leads; the reference waits folded. */
+.cortex-library-product__intro {
+  display: grid;
+  gap: var(--cortex-space-md);
+  max-inline-size: 78ch;
+  color: var(--cortex-ink-prose, var(--cortex-text-primary));
+}
+.cortex-library-workspace { display: grid; min-inline-size: 0; }
+.cortex-library-workspace .fs-tabs { margin-bottom: var(--cortex-space-md); }
+.cortex-library-reference {
+  border-block-start: 1px solid color-mix(in srgb, var(--cortex-blue-ash) 70%, transparent);
+  padding-block-start: var(--cortex-space-md);
+}
+.cortex-library-reference > summary {
+  cursor: pointer;
+  font-family: var(--cortex-font-display);
+  font-size: var(--cortex-text-heading, 1.0625rem);
+  font-variant-ligatures: none;
+  color: var(--cortex-text-primary);
+}
+.cortex-library-reference > summary:focus-visible { outline: 2px solid var(--cortex-threshold-luminous); outline-offset: 4px; }
+.cortex-library-reference__lead { color: var(--cortex-steel); margin-block: var(--cortex-space-sm) 0; }
+.cortex-library-reference__body {
+  display: grid;
+  gap: var(--cortex-space-md);
+  max-inline-size: 90ch;
+  margin-block-start: var(--cortex-space-lg);
+  line-height: var(--cortex-leading-body);
+  color: var(--cortex-ink-prose, var(--cortex-text-primary));
+}
+.cortex-library-reference__body :is(h3, h4, h5, h6) {
+  font-family: var(--cortex-font-display);
+  font-weight: 400;
+  font-variant-ligatures: none;
+  color: var(--cortex-text-primary);
+  margin: var(--cortex-space-md) 0 var(--cortex-space-xs);
+}
+.cortex-library-reference__body h3 { font-size: var(--cortex-text-heading, 1.0625rem); color: var(--cortex-data-frost); }
+.cortex-library-reference__body :is(p, ul, ol, dl, table, pre) { margin: 0 0 var(--cortex-space-sm); }
+.cortex-library-reference__body :is(ul, ol) { padding-inline-start: var(--cortex-space-lg); }
+.cortex-library-reference__body ul { list-style: disc; }
+.cortex-library-reference__body ol { list-style: decimal; }
+.cortex-library-reference__body a { color: var(--cortex-threshold-bloom); }
+.cortex-library-reference__body code { font-family: var(--cortex-font-mono); font-size: 0.92em; }
+.cortex-library-reference__body dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--cortex-space-xs) var(--cortex-space-md); }
+.cortex-library-reference__body dt { color: var(--cortex-steel); }
+.cortex-library-reference__body table { border-collapse: collapse; }
+.cortex-library-reference__body :is(th, td) { text-align: start; padding: var(--cortex-space-xs) var(--cortex-space-sm); border-block-end: 1px solid color-mix(in srgb, var(--cortex-blue-ash) 60%, transparent); }
+.cortex-library-reference__body article { scroll-margin-block-start: var(--cortex-space-xl); }
+.cortex-library-product__credit { color: var(--cortex-steel); font-size: 0.875rem; }
