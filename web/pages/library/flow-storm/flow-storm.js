@@ -354,7 +354,7 @@
           n.h = 20 + n.titleLines.length * LH.title + (n.subLines.length ? 4 + n.subLines.length * LH.sub : 0);
           return;
         }
-        var padX = n.shape === "pill" ? 20 : 14;
+        var padX = n.shape === "pill" ? 22 : 17;
         var limit = (n.cfg.width || maxText) - padX * 2 - iconW;
         n.titleLines = wrap(n.label, f.title, limit);
         n.subLines = wrap(n.sub, f.sub, limit);
@@ -1254,13 +1254,11 @@
     var best = null;
     if (mode === "auto" || mode === "masonry") for (var m = 2; m <= Math.min(groups.length, screen ? 7 : 5); m++) {
       var mc = masonry(m);
-      if (root.FlowStormDebugLayout) console.log("arrange masonry", m, mc.W | 0, mc.H | 0, mc.score.toFixed(4));
       if (!best || mc.score > best.score) best = mc;
     }
     heights.forEach(function (sh) {
       widths.forEach(function (rw) {
         var c = build(sh, rw);
-        if (root.FlowStormDebugLayout) console.log("arrange", sh | 0, rw | 0, c.rows.map(function (r) { return r.stacks.map(function (st) { return st.groups.map(function (g) { return g.id; }).join("+"); }).join(" | "); }).join(" // "), c.W | 0, c.H | 0, c.score.toFixed(4));
         if (!best || c.score > best.score + 1e-9) best = c;
       });
     });
@@ -1406,6 +1404,42 @@
     return '<svg class="' + (cls || "fs-icon") + '" viewBox="0 0 24 24" aria-hidden="true">' + paths + "</svg>";
   }
 
+  // Outline of a step's plate, inset by d: the plate (0), the jamb (3) and the stone face (5).
+  function plateShape(n, d) {
+    var x = n.x - n.w / 2 + d, y = n.y - n.h / 2 + d, w = n.w - 2 * d, hh = n.h - 2 * d;
+    if (n.shape === "diamond") {
+      var a = n.w / 2, b = n.h / 2, k = Math.max(0.1, 1 - d * Math.sqrt(1 / (a * a) + 1 / (b * b)));
+      return "M" + n.x + "," + (n.y - b * k) + " L" + (n.x + a * k) + "," + n.y + " L" + n.x + "," + (n.y + b * k) + " L" + (n.x - a * k) + "," + n.y + " Z";
+    }
+    if (n.shape === "doc") {
+      var f = Math.max(4, 10 - d * 0.6);
+      return "M" + x + "," + y + " H" + (x + w - f) + " L" + (x + w) + "," + (y + f) + " V" + (y + hh) + " H" + x + " Z";
+    }
+    var r = n.shape === "pill" ? hh / 2 : Math.max(1.5, 5 - d * 0.6);
+    return "M" + (x + r) + "," + y + " H" + (x + w - r) + " A" + r + "," + r + " 0 0 1 " + (x + w) + "," + (y + r) +
+      " V" + (y + hh - r) + " A" + r + "," + r + " 0 0 1 " + (x + w - r) + "," + (y + hh) +
+      " H" + (x + r) + " A" + r + "," + r + " 0 0 1 " + x + "," + (y + hh - r) +
+      " V" + (y + r) + " A" + r + "," + r + " 0 0 1 " + (x + r) + "," + y + " Z";
+  }
+
+  // The bevel: light along the top and left of the face, shade along the bottom and right.
+  function bevelLines(n, d) {
+    if (n.shape === "diamond") {
+      var a = n.w / 2, b = n.h / 2, k = Math.max(0.1, 1 - d * Math.sqrt(1 / (a * a) + 1 / (b * b)));
+      return {
+        lit: "M" + (n.x - a * k) + "," + n.y + " L" + n.x + "," + (n.y - b * k) + " L" + (n.x + a * k) + "," + n.y,
+        dark: "M" + (n.x - a * k) + "," + n.y + " L" + n.x + "," + (n.y + b * k) + " L" + (n.x + a * k) + "," + n.y
+      };
+    }
+    var x = n.x - n.w / 2 + d, y = n.y - n.h / 2 + d, w = n.w - 2 * d, hh = n.h - 2 * d;
+    var r = n.shape === "pill" ? hh / 2 : 2;
+    var f = n.shape === "doc" ? Math.max(4, 10 - d * 0.6) : 0;
+    return {
+      lit: "M" + x + "," + (y + hh - r) + " V" + (y + r) + " Q" + x + "," + y + " " + (x + r) + "," + y + " H" + (x + w - Math.max(r, f)),
+      dark: "M" + (x + w) + "," + (y + Math.max(r, f)) + " V" + (y + hh - r) + " Q" + (x + w) + "," + (y + hh) + " " + (x + w - r) + "," + (y + hh) + " H" + (x + r)
+    };
+  }
+
   function drawChart(model, svg) {
     var uid = model.uid;
     var defs = el("defs", null, svg);
@@ -1414,11 +1448,11 @@
     var grad = el("linearGradient", { id: uid + "-panel", x1: 0, y1: 0, x2: 0.55, y2: 1 }, defs);
     el("stop", { offset: "0", "class": "fs-panel-stop-a" }, grad);
     el("stop", { offset: "1", "class": "fs-panel-stop-b" }, grad);
-    var glow = el("filter", { id: uid + "-glow", x: "-20%", y: "-40%", width: "140%", height: "180%" }, defs);
-    el("feGaussianBlur", { stdDeviation: 4, result: "b" }, glow);
-    var merge = el("feMerge", null, glow);
-    el("feMergeNode", { "in": "b" }, merge);
-    el("feMergeNode", { "in": "SourceGraphic" }, merge);
+    // The Portal stone: lit at the top left, falling to the plate (155deg in Button.css).
+    var stone = el("linearGradient", { id: uid + "-stone", x1: 0, y1: 0, x2: 0.42, y2: 1 }, defs);
+    el("stop", { offset: "0", "class": "fs-stone-a" }, stone);
+    el("stop", { offset: "0.6", "class": "fs-stone-b" }, stone);
+    el("stop", { offset: "1", "class": "fs-stone-c" }, stone);
 
     var layerGroups = el("g", { "class": "fs-groups" }, svg);
     var layerEdges = el("g", { "class": "fs-edges" }, svg);
@@ -1428,7 +1462,10 @@
     model.visibleGroups.forEach(function (g) {
       if (!g.frame) return;
       var gg = el("g", { "class": "fs-group fs-tone-" + g.tone, "data-group": g.id }, layerGroups);
+      // A raised plane: its shadow falls on the void, the plane is the translucent panel surface, and a lip of light runs along its top edge.
+      el("rect", { x: g.x + 6, y: g.y + 16, width: Math.max(0, g.w - 12), height: Math.max(0, g.h - 10), rx: 14, "class": "fs-group-shadow" }, gg);
       el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 10, "class": "fs-group-panel", fill: "url(#" + uid + "-panel)" }, gg);
+      el("path", { d: "M" + (g.x + 10) + "," + (g.y + 0.5) + " H" + (g.x + g.w - 10), "class": "fs-group-lip" }, gg);
       if (g.label) {
         el("rect", { x: g.x, y: g.y + 13, width: 2, height: 20, "class": "fs-group-stripe" }, gg);
         var tx = g.x + 18;
@@ -1461,25 +1498,33 @@
     });
 
     model.nodes.forEach(function (n) {
-      var g = el("g", {
+      var nodeEl = el("g", {
         "class": "fs-node fs-shape-" + n.shape + " fs-kind-" + n.kind + " fs-tone-" + n.tone,
         "data-node": n.id, tabindex: n.shape === "bar" ? -1 : 0, role: "button", "aria-pressed": "false",
         "aria-label": (n.label || KINDS[n.kind].label) + (n.sub ? ". " + n.sub : "")
       }, layerNodes);
+      var g = nodeEl;
       var x = n.x - n.w / 2, y = n.y - n.h / 2;
-      if (n.shape === "diamond") {
-        el("path", { d: "M" + n.x + "," + y + " L" + (x + n.w) + "," + n.y + " L" + n.x + "," + (y + n.h) + " L" + x + "," + n.y + " Z", "class": "fs-node-body" }, g);
-      } else if (n.shape === "bar") {
-        el("rect", { x: x, y: y, width: n.w, height: n.h, rx: 2, "class": "fs-node-body" }, g);
-      } else if (n.shape === "doc") {
-        var fold = 10;
-        el("path", { d: "M" + x + "," + y + " H" + (x + n.w - fold) + " L" + (x + n.w) + "," + (y + fold) + " V" + (y + n.h) + " H" + x + " Z", "class": "fs-node-body" }, g);
-        el("path", { d: "M" + (x + n.w - fold) + "," + y + " V" + (y + fold) + " H" + (x + n.w), "class": "fs-node-fold" }, g);
+      if (n.shape === "bar" || n.shape === "note") {
+        // Joins, forks and notes stay flat: a bar is a junction and a note is an annotation, not a step.
+        if (n.shape === "bar") el("rect", { x: x, y: y, width: n.w, height: n.h, rx: 2, "class": "fs-node-body" }, g);
+        else el("rect", { x: x, y: y, width: n.w, height: n.h, rx: 4, "class": "fs-node-body" }, g);
       } else {
-        el("rect", { x: x, y: y, width: n.w, height: n.h, rx: n.shape === "pill" ? n.h / 2 : (n.shape === "note" ? 4 : 5), "class": "fs-node-body" }, g);
-        if (n.shape === "store") el("path", { d: "M" + (x + 6) + "," + (y + 5) + " H" + (x + n.w - 6), "class": "fs-node-fold" }, g);
+        // A carved plate. The plate outline is the port boundary; the lift group moves inside it.
+        el("path", { d: plateShape(n, 0), "class": "fs-node-shadow" }, g);
+        el("path", { d: plateShape(n, 0), "class": "fs-node-plate" }, g);
+        g = el("g", { "class": "fs-node-lift" }, g);
+        el("path", { d: plateShape(n, 3), "class": "fs-node-halo" }, g);
+        el("path", { d: plateShape(n, 3), "class": "fs-node-jamb" }, g);
+        el("path", { d: plateShape(n, 5), "class": "fs-node-face", fill: "url(#" + uid + "-stone)" }, g);
+        el("path", { d: plateShape(n, 5), "class": "fs-node-tint" }, g);
+        var bevel = bevelLines(n, 5.5);
+        el("path", { d: bevel.lit, "class": "fs-node-bevel-lit" }, g);
+        el("path", { d: bevel.dark, "class": "fs-node-bevel-dark" }, g);
+        if (n.shape === "doc") el("path", { d: "M" + (x + n.w - 5 - 8) + "," + (y + 5) + " V" + (y + 5 + 8) + " H" + (x + n.w - 5), "class": "fs-node-fold" }, g);
+        if (n.shape === "store") el("path", { d: "M" + (x + 10) + "," + (y + 9) + " H" + (x + n.w - 10), "class": "fs-node-fold" }, g);
       }
-      if (n.shape === "bar") { n.el = g; return; }
+      if (n.shape === "bar") { n.el = nodeEl; return; }
       var hasIcon = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon];
       if (n.shape === "note") {
         var ty = y + 20;
@@ -1488,7 +1533,7 @@
         n.titleLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-title" }, g); t.textContent = l; ty += LH.title; });
         ty += 2;
         n.subLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-sub" }, g); t.textContent = l; ty += LH.sub; });
-        n.el = g; return;
+        n.el = nodeEl; return;
       }
       var block = n.titleLines.length * LH.title + (n.subLines.length ? 3 + n.subLines.length * LH.sub : 0);
       var top = n.y - block / 2 + 13;
@@ -1501,7 +1546,7 @@
       n.titleLines.forEach(function (l, i) { var t = el("text", { x: center, y: top + i * LH.title, "text-anchor": anchor, "class": "fs-node-title" }, g); t.textContent = l; });
       var sy = top + n.titleLines.length * LH.title + 2;
       n.subLines.forEach(function (l, i) { var t = el("text", { x: center, y: sy + i * LH.sub, "text-anchor": anchor, "class": "fs-node-sub" }, g); t.textContent = l; });
-      n.el = g;
+      n.el = nodeEl;
     });
   }
 
