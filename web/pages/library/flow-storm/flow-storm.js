@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.016";
+  var VERSION = "2026.12.09.017";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -2125,6 +2125,7 @@
     }
     var scenarios = cfg.scenarios || [];
     this.scenarioIndex = 0;
+    this.scenarioNote = null;
     if (scenarios.length && show.scenarios) {
       var group = h("div", { className: "cortex-radio-group fs-segment", role: "radiogroup", "aria-label": "Scenario", "data-segmented": "true" }, bar);
       this.scenarioButtons = scenarios.map(function (s, i) {
@@ -2144,6 +2145,14 @@
         var next = list[(at + (forward ? 1 : -1) + list.length) % list.length];
         next.focus(); next.click();
       });
+      // The picked scenario's description, on its own line under the picker.
+      if (scenarios.some(function (s) { return s.description; })) {
+        var noteId = this.uid + "-scenario-note";
+        this.scenarioNote = h("div", { className: "fs-scenario-note", id: noteId }, bar);
+        h("p", null, this.scenarioNote);
+        group.setAttribute("aria-describedby", noteId);
+        this.showScenarioNote();
+      }
     }
     if (scenarios.length && show.playback) {
       this.playButton = button("Play", "play", function () { self.playing ? self.pause() : self.play(); }, "primary");
@@ -2987,9 +2996,17 @@
     this.stepIndex = -1;
     this.clearTrail();
     this.updateCounter();
+    this.showScenarioNote();
     this.caption.hidden = true;
     this.setPlayLabel();
     this.returnToFit();
+  };
+
+  FlowChart.prototype.showScenarioNote = function () {
+    var note = this.scenarioNote, s = this.scenario();
+    if (!note) return;
+    note.firstChild.textContent = (s && s.description) || "";
+    note.hidden = !(s && s.description);
   };
 
   FlowChart.prototype.scenario = function () {

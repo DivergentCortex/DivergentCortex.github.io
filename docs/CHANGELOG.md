@@ -1,5 +1,8 @@
 # Changelog
 
+### Unversioned Flow Storm 2026.12.09.017: scenario description under the picker
+- The picked scenario's description shows on its own line under the scenario picker and follows the pick, where before it was only a tooltip. The schema documents scenario `description` and `narrative`. The Library page keeps its own scenario controls hidden, so it is unchanged there. Synced from mindmap `flow-storm/`
+
 ### Unversioned Flow Storm 2026.12.09.016: overview and domain introductions in the panel
 - A config's `overview` shows in the details panel when no step is selected (on opening without `select`, and on Escape), and a domain's `detail` opens from its plane title or its legend entry. The schema defines the detail shape once for steps, the overview and domains, and `validate` checks all three. The Library's workflows still open on their selected step, and charts draw as before. Synced from mindmap `flow-storm/`
 

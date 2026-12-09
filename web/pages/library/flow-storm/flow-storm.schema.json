@@ -439,7 +439,8 @@
             "type": "string"
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "One or two sentences on what the scenario shows. It sits under the scenario picker while the scenario is picked."
           },
           "stepMs": {
             "type": "integer"
@@ -474,6 +475,20 @@
                 }
               ]
             }
+          },
+          "narrative": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "Longer markdown about the scenario. `FlowStorm.reference` prints it under the description."
           }
         }
       }
