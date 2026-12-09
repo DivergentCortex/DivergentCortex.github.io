@@ -41,6 +41,10 @@ export interface FlowStormChart {
   play(): void
   pause(): void
   select(id: string): void
+  /** Shows the config's overview with no step selected; false when it has none. */
+  showOverview(): boolean
+  /** Shows a domain's introduction with no step selected; false when the domain has none. */
+  showDomain(id: string): boolean
   render(config: object): void
   destroy(): void
 }

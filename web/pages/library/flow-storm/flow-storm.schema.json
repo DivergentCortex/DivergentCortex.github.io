@@ -29,7 +29,11 @@
     },
     "select": {
       "type": "string",
-      "description": "Node id selected on load."
+      "description": "Node id selected on load. Leave it out, with an `overview` set, to open on the overview."
+    },
+    "overview": {
+      "$ref": "#/$defs/detail",
+      "description": "What the side panel shows when no step is selected: on opening when the config sets no `select`, and when the reader presses Escape in the chart. The static reference prints it first."
     },
     "autoplay": {
       "type": [
@@ -121,6 +125,10 @@
           },
           "description": {
             "type": "string"
+          },
+          "detail": {
+            "$ref": "#/$defs/detail",
+            "description": "The domain's introduction. The side panel shows it when the reader picks the domain, from its group plane's title or its legend entry, and the static reference prints it under the domain's heading."
           }
         }
       }
@@ -313,417 +321,8 @@
             "description": "Which side of its 'near' node it sits on."
           },
           "detail": {
-            "type": "object",
-            "description": "What the side panel shows when the node is selected.",
-            "properties": {
-              "title": {
-                "type": "string"
-              },
-              "meta": {
-                "type": "string",
-                "description": "Small line under the title."
-              },
-              "kind": {
-                "type": "string"
-              },
-              "body": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                ],
-                "description": "Markdown: blank lines split paragraphs; '# ', '## ', '### ' lines are headings; '- ' and '1. ' lines are lists; ``` fences a code block; inline `code`, **bold**, *emphasis*, [text](url) and [text](#node:id), which selects that step. An array is joined with line breaks."
-              },
-              "list": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "A list, each item with inline marks."
-              },
-              "ordered": {
-                "type": "boolean",
-                "description": "Number the list."
-              },
-              "fields": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "label",
-                    "value"
-                  ],
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "value": {
-                      "type": "string"
-                    },
-                    "tone": {
-                      "enum": [
-                        "threshold",
-                        "frost",
-                        "verdant",
-                        "sodium",
-                        "nebula",
-                        "ok",
-                        "warning",
-                        "critical",
-                        "steel"
-                      ]
-                    }
-                  }
-                }
-              },
-              "table": {
-                "type": "object",
-                "required": [
-                  "rows"
-                ],
-                "description": "A small table. Cells take inline marks; no HTML.",
-                "properties": {
-                  "caption": {
-                    "type": "string"
-                  },
-                  "headers": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "rows": {
-                    "type": "array",
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": [
-                          "string",
-                          "number",
-                          "null"
-                        ]
-                      }
-                    }
-                  }
-                }
-              },
-              "code": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                ],
-                "description": "A code block, shown as written."
-              },
-              "language": {
-                "type": "string",
-                "description": "Label for the code block's language."
-              },
-              "media": {
-                "type": "array",
-                "description": "Pictures and video. Paths resolve against the config file's own address.",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "src"
-                  ],
-                  "properties": {
-                    "type": {
-                      "enum": [
-                        "image",
-                        "video"
-                      ],
-                      "description": "Guessed from the file extension when left out."
-                    },
-                    "src": {
-                      "type": "string"
-                    },
-                    "alt": {
-                      "type": "string",
-                      "description": "Text for readers who cannot see the picture."
-                    },
-                    "caption": {
-                      "type": "string"
-                    },
-                    "poster": {
-                      "type": "string",
-                      "description": "Video only: picture shown before it plays."
-                    },
-                    "width": {
-                      "type": "number"
-                    },
-                    "height": {
-                      "type": "number"
-                    },
-                    "loop": {
-                      "type": "boolean"
-                    },
-                    "autoplay": {
-                      "type": "boolean",
-                      "description": "Video only: plays muted on load unless the reader prefers reduced motion."
-                    }
-                  }
-                }
-              },
-              "sections": {
-                "type": "array",
-                "description": "Titled sections under the body, each with the same content a detail can hold.",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "title": {
-                      "type": "string"
-                    },
-                    "collapsible": {
-                      "type": "boolean",
-                      "description": "Fold the section under its title."
-                    },
-                    "open": {
-                      "type": "boolean",
-                      "description": "A collapsible section starts open."
-                    },
-                    "body": {
-                      "oneOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ],
-                      "description": "Markdown: blank lines split paragraphs; '# ', '## ', '### ' lines are headings; '- ' and '1. ' lines are lists; ``` fences a code block; inline `code`, **bold**, *emphasis*, [text](url) and [text](#node:id), which selects that step. An array is joined with line breaks."
-                    },
-                    "list": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "A list, each item with inline marks."
-                    },
-                    "ordered": {
-                      "type": "boolean",
-                      "description": "Number the list."
-                    },
-                    "fields": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "required": [
-                          "label",
-                          "value"
-                        ],
-                        "properties": {
-                          "label": {
-                            "type": "string"
-                          },
-                          "value": {
-                            "type": "string"
-                          },
-                          "tone": {
-                            "enum": [
-                              "threshold",
-                              "frost",
-                              "verdant",
-                              "sodium",
-                              "nebula",
-                              "ok",
-                              "warning",
-                              "critical",
-                              "steel"
-                            ]
-                          }
-                        }
-                      }
-                    },
-                    "table": {
-                      "type": "object",
-                      "required": [
-                        "rows"
-                      ],
-                      "description": "A small table. Cells take inline marks; no HTML.",
-                      "properties": {
-                        "caption": {
-                          "type": "string"
-                        },
-                        "headers": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "rows": {
-                          "type": "array",
-                          "items": {
-                            "type": "array",
-                            "items": {
-                              "type": [
-                                "string",
-                                "number",
-                                "null"
-                              ]
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "code": {
-                      "oneOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ],
-                      "description": "A code block, shown as written."
-                    },
-                    "language": {
-                      "type": "string",
-                      "description": "Label for the code block's language."
-                    },
-                    "media": {
-                      "type": "array",
-                      "description": "Pictures and video. Paths resolve against the config file's own address.",
-                      "items": {
-                        "type": "object",
-                        "required": [
-                          "src"
-                        ],
-                        "properties": {
-                          "type": {
-                            "enum": [
-                              "image",
-                              "video"
-                            ],
-                            "description": "Guessed from the file extension when left out."
-                          },
-                          "src": {
-                            "type": "string"
-                          },
-                          "alt": {
-                            "type": "string",
-                            "description": "Text for readers who cannot see the picture."
-                          },
-                          "caption": {
-                            "type": "string"
-                          },
-                          "poster": {
-                            "type": "string",
-                            "description": "Video only: picture shown before it plays."
-                          },
-                          "width": {
-                            "type": "number"
-                          },
-                          "height": {
-                            "type": "number"
-                          },
-                          "loop": {
-                            "type": "boolean"
-                          },
-                          "autoplay": {
-                            "type": "boolean",
-                            "description": "Video only: plays muted on load unless the reader prefers reduced motion."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "related": {
-                "type": "array",
-                "description": "Other steps of this chart worth reading with this one: a node id, or {node, label}.",
-                "items": {
-                  "oneOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "object",
-                      "required": [
-                        "node"
-                      ],
-                      "properties": {
-                        "node": {
-                          "type": "string"
-                        },
-                        "label": {
-                          "type": "string",
-                          "description": "Why it is related, in a few words."
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "workflows": {
-                "type": "array",
-                "description": "Other workflows this step leads into. config opens that chart (its tab when the page has one, otherwise in place); href links to a page instead.",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "config": {
-                      "type": "string",
-                      "description": "Path to the other workflow's config, relative to this config."
-                    },
-                    "select": {
-                      "type": "string",
-                      "description": "Step to select when it opens."
-                    },
-                    "href": {
-                      "type": "string"
-                    }
-                  }
-                }
-              },
-              "links": {
-                "type": "array",
-                "description": "Links out: documentation, source, a working demo.",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "href"
-                  ],
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "href": {
-                      "type": "string"
-                    },
-                    "kind": {
-                      "type": "string",
-                      "description": "Short tag shown before the label, such as demo, docs or source."
-                    }
-                  }
-                }
-              },
-              "source": {
-                "type": "string",
-                "description": "Where the claim comes from."
-              }
-            }
+            "$ref": "#/$defs/detail",
+            "description": "What the side panel shows when the node is selected."
           }
         }
       }
@@ -1005,6 +604,421 @@
           "description": "Show the map of the whole chart while zoomed in, in screen view. Default true."
         }
       }
+    }
+  },
+  "$defs": {
+    "detail": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "meta": {
+          "type": "string",
+          "description": "Small line under the title."
+        },
+        "kind": {
+          "type": "string"
+        },
+        "body": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Markdown: blank lines split paragraphs; '# ', '## ', '### ' lines are headings; '- ' and '1. ' lines are lists; ``` fences a code block; inline `code`, **bold**, *emphasis*, [text](url) and [text](#node:id), which selects that step. An array is joined with line breaks."
+        },
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list, each item with inline marks."
+        },
+        "ordered": {
+          "type": "boolean",
+          "description": "Number the list."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "value"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "tone": {
+                "enum": [
+                  "threshold",
+                  "frost",
+                  "verdant",
+                  "sodium",
+                  "nebula",
+                  "ok",
+                  "warning",
+                  "critical",
+                  "steel"
+                ]
+              }
+            }
+          }
+        },
+        "table": {
+          "type": "object",
+          "required": [
+            "rows"
+          ],
+          "description": "A small table. Cells take inline marks; no HTML.",
+          "properties": {
+            "caption": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "code": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "A code block, shown as written."
+        },
+        "language": {
+          "type": "string",
+          "description": "Label for the code block's language."
+        },
+        "media": {
+          "type": "array",
+          "description": "Pictures and video. Paths resolve against the config file's own address.",
+          "items": {
+            "type": "object",
+            "required": [
+              "src"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "image",
+                  "video"
+                ],
+                "description": "Guessed from the file extension when left out."
+              },
+              "src": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string",
+                "description": "Text for readers who cannot see the picture."
+              },
+              "caption": {
+                "type": "string"
+              },
+              "poster": {
+                "type": "string",
+                "description": "Video only: picture shown before it plays."
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "loop": {
+                "type": "boolean"
+              },
+              "autoplay": {
+                "type": "boolean",
+                "description": "Video only: plays muted on load unless the reader prefers reduced motion."
+              }
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "description": "Titled sections under the body, each with the same content a detail can hold.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "collapsible": {
+                "type": "boolean",
+                "description": "Fold the section under its title."
+              },
+              "open": {
+                "type": "boolean",
+                "description": "A collapsible section starts open."
+              },
+              "body": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "Markdown: blank lines split paragraphs; '# ', '## ', '### ' lines are headings; '- ' and '1. ' lines are lists; ``` fences a code block; inline `code`, **bold**, *emphasis*, [text](url) and [text](#node:id), which selects that step. An array is joined with line breaks."
+              },
+              "list": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list, each item with inline marks."
+              },
+              "ordered": {
+                "type": "boolean",
+                "description": "Number the list."
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "enum": [
+                        "threshold",
+                        "frost",
+                        "verdant",
+                        "sodium",
+                        "nebula",
+                        "ok",
+                        "warning",
+                        "critical",
+                        "steel"
+                      ]
+                    }
+                  }
+                }
+              },
+              "table": {
+                "type": "object",
+                "required": [
+                  "rows"
+                ],
+                "description": "A small table. Cells take inline marks; no HTML.",
+                "properties": {
+                  "caption": {
+                    "type": "string"
+                  },
+                  "headers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "code": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "A code block, shown as written."
+              },
+              "language": {
+                "type": "string",
+                "description": "Label for the code block's language."
+              },
+              "media": {
+                "type": "array",
+                "description": "Pictures and video. Paths resolve against the config file's own address.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "src"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "image",
+                        "video"
+                      ],
+                      "description": "Guessed from the file extension when left out."
+                    },
+                    "src": {
+                      "type": "string"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "description": "Text for readers who cannot see the picture."
+                    },
+                    "caption": {
+                      "type": "string"
+                    },
+                    "poster": {
+                      "type": "string",
+                      "description": "Video only: picture shown before it plays."
+                    },
+                    "width": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    },
+                    "loop": {
+                      "type": "boolean"
+                    },
+                    "autoplay": {
+                      "type": "boolean",
+                      "description": "Video only: plays muted on load unless the reader prefers reduced motion."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "related": {
+          "type": "array",
+          "description": "Other steps of this chart worth reading with this one: a node id, or {node, label}.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "node"
+                ],
+                "properties": {
+                  "node": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "Why it is related, in a few words."
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "workflows": {
+          "type": "array",
+          "description": "Other workflows this step leads into. config opens that chart (its tab when the page has one, otherwise in place); href links to a page instead.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "config": {
+                "type": "string",
+                "description": "Path to the other workflow's config, relative to this config."
+              },
+              "select": {
+                "type": "string",
+                "description": "Step to select when it opens."
+              },
+              "href": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "description": "Links out: documentation, source, a working demo.",
+          "items": {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "description": "Short tag shown before the label, such as demo, docs or source."
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the claim comes from."
+        }
+      },
+      "description": "What the side panel shows: a step's detail, a domain's introduction or the chart's overview. Every field is optional."
     }
   }
 }

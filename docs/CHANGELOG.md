@@ -1,5 +1,8 @@
 # Changelog
 
+### Unversioned Flow Storm 2026.12.09.016: overview and domain introductions in the panel
+- A config's `overview` shows in the details panel when no step is selected (on opening without `select`, and on Escape), and a domain's `detail` opens from its plane title or its legend entry. The schema defines the detail shape once for steps, the overview and domains, and `validate` checks all three. The Library's workflows still open on their selected step, and charts draw as before. Synced from mindmap `flow-storm/`
+
 ### Unversioned Synapse scenarios: parallel branches light together, a new scenario starts clean
 
 While a scenario plays a step on one branch of parallel work, the other branch and its line light the same way, so Huginn and Muninn, or Doctor and Mentor, read as running at once rather than one after the other. Picking another scenario, or starting over, removes the previous scenario's step note from the side panel. When a scenario has played through, its button reads Play again instead of Resume.

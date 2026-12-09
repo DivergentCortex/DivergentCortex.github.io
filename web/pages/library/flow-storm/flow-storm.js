@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.015";
+  var VERSION = "2026.12.09.016";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -308,7 +308,7 @@
       }
       return out + "</article>";
     }
-    function groupDomain(g) { return g.domain || (g.tone && domains[g.tone] ? g.tone : null); }
+    function groupDomain(g) { return groupDomainId(config, g); }
     function group(g, level) {
       var members = nodes.filter(function (n) { return n.group === g.id && !bar(n); });
       if (!members.length) return "";
@@ -460,18 +460,25 @@
         if (!nodeIds[id]) errors.push("Scenario `" + (s.label || i + 1) + "` step " + (j + 1) + " names node `" + id + "`, which does not exist.");
       });
     });
-    (config.nodes || []).forEach(function (n) {
-      var d = n && n.detail;
-      if (!d) return;
+    // Every detail the panel can show: a step's, a domain's introduction and the overview.
+    function checkDetail(d, who) {
+      if (d == null) return;
+      if (typeof d !== "object" || Array.isArray(d)) { errors.push(who + " has a `detail` that is not an object."); return; }
       (d.related || []).forEach(function (r) {
         var id = typeof r === "string" ? r : r && r.node;
-        if (!nodeIds[id]) warnings.push("Node `" + n.id + "` lists related node `" + id + "`, which does not exist.");
+        if (!nodeIds[id]) warnings.push(who + " lists related node `" + id + "`, which does not exist.");
       });
-      (d.workflows || []).forEach(function (w) { if (!w || (!w.config && !w.href)) warnings.push("Node `" + n.id + "` has a workflow link with no `config` or `href`."); });
+      (d.workflows || []).forEach(function (w) { if (!w || (!w.config && !w.href)) warnings.push(who + " has a workflow link with no `config` or `href`."); });
       [d].concat(d.sections || []).forEach(function (c) {
-        (c.media || []).forEach(function (m) { if (m && m.type === "image" && !m.alt) warnings.push("Node `" + n.id + "` has a picture with no `alt` text."); });
+        (c && c.media || []).forEach(function (m) { if (m && m.type === "image" && !m.alt) warnings.push(who + " has a picture with no `alt` text."); });
       });
-    });
+    }
+    (config.nodes || []).forEach(function (n) { if (n) checkDetail(n.detail, "Node `" + n.id + "`"); });
+    Object.keys(config.domains || {}).forEach(function (id) { checkDetail(config.domains[id] && config.domains[id].detail, "Domain `" + id + "`"); });
+    if (config.overview != null) {
+      if (typeof config.overview !== "object" || Array.isArray(config.overview)) errors.push("`overview` must be an object with the same fields as a step's `detail`.");
+      else checkDetail(config.overview, "The overview");
+    }
     var pres = config.presentation;
     if (pres && pres.panel && ["dock", "below", "overlay"].indexOf(pres.panel) < 0) warnings.push("`presentation.panel` must be dock, below or overlay.");
     if (pres && pres.density && !DENSITY[pres.density]) warnings.push("`presentation.density` must be compact, comfortable or spacious.");
@@ -527,6 +534,14 @@
     });
     model.fonts = fonts;
     return model;
+  }
+
+  /* The domain a group belongs to: its own `domain`, or a tone that names a domain. */
+  function groupDomainId(config, g) {
+    var domains = config.domains || {};
+    if (g && g.domain && domains[g.domain]) return g.domain;
+    if (g && g.tone && domains[g.tone]) return g.tone;
+    return null;
   }
 
   function resolveTone(config, tone, domain, fallback) {
@@ -1686,6 +1701,15 @@
         if (g.icon && iconInto(gg, g.icon, tx, g.y + 13, 20, "fs-icon fs-group-icon")) tx += 28;
         var t = el("text", { x: tx, y: g.y + 30, "class": "fs-group-title" }, gg);
         t.textContent = g.label;
+        // A group whose domain has an introduction opens it from the plane's title.
+        var dom = groupDomainId(model.config, g.cfg);
+        if (dom && model.config.domains[dom].detail) {
+          t.setAttribute("class", "fs-group-title fs-group-title-link");
+          t.setAttribute("data-domain", dom);
+          t.setAttribute("role", "button");
+          t.setAttribute("tabindex", "0");
+          t.setAttribute("aria-label", "About " + (model.config.domains[dom].label || dom));
+        }
         el("line", { x1: g.x + 14, x2: g.x + g.w - 14, y1: g.y + METRICS.groupTitle - 4, y2: g.y + METRICS.groupTitle - 4, "class": "fs-group-rule" }, gg);
       }
     });
@@ -1819,7 +1843,7 @@
 
   /* ------------------------------------------------------------------ legend and outline */
 
-  function buildLegend(model, container) {
+  function buildLegend(model, container, chart) {
     var cfg = model.config.legend || {};
     if (cfg === false) return;
     var labels = cfg.labels || {};
@@ -1853,6 +1877,13 @@
       domainsUsed.forEach(function (d) {
         var li = h("li", null, dom);
         li.innerHTML = glyphNode("rect", domains[d].tone || "frost") + "<span>" + escapeHtml(domains[d].label || d) + (domains[d].description ? ' <em>' + escapeHtml(domains[d].description) + "</em>" : "") + "</span>";
+        // A domain with an introduction: its name opens it in the details panel.
+        if (chart && domains[d].detail) {
+          var name = li.lastChild, b = h("button", { type: "button", className: "fs-legend-link", "aria-label": "About " + (domains[d].label || d) }, li);
+          while (name.firstChild) b.appendChild(name.firstChild);
+          li.replaceChild(b, name);
+          b.addEventListener("click", function () { chart.pause(); chart.showDomain(d); });
+        }
       });
     }
   }
@@ -2060,7 +2091,7 @@
       self.showNode(self.model.nodeById[a.getAttribute("data-fs-node")]);
     });
     var below = h("div", { className: "fs-below" }, main);
-    if (this.opts.legend !== false) buildLegend(model, below);
+    if (this.opts.legend !== false) buildLegend(model, below, this);
     if (this.opts.outline !== false) buildOutline(model, below);
 
     this.view = { x: 0, y: 0, w: model.width, h: model.height };
@@ -2068,8 +2099,12 @@
     this.buildToolbar();
     this.fit();
     this.bind();
-    var first = (config.select && model.nodeById[config.select]) || model.nodes.filter(function (n) { return n.kind === "start"; })[0] || model.nodes[0];
-    this.select(first.id, { quiet: true });
+    // A config with an overview and no `select` opens on the overview; otherwise on a step.
+    if (!(config.select && model.nodeById[config.select]) && config.overview) this.showOverview();
+    else {
+      var first = (config.select && model.nodeById[config.select]) || model.nodes.filter(function (n) { return n.kind === "start"; })[0] || model.nodes[0];
+      this.select(first.id, { quiet: true });
+    }
     if (this.options.onReport) this.options.onReport(report);
     if (this.options.onRender) this.options.onRender(this);
     if (config.autoplay && config.scenarios && config.scenarios.length && !prefersReducedMotion()) this.play();
@@ -2497,6 +2532,19 @@
       if (!g.tileEl) return;
       g.tileEl.addEventListener("click", function (ev) { ev.stopPropagation(); if (self.dragged) return; self.pause(); self.zoomToGroup(g); });
     });
+    Array.prototype.forEach.call(svg.querySelectorAll(".fs-group-title-link"), function (t) {
+      var id = t.getAttribute("data-domain");
+      t.addEventListener("click", function (ev) { ev.stopPropagation(); if (self.dragged) return; self.pause(); self.showDomain(id); });
+      t.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        ev.preventDefault(); self.pause(); self.showDomain(id);
+      });
+    });
+    // Escape in the chart leaves the selected step and shows the overview, when the config has one.
+    this.viewport.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape" || !self.config.overview || !self.selected) return;
+      self.pause(); self.showOverview();
+    });
     // Tabbing onto a step that sits under its domain's tile opens the domain, so focus is never hidden.
     svg.addEventListener("focusin", function (ev) {
       if (self.tier !== "domains") return;
@@ -2712,13 +2760,76 @@
 
   FlowChart.prototype.renderDetails = function (n) {
     var self = this, d = this.details, detail = n.cfg.detail || {}, base = this.options.configUrl;
+    var eyebrow = [n.group.label, detail.kind || KINDS[n.kind].label].filter(Boolean).join(" / ");
+    this.panelHead(eyebrow, n.tone, n.icon, detail.title || n.label, detail.meta || n.sub);
+    this.detailBlocks(d, detail);
+    var links = [];
+    function hop(e, forward) {
+      var other = forward ? e.to : e.from;
+      if (other.shape === "bar") {
+        (forward ? other.outs : other.ins).forEach(function (x) { links.push({ dir: forward ? "Next" : "From", edge: x, node: forward ? x.to : x.from, via: other }); });
+      } else links.push({ dir: forward ? "Next" : "From", edge: e, node: other });
+    }
+    n.ins.forEach(function (e) { hop(e, false); });
+    n.outs.forEach(function (e) { hop(e, true); });
+    this.renderLinks(d, links);
+    if (detail.source) { var src = h("div", { className: "fs-details-source" }, d); src.innerHTML = "Source: " + inline(detail.source, base); }
+  };
+
+  /* The panel's head: eyebrow, title and meta line, over an emptied panel. */
+  FlowChart.prototype.panelHead = function (eyebrow, tone, icon, title, meta) {
+    var d = this.details;
     d.innerHTML = "";
     this.dockHead(d);
-    var eyebrow = [n.group.label, detail.kind || KINDS[n.kind].label].filter(Boolean).join(" / ");
-    var eb = h("div", { className: "fs-details-eyebrow fs-tone-" + n.tone }, d);
-    eb.innerHTML = (n.icon ? iconHtml(n.icon, "fs-icon") : "") + "<span>" + escapeHtml(eyebrow) + "</span>";
-    h("h3", { className: "fs-details-title" }, d, detail.title || n.label);
-    if (detail.meta || n.sub) h("div", { className: "fs-details-meta" }, d, detail.meta || n.sub);
+    var eb = h("div", { className: "fs-details-eyebrow" + (tone ? " fs-tone-" + tone : "") }, d);
+    eb.innerHTML = (icon ? iconHtml(icon, "fs-icon") : "") + "<span>" + escapeHtml(eyebrow) + "</span>";
+    h("h3", { className: "fs-details-title" }, d, title);
+    if (meta) h("div", { className: "fs-details-meta" }, d, meta);
+  };
+
+  /* No step selected: the chart's overview in the panel. */
+  FlowChart.prototype.showOverview = function () {
+    var ov = this.config.overview;
+    if (!ov) return false;
+    this.clearSelection();
+    this.panelHead("Overview", null, null, ov.title || this.config.title || "Overview", ov.meta);
+    this.detailBlocks(this.details, ov);
+    if (ov.source) h("div", { className: "fs-details-source" }, this.details).innerHTML = "Source: " + inline(ov.source, this.options.configUrl);
+    return true;
+  };
+
+  /* A domain's introduction in the panel, picked from a group plane's title or the legend. */
+  FlowChart.prototype.showDomain = function (id) {
+    var dm = (this.config.domains || {})[id], dd = dm && dm.detail;
+    if (!dd) return false;
+    this.clearSelection();
+    this.panelHead("Domain", resolveTone(this.config, dm.tone, null, "threshold"), null, dd.title || dm.label || id, dd.meta || dm.description);
+    this.detailBlocks(this.details, dd);
+    if (dd.source) h("div", { className: "fs-details-source" }, this.details).innerHTML = "Source: " + inline(dd.source, this.options.configUrl);
+    return true;
+  };
+
+  /* Nothing selected: no step lit, the panel left to whatever shows next. */
+  FlowChart.prototype.clearSelection = function () {
+    this.selected = null;
+    if (this.svg) this.svg.classList.remove("has-selection");
+    this.model.nodes.forEach(function (m) {
+      if (!m.el) return;
+      m.el.classList.remove("is-selected", "is-related");
+      if (m.mapEl) m.mapEl.classList.remove("is-selected");
+      if (m.shape !== "bar") m.el.setAttribute("aria-pressed", "false");
+    });
+    this.model.edges.forEach(function (e) {
+      if (e.el) e.el.classList.remove("is-related");
+      if (e.labelEl) e.labelEl.classList.remove("is-related");
+    });
+    this.markTiles();
+  };
+
+  /* A detail's content, sections, related steps, other workflows and links: the same for a
+     step, a domain's introduction and the overview. */
+  FlowChart.prototype.detailBlocks = function (d, detail) {
+    var self = this, base = this.options.configUrl;
     detailContent(d, detail, base);
     (detail.sections || []).forEach(function (sec) {
       var box;
@@ -2763,17 +2874,6 @@
         a.innerHTML = kind + "<span>" + escapeHtml(l.label || url) + "</span>";
       });
     }
-    var links = [];
-    function hop(e, forward) {
-      var other = forward ? e.to : e.from;
-      if (other.shape === "bar") {
-        (forward ? other.outs : other.ins).forEach(function (x) { links.push({ dir: forward ? "Next" : "From", edge: x, node: forward ? x.to : x.from, via: other }); });
-      } else links.push({ dir: forward ? "Next" : "From", edge: e, node: other });
-    }
-    n.ins.forEach(function (e) { hop(e, false); });
-    n.outs.forEach(function (e) { hop(e, true); });
-    this.renderLinks(d, links);
-    if (detail.source) { var src = h("div", { className: "fs-details-source" }, d); src.innerHTML = "Source: " + inline(detail.source, base); }
   };
 
   /* Body, fields, code and media: the content a detail and each of its sections can hold. */

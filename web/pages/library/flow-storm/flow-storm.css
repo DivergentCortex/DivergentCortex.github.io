@@ -291,6 +291,10 @@
   fill: var(--fs-ink);
   letter-spacing: 0.02em;
 }
+/* A plane title that opens its domain's introduction. */
+.fs-group-title-link { cursor: pointer; }
+.fs-group-title-link:is(:hover, :focus-visible) { fill: var(--cortex-portal-ink-lit); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fs-accent) 60%, transparent); text-underline-offset: 4px; }
+.fs-group-title-link:focus { outline: none; }
 .fs-group-icon { color: var(--fs-accent); }
 .fs-group-rule { stroke: color-mix(in srgb, var(--fs-accent) 18%, transparent); stroke-width: 1; }
 
@@ -541,6 +545,9 @@ details.fs-section:not([open]) > summary { margin-bottom: 0; }
 .fs-legend-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .fs-legend-items li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--fs-ink-soft); }
 .fs-legend-items em { font-style: normal; color: var(--fs-ink-quiet); font-size: 11.5px; }
+.fs-legend-link { all: unset; cursor: pointer; border-radius: 2px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fs-accent) 45%, transparent); text-underline-offset: 3px; }
+.fs-legend-link:is(:hover, :focus-visible) { color: var(--fs-ink); text-decoration-color: var(--fs-accent); }
+.fs-legend-link:focus-visible { outline: 2px solid var(--cortex-threshold-luminous); outline-offset: 2px; }
 .fs-legend-glyph { flex: none; width: 34px; height: 14px; overflow: visible; }
 .fs-legend-glyph .fs-node:not(.fs-shape-bar):not(.fs-shape-note) .fs-node-body { fill: var(--cortex-portal-plate); stroke: color-mix(in srgb, var(--fs-accent) 80%, transparent); stroke-width: 1.25; }
 .fs-legend-glyph .fs-edge-line { stroke-width: 1.75; }
