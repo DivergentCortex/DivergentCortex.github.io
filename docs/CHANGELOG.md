@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse scenarios: parallel branches light together, a new scenario starts clean
+
+While a scenario plays a step on one branch of parallel work, the other branch and its line light the same way, so Huginn and Muninn, or Doctor and Mentor, read as running at once rather than one after the other. Picking another scenario, or starting over, removes the previous scenario's step note from the side panel. When a scenario has played through, its button reads Play again instead of Resume.
+
 ### Unversioned Flow Storm 2026.12.09.015: the engine writes its own reference
 - `FlowStorm.reference(config, options)` returns a config as crawlable semantic HTML without a browser: overview, domains with their introductions, groups, every step in full with its anchors, scenarios and legend. The Library's interim `flowReference.js` can switch to it. Synced from mindmap `flow-storm/`; nothing about how charts draw changed
 

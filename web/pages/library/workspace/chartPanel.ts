@@ -86,4 +86,14 @@ export function markParallel(chart: unknown) {
     if (e.from.kind === 'fork') for (const branch of e.from.outs.filter(work)) { lit(branch); branch.to.el?.classList.add('is-visited') }
     if (e.to.kind === 'join') for (const branch of e.to.ins.filter(work)) { lit(branch); branch.from.el?.classList.add('is-visited') }
   }
+  // A step on one branch of parallel work lights its sibling branches the same way, so both read as running at once.
+  for (const e of c.model.edges.filter(edge => edge.el?.classList.contains('is-current'))) {
+    if (e.from.kind !== 'fork') continue
+    for (const branch of e.from.outs.filter(work)) { branch.el?.classList.add('is-current'); branch.to.el?.classList.add('is-current') }
+  }
+}
+
+/** Drops the step note a scenario left in the panel, once that scenario is no longer running. */
+export function clearStepNote(chart: unknown) {
+  (chart as Drawn | undefined)?.details?.querySelectorAll('.fs-details-step').forEach(note => note.remove())
 }

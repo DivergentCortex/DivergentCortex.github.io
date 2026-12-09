@@ -6,7 +6,7 @@ import { Select } from '@/core/components/FormControls'
 import { ControlRow } from '@/core/layout/Workspace'
 import { FlowStormFigure, loadEngine } from '../FlowStormFigure'
 import type { FlowStormChart } from '../flow-storm/flow-storm.js'
-import { appendContext, markParallel, type PanelConfig } from './chartPanel'
+import { appendContext, clearStepNote, markParallel, type PanelConfig } from './chartPanel'
 import { referenceHtml } from './flowReference.js'
 import { focusConfig } from './focusConfig'
 import './LibraryWorkspace.css'
@@ -118,6 +118,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
   function choose(index: number) {
     setScenario(index)
     chart.current?.useScenario(index)
+    clearStepNote(chart.current)
     sync()
   }
   function act(run: (c: Driven) => void) {
@@ -151,11 +152,11 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
         {active.description && <p className="cortex-library-scenario__description">{active.description}</p>}
         <ControlRow>
           <Button size="small" onClick={() => act(c => c.playing ? c.pause() : c.play())}>
-            {play.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{play.playing ? 'Pause' : play.step >= 0 ? 'Resume' : 'Play'}
+            {play.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{play.playing ? 'Pause' : play.step >= active.steps.length - 1 ? 'Play again' : play.step >= 0 ? 'Resume' : 'Play'}
           </Button>
           <Button size="small" variant="quiet" iconOnly aria-label="Previous step" onClick={() => act(c => c.step(-1))}><SkipBack aria-hidden="true" /></Button>
           <Button size="small" variant="quiet" iconOnly aria-label="Next step" onClick={() => act(c => c.step(1))}><SkipForward aria-hidden="true" /></Button>
-          <Button size="small" variant="quiet" iconOnly aria-label="Start over" onClick={() => act(c => c.restart())}><RotateCcw aria-hidden="true" /></Button>
+          <Button size="small" variant="quiet" iconOnly aria-label="Start over" onClick={() => act(c => { c.restart(); clearStepNote(c) })}><RotateCcw aria-hidden="true" /></Button>
           <span className="cortex-library-scenario__count" aria-live="polite">{play.step >= 0 ? `Step ${play.step + 1} of ${active.steps.length}` : `${active.steps.length} steps`}</span>
         </ControlRow>
       </div>}
