@@ -148,7 +148,7 @@
       "id": "claim",
       "group": "build",
       "label": "Builder claims",
-      "sub": "claimed \u2192 in_progress",
+      "sub": "claimed → in_progress",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
@@ -202,7 +202,7 @@
       "id": "revise",
       "group": "build",
       "label": "Next revision",
-      "sub": "R1, R2 \u2026 carries the fix",
+      "sub": "R1, R2 … carries the fix",
       "icon": "history",
       "detail": {
         "meta": "rework",
@@ -210,14 +210,98 @@
       }
     },
     {
+      "id": "reviewEntry",
+      "kind": "start",
+      "label": "Task enters review",
+      "sub": "state: review",
+      "detail": {
+        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewPreflight",
+      "label": "Declared test preflight",
+      "sub": "before reviewer launch",
+      "detail": {
+        "body": "The review runner executes the declared test command before provider selection, freezing or launching Ravens. A failed preflight refuses the job before reviewer tokens are spent."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewModels",
+      "label": "Filter providers and models",
+      "sub": "enabled · permitted models",
+      "detail": {
+        "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewQuota",
+      "label": "Read provider quotas",
+      "sub": "Palimpsest availability evidence",
+      "detail": {
+        "body": "The review runner queries Palimpsest provider usage for the eligible model/provider candidates. Missing or stale readings can trigger a quota refresh when configured. The current job admission path uses the returned eligible providers."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewProbe",
+      "label": "Probe eligible providers",
+      "sub": "adapter availability",
+      "detail": {
+        "body": "Provider adapters are probed in parallel. Only providers reporting available remain enabled in the selection configuration."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewAvailable",
+      "kind": "gate",
+      "label": "Provider available?",
+      "detail": {
+        "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission with PROVIDER_LIMITED."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewLimited",
+      "kind": "end",
+      "label": "Provider limited",
+      "tone": "critical",
+      "sub": "no reviewer launched",
+      "detail": {
+        "body": "No eligible provider is available. This is a provider admission refusal, not a Raven verdict."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewAssign",
+      "label": "Assign Huginn and Muninn",
+      "sub": "server-controlled seeded ordering",
+      "detail": {
+        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest. The caller cannot choose the seed or pin the pair."
+      },
+      "group": "review"
+    },
+    {
+      "id": "reviewInventory",
+      "label": "Recheck providers and MCP",
+      "sub": "availability · tool inventory",
+      "detail": {
+        "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch."
+      },
+      "group": "review"
+    },
+    {
       "id": "dispatch",
       "group": "review",
       "label": "Proving Grounds dispatch",
-      "sub": "checks reviewer MCP inventory",
+      "sub": "headless review dispatch",
       "icon": "radar",
       "detail": {
         "meta": "headless dispatch",
-        "body": "Moving a task to review invokes Proving Grounds. It checks each reviewer's declared MCP inventory before launching the pair, and recovers interrupted jobs across restarts."
+        "body": "Moving a task to review invokes Proving Grounds headless dispatch. Interrupted jobs are recovered across restarts. Provider eligibility, quota evidence, availability and declared reviewer MCP inventory are checked before launching the independent pair."
       }
     },
     {
@@ -461,7 +545,7 @@
     },
     {
       "from": "submit",
-      "to": "dispatch",
+      "to": "reviewEntry",
       "kind": "handoff",
       "label": "review"
     },
@@ -481,12 +565,6 @@
       "to": "slot",
       "kind": "wait",
       "back": true
-    },
-    {
-      "from": "slot",
-      "to": "fork",
-      "kind": "yes",
-      "label": "free"
     },
     {
       "from": "fork",
@@ -528,7 +606,7 @@
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "PASS \u00d72"
+      "label": "PASS ×2"
     },
     {
       "from": "mimir",
@@ -565,6 +643,53 @@
       "to": "revLedger",
       "kind": "evidence",
       "label": "verdicts"
+    },
+    {
+      "from": "reviewEntry",
+      "to": "dispatch"
+    },
+    {
+      "from": "slot",
+      "to": "reviewPreflight",
+      "kind": "yes",
+      "label": "free"
+    },
+    {
+      "from": "reviewPreflight",
+      "to": "reviewModels"
+    },
+    {
+      "from": "reviewModels",
+      "to": "reviewQuota"
+    },
+    {
+      "from": "reviewQuota",
+      "to": "reviewProbe"
+    },
+    {
+      "from": "reviewProbe",
+      "to": "reviewAvailable"
+    },
+    {
+      "from": "reviewAvailable",
+      "to": "reviewLimited",
+      "kind": "no",
+      "label": "none",
+      "side": "right"
+    },
+    {
+      "from": "reviewAvailable",
+      "to": "reviewAssign",
+      "kind": "yes",
+      "label": "available"
+    },
+    {
+      "from": "reviewAssign",
+      "to": "reviewInventory"
+    },
+    {
+      "from": "reviewInventory",
+      "to": "fork"
     }
   ],
   "scenarios": [
@@ -583,6 +708,46 @@
         {
           "node": "submit",
           "caption": "R0 goes to review."
+        },
+        {
+          "node": "reviewEntry",
+          "caption": "The active revision enters independent review."
+        },
+        {
+          "node": "dispatch",
+          "caption": "Proving Grounds accepts the review request."
+        },
+        {
+          "node": "slot",
+          "caption": "A review-pair slot is available."
+        },
+        {
+          "node": "reviewPreflight",
+          "caption": "The declared test preflight runs before reviewer launch."
+        },
+        {
+          "node": "reviewModels",
+          "caption": "Only enabled, permitted reviewer models are considered."
+        },
+        {
+          "node": "reviewQuota",
+          "caption": "Palimpsest supplies quota eligibility."
+        },
+        {
+          "node": "reviewProbe",
+          "caption": "Eligible provider adapters are probed for availability."
+        },
+        {
+          "node": "reviewAvailable",
+          "caption": "At least one eligible provider is available."
+        },
+        {
+          "node": "reviewAssign",
+          "caption": "The runner assigns providers to the independent Ravens."
+        },
+        {
+          "node": "reviewInventory",
+          "caption": "Selected provider availability and declared MCP inventories are verified."
         },
         {
           "node": "fork",
@@ -630,8 +795,46 @@
         "work",
         "ceiling",
         "submit",
-        "dispatch",
-        "slot",
+        {
+          "node": "reviewEntry",
+          "caption": "The active revision enters independent review."
+        },
+        {
+          "node": "dispatch",
+          "caption": "Proving Grounds accepts the review request."
+        },
+        {
+          "node": "slot",
+          "caption": "A review-pair slot is available."
+        },
+        {
+          "node": "reviewPreflight",
+          "caption": "The declared test preflight runs before reviewer launch."
+        },
+        {
+          "node": "reviewModels",
+          "caption": "Only enabled, permitted reviewer models are considered."
+        },
+        {
+          "node": "reviewQuota",
+          "caption": "Palimpsest supplies quota eligibility."
+        },
+        {
+          "node": "reviewProbe",
+          "caption": "Eligible provider adapters are probed for availability."
+        },
+        {
+          "node": "reviewAvailable",
+          "caption": "At least one eligible provider is available."
+        },
+        {
+          "node": "reviewAssign",
+          "caption": "The runner assigns providers to the independent Ravens."
+        },
+        {
+          "node": "reviewInventory",
+          "caption": "Selected provider availability and declared MCP inventories are verified."
+        },
         "fork",
         "huginn",
         "muninn",

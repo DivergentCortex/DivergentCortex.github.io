@@ -8,6 +8,8 @@ import './LibraryWorkspace.css'
 export type Workflow = {
   id: string
   label: string
+  /** Initial step for this workflow. */
+  select?: string
   /** Domains of the product config this workflow shows; none means the whole map. */
   domains?: readonly string[]
   /** Other chart files whose links open this workflow instead. */
@@ -46,7 +48,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
   const [current, setCurrent] = useState(() => workflowFromUrl(spec.workflows))
   const [select, setSelect] = useState<string>()
   const workflow = spec.workflows.find(w => w.id === current) ?? spec.workflows[0]
-  const focused = useMemo(() => config && focusConfig(config, workflow.domains, select), [config, workflow, select])
+  const focused = useMemo(() => config && focusConfig(config, workflow.domains, select ?? workflow.select), [config, workflow, select])
 
   function open(id: string, step?: string) {
     setSelect(step)

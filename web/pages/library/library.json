@@ -42,7 +42,8 @@
             ],
             "replaces": [
               "synapse-review.json"
-            ]
+            ],
+            "select": "reviewEntry"
           },
           {
             "id": "repair",

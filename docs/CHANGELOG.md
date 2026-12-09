@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse reviewer admission coverage
+
+Added explicit task-entry, declared-test preflight, reviewer-model eligibility, Palimpsest quota evidence, adapter probes, availability decision, provider assignment and MCP checks to the operational and standalone review configurations. The focused independent-review workflow selects task entry instead of an incidental evidence step. Updated playback paths to show the admission sequence. Grounded in MyelinDrite Proving Grounds `job-manager.ts`, `selection.ts`, and `provider-quota.ts`. No renderer changes or fabricated version allocation.
+
 ### Unversioned Synapse technical reference gets room between paragraphs
 
 The folded Technical reference on `/library/synapse/` set its paragraphs, lists and tables 8 px apart, which read as one block of prose once opened. They now sit `--cortex-space-md` apart.
