@@ -11,6 +11,7 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
+import { ReviewWorkflow } from './ReviewWorkflow'
 import '@/core/layout/EngineeringArticle.css'
 
 const entries = [...library.products, ...library.articles]
@@ -81,6 +82,7 @@ function Article({ entry }: { entry: Entry }) {
         }><p>{entry.intro}</p></Card>
       </PageSection>
       <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />
+      {entry.id === 'synapse' && <ReviewWorkflow />}
       {'detail' in entry && <ProductDetails detail={entry.detail} accent={accent} />}
       <PageSection title="Current scope and authorship">
         <div className="cortex-article-pair">

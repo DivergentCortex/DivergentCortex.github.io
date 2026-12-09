@@ -40,3 +40,17 @@
 @media (max-width: 64rem) {
   .cortex-article-pair, .cortex-article-topics { grid-template-columns: minmax(0, 1fr); }
 }
+
+.cortex-workflow-figure { margin: 0; display: grid; gap: var(--cortex-space-md); }
+.cortex-workflow-figure svg { inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--cortex-font-sans); }
+.cortex-workflow-figure figcaption { font-size: var(--cortex-text-data); color: var(--cortex-ink-prose); }
+.cortex-workflow-lanes path { fill: none; stroke: var(--cortex-control-highlight); stroke-dasharray: 4 5; }
+.cortex-workflow-lanes text { fill: var(--cortex-steel-bright); font-family: var(--cortex-font-mono); font-size: 10px; letter-spacing: .08em; }
+.cortex-workflow-lines path { fill: none; stroke: var(--cortex-data-frost); stroke-width: 1.5; }
+.cortex-workflow-lines .cortex-workflow-return { stroke: var(--cortex-status-warning); stroke-dasharray: 5 3; }
+.cortex-workflow-node rect, .cortex-workflow-gate { fill: var(--cortex-surface-elevated); stroke: var(--cortex-data-frost); stroke-width: 1.2; }
+.cortex-workflow-node text { text-anchor: middle; fill: var(--cortex-text-primary); font-size: 13px; }
+.cortex-workflow-node .cortex-workflow-sub { font-size: 10px; fill: var(--cortex-ink-prose); }
+.cortex-workflow-labels text { font-size: 10px; fill: var(--cortex-ink-prose); }
+.cortex-workflow-labels .cortex-workflow-rework { fill: var(--cortex-status-warning); }
+.cortex-workflow-node .cortex-workflow-success { stroke: var(--cortex-status-ok); }
