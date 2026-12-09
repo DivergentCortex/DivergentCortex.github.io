@@ -524,6 +524,14 @@
         }
       }
     },
+    "view": {
+      "enum": ["auto", "page", "screen"],
+      "description": "page draws the chart at reading size down the page. screen fits the whole chart in one screen, arranged to the screen's shape, with zoom, pan and a playback camera that follows each step at reading size. auto, the default, picks screen when the chart would fill more than about a screen and a half."
+    },
+    "readScale": {
+      "type": "number",
+      "description": "Scale the playback camera zooms to in screen view. Default 0.95."
+    },
     "minScale": {
       "type": "number",
       "description": "Smallest scale the chart is shown at before it pans sideways instead of shrinking. Default 0.7."

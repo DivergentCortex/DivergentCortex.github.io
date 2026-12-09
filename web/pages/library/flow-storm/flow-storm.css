@@ -85,6 +85,9 @@
   background: var(--cortex-panel-surface, linear-gradient(160deg, rgb(18 18 27 / 0.93), rgb(8 8 13 / 0.95)));
   border-radius: 0 var(--cortex-radius-panel, 10px) var(--cortex-radius-panel, 10px) 0;
 }
+/* Screen view: a chart too big for the page fills one screen; the dock narrows and scrolls on its own. */
+.fs-screen .fs-stage { grid-template-columns: minmax(0, 1fr) 288px; }
+.fs-screen .fs-details { position: static; max-height: calc(100vh - 130px); }
 @media (max-width: 959.98px) {
   .fs-stage { grid-template-columns: minmax(0, 1fr); }
   .fs-dock { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--fs-ink-quiet) 16%, transparent); border-radius: 0 0 var(--cortex-radius-panel, 10px) var(--cortex-radius-panel, 10px); }
@@ -182,7 +185,18 @@
 
 /* ---------------------------------------------------------------- figure */
 
-.fs-figure { margin: 0; }
+.fs-figure { margin: 0; position: relative; }
+.fs-caption-float {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: min(560px, calc(100% - 28px));
+  z-index: 2;
+  background: color-mix(in srgb, var(--fs-trace) 10%, rgb(10 10 16 / 0.94));
+  box-shadow: inset 2px 0 0 var(--fs-trace), 0 10px 28px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(6px);
+}
+.fs-caption-float.is-detour { background: rgb(10 10 16 / 0.94); }
 .fs-viewport {
   position: relative;
   overflow: hidden;

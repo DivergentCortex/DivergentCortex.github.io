@@ -50,6 +50,8 @@
 
   var LH = { title: 18, sub: 15 };
   var DOCK_WIDTH = 340;
+  // A chart too big to read whole on the page gets a narrower dock, so the chart keeps the width.
+  var SCREEN_DOCK_WIDTH = 288;
 
   var METRICS = {
     groupPad: 22,
@@ -140,6 +142,8 @@
   }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  /* The chart's height in screen view: one screen less the controls above it. */
+  function screenHeight() { return clamp((root.innerHeight || 900) - 130, 520, 1100); }
 
   function prefersReducedMotion() {
     return root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1112,6 +1116,17 @@
     var maxScale = cfg.maxScale || 1.1;
     var area = groups.reduce(function (t, g) { return t + g.needW * g.needH; }, 0);
     var edgePad = METRICS.canvasPad * 2;
+    // Screen view: a chart whose parts would fill more than about a screen and a half
+    // at full size is arranged to the screen's shape and shown whole, with zoom for detail.
+    var screen = cfg.view === "screen" || (cfg.view !== "page" && viewW >= 640 && area > viewW * viewH * 1.5);
+    model.screen = screen;
+    if (screen && model.docked) { viewW += DOCK_WIDTH - SCREEN_DOCK_WIDTH; model.viewW = viewW; }
+    if (screen && !cfg.gridGap) gap = 32;
+    // In screen view the best arrangement is the one that fits the screen at the largest scale.
+    function screenScore(W, H, fill) {
+      var s = Math.min(maxScale, viewW / W, viewH / H);
+      return s * Math.pow(fill, 0.25);
+    }
 
     function build(stackH, rowW) {
       var stacks = [], cur = null;
@@ -1134,6 +1149,7 @@
       // Fewer, longer jumps between rows read worse than a tidy grid; prefer fewer rows at equal score.
       // A chart that leaves most of its width empty wastes the page.
       var use = Math.pow(Math.min(1, (W * s) / viewW), 0.5);
+      if (screen) return { rows: rows, W: W, H: H, score: screenScore(W, H, fill) * (1 - 0.005 * rows.length) };
       return { rows: rows, W: W, H: H, score: readable * fill * shape * use * (1 - 0.01 * rows.length) };
     }
     var tallest = groups.reduce(function (m, g) { return Math.max(m, g.needH); }, 0);
@@ -1143,6 +1159,11 @@
     var heights = mode === "rows" ? [0] : [0, tallest, tallest * 1.25, tallest * 1.5];
     if (mode !== "rows") for (var k = 1; k <= Math.min(groups.length, 6); k++) heights.push(Math.max(tallest, totalH / k));
     var widths = mode === "columns" ? [Infinity] : [1.1, 1, 0.95, 0.9, 0.8, 0.7].map(function (s) { return Math.max(widest, viewW / s - edgePad); }).concat([widest]);
+    if (screen) {
+      var aspect = viewW / viewH, side = Math.sqrt(area * 1.35);
+      [0.7, 0.85, 1, 1.15, 1.3, 1.5].forEach(function (f) { widths.push(Math.max(widest, side * Math.sqrt(aspect) * f)); });
+      [0.6, 0.75, 0.9, 1.05, 1.2].forEach(function (f) { heights.push(Math.max(tallest, side / Math.sqrt(aspect) * f)); });
+    }
     // Masonry: each group, in flow order, joins the column that is shortest so far.
     function masonry(k) {
       var cols = [];
@@ -1159,10 +1180,11 @@
       var tall = (H * s) / viewH;
       var shape = tall > 2.2 ? Math.pow(2.2 / tall, 0.6) : 1;
       var use = Math.pow(Math.min(1, (W * s) / viewW), 0.5);
+      if (screen) return { rows: [row], W: W, H: H, score: screenScore(W, H, area / (W * H)) * 0.99 };
       return { rows: [row], W: W, H: H, score: readable * (area / (W * H)) * shape * use * 0.98 };
     }
     var best = null;
-    if (mode === "auto" || mode === "masonry") for (var m = 2; m <= Math.min(groups.length, 5); m++) {
+    if (mode === "auto" || mode === "masonry") for (var m = 2; m <= Math.min(groups.length, screen ? 7 : 5); m++) {
       var mc = masonry(m);
       if (root.FlowStormDebugLayout) console.log("arrange masonry", m, mc.W | 0, mc.H | 0, mc.score.toFixed(4));
       if (!best || mc.score > best.score) best = mc;
@@ -1549,8 +1571,9 @@
     model.uid = this.uid;
     // The space the chart will have, so groups can be arranged to read at a good size.
     var hostW = this.host.clientWidth || (root.innerWidth || 1200);
-    model.viewW = (hostW >= 960 ? hostW - DOCK_WIDTH : hostW) - 4;
-    model.viewH = Math.min(root.innerHeight || 900, 1100);
+    model.docked = hostW >= 960;
+    model.viewW = (model.docked ? hostW - DOCK_WIDTH : hostW) - 4;
+    model.viewH = screenHeight();
     this.model = model;
     sizeNodes(model);
     var token = this.renderToken = (this.renderToken || 0) + 1;
@@ -1612,6 +1635,8 @@
     this.stage = stage;
     var figure = h("figure", { className: "fs-figure" }, stage);
     this.viewport = h("div", { className: "fs-viewport" }, figure);
+    // In screen view the step caption floats over the chart, so playback never pushes it off screen.
+    if (model.screen) { figure.appendChild(this.caption); this.caption.classList.add("fs-caption-float"); }
     var svg = el("svg", { "class": "fs-svg", role: "group", "aria-label": config.ariaLabel || config.title || "Flowchart", xmlns: SVGNS }, this.viewport);
     this.svg = svg;
     drawChart(model, svg);
@@ -1666,7 +1691,7 @@
       button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
       button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
     }
-    if (show.fit) button("Fit", "scan", function () { self.fit(); }, "quiet", { title: "Fit the whole chart" });
+    if (show.fit) button("Fit", "scan", function () { self.fit(true); }, "quiet", { title: "Fit the whole chart" });
     if (this.opts.expandHref) {
       // Icon only, like full screen, so the toolbar keeps one row while a scenario plays.
       var expandLabel = this.opts.expandLabel || "Open the full chart";
@@ -1681,14 +1706,17 @@
   FlowChart.prototype.applyView = function () {
     var v = this.view;
     this.svg.setAttribute("viewBox", v.x.toFixed(1) + " " + v.y.toFixed(1) + " " + v.w.toFixed(1) + " " + v.h.toFixed(1));
-    this.viewport.classList.toggle("fs-zoomed", v.w < this.model.width - 1 || v.h < this.model.height - 1);
+    var o = this.model.screen && this.overview;
+    this.viewport.classList.toggle("fs-zoomed", o ? v.w < o.w - 1 : (v.w < this.model.width - 1 || v.h < this.model.height - 1));
   };
-  FlowChart.prototype.fit = function () {
+  FlowChart.prototype.fit = function (animate) {
     if (this.destroyed || !this.viewport) return;
     var m = this.model;
     this.view = { x: 0, y: 0, w: m.width, h: m.height };
     var full = this.host.matches(":fullscreen");
     var maxScale = this.config.maxScale || 1.1;
+    this.host.classList.toggle("fs-screen", !!m.screen);
+    if (m.screen) return this.fitScreen(full, animate);
     // A chart narrower than the page keeps its frame tight around it, details dock alongside.
     var hostW = this.host.clientWidth || m.width;
     var docked = hostW >= 960;
@@ -1712,10 +1740,60 @@
     this.viewport.style.height = Math.round(m.height * scale) + "px";
     this.applyView();
   };
+  /* Screen view: the whole chart in one screen, centred; zoom and pan read the detail. */
+  FlowChart.prototype.fitScreen = function (full, animate) {
+    var m = this.model;
+    this.main.style.maxWidth = "";
+    this.wideFit = false;
+    this.viewport.classList.remove("fs-wide");
+    var height = full ? (root.innerHeight || 900) - 120 : screenHeight();
+    this.viewport.style.height = Math.round(height) + "px";
+    var box = this.viewport.getBoundingClientRect();
+    var width = box.width || m.width;
+    var scale = Math.min(this.config.maxScale || 1.1, width / m.width, height / m.height);
+    var vw = width / scale, vh = height / scale;
+    this.overview = { x: (m.width - vw) / 2, y: (m.height - vh) / 2, w: vw, h: vh };
+    this.overviewScale = scale;
+    this.setView(this.overview, !!animate);
+  };
+  /* Move the view, easing between the old and new box unless motion is reduced. */
+  FlowChart.prototype.setView = function (target, animate) {
+    var self = this, from = this.view;
+    cancelAnimationFrame(this._anim);
+    if (!animate || !from || prefersReducedMotion()) { this.view = Object.assign({}, target); this.applyView(); return; }
+    var t0 = null, dur = 420;
+    var step = function (t) {
+      if (self.destroyed || !self.svg) return;
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      self.view = {
+        x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e,
+        w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e
+      };
+      self.applyView();
+      if (k < 1) self._anim = requestAnimationFrame(step);
+    };
+    this._anim = requestAnimationFrame(step);
+  };
+  /* In screen view, bring a node up to reading size: a playback step follows the camera. */
+  FlowChart.prototype.focusNode = function (n) {
+    var m = this.model, o = this.overview;
+    if (!m.screen || !o || !n) return;
+    var read = this.config.readScale || 0.95;
+    if (this.overviewScale >= read * 0.85) return;
+    var k = Math.min(this.overviewScale / read, this.view.w / o.w);
+    var w = o.w * k, hh = o.h * k;
+    this.setView({
+      x: clamp(n.x - w / 2, Math.min(0, o.x), Math.max(0, m.width - w)),
+      y: clamp(n.y - hh / 2, Math.min(0, o.y), Math.max(0, m.height - hh)),
+      w: w, h: hh
+    }, true);
+  };
   FlowChart.prototype.zoom = function (factor, cx, cy) {
     var v = this.view, m = this.model;
     this.wideFit = false;
-    var nw = clamp(v.w * factor, m.width / 8, m.width * 1.05);
+    cancelAnimationFrame(this._anim);
+    var nw = clamp(v.w * factor, m.width / 8, Math.max(m.width * 1.05, this.overview && m.screen ? this.overview.w : 0));
     var nh = nw * (v.h / v.w);
     if (cx === undefined) { cx = v.x + v.w / 2; cy = v.y + v.h / 2; }
     v.x = cx - (cx - v.x) * (nw / v.w);
@@ -1725,7 +1803,13 @@
   };
   FlowChart.prototype.centerOn = function (n) {
     var v = this.view, m = this.model;
+    if (m.screen) {
+      if (!this.overview || v.w >= this.overview.w - 1) return;
+      return this.setView({ x: clamp(n.x - v.w / 2, -v.w * 0.25, m.width - v.w * 0.75), y: clamp(n.y - v.h / 2, -v.h * 0.25, m.height - v.h * 0.75), w: v.w, h: v.h }, true);
+    }
     if (v.w >= m.width - 1 && v.h >= m.height - 1) return;
+    // A wide chart shown at reading scale pans sideways only; the page scrolls it vertically.
+    if (this.wideFit) { v.x = clamp(n.x - v.w / 2, 0, Math.max(0, m.width - v.w)); return this.applyView(); }
     v.x = clamp(n.x - v.w / 2, -v.w * 0.25, m.width - v.w * 0.75);
     v.y = clamp(n.y - v.h / 2, -v.h * 0.25, m.height - v.h * 0.75);
     this.applyView();
@@ -2024,6 +2108,7 @@
     this.stepIndex = index;
     this.caption.classList.remove("is-detour");
     this.select(node.id, { scenario: true });
+    this.focusNode(node);
     this.svg.classList.add("is-playing");
     var text = typeof cur === "string" ? "" : cur.caption || "";
     this.caption.hidden = !text;
