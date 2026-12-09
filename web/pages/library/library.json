@@ -829,8 +829,7 @@
     }
   ],
   "author": {
-    "name": "Curtis Leggett",
-    "url": "https://github.com/kizer88"
+    "name": "Curtis Leggett"
   },
   "title": "Library",
   "description": "Explore the systems, architectural decisions and engineering work behind Divergent Cortex.",

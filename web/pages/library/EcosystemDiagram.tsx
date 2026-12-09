@@ -1,4 +1,3 @@
-import { Button } from '@/core/components/Button'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { Card } from '@/core/components/Surface'
 import { PageSection } from '@/core/layout/Page'
@@ -20,9 +19,9 @@ export function EcosystemDiagram() {
           {tier.map(id => <SystemCard key={id} id={id} />)}
         </Card>
       ))}
-      <Card footer={<Button href={library.author.url} variant="quiet" size="small">{library.author.name}</Button>}>
+      <Card>
         <RecessedWell>{library.diagram.note}</RecessedWell>
-        <RecessedWell>Created and engineered by</RecessedWell>
+        <RecessedWell>Created and engineered by {library.author.name}</RecessedWell>
       </Card>
     </PageSection>
   )

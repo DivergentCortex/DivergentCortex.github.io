@@ -382,3 +382,9 @@
   gap: var(--cortex-space-xs);
   justify-items: start;
 }
+
+.portal__author {
+  font-family: var(--cortex-font-sans);
+  font-size: var(--cortex-text-label);
+  color: var(--cortex-steel-bright);
+}

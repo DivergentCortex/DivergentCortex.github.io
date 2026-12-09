@@ -61,7 +61,8 @@ function Article({ entry }: { entry: Entry }) {
         </PageSection>
         <PageSection title="Current scope" data-flex="aside">
           <Card><p>{entry.status}</p></Card>
-          <Card title="Author" footer={<Button href={library.author.url} variant="quiet" size="small">{library.author.name}</Button>}>
+          <Card title="Author">
+            <p>{library.author.name}</p>
             <RecessedWell>Creator of Divergent Cortex</RecessedWell>
           </Card>
         </PageSection>

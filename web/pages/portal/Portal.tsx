@@ -189,7 +189,7 @@ export function Portal() {
         {import.meta.env.VITE_SHOWCASE && <Card className="portal__overview">
           <p>{overview.text} <Button href="/library/" variant="quiet" size="small">Explore the engineering Library</Button></p>
         </Card>}
-        <Button href="https://github.com/kizer88" variant="quiet" size="small">Created and engineered by Curtis Leggett</Button>
+        <span className="portal__author">Created and engineered by Curtis Leggett</span>
       </div>
       <div ref={veil} className="portal__veil" aria-hidden="true" />
     </section>

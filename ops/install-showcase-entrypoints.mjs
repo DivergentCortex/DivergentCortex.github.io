@@ -24,7 +24,7 @@ const overviewHtml = [
   ...overview.pieces.map(piece => `<li><a href="${escape(piece.href)}">${escape(piece.title)}</a>: ${escape(piece.text)}</li>`),
   '</ul>',
   '<p><a href="/library/">Explore the engineering Library</a></p>',
-  '<p>Created and engineered by <a href="https://github.com/kizer88">Curtis Leggett</a>.</p>',
+  '<p>Created and engineered by Curtis Leggett.</p>',
   '</main>',
 ].join('')
 

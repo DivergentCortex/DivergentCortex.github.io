@@ -6,7 +6,7 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
 const articleRoute = item => `/library/${item.id}/`
 const articleList = () => '<ul>' + entries.map(item => `<li>${link(articleRoute(item), item.name)}: ${escape(item.intro)}</li>`).join('') + '</ul>'
-const author = () => `<p>Created and engineered by ${link(library.author.url, library.author.name)}.</p>`
+const author = () => `<p>Created and engineered by ${escape(library.author.name)}.</p>`
 
 function detailHtml(detail) {
   if (!detail) return ''
