@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse Library content moves into its Flow Storm config
+
+Every section of the Synapse Library article now lives in `web/pages/library/flow-storm/configs/synapse-operations.json`, the config the Library workspace and the crawlable technical reference will both read. Engineering at a glance and the architecture topics become domain introductions (`domains.<id>.detail`); the problem, responsibilities, distinctions, status, scope and demonstration entry become the chart `overview`; each engineering decision and known limit sits on the gate or step it governs; the bridge node lists its nine workers and the call node names the six `synapse_*` families in full; practical scenarios become scenario descriptions, with a new "A handover at the context ceiling" scenario, and #3140 plays first. `web/pages/library/coverage/synapse.md` lists where each old section went; every sentence of the old article appears word for word in the config. `domains.<id>.detail` and `overview` are data until the Flow Storm engine draws them; the page itself is unchanged in this step.
+
 ### Unversioned Flow Storm: full engine types and a real version
 
 `web/pages/library/flow-storm/flow-storm.d.ts` now types the whole `window.FlowStorm` global (`validate`, `mount`, `mountAll`, `markdown`, `kinds`, `edgeKinds`, `tones` as well as `render`, `ready` and `loadConfig`), and `FlowStorm.version` reads `2026.12.09.010`, the mindmap changelog entry that last changed the engine, instead of a static `1.1.0`. Synced from mindmap `9dac5c3`.

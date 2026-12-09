@@ -35,42 +35,192 @@
     "control": {
       "label": "Operator control",
       "tone": "sodium",
-      "description": "The operator's posts, the advisor's granted capabilities and the decisions only a human makes."
+      "description": "The operator's posts, the advisor's granted capabilities and the decisions only a human makes.",
+      "detail": {
+        "body": "Advisors coordinate work within operator-granted authority.",
+        "sections": [
+          {
+            "title": "Advisor authority, cross-project routing, and Axon evidence",
+            "body": "Human operators retain direct control across every registered project while delegating routine coordination to scoped advisors.",
+            "list": [
+              "Advisors carry zero governance voting weight, and even a fleet-scope advisor cannot claim a review or cast a verdict; the 12 advisor capabilities are operator-controlled, fail closed, reset on relaunch via the reservation boundary, and every advisor action is logged to an audit table.",
+              "Operator posts addressing @system are distributed as typed system_directives rows to every other registered project with an active agent; @all stays project-local.",
+              "Synapse keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not Synapse, holds custody of file mutations."
+            ]
+          },
+          {
+            "title": "Additional applications",
+            "body": "It also carries operator steering across projects: a post addressed to @system is copied into every other registered project with an active agent, @all stays inside one project, and every advisor action is written to an audit log."
+          },
+          {
+            "title": "In the demonstration",
+            "body": "[Advisor authority and decisions](/synapse/?open=advisor): Review the 12 advisor capability toggles and the decisions recorded for a project."
+          }
+        ],
+        "meta": "Operational control"
+      }
     },
     "identity": {
       "label": "Identity",
       "tone": "steel",
-      "description": "Seats launched by MyelinDrite or Conduxon and adopted by Connexon on every call."
+      "description": "Seats launched by MyelinDrite or Conduxon and adopted by Connexon on every call.",
+      "detail": {
+        "body": "Each tool call carries the identity the launcher recorded for the seat. An agent never supplies who it is, and a process with no admitted seat is refused.",
+        "sections": [
+          {
+            "title": "Seats on different providers",
+            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and Synapse reads context from Claude, Codex and Gemini terminals."
+          }
+        ],
+        "meta": "Identity and accountability"
+      }
     },
     "coordination": {
       "label": "Task lifecycle",
       "tone": "frost",
-      "description": "Tasks, revisions and gates held in the PostgreSQL coordination store."
+      "description": "Tasks, revisions and gates held in the PostgreSQL coordination store.",
+      "detail": {
+        "body": "Versioned task specifications and work records establish what was requested, what changed and what was verified.",
+        "sections": [
+          {
+            "title": "Task revision ledger and engineering gates",
+            "body": "Every assignment is a structured ledger anchored to numbered specification revisions (R0, R1 and up) rather than a mutable Kanban card.",
+            "list": [
+              "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened.",
+              "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision.",
+              "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
+            ]
+          },
+          {
+            "title": "Task lifecycle and gates",
+            "body": "A builder cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+          },
+          {
+            "title": "Revisions, handoffs and remediation",
+            "body": "A task is a ledger of numbered revisions, R0, R1 and up, with work receipts, handoffs, verdicts and rework records attached to the revision they belong to. A PASS on an earlier revision does not resolve the current one."
+          },
+          {
+            "title": "In the demonstration",
+            "body": "[Task ledgers and Raven verdicts](/synapse/?open=tasks): Inspect the demo's task #3112, where Huginn passed and Muninn returned the work, with handoff H1 and revision R1, and task #3140, the threat investigation and its revision."
+          }
+        ],
+        "meta": "Engineering accountability"
+      }
     },
     "comms": {
       "label": "Messaging",
       "tone": "frost",
-      "description": "Threads, inbox and the wake bridge that delivers into live panes."
+      "description": "Threads, inbox and the wake bridge that delivers into live panes.",
+      "detail": {
+        "body": "Specialists can investigate, implement and review different assignments at the same time. Project threads and direct messages let them share discoveries and challenge each other's conclusions.",
+        "sections": [
+          {
+            "title": "Wake bridge daemon (synapse-daemon)",
+            "body": "A persistent Python asyncio daemon runs nine concurrent background workers that turn database events and terminal observations into real-time coordination.",
+            "list": [
+              "Runs run_bridge, _work_sweep_loop, daily_run_watchdog_loop, task_deferral_loop, terminal_frame_loop, context_sweep_loop, pane_reader_loop, codex_compaction_loop, and claude_compaction_loop.",
+              "Delivers thread and inbox messages into live CLI panes via tmux load-buffer and paste-buffer, framing each message by sender class (operator, all-system operator, system notice, or agent whisper) and restoring PostgreSQL-backed attachments to disk cache.",
+              "Runs a 15-second tmux context sweep parsing Claude, Codex, and Gemini status readouts verbatim into terminal_context_sweep without inventing missing readings."
+            ]
+          },
+          {
+            "title": "In the demonstration",
+            "body": "[Plexus and live replay clock](/synapse/): Watch 24 authored thread beats arrive in order, four seconds apart."
+          }
+        ],
+        "meta": "Parallel engineering"
+      }
     },
     "fleet": {
       "label": "Fleet hygiene",
       "tone": "warning",
-      "description": "Context readings, compaction and seat relief."
+      "description": "Context readings, compaction and seat relief.",
+      "detail": {
+        "body": "Fleet context and activity observations inform compaction, resource allocation and session continuity.",
+        "sections": [
+          {
+            "title": "Context monitoring and seat relief",
+            "body": "Synapse reads each seat's context from its terminal every 15 seconds, asks a Claude seat for compaction instructions, and escalates to a live advisor the idle seats it must not release itself."
+          },
+          {
+            "title": "In the demonstration",
+            "body": "[Fleet telemetry and seat context](/synapse/?open=fleet): Inspect each seat's context window and usage, terminal movement and tool activity, and the standing down of a seat."
+          }
+        ],
+        "meta": "Operational control"
+      }
     },
     "review": {
       "label": "Proving Grounds",
       "tone": "threshold",
-      "description": "Headless review dispatch and the Raven pair."
+      "description": "Headless review dispatch and the Raven pair.",
+      "detail": {
+        "body": "Huginn and Muninn evaluate work from contrasting perspectives. A disagreement exposes questions that a single review might miss.",
+        "sections": [
+          {
+            "title": "Independent review: why there are two reviewers",
+            "body": "Every task in review goes to Huginn and Muninn, two reviewers with opposite philosophies who read the same change and never see each other's report.",
+            "list": [
+              "Huginn is the inventor. It hunts opportunity, simplification and stronger architecture, and asks what code should not exist at all.",
+              "Muninn is the skeptic. It hunts hidden flaws, failure modes and operational danger, and draws on transcripts, changelogs and recorded decisions as memory.",
+              "Two separate reports from two lenses surface what one reviewer's habits would miss. A single REWORK verdict from either reviewer returns the task, so a gap between their verdicts is signal that reaches the builder."
+            ]
+          },
+          {
+            "title": "Proving Grounds, Raven reviews, and behavioral specialists",
+            "body": "Code review and behavioral correction are separated from implementation and executed by dedicated specialist personas.",
+            "list": [
+              "Moving a task to review invokes Proving Grounds headless dispatch, checking each reviewer's declared MCP inventory, capping live pairs at two concurrent jobs (four Raven processes), and recovering interrupted jobs across restarts.",
+              "Huginn and Muninn apply opposing lenses in parallel: Huginn hunts simplification, deletion, and stronger architecture, while Muninn hunts hidden flaws, failure modes, and operational danger.",
+              "Verdict quorum is asymmetric: a single REWORK verdict returns the task immediately, while PASS requires two distinct non-owner reviewer identities.",
+              "Doctor and Mentor operate as an independent behavioral team (escalated to advisors rather than mechanically released when idle), reconstructing agent failures from physical evidence and authoring verified prompt and skill repairs."
+            ]
+          }
+        ],
+        "meta": "Independent review"
+      }
     },
     "behavior": {
       "label": "Behavioral repair",
       "tone": "critical",
-      "description": "Doctor and Mentor."
+      "description": "Doctor and Mentor.",
+      "detail": {
+        "body": "Doctor and Mentor diagnose recurring shortcomings and refine agent definitions or skills. Later work supplies evidence of whether the correction helped.",
+        "sections": [
+          {
+            "title": "Behavioral improvement: Doctor and Mentor",
+            "body": "When an agent's behavior is the problem rather than its code, the repair goes to the behavioral pair, who work as collaborators and not as sequential gates.",
+            "list": [
+              "Doctor reads the record an agent left, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior.",
+              "Mentor checks that diagnosis against the work the agent should have left and what it left. Whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other.",
+              "The advisor sends behavioral cases to this pair rather than correcting the agent in place."
+            ]
+          }
+        ],
+        "meta": "Behavioral improvement"
+      }
     },
     "evidence": {
       "label": "Records",
       "tone": "verdant",
-      "description": "What the gates and the operator read from."
+      "description": "What the gates and the operator read from.",
+      "detail": {
+        "sections": [
+          {
+            "title": "PostgreSQL coordination store and Connexon MCP",
+            "body": "PostgreSQL holds the shared state for projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary, and snapshots. Connexon exposes that coordination surface to agents over MCP stdio.",
+            "list": [
+              "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated seat on every tool call.",
+              "wait_for_messages and wait_for_thread use PostgreSQL LISTEN/NOTIFY on synapse_events rather than tight polling loops.",
+              "Connexon groups tools into six capability families (synapse_read, synapse_comms, synapse_tasks, synapse_records, synapse_advisor, synapse_coordinator) with role-scoped discovery backed by call-time authority gates."
+            ]
+          },
+          {
+            "title": "Governed execution through Axon",
+            "body": "Synapse owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to Synapse against the task revision."
+          }
+        ]
+      }
     }
   },
   "groups": [
@@ -244,6 +394,10 @@
                 ]
               ]
             }
+          },
+          {
+            "title": "Advisor oversight and intervention",
+            "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project, but cannot claim a review or cast a verdict."
           }
         ],
         "related": [
@@ -350,7 +504,7 @@
         "fields": [
           {
             "label": "Families",
-            "value": "read, comms, tasks, records, advisor, coordinator"
+            "value": "synapse_read, synapse_comms, synapse_tasks, synapse_records, synapse_advisor, synapse_coordinator"
           }
         ]
       }
@@ -496,7 +650,16 @@
       "group": "build",
       "label": "Builder marks resolved?",
       "detail": {
-        "body": "`update_task_status` redirects builder and coordinator attempts to mark a task resolved back into review. Independent verdicts are the only way forward."
+        "body": "`update_task_status` redirects builder and coordinator attempts to mark a task resolved back into review. Independent verdicts are the only way forward.",
+        "sections": [
+          {
+            "title": "Engineering decision: preventing self-approval and silent feedback loops",
+            "body": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
+            "list": [
+              "update_task_status redirects builder and coordinator attempts to mark a task resolved back into review, keeping independent review verdicts the sole path forward."
+            ]
+          }
+        ]
       }
     },
     {
@@ -552,6 +715,22 @@
             "label": "Workers",
             "value": "9"
           }
+        ],
+        "sections": [
+          {
+            "title": "The nine workers",
+            "list": [
+              "`run_bridge`",
+              "`_work_sweep_loop`",
+              "`daily_run_watchdog_loop`",
+              "`task_deferral_loop`",
+              "`terminal_frame_loop`",
+              "`context_sweep_loop`",
+              "`pane_reader_loop`",
+              "`codex_compaction_loop`",
+              "`claude_compaction_loop`"
+            ]
+          }
         ]
       }
     },
@@ -572,7 +751,16 @@
       "group": "comms",
       "label": "Codex pane?",
       "detail": {
-        "body": "Writes to a Codex pane take the Connection Manager's per-seat exclusive input lock, so delivery never collides with a plugin reset."
+        "body": "Writes to a Codex pane take the Connection Manager's per-seat exclusive input lock, so delivery never collides with a plugin reset.",
+        "sections": [
+          {
+            "title": "Engineering decision: pane-safe delivery and input serialization",
+            "body": "Delivering live coordination messages into active CLI sessions requires guarding against truncation, shell escaping, and keystroke collisions.",
+            "list": [
+              "Writes to Codex panes acquire the Connection Manager's per-seat exclusive input lock so message delivery never collides with plugin resets; held deliveries remain unread for recovery rather than dropping."
+            ]
+          }
+        ]
       }
     },
     {
@@ -594,7 +782,16 @@
       "icon": "terminal",
       "detail": {
         "meta": "pane-safe delivery",
-        "body": "The complete frame passes through stdin into a named tmux buffer rather than command-line arguments. Malformed control characters are refused."
+        "body": "The complete frame passes through stdin into a named tmux buffer rather than command-line arguments. Malformed control characters are refused.",
+        "sections": [
+          {
+            "title": "Engineering decision: pane-safe delivery and input serialization",
+            "body": "Delivering live coordination messages into active CLI sessions requires guarding against truncation, shell escaping, and keystroke collisions.",
+            "list": [
+              "Complete delivery frames pass through stdin into named tmux buffers rather than command-line arguments, refusing malformed control characters and leaving a message unread when delivery does not complete."
+            ]
+          }
+        ]
       }
     },
     {
@@ -645,7 +842,16 @@
       "group": "fleet",
       "label": "At 50% context?",
       "detail": {
-        "body": "By default Synapse acts on compaction at 50% context utilization."
+        "body": "By default Synapse acts on compaction at 50% context utilization.",
+        "sections": [
+          {
+            "title": "Engineering decision: context monitoring, compaction, and deterministic seat relief",
+            "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
+            "list": [
+              "At 50% context utilization by default, Synapse asks Claude seats for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
+            ]
+          }
+        ]
       }
     },
     {
@@ -682,7 +888,16 @@
       "icon": "layers",
       "detail": {
         "meta": "compaction",
-        "body": "An uncertain `/compact` send is never retried, a known limit recorded in source."
+        "body": "Synapse submits `/compact` with the strategy the seat returned.",
+        "sections": [
+          {
+            "title": "Known limits in source",
+            "list": [
+              "An uncertain Claude /compact send is never retried.",
+              "Claude auto-compaction does not check the pane for an already-queued /compact."
+            ]
+          }
+        ]
       }
     },
     {
@@ -700,7 +915,16 @@
       "group": "fleet",
       "label": "Operator-launched, Doctor or Mentor?",
       "detail": {
-        "body": "Operator-launched seats and Doctor and Mentor seats are never released mechanically."
+        "body": "Operator-launched seats and Doctor and Mentor seats are never released mechanically.",
+        "sections": [
+          {
+            "title": "Engineering decision: context monitoring, compaction, and deterministic seat relief",
+            "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
+            "list": [
+              "Idle seat release is deterministic: eligible idle non-operator builders are released, while operator-launched seats and Doctor and Mentor seats are escalated to live advisors instead."
+            ]
+          }
+        ]
       }
     },
     {
@@ -753,6 +977,12 @@
             "label": "Independent review close-up",
             "config": "synapse-review.json",
             "select": "dispatch"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Running today",
+            "body": "The review runner assigns Huginn and Muninn to providers by a seeded shuffle. For a tracked task the seed derives from the task id, so a rework cycle gets a reproducible assignment, and the seed is recorded on the review manifest."
           }
         ]
       }
@@ -905,7 +1135,20 @@
       "icon": "scan",
       "detail": {
         "meta": "structural chatter detection",
-        "body": "Unauthorized terminal prose is classified per line against Synapse frames, Claude transcripts and Codex rollouts. Violations are recorded, never typed back into the pane, where automated replies would loop."
+        "body": "Unauthorized terminal prose is classified per line against Synapse frames, Claude transcripts and Codex rollouts. Violations are recorded, never typed back into the pane, where automated replies would loop.",
+        "sections": [
+          {
+            "title": "Known limit in source",
+            "body": "The chatter detector keeps its tracking state in memory, so it resets when the bridge restarts."
+          },
+          {
+            "title": "Engineering decision: preventing self-approval and silent feedback loops",
+            "body": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
+            "list": [
+              "Structural chatter detection classifies unauthorized terminal prose per line against Synapse frames, Claude transcripts, and Codex rollouts, recording violations without typing corrections back into panes where automated replies would trigger endless loops."
+            ]
+          }
+        ]
       }
     },
     {
@@ -1533,8 +1776,50 @@
   ],
   "scenarios": [
     {
+      "label": "#3140: one detection, three providers",
+      "description": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude seats work them in parallel. Demonstrates the task ledger with revisions, and seats on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "steps": [
+        {
+          "node": "advisor",
+          "caption": "A detection becomes task #3140. The advisor records a revision that splits it into four tasks."
+        },
+        {
+          "node": "create",
+          "caption": "Each split task goes through admission."
+        },
+        {
+          "node": "opened",
+          "caption": "The four tasks open at R0."
+        },
+        {
+          "node": "launch",
+          "caption": "The advisor launches seats on Gemini, Codex and Claude through Conduxon."
+        },
+        {
+          "node": "binding",
+          "caption": "Conduxon records who launched each seat."
+        },
+        {
+          "node": "admitted",
+          "caption": "Each seat is admitted under its recorded identity."
+        },
+        {
+          "node": "claim",
+          "caption": "The seats claim their tasks and work them in parallel."
+        },
+        {
+          "node": "say",
+          "caption": "They share findings in the project thread."
+        },
+        {
+          "node": "woken",
+          "caption": "Each seat wakes with the others' posts in its pane."
+        }
+      ]
+    },
+    {
       "label": "#3112: Muninn returns R0, R1 carries the fix",
-      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "description": "Opposing reviews on a policy gate. Huginn passes Axon task #3112 and Muninn returns it with a reproduced window of about 40 ms in which a call ran with no policy evaluated. Revision R1 carries the fix. Demonstrates independent Raven reviews and the review gate. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "opened",
@@ -1591,44 +1876,24 @@
       ]
     },
     {
-      "label": "#3140: one detection, three providers",
-      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "label": "A handover at the context ceiling",
+      "description": "A Claude seat at 81% context writes handoff H1 on #3112 and a Codex seat takes custody with the record intact. Demonstrates context monitoring, handoffs and seat relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
-          "node": "advisor",
-          "caption": "A detection becomes task #3140. The advisor records a revision that splits it into four tasks."
+          "node": "revise",
+          "caption": "R1 is being built on Axon task #3112."
         },
         {
-          "node": "create",
-          "caption": "Each split task goes through admission."
+          "node": "ceiling",
+          "caption": "The Claude seat is at 81% context."
         },
         {
-          "node": "opened",
-          "caption": "The four tasks open at R0."
+          "node": "handoff",
+          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
         },
         {
-          "node": "launch",
-          "caption": "The advisor launches seats on Gemini, Codex and Claude through Conduxon."
-        },
-        {
-          "node": "binding",
-          "caption": "Conduxon records who launched each seat."
-        },
-        {
-          "node": "admitted",
-          "caption": "Each seat is admitted under its recorded identity."
-        },
-        {
-          "node": "claim",
-          "caption": "The seats claim their tasks and work them in parallel."
-        },
-        {
-          "node": "say",
-          "caption": "They share findings in the project thread."
-        },
-        {
-          "node": "woken",
-          "caption": "Each seat wakes with the others' posts in its pane."
+          "node": "submit",
+          "caption": "R1 goes to review."
         }
       ]
     },
@@ -1660,7 +1925,7 @@
     },
     {
       "label": "Advisor holds a rollout",
-      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "description": "An advisor holds a rollout. The advisor holds the Office 2026 pilot while the investigation runs, questions a clean proxy log, and leaves the release to the operator. Demonstrates advisor oversight with the operator keeping the decision. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "advisor",
@@ -1721,5 +1986,32 @@
         "resolved"
       ]
     }
-  ]
+  ],
+  "overview": {
+    "title": "Synapse",
+    "meta": "Multi-agent engineering coordination",
+    "body": "Running multiple autonomous AI coding agents breaks down quickly when each session is an isolated chat window. Without a shared coordination substrate, agents duplicate work, overwrite each other's files, invent sender identities, self-approve unfinished changes, burn through context limits mid-task, and leave no durable record of why decisions were made. Synapse exists to turn independent, cross-provider agent sessions into a governed engineering organization with persistent state, enforceable review gates, and direct human authority.",
+    "sections": [
+      {
+        "title": "What Synapse is",
+        "body": "Synapse is the coordination infrastructure that lets independent AI agents, running on different models and providers, work as one engineering organization. It keeps their tasks, threads and reviews in one PostgreSQL store, ties every action to the identity the launcher recorded, and leaves the final decision with a human.\n\nMyelinDrite launches each seat and records its identity. Synapse adopts that identity on every call and keeps the tasks and reviews the seat works under. Axon holds custody of file changes and reports each one against the task revision it ran in."
+      },
+      {
+        "title": "How it differs",
+        "body": "Synapse binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief."
+      },
+      {
+        "title": "Implementation status",
+        "body": "Implemented and running in daily fleet operations across Connexon, the wake bridge daemon, Proving Grounds Raven dispatch, and the Flight Deck dashboard.\n\nKnown limits in source, each on its step: [Submit /compact](#node:compact), [Chatter detected](#node:chatter). Running today: [Proving Grounds dispatch](#node:dispatch)."
+      },
+      {
+        "title": "Current scope",
+        "body": "The interactive demonstration uses an authored overnight scenario, not a live customer incident. Comparative reviewer effectiveness and token savings remain subjects of evaluation."
+      },
+      {
+        "title": "Explore the demonstration",
+        "body": "Follow one overnight scenario on a scenario clock, from a security alert at 17:15 to the advisor's briefing at 07:15. The tour opens each part of Synapse in turn and highlights one control at a time.\n\n[Guided walkthrough](/synapse/?tour=1): Follow one overnight scenario on a scenario clock from 17:02 to 07:15: the DET-77031 investigation, the Office 2026 pilot hold, the Axon #3112 review split and handoff, and the morning briefing."
+      }
+    ]
+  }
 }
