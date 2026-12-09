@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.014";
+  var VERSION = "2026.12.09.015";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -164,6 +164,216 @@
     if (fence) out.push('<pre class="fs-code">' + escapeHtml(fence.join("\n")) + "</pre>");
     flush();
     return out.join("");
+  }
+
+  /* ------------------------------------------------------------------ static reference */
+
+  /* The whole config as plain semantic HTML: the overview, each domain with its introduction,
+     each group and each step with its full detail, the scenarios and the legend. No scripts and no
+     inline styles, and no DOM: it runs in Node for a page's crawlable copy and in the browser for a
+     folded reference beside the chart. Links that select a step in the chart become links to that
+     step's entry here, so the text reads on its own. */
+  function reference(config, options) {
+    options = options || {};
+    config = config || {};
+    var base = options.base, prefix = options.idPrefix || "fs";
+    var intro = options.intro !== false;
+    var top = Math.max(1, Math.min(6, options.headingLevel || 2)), level0 = intro ? top + 1 : top;
+    var nodes = config.nodes || [], groups = config.groups || [], domains = config.domains || {};
+    var nodeById = {};
+    nodes.forEach(function (n) { if (n && n.id) nodeById[n.id] = n; });
+    function bar(n) { return n && KINDS[n.kind] && KINDS[n.kind].shape === "bar"; }
+    function anchor(kind, id) { return prefix + "-" + (kind ? kind + "-" : "") + id; }
+    function head(level, text, id) {
+      var n = Math.min(6, level);
+      return "<h" + n + (id ? ' id="' + escapeHtml(id) + '"' : "") + ">" + ln(text) + "</h" + n + ">";
+    }
+    function nodeLinks(html) {
+      return html.replace(/<a href="#" class="fs-node-link" data-fs-node="([^"]*)">/g, function (all, id) {
+        return '<a href="#' + escapeHtml(anchor("", id.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">"))) + '">';
+      });
+    }
+    function md(text) { return nodeLinks(markdown(text, base)); }
+    function ln(text) { return nodeLinks(inline(String(text == null ? "" : text), base)); }
+    function nodeLink(id, label) {
+      var n = nodeById[id];
+      return n ? '<a href="#' + escapeHtml(anchor("", id)) + '">' + escapeHtml(label || n.label || id) + "</a>" : escapeHtml(label || id);
+    }
+    function href(url) { return resolveUrl(url, base); }
+
+    /* A domain introduction's text, so a step section that repeats it word for word is not
+       printed twice: the reader finds it once, with its domain. */
+    var shared = {};
+    function collect(c) {
+      if (!c) return;
+      if (c.body) shared[[].concat(c.body).join("\n")] = true;
+      (c.list || []).forEach(function (item) { shared[String(item)] = true; });
+      (c.sections || []).forEach(collect);
+    }
+    Object.keys(domains).forEach(function (d) { collect(domains[d] && domains[d].detail); });
+    function repeated(sec) {
+      if (sec.fields || sec.table || sec.code || (sec.media && sec.media.length) || (sec.sections && sec.sections.length)) return false;
+      var texts = (sec.body ? [[].concat(sec.body).join("\n")] : []).concat((sec.list || []).map(String));
+      return texts.length > 0 && texts.every(function (t) { return shared[t]; });
+    }
+
+    function content(c, level, skipRepeats) {
+      var out = "";
+      if (!c) return out;
+      if (c.body) out += md(c.body);
+      if (c.list && c.list.length) {
+        var tag = c.ordered ? "ol" : "ul";
+        out += "<" + tag + ">" + c.list.map(function (item) { return "<li>" + ln(item) + "</li>"; }).join("") + "</" + tag + ">";
+      }
+      if (c.fields && c.fields.length) {
+        out += "<dl>" + c.fields.map(function (f) {
+          var p = Array.isArray(f) ? { label: f[0], value: f[1] } : f;
+          return "<dt>" + escapeHtml(p.label) + "</dt><dd>" + ln(p.value) + "</dd>";
+        }).join("") + "</dl>";
+      }
+      if (c.table && c.table.rows && c.table.rows.length) {
+        out += "<table>" + (c.table.caption ? "<caption>" + ln(c.table.caption) + "</caption>" : "");
+        if (c.table.headers && c.table.headers.length) out += "<thead><tr>" + c.table.headers.map(function (x) { return '<th scope="col">' + ln(x) + "</th>"; }).join("") + "</tr></thead>";
+        out += "<tbody>" + c.table.rows.map(function (row) {
+          return "<tr>" + [].concat(row).map(function (x) { return "<td>" + ln(x) + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody></table>";
+      }
+      if (c.code) out += "<pre><code" + (c.language ? ' class="language-' + escapeHtml(c.language) + '"' : "") + ">" + escapeHtml([].concat(c.code).join("\n")) + "</code></pre>";
+      (c.media || []).forEach(function (m) {
+        var src = href(m.src);
+        if (!src) return;
+        var video = (m.type || (/\.(mp4|webm|ogv|mov)(\?|#|$)/i.test(src) ? "video" : "image")) === "video";
+        var size = m.width && m.height ? ' width="' + escapeHtml(m.width) + '" height="' + escapeHtml(m.height) + '"' : "";
+        out += "<figure>" + (video
+          ? '<video src="' + escapeHtml(src) + '" controls preload="none"' + (m.poster && href(m.poster) ? ' poster="' + escapeHtml(href(m.poster)) + '"' : "") + (m.alt ? ' aria-label="' + escapeHtml(m.alt) + '"' : "") + size + "></video>"
+          : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(m.alt || "") + '" loading="lazy"' + size + ">")
+          + (m.caption ? "<figcaption>" + ln(m.caption) + "</figcaption>" : "") + "</figure>";
+      });
+      (c.sections || []).forEach(function (sec) {
+        if (skipRepeats && repeated(sec)) return;
+        out += "<section>" + (sec.title ? head(level, sec.title) : "") + content(sec, level + 1) + "</section>";
+      });
+      if (c.related && c.related.length) {
+        out += "<p>See also: " + c.related.map(function (r) {
+          return typeof r === "string" ? nodeLink(r) : nodeLink(r.node) + (r.label ? " (" + escapeHtml(r.label) + ")" : "");
+        }).join(", ") + ".</p>";
+      }
+      if (c.workflows && c.workflows.length) {
+        out += "<p>Other workflows:</p><ul>" + c.workflows.map(function (w) {
+          var url = href(w.href || "");
+          var label = escapeHtml(w.label || w.config || w.href || "");
+          return "<li>" + (url ? '<a href="' + escapeHtml(url) + '">' + label + "</a>" : label) + "</li>";
+        }).join("") + "</ul>";
+      }
+      if (c.links && c.links.length) {
+        out += "<ul>" + c.links.map(function (l) {
+          var url = href(l.href);
+          var label = (l.kind ? escapeHtml(l.kind) + ": " : "") + escapeHtml(l.label || l.href || "");
+          return "<li>" + (url ? '<a href="' + escapeHtml(url) + '">' + label + "</a>" : label) + "</li>";
+        }).join("") + "</ul>";
+      }
+      if (c.source) out += "<p>Source: " + ln(c.source) + "</p>";
+      return out;
+    }
+
+    /* Where a step goes next, looking through parallel splits and joins to the steps beyond. */
+    var outs = {};
+    (config.edges || []).forEach(function (e) { (outs[e.from] = outs[e.from] || []).push(e); });
+    function next(id) {
+      var seen = {}, found = [];
+      (function walk(from, via) {
+        (outs[from] || []).forEach(function (e) {
+          var to = nodeById[e.to];
+          if (bar(to)) { if (!seen[e.to]) { seen[e.to] = true; walk(e.to, e); } }
+          else found.push({ to: e.to, edge: via || e });
+        });
+      })(id, null);
+      return found;
+    }
+    function step(n, level) {
+      var d = n.detail || {};
+      var out = '<article id="' + escapeHtml(anchor("", n.id)) + '">' + head(level, d.title || n.label || n.id);
+      // The kind, the card's subtitle and the panel's meta line, each fact once.
+      var meta = [];
+      [d.kind || (KINDS[n.kind] && KINDS[n.kind].label), n.sub, d.meta].forEach(function (v) {
+        String(v || "").split(" · ").forEach(function (part) { part = part.trim(); if (part && meta.indexOf(part) < 0) meta.push(part); });
+      });
+      if (meta.length) out += "<p><em>" + ln(meta.join(" · ")) + "</em></p>";
+      out += content(d, level + 1, true);
+      var to = next(n.id);
+      if (to.length) {
+        out += "<p>Leads to: " + to.map(function (t) {
+          return nodeLink(t.to) + (t.edge.label ? " (" + escapeHtml(t.edge.label) + ")" : "");
+        }).join(", ") + ".</p>";
+      }
+      return out + "</article>";
+    }
+    function groupDomain(g) { return g.domain || (g.tone && domains[g.tone] ? g.tone : null); }
+    function group(g, level) {
+      var members = nodes.filter(function (n) { return n.group === g.id && !bar(n); });
+      if (!members.length) return "";
+      return '<section id="' + escapeHtml(anchor("group", g.id)) + '">' + head(level, g.label || g.id)
+        + members.map(function (n) { return step(n, level + 1); }).join("") + "</section>";
+    }
+
+    var html = "";
+    if (intro) {
+      if (config.title) html += head(top, config.title);
+      if (config.lead) html += md(config.lead);
+    }
+    if (config.overview) {
+      var ov = config.overview;
+      html += '<section id="' + escapeHtml(anchor("", "overview")) + '">' + head(level0, ov.title || "Overview")
+        + (ov.meta ? "<p><em>" + escapeHtml(ov.meta) + "</em></p>" : "") + content(ov, level0 + 1) + "</section>";
+    }
+    var domainIds = Object.keys(domains);
+    var placed = {};
+    domainIds.forEach(function (id) {
+      var dm = domains[id] || {}, dd = dm.detail;
+      var mine = groups.filter(function (g) { return groupDomain(g) === id; });
+      mine.forEach(function (g) { placed[g.id] = true; });
+      html += '<section id="' + escapeHtml(anchor("domain", id)) + '">' + head(level0, dm.label || id)
+        + (dm.description ? "<p>" + escapeHtml(dm.description) + "</p>" : "")
+        + (dd ? (dd.meta ? "<p><em>" + escapeHtml(dd.meta) + "</em></p>" : "") + content(dd, level0 + 1) : "")
+        + mine.map(function (g) { return group(g, level0 + 1); }).join("") + "</section>";
+    });
+    var rest = groups.filter(function (g) { return !placed[g.id]; });
+    var loose = nodes.filter(function (n) { return !bar(n) && !groups.some(function (g) { return g.id === n.group; }); });
+    if (rest.length || loose.length) {
+      var lv = domainIds.length ? level0 + 1 : level0;
+      var body = rest.map(function (g) { return group(g, lv); }).join("") + loose.map(function (n) { return step(n, lv); }).join("");
+      html += domainIds.length ? "<section>" + head(level0, "Other steps") + body + "</section>" : body;
+    }
+    if (config.scenarios && config.scenarios.length) {
+      html += '<section id="' + escapeHtml(anchor("", "scenarios")) + '">' + head(level0, "Scenarios");
+      config.scenarios.forEach(function (s) {
+        html += "<section>" + head(level0 + 1, s.label || "Scenario")
+          + (s.description ? "<p>" + escapeHtml(s.description) + "</p>" : "")
+          + (s.narrative ? md(s.narrative) : "")
+          + "<ol>" + (s.steps || []).map(function (st) {
+            var id = typeof st === "string" ? st : st.node;
+            var cap = typeof st === "string" ? "" : st.caption || "";
+            return "<li>" + nodeLink(id) + (cap ? ": " + ln(cap) : "") + "</li>";
+          }).join("") + "</ol></section>";
+      });
+      html += "</section>";
+    }
+    if (config.legend !== false) {
+      var lg = config.legend || {}, labels = lg.labels || {};
+      var kinds = Object.keys(KINDS).filter(function (k) { return nodes.some(function (n) { return n.kind === k; }); });
+      var edgeKinds = Object.keys(EDGE_KINDS).filter(function (k) { return (config.edges || []).some(function (e) { return (e.kind || "flow") === k; }); });
+      var rows = function (title, items) {
+        return items.length ? "<dt>" + escapeHtml(title) + "</dt>" + items.map(function (i) { return "<dd>" + i + "</dd>"; }).join("") : "";
+      };
+      var dl = rows(lg.shapesTitle || "Shapes", kinds.map(function (k) { return escapeHtml(labels[k] || KINDS[k].label); }))
+        + rows(lg.edgesTitle || "Connectors", edgeKinds.map(function (k) { return escapeHtml(labels[k] || EDGE_KINDS[k].label); }))
+        + rows(lg.domainsTitle || "Domains", domainIds.map(function (d) {
+          var dm = domains[d] || {};
+          return '<a href="#' + escapeHtml(anchor("domain", d)) + '">' + escapeHtml(dm.label || d) + "</a>" + (dm.description ? ": " + escapeHtml(dm.description) : "");
+        }));
+      if (dl) html += '<section id="' + escapeHtml(anchor("", "legend")) + '">' + head(level0, "Legend") + "<dl>" + dl + "</dl></section>";
+    }
+    return html;
   }
 
   var measureCtx = null;
@@ -3006,6 +3216,7 @@
     mount: mount,
     mountAll: mountAll,
     ready: ready,
-    markdown: markdown
+    markdown: markdown,
+    reference: reference
   };
 })(typeof window !== "undefined" ? window : globalThis);

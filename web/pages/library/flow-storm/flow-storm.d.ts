@@ -87,6 +87,24 @@ export interface FlowStormApi {
   mountAll(options?: FlowStormOptions): void
   /** The panel's markdown subset as HTML; paths resolve against base. No HTML is taken from the text. */
   markdown(text: string | string[], base?: string): string
+  /**
+   * The whole config as semantic HTML with no scripts or inline styles: title and lead, overview,
+   * each domain with its introduction, its groups and their steps in full, scenarios and legend.
+   * Needs no DOM, so it runs in Node for a page's crawlable copy. A step is `id="<idPrefix>-<nodeId>"`,
+   * and `[text](#node:id)` and `related` link to it.
+   */
+  reference(config: object, options?: FlowStormReferenceOptions): string
+}
+
+export interface FlowStormReferenceOptions {
+  /** Level of the title heading; the sections below it start one deeper. Default 2. */
+  headingLevel?: number
+  /** URL that paths in the config resolve against. */
+  base?: string
+  /** Prefix for anchors: steps `<idPrefix>-<nodeId>`, domains `<idPrefix>-domain-<id>`, groups `<idPrefix>-group-<id>`. Default "fs". */
+  idPrefix?: string
+  /** false leaves out the title and lead, for a page that already shows them; the sections then start at headingLevel. */
+  intro?: boolean
 }
 
 declare global {

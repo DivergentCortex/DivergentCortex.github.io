@@ -1,5 +1,8 @@
 # Changelog
 
+### Unversioned Flow Storm 2026.12.09.015: the engine writes its own reference
+- `FlowStorm.reference(config, options)` returns a config as crawlable semantic HTML without a browser: overview, domains with their introductions, groups, every step in full with its anchors, scenarios and legend. The Library's interim `flowReference.js` can switch to it. Synced from mindmap `flow-storm/`; nothing about how charts draw changed
+
 ### Unversioned Flow Storm 2026.12.09.014: playback caption stays in the window
 - The playback caption was placed from the foot of the figure, which the details panel grows after each step, so on laptop-size screens it slid below the window. The engine now places it from the top of the frame, at the foot of the part in view. Every step of every scenario keeps its caption in the window at 1920x1080 and 1366x768 (engine synced from kizer88/mindmap)
 
