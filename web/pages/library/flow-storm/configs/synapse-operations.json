@@ -1,0 +1,1578 @@
+{
+  "$schema": "../flow-storm.schema.json",
+  "title": "How Synapse runs an engineering fleet",
+  "lead": "The whole operating loop: who may act, how work is admitted and built, how messages reach live terminals, how context is kept healthy, how independent review and close-out gate a task, and how agent behavior is repaired. Every step comes from the Synapse source documentation. Select any step for its rule, or play a scenario.",
+  "ariaLabel": "Synapse operational workflow flowchart",
+  "caption": "Task states: open, claimed, in_progress, review, reviewing, documentation, sync, resolved. Scenarios replay the authored overnight demo.",
+  "select": "operator",
+  "stepMs": 2600,
+  "legend": {
+    "labels": {
+      "start": "Entry point",
+      "end": "Resolved",
+      "gate": "Rule check",
+      "fork": "Parallel work starts",
+      "join": "Results collected",
+      "store": "Store or journal",
+      "document": "Record",
+      "rework": "Returned for rework",
+      "evidence": "Evidence written",
+      "wait": "Waits or retries",
+      "handoff": "Custody or authority handed over",
+      "telemetry": "Reading",
+      "delivery": "Delivered"
+    }
+  },
+  "domains": {
+    "control": {
+      "label": "Operator control",
+      "tone": "sodium",
+      "description": "The operator's posts, the advisor's granted capabilities and the decisions only a human makes."
+    },
+    "identity": {
+      "label": "Identity",
+      "tone": "steel",
+      "description": "Seats launched by MyelinDrite or Conduxon and adopted by Connexon on every call."
+    },
+    "coordination": {
+      "label": "Task lifecycle",
+      "tone": "frost",
+      "description": "Tasks, revisions and gates held in the PostgreSQL coordination store."
+    },
+    "comms": {
+      "label": "Messaging",
+      "tone": "frost",
+      "description": "Threads, inbox and the wake bridge that delivers into live panes."
+    },
+    "fleet": {
+      "label": "Fleet hygiene",
+      "tone": "warning",
+      "description": "Context readings, compaction and seat relief."
+    },
+    "review": {
+      "label": "Proving Grounds",
+      "tone": "threshold",
+      "description": "Headless review dispatch and the Raven pair."
+    },
+    "behavior": {
+      "label": "Behavioral repair",
+      "tone": "critical",
+      "description": "Doctor and Mentor."
+    },
+    "evidence": {
+      "label": "Records",
+      "tone": "verdant",
+      "description": "What the gates and the operator read from."
+    }
+  },
+  "groups": [
+    {
+      "id": "steer",
+      "label": "Operator and advisor",
+      "icon": "user-cog",
+      "tone": "sodium",
+      "domain": "control"
+    },
+    {
+      "id": "seats",
+      "label": "Seats and identity",
+      "icon": "fingerprint",
+      "tone": "steel",
+      "domain": "identity"
+    },
+    {
+      "id": "admit",
+      "label": "Admission",
+      "icon": "list-todo",
+      "tone": "frost",
+      "domain": "coordination"
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "icon": "wrench",
+      "tone": "nebula",
+      "domain": "coordination"
+    },
+    {
+      "id": "review",
+      "label": "Independent review",
+      "icon": "scale",
+      "tone": "threshold",
+      "domain": "review"
+    },
+    {
+      "id": "close",
+      "label": "Close-out",
+      "icon": "badge-check",
+      "tone": "ok",
+      "domain": "coordination"
+    },
+    {
+      "id": "comms",
+      "label": "Messaging and the wake bridge",
+      "icon": "radar",
+      "tone": "frost",
+      "domain": "comms"
+    },
+    {
+      "id": "fleet",
+      "label": "Context and seat relief",
+      "icon": "activity",
+      "tone": "warning",
+      "domain": "fleet"
+    },
+    {
+      "id": "behave",
+      "label": "Behavioral repair",
+      "icon": "brain",
+      "tone": "critical",
+      "domain": "behavior"
+    },
+    {
+      "id": "records",
+      "label": "Records",
+      "icon": "database",
+      "tone": "verdant",
+      "domain": "evidence"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "operator",
+      "kind": "start",
+      "group": "steer",
+      "label": "Operator",
+      "sub": "final decision",
+      "icon": "user",
+      "detail": {
+        "meta": "human in control",
+        "body": "The human operator keeps direct control across every registered project and makes the final call. Advisors coordinate routine work inside the authority the operator grants."
+      }
+    },
+    {
+      "id": "post",
+      "group": "steer",
+      "label": "Operator post",
+      "sub": "@system or @all",
+      "icon": "message-square",
+      "detail": {
+        "meta": "cross-project steering",
+        "body": "An operator post can address one project or the whole fleet."
+      }
+    },
+    {
+      "id": "scope",
+      "kind": "gate",
+      "group": "steer",
+      "label": "Addressed to?",
+      "detail": {
+        "body": "`@system` reaches every other registered project with an active agent. `@all` stays inside the project it was posted in."
+      }
+    },
+    {
+      "id": "directive",
+      "group": "steer",
+      "label": "system_directives rows",
+      "sub": "one per project with an active agent",
+      "icon": "send",
+      "detail": {
+        "meta": "@system",
+        "body": "A post addressed to `@system` is written as typed `system_directives` rows to every other registered project that has an active agent."
+      }
+    },
+    {
+      "id": "advisor",
+      "group": "steer",
+      "label": "Advisor acts",
+      "sub": "12 operator-controlled capabilities",
+      "icon": "user-cog",
+      "detail": {
+        "meta": "scoped authority",
+        "body": "An advisor holds up to 12 operator-controlled capabilities. They fail closed and reset on relaunch. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project.",
+        "fields": [
+          {
+            "label": "Voting weight",
+            "value": "none"
+          },
+          {
+            "label": "Can review",
+            "value": "no"
+          }
+        ]
+      }
+    },
+    {
+      "id": "granted",
+      "kind": "gate",
+      "group": "steer",
+      "label": "Capability granted?",
+      "detail": {
+        "body": "Every advisor action is checked against the capabilities the operator turned on. Anything not granted is refused."
+      }
+    },
+    {
+      "id": "refusedAdv",
+      "group": "steer",
+      "label": "Refused",
+      "sub": "fails closed",
+      "icon": "ban",
+      "detail": {
+        "meta": "advisor",
+        "body": "A capability the operator has not granted is refused. Advisors carry zero governance voting weight and cannot claim a review or cast a verdict."
+      }
+    },
+    {
+      "id": "launch",
+      "kind": "start",
+      "group": "seats",
+      "label": "Launch a seat",
+      "sub": "MyelinDrite or Conduxon",
+      "icon": "rocket",
+      "detail": {
+        "meta": "seat launch",
+        "body": "MyelinDrite launches each seat and records its identity. An advisor can launch a specialist through Conduxon, which records who launched it.",
+        "fields": [
+          {
+            "label": "Providers",
+            "value": "Claude, Codex, Gemini, Grok, DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding",
+      "group": "seats",
+      "label": "Identity binding recorded",
+      "sub": "pyidentity, by the launcher",
+      "icon": "fingerprint",
+      "detail": {
+        "meta": "identity",
+        "body": "The launcher records a pyidentity binding for the seat. That binding, not anything the agent says, is who the seat is."
+      }
+    },
+    {
+      "id": "adopt",
+      "group": "seats",
+      "label": "Connexon adopts it",
+      "sub": "_IdentityResolvingMCP at startup",
+      "icon": "key-round",
+      "detail": {
+        "meta": "Connexon MCP",
+        "body": "`_IdentityResolvingMCP` adopts the launcher-recorded binding at startup and listens for revocation. Caller-identity parameters are stripped from the public MCP schemas."
+      }
+    },
+    {
+      "id": "admitted",
+      "kind": "gate",
+      "group": "seats",
+      "label": "Admitted seat?",
+      "detail": {
+        "body": "A process with no admitted seat is refused. An agent never supplies who it is."
+      }
+    },
+    {
+      "id": "refusedSeat",
+      "group": "seats",
+      "label": "Process refused",
+      "sub": "no admitted seat",
+      "icon": "ban",
+      "detail": {
+        "meta": "identity",
+        "body": "A process that has no admitted seat gets no coordination surface at all."
+      }
+    },
+    {
+      "id": "calls",
+      "group": "seats",
+      "label": "Every tool call",
+      "sub": "authenticated seat injected",
+      "icon": "shield-check",
+      "detail": {
+        "meta": "per call",
+        "body": "The authenticated seat is injected on every tool call. Tools are grouped into six capability families with role-scoped discovery backed by call-time authority gates.",
+        "fields": [
+          {
+            "label": "Families",
+            "value": "read, comms, tasks, records, advisor, coordinator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create",
+      "group": "admit",
+      "label": "create_task",
+      "sub": "full-history title similarity",
+      "icon": "file-search",
+      "detail": {
+        "meta": "admission",
+        "body": "`create_task` compares the new title against every task the project has ever had before it opens anything."
+      }
+    },
+    {
+      "id": "overlap",
+      "kind": "gate",
+      "group": "admit",
+      "label": "Overlaps a task?",
+      "detail": {
+        "body": "When the title is close to an existing task, admission is held until the caller shows it read that task and explains why the new one is different."
+      }
+    },
+    {
+      "id": "receipts",
+      "group": "admit",
+      "label": "Read and justify",
+      "sub": "get_task receipt + distinctness",
+      "icon": "file-pen",
+      "detail": {
+        "meta": "admission rule",
+        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct."
+      }
+    },
+    {
+      "id": "opened",
+      "group": "admit",
+      "label": "Task opened at R0",
+      "sub": "state: open",
+      "icon": "milestone",
+      "detail": {
+        "meta": "state: open",
+        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0."
+      }
+    },
+    {
+      "id": "claim",
+      "group": "build",
+      "label": "Builder claims",
+      "sub": "claimed \u2192 in_progress",
+      "icon": "user-check",
+      "detail": {
+        "meta": "states: claimed, in_progress",
+        "body": "The seat claiming the task acts under the identity its launcher recorded."
+      }
+    },
+    {
+      "id": "work",
+      "group": "build",
+      "label": "Implement",
+      "sub": "receipts on the active revision",
+      "icon": "code",
+      "detail": {
+        "meta": "state: in_progress",
+        "body": "Work receipts attach to the revision they belong to, so the record shows what was built against which specification."
+      }
+    },
+    {
+      "id": "axonop",
+      "group": "build",
+      "label": "Axon runs the change",
+      "sub": "file operation under policy",
+      "icon": "shield",
+      "detail": {
+        "meta": "governed execution",
+        "body": "Axon, not Synapse, holds custody of file mutations and owns resource policy. It journals each operation and reports it to Synapse against the task revision."
+      }
+    },
+    {
+      "id": "ceiling",
+      "kind": "gate",
+      "group": "build",
+      "label": "Near the context ceiling?",
+      "detail": {
+        "body": "Synapse watches the seat's context. A seat near the ceiling hands the task over rather than finishing on a degraded context."
+      }
+    },
+    {
+      "id": "handoff",
+      "group": "build",
+      "label": "Write handoff",
+      "sub": "next seat takes custody",
+      "icon": "handshake",
+      "detail": {
+        "meta": "handoff",
+        "body": "The outgoing seat writes a handoff on the task, and the next seat takes custody with the record intact."
+      }
+    },
+    {
+      "id": "submit",
+      "group": "build",
+      "label": "Move to review",
+      "sub": "state: review",
+      "icon": "send",
+      "detail": {
+        "meta": "state: review",
+        "body": "Moving a task to review starts Proving Grounds."
+      }
+    },
+    {
+      "id": "selfres",
+      "kind": "gate",
+      "group": "build",
+      "label": "Builder marks resolved?",
+      "detail": {
+        "body": "`update_task_status` redirects builder and coordinator attempts to mark a task resolved back into review. Independent verdicts are the only way forward."
+      }
+    },
+    {
+      "id": "revise",
+      "group": "build",
+      "label": "Next revision",
+      "sub": "R1, R2 \u2026 carries the fix",
+      "icon": "history",
+      "detail": {
+        "meta": "revision ledger",
+        "body": "Rework opens the next numbered revision. A PASS on an earlier revision does not resolve the current one."
+      }
+    },
+    {
+      "id": "say",
+      "group": "comms",
+      "label": "Post to thread or inbox",
+      "sub": "synapse_comms",
+      "icon": "message-square",
+      "detail": {
+        "meta": "messaging",
+        "body": "Seats talk in project threads and direct messages, so specialists can share discoveries and challenge each other's conclusions."
+      }
+    },
+    {
+      "id": "notify",
+      "group": "comms",
+      "label": "NOTIFY synapse_events",
+      "sub": "PostgreSQL LISTEN/NOTIFY",
+      "icon": "zap",
+      "detail": {
+        "meta": "no polling",
+        "body": "`wait_for_messages` and `wait_for_thread` wake on PostgreSQL LISTEN/NOTIFY on `synapse_events` rather than tight polling loops."
+      }
+    },
+    {
+      "id": "bridge",
+      "group": "comms",
+      "label": "Wake bridge",
+      "sub": "run_bridge in synapse-daemon",
+      "icon": "radar",
+      "detail": {
+        "meta": "synapse-daemon",
+        "body": "A persistent asyncio daemon runs nine workers that turn database events and terminal observations into coordination.",
+        "fields": [
+          {
+            "label": "Workers",
+            "value": "9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frame",
+      "group": "comms",
+      "label": "Frame by sender class",
+      "sub": "operator, all-system, notice, whisper",
+      "icon": "scroll-text",
+      "detail": {
+        "meta": "delivery",
+        "body": "Each message is framed by sender class: operator, all-system operator, system notice or agent whisper. PostgreSQL-backed attachments are restored to disk cache."
+      }
+    },
+    {
+      "id": "codexpane",
+      "kind": "gate",
+      "group": "comms",
+      "label": "Codex pane?",
+      "detail": {
+        "body": "Writes to a Codex pane take the Connection Manager's per-seat exclusive input lock, so delivery never collides with a plugin reset."
+      }
+    },
+    {
+      "id": "lock",
+      "group": "comms",
+      "label": "Take the input lock",
+      "sub": "per seat, Connection Manager",
+      "icon": "lock",
+      "detail": {
+        "meta": "Codex",
+        "body": "The per-seat exclusive input lock serializes keystrokes into the pane."
+      }
+    },
+    {
+      "id": "paste",
+      "group": "comms",
+      "label": "Paste into the pane",
+      "sub": "tmux load-buffer + paste-buffer",
+      "icon": "terminal",
+      "detail": {
+        "meta": "pane-safe delivery",
+        "body": "The complete frame passes through stdin into a named tmux buffer rather than command-line arguments. Malformed control characters are refused."
+      }
+    },
+    {
+      "id": "complete",
+      "kind": "gate",
+      "group": "comms",
+      "label": "Delivered whole?",
+      "detail": {
+        "body": "Delivery counts only when the whole frame lands."
+      }
+    },
+    {
+      "id": "unread",
+      "group": "comms",
+      "label": "Left unread",
+      "sub": "kept for recovery",
+      "icon": "inbox",
+      "detail": {
+        "meta": "delivery",
+        "body": "A message whose delivery did not complete, or that was held behind the lock, stays unread for recovery rather than being dropped."
+      }
+    },
+    {
+      "id": "woken",
+      "group": "comms",
+      "label": "Seat reads it",
+      "sub": "wait_for_messages returns",
+      "icon": "bell",
+      "detail": {
+        "meta": "delivered",
+        "body": "The receiving seat wakes with the message in its pane."
+      }
+    },
+    {
+      "id": "sweep",
+      "group": "fleet",
+      "label": "Context sweep",
+      "sub": "every 15 s, tmux",
+      "icon": "activity",
+      "detail": {
+        "meta": "context_sweep_loop",
+        "body": "Every 15 seconds Synapse parses the Claude, Codex and Gemini status readouts from each pane, verbatim, into `terminal_context_sweep`. It does not invent missing readings."
+      }
+    },
+    {
+      "id": "half",
+      "kind": "gate",
+      "group": "fleet",
+      "label": "At 50% context?",
+      "detail": {
+        "body": "By default Synapse acts on compaction at 50% context utilization."
+      }
+    },
+    {
+      "id": "strategy",
+      "group": "fleet",
+      "label": "Ask for a strategy",
+      "sub": "synapse-compact",
+      "icon": "message-square",
+      "detail": {
+        "meta": "Claude seats",
+        "body": "Synapse asks the Claude seat for its compaction instructions through `synapse-compact`."
+      }
+    },
+    {
+      "id": "idle",
+      "kind": "gate",
+      "group": "fleet",
+      "label": "Pane idle?",
+      "detail": {
+        "body": "`/compact` is submitted only when Fleet reports the pane idle, so it never lands in the middle of a turn."
+      }
+    },
+    {
+      "id": "compact",
+      "group": "fleet",
+      "label": "Submit /compact",
+      "sub": "with the seat's strategy",
+      "icon": "layers",
+      "detail": {
+        "meta": "compaction",
+        "body": "An uncertain `/compact` send is never retried, a known limit recorded in source."
+      }
+    },
+    {
+      "id": "idleSeat",
+      "kind": "gate",
+      "group": "fleet",
+      "label": "Seat idle, work done?",
+      "detail": {
+        "body": "Seat release is deterministic and depends on who launched the seat and what it is."
+      }
+    },
+    {
+      "id": "protected",
+      "kind": "gate",
+      "group": "fleet",
+      "label": "Operator-launched, Doctor or Mentor?",
+      "detail": {
+        "body": "Operator-launched seats and Doctor and Mentor seats are never released mechanically."
+      }
+    },
+    {
+      "id": "release",
+      "group": "fleet",
+      "label": "Release the seat",
+      "sub": "eligible idle builder",
+      "icon": "circle-stop",
+      "detail": {
+        "meta": "seat relief",
+        "body": "Eligible idle non-operator builders are released."
+      }
+    },
+    {
+      "id": "escalate",
+      "group": "fleet",
+      "label": "Escalate to an advisor",
+      "sub": "a live advisor decides",
+      "icon": "triangle-alert",
+      "detail": {
+        "meta": "seat relief",
+        "body": "Seats Synapse must not release itself are escalated to a live advisor."
+      }
+    },
+    {
+      "id": "dispatch",
+      "group": "review",
+      "label": "Proving Grounds dispatch",
+      "sub": "checks reviewer MCP inventory",
+      "icon": "radar",
+      "detail": {
+        "meta": "state: review",
+        "body": "Moving a task to review invokes Proving Grounds headless dispatch. It checks each reviewer's declared MCP inventory and recovers interrupted jobs across restarts."
+      }
+    },
+    {
+      "id": "slot",
+      "kind": "gate",
+      "group": "review",
+      "label": "Pair slot free?",
+      "detail": {
+        "body": "At most two review pairs run at once, four Raven processes."
+      }
+    },
+    {
+      "id": "queued",
+      "group": "review",
+      "label": "Queued",
+      "sub": "max two live pairs",
+      "icon": "hourglass",
+      "detail": {
+        "meta": "Proving Grounds",
+        "body": "The job waits for a pair slot."
+      }
+    },
+    {
+      "id": "fork",
+      "kind": "fork",
+      "group": "review",
+      "label": "Same materials to both",
+      "detail": {
+        "title": "Huginn and Muninn start in parallel"
+      }
+    },
+    {
+      "id": "huginn",
+      "group": "review",
+      "label": "Huginn",
+      "sub": "inventor",
+      "icon": "bird",
+      "detail": {
+        "meta": "Raven reviewer",
+        "body": "Hunts simplification, deletion and stronger architecture, and asks what code should not exist at all."
+      }
+    },
+    {
+      "id": "muninn",
+      "group": "review",
+      "label": "Muninn",
+      "sub": "skeptic",
+      "icon": "feather",
+      "detail": {
+        "meta": "Raven reviewer",
+        "body": "Hunts hidden flaws, failure modes and operational danger, drawing on transcripts, changelogs and recorded decisions as memory."
+      }
+    },
+    {
+      "id": "join",
+      "kind": "join",
+      "group": "review",
+      "label": "Two separate reports",
+      "detail": {
+        "title": "Verdicts collected",
+        "body": "The reviewers never see each other's report."
+      }
+    },
+    {
+      "id": "anyRework",
+      "kind": "gate",
+      "group": "review",
+      "label": "Any REWORK?",
+      "detail": {
+        "body": "One REWORK verdict from either reviewer returns the task immediately."
+      }
+    },
+    {
+      "id": "quorum",
+      "kind": "gate",
+      "group": "review",
+      "label": "Two non-owner PASS?",
+      "detail": {
+        "body": "PASS needs two distinct non-owner reviewer identities, on the current revision."
+      }
+    },
+    {
+      "id": "mimir",
+      "group": "close",
+      "label": "Mimir: documentation",
+      "sub": "state: documentation",
+      "icon": "book-open",
+      "detail": {
+        "meta": "Documentation stage",
+        "body": "Mimir reconciles approved behavior with the documentation and records the documentation commit."
+      }
+    },
+    {
+      "id": "saga",
+      "group": "close",
+      "label": "Saga: sync",
+      "sub": "state: sync",
+      "icon": "git-merge",
+      "detail": {
+        "meta": "Sync stage",
+        "body": "Saga lands the approved work."
+      }
+    },
+    {
+      "id": "published",
+      "kind": "gate",
+      "group": "close",
+      "label": "Publication verified?",
+      "detail": {
+        "body": "The Sync stage verifies the commit set against remote publication through Memexon before the task can resolve."
+      }
+    },
+    {
+      "id": "resolved",
+      "kind": "end",
+      "group": "close",
+      "label": "Resolved",
+      "icon": "badge-check",
+      "detail": {
+        "meta": "state: resolved",
+        "body": "Only independent verdicts and a verified publication get a task here."
+      }
+    },
+    {
+      "id": "chatter",
+      "group": "behave",
+      "label": "Chatter detected",
+      "sub": "per line, against frames and transcripts",
+      "icon": "scan",
+      "detail": {
+        "meta": "structural chatter detection",
+        "body": "Unauthorized terminal prose is classified per line against Synapse frames, Claude transcripts and Codex rollouts. Violations are recorded, never typed back into the pane, where automated replies would loop."
+      }
+    },
+    {
+      "id": "case",
+      "group": "behave",
+      "label": "Behavioral case",
+      "sub": "sent by the advisor",
+      "icon": "clipboard-check",
+      "detail": {
+        "meta": "behavioral repair",
+        "body": "When an agent's behavior is the problem rather than its code, the advisor sends the case to the behavioral pair rather than correcting the agent in place."
+      }
+    },
+    {
+      "id": "bfork",
+      "kind": "fork",
+      "group": "behave",
+      "label": "Doctor and Mentor",
+      "detail": {
+        "title": "Collaborators, not sequential gates"
+      }
+    },
+    {
+      "id": "doctor",
+      "group": "behave",
+      "label": "Doctor",
+      "sub": "reads the record",
+      "icon": "search",
+      "detail": {
+        "meta": "diagnosis",
+        "body": "Reads the thread, task ledger, transcripts and tool traces, and finds what in the configuration or instructions produced the behavior."
+      }
+    },
+    {
+      "id": "mentor",
+      "group": "behave",
+      "label": "Mentor",
+      "sub": "checks the diagnosis",
+      "icon": "binoculars",
+      "detail": {
+        "meta": "diagnosis",
+        "body": "Checks the diagnosis against the work the agent should have left and what it left."
+      }
+    },
+    {
+      "id": "bjoin",
+      "kind": "join",
+      "group": "behave",
+      "label": "Whoever has the fix",
+      "detail": {
+        "body": "A clear fix does not wait for the other."
+      }
+    },
+    {
+      "id": "correct",
+      "group": "behave",
+      "label": "Correct definition or skill",
+      "sub": "agent .md or skill",
+      "icon": "pen-line",
+      "detail": {
+        "meta": "repair",
+        "body": "The correction goes into the agent's definition or skill."
+      }
+    },
+    {
+      "id": "helped",
+      "kind": "gate",
+      "group": "behave",
+      "label": "Did later work improve?",
+      "detail": {
+        "body": "Later work supplies the evidence of whether the correction helped."
+      }
+    },
+    {
+      "id": "store",
+      "kind": "store",
+      "group": "records",
+      "label": "PostgreSQL store",
+      "sub": "tasks, revisions, threads, decisions",
+      "icon": "database",
+      "detail": {
+        "meta": "coordination store",
+        "body": "Holds projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary and snapshots. It survives session resets and agent relief."
+      }
+    },
+    {
+      "id": "journal",
+      "kind": "store",
+      "group": "records",
+      "label": "Axon journal",
+      "sub": "file operations by revision",
+      "icon": "archive",
+      "detail": {
+        "meta": "Axon",
+        "body": "Axon's journal of file operations, reported to Synapse against the task revision each one ran in."
+      }
+    },
+    {
+      "id": "brief",
+      "kind": "document",
+      "group": "records",
+      "label": "Evidence brief",
+      "sub": "for the reviewers",
+      "icon": "file-text",
+      "detail": {
+        "meta": "review evidence",
+        "body": "Synapse formats evidence briefs for reviewers from the Axon operation history bound to the task revision."
+      }
+    },
+    {
+      "id": "audit",
+      "kind": "document",
+      "group": "records",
+      "label": "Advisor audit log",
+      "sub": "every advisor action",
+      "icon": "scroll-text",
+      "detail": {
+        "meta": "audit",
+        "body": "Every advisor action is written to an audit table."
+      }
+    },
+    {
+      "id": "ctxtable",
+      "kind": "store",
+      "group": "records",
+      "label": "terminal_context_sweep",
+      "sub": "verbatim readings",
+      "icon": "activity",
+      "detail": {
+        "meta": "context readings",
+        "body": "The context sweep's readings, kept as the terminals printed them."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "operator",
+      "to": "post"
+    },
+    {
+      "from": "post",
+      "to": "scope"
+    },
+    {
+      "from": "scope",
+      "to": "directive",
+      "kind": "yes",
+      "label": "@system"
+    },
+    {
+      "from": "operator",
+      "to": "advisor",
+      "kind": "handoff",
+      "label": "grants authority"
+    },
+    {
+      "from": "advisor",
+      "to": "granted"
+    },
+    {
+      "from": "granted",
+      "to": "refusedAdv",
+      "kind": "no",
+      "label": "not granted"
+    },
+    {
+      "from": "launch",
+      "to": "binding"
+    },
+    {
+      "from": "binding",
+      "to": "adopt"
+    },
+    {
+      "from": "adopt",
+      "to": "admitted"
+    },
+    {
+      "from": "admitted",
+      "to": "calls",
+      "kind": "yes",
+      "label": "admitted"
+    },
+    {
+      "from": "admitted",
+      "to": "refusedSeat",
+      "kind": "no",
+      "label": "none"
+    },
+    {
+      "from": "advisor",
+      "to": "launch",
+      "kind": "handoff",
+      "label": "launch seat"
+    },
+    {
+      "from": "create",
+      "to": "overlap"
+    },
+    {
+      "from": "overlap",
+      "to": "receipts",
+      "kind": "yes",
+      "label": "similar",
+      "side": "right"
+    },
+    {
+      "from": "receipts",
+      "to": "opened"
+    },
+    {
+      "from": "overlap",
+      "to": "opened",
+      "kind": "no",
+      "label": "distinct"
+    },
+    {
+      "from": "advisor",
+      "to": "create",
+      "kind": "handoff",
+      "label": "create task"
+    },
+    {
+      "from": "calls",
+      "to": "create",
+      "label": "tool call"
+    },
+    {
+      "from": "opened",
+      "to": "claim",
+      "kind": "handoff",
+      "label": "claim"
+    },
+    {
+      "from": "claim",
+      "to": "work"
+    },
+    {
+      "from": "work",
+      "to": "axonop"
+    },
+    {
+      "from": "axonop",
+      "to": "ceiling"
+    },
+    {
+      "from": "ceiling",
+      "to": "handoff",
+      "kind": "yes",
+      "label": "near"
+    },
+    {
+      "from": "handoff",
+      "to": "claim",
+      "kind": "handoff",
+      "label": "custody",
+      "back": true
+    },
+    {
+      "from": "ceiling",
+      "to": "selfres",
+      "kind": "no",
+      "label": "room left"
+    },
+    {
+      "from": "selfres",
+      "to": "submit",
+      "kind": "yes",
+      "label": "redirected",
+      "side": "right"
+    },
+    {
+      "from": "selfres",
+      "to": "submit",
+      "kind": "no",
+      "label": "to review"
+    },
+    {
+      "from": "revise",
+      "to": "work",
+      "kind": "rework",
+      "back": true
+    },
+    {
+      "from": "say",
+      "to": "notify"
+    },
+    {
+      "from": "notify",
+      "to": "bridge"
+    },
+    {
+      "from": "bridge",
+      "to": "frame"
+    },
+    {
+      "from": "frame",
+      "to": "codexpane"
+    },
+    {
+      "from": "codexpane",
+      "to": "lock",
+      "kind": "yes",
+      "label": "Codex"
+    },
+    {
+      "from": "lock",
+      "to": "paste"
+    },
+    {
+      "from": "codexpane",
+      "to": "paste",
+      "kind": "no",
+      "label": "other CLIs"
+    },
+    {
+      "from": "paste",
+      "to": "complete"
+    },
+    {
+      "from": "complete",
+      "to": "woken",
+      "kind": "yes",
+      "label": "whole"
+    },
+    {
+      "from": "complete",
+      "to": "unread",
+      "kind": "no",
+      "label": "incomplete"
+    },
+    {
+      "from": "unread",
+      "to": "bridge",
+      "kind": "wait",
+      "label": "retry",
+      "back": true
+    },
+    {
+      "from": "directive",
+      "to": "say",
+      "kind": "delivery",
+      "label": "to each project"
+    },
+    {
+      "from": "scope",
+      "to": "say",
+      "kind": "no",
+      "label": "@all, this project"
+    },
+    {
+      "from": "calls",
+      "to": "say",
+      "label": "tool call"
+    },
+    {
+      "from": "sweep",
+      "to": "half"
+    },
+    {
+      "from": "half",
+      "to": "strategy",
+      "kind": "yes",
+      "label": "50%"
+    },
+    {
+      "from": "strategy",
+      "to": "idle"
+    },
+    {
+      "from": "idle",
+      "to": "compact",
+      "kind": "yes",
+      "label": "idle"
+    },
+    {
+      "from": "idle",
+      "to": "strategy",
+      "kind": "wait",
+      "label": "busy",
+      "back": true
+    },
+    {
+      "from": "half",
+      "to": "idleSeat",
+      "kind": "no",
+      "label": "below"
+    },
+    {
+      "from": "idleSeat",
+      "to": "protected",
+      "kind": "yes",
+      "label": "idle"
+    },
+    {
+      "from": "protected",
+      "to": "escalate",
+      "kind": "yes",
+      "label": "protected"
+    },
+    {
+      "from": "protected",
+      "to": "release",
+      "kind": "no",
+      "label": "builder"
+    },
+    {
+      "from": "sweep",
+      "to": "ceiling",
+      "kind": "telemetry",
+      "label": "context"
+    },
+    {
+      "from": "escalate",
+      "to": "advisor",
+      "kind": "handoff",
+      "label": "decide"
+    },
+    {
+      "from": "submit",
+      "to": "dispatch",
+      "kind": "handoff",
+      "label": "review"
+    },
+    {
+      "from": "dispatch",
+      "to": "slot"
+    },
+    {
+      "from": "slot",
+      "to": "fork",
+      "kind": "yes",
+      "label": "free"
+    },
+    {
+      "from": "slot",
+      "to": "queued",
+      "kind": "no",
+      "label": "both busy"
+    },
+    {
+      "from": "queued",
+      "to": "slot",
+      "kind": "wait",
+      "back": true
+    },
+    {
+      "from": "fork",
+      "to": "huginn",
+      "kind": "parallel"
+    },
+    {
+      "from": "fork",
+      "to": "muninn",
+      "kind": "parallel"
+    },
+    {
+      "from": "huginn",
+      "to": "join"
+    },
+    {
+      "from": "muninn",
+      "to": "join"
+    },
+    {
+      "from": "join",
+      "to": "anyRework"
+    },
+    {
+      "from": "anyRework",
+      "to": "quorum",
+      "kind": "no",
+      "label": "none"
+    },
+    {
+      "from": "anyRework",
+      "to": "revise",
+      "kind": "rework",
+      "label": "REWORK returns it"
+    },
+    {
+      "from": "quorum",
+      "to": "mimir",
+      "kind": "yes",
+      "label": "PASS \u00d72"
+    },
+    {
+      "from": "mimir",
+      "to": "saga"
+    },
+    {
+      "from": "saga",
+      "to": "published"
+    },
+    {
+      "from": "published",
+      "to": "resolved",
+      "kind": "yes",
+      "label": "on remote"
+    },
+    {
+      "from": "published",
+      "to": "saga",
+      "kind": "rework",
+      "label": "not yet",
+      "back": true
+    },
+    {
+      "from": "chatter",
+      "to": "case",
+      "label": "violation"
+    },
+    {
+      "from": "case",
+      "to": "bfork"
+    },
+    {
+      "from": "bfork",
+      "to": "doctor",
+      "kind": "parallel"
+    },
+    {
+      "from": "bfork",
+      "to": "mentor",
+      "kind": "parallel"
+    },
+    {
+      "from": "doctor",
+      "to": "bjoin"
+    },
+    {
+      "from": "mentor",
+      "to": "bjoin"
+    },
+    {
+      "from": "bjoin",
+      "to": "correct"
+    },
+    {
+      "from": "correct",
+      "to": "helped"
+    },
+    {
+      "from": "helped",
+      "to": "case",
+      "kind": "rework",
+      "label": "no",
+      "back": true
+    },
+    {
+      "from": "advisor",
+      "to": "case",
+      "kind": "handoff",
+      "label": "behavior case"
+    },
+    {
+      "from": "helped",
+      "to": "launch",
+      "kind": "delivery",
+      "label": "yes, next launch"
+    },
+    {
+      "from": "opened",
+      "to": "store",
+      "kind": "evidence"
+    },
+    {
+      "from": "handoff",
+      "to": "store",
+      "kind": "evidence"
+    },
+    {
+      "from": "revise",
+      "to": "store",
+      "kind": "evidence"
+    },
+    {
+      "from": "axonop",
+      "to": "journal",
+      "kind": "evidence",
+      "label": "operations"
+    },
+    {
+      "from": "journal",
+      "to": "brief",
+      "kind": "evidence"
+    },
+    {
+      "from": "brief",
+      "to": "fork",
+      "kind": "evidence",
+      "label": "evidence brief"
+    },
+    {
+      "from": "advisor",
+      "to": "audit",
+      "kind": "evidence"
+    },
+    {
+      "from": "sweep",
+      "to": "ctxtable",
+      "kind": "evidence"
+    },
+    {
+      "from": "join",
+      "to": "store",
+      "kind": "evidence",
+      "label": "verdicts"
+    },
+    {
+      "from": "chatter",
+      "to": "store",
+      "kind": "evidence"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "#3112: Muninn returns R0, R1 carries the fix",
+      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "steps": [
+        {
+          "node": "opened",
+          "caption": "Axon task #3112 is open: a policy-gate change."
+        },
+        {
+          "node": "work",
+          "caption": "R0 is built, and its receipts attach to R0."
+        },
+        {
+          "node": "axonop",
+          "caption": "Axon runs each file operation and journals it against R0."
+        },
+        {
+          "node": "submit",
+          "caption": "R0 goes to review."
+        },
+        {
+          "node": "brief",
+          "caption": "Synapse formats the evidence brief from Axon's history for R0."
+        },
+        {
+          "node": "fork",
+          "caption": "Huginn and Muninn get the same materials and work apart."
+        },
+        {
+          "node": "huginn",
+          "caption": "Huginn passes R0."
+        },
+        {
+          "node": "muninn",
+          "caption": "Muninn reproduces a window of about 40 ms in which a call ran with no policy evaluated."
+        },
+        {
+          "node": "anyRework",
+          "caption": "One REWORK is enough. The task goes back."
+        },
+        {
+          "node": "revise",
+          "caption": "R1 carries the fix."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The Claude seat is at 81% context."
+        },
+        {
+          "node": "handoff",
+          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+        },
+        {
+          "node": "submit",
+          "caption": "R1 goes back to both reviewers. Huginn's PASS on R0 does not count for R1."
+        }
+      ]
+    },
+    {
+      "label": "#3140: one detection, three providers",
+      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "steps": [
+        {
+          "node": "advisor",
+          "caption": "A detection becomes task #3140. The advisor records a revision that splits it into four tasks."
+        },
+        {
+          "node": "create",
+          "caption": "Each split task goes through admission."
+        },
+        {
+          "node": "opened",
+          "caption": "The four tasks open at R0."
+        },
+        {
+          "node": "launch",
+          "caption": "The advisor launches seats on Gemini, Codex and Claude through Conduxon."
+        },
+        {
+          "node": "binding",
+          "caption": "Conduxon records who launched each seat."
+        },
+        {
+          "node": "admitted",
+          "caption": "Each seat is admitted under its recorded identity."
+        },
+        {
+          "node": "claim",
+          "caption": "The seats claim their tasks and work them in parallel."
+        },
+        {
+          "node": "say",
+          "caption": "They share findings in the project thread."
+        },
+        {
+          "node": "woken",
+          "caption": "Each seat wakes with the others' posts in its pane."
+        }
+      ]
+    },
+    {
+      "label": "A message reaches a Codex pane",
+      "description": "Delivery path through the wake bridge.",
+      "steps": [
+        "say",
+        "notify",
+        "bridge",
+        "frame",
+        "codexpane",
+        "lock",
+        "paste",
+        "complete",
+        "woken"
+      ]
+    },
+    {
+      "label": "Compaction at half context",
+      "description": "Default threshold for Claude seats.",
+      "steps": [
+        "sweep",
+        "half",
+        "strategy",
+        "idle",
+        "compact"
+      ]
+    },
+    {
+      "label": "Advisor holds a rollout",
+      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "steps": [
+        {
+          "node": "advisor",
+          "caption": "The advisor holds the Office 2026 pilot while the investigation runs."
+        },
+        {
+          "node": "granted",
+          "caption": "Each action it takes is checked against what the operator granted."
+        },
+        {
+          "node": "audit",
+          "caption": "Each one is written to the audit log."
+        },
+        {
+          "node": "operator",
+          "caption": "The release is left to the operator."
+        }
+      ]
+    },
+    {
+      "label": "A behavioral repair",
+      "description": "How a behavior problem is fixed without typing into the pane.",
+      "steps": [
+        "chatter",
+        "case",
+        "bfork",
+        "doctor",
+        "mentor",
+        "bjoin",
+        "correct",
+        "helped"
+      ]
+    },
+    {
+      "label": "A clean pass",
+      "description": "The path when nothing is returned.",
+      "steps": [
+        "create",
+        "overlap",
+        "opened",
+        "claim",
+        "work",
+        "axonop",
+        "ceiling",
+        "selfres",
+        "submit",
+        "dispatch",
+        "slot",
+        "fork",
+        "huginn",
+        "muninn",
+        "join",
+        "anyRework",
+        "quorum",
+        "mimir",
+        "saga",
+        "published",
+        "resolved"
+      ]
+    }
+  ]
+}

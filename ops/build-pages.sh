@@ -34,7 +34,7 @@ install -D -m 0644 web/pages/library/synapse-flow.html "$output/library/synapse/
 install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$output/library/synapse/flow-tokens.css"
 install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$output/library/synapse/Almendra-Regular.woff2"
 install -D -m 0644 foundation/frontend/src/core/components/Button.css "$output/library/synapse/flow-button.css"
-for asset in flow-storm.js flow-storm.css flow-storm-icons.js flow-storm.schema.json configs/synapse-review.json configs/deploy-example.json vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
+for asset in flow-storm.js flow-storm.css flow-storm-icons.js flow-storm.schema.json configs/synapse-operations.json configs/synapse-review.json configs/deploy-example.json vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
   install -D -m 0644 "web/pages/library/flow-storm/$asset" "$output/library/synapse/$asset"
 done
 python3 ops/scrub-pages.py "$output"

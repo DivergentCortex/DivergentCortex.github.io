@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synapse review workflow, interactive flowchart | Divergent Cortex</title>
-<meta name="description" content="How a Synapse task gets to resolved: admission, build and handoff, parallel Huginn and Muninn review, the REWORK and PASS gates, close-out and the evidence ledger, as an interactive flowchart.">
+<title>Synapse operational workflow, interactive flowchart | Divergent Cortex</title>
+<meta name="description" content="How Synapse runs an engineering fleet: operator and advisor authority, seat identity, task admission and build, Huginn and Muninn review, close-out, message delivery into live terminals, context and seat relief, and behavioral repair, as one interactive flowchart.">
 <link rel="canonical" href="https://divergentcortex.github.io/library/synapse/flow.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Synapse review workflow, interactive flowchart">
-<meta property="og:description" content="Step through how a Synapse task is admitted, built, reviewed by two isolated reviewers and resolved.">
+<meta property="og:title" content="Synapse operational workflow, interactive flowchart">
+<meta property="og:description" content="Seventy steps across ten parts of Synapse, from operator steering to verified publication, with scenarios to play.">
 <meta property="og:url" content="https://divergentcortex.github.io/library/synapse/flow.html">
 <link rel="stylesheet" href="./flow-tokens.css">
 <link rel="stylesheet" href="./flow-button.css">
@@ -40,14 +40,14 @@
 <main class="sheet">
   <header class="page-head">
     <div class="page-eyebrow"><a href="/library/">Divergent Cortex Library</a> / Synapse</div>
-    <h1>Synapse review workflow</h1>
-    <p class="page-lead">An interactive flowchart of how a Synapse task moves from admission to resolved. Select a step for the rule behind it, or play a scenario. The second tab is an illustrative deployment pipeline drawn by the same engine.</p>
+    <h1>Synapse operational workflow</h1>
+    <p class="page-lead">The whole operating loop of Synapse in one chart, drawn from its source documentation. Select a step for the rule behind it, or play a scenario. The second tab is a close-up of independent review, and the third is an illustrative deployment pipeline drawn by the same engine.</p>
   </header>
 
-  <div data-flow-storm data-tabs-label="Flowcharts" data-configs='[{"label":"Synapse review workflow","src":"./configs/synapse-review.json"},{"label":"Deploy pipeline (illustrative example)","src":"./configs/deploy-example.json"}]'></div>
+  <div data-flow-storm data-tabs-label="Flowcharts" data-configs='[{"label":"Synapse operational workflow","src":"./configs/synapse-operations.json"},{"label":"Independent review close-up","src":"./configs/synapse-review.json"},{"label":"Deploy pipeline (illustrative example)","src":"./configs/deploy-example.json"}]'></div>
 
   <noscript>
-    <p>This flowchart needs JavaScript. In short: a task is admitted through create_task, which checks it against every earlier task. A builder claims it and records work against revision R0, writing a handoff if its context reaches 80%. Moving to review dispatches Huginn and Muninn in parallel, each without sight of the other's report. One REWORK returns the task for the next revision; two PASS verdicts from distinct non-owner reviewers send it to documentation (Mimir) and sync (Saga), and it resolves once remote publication is verified.</p>
+    <p>This flowchart needs JavaScript. In short: a task is admitted through create_task, which checks it against every earlier task. A builder claims it and records work against revision R0, writing a handoff when its context nears the ceiling. Moving to review dispatches Huginn and Muninn in parallel, each without sight of the other's report. One REWORK returns the task for the next revision; two PASS verdicts from distinct non-owner reviewers send it to documentation (Mimir) and sync (Saga), and it resolves once remote publication is verified.</p>
   </noscript>
 
   <footer>Charts are drawn by Flow Storm from JSON configs. Created and engineered by Curtis Leggett.</footer>
