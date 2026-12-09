@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse workflow terminology refinement
+
+Changed visible Synapse operational and review chart labels to readable engineering language, mostly lowercase with proper names retained. Internal identifiers and original technical labels remain in contextual implementation notes. No node IDs, edges, scenario steps, renderer behavior or underlying engineering documentation removed.
+
 ### Unversioned Synapse scenarios: fuller narratives for the mechanism scenarios
 
 Real-time agent communication, Automatic context management, Diagnosing and correcting agent behavior and Complete engineering task lifecycle had one-line narratives. Each now says what happens, what it demonstrates, and that it shows the general path, because the authored demo holds no single incident for them.

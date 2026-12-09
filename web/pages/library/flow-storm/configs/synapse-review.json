@@ -42,35 +42,35 @@
   "groups": [
     {
       "id": "admit",
-      "label": "Admission",
+      "label": "admission",
       "icon": "list-todo",
       "tone": "frost",
       "domain": "coordination"
     },
     {
       "id": "build",
-      "label": "Build",
+      "label": "build",
       "icon": "wrench",
       "tone": "nebula",
       "domain": "coordination"
     },
     {
       "id": "review",
-      "label": "Independent review",
+      "label": "independent review",
       "icon": "scale",
       "tone": "threshold",
       "domain": "review"
     },
     {
       "id": "close",
-      "label": "Close-out",
+      "label": "close-out",
       "icon": "badge-check",
       "tone": "ok",
       "domain": "coordination"
     },
     {
       "id": "ledger",
-      "label": "Evidence",
+      "label": "evidence",
       "icon": "database",
       "tone": "verdant",
       "domain": "evidence",
@@ -83,7 +83,7 @@
       "id": "request",
       "kind": "start",
       "group": "admit",
-      "label": "Work requested",
+      "label": "work requested",
       "sub": "operator or advisor",
       "icon": "inbox",
       "detail": {
@@ -94,8 +94,8 @@
     {
       "id": "create",
       "group": "admit",
-      "label": "create_task",
-      "sub": "full-history title similarity",
+      "label": "create task",
+      "sub": "check existing work",
       "icon": "file-search",
       "detail": {
         "meta": "admission",
@@ -109,6 +109,13 @@
             "label": "Exposed by",
             "value": "Connexon MCP"
           }
+        ],
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "create_task — full-history title similarity",
+            "collapsible": true
+          }
         ]
       }
     },
@@ -116,50 +123,71 @@
       "id": "overlap",
       "kind": "gate",
       "group": "admit",
-      "label": "Overlaps a task?",
+      "label": "overlapping task?",
       "detail": {
-        "title": "Does it overlap existing work?",
+        "title": "overlapping task?",
         "body": "When the title is close to an existing task, admission is held until the caller shows it read that task and explains why the new one is different."
       }
     },
     {
       "id": "receipts",
       "group": "admit",
-      "label": "Read and justify",
-      "sub": "get_task receipt + distinctness",
+      "label": "review existing work",
+      "sub": "justify a separate task",
       "icon": "file-pen",
       "detail": {
         "meta": "admission rule",
-        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct."
+        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Read and justify — get_task receipt + distinctness",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "opened",
       "group": "admit",
-      "label": "Task opened at R0",
-      "sub": "state: open",
+      "label": "open task",
+      "sub": "initial revision r0",
       "icon": "milestone",
       "detail": {
         "meta": "state: open",
-        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0."
+        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Task opened at R0 — state: open",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "claim",
       "group": "build",
-      "label": "Builder claims",
-      "sub": "claimed \u2192 in_progress",
+      "label": "assign task",
+      "sub": "builder takes responsibility",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
-        "body": "The seat claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted seat is refused."
+        "body": "The seat claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted seat is refused.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Builder claims — claimed → in_progress",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "work",
       "group": "build",
-      "label": "Implement",
-      "sub": "work receipts on the active revision",
+      "label": "implement changes",
+      "sub": "record work evidence",
       "icon": "code",
       "detail": {
         "meta": "state: in_progress",
@@ -170,17 +198,24 @@
       "id": "ceiling",
       "kind": "gate",
       "group": "build",
-      "label": "Context at 80%?",
+      "label": "near context limit?",
       "detail": {
-        "title": "Has the seat reached its context ceiling?",
-        "body": "Synapse reads each seat's context from its terminal every 15 seconds. A seat near the ceiling writes a handoff instead of pushing on."
+        "title": "near context limit?",
+        "body": "Synapse reads each seat's context from its terminal every 15 seconds. A seat near the ceiling writes a handoff instead of pushing on.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Context at 80%?",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "handoff",
       "group": "build",
-      "label": "Write handoff",
-      "sub": "next seat takes custody",
+      "label": "record handoff",
+      "sub": "next agent continues work",
       "icon": "handshake",
       "detail": {
         "meta": "handoff record",
@@ -190,19 +225,26 @@
     {
       "id": "submit",
       "group": "build",
-      "label": "Move to review",
-      "sub": "state: review",
+      "label": "submit for review",
+      "sub": "active revision",
       "icon": "send",
       "detail": {
         "meta": "state: review",
-        "body": "A builder cannot resolve its own task. Moving to review is the builder's last step on this revision."
+        "body": "A builder cannot resolve its own task. Moving to review is the builder's last step on this revision.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Move to review — state: review",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "revise",
       "group": "build",
-      "label": "Next revision",
-      "sub": "R1, R2 \u2026 carries the fix",
+      "label": "revise task",
+      "sub": "record correction",
       "icon": "history",
       "detail": {
         "meta": "rework",
@@ -212,16 +254,23 @@
     {
       "id": "reviewEntry",
       "kind": "start",
-      "label": "Task enters review",
-      "sub": "state: review",
+      "label": "task enters review",
+      "sub": "active specification revision",
       "detail": {
-        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief."
+        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Task enters review — state: review",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
     {
       "id": "reviewPreflight",
-      "label": "Declared test preflight",
+      "label": "run declared tests",
       "sub": "before reviewer launch",
       "detail": {
         "body": "The review runner executes the declared test command before provider selection, freezing or launching Ravens. A failed preflight refuses the job before reviewer tokens are spent."
@@ -230,8 +279,8 @@
     },
     {
       "id": "reviewModels",
-      "label": "Filter providers and models",
-      "sub": "enabled \u00b7 permitted models",
+      "label": "check reviewer models",
+      "sub": "enabled and permitted",
       "detail": {
         "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
       },
@@ -239,8 +288,8 @@
     },
     {
       "id": "reviewQuota",
-      "label": "Read provider quotas",
-      "sub": "Palimpsest availability evidence",
+      "label": "check provider quotas",
+      "sub": "Palimpsest usage data",
       "detail": {
         "body": "The review runner queries Palimpsest provider usage for the eligible model/provider candidates. Missing or stale readings can trigger a quota refresh when configured. The current job admission path uses the returned eligible providers."
       },
@@ -248,8 +297,8 @@
     },
     {
       "id": "reviewProbe",
-      "label": "Probe eligible providers",
-      "sub": "adapter availability",
+      "label": "check provider availability",
+      "sub": "probe eligible providers",
       "detail": {
         "body": "Provider adapters are probed in parallel. Only providers reporting available remain enabled in the selection configuration."
       },
@@ -258,7 +307,7 @@
     {
       "id": "reviewAvailable",
       "kind": "gate",
-      "label": "Provider available?",
+      "label": "provider available?",
       "detail": {
         "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission with PROVIDER_LIMITED."
       },
@@ -267,9 +316,9 @@
     {
       "id": "reviewLimited",
       "kind": "end",
-      "label": "Provider limited",
+      "label": "no provider available",
       "tone": "critical",
-      "sub": "no reviewer launched",
+      "sub": "review not launched",
       "detail": {
         "body": "No eligible provider is available. This is a provider admission refusal, not a Raven verdict."
       },
@@ -277,19 +326,33 @@
     },
     {
       "id": "reviewAssign",
-      "label": "Assign Huginn and Muninn",
-      "sub": "server-controlled seeded ordering",
+      "label": "assign independent reviewers",
+      "sub": "server-controlled selection",
       "detail": {
-        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest. The caller cannot choose the seed or pin the pair."
+        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest. The caller cannot choose the seed or pin the pair.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Assign Huginn and Muninn — server-controlled seeded ordering",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
     {
       "id": "reviewInventory",
-      "label": "Recheck providers and MCP",
-      "sub": "availability \u00b7 tool inventory",
+      "label": "verify reviewer readiness",
+      "sub": "provider and tool access",
       "detail": {
-        "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch."
+        "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Recheck providers and MCP — availability · tool inventory",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
@@ -297,7 +360,7 @@
       "id": "dispatch",
       "group": "review",
       "label": "Proving Grounds dispatch",
-      "sub": "headless review dispatch",
+      "sub": "prepare independent review",
       "icon": "radar",
       "detail": {
         "meta": "headless dispatch",
@@ -308,17 +371,17 @@
       "id": "slot",
       "kind": "gate",
       "group": "review",
-      "label": "Pair slot free?",
+      "label": "review capacity available?",
       "detail": {
-        "title": "Is a review slot free?",
+        "title": "review capacity available?",
         "body": "Live review pairs are capped at two concurrent jobs, four Raven processes in all."
       }
     },
     {
       "id": "queue",
       "group": "review",
-      "label": "Queued",
-      "sub": "max two live pairs",
+      "label": "wait for review capacity",
+      "sub": "two concurrent review pairs",
       "icon": "hourglass",
       "detail": {
         "meta": "state: review",
@@ -329,9 +392,9 @@
       "id": "fork",
       "kind": "fork",
       "group": "review",
-      "label": "Same materials, no shared channel",
+      "label": "launch independent reviewers",
       "detail": {
-        "title": "Parallel, isolated review",
+        "title": "launch independent reviewers",
         "meta": "state: reviewing",
         "body": "Both reviewers get the same change and the same evidence brief. Neither sees the other's report."
       }
@@ -340,7 +403,7 @@
       "id": "huginn",
       "group": "review",
       "label": "Huginn",
-      "sub": "inventor",
+      "sub": "architecture and simplification",
       "icon": "bird",
       "detail": {
         "meta": "Raven reviewer",
@@ -351,7 +414,7 @@
       "id": "muninn",
       "group": "review",
       "label": "Muninn",
-      "sub": "skeptic",
+      "sub": "defects and operational risks",
       "icon": "feather",
       "detail": {
         "meta": "Raven reviewer",
@@ -362,9 +425,9 @@
       "id": "join",
       "kind": "join",
       "group": "review",
-      "label": "Two verdicts",
+      "label": "collect independent verdicts",
       "detail": {
-        "title": "Verdicts collected",
+        "title": "collect independent verdicts",
         "body": "Two separate reports from two lenses. A gap between them is signal that reaches the builder."
       }
     },
@@ -372,9 +435,9 @@
       "id": "anyRework",
       "kind": "gate",
       "group": "review",
-      "label": "Any REWORK?",
+      "label": "any rework required?",
       "detail": {
-        "title": "Did either reviewer return it?",
+        "title": "any rework required?",
         "body": "Verdict quorum is asymmetric. A single REWORK from either reviewer returns the task immediately."
       }
     },
@@ -382,39 +445,53 @@
       "id": "quorum",
       "kind": "gate",
       "group": "review",
-      "label": "Two non-owner PASS?",
+      "label": "two independent passes?",
       "detail": {
-        "title": "PASS quorum on the current revision",
+        "title": "two independent passes?",
         "body": "PASS needs two distinct reviewer identities, neither of them the task's owner, on the revision under review. Advisors carry no voting weight and cannot cast a verdict."
       }
     },
     {
       "id": "mimir",
       "group": "close",
-      "label": "Mimir: documentation",
-      "sub": "state: documentation",
+      "label": "document approved work",
+      "sub": "Mimir",
       "icon": "book-open",
       "detail": {
         "meta": "state: documentation",
-        "body": "Mimir reconciles the approved behavior with the documentation and records the documentation commit."
+        "body": "Mimir reconciles the approved behavior with the documentation and records the documentation commit.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Mimir: documentation — state: documentation",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "saga",
       "group": "close",
-      "label": "Saga: sync",
-      "sub": "state: sync",
+      "label": "publish approved changes",
+      "sub": "Saga",
       "icon": "git-merge",
       "detail": {
         "meta": "state: sync",
-        "body": "Saga lands the approved commit set on the shared branch."
+        "body": "Saga lands the approved commit set on the shared branch.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "Saga: sync — state: sync",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "memexon",
       "group": "close",
-      "label": "Publication verified",
-      "sub": "through Memexon",
+      "label": "verify publication",
+      "sub": "Memexon",
       "icon": "shield-check",
       "detail": {
         "meta": "sync check",
@@ -425,7 +502,7 @@
       "id": "resolved",
       "kind": "end",
       "group": "close",
-      "label": "Resolved",
+      "label": "task resolved",
       "icon": "circle-check",
       "detail": {
         "meta": "state: resolved",
@@ -436,8 +513,8 @@
       "id": "revLedger",
       "kind": "store",
       "group": "ledger",
-      "label": "Revision ledger",
-      "sub": "receipts, handoffs, verdicts, rework",
+      "label": "revision ledger",
+      "sub": "work and review evidence",
       "detail": {
         "meta": "PostgreSQL",
         "body": "Every record attaches to the revision it belongs to: R0, R1 and up."
@@ -447,7 +524,7 @@
       "id": "axonJournal",
       "kind": "store",
       "group": "ledger",
-      "label": "Axon journal",
+      "label": "Axon operation journal",
       "sub": "file operations by revision",
       "detail": {
         "meta": "Axon",
@@ -458,8 +535,8 @@
       "id": "brief",
       "kind": "document",
       "group": "ledger",
-      "label": "Evidence brief",
-      "sub": "for the reviewers",
+      "label": "review evidence brief",
+      "sub": "support independent review",
       "detail": {
         "meta": "built from Axon history",
         "body": "Synapse formats an evidence brief for reviewers from the Axon operation history."
@@ -469,8 +546,8 @@
       "id": "audit",
       "kind": "document",
       "group": "ledger",
-      "label": "Advisor audit log",
-      "sub": "every advisor action",
+      "label": "advisor audit log",
+      "sub": "record advisor actions",
       "detail": {
         "meta": "audit table",
         "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. Every advisor action is written to the audit log."
@@ -521,14 +598,14 @@
       "from": "ceiling",
       "to": "handoff",
       "kind": "yes",
-      "label": "80%",
+      "label": "near limit",
       "side": "right"
     },
     {
       "from": "handoff",
       "to": "work",
       "kind": "handoff",
-      "label": "custody",
+      "label": "handoff",
       "back": true
     },
     {
@@ -557,7 +634,7 @@
       "from": "slot",
       "to": "queue",
       "kind": "no",
-      "label": "both busy",
+      "label": "capacity full",
       "side": "right"
     },
     {
@@ -594,7 +671,7 @@
       "from": "anyRework",
       "to": "revise",
       "kind": "rework",
-      "label": "REWORK returns it"
+      "label": "return for correction"
     },
     {
       "from": "anyRework",
@@ -606,7 +683,7 @@
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "PASS \u00d72"
+      "label": "two passes"
     },
     {
       "from": "mimir",
@@ -694,7 +771,7 @@
   ],
   "scenarios": [
     {
-      "label": "Detecting defects through independent review",
+      "label": "detecting defects through independent review",
       "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
@@ -796,7 +873,7 @@
       ]
     },
     {
-      "label": "Complete engineering task lifecycle",
+      "label": "complete engineering task lifecycle",
       "description": "The path when nothing is returned.",
       "steps": [
         "request",

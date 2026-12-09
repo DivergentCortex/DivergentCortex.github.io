@@ -15,11 +15,11 @@
         "workflows": [
           {
             "id": "map",
-            "label": "Operational map"
+            "label": "operational map"
           },
           {
             "id": "lifecycle",
-            "label": "Task lifecycle",
+            "label": "task lifecycle",
             "domains": [
               "coordination",
               "review",
@@ -28,14 +28,14 @@
           },
           {
             "id": "communications",
-            "label": "Communications",
+            "label": "communications",
             "domains": [
               "comms"
             ]
           },
           {
             "id": "review",
-            "label": "Independent review",
+            "label": "independent review",
             "domains": [
               "review",
               "evidence"
@@ -47,14 +47,14 @@
           },
           {
             "id": "repair",
-            "label": "Behavioral repair",
+            "label": "behavioral repair",
             "domains": [
               "behavior"
             ]
           },
           {
             "id": "continuity",
-            "label": "Agent continuity",
+            "label": "agent continuity",
             "domains": [
               "identity",
               "fleet"

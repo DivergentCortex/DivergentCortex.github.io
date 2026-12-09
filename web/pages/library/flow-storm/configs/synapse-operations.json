@@ -329,19 +329,26 @@
     {
       "id": "post",
       "group": "steer",
-      "label": "operator post",
-      "sub": "@system or @all",
+      "label": "send operator instructions",
+      "sub": "system-wide or project-local",
       "icon": "message-square",
       "detail": {
         "meta": "cross-project steering",
-        "body": "An operator post can address one project or the whole fleet."
+        "body": "An operator post can address one project or the whole fleet.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "operator post — @system or @all",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "scope",
       "kind": "gate",
       "group": "steer",
-      "label": "addressed to?",
+      "label": "who receives the instruction?",
       "detail": {
         "body": "`@system` reaches every other registered project with an active agent. `@all` stays inside the project it was posted in."
       }
@@ -349,8 +356,8 @@
     {
       "id": "directive",
       "group": "steer",
-      "label": "system_directives rows",
-      "sub": "one per project with an active agent",
+      "label": "distribute system-wide instructions",
+      "sub": "one per active project",
       "icon": "send",
       "detail": {
         "meta": "@system",
@@ -369,6 +376,11 @@
             "open": true,
             "article": "control.1",
             "body": "It also carries operator steering across projects: a post addressed to @system is copied into every other registered project with an active agent, @all stays inside one project, and every advisor action is written to an audit log."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "system_directives rows — one per project with an active agent",
+            "collapsible": true
           }
         ]
       }
@@ -376,8 +388,8 @@
     {
       "id": "advisor",
       "group": "steer",
-      "label": "advisor acts",
-      "sub": "12 operator-controlled capabilities",
+      "label": "advisor coordinates work",
+      "sub": "operator-granted authority",
       "icon": "user-cog",
       "detail": {
         "meta": "scoped authority",
@@ -442,7 +454,7 @@
       "id": "granted",
       "kind": "gate",
       "group": "steer",
-      "label": "capability granted?",
+      "label": "action authorized?",
       "detail": {
         "body": "Every advisor action is checked against the capabilities the operator turned on. Anything not granted is refused."
       }
@@ -450,8 +462,8 @@
     {
       "id": "refusedAdv",
       "group": "steer",
-      "label": "refused",
-      "sub": "fails closed",
+      "label": "action refused",
+      "sub": "authority not granted",
       "icon": "ban",
       "detail": {
         "meta": "advisor",
@@ -462,8 +474,8 @@
       "id": "launch",
       "kind": "start",
       "group": "agents",
-      "label": "launch a agent",
-      "sub": "myelindrite or conduxon",
+      "label": "launch an agent",
+      "sub": "select provider and model",
       "icon": "rocket",
       "detail": {
         "meta": "agent launch",
@@ -488,19 +500,26 @@
     {
       "id": "binding",
       "group": "agents",
-      "label": "identity binding recorded",
-      "sub": "pyidentity, by the launcher",
+      "label": "record agent identity",
+      "sub": "verified by launcher",
       "icon": "fingerprint",
       "detail": {
         "meta": "identity",
-        "body": "The launcher records a pyidentity binding for the agent. That binding, not anything the agent says, is who the agent is."
+        "body": "The launcher records a pyidentity binding for the agent. That binding, not anything the agent says, is who the agent is.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "identity binding recorded — pyidentity, by the launcher",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "adopt",
       "group": "agents",
-      "label": "connexon adopts it",
-      "sub": "_identityresolvingmcp at startup",
+      "label": "authenticate agent identity",
+      "sub": "Connexon",
       "icon": "key-round",
       "detail": {
         "meta": "Connexon MCP",
@@ -512,6 +531,11 @@
             "open": true,
             "article": "evidence.0",
             "body": "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated agent on every tool call."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "connexon adopts it — _identityresolvingmcp at startup",
+            "collapsible": true
           }
         ]
       }
@@ -520,7 +544,7 @@
       "id": "admitted",
       "kind": "gate",
       "group": "agents",
-      "label": "admitted agent?",
+      "label": "agent authorized?",
       "detail": {
         "body": "A process with no admitted agent is refused. An agent never supplies who it is."
       }
@@ -528,8 +552,8 @@
     {
       "id": "refusedagent",
       "group": "agents",
-      "label": "process refused",
-      "sub": "no admitted agent",
+      "label": "access refused",
+      "sub": "agent not admitted",
       "icon": "ban",
       "detail": {
         "meta": "identity",
@@ -539,8 +563,8 @@
     {
       "id": "calls",
       "group": "agents",
-      "label": "every tool call",
-      "sub": "authenticated agent injected",
+      "label": "authenticate each tool call",
+      "sub": "verified agent identity",
       "icon": "shield-check",
       "detail": {
         "meta": "per call",
@@ -565,8 +589,8 @@
     {
       "id": "create",
       "group": "admit",
-      "label": "create_task",
-      "sub": "full-history title similarity",
+      "label": "create task",
+      "sub": "check existing work",
       "icon": "file-search",
       "detail": {
         "meta": "admission",
@@ -578,6 +602,11 @@
             "open": true,
             "article": "coordination.0",
             "body": "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "create_task — full-history title similarity",
+            "collapsible": true
           }
         ]
       }
@@ -586,7 +615,7 @@
       "id": "overlap",
       "kind": "gate",
       "group": "admit",
-      "label": "duplicate check?",
+      "label": "overlapping task?",
       "detail": {
         "body": "When the title is close to an existing task, admission is held until the caller shows it read that task and explains why the new one is different."
       }
@@ -594,19 +623,26 @@
     {
       "id": "receipts",
       "group": "admit",
-      "label": "read and justify",
-      "sub": "get_task receipt + distinctness",
+      "label": "review existing work",
+      "sub": "justify a separate task",
       "icon": "file-pen",
       "detail": {
         "meta": "admission rule",
-        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct."
+        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "read and justify — get_task receipt + distinctness",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "opened",
       "group": "admit",
-      "label": "task opened at r0",
-      "sub": "state: open",
+      "label": "open task",
+      "sub": "initial revision r0",
       "icon": "milestone",
       "detail": {
         "meta": "state: open",
@@ -631,6 +667,11 @@
             "open": true,
             "article": "coordination.0",
             "body": "Every assignment is a structured ledger anchored to numbered specification revisions (R0, R1 and up) rather than a mutable Kanban card."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "task opened at r0 — state: open",
+            "collapsible": true
           }
         ]
       }
@@ -638,8 +679,8 @@
     {
       "id": "claim",
       "group": "build",
-      "label": "task assiged",
-      "sub": "task \u2192 in progress",
+      "label": "assign task",
+      "sub": "builder takes responsibility",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
@@ -658,8 +699,8 @@
     {
       "id": "work",
       "group": "build",
-      "label": "implementation",
-      "sub": "receipts on the active revision",
+      "label": "implement changes",
+      "sub": "record work evidence",
       "icon": "code",
       "detail": {
         "meta": "state: in_progress",
@@ -669,8 +710,8 @@
     {
       "id": "axonop",
       "group": "build",
-      "label": "axon handles the change",
-      "sub": "file operation under policy",
+      "label": "execute governed changes",
+      "sub": "Axon policy enforcement",
       "icon": "shield",
       "detail": {
         "meta": "governed execution",
@@ -700,7 +741,7 @@
       "id": "ceiling",
       "kind": "gate",
       "group": "build",
-      "label": "near the context ceiling?",
+      "label": "near context limit?",
       "detail": {
         "body": "Synapse watches the agent's context. A agent near the ceiling hands the task over rather than finishing on a degraded context.",
         "related": [
@@ -714,8 +755,8 @@
     {
       "id": "handoff",
       "group": "build",
-      "label": "write handoff",
-      "sub": "next agent takes custody",
+      "label": "record handoff",
+      "sub": "next agent continues work",
       "icon": "handshake",
       "detail": {
         "meta": "handoff",
@@ -725,19 +766,26 @@
     {
       "id": "submit",
       "group": "build",
-      "label": "move to review",
-      "sub": "state: review",
+      "label": "submit for review",
+      "sub": "active revision",
       "icon": "send",
       "detail": {
         "meta": "state: review",
-        "body": "Moving a task to review starts Proving Grounds."
+        "body": "Moving a task to review starts Proving Grounds.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "move to review — state: review",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "selfres",
       "kind": "gate",
       "group": "build",
-      "label": "task resolved?",
+      "label": "unauthorized resolution attempt?",
       "detail": {
         "body": "Synapse rejects all attempts to mark a task resolved prior to passing raven review. Independent verdicts are the only way forward.",
         "sections": [
@@ -754,8 +802,8 @@
     {
       "id": "revise",
       "group": "build",
-      "label": "next revision",
-      "sub": "r1, r2 \u2026 carries the fix",
+      "label": "revise task",
+      "sub": "record correction",
       "icon": "history",
       "detail": {
         "meta": "revision ledger",
@@ -780,19 +828,26 @@
     {
       "id": "say",
       "group": "comms",
-      "label": "post to thread or directly to agent",
-      "sub": "synapse_comms",
+      "label": "send message",
+      "sub": "project thread or direct message",
       "icon": "message-square",
       "detail": {
         "meta": "messaging",
-        "body": "Agents talk in project threads and direct messages, so specialists can share discoveries and challenge each other's conclusions."
+        "body": "Agents talk in project threads and direct messages, so specialists can share discoveries and challenge each other's conclusions.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "post to thread or directly to agent — synapse_comms",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "notify",
       "group": "comms",
-      "label": "notify synapse_events",
-      "sub": "postgresql listen/notify",
+      "label": "notify delivery service",
+      "sub": "new message available",
       "icon": "zap",
       "detail": {
         "meta": "no polling",
@@ -804,6 +859,11 @@
             "open": true,
             "article": "evidence.0",
             "body": "wait_for_messages and wait_for_thread use PostgreSQL LISTEN/NOTIFY on synapse_events rather than tight polling loops."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "notify synapse_events — postgresql listen/notify",
+            "collapsible": true
           }
         ]
       }
@@ -811,8 +871,8 @@
     {
       "id": "bridge",
       "group": "comms",
-      "label": "wake bridge",
-      "sub": "run_bridge in synapse-daemon",
+      "label": "deliver pending messages",
+      "sub": "wake bridge service",
       "icon": "radar",
       "detail": {
         "meta": "synapse-daemon",
@@ -847,6 +907,11 @@
             "list": [
               "Runs run_bridge, _work_sweep_loop, daily_run_watchdog_loop, task_deferral_loop, terminal_frame_loop, context_sweep_loop, pane_reader_loop, codex_compaction_loop, and claude_compaction_loop."
             ]
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "wake bridge — run_bridge in synapse-daemon",
+            "collapsible": true
           }
         ]
       }
@@ -854,8 +919,8 @@
     {
       "id": "frame",
       "group": "comms",
-      "label": "frame by sender class",
-      "sub": "operator, all-system, notice, whisper",
+      "label": "identify message sender",
+      "sub": "operator, agent or system",
       "icon": "scroll-text",
       "detail": {
         "meta": "delivery",
@@ -866,7 +931,7 @@
       "id": "codexpane",
       "kind": "gate",
       "group": "comms",
-      "label": "codex pane?",
+      "label": "Codex terminal?",
       "detail": {
         "body": "Writes to a Codex pane take the Connection Manager's per-agent exclusive input lock, so delivery never collides with a plugin reset.",
         "sections": [
@@ -883,8 +948,8 @@
     {
       "id": "lock",
       "group": "comms",
-      "label": "take the input lock",
-      "sub": "per agent, connection manager",
+      "label": "acquire terminal access",
+      "sub": "exclusive write access",
       "icon": "lock",
       "detail": {
         "meta": "Codex",
@@ -894,8 +959,8 @@
     {
       "id": "paste",
       "group": "comms",
-      "label": "paste into the pane",
-      "sub": "tmux load-buffer + paste-buffer",
+      "label": "deliver to terminal",
+      "sub": "preserve complete message",
       "icon": "terminal",
       "detail": {
         "meta": "pane-safe delivery",
@@ -914,6 +979,11 @@
             "open": true,
             "article": "comms.0",
             "body": "Delivers thread and inbox messages into live CLI panes via tmux load-buffer and paste-buffer, framing each message by sender class (operator, all-system operator, system notice, or agent whisper) and restoring PostgreSQL-backed attachments to disk cache."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "paste into the pane — tmux load-buffer + paste-buffer",
+            "collapsible": true
           }
         ]
       }
@@ -922,7 +992,7 @@
       "id": "complete",
       "kind": "gate",
       "group": "comms",
-      "label": "delivered whole?",
+      "label": "message delivered?",
       "detail": {
         "body": "Delivery counts only when the whole frame lands."
       }
@@ -930,8 +1000,8 @@
     {
       "id": "unread",
       "group": "comms",
-      "label": "left unread",
-      "sub": "kept for recovery",
+      "label": "retain undelivered message",
+      "sub": "retry safely",
       "icon": "inbox",
       "detail": {
         "meta": "delivery",
@@ -941,19 +1011,26 @@
     {
       "id": "woken",
       "group": "comms",
-      "label": "agent reads it",
-      "sub": "wait_for_messages returns",
+      "label": "agent receives message",
+      "sub": "resume communication",
       "icon": "bell",
       "detail": {
         "meta": "delivered",
-        "body": "The receiving agent wakes with the message in its pane."
+        "body": "The receiving agent wakes with the message in its pane.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "agent reads it — wait_for_messages returns",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
       "id": "sweep",
       "group": "fleet",
-      "label": "context sweep",
-      "sub": "every 15 s, tmux",
+      "label": "monitor agent context",
+      "sub": "every 15 seconds",
       "icon": "activity",
       "detail": {
         "meta": "context_sweep_loop",
@@ -965,6 +1042,11 @@
             "open": true,
             "article": "comms.0",
             "body": "Runs a 15-second tmux context sweep parsing Claude, Codex, and Gemini status readouts verbatim into terminal_context_sweep without inventing missing readings."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "context sweep — every 15 s, tmux",
+            "collapsible": true
           }
         ]
       }
@@ -973,7 +1055,7 @@
       "id": "half",
       "kind": "gate",
       "group": "fleet",
-      "label": "at 50% context?",
+      "label": "context threshold reached?",
       "detail": {
         "body": "By default Synapse acts on compaction at 50% context utilization.",
         "sections": [
@@ -990,6 +1072,11 @@
             "open": true,
             "article": "fleet.0",
             "body": "Synapse reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "at 50% context?",
+            "collapsible": true
           }
         ]
       }
@@ -997,8 +1084,8 @@
     {
       "id": "strategy",
       "group": "fleet",
-      "label": "ask for a strategy",
-      "sub": "synapse-compact",
+      "label": "request compaction instructions",
+      "sub": "agent prepares summary",
       "icon": "message-square",
       "detail": {
         "meta": "Claude agents",
@@ -1015,7 +1102,7 @@
       "id": "idle",
       "kind": "gate",
       "group": "fleet",
-      "label": "pane idle?",
+      "label": "terminal idle?",
       "detail": {
         "body": "`/compact` is submitted only when Fleet reports the pane idle, so it never lands in the middle of a turn."
       }
@@ -1023,8 +1110,8 @@
     {
       "id": "compact",
       "group": "fleet",
-      "label": "submit /compact",
-      "sub": "with the agent's strategy",
+      "label": "compact context",
+      "sub": "use agent instructions",
       "icon": "layers",
       "detail": {
         "meta": "compaction",
@@ -1036,6 +1123,11 @@
               "An uncertain Claude /compact send is never retried.",
               "Claude auto-compaction does not check the pane for an already-queued /compact."
             ]
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "submit /compact — with the agent's strategy",
+            "collapsible": true
           }
         ]
       }
@@ -1044,7 +1136,7 @@
       "id": "idleagent",
       "kind": "gate",
       "group": "fleet",
-      "label": "agent idle, work done?",
+      "label": "agent idle, work complete?",
       "detail": {
         "body": "agent release is deterministic and depends on who launched the agent and what it is."
       }
@@ -1053,7 +1145,7 @@
       "id": "protected",
       "kind": "gate",
       "group": "fleet",
-      "label": "operator-launched, doctor or mentor?",
+      "label": "protected agent?",
       "detail": {
         "body": "Operator-launched agents and Doctor and Mentor agents are never released mechanically.",
         "sections": [
@@ -1070,8 +1162,8 @@
     {
       "id": "release",
       "group": "fleet",
-      "label": "release the agent",
-      "sub": "eligible idle builder",
+      "label": "release idle agent",
+      "sub": "eligible builder",
       "icon": "circle-stop",
       "detail": {
         "meta": "agent relief",
@@ -1081,8 +1173,8 @@
     {
       "id": "escalate",
       "group": "fleet",
-      "label": "escalate to an advisor",
-      "sub": "a live advisor decides",
+      "label": "refer to advisor",
+      "sub": "advisor decides",
       "icon": "triangle-alert",
       "detail": {
         "meta": "agent relief",
@@ -1093,15 +1185,22 @@
       "id": "reviewEntry",
       "kind": "start",
       "label": "task enters review",
-      "sub": "state: review",
+      "sub": "active specification revision",
       "detail": {
-        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief."
+        "body": "The builder submits the active specification revision and its work evidence. The task enters review; independent review starts here, not at the evidence brief.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "task enters review — state: review",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
     {
       "id": "reviewPreflight",
-      "label": "declared test preflight",
+      "label": "run declared tests",
       "sub": "before reviewer launch",
       "detail": {
         "body": "The review runner executes the declared test command before provider selection, freezing or launching Ravens. A failed preflight refuses the job before reviewer tokens are spent."
@@ -1110,8 +1209,8 @@
     },
     {
       "id": "reviewModels",
-      "label": "providers and models",
-      "sub": "enabled \u00b7 permitted models",
+      "label": "check reviewer models",
+      "sub": "enabled and permitted",
       "detail": {
         "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
       },
@@ -1119,8 +1218,8 @@
     },
     {
       "id": "reviewQuota",
-      "label": "view provider quotas",
-      "sub": "palimpsest provider quotas",
+      "label": "check provider quotas",
+      "sub": "Palimpsest usage data",
       "detail": {
         "body": "The Proving Grounds queries Palimpsest provider usage. The current job admission path uses the returned eligible providers."
       },
@@ -1128,8 +1227,8 @@
     },
     {
       "id": "reviewProbe",
-      "label": "confirm eligible agents",
-      "sub": "agent availability",
+      "label": "check provider availability",
+      "sub": "probe eligible providers",
       "detail": {
         "body": "Provider adapters are probed in parallel. Only providers reporting available remain enabled in the selection configuration."
       },
@@ -1147,9 +1246,9 @@
     {
       "id": "reviewLimited",
       "kind": "end",
-      "label": "provider limited",
+      "label": "no provider available",
       "tone": "critical",
-      "sub": "no reviewer launched",
+      "sub": "review not launched",
       "detail": {
         "body": "No eligible provider is available. This is a provider admission refusal, not a Raven verdict."
       },
@@ -1157,27 +1256,41 @@
     },
     {
       "id": "reviewAssign",
-      "label": "assign huginn and muninn",
-      "sub": "server-controlled seeded ordering",
+      "label": "assign independent reviewers",
+      "sub": "server-controlled selection",
       "detail": {
-        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest."
+        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "assign huginn and muninn — server-controlled seeded ordering",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
     {
       "id": "reviewInventory",
-      "label": "recheck providers and mcp",
-      "sub": "availability \u00b7 tool inventory",
+      "label": "verify reviewer readiness",
+      "sub": "provider and tool access",
       "detail": {
-        "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch."
+        "body": "The selected providers are probed again. Each Raven's declared MCP inventory is verified before job creation and launch. A failed check refuses launch.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "recheck providers and mcp — availability · tool inventory",
+            "collapsible": true
+          }
+        ]
       },
       "group": "review"
     },
     {
       "id": "dispatch",
       "group": "review",
-      "label": "proving grounds dispatch",
-      "sub": "headless review dispatch",
+      "label": "Proving Grounds dispatch",
+      "sub": "prepare independent review",
       "icon": "radar",
       "detail": {
         "meta": "state: review",
@@ -1229,7 +1342,7 @@
       "id": "slot",
       "kind": "gate",
       "group": "review",
-      "label": "ravens slot free?",
+      "label": "review capacity available?",
       "detail": {
         "body": "At most two sets of review ravens run at once, four Ravens total."
       }
@@ -1237,8 +1350,8 @@
     {
       "id": "queued",
       "group": "review",
-      "label": "queued",
-      "sub": "max two raven sets",
+      "label": "wait for review capacity",
+      "sub": "two concurrent review pairs",
       "icon": "hourglass",
       "detail": {
         "meta": "Proving Grounds",
@@ -1249,16 +1362,16 @@
       "id": "fork",
       "kind": "fork",
       "group": "review",
-      "label": "same materials to both",
+      "label": "launch independent reviewers",
       "detail": {
-        "title": "Huginn and Muninn start in parallel"
+        "title": "launch independent reviewers"
       }
     },
     {
       "id": "huginn",
       "group": "review",
-      "label": "huginn",
-      "sub": "inventor",
+      "label": "Huginn",
+      "sub": "architecture and simplification",
       "icon": "bird",
       "detail": {
         "meta": "Raven reviewer",
@@ -1290,8 +1403,8 @@
     {
       "id": "muninn",
       "group": "review",
-      "label": "muninn",
-      "sub": "skeptic",
+      "label": "Muninn",
+      "sub": "defects and operational risks",
       "icon": "feather",
       "detail": {
         "meta": "Raven reviewer",
@@ -1317,9 +1430,9 @@
       "id": "join",
       "kind": "join",
       "group": "review",
-      "label": "two separate reports",
+      "label": "collect independent verdicts",
       "detail": {
-        "title": "Verdicts collected",
+        "title": "collect independent verdicts",
         "body": "The reviewers never see each other's report."
       }
     },
@@ -1327,7 +1440,7 @@
       "id": "anyRework",
       "kind": "gate",
       "group": "review",
-      "label": "any rework?",
+      "label": "any rework required?",
       "detail": {
         "body": "One REWORK verdict from either reviewer returns the task immediately.",
         "sections": [
@@ -1345,7 +1458,7 @@
       "id": "quorum",
       "kind": "gate",
       "group": "review",
-      "label": "two non-owner pass?",
+      "label": "two independent passes?",
       "detail": {
         "body": "PASS needs two distinct non-owner reviewer identities, on the current revision.",
         "workflows": [
@@ -1376,8 +1489,8 @@
     {
       "id": "mimir",
       "group": "close",
-      "label": "mimir: documentation",
-      "sub": "state: documentation",
+      "label": "document approved work",
+      "sub": "Mimir",
       "icon": "book-open",
       "detail": {
         "meta": "Documentation stage",
@@ -1389,6 +1502,11 @@
             "open": true,
             "article": "coordination.0",
             "body": "Builders cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
+          },
+          {
+            "title": "Implementation terminology",
+            "body": "mimir: documentation — state: documentation",
+            "collapsible": true
           }
         ]
       }
@@ -1396,12 +1514,19 @@
     {
       "id": "saga",
       "group": "close",
-      "label": "saga: sync",
-      "sub": "state: sync",
+      "label": "publish approved changes",
+      "sub": "Saga",
       "icon": "git-merge",
       "detail": {
         "meta": "Sync stage",
-        "body": "Saga lands the approved work."
+        "body": "Saga lands the approved work.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "saga: sync — state: sync",
+            "collapsible": true
+          }
+        ]
       }
     },
     {
@@ -1417,7 +1542,7 @@
       "id": "resolved",
       "kind": "end",
       "group": "close",
-      "label": "resolved",
+      "label": "task resolved",
       "icon": "badge-check",
       "detail": {
         "meta": "state: resolved",
@@ -1427,8 +1552,8 @@
     {
       "id": "chatter",
       "group": "behave",
-      "label": "chatter detected",
-      "sub": "per line, against frames and transcripts",
+      "label": "detect agent behavior issue",
+      "sub": "inspect terminal evidence",
       "icon": "scan",
       "detail": {
         "meta": "structural chatter detection",
@@ -1451,8 +1576,8 @@
     {
       "id": "case",
       "group": "behave",
-      "label": "behavioral case",
-      "sub": "sent by the advisor",
+      "label": "refer behavioral issue",
+      "sub": "advisor escalation",
       "icon": "clipboard-check",
       "detail": {
         "meta": "behavioral repair",
@@ -1479,16 +1604,16 @@
       "id": "bfork",
       "kind": "fork",
       "group": "behave",
-      "label": "doctor and mentor",
+      "label": "Doctor and Mentor collaborate",
       "detail": {
-        "title": "Collaborators, not sequential gates"
+        "title": "Doctor and Mentor collaborate"
       }
     },
     {
       "id": "doctor",
       "group": "behave",
-      "label": "doctor",
-      "sub": "reads the record",
+      "label": "Doctor",
+      "sub": "diagnose behavior",
       "icon": "search",
       "detail": {
         "meta": "diagnosis",
@@ -1507,8 +1632,8 @@
     {
       "id": "mentor",
       "group": "behave",
-      "label": "mentor",
-      "sub": "checks the diagnosis",
+      "label": "Mentor",
+      "sub": "check diagnosis",
       "icon": "binoculars",
       "detail": {
         "meta": "diagnosis",
@@ -1528,7 +1653,7 @@
       "id": "bjoin",
       "kind": "join",
       "group": "behave",
-      "label": "whoever has the fix",
+      "label": "agree on correction",
       "detail": {
         "body": "A clear fix does not wait for the other."
       }
@@ -1536,8 +1661,8 @@
     {
       "id": "correct",
       "group": "behave",
-      "label": "correct definition or skill",
-      "sub": "agent .md or skill",
+      "label": "repair agent instructions",
+      "sub": "definition or skill",
       "icon": "pen-line",
       "detail": {
         "meta": "repair",
@@ -1548,7 +1673,7 @@
       "id": "helped",
       "kind": "gate",
       "group": "behave",
-      "label": "did later work improve?",
+      "label": "behavior improved?",
       "detail": {
         "body": "Later work supplies the evidence of whether the correction helped."
       }
@@ -1557,8 +1682,8 @@
       "id": "store",
       "kind": "store",
       "group": "records",
-      "label": "postgresql store",
-      "sub": "tasks, revisions, threads, decisions",
+      "label": "coordination database",
+      "sub": "PostgreSQL engineering records",
       "icon": "database",
       "detail": {
         "meta": "coordination store",
@@ -1578,7 +1703,7 @@
       "id": "journal",
       "kind": "store",
       "group": "records",
-      "label": "axon journal",
+      "label": "Axon operation journal",
       "sub": "file operations by revision",
       "icon": "archive",
       "detail": {
@@ -1590,8 +1715,8 @@
       "id": "brief",
       "kind": "document",
       "group": "records",
-      "label": "evidence brief",
-      "sub": "for the reviewers",
+      "label": "review evidence brief",
+      "sub": "support independent review",
       "icon": "file-text",
       "detail": {
         "meta": "review evidence",
@@ -1622,7 +1747,7 @@
       "kind": "document",
       "group": "records",
       "label": "advisor audit log",
-      "sub": "every advisor action",
+      "sub": "record advisor actions",
       "icon": "scroll-text",
       "detail": {
         "meta": "audit",
@@ -1633,12 +1758,19 @@
       "id": "ctxtable",
       "kind": "store",
       "group": "records",
-      "label": "terminal_context_sweep",
-      "sub": "verbatim readings",
+      "label": "context monitoring records",
+      "sub": "original terminal readings",
       "icon": "activity",
       "detail": {
         "meta": "context readings",
-        "body": "The context sweep's readings, kept as the terminals printed them."
+        "body": "The context sweep's readings, kept as the terminals printed them.",
+        "sections": [
+          {
+            "title": "Implementation terminology",
+            "body": "terminal_context_sweep — verbatim readings",
+            "collapsible": true
+          }
+        ]
       }
     }
   ],
@@ -1655,7 +1787,7 @@
       "from": "scope",
       "to": "directive",
       "kind": "yes",
-      "label": "@system"
+      "label": "system-wide"
     },
     {
       "from": "operator",
@@ -1733,13 +1865,13 @@
     {
       "from": "calls",
       "to": "create",
-      "label": "tool call"
+      "label": "authenticated request"
     },
     {
       "from": "opened",
       "to": "claim",
       "kind": "handoff",
-      "label": "claim"
+      "label": "assignment"
     },
     {
       "from": "claim",
@@ -1763,7 +1895,7 @@
       "from": "handoff",
       "to": "claim",
       "kind": "handoff",
-      "label": "custody",
+      "label": "handoff",
       "back": true
     },
     {
@@ -1811,7 +1943,7 @@
       "from": "codexpane",
       "to": "lock",
       "kind": "yes",
-      "label": "codex"
+      "label": "Codex"
     },
     {
       "from": "lock",
@@ -1821,7 +1953,7 @@
       "from": "codexpane",
       "to": "paste",
       "kind": "no",
-      "label": "other clis"
+      "label": "other terminals"
     },
     {
       "from": "paste",
@@ -1831,13 +1963,13 @@
       "from": "complete",
       "to": "woken",
       "kind": "yes",
-      "label": "whole"
+      "label": "delivered"
     },
     {
       "from": "complete",
       "to": "unread",
       "kind": "no",
-      "label": "incomplete"
+      "label": "not delivered"
     },
     {
       "from": "unread",
@@ -1856,12 +1988,12 @@
       "from": "scope",
       "to": "say",
       "kind": "no",
-      "label": "@all, this project"
+      "label": "project-local"
     },
     {
       "from": "calls",
       "to": "say",
-      "label": "tool call"
+      "label": "authenticated request"
     },
     {
       "from": "sweep",
@@ -1871,7 +2003,7 @@
       "from": "half",
       "to": "strategy",
       "kind": "yes",
-      "label": "50%"
+      "label": "threshold reached"
     },
     {
       "from": "strategy",
@@ -1940,7 +2072,7 @@
       "from": "slot",
       "to": "queued",
       "kind": "no",
-      "label": "both busy"
+      "label": "capacity full"
     },
     {
       "from": "queued",
@@ -1980,13 +2112,13 @@
       "from": "anyRework",
       "to": "revise",
       "kind": "rework",
-      "label": "rework returns it"
+      "label": "return for correction"
     },
     {
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "pass \u00d72"
+      "label": "two passes"
     },
     {
       "from": "mimir",
