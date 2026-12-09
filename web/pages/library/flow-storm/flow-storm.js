@@ -143,6 +143,8 @@
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   /* The chart's height in screen view: one screen less the controls above it. */
+  // Scale at which node labels read comfortably; a chart smaller than this on screen opens here.
+  function readScale(cfg) { return cfg.readScale || 0.8; }
   function screenHeight() { return clamp((root.innerHeight || 900) - 130, 520, 1100); }
 
   function prefersReducedMotion() {
@@ -1640,6 +1642,7 @@
     var svg = el("svg", { "class": "fs-svg", role: "group", "aria-label": config.ariaLabel || config.title || "Flowchart", xmlns: SVGNS }, this.viewport);
     this.svg = svg;
     drawChart(model, svg);
+    if (model.screen && this.opts.minimap !== false) this.buildMinimap(figure);
     if (config.caption) { var fc = h("figcaption", { className: "fs-figcaption" }, figure); fc.innerHTML = inline(config.caption); }
     var aside = h("aside", { className: "fs-dock", "aria-label": "Step details" }, stage);
     this.details = h("div", { className: "fs-details", "aria-live": "polite" }, aside);
@@ -1691,7 +1694,7 @@
       button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
       button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
     }
-    if (show.fit) button("Fit", "scan", function () { self.fit(true); }, "quiet", { title: "Fit the whole chart" });
+    if (show.fit) button("Fit", "scan", function () { self.fit(true, "whole"); }, "quiet", { title: "Fit the whole chart" });
     if (this.opts.expandHref) {
       // Icon only, like full screen, so the toolbar keeps one row while a scenario plays.
       var expandLabel = this.opts.expandLabel || "Open the full chart";
@@ -1708,15 +1711,21 @@
     this.svg.setAttribute("viewBox", v.x.toFixed(1) + " " + v.y.toFixed(1) + " " + v.w.toFixed(1) + " " + v.h.toFixed(1));
     var o = this.model.screen && this.overview;
     this.viewport.classList.toggle("fs-zoomed", o ? v.w < o.w - 1 : (v.w < this.model.width - 1 || v.h < this.model.height - 1));
+    if (this.minimap) {
+      var whole = !o || v.w >= o.w - 1;
+      this.minimap.hidden = whole;
+      this.mapView.setAttribute("x", v.x.toFixed(1)); this.mapView.setAttribute("y", v.y.toFixed(1));
+      this.mapView.setAttribute("width", v.w.toFixed(1)); this.mapView.setAttribute("height", v.h.toFixed(1));
+    }
   };
-  FlowChart.prototype.fit = function (animate) {
+  FlowChart.prototype.fit = function (animate, mode) {
     if (this.destroyed || !this.viewport) return;
     var m = this.model;
     this.view = { x: 0, y: 0, w: m.width, h: m.height };
     var full = this.host.matches(":fullscreen");
     var maxScale = this.config.maxScale || 1.1;
     this.host.classList.toggle("fs-screen", !!m.screen);
-    if (m.screen) return this.fitScreen(full, animate);
+    if (m.screen) return this.fitScreen(full, animate, mode);
     // A chart narrower than the page keeps its frame tight around it, details dock alongside.
     var hostW = this.host.clientWidth || m.width;
     var docked = hostW >= 960;
@@ -1740,21 +1749,67 @@
     this.viewport.style.height = Math.round(m.height * scale) + "px";
     this.applyView();
   };
-  /* Screen view: the whole chart in one screen, centred; zoom and pan read the detail. */
-  FlowChart.prototype.fitScreen = function (full, animate) {
-    var m = this.model;
+  /* Screen view. The frame is never taller than the chart at its whole-chart scale, so a fitted
+     chart has no empty band above or below it. A chart whose labels would be too small to read
+     whole opens at reading scale on its first step, with a map of the whole chart to steer by;
+     Fit shows all of it. mode "whole" fits the chart, "read" opens at reading scale. */
+  FlowChart.prototype.fitScreen = function (full, animate, mode) {
+    var m = this.model, cfg = this.config;
     this.main.style.maxWidth = "";
     this.wideFit = false;
     this.viewport.classList.remove("fs-wide");
-    var height = full ? (root.innerHeight || 900) - 120 : screenHeight();
-    this.viewport.style.height = Math.round(height) + "px";
     var box = this.viewport.getBoundingClientRect();
     var width = box.width || m.width;
-    var scale = Math.min(this.config.maxScale || 1.1, width / m.width, height / m.height);
+    var limit = full ? (root.innerHeight || 900) - 120 : screenHeight();
+    var scale = Math.min(cfg.maxScale || 1.1, width / m.width, limit / m.height);
+    var height = full ? limit : Math.min(limit, Math.ceil(m.height * scale));
+    this.viewport.style.height = Math.round(height) + "px";
     var vw = width / scale, vh = height / scale;
-    this.overview = { x: (m.width - vw) / 2, y: (m.height - vh) / 2, w: vw, h: vh };
+    this.overview = { x: (m.width - vw) / 2, y: 0, w: vw, h: vh };
     this.overviewScale = scale;
-    this.setView(this.overview, !!animate);
+    var read = readScale(cfg);
+    mode = mode || this.screenMode || (scale < read * 0.85 ? "read" : "whole");
+    if (scale >= read * 0.85) mode = "whole";
+    this.screenMode = mode;
+    if (mode === "whole") return this.setView(this.overview, !!animate);
+    // Reading scale, anchored on the selected step's group so its neighbours sit in view.
+    var rw = width / read, rh = height / read;
+    var n = this.selected || (cfg.select && m.nodeById[cfg.select]) || m.nodes.filter(function (x) { return x.kind === "start"; })[0] || m.nodes[0];
+    var g = n && n.group && n.group.frame ? n.group : null;
+    var ax = g ? Math.min(g.x - 16, n.x - rw / 2) : n.x - rw / 2;
+    var ay = g ? Math.min(g.y - 16, n.y - rh / 2) : n.y - rh / 2;
+    this.setView({ x: clamp(ax, 0, Math.max(0, m.width - rw)), y: clamp(ay, 0, Math.max(0, m.height - rh)), w: rw, h: rh }, !!animate);
+  };
+  /* The map of the whole chart shown while the view is closer than the whole chart. */
+  FlowChart.prototype.buildMinimap = function (figure) {
+    var self = this, m = this.model;
+    var wrap = h("div", { className: "fs-minimap", "aria-hidden": "true", title: "Map of the whole chart: click or drag to move the view" }, figure);
+    wrap.style.aspectRatio = m.width + " / " + m.height;
+    var svg = el("svg", { viewBox: "0 0 " + m.width + " " + m.height, preserveAspectRatio: "xMidYMid meet" }, wrap);
+    m.visibleGroups.forEach(function (g) {
+      if (g.frame) el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 14, "class": "fs-minimap-group fs-tone-" + g.tone }, svg);
+    });
+    m.nodes.forEach(function (n) {
+      if (n.shape === "bar") return;
+      n.mapEl = el("rect", { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 6, "class": "fs-minimap-node fs-tone-" + n.tone }, svg);
+    });
+    this.mapView = el("rect", { "class": "fs-minimap-view", rx: 10 }, svg);
+    this.minimap = wrap;
+    var moving = false;
+    function go(ev) {
+      var r = svg.getBoundingClientRect();
+      var k = Math.max(m.width / r.width, m.height / r.height);
+      var ox = (r.width - m.width / k) / 2, oy = (r.height - m.height / k) / 2;
+      var x = (ev.clientX - r.left - ox) * k, y = (ev.clientY - r.top - oy) * k;
+      var v = self.view;
+      cancelAnimationFrame(self._anim);
+      self.view = { x: clamp(x - v.w / 2, Math.min(0, m.width - v.w), Math.max(0, m.width - v.w)), y: clamp(y - v.h / 2, Math.min(0, m.height - v.h), Math.max(0, m.height - v.h)), w: v.w, h: v.h };
+      self.applyView();
+    }
+    wrap.addEventListener("pointerdown", function (ev) { if (ev.button !== 0) return; moving = true; self.pause(); wrap.setPointerCapture(ev.pointerId); go(ev); ev.preventDefault(); });
+    wrap.addEventListener("pointermove", function (ev) { if (moving) go(ev); });
+    wrap.addEventListener("pointerup", function () { moving = false; });
+    wrap.addEventListener("pointercancel", function () { moving = false; });
   };
   /* Move the view, easing between the old and new box unless motion is reduced. */
   FlowChart.prototype.setView = function (target, animate) {
@@ -1779,7 +1834,7 @@
   FlowChart.prototype.focusNode = function (n) {
     var m = this.model, o = this.overview;
     if (!m.screen || !o || !n) return;
-    var read = this.config.readScale || 0.95;
+    var read = readScale(this.config);
     if (this.overviewScale >= read * 0.85) return;
     var k = Math.min(this.overviewScale / read, this.view.w / o.w);
     var w = o.w * k, hh = o.h * k;
@@ -1870,7 +1925,7 @@
     // narrowing or the window resizing. The chart sizes to its container.
     var refit = function () {
       clearTimeout(self._rt);
-      self._rt = setTimeout(function () { if (self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
+      self._rt = setTimeout(function () { if (self.model.screen || self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
     };
     if (root.ResizeObserver) {
       var lastWidth = this.host.clientWidth;
@@ -1948,6 +2003,7 @@
     model.nodes.forEach(function (m) {
       var on = m === n;
       m.el.classList.toggle("is-selected", on);
+      if (m.mapEl) m.mapEl.classList.toggle("is-selected", on);
       m.el.classList.remove("is-related");
       if (m.shape !== "bar") m.el.setAttribute("aria-pressed", on ? "true" : "false");
     });

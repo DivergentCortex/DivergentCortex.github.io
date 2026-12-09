@@ -22,6 +22,8 @@ export interface FlowStormOptions {
   headingLevel?: string
   legend?: boolean
   outline?: boolean
+  /** false hides the map of the whole chart shown in screen view while zoomed in. */
+  minimap?: boolean
   /** Adds a toolbar link to the chart's own page, for large diagrams. */
   expandHref?: string
   expandLabel?: string

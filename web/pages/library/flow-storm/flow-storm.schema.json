@@ -526,11 +526,11 @@
     },
     "view": {
       "enum": ["auto", "page", "screen"],
-      "description": "page draws the chart at reading size down the page. screen fits the whole chart in one screen, arranged to the screen's shape, with zoom, pan and a playback camera that follows each step at reading size. auto, the default, picks screen when the chart would fill more than about a screen and a half."
+      "description": "page draws the chart at reading size down the page. screen shows a big chart in one screen-sized frame, arranged to the screen's shape: it opens at reading size on its first step with a map of the whole chart, Fit shows all of it, and playback follows each step. auto, the default, picks screen when the chart would fill more than about a screen and a half."
     },
     "readScale": {
       "type": "number",
-      "description": "Scale the playback camera zooms to in screen view. Default 0.95."
+      "description": "Scale at which labels read comfortably in screen view. A chart that would show smaller than this whole opens here, and playback zooms to it. Default 0.8."
     },
     "minScale": {
       "type": "number",

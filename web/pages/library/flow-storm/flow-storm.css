@@ -197,6 +197,28 @@
   backdrop-filter: blur(6px);
 }
 .fs-caption-float.is-detour { background: rgb(10 10 16 / 0.94); }
+/* Map of the whole chart while the view is closer in: click or drag to move. */
+.fs-minimap {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: min(184px, 20%);
+  max-height: 170px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgb(10 10 16 / 0.88);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(6px);
+  cursor: crosshair;
+  touch-action: none;
+}
+.fs-minimap[hidden] { display: none; }
+.fs-minimap svg { display: block; width: 100%; height: 100%; }
+.fs-minimap-group { fill: color-mix(in srgb, var(--fs-accent) 7%, transparent); stroke: color-mix(in srgb, var(--fs-accent) 35%, transparent); stroke-width: 6; }
+.fs-minimap-node { fill: color-mix(in srgb, var(--fs-accent) 45%, transparent); }
+.fs-minimap-node.is-selected { fill: var(--fs-trace); }
+.fs-minimap-view { fill: color-mix(in srgb, var(--fs-trace) 10%, transparent); stroke: var(--fs-trace); stroke-width: 14; }
 .fs-viewport {
   position: relative;
   overflow: hidden;
