@@ -162,6 +162,7 @@
   touch-action: pan-y;
 }
 .fs-viewport.fs-zoomed { cursor: grab; touch-action: none; }
+.fs-viewport.fs-wide { touch-action: pan-y; }
 .fs-viewport.fs-panning { cursor: grabbing; }
 .fs-svg { display: block; width: 100%; height: 100%; user-select: none; }
 .fs-figcaption { margin-top: 8px; font-size: 12.5px; color: var(--fs-ink-quiet); line-height: 1.5; }

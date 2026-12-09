@@ -1266,13 +1266,26 @@
     var m = this.model;
     this.view = { x: 0, y: 0, w: m.width, h: m.height };
     var box = this.viewport.getBoundingClientRect();
-    var scale = Math.min(this.config.maxScale || 1.15, (box.width || m.width) / m.width);
-    if (this.host.matches(":fullscreen")) scale = Math.min(scale, ((root.innerHeight || 900) - 120) / m.height);
+    var width = box.width || m.width;
+    var scale = Math.min(this.config.maxScale || 1.15, width / m.width);
+    var full = this.host.matches(":fullscreen");
+    if (full) scale = Math.min(scale, ((root.innerHeight || 900) - 120) / m.height);
+    // A chart too wide to read at this width keeps a readable scale and pans sideways.
+    var minScale = this.config.minScale == null ? 0.7 : this.config.minScale;
+    this.wideFit = !full && scale < minScale;
+    if (this.wideFit) {
+      scale = minScale;
+      this.view.w = width / scale;
+      var focus = this.selected || (this.config.select && this.model.nodeById[this.config.select]);
+      if (focus) this.view.x = clamp(focus.x - this.view.w / 2, 0, m.width - this.view.w);
+    }
+    this.viewport.classList.toggle("fs-wide", this.wideFit);
     this.viewport.style.height = Math.round(m.height * scale) + "px";
     this.applyView();
   };
   FlowChart.prototype.zoom = function (factor, cx, cy) {
     var v = this.view, m = this.model;
+    this.wideFit = false;
     var nw = clamp(v.w * factor, m.width / 8, m.width * 1.05);
     var nh = nw * (v.h / v.w);
     if (cx === undefined) { cx = v.x + v.w / 2; cy = v.y + v.h / 2; }
@@ -1322,7 +1335,8 @@
       if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; self.dragged = true; self.viewport.classList.add("fs-panning"); }
       if (!drag.moved) return;
       self.view.x = drag.vx - dx * k;
-      self.view.y = drag.vy - dy * k;
+      if (self.wideFit) self.view.x = clamp(self.view.x, -40, self.model.width - self.view.w + 40);
+      else self.view.y = drag.vy - dy * k;
       self.applyView();
     });
     root.addEventListener("pointerup", this._up = function () {
@@ -1341,7 +1355,7 @@
     }, { passive: false });
     root.addEventListener("resize", this._resize = function () {
       clearTimeout(self._rt);
-      self._rt = setTimeout(function () { if (!self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
+      self._rt = setTimeout(function () { if (self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
     });
   };
 

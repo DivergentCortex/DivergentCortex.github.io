@@ -522,6 +522,10 @@
           }
         }
       }
+    },
+    "minScale": {
+      "type": "number",
+      "description": "Smallest scale the chart is shown at before it pans sideways instead of shrinking. Default 0.7."
     }
   }
 }
