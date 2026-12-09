@@ -1,6 +1,0 @@
-{
-  "owners": [
-    { "owner": "DivergentCortex", "kind": "org", "token_env": "TRAFFIC_TOKEN_DIVERGENTCORTEX" },
-    { "owner": "kizer88", "kind": "user", "token_env": "TRAFFIC_TOKEN_KIZER88" }
-  ]
-}

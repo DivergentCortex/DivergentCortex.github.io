@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned GitHub traffic collection moved to its own private repository
+
+The daily GitHub traffic collector added earlier today (`.github/workflows/github-traffic.yml`, `ops/github-traffic/`) is removed from this repository. It now runs from the private DivergentCortex/github-traffic repository, which owns its schedule, its code and its history, writes only to itself with its own workflow token, and reads traffic with two read-only tokens. This public repository and its publishing pipeline hold no traffic credentials.
+
 ### Unversioned GitHub traffic history, collected daily
 
 GitHub keeps repository traffic for 14 days. A new workflow, "Collect GitHub traffic history" (`.github/workflows/github-traffic.yml`), runs every day at 06:23 UTC and on demand. It lists every repository of DivergentCortex and kizer88, reads views and clones per day, the top referrers and paths, and stars, forks and watchers, and merges them into an append-only history in a private repository: a day read again keeps its highest values and is never duplicated, and rolling aggregates keep one snapshot per date. The history carries `data/index.json` and `data/daily.json`, split by visibility, for a later Visage analytics page to read without computing anything. The history is kept out of this public repository and out of Pages; the workflow refuses a history repository that is not private, and its public run log shows counts only, with the detailed CMTrace log (tslogger) committed to the history. Tokens come from repository secrets (`TRAFFIC_TOKEN_DIVERGENTCORTEX`, `TRAFFIC_TOKEN_KIZER88`); until they exist the run fails and names the missing secret. Setup and format: `ops/github-traffic/README.md`.
