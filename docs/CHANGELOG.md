@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Flow Storm: opens whole, real controls, semantic zoom, playback in view
+
+Synced Flow Storm 2026.12.09.012 from kizer88/mindmap. Every chart opens fitted and fits again while the page settles, until the reader touches it; the screen frame is sized to the visible area less the toolbar. Drawn too small to read, each domain shows as a summary tile (semantic zoom). The scenario picker is the Foundation segmented control and the keys are Monolithic Portal buttons: `FlowStormFigure.tsx` imports `Button.css` and `FormControls.css`, and the standalone chart page links `flow-controls.css`, which `ops/build-pages.sh` installs from Foundation. The map of the whole chart heads the details panel instead of covering the chart. Playback keeps the step, its incoming line and the caption in the window, and returns to the fitted view when a scenario ends or is reset.
+
 ### Unversioned Synapse reviewer admission coverage
 
 Added explicit task-entry, declared-test preflight, reviewer-model eligibility, Palimpsest quota evidence, adapter probes, availability decision, provider assignment and MCP checks to the operational and standalone review configurations. The focused independent-review workflow selects task entry instead of an incidental evidence step. Updated playback paths to show the admission sequence. Grounded in MyelinDrite Proving Grounds `job-manager.ts`, `selection.ts`, and `provider-quota.ts`. No renderer changes or fabricated version allocation.

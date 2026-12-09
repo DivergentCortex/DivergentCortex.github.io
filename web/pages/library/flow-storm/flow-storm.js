@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.010";
+  var VERSION = "2026.12.09.012";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -265,6 +265,9 @@
     var pres = config.presentation;
     if (pres && pres.panel && ["dock", "below", "overlay"].indexOf(pres.panel) < 0) warnings.push("`presentation.panel` must be dock, below or overlay.");
     if (pres && pres.density && !DENSITY[pres.density]) warnings.push("`presentation.density` must be compact, comfortable or spacious.");
+    var pz = pres && pres.zoom;
+    if (pz && ["read", "min", "max", "tiles", "detail"].some(function (k) { return pz[k] != null && typeof pz[k] !== "number"; })) warnings.push("`presentation.zoom` values must be numbers.");
+    if (pz && typeof pz.tiles === "number" && typeof pz.detail === "number" && pz.detail < pz.tiles) warnings.push("`presentation.zoom.detail` should not be below `presentation.zoom.tiles`.");
     return { errors: errors, warnings: warnings };
   }
 
@@ -1544,11 +1547,64 @@
         iconInto(g, n.icon, ix, n.y - 10, 20, "fs-icon fs-node-icon");
         center = (ix + 26 + x + n.w - 10) / 2;
       }
-      n.titleLines.forEach(function (l, i) { var t = el("text", { x: center, y: top + i * LH.title, "text-anchor": anchor, "class": "fs-node-title" }, g); t.textContent = l; });
+      // When semantic zoom hides the identifier lines, the title drops to the middle of the step.
+      var shift = n.subLines.length ? ((3 + n.subLines.length * LH.sub) / 2).toFixed(1) + "px" : "";
+      n.titleLines.forEach(function (l, i) {
+        var t = el("text", { x: center, y: top + i * LH.title, "text-anchor": anchor, "class": "fs-node-title" }, g);
+        if (shift) t.style.setProperty("--fs-sub-shift", shift);
+        t.textContent = l;
+      });
       var sy = top + n.titleLines.length * LH.title + 2;
       n.subLines.forEach(function (l, i) { var t = el("text", { x: center, y: sy + i * LH.sub, "text-anchor": anchor, "class": "fs-node-sub" }, g); t.textContent = l; });
       n.el = nodeEl;
     });
+
+    // Semantic zoom: each named domain also has a summary tile, shown in place of its steps
+    // when the chart is drawn too small to read them. The tile is a Portal plate the size of
+    // the domain, carrying its name and how many steps and decisions it holds.
+    var layerTiles = el("g", { "class": "fs-tiles", "aria-hidden": "true" }, svg);
+    model.visibleGroups.forEach(function (g) {
+      if (!g.frame || !g.label) return;
+      var steps = g.nodes.filter(function (n) { return n.shape !== "bar" && n.shape !== "note"; });
+      if (!steps.length) return;
+      var decisions = steps.filter(function (n) { return n.shape === "diamond"; }).length;
+      var tile = el("g", { "class": "fs-group-tile fs-tone-" + g.tone, "data-group": g.id }, layerTiles);
+      el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 10, "class": "fs-tile-plate" }, tile);
+      el("rect", { x: g.x + 4, y: g.y + 4, width: g.w - 8, height: g.h - 8, rx: 8, "class": "fs-tile-halo" }, tile);
+      el("rect", { x: g.x + 4, y: g.y + 4, width: g.w - 8, height: g.h - 8, rx: 8, "class": "fs-tile-jamb" }, tile);
+      el("rect", { x: g.x + 8, y: g.y + 8, width: g.w - 16, height: g.h - 16, rx: 6, "class": "fs-tile-face", fill: "url(#" + uid + "-stone)" }, tile);
+      el("rect", { x: g.x + 8, y: g.y + 8, width: g.w - 16, height: g.h - 16, rx: 6, "class": "fs-tile-tint" }, tile);
+      var room = g.w - 72, wd = measure(g.label, model.fonts.group) || 1;
+      var hasIcon = g.icon && root.FlowStormIcons && root.FlowStormIcons[g.icon];
+      var size = clamp(19 * room / wd, 26, 48);
+      var font = model.fonts.group.replace(/^[\d.]+px/, size + "px");
+      var lines = size * wd / 19 > room ? wrap(g.label, font, room) : [g.label];
+      var per = lines.length * 1.18 + 1.1 + (hasIcon ? 1.5 : 0);
+      if (size * per > g.h - 48) { size = Math.max(16, (g.h - 48) / per); }
+      var subSize = Math.round(size * 0.58);
+      var y = g.y + g.h / 2 - size * per / 2, cx = g.x + g.w / 2;
+      if (hasIcon) { iconInto(tile, g.icon, cx - size * 0.55, y, size * 1.1, "fs-icon fs-tile-icon"); y += size * 1.5; }
+      lines.forEach(function (l) {
+        y += size * 0.95;
+        var t = el("text", { x: cx, y: y, "text-anchor": "middle", "class": "fs-tile-title" }, tile);
+        t.style.fontSize = size + "px"; t.textContent = l;
+        y += size * 0.23;
+      });
+      var t2 = el("text", { x: cx, y: y + subSize * 1.7, "text-anchor": "middle", "class": "fs-tile-sub" }, tile);
+      t2.style.fontSize = subSize + "px";
+      t2.textContent = steps.length + (steps.length === 1 ? " step" : " steps") + (decisions ? ", " + decisions + (decisions === 1 ? " decision" : " decisions") : "");
+      g.tileEl = tile;
+    });
+    // Connectors between domains stay visible over the tiles: while the tiles show, the chart
+    // lifts them into this layer, and the mask cuts them away inside each tile, so what shows is
+    // the real route between the domains, running in the gutters and meeting the tiles' edges.
+    var pad = 60, mask = el("mask", { id: uid + "-tiles", maskUnits: "userSpaceOnUse", x: -pad, y: -pad, width: model.width + pad * 2, height: model.height + pad * 2 }, defs);
+    el("rect", { x: -pad, y: -pad, width: model.width + pad * 2, height: model.height + pad * 2, fill: "#fff" }, mask);
+    model.visibleGroups.forEach(function (g) {
+      if (g.tileEl) el("rect", { x: g.x + 3, y: g.y + 3, width: g.w - 6, height: g.h - 6, rx: 8, fill: "#000" }, mask);
+    });
+    model.layers = { edges: layerEdges, links: el("g", { "class": "fs-domain-links", mask: "url(#" + uid + "-tiles)" }, svg) };
+    model.edges.forEach(function (e) { e.crossDomain = !!(e.el && e.from.group !== e.to.group && (e.from.group.tileEl || e.to.group.tileEl)); });
   }
 
   /* ------------------------------------------------------------------ legend and outline */
@@ -1661,6 +1717,8 @@
     if (out.readScale === undefined && zoom.read) out.readScale = zoom.read;
     if (out.minScale === undefined && zoom.min != null) out.minScale = zoom.min;
     if (out.maxScale === undefined && zoom.max) out.maxScale = zoom.max;
+    if (out.tileScale === undefined && zoom.tiles != null) out.tileScale = zoom.tiles;
+    if (out.detailScale === undefined && zoom.detail) out.detailScale = zoom.detail;
     return out;
   }
   var DENSITY = { compact: 0.72, comfortable: 1, spacious: 1.25 };
@@ -1775,12 +1833,14 @@
     this.viewport = h("div", { className: "fs-viewport" }, figure);
     // In screen view the step caption floats over the chart, so playback never pushes it off screen.
     if (model.screen) { figure.appendChild(this.caption); this.caption.classList.add("fs-caption-float"); }
+    else this.caption.classList.add("fs-caption-sticky");
     var svg = el("svg", { "class": "fs-svg", role: "group", "aria-label": config.ariaLabel || config.title || "Flowchart", xmlns: SVGNS }, this.viewport);
     this.svg = svg;
     drawChart(model, svg);
-    if (model.screen && this.opts.minimap !== false) this.buildMinimap(figure);
     if (config.caption) { var fc = h("figcaption", { className: "fs-figcaption" }, figure); fc.innerHTML = inline(config.caption); }
     var aside = h("aside", { className: "fs-dock", "aria-label": "Step details" }, stage);
+    // The map sits at the head of the dock, outside the chart, so it never covers a step.
+    if (model.screen && this.opts.minimap !== false) this.buildMinimap(aside);
     this.details = h("div", { className: "fs-details", "aria-live": "polite" }, aside);
     // A [text](#node:id) link in a detail selects that step.
     this.details.addEventListener("click", function (ev) {
@@ -1794,8 +1854,9 @@
     if (this.opts.outline !== false) buildOutline(model, below);
 
     this.view = { x: 0, y: 0, w: model.width, h: model.height };
-    this.fit();
+    // The toolbar comes first: the frame is sized so the two fit the window together.
     this.buildToolbar();
+    this.fit();
     this.bind();
     var first = (config.select && model.nodeById[config.select]) || model.nodes.filter(function (n) { return n.kind === "start"; })[0] || model.nodes[0];
     this.select(first.id, { quiet: true });
@@ -1808,7 +1869,9 @@
     var self = this, bar = this.toolbar, cfg = this.config, show = this.opts.controls || {};
     if (!this.opts.controls) bar.hidden = true;
     function button(label, icon, onClick, variant, extra) {
-      var b = h("button", Object.assign({ type: "button", className: "cortex-button fs-button", "data-variant": variant || "quiet", "data-size": "small", "data-compact": true }, extra || {}), bar);
+      var attrs = { type: "button", className: "cortex-button fs-button", "data-variant": variant || "primary", "data-size": "small" };
+      if (!label) attrs["data-icon-only"] = "";
+      var b = h("button", Object.assign(attrs, extra || {}), bar);
       var face = h("span", { className: "cortex-button__face" }, b);
       if (icon) face.innerHTML = iconHtml(icon, "fs-icon");
       if (label) h("span", null, face, label);
@@ -1818,33 +1881,45 @@
     var scenarios = cfg.scenarios || [];
     this.scenarioIndex = 0;
     if (scenarios.length && show.scenarios) {
-      var group = h("div", { className: "fs-segment", role: "radiogroup", "aria-label": "Scenario" }, bar);
+      var group = h("div", { className: "cortex-radio-group fs-segment", role: "radiogroup", "aria-label": "Scenario", "data-segmented": "true" }, bar);
       this.scenarioButtons = scenarios.map(function (s, i) {
-        var b = h("button", { type: "button", role: "radio", "aria-checked": i === 0 ? "true" : "false", className: "fs-segment-option", title: s.description || "" }, group, s.label || "Scenario " + (i + 1));
+        var name = s.label || "Scenario " + (i + 1);
+        var choice = h("label", { className: "cortex-choice", title: s.description || "" }, group);
+        var b = h("button", { type: "button", role: "radio", className: "cortex-radio", "aria-label": name, "aria-checked": i === 0 ? "true" : "false", "data-state": i === 0 ? "checked" : "unchecked", tabIndex: i === 0 ? 0 : -1 }, choice);
+        h("span", null, choice, name);
         b.addEventListener("click", function () { self.useScenario(i); });
         return b;
+      });
+      group.addEventListener("keydown", function (ev) {
+        var forward = ev.key === "ArrowRight" || ev.key === "ArrowDown";
+        if (!forward && ev.key !== "ArrowLeft" && ev.key !== "ArrowUp") return;
+        var list = self.scenarioButtons, at = list.indexOf(ev.target);
+        if (at < 0) return;
+        ev.preventDefault();
+        var next = list[(at + (forward ? 1 : -1) + list.length) % list.length];
+        next.focus(); next.click();
       });
     }
     if (scenarios.length && show.playback) {
       this.playButton = button("Play", "play", function () { self.playing ? self.pause() : self.play(); }, "primary");
-      button("", "step-back", function () { self.step(-1); }, "quiet", { "aria-label": "Previous step", title: "Previous step" });
-      button("", "step-forward", function () { self.step(1); }, "quiet", { "aria-label": "Next step", title: "Next step" });
-      button("", "rotate-ccw", function () { self.restart(); }, "quiet", { "aria-label": "Restart scenario", title: "Restart scenario" });
+      button("", "step-back", function () { self.step(-1); }, "primary", { "aria-label": "Previous step", title: "Previous step" });
+      button("", "step-forward", function () { self.step(1); }, "primary", { "aria-label": "Next step", title: "Next step" });
+      button("", "rotate-ccw", function () { self.restart(); }, "primary", { "aria-label": "Reset scenario", title: "Reset scenario" });
       this.counter = h("span", { className: "fs-counter", "aria-live": "off" }, bar, "");
     }
     h("span", { className: "fs-toolbar-spacer" }, bar);
     if (show.zoom) {
-      button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
-      button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
+      button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "primary", { "aria-label": "Zoom in", title: "Zoom in" });
+      button("", "zoom-out", function () { self.zoom(1.25); }, "primary", { "aria-label": "Zoom out", title: "Zoom out" });
     }
-    if (show.fit) button("Fit", "scan", function () { self.fit(true, "whole"); }, "quiet", { title: "Fit the whole chart" });
+    if (show.fit) button("Fit", "scan", function () { self.fit(true, "whole"); }, "primary", { title: "Fit the whole chart" });
     if (this.opts.expandHref) {
       // Icon only, like full screen, so the toolbar keeps one row while a scenario plays.
       var expandLabel = this.opts.expandLabel || "Open the full chart";
-      var link = h("a", { className: "cortex-button fs-button", href: this.opts.expandHref, "data-variant": "quiet", "data-size": "small", "data-compact": true, title: expandLabel, "aria-label": expandLabel }, bar);
+      var link = h("a", { className: "cortex-button fs-button", href: this.opts.expandHref, "data-variant": "primary", "data-size": "small", "data-icon-only": "", title: expandLabel, "aria-label": expandLabel }, bar);
       h("span", { className: "cortex-button__face" }, link).innerHTML = iconHtml("external-link", "fs-icon");
     }
-    if (show.fullscreen && this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "quiet", { "aria-label": "Full screen", title: "Full screen" });
+    if (show.fullscreen && this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "primary", { "aria-label": "Full screen", title: "Full screen" });
     if (this.options.toolbarExtra) this.options.toolbarExtra(bar, button);
   };
 
@@ -1852,6 +1927,7 @@
   FlowChart.prototype.applyView = function () {
     var v = this.view;
     this.svg.setAttribute("viewBox", v.x.toFixed(1) + " " + v.y.toFixed(1) + " " + v.w.toFixed(1) + " " + v.h.toFixed(1));
+    this.updateZoomTier();
     var o = this.model.screen && this.overview;
     this.viewport.classList.toggle("fs-zoomed", o ? v.w < o.w - 1 : (v.w < this.model.width - 1 || v.h < this.model.height - 1));
     if (this.minimap) {
@@ -1860,6 +1936,47 @@
       this.mapView.setAttribute("x", v.x.toFixed(1)); this.mapView.setAttribute("y", v.y.toFixed(1));
       this.mapView.setAttribute("width", v.w.toFixed(1)); this.mapView.setAttribute("height", v.h.toFixed(1));
     }
+  };
+  /* Semantic zoom. How much the chart says depends on how large it is drawn. Below tileScale
+     each named domain collapses to one summary tile. Up to detailScale its steps show by
+     title. From there the identifiers under each title and the connector labels come back. */
+  FlowChart.prototype.zoomTier = function () {
+    var cfg = this.config, v = this.view;
+    var k = (this.viewport.clientWidth || v.w) / v.w;
+    var tiles = cfg.tileScale == null ? 0.5 : cfg.tileScale;
+    var detail = Math.min(cfg.detailScale || 0.66, cfg.minScale == null ? 0.7 : cfg.minScale);
+    return k < tiles ? "domains" : k < detail ? "steps" : "detail";
+  };
+  FlowChart.prototype.updateZoomTier = function () {
+    var tier = this.zoomTier();
+    if (tier === this.tier) return;
+    var lift = tier === "domains", layers = this.model.layers;
+    if (layers && (lift || this.tier === "domains")) {
+      this.model.edges.forEach(function (e) { if (e.crossDomain) (lift ? layers.links : layers.edges).appendChild(e.el); });
+    }
+    this.tier = tier;
+    this.svg.setAttribute("data-zoom", tier);
+    this.markTiles();
+  };
+  /* The tile of the domain holding the selected or playing step is lit. */
+  FlowChart.prototype.markTiles = function () {
+    var g = this.selected && this.selected.group;
+    this.model.visibleGroups.forEach(function (x) { if (x.tileEl) x.tileEl.classList.toggle("is-active", x === g); });
+  };
+  /* Open a domain: bring it up to a scale where its steps read, centred, or anchored at its
+     top-left corner (or on the given step) when it is larger than the view. */
+  FlowChart.prototype.zoomToGroup = function (g, n) {
+    var m = this.model, v = this.view, cfg = this.config, pad = 40;
+    var W = this.viewport.clientWidth || v.w, H = W * v.h / v.w;
+    var detail = Math.min(cfg.detailScale || 0.66, cfg.minScale == null ? 0.7 : cfg.minScale);
+    var k = Math.min(W / (g.w + pad * 2), H / (g.h + pad * 2));
+    k = clamp(k, Math.max(detail * 1.02, readScale(cfg)), cfg.maxScale || 1.1);
+    var w = W / k, hh = H / k;
+    var x = g.w + pad * 2 <= w ? g.x + g.w / 2 - w / 2 : n ? clamp(n.x - w / 2, g.x - pad, g.x + g.w + pad - w) : g.x - pad;
+    var y = g.h + pad * 2 <= hh ? g.y + g.h / 2 - hh / 2 : n ? clamp(n.y - hh / 2, g.y - pad, g.y + g.h + pad - hh) : g.y - pad;
+    this.wideFit = false;
+    this.viewport.classList.remove("fs-wide");
+    this.setView({ x: clamp(x, Math.min(0, m.width - w), Math.max(0, m.width - w)), y: clamp(y, Math.min(0, m.height - hh), Math.max(0, m.height - hh)), w: w, h: hh }, true);
   };
   FlowChart.prototype.fit = function (animate, mode) {
     if (this.destroyed || !this.viewport) return;
@@ -1880,8 +1997,9 @@
     var scale = Math.min(maxScale, width / m.width);
     if (full) scale = Math.min(scale, ((root.innerHeight || 900) - 120) / m.height);
     // A chart too wide to read at this width keeps a readable scale and pans sideways.
-    var minScale = this.config.minScale == null ? 0.7 : this.config.minScale;
-    this.wideFit = !full && scale < minScale;
+    // Only a config that sets a minimum scale keeps a wide chart at it and pans sideways.
+    var minScale = this.config.minScale;
+    this.wideFit = !full && minScale != null && scale < minScale;
     if (this.wideFit) {
       scale = minScale;
       this.view.w = width / scale;
@@ -1893,9 +2011,9 @@
     this.applyView();
   };
   /* Screen view. The frame is never taller than the chart at its whole-chart scale, so a fitted
-     chart has no empty band above or below it. A chart whose labels would be too small to read
-     whole opens at reading scale on its first step, with a map of the whole chart to steer by;
-     Fit shows all of it. mode "whole" fits the chart, "read" opens at reading scale. */
+     chart has no empty band above or below it. Every chart opens whole; where its labels are too
+     small to read, semantic zoom shows each domain as a summary tile, and playback brings each
+     step up to reading scale. mode "whole" fits the chart, "read" shows reading scale. */
   FlowChart.prototype.fitScreen = function (full, animate, mode) {
     var m = this.model, cfg = this.config;
     this.main.style.maxWidth = "";
@@ -1903,7 +2021,7 @@
     this.viewport.classList.remove("fs-wide");
     var box = this.viewport.getBoundingClientRect();
     var width = box.width || m.width;
-    var limit = full ? (root.innerHeight || 900) - 120 : screenHeight();
+    var limit = full ? (root.innerHeight || 900) - 120 : this.frameLimit();
     var scale = Math.min(cfg.maxScale || 1.1, width / m.width, limit / m.height);
     var height = full ? limit : Math.min(limit, Math.ceil(m.height * scale));
     this.viewport.style.height = Math.round(height) + "px";
@@ -1911,7 +2029,7 @@
     this.overview = { x: (m.width - vw) / 2, y: 0, w: vw, h: vh };
     this.overviewScale = scale;
     var read = readScale(cfg);
-    mode = mode || this.screenMode || (scale < read * 0.85 ? "read" : "whole");
+    mode = mode || this.screenMode || "whole";
     if (scale >= read * 0.85) mode = "whole";
     this.screenMode = mode;
     if (mode === "whole") return this.setView(this.overview, !!animate);
@@ -1923,10 +2041,10 @@
     var ay = g ? Math.min(g.y - 16, n.y - rh / 2) : n.y - rh / 2;
     this.setView({ x: clamp(ax, 0, Math.max(0, m.width - rw)), y: clamp(ay, 0, Math.max(0, m.height - rh)), w: rw, h: rh }, !!animate);
   };
-  /* The map of the whole chart shown while the view is closer than the whole chart. */
-  FlowChart.prototype.buildMinimap = function (figure) {
+  /* The map of the whole chart, shown in the dock while the view is closer than the whole chart. */
+  FlowChart.prototype.buildMinimap = function (dock) {
     var self = this, m = this.model;
-    var wrap = h("div", { className: "fs-minimap", "aria-hidden": "true", title: "Map of the whole chart: click or drag to move the view" }, figure);
+    var wrap = h("div", { className: "fs-minimap", "aria-hidden": "true", title: "Map of the whole chart: click or drag to move the view" }, dock);
     wrap.style.aspectRatio = m.width + " / " + m.height;
     var svg = el("svg", { viewBox: "0 0 " + m.width + " " + m.height, preserveAspectRatio: "xMidYMid meet" }, wrap);
     m.visibleGroups.forEach(function (g) {
@@ -1973,19 +2091,140 @@
     };
     this._anim = requestAnimationFrame(step);
   };
-  /* In screen view, bring a node up to reading size: a playback step follows the camera. */
-  FlowChart.prototype.focusNode = function (n) {
-    var m = this.model, o = this.overview;
-    if (!m.screen || !o || !n) return;
-    var read = readScale(this.config);
-    if (this.overviewScale >= read * 0.85) return;
-    var k = Math.min(this.overviewScale / read, this.view.w / o.w);
-    var w = o.w * k, hh = o.h * k;
-    this.setView({
-      x: clamp(n.x - w / 2, Math.min(0, o.x), Math.max(0, m.width - w)),
-      y: clamp(n.y - hh / 2, Math.min(0, o.y), Math.max(0, m.height - hh)),
-      w: w, h: hh
-    }, true);
+  /* Where the page lets the reader see: the nearest scrolling ancestor, less any bar fixed or
+     stuck to the top of the window that is not part of the chart. */
+  function scrollParent(node) {
+    for (var e = node && node.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+      var oy = getComputedStyle(e).overflowY;
+      if ((oy === "auto" || oy === "scroll" || oy === "overlay") && e.scrollHeight > e.clientHeight + 1) return e;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  function topInset(host) {
+    var inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var hits = document.elementsFromPoint ? document.elementsFromPoint((root.innerWidth || 800) / 2, 1) : [];
+    hits.forEach(function (e) {
+      if (host.contains(e)) return;
+      for (var a = e; a && a !== document.body; a = a.parentElement) {
+        var pos = getComputedStyle(a).position;
+        if (pos !== "fixed" && pos !== "sticky") continue;
+        var r = a.getBoundingClientRect();
+        if (r.top <= 1 && r.bottom < (root.innerHeight || 800) / 3) inset = Math.max(inset, r.bottom);
+        break;
+      }
+    });
+    return inset;
+  }
+  function visibleRegion(scroller, host) {
+    var H = root.innerHeight || 800, inset = topInset(host);
+    if (scroller === document.scrollingElement || scroller === document.documentElement) return { top: inset, bottom: H };
+    var r = scroller.getBoundingClientRect();
+    return { top: Math.max(0, r.top, inset), bottom: Math.min(H, r.bottom) };
+  }
+
+  /* The tallest screen frame that fits the part of the page the reader sees with the toolbar
+     above it, so the controls and the whole frame are in view together. */
+  FlowChart.prototype.frameLimit = function () {
+    if (!this.stage) return screenHeight();
+    var R = visibleRegion(scrollParent(this.stage), this.host);
+    var bar = this.toolbar ? this.toolbar.offsetHeight + 12 : 0;
+    return clamp(R.bottom - R.top - bar - 24, 420, 1100);
+  };
+  /* A playback step must be readable where the reader is looking: the step, the line into it
+     and its caption all in the window. The camera brings the step up to reading size and clear
+     of the caption inside the frame; then, if the frame does not sit in the window, the page
+     scrolls it there. Nothing moves the page while the chart is entirely out of view. */
+  var STEP_PAD = 16, STEP_LEAD = 44;
+  FlowChart.prototype.followStep = function (n, legs) {
+    if (!n || !this.viewport) return;
+    var full = this.host.matches(":fullscreen");
+    var scroller = full ? null : scrollParent(this.stage);
+    var R = full ? { top: 0, bottom: root.innerHeight || 800 } : visibleRegion(scroller, this.host);
+    this.host.style.setProperty("--fs-sticky-top", (scroller && scroller !== document.scrollingElement && scroller !== document.documentElement ? Math.max(0, R.top - scroller.getBoundingClientRect().top) : R.top) + "px");
+    var F = this.viewport.getBoundingClientRect();
+    var tv = this.stepView(n, legs, F, R);
+    if (tv) this.setView(tv, true); else tv = this.view;
+    var stage = this.stage.getBoundingClientRect();
+    if (full || stage.bottom <= R.top || stage.top >= R.bottom) return this.placeCaption();
+    var k = F.width / tv.w;
+    var top = F.top + (n.y - n.h / 2 - tv.y) * k - STEP_LEAD, bottom = F.top + (n.y + n.h / 2 - tv.y) * k + STEP_PAD;
+    var floating = this.caption.classList.contains("fs-caption-float");
+    var capH = this.caption.hidden ? 0 : this.caption.offsetHeight + 14;
+    var room = R.bottom - R.top, d = 0;
+    var T = this.toolbar ? Math.min(this.toolbar.getBoundingClientRect().top, F.top) : F.top;
+    if (floating && F.height <= room) {
+      // The frame fits the window: bring the whole frame in, caption and all, and the
+      // toolbar above it when the two fit together.
+      var head = F.bottom - T <= room - 16 ? T : F.top;
+      if (head < R.top + 8) d = head - R.top - 8;
+      else if (F.bottom > R.bottom - 8) d = Math.min(F.bottom - R.bottom + 8, head - R.top - 8);
+    } else {
+      // Taller than the window: bring the step in, clear of the caption.
+      var lo = R.top + (floating ? 0 : capH), hi = R.bottom - (floating ? capH : 0);
+      if (top < lo || bottom > hi) d = (top + bottom) / 2 - (lo + hi) / 2;
+      if (floating) d = clamp(d, F.top - R.top, Math.max(F.top - R.top, F.bottom - R.bottom));
+    }
+    if (Math.abs(d) >= 1) {
+      var opts = { top: d, behavior: prefersReducedMotion() ? "auto" : "smooth" };
+      if (scroller === document.scrollingElement || scroller === document.documentElement) root.scrollBy(opts); else scroller.scrollBy(opts);
+    }
+    this.placeCaption();
+  };
+  /* The view that shows step n at reading size, with the line into it in view and nothing of it
+     under the floating caption. Null when the current view already does. */
+  FlowChart.prototype.stepView = function (n, legs, F, R) {
+    var m = this.model, v = this.view, cfg = this.config;
+    if (!F.width || !v) return null;
+    var o = this.overview || { x: 0, y: 0, w: m.width, h: m.height };
+    var read = readScale(cfg), k = F.width / v.w;
+    var w = v.w, h = v.h;
+    if (k < read * 0.85) {
+      // Too small to read: come in to reading size, or as close as the whole chart allows.
+      w = Math.min(v.w, F.width / read);
+      h = w * (F.height / F.width);
+      k = F.width / w;
+    }
+    // The part of the frame the reader will see, in frame pixels.
+    var floating = this.caption.classList.contains("fs-caption-float") && !this.caption.hidden;
+    var capW = floating ? this.caption.offsetWidth + 28 : 0, capH = floating ? this.caption.offsetHeight + 28 : 0;
+    var visTop = 0, visBottom = F.height;
+    if (F.height > R.bottom - R.top) visBottom = Math.min(F.height, R.bottom - R.top);
+    // The step and the bend just before it, so the line into it shows.
+    var box = { x1: n.x - n.w / 2, y1: n.y - n.h / 2, x2: n.x + n.w / 2, y2: n.y + n.h / 2 };
+    var last = legs && legs.length ? legs[legs.length - 1] : null;
+    var into = last && last.filter(function (e) { return e.to === n; })[0];
+    if (into && into.points && into.points.length > 1) {
+      var bend = into.points[into.points.length - 2], reach = (STEP_LEAD * 3) / k;
+      box.x1 = Math.min(box.x1, clamp(bend.x, n.x - reach, n.x + reach)); box.x2 = Math.max(box.x2, clamp(bend.x, n.x - reach, n.x + reach));
+      box.y1 = Math.min(box.y1, clamp(bend.y, n.y - reach, n.y + reach)); box.y2 = Math.max(box.y2, clamp(bend.y, n.y - reach, n.y + reach));
+    }
+    var x = w === v.w ? v.x : n.x - w / 2, y = w === v.w ? v.y : n.y - h / 2;
+    var pad = STEP_PAD / k;
+    var left = box.x1 - pad, right = box.x2 + pad, topY = box.y1 - pad, botY = box.y2 + pad;
+    // Horizontal: inside the frame.
+    if (right - left > w) x = (box.x1 + box.x2) / 2 - w / 2;
+    else if (left < x) x = left; else if (right > x + w) x = right - w;
+    // Vertical: inside what the reader sees, and above the caption where the two would overlap.
+    var under = floating && (left - x) * k < capW;
+    var visH = (visBottom - visTop - (under ? capH : 0)) / k;
+    var vy = y + visTop / k;
+    if (botY - topY > visH) vy = (box.y1 + box.y2) / 2 - visH / 2;
+    else if (topY < vy) vy = topY; else if (botY > vy + visH) vy = botY - visH;
+    y = vy - visTop / k;
+    // Keep the chart in the frame, with room past its foot for the caption.
+    x = clamp(x, Math.min(0, o.x, m.width - w), Math.max(0, m.width - w));
+    y = clamp(y, Math.min(0, o.y), Math.max(0, m.height - h) + capH / k);
+    if (w === v.w && Math.abs(x - v.x) < 0.5 && Math.abs(y - v.y) < 0.5) return null;
+    return { x: x, y: y, w: w, h: h };
+  };
+  /* The floating caption sits at the foot of the part of the frame in the window, so a frame
+     taller than the window still shows it. */
+  FlowChart.prototype.placeCaption = function () {
+    var cap = this.caption;
+    if (!cap || !cap.classList.contains("fs-caption-float")) return;
+    var F = this.viewport.getBoundingClientRect(), H = root.innerHeight || 800;
+    var below = Math.max(0, F.bottom - H);
+    cap.style.bottom = Math.round(clamp(14 + below, 14, Math.max(14, F.height - cap.offsetHeight - 14))) + "px";
   };
   FlowChart.prototype.zoom = function (factor, cx, cy) {
     var v = this.view, m = this.model;
@@ -2032,6 +2271,17 @@
       if (e.labelEl) { e.labelEl.addEventListener("mouseenter", show); e.labelEl.addEventListener("mouseleave", hide); }
       e.el.addEventListener("click", function () { self.selectEdge(e); });
     });
+    model.visibleGroups.forEach(function (g) {
+      if (!g.tileEl) return;
+      g.tileEl.addEventListener("click", function (ev) { ev.stopPropagation(); if (self.dragged) return; self.pause(); self.zoomToGroup(g); });
+    });
+    // Tabbing onto a step that sits under its domain's tile opens the domain, so focus is never hidden.
+    svg.addEventListener("focusin", function (ev) {
+      if (self.tier !== "domains") return;
+      var id = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-node");
+      var n = id && model.nodeById[id];
+      if (n && n.group.tileEl) self.zoomToGroup(n.group, n);
+    });
     var drag = null;
     this.viewport.addEventListener("pointerdown", function (ev) {
       if (!self.viewport.classList.contains("fs-zoomed") || ev.button !== 0) return;
@@ -2064,26 +2314,51 @@
       var cy = self.view.y + (ev.clientY - box.top) / box.height * self.view.h;
       self.zoom(ev.deltaY > 0 ? 1.12 : 1 / 1.12, cx, cy);
     }, { passive: false });
-    // Refit when the host's width changes: a panel opening, an article column
-    // narrowing or the window resizing. The chart sizes to its container.
+    // Refit when the room the chart has changes: the host's width (a panel opening, an article
+    // column narrowing) or the height of the window or of the area that scrolls it. Until the
+    // reader first touches the chart, every change, late fonts and page layout included, fits
+    // the whole chart again, so it always opens whole and in view.
+    this.touched = false;
+    var touch = function () { self.touched = true; };
+    this.host.addEventListener("pointerdown", touch, true);
+    this.host.addEventListener("keydown", touch, true);
+    this.host.addEventListener("wheel", touch, { capture: true, passive: true });
     var refit = function () {
       clearTimeout(self._rt);
-      self._rt = setTimeout(function () { if (self.model.screen || self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
+      self._rt = setTimeout(function () {
+        if (self.destroyed) return;
+        if (!self.touched) self.fit(false, "whole");
+        else if (self.model.screen || self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit();
+      }, 120);
     };
+    var roomKey = function () {
+      var sc = scrollParent(self.stage);
+      return self.host.clientWidth + "x" + Math.round(sc === document.scrollingElement || sc === document.documentElement ? (root.innerHeight || 0) : sc.clientHeight);
+    };
+    var lastRoom = roomKey();
+    var check = function () { var k = roomKey(); if (k === lastRoom) return; lastRoom = k; refit(); };
     if (root.ResizeObserver) {
-      var lastWidth = this.host.clientWidth;
-      this._observer = new root.ResizeObserver(function (entries) {
-        var width = entries[entries.length - 1].contentRect.width;
-        if (Math.abs(width - lastWidth) < 1) return;
-        lastWidth = width;
-        refit();
-      });
+      this._observer = new root.ResizeObserver(check);
       this._observer.observe(this.host);
-    } else root.addEventListener("resize", this._resize = refit);
+      var sc = scrollParent(this.stage);
+      if (sc !== document.scrollingElement && sc !== document.documentElement) this._observer.observe(sc);
+    }
+    root.addEventListener("resize", this._resize = check);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!self.touched) refit(); });
+    // The page may still be settling when the chart first draws: fit once more after it does.
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (!self.touched) refit(); }); });
+    // Keep a floating caption at the foot of the part of the frame in the window.
+    var queued = false;
+    document.addEventListener("scroll", this._scroll = function () {
+      if (queued || self.caption.hidden) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; if (!self.destroyed) self.placeCaption(); });
+    }, { capture: true, passive: true });
   };
 
   FlowChart.prototype.unbind = function () {
     clearTimeout(this._rt);
+    if (this._scroll) document.removeEventListener("scroll", this._scroll, { capture: true });
     if (this._observer) this._observer.disconnect();
     if (this._move) root.removeEventListener("pointermove", this._move);
     if (this._up) root.removeEventListener("pointerup", this._up);
@@ -2162,8 +2437,12 @@
       if (e.to.shape === "bar" && e.to.el.classList.contains("is-related") && (e.to.outs.some(function (x) { return x.to === n; }))) { if (e.el) e.el.classList.add("is-related"); e.from.el.classList.add("is-related"); }
     });
     this.renderDetails(n);
-    if (!opts.quiet) this.centerOn(n);
-    if (opts.scenario && this.playing) this.revealNode(n);
+    this.markTiles();
+    // A playback step is placed by followStep, which sees the caption and the page.
+    if (!opts.quiet && !opts.scenario) {
+      if (this.tier === "domains" && n.group.tileEl) this.zoomToGroup(n.group, n);
+      else this.centerOn(n);
+    }
     if (this.options.onSelect) this.options.onSelect(n, this);
   };
 
@@ -2378,11 +2657,17 @@
   FlowChart.prototype.useScenario = function (i) {
     this.stop();
     this.scenarioIndex = i;
-    (this.scenarioButtons || []).forEach(function (b, k) { b.setAttribute("aria-checked", k === i ? "true" : "false"); });
+    (this.scenarioButtons || []).forEach(function (b, k) {
+      b.setAttribute("aria-checked", k === i ? "true" : "false");
+      b.setAttribute("data-state", k === i ? "checked" : "unchecked");
+      b.tabIndex = k === i ? 0 : -1;
+    });
     this.stepIndex = -1;
     this.clearTrail();
     this.updateCounter();
     this.caption.hidden = true;
+    this.setPlayLabel();
+    this.returnToFit();
   };
 
   FlowChart.prototype.scenario = function () {
@@ -2487,12 +2772,12 @@
     this.stepIndex = index;
     this.caption.classList.remove("is-detour");
     this.select(node.id, { scenario: true });
-    this.focusNode(node);
     this.svg.classList.add("is-playing");
-    this.pulse(legs);
     var text = typeof cur === "string" ? "" : cur.caption || "";
     this.caption.hidden = !text;
     this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · step " + (index + 1) + " of " + s.steps.length + "</span>" + markdown(text);
+    this.followStep(node, legs);
+    this.pulse(legs);
     // The panel carries the same step, so it reads right when the caption has scrolled away.
     var box = document.createElement("div");
     box.className = "fs-details-step";
@@ -2563,7 +2848,7 @@
       var ms = (step && step.ms) || s.stepMs || self.config.stepMs || clamp(2400 + text.length * 38, 2800, 9000);
       self.timer = setTimeout(function () {
         if (!self.playing) return;
-        if (self.stepIndex >= s.steps.length - 1) { self.pause(); return; }
+        if (self.stepIndex >= s.steps.length - 1) { self.finish(); return; }
         self.goTo(self.stepIndex + 1);
         tick();
       }, ms);
@@ -2587,7 +2872,31 @@
     this.goTo((this.stepIndex === undefined || this.stepIndex < 0 ? (delta > 0 ? -1 : 0) : this.stepIndex) + delta);
     this.setPlayLabel();
   };
-  FlowChart.prototype.restart = function () { this.pause(); this.stepIndex = -1; this.play(); };
+  /* The scenario has played through: back to the whole chart, its route still lit. */
+  FlowChart.prototype.finish = function () {
+    var s = this.scenario();
+    this.pause();
+    if (s && !this.caption.hidden) {
+      this.caption.classList.remove("is-detour");
+      this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · " + s.steps.length + " steps played</span>";
+    }
+    this.returnToFit();
+  };
+  /* Reset: the scenario from the top, with nothing lit, in the fitted view. */
+  FlowChart.prototype.restart = function () {
+    this.pause();
+    this.stepIndex = -1;
+    this.clearTrail();
+    this.updateCounter();
+    this.caption.hidden = true;
+    this.setPlayLabel();
+    this.returnToFit();
+  };
+  FlowChart.prototype.returnToFit = function () {
+    if (this.destroyed || !this.viewport) return;
+    this.fit(true, "whole");
+    this.placeCaption();
+  };
 
   /* ------------------------------------------------------------------ loading */
 

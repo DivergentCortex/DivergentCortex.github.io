@@ -114,7 +114,8 @@
 .fs-panel-overlay .fs-dock.is-closed { width: auto; }
 .fs-panel-overlay .fs-dock.is-closed .fs-details { padding: 6px; }
 .fs-panel-overlay .fs-dock.is-closed .fs-details > :not(.fs-dock-toggle) { display: none; }
-.fs-panel-overlay .fs-minimap { top: auto; bottom: 12px; }
+.fs-panel-overlay .fs-dock { flex-direction: column; }
+.fs-panel-overlay .fs-dock.is-closed .fs-minimap { display: none; }
 .fs-dock-toggle {
   appearance: none;
   float: right;
@@ -160,7 +161,10 @@
 .fs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fs-toolbar-spacer { flex: 1 1 auto; }
 .fs-toolbar .fs-icon { width: 14px; height: 14px; }
-.fs-button .cortex-button__face { padding: 5px 10px; gap: 6px; font-size: 13px; }
+.fs-button .cortex-button__face { padding: 6px 12px; gap: 6px; }
+/* Icon-only keys stand level with Play: Button.css sizes them for a 16px tool glyph. */
+.fs-button[data-icon-only] { padding: 2px; }
+.fs-button[data-icon-only] .cortex-button__face { padding: 7px 9px; }
 .fs-flip .fs-icon { transform: scaleX(-1); }
 .fs-zoom-out .fs-icon { opacity: 0.7; transform: scale(0.82); }
 .fs-counter {
@@ -176,31 +180,9 @@
   font: inherit;
 }
 
-.fs-segment {
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 8px;
-  background: var(--fs-well);
-  box-shadow: var(--cortex-panel-well);
-}
-.fs-segment-option {
-  appearance: none;
-  border: 0;
-  border-radius: 6px;
-  padding: 6px 12px;
-  background: transparent;
-  color: var(--fs-ink-quiet);
-  font: 500 12px/1.2 var(--fs-sans);
-  cursor: pointer;
-}
-.fs-segment-option:hover { color: var(--fs-ink); }
-.fs-segment-option[aria-checked="true"] {
-  color: var(--fs-ink);
-  background: var(--cortex-threshold-deep);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cortex-threshold-luminous) 55%, transparent);
-}
-.fs-segment-option:focus-visible, .fs-tab:focus-visible, .fs-link:focus-visible {
+/* The scenario picker is the Foundation segmented control (FormControls.css). It only wraps here. */
+.fs-segment { max-width: 100%; }
+.fs-tab:focus-visible, .fs-link:focus-visible {
   outline: 2px solid var(--cortex-threshold-luminous);
   outline-offset: 2px;
 }
@@ -252,19 +234,24 @@
   backdrop-filter: blur(6px);
 }
 .fs-caption-float.is-detour { background: var(--fs-glass); }
-/* Map of the whole chart while the view is closer in: click or drag to move. */
+/* Page view: the caption sticks under the top of the window while the chart scrolls past. */
+.fs-caption-sticky {
+  position: sticky;
+  top: var(--fs-sticky-top, 0px);
+  z-index: 4;
+  background: color-mix(in srgb, var(--fs-trace) 10%, var(--fs-glass));
+  box-shadow: inset 2px 0 0 var(--fs-trace), var(--fs-float-depth);
+  backdrop-filter: blur(6px);
+}
+/* Map of the whole chart while the view is closer in: click or drag to move. It heads the
+   dock, outside the chart, so it never covers a step. */
 .fs-minimap {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  width: min(184px, 20%);
-  max-height: 170px;
+  margin: 14px 14px 0;
+  max-height: 150px;
   padding: 6px;
   border-radius: 8px;
-  background: var(--fs-glass);
-  box-shadow: 0 0 0 1px var(--fs-hairline), var(--fs-float-depth);
-  backdrop-filter: blur(6px);
+  background: var(--cortex-void);
+  box-shadow: inset 0 0 0 1px var(--fs-hairline);
   cursor: crosshair;
   touch-action: none;
 }
@@ -612,9 +599,41 @@ details.fs-section:not([open]) > summary { margin-bottom: 0; }
 
 .fs-root:fullscreen { overflow: auto; padding: 20px; background: var(--cortex-background); }
 
+/*
+ * Semantic zoom (DESIGN.md, Semantic zoom). The tier sits on the svg as data-zoom.
+ * domains: each named domain is one summary tile, a Portal plate that covers its steps.
+ * steps: the steps show by title. detail (and no attribute): identifiers and connector labels too.
+ */
+.fs-tiles { pointer-events: none; }
+.fs-domain-links { pointer-events: none; }
+.fs-domain-links .fs-edge-line { stroke-width: 2; opacity: 0.9; }
+.fs-group-tile { opacity: 0; cursor: zoom-in; }
+.fs-svg[data-zoom="domains"] .fs-group-tile { opacity: 1; pointer-events: auto; }
+.fs-tile-plate { fill: var(--cortex-portal-plate); stroke: var(--fs-hairline); stroke-width: 1; }
+.fs-tile-halo { fill: none; stroke: var(--fs-accent); stroke-opacity: 0.16; stroke-width: 10; }
+.fs-tile-jamb { fill: none; stroke: var(--fs-accent); stroke-opacity: 0.7; stroke-width: 2; }
+.fs-tile-face { stroke: var(--fs-hairline); stroke-width: 1; }
+.fs-tile-tint { fill: var(--fs-deep); opacity: 0.5; }
+.fs-tile-icon { color: var(--fs-accent); }
+.fs-tile-title { font-family: var(--fs-display); fill: var(--cortex-portal-ink-control); letter-spacing: 0.02em; }
+.fs-tile-sub { font-family: var(--fs-mono); fill: var(--fs-ink-quiet); letter-spacing: 0.08em; text-transform: uppercase; }
+.fs-group-tile:is(:hover, .is-active) .fs-tile-halo { stroke-opacity: 0.4; stroke-width: 16; }
+.fs-group-tile:is(:hover, .is-active) .fs-tile-jamb { stroke-opacity: 1; stroke-width: 3; }
+.fs-group-tile:is(:hover, .is-active) .fs-tile-title { fill: var(--cortex-portal-ink-lit); }
+.fs-svg:is([data-zoom="domains"], [data-zoom="steps"]) .fs-node-sub,
+.fs-svg:is([data-zoom="domains"], [data-zoom="steps"]) .fs-edge-labels { opacity: 0; pointer-events: none; }
+.fs-svg[data-zoom="steps"] .fs-node-title { transform: translateY(var(--fs-sub-shift, 0px)); }
+.fs-svg[data-zoom="domains"] .fs-node text,
+.fs-svg[data-zoom="domains"] .fs-group-title { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .fs-group-tile { transition: opacity 0.3s var(--cortex-ease-out); }
+  .fs-node text, .fs-edge-labels, .fs-group-title { transition: opacity 0.24s ease, transform 0.24s var(--cortex-ease-out); }
+  .fs-tile-halo, .fs-tile-jamb { transition: stroke-opacity 0.24s var(--cortex-ease-out), stroke-width 0.24s var(--cortex-ease-out); }
+}
+
 /* More contrast: no glow, shadow or tint; the jamb and face edges carry the step. */
 @media (prefers-contrast: more), (forced-colors: active) {
-  .fs-node-halo, .fs-node-shadow, .fs-group-shadow, .fs-node-tint, .fs-node-bevel-lit, .fs-node-bevel-dark { display: none; }
+  .fs-node-halo, .fs-node-shadow, .fs-group-shadow, .fs-node-tint, .fs-node-bevel-lit, .fs-node-bevel-dark, .fs-tile-halo, .fs-tile-tint { display: none; }
   .fs-node-jamb { stroke-opacity: 1; }
 }
 @media (forced-colors: active) {
@@ -626,6 +645,10 @@ details.fs-section:not([open]) > summary { margin-bottom: 0; }
   .fs-edge.is-current .fs-edge-line { stroke: Highlight; }
   .fs-pulse-halo { display: none; }
   .fs-pulse-core { stroke: Highlight; }
+  .fs-tile-plate, .fs-tile-face { fill: Canvas; stroke: CanvasText; }
+  .fs-tile-jamb { stroke: CanvasText; }
+  .fs-tile-title, .fs-tile-sub { fill: CanvasText; }
+  .fs-group-tile:is(:hover, .is-active) .fs-tile-jamb { stroke: Highlight; }
 }
 
 .fs-details-step {

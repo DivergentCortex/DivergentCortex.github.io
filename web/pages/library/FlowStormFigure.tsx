@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContentState } from '@/core/components/ContentState'
 import type { FlowStormApi, FlowStormChart, FlowStormControls, FlowStormOptions, FlowStormPresentation } from './flow-storm/flow-storm.js'
+// The engine draws its controls with Foundation's button and segmented-control styles.
+import '@/core/components/Button.css'
+import '@/core/components/FormControls.css'
 import './flow-storm/flow-storm.css'
 // ELK ships as a prebuilt UMD bundle; it is served as is and loaded with a script tag.
 import elkUrl from './flow-storm/vendor/elk.bundled.js?url'
