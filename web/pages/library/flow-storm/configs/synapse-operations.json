@@ -63,12 +63,12 @@
     "identity": {
       "label": "Identity",
       "tone": "steel",
-      "description": "Seats launched by MyelinDrite or Conduxon and adopted by Connexon on every call.",
+      "description": "Agents launched by MyelinDrite or Conduxon and adopted by Connexon on every call.",
       "detail": {
-        "body": "Each tool call carries the identity the launcher recorded for the seat. An agent never supplies who it is, and a process with no admitted seat is refused.",
+        "body": "Each tool call carries the identity the launcher recorded for the agent. An agent never supplies who it is, and a process with no admitted agent is refused.",
         "sections": [
           {
-            "title": "Seats on different providers",
+            "title": "Agents on different providers",
             "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and Synapse reads context from Claude, Codex and Gemini terminals."
           }
         ],
@@ -134,17 +134,17 @@
     "fleet": {
       "label": "Fleet hygiene",
       "tone": "warning",
-      "description": "Context readings, compaction and seat relief.",
+      "description": "Context readings, compaction and agent relief.",
       "detail": {
         "body": "Fleet context and activity observations inform compaction, resource allocation and session continuity.",
         "sections": [
           {
-            "title": "Context monitoring and seat relief",
-            "body": "Synapse reads each seat's context from its terminal every 15 seconds, asks a Claude seat for compaction instructions, and escalates to a live advisor the idle seats it must not release itself."
+            "title": "Context monitoring and agent relief",
+            "body": "Synapse reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
           },
           {
             "title": "In the demonstration",
-            "body": "[Fleet telemetry and seat context](/synapse/?open=fleet): Inspect each seat's context window and usage, terminal movement and tool activity, and the standing down of a seat."
+            "body": "[Fleet telemetry and agent context](/synapse/?open=fleet): Inspect each agent's context window and usage, terminal movement and tool activity, and the standing down of a agent."
           }
         ],
         "meta": "Operational control"
@@ -153,7 +153,7 @@
     "review": {
       "label": "Proving Grounds",
       "tone": "threshold",
-      "description": "Headless review dispatch and the Raven pair.",
+      "description": "Headless review dispatch and the Raven team.",
       "detail": {
         "body": "Huginn and Muninn evaluate work from contrasting perspectives. A disagreement exposes questions that a single review might miss.",
         "sections": [
@@ -189,11 +189,11 @@
         "sections": [
           {
             "title": "Behavioral improvement: Doctor and Mentor",
-            "body": "When an agent's behavior is the problem rather than its code, the repair goes to the behavioral pair, who work as collaborators and not as sequential gates.",
+            "body": "When an agent's behavior is the problem rather than its code, the repair goes to the behavioral team, who work as collaborators and not as sequential gates.",
             "list": [
               "Doctor reads the record an agent left, the thread, task ledger, transcripts and tool traces, and finds what in its configuration or instructions produced the behavior.",
               "Mentor checks that diagnosis against the work the agent should have left and what it left. Whoever has the fix in hand writes the correction to the agent's definition or skill, and a clear fix does not wait for the other.",
-              "The advisor sends behavioral cases to this pair rather than correcting the agent in place."
+              "The advisor sends behavioral cases to this team rather than correcting the agent in place."
             ]
           }
         ],
@@ -210,7 +210,7 @@
             "title": "PostgreSQL coordination store and Connexon MCP",
             "body": "PostgreSQL holds the shared state for projects, sessions, threads, inbox messages, tasks, revisions, handoffs, decisions, doctrine, vocabulary, and snapshots. Connexon exposes that coordination surface to agents over MCP stdio.",
             "list": [
-              "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated seat on every tool call.",
+              "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated agent on every tool call.",
               "wait_for_messages and wait_for_thread use PostgreSQL LISTEN/NOTIFY on synapse_events rather than tight polling loops.",
               "Connexon groups tools into six capability families (synapse_read, synapse_comms, synapse_tasks, synapse_records, synapse_advisor, synapse_coordinator) with role-scoped discovery backed by call-time authority gates."
             ]
@@ -232,8 +232,8 @@
       "domain": "control"
     },
     {
-      "id": "seats",
-      "label": "Seats and identity",
+      "id": "agents",
+      "label": "Agents and Identity",
       "icon": "fingerprint",
       "tone": "steel",
       "domain": "identity"
@@ -275,7 +275,7 @@
     },
     {
       "id": "fleet",
-      "label": "Context and seat relief",
+      "label": "Context and agent relief",
       "icon": "activity",
       "tone": "warning",
       "domain": "fleet"
@@ -381,7 +381,7 @@
       "icon": "user-cog",
       "detail": {
         "meta": "scoped authority",
-        "body": "An advisor holds up to 12 operator-controlled capabilities. They fail closed and reset on relaunch. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project.",
+        "body": "An advisor holds up to 12 operator-controlled capabilities. They fail closed and reset on relaunch. A fleet-scope advisor can create, assign and hand off tasks and launch or close agents in any project.",
         "sections": [
           {
             "title": "Limits",
@@ -413,7 +413,7 @@
           },
           {
             "title": "Advisor oversight and intervention",
-            "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. A fleet-scope advisor can create, assign and hand off tasks and launch or close seats in any project, but cannot claim a review or cast a verdict."
+            "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. A fleet-scope advisor can create, assign and hand off tasks and launch or close agents in any project, but cannot claim a review or cast a verdict."
           },
           {
             "title": "Advisor authority, cross-project routing, and Axon evidence",
@@ -461,13 +461,13 @@
     {
       "id": "launch",
       "kind": "start",
-      "group": "seats",
-      "label": "Launch a seat",
+      "group": "agents",
+      "label": "Launch a agent",
       "sub": "MyelinDrite or Conduxon",
       "icon": "rocket",
       "detail": {
-        "meta": "seat launch",
-        "body": "MyelinDrite launches each seat and records its identity. An advisor can launch a specialist through Conduxon, which records who launched it.",
+        "meta": "agent launch",
+        "body": "MyelinDrite launches each agent and records its identity. An advisor can launch a specialist through Conduxon, which records who launched it.",
         "fields": [
           {
             "label": "Providers",
@@ -476,7 +476,7 @@
         ],
         "sections": [
           {
-            "title": "Seats on different providers",
+            "title": "Agents on different providers",
             "collapsible": true,
             "open": true,
             "article": "identity.0",
@@ -487,18 +487,18 @@
     },
     {
       "id": "binding",
-      "group": "seats",
+      "group": "agents",
       "label": "Identity binding recorded",
       "sub": "pyidentity, by the launcher",
       "icon": "fingerprint",
       "detail": {
         "meta": "identity",
-        "body": "The launcher records a pyidentity binding for the seat. That binding, not anything the agent says, is who the seat is."
+        "body": "The launcher records a pyidentity binding for the agent. That binding, not anything the agent says, is who the agent is."
       }
     },
     {
       "id": "adopt",
-      "group": "seats",
+      "group": "agents",
       "label": "Connexon adopts it",
       "sub": "_IdentityResolvingMCP at startup",
       "icon": "key-round",
@@ -511,7 +511,7 @@
             "collapsible": true,
             "open": true,
             "article": "evidence.0",
-            "body": "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated seat on every tool call."
+            "body": "Caller-identity parameters are stripped from public MCP schemas; _IdentityResolvingMCP adopts the launcher-recorded pyidentity binding at startup, listens for revocation, and injects the authenticated agent on every tool call."
           }
         ]
       }
@@ -519,32 +519,32 @@
     {
       "id": "admitted",
       "kind": "gate",
-      "group": "seats",
-      "label": "Admitted seat?",
+      "group": "agents",
+      "label": "Admitted agent?",
       "detail": {
-        "body": "A process with no admitted seat is refused. An agent never supplies who it is."
+        "body": "A process with no admitted agent is refused. An agent never supplies who it is."
       }
     },
     {
-      "id": "refusedSeat",
-      "group": "seats",
+      "id": "refusedagent",
+      "group": "agents",
       "label": "Process refused",
-      "sub": "no admitted seat",
+      "sub": "no admitted agent",
       "icon": "ban",
       "detail": {
         "meta": "identity",
-        "body": "A process that has no admitted seat gets no coordination surface at all."
+        "body": "A process that has no admitted agent gets no coordination surface at all."
       }
     },
     {
       "id": "calls",
-      "group": "seats",
+      "group": "agents",
       "label": "Every tool call",
-      "sub": "authenticated seat injected",
+      "sub": "authenticated agent injected",
       "icon": "shield-check",
       "detail": {
         "meta": "per call",
-        "body": "The authenticated seat is injected on every tool call. Tools are grouped into six capability families with role-scoped discovery backed by call-time authority gates.",
+        "body": "The authenticated agent is injected on every tool call. Tools are grouped into six capability families with role-scoped discovery backed by call-time authority gates.",
         "fields": [
           {
             "label": "Families",
@@ -586,7 +586,7 @@
       "id": "overlap",
       "kind": "gate",
       "group": "admit",
-      "label": "Overlaps a task?",
+      "label": "Duplicate Check?",
       "detail": {
         "body": "When the title is close to an existing task, admission is held until the caller shows it read that task and explains why the new one is different."
       }
@@ -643,7 +643,7 @@
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
-        "body": "The seat claiming the task acts under the identity its launcher recorded.",
+        "body": "The agent claiming the task acts under the identity its launcher recorded.",
         "sections": [
           {
             "title": "Task revision ledger and engineering gates",
@@ -702,7 +702,7 @@
       "group": "build",
       "label": "Near the context ceiling?",
       "detail": {
-        "body": "Synapse watches the seat's context. A seat near the ceiling hands the task over rather than finishing on a degraded context.",
+        "body": "Synapse watches the agent's context. A agent near the ceiling hands the task over rather than finishing on a degraded context.",
         "related": [
           {
             "node": "sweep",
@@ -715,11 +715,11 @@
       "id": "handoff",
       "group": "build",
       "label": "Write handoff",
-      "sub": "next seat takes custody",
+      "sub": "next agent takes custody",
       "icon": "handshake",
       "detail": {
         "meta": "handoff",
-        "body": "The outgoing seat writes a handoff on the task, and the next seat takes custody with the record intact."
+        "body": "The outgoing agent writes a handoff on the task, and the next agent takes custody with the record intact."
       }
     },
     {
@@ -785,7 +785,7 @@
       "icon": "message-square",
       "detail": {
         "meta": "messaging",
-        "body": "Seats talk in project threads and direct messages, so specialists can share discoveries and challenge each other's conclusions."
+        "body": "Agents talk in project threads and direct messages, so specialists can share discoveries and challenge each other's conclusions."
       }
     },
     {
@@ -868,13 +868,13 @@
       "group": "comms",
       "label": "Codex pane?",
       "detail": {
-        "body": "Writes to a Codex pane take the Connection Manager's per-seat exclusive input lock, so delivery never collides with a plugin reset.",
+        "body": "Writes to a Codex pane take the Connection Manager's per-agent exclusive input lock, so delivery never collides with a plugin reset.",
         "sections": [
           {
             "title": "Engineering decision: pane-safe delivery and input serialization",
             "body": "Delivering live coordination messages into active CLI sessions requires guarding against truncation, shell escaping, and keystroke collisions.",
             "list": [
-              "Writes to Codex panes acquire the Connection Manager's per-seat exclusive input lock so message delivery never collides with plugin resets; held deliveries remain unread for recovery rather than dropping."
+              "Writes to Codex panes acquire the Connection Manager's per-agent exclusive input lock so message delivery never collides with plugin resets; held deliveries remain unread for recovery rather than dropping."
             ]
           }
         ]
@@ -884,11 +884,11 @@
       "id": "lock",
       "group": "comms",
       "label": "Take the input lock",
-      "sub": "per seat, Connection Manager",
+      "sub": "per agent, Connection Manager",
       "icon": "lock",
       "detail": {
         "meta": "Codex",
-        "body": "The per-seat exclusive input lock serializes keystrokes into the pane."
+        "body": "The per-agent exclusive input lock serializes keystrokes into the pane."
       }
     },
     {
@@ -941,12 +941,12 @@
     {
       "id": "woken",
       "group": "comms",
-      "label": "Seat reads it",
+      "label": "agent reads it",
       "sub": "wait_for_messages returns",
       "icon": "bell",
       "detail": {
         "meta": "delivered",
-        "body": "The receiving seat wakes with the message in its pane."
+        "body": "The receiving agent wakes with the message in its pane."
       }
     },
     {
@@ -978,18 +978,18 @@
         "body": "By default Synapse acts on compaction at 50% context utilization.",
         "sections": [
           {
-            "title": "Engineering decision: context monitoring, compaction, and deterministic seat relief",
+            "title": "Engineering decision: context monitoring, compaction, and deterministic agent relief",
             "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
             "list": [
-              "At 50% context utilization by default, Synapse asks Claude seats for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
+              "At 50% context utilization by default, Synapse asks Claude agents for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
             ]
           },
           {
-            "title": "Context monitoring and seat relief",
+            "title": "Context monitoring and agent relief",
             "collapsible": true,
             "open": true,
             "article": "fleet.0",
-            "body": "Synapse reads each seat's context from its terminal every 15 seconds, asks a Claude seat for compaction instructions, and escalates to a live advisor the idle seats it must not release itself."
+            "body": "Synapse reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
           }
         ]
       }
@@ -1001,8 +1001,8 @@
       "sub": "synapse-compact",
       "icon": "message-square",
       "detail": {
-        "meta": "Claude seats",
-        "body": "Synapse asks the Claude seat for its compaction instructions through `synapse-compact`.",
+        "meta": "Claude agents",
+        "body": "Synapse asks the Claude agent for its compaction instructions through `synapse-compact`.",
         "related": [
           {
             "node": "ceiling",
@@ -1024,11 +1024,11 @@
       "id": "compact",
       "group": "fleet",
       "label": "Submit /compact",
-      "sub": "with the seat's strategy",
+      "sub": "with the agent's strategy",
       "icon": "layers",
       "detail": {
         "meta": "compaction",
-        "body": "Synapse submits `/compact` with the strategy the seat returned.",
+        "body": "Synapse submits `/compact` with the strategy the agent returned.",
         "sections": [
           {
             "title": "Known limits in source",
@@ -1041,12 +1041,12 @@
       }
     },
     {
-      "id": "idleSeat",
+      "id": "idleagent",
       "kind": "gate",
       "group": "fleet",
-      "label": "Seat idle, work done?",
+      "label": "agent idle, work done?",
       "detail": {
-        "body": "Seat release is deterministic and depends on who launched the seat and what it is."
+        "body": "agent release is deterministic and depends on who launched the agent and what it is."
       }
     },
     {
@@ -1055,13 +1055,13 @@
       "group": "fleet",
       "label": "Operator-launched, Doctor or Mentor?",
       "detail": {
-        "body": "Operator-launched seats and Doctor and Mentor seats are never released mechanically.",
+        "body": "Operator-launched agents and Doctor and Mentor agents are never released mechanically.",
         "sections": [
           {
-            "title": "Engineering decision: context monitoring, compaction, and deterministic seat relief",
+            "title": "Engineering decision: context monitoring, compaction, and deterministic agent relief",
             "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
             "list": [
-              "Idle seat release is deterministic: eligible idle non-operator builders are released, while operator-launched seats and Doctor and Mentor seats are escalated to live advisors instead."
+              "Idle agent release is deterministic: eligible idle non-operator builders are released, while operator-launched agents and Doctor and Mentor agents are escalated to live advisors instead."
             ]
           }
         ]
@@ -1070,11 +1070,11 @@
     {
       "id": "release",
       "group": "fleet",
-      "label": "Release the seat",
+      "label": "Release the agent",
       "sub": "eligible idle builder",
       "icon": "circle-stop",
       "detail": {
-        "meta": "seat relief",
+        "meta": "agent relief",
         "body": "Eligible idle non-operator builders are released."
       }
     },
@@ -1085,8 +1085,8 @@
       "sub": "a live advisor decides",
       "icon": "triangle-alert",
       "detail": {
-        "meta": "seat relief",
-        "body": "Seats Synapse must not release itself are escalated to a live advisor."
+        "meta": "agent relief",
+        "body": "Agents Synapse must not release itself are escalated to a live advisor."
       }
     },
     {
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "reviewModels",
-      "label": "Filter providers and models",
+      "label": "providers and models",
       "sub": "enabled \u00b7 permitted models",
       "detail": {
         "body": "Proving Grounds filters its configured reviewer providers to enabled entries whose configured model satisfies the reviewer-model policy. The caller cannot pin a reviewer to a provider."
@@ -1119,17 +1119,17 @@
     },
     {
       "id": "reviewQuota",
-      "label": "Read provider quotas",
-      "sub": "Palimpsest availability evidence",
+      "label": "view provider quotas",
+      "sub": "Palimpsest Provider Quotas",
       "detail": {
-        "body": "The review runner queries Palimpsest provider usage for the eligible model/provider candidates. Missing or stale readings can trigger a quota refresh when configured. The current job admission path uses the returned eligible providers."
+        "body": "The Proving Grounds queries Palimpsest provider usage. The current job admission path uses the returned eligible providers."
       },
       "group": "review"
     },
     {
       "id": "reviewProbe",
-      "label": "Probe eligible providers",
-      "sub": "adapter availability",
+      "label": "confirm eligible agents",
+      "sub": "agent availability",
       "detail": {
         "body": "Provider adapters are probed in parallel. Only providers reporting available remain enabled in the selection configuration."
       },
@@ -1160,7 +1160,7 @@
       "label": "Assign Huginn and Muninn",
       "sub": "server-controlled seeded ordering",
       "detail": {
-        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest. The caller cannot choose the seed or pin the pair."
+        "body": "The runner derives a seed from the immutable task ID (or a fresh random seed for an ad hoc review). It selects distinct eligible providers when at least two exist; one eligible provider may serve both independent reviewers. The seed is recorded in the manifest."
       },
       "group": "review"
     },
@@ -1181,7 +1181,7 @@
       "icon": "radar",
       "detail": {
         "meta": "state: review",
-        "body": "Moving a task to review invokes Proving Grounds headless dispatch. Interrupted jobs are recovered across restarts. Provider eligibility, quota evidence, availability and declared reviewer MCP inventory are checked before launching the independent pair.",
+        "body": "Moving a task to review invokes Proving Grounds headless dispatch. Interrupted jobs are recovered across restarts. Provider eligibility, quota evidence, availability and declared reviewer MCP inventory are checked before launching the independent team.",
         "related": [
           {
             "node": "huginn",
@@ -1229,20 +1229,20 @@
       "id": "slot",
       "kind": "gate",
       "group": "review",
-      "label": "Pair slot free?",
+      "label": "ravens slot free?",
       "detail": {
-        "body": "At most two review pairs run at once, four Raven processes."
+        "body": "At most two sets of review ravens run at once, four Ravens total."
       }
     },
     {
       "id": "queued",
       "group": "review",
       "label": "Queued",
-      "sub": "max two live pairs",
+      "sub": "max two raven sets",
       "icon": "hourglass",
       "detail": {
         "meta": "Proving Grounds",
-        "body": "The job waits for a pair slot."
+        "body": "The job waits for a review slot."
       }
     },
     {
@@ -1456,7 +1456,7 @@
       "icon": "clipboard-check",
       "detail": {
         "meta": "behavioral repair",
-        "body": "When an agent's behavior is the problem rather than its code, the advisor sends the case to the behavioral pair rather than correcting the agent in place.",
+        "body": "When an agent's behavior is the problem rather than its code, the advisor sends the case to the behavioral team rather than correcting the agent in place.",
         "sections": [
           {
             "title": "Proving Grounds, Raven reviews, and behavioral specialists",
@@ -1470,7 +1470,7 @@
             "collapsible": true,
             "open": true,
             "article": "behavior.0",
-            "body": "The advisor sends behavioral cases to this pair rather than correcting the agent in place."
+            "body": "The advisor sends behavioral cases to this team rather than correcting the agent in place."
           }
         ]
       }
@@ -1693,7 +1693,7 @@
     },
     {
       "from": "admitted",
-      "to": "refusedSeat",
+      "to": "refusedagent",
       "kind": "no",
       "label": "none"
     },
@@ -1701,7 +1701,7 @@
       "from": "advisor",
       "to": "launch",
       "kind": "handoff",
-      "label": "launch seat"
+      "label": "launch agent"
     },
     {
       "from": "create",
@@ -1892,12 +1892,12 @@
     },
     {
       "from": "half",
-      "to": "idleSeat",
+      "to": "idleagent",
       "kind": "no",
       "label": "below"
     },
     {
-      "from": "idleSeat",
+      "from": "idleagent",
       "to": "protected",
       "kind": "yes",
       "label": "idle"
@@ -2173,8 +2173,8 @@
   "scenarios": [
     {
       "label": "Coordinating multiple AI specialists",
-      "description": "One detection becomes four tasks, worked at the same time by AI seats on three different providers that share what they find.",
-      "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude seats work them in parallel. Demonstrates the task ledger with revisions, and seats on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "description": "One detection becomes four tasks, worked at the same time by AI agents on three different providers that share what they find.",
+      "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude agents work them in parallel. Demonstrates the task ledger with revisions, and agents on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "advisor",
@@ -2182,23 +2182,23 @@
         },
         {
           "node": "launch",
-          "caption": "The advisor launches seats on Gemini, Codex and Claude through Conduxon."
+          "caption": "The advisor launches agents on Gemini, Codex and Claude through Conduxon."
         },
         {
           "node": "binding",
-          "caption": "The launcher records who each seat is. That record, not what the agent says, is its identity."
+          "caption": "The launcher records who each agent is. That record, not what the agent says, is its identity."
         },
         {
           "node": "adopt",
-          "caption": "Connexon adopts each recorded identity when the seat connects."
+          "caption": "Connexon adopts each recorded identity when the agent connects."
         },
         {
           "node": "admitted",
-          "caption": "Each seat is admitted under its recorded identity. A process with no admitted seat is refused."
+          "caption": "Each agent is admitted under its recorded identity. A process with no admitted agent is refused."
         },
         {
           "node": "calls",
-          "caption": "Every tool call carries the seat it came from."
+          "caption": "Every tool call carries the agent it came from."
         },
         {
           "node": "create",
@@ -2214,7 +2214,7 @@
         },
         {
           "node": "claim",
-          "caption": "The Gemini, Codex and Claude seats claim their tasks and work them in parallel."
+          "caption": "The Gemini, Codex and Claude agents claim their tasks and work them in parallel."
         },
         {
           "node": "work",
@@ -2222,11 +2222,11 @@
         },
         {
           "node": "say",
-          "caption": "The seats post findings in the project thread."
+          "caption": "The agents post findings in the project thread."
         },
         {
           "node": "notify",
-          "caption": "PostgreSQL notifies the waiting seats. Nobody polls."
+          "caption": "PostgreSQL notifies the waiting agents. Nobody polls."
         },
         {
           "node": "bridge",
@@ -2238,7 +2238,7 @@
         },
         {
           "node": "codexpane",
-          "caption": "For the Codex seat, delivery waits for its pane input lock."
+          "caption": "For the Codex agent, delivery waits for its pane input lock."
         },
         {
           "node": "lock",
@@ -2254,7 +2254,7 @@
         },
         {
           "node": "woken",
-          "caption": "Each seat wakes with the others' findings in front of it."
+          "caption": "Each agent wakes with the others' findings in front of it."
         }
       ]
     },
@@ -2269,7 +2269,7 @@
         },
         {
           "node": "claim",
-          "caption": "A Claude seat claims it."
+          "caption": "A Claude agent claims it."
         },
         {
           "node": "work",
@@ -2281,7 +2281,7 @@
         },
         {
           "node": "ceiling",
-          "caption": "The seat has room left in its context, so it finishes the work itself."
+          "caption": "The agent has room left in its context, so it finishes the work itself."
         },
         {
           "node": "selfres",
@@ -2353,7 +2353,7 @@
         },
         {
           "node": "ceiling",
-          "caption": "The seat still has room in its context."
+          "caption": "The agent still has room in its context."
         },
         {
           "node": "selfres",
@@ -2368,7 +2368,7 @@
     {
       "label": "Preserving work between AI sessions",
       "description": "A session running out of context hands its task to a fresh session on another provider, and nothing is lost.",
-      "narrative": "A Claude seat at 81% context writes handoff H1 on #3112 and a Codex seat takes custody with the record intact. Demonstrates context monitoring, handoffs and seat relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "narrative": "A Claude agent at 81% context writes handoff H1 on #3112 and a Codex agent takes custody with the record intact. Demonstrates context monitoring, handoffs and agent relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
         {
           "node": "revise",
@@ -2376,7 +2376,7 @@
         },
         {
           "node": "work",
-          "caption": "The Claude seat works on the fix."
+          "caption": "The Claude agent works on the fix."
         },
         {
           "node": "axonop",
@@ -2384,7 +2384,7 @@
         },
         {
           "node": "ceiling",
-          "caption": "The Claude seat reaches 81% of its context."
+          "caption": "The Claude agent reaches 81% of its context."
         },
         {
           "node": "handoff",
@@ -2392,11 +2392,11 @@
         },
         {
           "node": "claim",
-          "caption": "A Codex seat takes custody, with the whole record intact."
+          "caption": "A Codex agent takes custody, with the whole record intact."
         },
         {
           "node": "work",
-          "caption": "The Codex seat carries on from where H1 left off."
+          "caption": "The Codex agent carries on from where H1 left off."
         },
         {
           "node": "axonop",
@@ -2404,11 +2404,11 @@
         },
         {
           "node": "ceiling",
-          "caption": "The Codex seat has room left."
+          "caption": "The Codex agent has room left."
         },
         {
           "node": "selfres",
-          "caption": "Neither seat can resolve the task itself."
+          "caption": "Neither agent can resolve the task itself."
         },
         {
           "node": "submit",
@@ -2419,15 +2419,15 @@
     {
       "label": "Real-time agent communication",
       "description": "A message posted by one agent reaches another agent's terminal whole, without colliding with anything typed there.",
-      "narrative": "How one agent's message reaches another. A seat posts to a project thread, PostgreSQL wakes the waiting seats, and the wake bridge pastes the whole framed message into a Codex seat's terminal under that seat's input lock. Demonstrates LISTEN/NOTIFY delivery and terminal input that cannot collide. The general delivery path, not one recorded message.",
+      "narrative": "How one agent's message reaches another. A agent posts to a project thread, PostgreSQL wakes the waiting agents, and the wake bridge pastes the whole framed message into a Codex agent's terminal under that agent's input lock. Demonstrates LISTEN/NOTIFY delivery and terminal input that cannot collide. The general delivery path, not one recorded message.",
       "steps": [
         {
           "node": "say",
-          "caption": "A seat posts to a project thread."
+          "caption": "A agent posts to a project thread."
         },
         {
           "node": "notify",
-          "caption": "PostgreSQL announces the new message. Waiting seats wake instead of polling."
+          "caption": "PostgreSQL announces the new message. Waiting agents wake instead of polling."
         },
         {
           "node": "bridge",
@@ -2439,7 +2439,7 @@
         },
         {
           "node": "codexpane",
-          "caption": "The recipient is a Codex seat."
+          "caption": "The recipient is a Codex agent."
         },
         {
           "node": "lock",
@@ -2455,26 +2455,26 @@
         },
         {
           "node": "woken",
-          "caption": "The Codex seat wakes with the message in its pane."
+          "caption": "The Codex agent wakes with the message in its pane."
         }
       ]
     },
     {
       "label": "Automatic context management",
       "description": "When a session reaches half its context window, Synapse asks it how to compact and runs the compaction only while it is idle.",
-      "narrative": "Compaction that never lands mid-turn. The 15-second sweep sees a Claude seat cross 50% of its context, asks the seat for its own compaction strategy, and submits /compact only once the pane is idle. Demonstrates context monitoring read straight from the terminal and compaction on the seat's terms. The default path for Claude seats, not one recorded session.",
+      "narrative": "Compaction that never lands mid-turn. The 15-second sweep sees a Claude agent cross 50% of its context, asks the agent for its own compaction strategy, and submits /compact only once the pane is idle. Demonstrates context monitoring read straight from the terminal and compaction on the agent's terms. The default path for Claude agents, not one recorded session.",
       "steps": [
         {
           "node": "sweep",
-          "caption": "Every 15 seconds Synapse reads each seat's context straight from its terminal."
+          "caption": "Every 15 seconds Synapse reads each agent's context straight from its terminal."
         },
         {
           "node": "half",
-          "caption": "A Claude seat crosses 50% of its context, the default threshold."
+          "caption": "A Claude agent crosses 50% of its context, the default threshold."
         },
         {
           "node": "strategy",
-          "caption": "Synapse asks the seat how it wants to be compacted."
+          "caption": "Synapse asks the agent how it wants to be compacted."
         },
         {
           "node": "idle",
@@ -2482,7 +2482,7 @@
         },
         {
           "node": "compact",
-          "caption": "Synapse submits /compact with the seat's own strategy."
+          "caption": "Synapse submits /compact with the agent's own strategy."
         }
       ]
     },
@@ -2512,7 +2512,7 @@
     {
       "label": "Diagnosing and correcting agent behavior",
       "description": "When an agent misbehaves, two specialists find the cause and correct its instructions, and later work shows whether it helped.",
-      "narrative": "Fixing an agent's instructions rather than its output. A seat writes prose into its terminal that nobody asked for, the advisor sends the case to Doctor and Mentor, and whoever has the fix corrects the agent's definition or skill. Later work shows whether it held. Demonstrates behavioral repair without typing into the pane. The demo data holds no Doctor or Mentor record, so this is the general path.",
+      "narrative": "Fixing an agent's instructions rather than its output. A agent writes prose into its terminal that nobody asked for, the advisor sends the case to Doctor and Mentor, and whoever has the fix corrects the agent's definition or skill. Later work shows whether it held. Demonstrates behavioral repair without typing into the pane. The demo data holds no Doctor or Mentor record, so this is the general path.",
       "steps": [
         {
           "node": "chatter",
@@ -2520,7 +2520,7 @@
         },
         {
           "node": "case",
-          "caption": "The advisor sends the case to the behavioral pair instead of correcting the agent in place."
+          "caption": "The advisor sends the case to the behavioral team instead of correcting the agent in place."
         },
         {
           "node": "doctor",
@@ -2555,7 +2555,7 @@
         },
         {
           "node": "claim",
-          "caption": "A seat claims it under its recorded identity."
+          "caption": "A agent claims it under its recorded identity."
         },
         {
           "node": "work",
@@ -2567,7 +2567,7 @@
         },
         {
           "node": "ceiling",
-          "caption": "The seat has room left in its context."
+          "caption": "The agent has room left in its context."
         },
         {
           "node": "selfres",
@@ -2655,7 +2655,7 @@
     "sections": [
       {
         "title": "What Synapse is",
-        "body": "Synapse is the coordination infrastructure that lets independent AI agents, running on different models and providers, work as one engineering organization. It keeps their tasks, threads and reviews in one PostgreSQL store, ties every action to the identity the launcher recorded, and leaves the final decision with a human.\n\nMyelinDrite launches each seat and records its identity. Synapse adopts that identity on every call and keeps the tasks and reviews the seat works under. Axon holds custody of file changes and reports each one against the task revision it ran in."
+        "body": "Synapse is the coordination infrastructure that lets independent AI agents, running on different models and providers, work as one engineering organization. It keeps their tasks, threads and reviews in one PostgreSQL store, ties every action to the identity the launcher recorded, and leaves the final decision with a human.\n\nMyelinDrite launches each agent and records its identity. Synapse adopts that identity on every call and keeps the tasks and reviews the agent works under. Axon holds custody of file changes and reports each one against the task revision it ran in."
       },
       {
         "title": "How it differs",
